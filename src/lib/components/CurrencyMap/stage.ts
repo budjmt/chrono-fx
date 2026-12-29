@@ -9,7 +9,7 @@
  */
 import type { Painted } from './draw.js';
 import { createLines, type Place } from './lines.js';
-import { EDGE, leastOf, NEAR, splits, SPOT, towards } from './spots.js';
+import { BAND, EDGE, lieAt, NEAR, SPOT, type Lie } from './spots.js';
 import type { Look } from './tiles.js';
 
 /** A drawing on its way, or its mask. */
@@ -27,17 +27,27 @@ export interface Laid {
 const ROWS = 1024;
 /** Its columns: how many colours and whether dots; six colours; the size of the area and its middle; its bands. */
 const COLUMNS = 16;
-/** Added to how often bands are split, which can be less than never. */
-const SPLITS = 64;
 /** An area less than this many pixels across for each colour has narrower bands. */
 const ROOM = 28.6;
 /** How wide its bands are, of the usual. */
 const smallness = (extent: number, colours: number) =>
 	Math.min(1, Math.max(0.4, extent / (colours * ROOM)));
-/** A zoom goes on if there was a step so long before, in milliseconds, and this one is so large, as a power of two. */
-const [AGO, STEP] = [250, 0.012];
-/** How often bands of the usual width were split, by their colours: the same in another year, or in a map opened again. */
-const usual = new Map<number, number>();
+/**
+ * Where bands lay last, by their area, and those of any area on a flat map: the same in another year, or in
+ * a map that is opened again.
+ */
+const lay = new Map<string, Lie>();
+let usual: Lie | undefined;
+/** The most areas of which that is kept. */
+const MANY = 4096;
+/** How far along the way across its bands a place on the globe is, for an area with this middle: as the shader has it. */
+function acrossAt(p: readonly number[], [east, north]: readonly [number, number]): number {
+	const [lon, lat] = [(east * Math.PI) / 180, (north * Math.PI) / 180];
+	const [x, y, z] = p as [number, number, number];
+	const a = -Math.sin(lon) * x + Math.cos(lon) * y;
+	const b = -Math.sin(lat) * (Math.cos(lon) * x + Math.sin(lon) * y) + Math.cos(lat) * z;
+	return Math.asin(Math.max(-1, Math.min(1, (a + b) * Math.SQRT1_2)));
+}
 /** On a screen of more pixels than this, a tablet's, the mask has half as many to a side, to save memory. */
 const LARGE = 2.5e6;
 
@@ -62,26 +72,14 @@ vec4 cell(float row, float column) {
 }
 float number(vec4 c) { return (floor(c.r * 255. + .5) * 256. + floor(c.g * 255. + .5)) / 65535.; }
 
-/**
- * As bandsAt (spots.ts), \`s\` along the way across them. While each is split, those of the other colours
- * grow in its middle: \`cell\` 10 says how often they were, and how far on that is.
- */
+/** Bands, \`s\` along the way across them: \`cell\` 10 says how far they are moved along (lieAt, spots.ts). */
 vec3 bands(float row, float n, float s, float small, float soft) {
-	vec4 split = floor(cell(row, 10.) * 255. + .5);
-	float across = pow(n + 1., ${f(SPLITS)} - split.r), on = split.g / 255.;
-	float i = floor(s / across), wide = across * scale, edge = ${f(EDGE)} * small;
-	float at = (s / across - i) * wide, grown = wide / (n + 1.) * on, side = (wide - (n - 1.) * grown) / 2.;
-	float turn = at < side ? 0. : at >= wide - side ? n : 1. + floor((at - side) / grown);
-	// As much of the light edge as there is in this pixel: each colour ends in one.
+	float wide = ${f(BAND)} * small, edge = ${f(EDGE)} * small;
+	float along = s * scale / wide + number(cell(row, 10.)) * n, i = floor(along), at = (along - i) * wide;
+	// As much of the light edge as there is in this pixel: each band ends in one.
 	float low = at - .5 / soft, high = at + .5 / soft;
 	float lit = max(0., min(0., high) - max(-edge, low)) + max(0., min(wide, high) - max(wide - edge, low));
-	float thin = min(edge, grown / 2.);
-	for (int j = 0; j < 6; j++) {
-		if (float(j) >= n || on <= 0.) break;
-		float end = side + float(j) * grown;
-		lit += max(0., min(end, high) - max(end - thin, low));
-	}
-	return mix(light, cell(row, 1. + mod(i + turn, n)).rgb, 1. - clamp(lit * soft, 0., 1.));
+	return mix(light, cell(row, 1. + mod(i, n)).rgb, 1. - clamp(lit * soft, 0., 1.));
 }
 
 /** As gridAt and turnOf there. */
@@ -180,8 +178,8 @@ export interface Palette {
 	/** What to paint an area with in the mask. */
 	colour(painted: Painted, extent: number, middle?: [number, number]): string;
 	clear(): void;
-	/** Splits the bands that have become too wide at this scale; true if that is still going on. */
-	step(scale: number): boolean;
+	/** Lays the bands for this scale, in place at the point of the map, or of the globe, that is zoomed about. */
+	step(scale: number, about: readonly number[], globe: boolean): void;
 	/** On the graphics chip, as it is now. */
 	ready(): void;
 }
@@ -318,16 +316,17 @@ export function createStage() {
 			gl.deleteBuffer(t.corners);
 		},
 		/**
-		 * Clears the screen for a frame. `turn`: the globe's, by columns, and what of it is nearest. True if its
-		 * bands are being split, and will be other in the next.
+		 * Clears the screen for a frame. `about`: the point of the map, or of the globe, that is zoomed about.
+		 * `turn`: the globe's, by columns, and what of it is nearest.
 		 */
 		begin(
 			look: Look,
 			palette: Palette,
 			view: { scale: number; x: number; y: number },
+			about: readonly number[],
 			round?: { turn: number[]; near: readonly number[] }
-		): boolean {
-			const more = palette.step(view.scale);
+		) {
+			palette.step(view.scale, about, !!round);
 			const [width, height] = [
 				Math.round(look.width * look.ratio),
 				Math.round(look.height * look.ratio)
@@ -357,7 +356,6 @@ export function createStage() {
 			gl.uniform1f(uniform.ratio!, look.ratio);
 			gl.uniform3fv(uniform.light!, rgb(look.colours.halo));
 			gl.clear(gl.COLOR_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
-			return more;
 		},
 		lay(t: Laid, count: number, strength = 1) {
 			if (strength < 1) gl.enable(gl.BLEND);
@@ -399,18 +397,21 @@ export function createStage() {
 			let rows = new Map<Painted, Map<string, string>>();
 			let next = 1;
 			let changed = false;
-			/** Those with bands: how often they were split, and are to be. */
-			let banded: { row: number; colours: number; extent: number; now?: number; to?: number }[] =
-				[];
-			let last = { at: 0, scale: 0, zoomed: 0 };
-			const calm = matchMedia('(prefers-reduced-motion: reduce)');
+			/** Those with bands. */
+			let banded: {
+				row: number;
+				colours: number;
+				extent: number;
+				middle: [number, number];
+				laid?: boolean;
+			}[] = [];
 			const put = (column: number, colour: string, row = next) => {
 				ctx.fillStyle = colour;
 				ctx.fillRect(column, row, 1, 1);
 			};
-			const number = (column: number, v: number) => {
+			const number = (column: number, v: number, row = next) => {
 				const whole = Math.round(Math.min(1, Math.max(0, v)) * 65535);
-				put(column, `rgb(${whole >> 8} ${whole & 255} 0)`);
+				put(column, `rgb(${whole >> 8} ${whole & 255} 0)`, row);
 			};
 			return {
 				colour(painted, extent, middle = [0, 0]) {
@@ -432,7 +433,7 @@ export function createStage() {
 							(low * (low * 3 + 5) + high * 83 + 37) % 256
 						];
 						if (painted.colours.length > 1 && !painted.approximate)
-							banded.push({ row: next, colours: painted.colours.length, extent });
+							banded.push({ row: next, colours: painted.colours.length, extent, middle });
 						known.set(key, (colour = `rgb(${low} ${g} ${b})`));
 						next++;
 						changed = true;
@@ -445,32 +446,23 @@ export function createStage() {
 					banded = [];
 					next = 1;
 				},
-				step(scale) {
-					const at = performance.now();
-					const ms = Math.min(34, at - last.at);
-					// To somewhere else at once: nothing goes on on the way.
-					const step = Math.abs(Math.log2(scale / last.scale));
-					const jumps = calm.matches || step > 0.6;
-					const zooming = step >= STEP && at - last.zoomed < AGO;
-					last = { at, scale, zoomed: step > 0 ? at : last.zoomed };
-					let more = false;
+				step(scale, about, globe) {
+					const many = (small: number) => scale / (BAND * small);
+					const s = (about[0]! - about[1]!) * Math.SQRT1_2;
+					if (!globe) usual = lieAt(usual ?? { many: many(1), by: 0 }, many(1), s);
+					if (lay.size > MANY) lay.clear();
 					for (const b of banded) {
-						const small = smallness(b.extent * scale, b.colours);
-						const was = b.now;
-						const room = scale / (leastOf(b.colours) * small);
-						// All of the usual width together; a small area's by the scale alone, as nothing keeps them.
-						if (small === 1) {
-							b.to = splits(room, b.colours, usual.get(b.colours), zooming);
-							usual.set(b.colours, b.to);
-						} else b.to = splits(room, b.colours);
-						b.now = was === undefined || jumps ? b.to : towards(was, b.to, ms, step);
-						more ||= b.now !== b.to;
-						if (b.now === was) continue;
-						const whole = Math.floor(b.now);
-						put(10, `rgb(${whole + SPLITS} ${Math.round((b.now - whole) * 255)} 0)`, b.row);
-						changed = true;
+						const id = [globe, b.middle, b.colours, b.extent].join();
+						const now = many(smallness(b.extent * scale, b.colours));
+						const was = lay.get(id) ?? (globe ? undefined : usual) ?? { many: now, by: 0 };
+						// Already there.
+						if (b.laid && was.many === now) continue;
+						const lie = lieAt(was, now, globe ? acrossAt(about, b.middle) : s);
+						lay.set(id, lie);
+						const share = lie.by / b.colours;
+						number(10, share - Math.floor(share), b.row);
+						b.laid = changed = true;
 					}
-					return more;
 				},
 				ready() {
 					gl.bindTexture(gl.TEXTURE_2D, kept);

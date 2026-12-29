@@ -542,7 +542,7 @@ test('the edge of the area pointed at lies against its colour, at rest and in ev
 	for (const share of shares) expect(share).toBeGreaterThan(0.65);
 });
 
-test('stripes are all as wide as each other at any zoom', async ({ page }) => {
+test('stripes are all as wide at any zoom', async ({ page }) => {
 	const { dialog, map } = await openMap(page);
 	await setYear(dialog, '800 CE');
 	await dialog.getByText('Map and borders').click();
@@ -582,23 +582,21 @@ test('stripes are all as wide as each other at any zoom', async ({ page }) => {
 			}
 			return runs.slice(1, -1).map((n) => n / ratio);
 		}, at);
-	await zoom(22);
+	const seen: number[] = [];
 	const even = async () => {
 		await still(map);
 		const all = await widths();
 		expect(all.length).toBeGreaterThan(1);
-		expect(Math.max(...all) - Math.min(...all)).toBeLessThan(4);
-		return all[0]!;
+		seen.push(...all);
+		expect(Math.max(...seen) - Math.min(...seen)).toBeLessThan(4);
 	};
-	// Stopped after every few notches, in and out again: also just as they are being split.
-	const seen = [await even()];
-	for (const way of [-100, -100, -100, -100, -100, -100, 100, 100, 100, 100]) {
+	await zoom(22);
+	await even();
+	// Stopped after every few notches, in and out again.
+	for (const way of [-100, -100, -100, -100, -100, 100, 100, 100]) {
 		await zoom(3, 50, way);
-		seen.push(await even());
+		await even();
 	}
-	// They were split on the way in, and made one again on the way out.
-	expect(seen.slice(1, 7).some((w, i) => w < seen[i]!)).toBe(true);
-	expect(seen.slice(7).some((w, i) => w > seen[i + 6]!)).toBe(true);
 });
 
 test('an area in borders of today has a line round it over another’s dots', async ({ page }) => {

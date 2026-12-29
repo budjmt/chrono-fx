@@ -176,7 +176,8 @@
 			home: base.scale,
 			x,
 			y,
-			turn: globe ? rotation : [0, 0, 0]
+			turn: globe ? rotation : [0, 0, 0],
+			focus
 		};
 		const look: Look = { kind, scene: s, colours: c, font, ...d };
 		const key = [kind, transform, ...rotation, d.width, d.height].join();
@@ -198,6 +199,8 @@
 	});
 
 	// ── Moving ───────────────────────────────────────────────────────────────
+	/** The point of the screen last zoomed about. Read with the view, which changes when it does. */
+	let focus: readonly [number, number] | undefined;
 	const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 	const behaviour = zoom<HTMLCanvasElement, unknown>()
 		.scaleExtent([1, MOST])
@@ -215,6 +218,11 @@
 		.on('zoom', (e: { transform: ZoomTransform }) => {
 			const last = transform;
 			const { k, x, y } = e.transform;
+			if (k !== last.k) {
+				// The one point that stays where it is, or the nearest to it on the screen.
+				const still = (was: number, now: number) => (now * last.k - was * k) / (last.k - k);
+				focus = [clamp(still(last.x, x), 0, size.width), clamp(still(last.y, y), 0, size.height)];
+			}
 			if (globe && !placing) {
 				// How far the middle moved, whether dragged or by zooming in on another place.
 				const moved = (middle: number, was: number, now: number) =>

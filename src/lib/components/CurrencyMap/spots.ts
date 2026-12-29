@@ -1,7 +1,7 @@
 /**
  * The dots and bands that areas are filled with. They lie on the map and move with it, but are about the
  * same size on the screen at every scale. As it is zoomed in and dots move apart, new ones grow between
- * them, until the pattern is as it was; bands grow, and are split when they are too wide.
+ * them, until the pattern is as it was; bands stay as wide, and are moved along instead (`lieAt`).
  */
 import { geoAzimuthalEqualArea, geoDistance } from 'd3-geo';
 
@@ -79,52 +79,34 @@ export function turnOf(i: number, j: number, of: number): number {
 	return turn < 0 ? turn + of : turn;
 }
 
-/** About how wide a band is, in pixels, straight across: the middle of what it goes through in a zoom. */
-export const BAND = 15.5;
+/** A band's width in pixels, straight across, at every scale. */
+export const BAND = 15;
 /** The light edge between two bands, where two colours can be nearly alike. */
 export const EDGE = 1.8;
-/**
- * Into how many a band of so many colours is split when it is too wide. The first and the last have its
- * colour and the others grow between them, so all have their turn, and least of the map changes.
- */
-export const partsOf = (colours: number) => colours + 1;
-/** A band's least width; the most is as many times that as it is split into. */
-export const leastOf = (colours: number) => BAND / Math.sqrt(partsOf(colours));
 
-/** Past where bands are to be split by so much, as a share of the way to the next time, in a zoom that goes on. */
-const SOON = 0.06;
-/** And in one that may be ending. */
-const LATE = 0.22;
-/**
- * How often bands as wide as the map's scale are split, for a scale in their least widths. All are
- * always as wide as each other: new ones that grew among them with the zoom made stripes of two sizes
- * (the user, 2026-12-29).
- *
- * `was`: so often until now. They are split while the map is being zoomed, not at the end of it or
- * after, when the change drew the eye (the user, 2026-12-29): until a zoom goes on, they stay a little
- * wider or narrower. Nor do they go to and fro in a zoom that does.
- */
-export function splits(scale: number, colours: number, was?: number, zooming = false): number {
-	const now = Math.log(scale) / Math.log(partsOf(colours));
-	const past = zooming ? SOON : LATE;
-	return was !== undefined && now >= was - past && now < was + 1 + past ? was : Math.floor(now);
+/** Where bands lie: how many there are to a unit of the map, and by how many they are moved along. */
+export interface Lie {
+	many: number;
+	by: number;
 }
-/** How long bands take to be split, or made one again, in milliseconds: about from one notch of a wheel to the next. */
-const SPLIT = 120;
-/** So much sooner for a zoom to twice as close: with it, the change is less seen. */
-const WITH = 250;
 /**
- * On the way there after so many milliseconds, in which the map was zoomed so far, as a power of two;
- * faster if it is more than one step off.
+ * Bands are as wide at every scale, so they can't stay where they are on the map as it is zoomed. They
+ * keep their place at `s`, the point it is zoomed about, and so stand still on the screen. When they grew
+ * with the map instead, new ones among them made stripes of two sizes, and splitting them all at once
+ * made them suddenly thinner (the user, 2026-12-29). Moved, the map takes them with it.
  */
-export function towards(from: number, to: number, ms: number, zoomed = 0): number {
-	const by = (Math.max(1, Math.abs(to - from)) * (ms + WITH * zoomed)) / SPLIT;
-	return from < to ? Math.min(to, from + by) : Math.max(to, from - by);
-}
+export const lieAt = (was: Lie, many: number, s: number): Lie => ({
+	many,
+	by: was.by + s * (was.many - many)
+});
 
-/** The bands of several colours: how wide each is, and how much of that has its colour. */
-export function bandsAt(colours: number, scale: number) {
-	const wide = partsOf(colours) ** -splits(scale / leastOf(colours), colours);
+/**
+ * The bands where the browser has no WebGL: how wide each is, and how much of that has its colour. They
+ * are part of a drawing that is stretched until the next, so they grow with it, and are halved when they
+ * are twice as wide.
+ */
+export function bandsAt(scale: number) {
+	const wide = 2 ** -Math.floor(Math.log2((scale / BAND) * Math.SQRT2));
 	return { wide, filled: wide - EDGE / scale };
 }
 

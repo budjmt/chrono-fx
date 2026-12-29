@@ -1,15 +1,15 @@
 import { geoDistance } from 'd3-geo';
 import { expect, it } from 'vitest';
 import {
+	BAND,
 	bandsAt,
 	dashesAt,
 	gridAt,
-	leastOf,
+	lieAt,
 	placeOn,
-	splits,
 	spots,
-	towards,
-	turnOf
+	turnOf,
+	type Lie
 } from './spots.js';
 
 const CANADA: [number, number] = [-98, 61];
@@ -73,44 +73,29 @@ it.each([1, 2, 3, 4, 5])('zooms without a jump: dots in %i colours', (of) => {
 		expect((turns.filter((t) => t === turn).length * of) / turns.length).toBeCloseTo(1, 0);
 });
 
-it.each([2, 3])('has bands of one width at every scale: %i colours', (of) => {
+it('keeps bands as wide, and in place where the map is zoomed about', () => {
+	const at = 0.37;
+	const along = (l: Lie, s: number) => s * l.many + l.by;
+	let lie: Lie = { many: 1000 / BAND, by: 0 };
+	const before = along(lie, at);
+	for (let scale = 1000; scale < 60_000; scale *= 1.15) {
+		lie = lieAt(lie, scale / BAND, at);
+		expect(along(lie, at)).toBeCloseTo(before, 6);
+		// A band's width of the screen farther there is the next band.
+		expect(along(lie, at + BAND / scale) - along(lie, at)).toBeCloseTo(1);
+	}
+	// Moved without a zoom, they stay on the map.
+	expect(lieAt(lie, lie.many, -2)).toEqual(lie);
+});
+
+it('has bands of one width without WebGL too, at every scale', () => {
 	for (let scale = 100; scale < 90_000; scale *= 1.01) {
-		const { wide, filled } = bandsAt(of, scale);
-		expect(wide * scale).toBeGreaterThanOrEqual(leastOf(of) - 1e-6);
-		expect(wide * scale).toBeLessThan((of + 1) * leastOf(of) + 1e-6);
+		const { wide, filled } = bandsAt(scale);
+		expect(wide * scale).toBeGreaterThan(BAND / 1.42);
+		expect(wide * scale).toBeLessThan(BAND * 1.42);
 		// All but the light edge.
 		expect((wide - filled) * scale).toBeCloseTo(1.8);
 	}
-});
-
-it('splits bands in a zoom that goes on, not where one may end', () => {
-	// Two colours: into three, at three times their least width.
-	expect(splits(3.05, 2)).toBe(1);
-	expect(splits(3.3, 2, 0, false)).toBe(0);
-	expect(splits(3.3, 2, 0, true)).toBe(1);
-	// But not left too wide, nor too narrow.
-	expect(splits(4, 2, 0, false)).toBe(1);
-	expect(splits(0.7, 2, 0, false)).toBe(-1);
-	// To and fro by a notch of the wheel.
-	expect(splits(3.3 / 1.15, 2, 1, true)).toBe(1);
-});
-
-it('splits them over a few frames, sooner if it is far behind', () => {
-	const frames = (to: number) => {
-		let [at, count] = [0, 0];
-		while (at !== to && count < 100) {
-			const next = towards(at, to, 16);
-			expect(Math.abs(to - next)).toBeLessThan(Math.abs(to - at));
-			[at, count] = [next, count + 1];
-		}
-		return count;
-	};
-	expect(frames(1)).toBeGreaterThan(4);
-	expect(frames(1)).toBeLessThan(10);
-	expect(frames(-1)).toBe(frames(1));
-	expect(frames(4)).toBeLessThan(3 * frames(1));
-	// And with the zoom itself.
-	expect(towards(0, 1, 16, 0.2)).toBeGreaterThan(3 * towards(0, 1, 16));
 });
 
 it('zooms without a jump: dashes', () => {

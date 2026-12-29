@@ -45,6 +45,8 @@ export interface View {
 	y: number;
 	/** The globe's. */
 	turn: Turn;
+	/** The point of the screen that it was last zoomed about; else its middle. */
+	focus?: readonly [number, number];
 	/** Of a picture: the scale that its dots and bands are drawn for (`patternAt`). */
 	pattern?: number;
 }

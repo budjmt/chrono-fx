@@ -322,12 +322,19 @@ export function globe(
 		put(ctx, look, view, tiles, fading) {
 			const { right, up, near } = axes(view.turn);
 			const turn = [0, 1, 2].flatMap((k) => [right[k]!, up[k]!, near[k]!]);
-			const splitting = stage.begin(look, palette, view, { turn, near });
+			const [fx, fy] = view.focus ?? [view.x, view.y];
+			let [px, py] = [(fx - view.x) / view.scale, (view.y - fy) / view.scale];
+			// Beside the globe: the nearest of it.
+			const off = Math.max(1, Math.hypot(px, py) / 0.98);
+			[px, py] = [px / off, py / off];
+			const pz = Math.sqrt(1 - px * px - py * py);
+			const about = [0, 1, 2].map((k) => px * right[k]! + py * up[k]! + pz * near[k]!);
+			stage.begin(look, palette, view, about, { turn, near });
 			const inner = (t: GlobeTile) =>
 				t.seen && dot(t.seen.near, near) < 1 - 1e-6 ? t.seen.inner : t.count;
 			for (const t of tiles) stage.lay(t, inner(t));
 			if (fading) stage.lay(fading.tile, inner(fading.tile), fading.strength);
-			const more = stage.lines(look, { ...view, round: { turn, near } }) || splitting;
+			const more = stage.lines(look, { ...view, round: { turn, near } });
 			ctx.setTransform(1, 0, 0, 1, 0, 0);
 			ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 			ctx.setTransform(look.ratio, 0, 0, look.ratio, 0, 0);
