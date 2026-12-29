@@ -461,9 +461,9 @@ it('joins the codes of one currency', () => {
 	expect(joined.areas['X-SUL']).toBeUndefined();
 	const leftOut = (id: string) => onlyWhenChosen(index.get(id)!);
 	expect(currenciesAt(joined, 1995, leftOut).has('MXV')).toBe(false);
+	expect(currenciesAt(joined, 1900, leftOut).has('X-CNK')).toBe(false);
 	// Units of account that stay with the other currencies.
 	for (const [id, year] of [
-		['X-CNK', 1900],
 		['X-MBV', 1830],
 		['X-VAT', 1700],
 		['X-XWA', 1900]

@@ -91,14 +91,12 @@ export function byEntry(
 	return { ...map, areas };
 }
 
-/** Units of account people paid in as well, in notes, tokens or the thing itself. */
+/** Units of account people paid in as well, in notes, tokens or the thing itself: shown with the others. */
 export const ALSO_PAID_IN: ReadonlySet<CurrencyId> = new Set(['X-MBV', 'X-VAT', 'X-XWA']);
-/** Never paid in, but shown with the others all the same: the Chinese customs' tael (the user, 2026-12-28). */
-const SHOWN_WITH_ALL: ReadonlySet<CurrencyId> = new Set([...ALSO_PAID_IN, 'X-CNK']);
 
 /** Whether a currency is on the map, timeline and list only when chosen: most units of account (W1). */
 export const onlyWhenChosen = (c: Pick<Currency, 'id' | 'kind'>) =>
-	c.kind === 'account' && !SHOWN_WITH_ALL.has(c.id);
+	c.kind === 'account' && !ALSO_PAID_IN.has(c.id);
 
 /** Every currency with an area in a year, with its areas, but for those `leftOut` (`onlyWhenChosen`). */
 export function currenciesAt(
