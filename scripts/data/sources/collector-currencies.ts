@@ -1162,6 +1162,24 @@ const DONG_1951: Point[] = [
 		]
 	},
 	{
+		years: [1953, 1953],
+		value: Math.sqrt(66.9 * 30),
+		low: 30,
+		high: 80,
+		tier: 'D',
+		source: 'cia-vietnam',
+		how: `An estimate, 44.8 to the Indochinese piastre: the middle (geometric mean) of 66.9 in 1952 and 30 in 1954. ${UNEVALUATED}`,
+		cites: [
+			cia(
+				'Monetary Situation in Democratic Republic of Vietnam',
+				'26 April 1952',
+				'00457r011500370006-2',
+				2,
+				'worth 75,000 Ho Chi Minh piasters in March 1952'
+			)
+		]
+	},
+	{
 		years: [1954, 1954],
 		value: 30,
 		tier: 'B',

@@ -2476,6 +2476,49 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/in.ernet.dli.2015.546999'
 		}
 	},
+	'gosbank-usd': {
+		id: 'gosbank-usd',
+		name: 'Bank of Russia, the State Bank of the USSR’s rates for the US dollar, 1924–92',
+		url: 'https://web.archive.org/web/20130203063808/http://www.cbr.ru/currency_base/OldDataFiles/USD.xls',
+		license: 'No terms found; figures cited as facts',
+		ref: {
+			type: 'webpage',
+			author: 'Bank of Russia',
+			date: '2013',
+			title: 'USD.xls, rates of the State Bank of the USSR',
+			detail: 'in force on the first of each month',
+			url: 'https://web.archive.org/web/20130203063808/http://www.cbr.ru/currency_base/OldDataFiles/USD.xls'
+		}
+	},
+	'frus-china-1944': {
+		id: 'frus-china-1944',
+		name: 'Foreign Relations of the United States, 1944–46, China: yuan to the dollar on the open market',
+		url: 'https://history.state.gov/historicaldocuments/frus1944v06/d683',
+		license: 'US federal government publication (public domain)',
+		ref: {
+			type: 'book',
+			author: 'US Department of State',
+			date: '1967',
+			title: 'Foreign Relations of the United States, 1944, vol. VI, China',
+			detail: 'document 683; 1945, vol. VII, document 561; 1946, vol. X, documents 686 and 722',
+			url: 'https://history.state.gov/historicaldocuments/frus1944v06/d683'
+		}
+	},
+	'sakharet-1957': {
+		id: 'sakharet-1957',
+		name: 'Sakharet, Thailand’s Balance of Payments (1957): baht to the dollar on the open market',
+		url: 'https://ruor.uottawa.ca/bitstreams/c8c5e780-acb9-4a8e-8d32-a3d96d1bd1c4/download',
+		license: 'In copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'report',
+			author: 'Sakharet, C.',
+			date: '1957',
+			title: 'Thailand’s Balance of Payments and its Effect on the External Value of her Money',
+			container: 'University of Ottawa, thesis',
+			detail: 'p. 77',
+			url: 'https://ruor.uottawa.ca/bitstreams/c8c5e780-acb9-4a8e-8d32-a3d96d1bd1c4/download'
+		}
+	},
 	'cutch-administration-1909': {
 		id: 'cutch-administration-1909',
 		name: 'Cutch State, administration reports (1909–18): koris for bills on Bombay',

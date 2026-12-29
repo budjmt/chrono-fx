@@ -356,7 +356,9 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 		// Joined in 1830–43 and 1873–79 only.
 		for (const y of [1831, 1838, 1876])
 			expect(run(1, 'X-ETS', y, 'X-ATT', y, 'cti')).toMatchObject({ tier: 'E' });
-		for (const y of [1771, 1816, 1825, 1850, 1868, 1880, 1890, 1915])
+		// Estimated between 1900 and 1929 (R-174).
+		expect(run(1, 'X-ETS', 1915, 'X-ATT', 1915, 'cti')).toMatchObject({ ok: true, tier: 'D' });
+		for (const y of [1771, 1816, 1825, 1850, 1868, 1880, 1890])
 			expect(run(1, 'X-ETS', y, 'X-ATT', y, 'cti').ok).toBe(false);
 	});
 
@@ -2631,7 +2633,8 @@ describe('golden: data backlog (2026-11-30)', () => {
 		const of = (id: string, y: number) => at(history.fx[id]!, y)!;
 		near(of('X-XTS', 1910) / of('INR', 1910), 0.525, 1e-4); // 3½ tangkas to the rupee, 6⅔ to the srang
 		near(of('X-XTS', 1959) / of('CNY', 1959), 50, 1e-4);
-		expect(at(history.fx['X-XTS']!, 1940) ?? null).toBeNull();
+		// Evenly between 3.75 to the rupee in 1937 and 8.04 in 1947 (R-174).
+		near(of('X-XTS', 1942) / of('INR', 1942), Math.sqrt(3.75 * 8.04), 1e-3);
 		expect(run(1, 'X-XTS', 1910, 'INR', 1910, 'cti')).toMatchObject({ tier: 'C' });
 		expect(history.lineage.some((l) => l.from === 'X-XTB' && l.to === 'CNY')).toBe(false);
 	});
@@ -2935,28 +2938,62 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-INB', 'INR', 1890, 3.79, 'D'],
 			['X-INB', 'INR', 1908, 4.33, 'D'],
 			['X-INB', 'INR', 1914, 2.87, 'D'],
-			['X-INB', 'INR', 1917, 2.4975, 'D']
+			['X-INB', 'INR', 1917, 2.4975, 'D'],
+			// The fourth pass. The State Bank's rouble: the mean of the first of each month.
+			['X-SUB', 'USD', 1931, 1.9434, 'D'],
+			['X-SUB', 'USD', 1933, 1.60914, 'D'],
+			['X-SUB', 'USD', 1936, 5.0537, 'D'], // from April
+			['X-SUB', 'USD', 1946, 5.3, 'D'],
+			['X-SUL', 'USD', 1949, 5.3, 'D'],
+			['MNT', 'X-SUB', 1929, 1, 'D'],
+			['MNT', 'X-SUB', 1935, 1, 'E'],
+			// Yuan on the open market in Chungking.
+			['X-CNU', 'USD', 1942, 31.777, 'D'],
+			['X-CNU', 'USD', 1943, 69.167, 'D'],
+			['X-CNU', 'USD', 1944, 256.71, 'D'],
+			['X-CNU', 'USD', 1945, 1350, 'D'],
+			['X-CNU', 'USD', 1946, 2614.5, 'D'], // prices more than doubled
+			['X-CNU', 'USD', 1948, 1_084_014, 'E'],
+			// Athens: 130,870 and 486,053 drachmas to the sovereign.
+			['X-GRR', 'XAU', 1942, 130_870 / 0.23542, 'D'],
+			['X-GRR', 'XAU', 1943, 486_053.3 / 0.23542, 'D'],
+			['THB', 'USD', 1946, 27, 'D'],
+			['THB', 'USD', 1947, 24, 'C'],
+			['HKD', 'GBP', 1945, 16, 'C'],
+			['PHP', 'USD', 1945, 2, 'C'],
+			['X-ICP', 'X-FRR', 1941, 0.1, 'D'],
+			['X-ICP', 'X-FRR', 1945, 0.1, 'D'],
+			['X-CNM', 'JPY', 1935, 1, 'D'],
+			['X-CNJ', 'JPY', 1937, 1, 'D'],
+			['X-VNL', 'USD', 1975, 1.51, 'D'],
+			['X-VNL', 'USD', 1977, 1.8252, 'D'],
+			['X-VNO', 'USD', 1955, 1757, 'D'],
+			['X-VNO', 'X-ICP', 1953, 44.8, 'D'],
+			['X-INO', 'INR', 1860, 1.16906, 'D'],
+			['X-OTL', 'GBP', 1858, 1.2011, 'D'],
+			['X-XTS', 'INR', 1953, 14.486, 'D'],
+			['X-XTB', 'INR', 1938, 26.98, 'D'],
+			['X-INB', 'INR', 1895, 4.5677, 'D'],
+			['X-INB', 'INR', 1930, 3.0766, 'E'],
+			['X-LRL', 'USD', 1885, 2 * 1, 'E']
 		];
 		for (const [id, to, y, units, tier] of table) {
 			const r = run(1, id, y, to, y, 'cti');
 			expect(r, `${id} ${y}`).toMatchObject({ ok: true, tier });
 			expect(1 / amount(r) / units, `${id} ${y}`).toBeCloseTo(1, 3);
 		}
-		// No source was found for these, or the user decided to leave them out (THB 1946–47 and MNT 1929, R-013).
+		// The drachma's last ten months: an order of magnitude, against the gold ounce.
+		const drachma = 1 / amount(run(1, 'X-GRR', 1944, 'XAU', 1944, 'cti'));
+		expect(drachma).toBeGreaterThan(1e9);
+		expect(drachma).toBeLessThan(2e9);
+		// Nobody could change these into dollars, or two rates are too far apart to go between.
 		for (const [id, y] of [
 			['THB', 1944],
-			['THB', 1946],
-			['THB', 1947],
-			['MNT', 1929],
-			['X-VNL', 1977],
-			['X-VNO', 1955],
-			['X-INB', 1895],
-			['X-INB', 1930],
-			['X-XTS', 1940],
-			['MNT', 1935],
-			['X-OTL', 1858], // the paper crisis
-			['X-INO', 1860],
-			['X-LRL', 1901]
+			['JPY', 1944],
+			['X-ICP', 1943],
+			['HKD', 1943],
+			['X-DER', 1946],
+			['X-HNP', 1866]
 		] as const)
 			expect(run(1, id, y, 'USD', y, 'cti').ok, `${id} ${y}`).toBe(false);
 	});
@@ -3325,8 +3362,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 		for (const [id, y, to] of [
 			['X-MUL', 1779, 'X-XSD'],
 			['X-MUL', 1792, 'X-XSD'],
-			['X-MUL', 1800, 'X-XSD'],
-			['X-XTU', 1940, 'USD']
+			['X-MUL', 1800, 'X-XSD']
 		] as const)
 			expect(at(id, y, to).ok, `${id} ${y}`).toBe(false);
 		const link = (from: string, to: string) =>
@@ -3387,8 +3423,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 		for (const [id, y, to] of [
 			['X-KPA', 1951, 'USD'],
 			['X-XRP', 1510, 'XAU'],
-			['X-INS', 1898, 'INR'],
-			['X-LRL', 1901, 'USD']
+			['X-INS', 1898, 'INR']
 		] as const)
 			expect(at(id, y, to).ok, `${id} ${y}`).toBe(false);
 	});
@@ -3418,8 +3453,6 @@ describe('golden: data backlog (2026-11-30)', () => {
 		}
 		// Years without a figure stay empty.
 		for (const [id, y, to] of [
-			['X-INB', 1895, 'INR'],
-			['X-INB', 1918, 'INR'],
 			['X-ITJ', 1920, 'ITL'],
 			['X-ITJ', 1923, 'ITL']
 		] as const)
@@ -3473,8 +3506,6 @@ describe('golden: data backlog (2026-11-30)', () => {
 		// Years without a figure stay empty: nothing is joined across them.
 		for (const [id, y] of [
 			['X-MAM', 1865],
-			['X-LRL', 1865],
-			['X-LRL', 1883],
 			['X-AOZ', 1553], // no value for the real before 1688
 			['X-DKM', 1380],
 			['X-DKM', 1538],
@@ -7505,8 +7536,8 @@ describe('golden: gaps of the 1940s, and Yugoslavia’s prices 1952–55 (R-014,
 			near(at(id, y).value!, v, 1e-5);
 			expect(at(id, y).tier, `${id} ${y}`).toBe(tier);
 		}
-		// The old drachma's last days say nothing about its year.
-		expect(at('X-GRR', 1944).value).toBeNull();
+		// The old drachma's last days say nothing about its year: an order of magnitude only (R-174).
+		expect(at('X-GRR', 1944).tier).toBe('E');
 	});
 	it('fills more of them from Zurich, Riga and fixed rates (R-014, second pass)', () => {
 		for (const [id, y, v, tier] of [
@@ -7612,11 +7643,9 @@ describe('golden: gaps of the 1940s, and Yugoslavia’s prices 1952–55 (R-014,
 			expect(at('X-EEM', y).tier, `X-EEM ${y}`).toBe(tier);
 		}
 	});
-	it('leaves gaps where the only figure is nominal, contradicted or unsourced', () => {
+	it('leaves gaps where the figures contradict each other or have no source', () => {
 		const years: [string, number[]][] = [
 			['X-DER', [1945, 1946, 1947, 1948]],
-			['X-SUB', [1938, 1945]],
-			['X-SUL', [1947, 1949]],
 			['X-PAP', [1948, 1949]]
 		];
 		for (const [id, ys] of years)
@@ -8043,7 +8072,7 @@ describe('golden: South Vietnam’s piastre and the royal Lao kip (R-024, 2026-1
 			['X-KPA', 1958]
 		] as const)
 			expect(rate(id, y)).toMatchObject({ ok: true, tier: 'C' });
-		expect(rate('X-VNO', 1955).ok).toBe(false);
+		expect(rate('X-VNO', 1955)).toMatchObject({ ok: true, tier: 'D' }); // R-174
 		expect(rate('X-VNH', 1972)).toMatchObject({ ok: true, tier: 'D' }); // R-174
 		// Not on the South's prices.
 		expect(run(1, 'X-VNH', 1960, 'X-VNH', 1965).ok).toBe(false);

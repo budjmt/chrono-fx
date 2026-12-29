@@ -38,6 +38,9 @@ import type {
 	Year
 } from '../../src/lib/domain/types.js';
 
+/** Yearly rates that are an order of magnitude only: Mongolia 1930–42, Greece 1944, China 1948 (R-174). */
+const FX_TIER_E = new Set(['MNT', 'X-GRR', 'X-CNU']);
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
 export interface DataFiles {
@@ -97,8 +100,9 @@ function checkSeries(
 			problems.push(`${kind}.${key}: segment ${from}–${to} source index ${src} out of range`);
 		if (note !== undefined && !h.notes?.[note])
 			problems.push(`${kind}.${key}: segment ${from}–${to} note index ${note} out of range`);
-		// E only for prices: Warsaw 1940–44 (R-020).
-		if (!['A', 'B', 'C', 'D', ...(kind === 'cpi' ? ['E'] : [])].includes(tier))
+		// E only for prices (Warsaw 1940–44, R-020), and for the yearly rates of FX_TIER_E.
+		const allowE = kind === 'cpi' || FX_TIER_E.has(key);
+		if (!['A', 'B', 'C', 'D', ...(allowE ? ['E'] : [])].includes(tier))
 			problems.push(`${kind}.${key}: segment ${from}–${to} tier ${tier}`);
 		for (let y = from; y <= to; y++) {
 			if (tierOf.has(y)) problems.push(`${at(y)}: covered by two segments`);

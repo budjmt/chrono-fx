@@ -333,6 +333,9 @@ const SHORT: Record<string, string> = {
 	'young-1953-riyal': 'Young (1953)',
 	'spalding-1924': 'Spalding (1924)',
 	'bertsch-1996': 'Bertsch (1996)',
+	'sakharet-1957': 'Sakharet (1957)',
+	'gosbank-usd': 'the State Bank of the USSR',
+	'frus-china-1944': 'US diplomatic papers',
 	'syb-1896': 'The Statesman’s Year-Book (1896)',
 	'fo-persia-1896': 'British consular reports (1896)',
 	'near-east-weekly': 'The Near East (1919–20)',
@@ -749,7 +752,7 @@ const STEADY_MOVE = 1.02;
 /** Economies whose prices are the World Bank's GDP deflator, because no source has a consumer index. */
 const DEFLATOR_ONLY = new Set<EconomyId>(['BM', 'CU', 'MC']);
 /** Not where the gap is Japan’s occupation, which brought its own money. */
-const OCCUPIED = new Set(['PHP', 'X-MYD', 'X-MMR']);
+const OCCUPIED = new Set(['HKD', 'PHP', 'X-ICP', 'X-MYD', 'X-MMR']);
 const steady: string[] = [];
 
 const detections: string[] = [];

@@ -815,7 +815,7 @@ the user decided. The piastre's yearbooks, the Nepalese table and the IMF's, Fed
 again. Left out, as decided: AFA 1930 and 1932, MNT 1926–29, X-ICP 1941–45, X-VNL 1975 and 1977. Gaps that remain are in
 the report; China before 1950 is left to a later task. Follow-ups: [R-106](#r-106) (done with it) and R-107.
 
-**Decided 2026-12-10 by the user** (commit `R-013, …: …`): Thailand 1946–47 stays a gap. The official 9.925 covered priority transactions only, and next to 1948's free-market 19.975 it would show a false doubling.
+**Decided 2026-12-10 by the user** (commit `R-013, …: …`): Thailand 1946–47 stays a gap. The official 9.925 covered priority transactions only, and next to 1948's free-market 19.975 it would show a false doubling. **Filled 2026-12-28** at the open market's rate (R-174), as were MNT 1929, X-ICP 1941 and 1945 and X-VNL 1975 and 1977: the user meant them to wait for better data.
 
 - **Question:** Annual rates are missing for Mongolia before 1955, China before 1950, Indonesia 1946–49, Cambodia
   before 1954 and 1975–79, Vietnam before 1983, Thailand 1942–47, Japan 1942–45, Afghanistan 1927–54, Nepal
@@ -7963,10 +7963,11 @@ P2 · Suited to: Claude Code · Origin: the audit of thin pages (2026-12-28)
 `X-BCF` 1915–18, `X-INO` 1951–59 and `X-INL` 1945–49; `HTG` 1903 came from R-136. The riyal of 1933 was
 corrected. A second pass filled `X-IRQ` before 1900, `X-INO` 1868–1903, `X-RSN` 1868–72, `X-REF`, `NPR` and most of
 `X-OTL` before 1873, many of them estimates at tier D. A third filled `X-INB` 1881–92 and 1908–17, `X-AFR` 1899–1918,
-`X-XTB` 1881–1905 and 1920–37, `X-XTS` 1920–37 and 1947, `X-VNO` 1956–57, `X-VNH` 1970–78 and `X-VNL` 1978. It took out `THB` 1946–47 and
-`MNT` 1929, filled against the user's decisions (R-013). **For the user:** the baht of 1946–47 at its open-market rate, and the Soviet rouble of
-1930–49 at its official one. Still open, with what was searched: `MNT` 1930–42, `X-LRL`, `X-HNP`,
-`X-INO` to 1867, `X-OTL` 1856–61 and `THB` 1942–45; `X-RUV` stays E. See
+`X-XTB` 1881–1905 and 1920–37, `X-XTS` 1920–37 and 1947, `X-VNO` 1956–57, `X-VNH` 1970–78 and `X-VNL` 1978. A fourth, after
+the user's rule of 2026-12-28 (below), filled `X-SUB` and `X-SUL` 1930–49, `X-CNU` 1942–46, `X-GRR` 1942–44, `THB` 1946–47, `MNT` 1929–42, and estimates
+for `X-LRL`, `X-INO`, `X-OTL`, `X-INB`, `X-ETS`, `X-XTS`, `X-XTB` and others. Still empty: `X-HNP` 1863–69, `THB` 1942–45 and the other wartime money nobody
+could change into dollars; `X-RUV` stays E. **The rule:** a year is left empty only until there are better data, or where practically no real conversions
+could be made at the stated rate ([sourcing guide](sourcing-guide.md#when-to-leave-a-year-empty)). See
 [m0-data-sources.md](m0-data-sources.md#exchange-rates-for-years-that-lacked-one-2026-12-28-r-174).
 
 - **Question:** which of these years can be given a rate? Each currency's missing years, from `history.json` against `catalog.json`:

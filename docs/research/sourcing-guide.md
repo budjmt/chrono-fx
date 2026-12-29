@@ -87,6 +87,13 @@ Common from the 1940s to the 1970s. The example is Indonesia, 1962–67
 6. **Say where the measure changes.** If the series has to switch from one rate to another, put the switch
    where the system changed, and write it in the note and the research notes.
 
+### When to leave a year empty
+
+The user's rule (2026-12-28): a year stays empty only until there are better data. An estimate or an official rate is
+used, at the tier it deserves (D or E), and the note says what it is and how far the market was from it. The exception is
+a rate at which practically nobody could convert, such as the yen's to the dollar in 1942–45. An older note that says a
+year was "left empty by decision" means it was waiting for better data, unless it gives this reason.
+
 ### Honest labelling
 
 Describe a source as what it is. When the auditor pointed out that the Penn World Table's Iraq

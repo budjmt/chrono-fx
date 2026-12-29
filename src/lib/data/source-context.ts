@@ -4117,6 +4117,24 @@ export const CONTEXT: Record<
 		context:
 			'How many koris went to 100 rupees, in a footnote of the official gazetteer, about 1879.'
 	},
+	'gosbank-usd': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The official rates of the Soviet State Bank, which the state fixed. Foreigners in the country had to use them; nobody could buy dollars freely at them, and the black market’s were far worse for the rouble.'
+	},
+	'frus-china-1944': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Dated open-market rates in American telegrams and memoranda, a few in each year. US offices sold dollars at them to pay their way. The yearly figures are drawn between the dates.'
+	},
+	'sakharet-1957': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A thesis that gives the open market’s yearly average for 1947 and its first and last rates, for a time when the official rate was under half as many baht to the dollar.'
+	},
 	'cutch-administration-1909': {
 		group: 'fx',
 		tier: 'D',

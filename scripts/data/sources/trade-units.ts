@@ -1048,6 +1048,22 @@ const SALT: Point[] = [
 		]
 	},
 	{
+		years: [1901, 1928],
+		value: Math.sqrt(5.5 * 6),
+		low: 5,
+		high: 6,
+		tier: 'D',
+		source: 'powell-cotton-1902',
+		how: 'An estimate, 5.7 bars to the thaler: the middle (geometric mean) of 5½ in 1900 and 6 in 1929. No rate was found between them, and prices differed from town to town.',
+		cites: [
+			read(
+				'Powell-Cotton, P. H. G. (1902). A Sporting Trip through Abyssinia. London: Rowland Ward, p. 301',
+				ia('sportingtripthro00powe'),
+				'so low has the state of trade fallen that only five to six salts go to a dollar'
+			)
+		]
+	},
+	{
 		years: [1900, 1900],
 		value: 5.5,
 		low: 5,

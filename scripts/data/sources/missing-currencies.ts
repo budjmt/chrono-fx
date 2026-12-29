@@ -577,6 +577,46 @@ const GARDNER = (page: number, quote: string) =>
 	);
 const LIBERIA: Point[] = [
 	{
+		years: [1863, 1874],
+		value: Math.sqrt(85_000 / 12_000 / PAR),
+		tier: 'D',
+		source: 'gardner-2014',
+		how: 'An estimate, 1.21 to the US gold dollar: the middle (geometric mean) of par to 1862 and 1.46 about 1876.',
+		cites: [GARDNER(4, 'The Liberian dollar was initially issued at par with the American dollar')]
+	},
+	{
+		years: [1880, 1892],
+		value: 2,
+		tier: 'E',
+		source: 'gardner-2014',
+		how: 'An estimate: the middle (geometric mean) of par in 1879 and four to the gold dollar in 1893. The paper may have been anywhere between.',
+		cites: [GARDNER(14, 'the value of the paper currency fell 75 per cent below par')]
+	},
+	{
+		years: [1894, 1902],
+		value: Math.sqrt(8),
+		tier: 'D',
+		source: 'gardner-2014',
+		how: 'An estimate, 2.83 to the gold dollar: the middle (geometric mean) of four in 1893 and two in 1903.',
+		cites: [GARDNER(14, 'the value of the paper currency fell 75 per cent below par')]
+	},
+	{
+		years: [1904, 1904],
+		value: Math.sqrt(2 / 0.55),
+		tier: 'D',
+		source: 'gardner-2014',
+		how: 'An estimate, 1.91 to the gold dollar: the middle (geometric mean) of two in 1903 and 1.82 in 1905.',
+		cites: [GARDNER(14, 'the value of the paper currency fell 75 per cent below par')]
+	},
+	{
+		years: [1907, 1907],
+		value: 1 / 0.55,
+		tier: 'D',
+		source: 'gardner-2014',
+		how: 'The rate of 1905–06, 1.82 to the gold dollar, carried to the paper’s last year.',
+		cites: [GARDNER(14, 'the value of the paper currency fell 75 per cent below par')]
+	},
+	{
 		years: [1847, 1862],
 		value: 1,
 		tier: 'C',
@@ -1370,6 +1410,38 @@ const KORI: Point[] = [
 				'Gazetteer of the Bombay Presidency, vol. V: Cutch, Pálanpur, and Mahi Kántha (1880). Bombay: Government Central Press, p. 111, note 1',
 				ia('in.ernet.dli.2015.546999'),
 				'379 koris are equal to 100 Imperial rupees.'
+			)
+		]
+	},
+	{
+		years: [1893, 1901],
+		value: Math.sqrt(3.79 * 5.505),
+		low: 3.79,
+		high: 5.505,
+		tier: 'D',
+		source: 'cutch-administration-1903',
+		how: 'An estimate, 4.57 to the rupee: the middle (geometric mean) of 3.79 to 1892 and 5.51 in 1902. India stopped coining silver freely in 1893, and the kori fell with silver.',
+		cites: [
+			read(
+				'Report on the Administration of the Cutch State for 1902–1903. Bhuj: Cutch Darbari Press',
+				ia('india.history.resource.108970'),
+				'The Exchange or Hoondi rates fluctuated between Koris 525 to Koris 576 per Rs 100.'
+			)
+		]
+	},
+	{
+		years: [1918, 1948],
+		value: Math.sqrt(2.4975 * 3.79),
+		low: 2.4975,
+		high: 3.79,
+		tier: 'E',
+		source: 'cutch-administration-1909',
+		how: 'An estimate, 3.08 to the rupee: the middle (geometric mean) of 2.50 in 1917–18, the last rate found, and the 3.79 at which the state reckoned. Collectors’ sites give 3½ at the end, without a source.',
+		cites: [
+			read(
+				'Report on the Administration of the Cutch State for 1917–18, p. 12. Bhuj: Cutch Darbari Press',
+				ia('india.history.resource.108972'),
+				'The exchange rates for Hundis fluctuated between 234½ and 265 Koris per 100 Rupees'
 			)
 		]
 	},

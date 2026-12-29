@@ -7,10 +7,13 @@
  * ratios (R174_PEGS), Hyderabad's rupee 1868–1903, Serbia's dinar 1868–72 and Nepal's rupee.
  *
  * A third: the Afghan rupee 1899–1916, Tibet's tangka 1881–1937 and srang 1909–37 and 1947, and North
- * Vietnam's đồng 1956–57 and 1970–78. The baht of 1946–47 and the tögrög of 1929 are left out by the user's
- * decisions of 2026-12-10 and 2026-12-17 (R-013).
+ * Vietnam's đồng 1956–57 and 1970–78.
+ *
+ * A fourth, after the user's rule of 2026-12-28 (a year is empty only until there are better data, or where
+ * practically nobody could convert at the rate): the Soviet rouble 1930–49, China's yuan 1942–46, the
+ * drachma 1942–44, the baht 1946–47, the tögrög 1929–42, and estimates between known years.
  */
-import { book, citeText, read, wiki, type Citation } from '../cite.js';
+import { book, citeText, doc, read, wiki, type Citation } from '../cite.js';
 import type { CurrencyId, Tier } from '../../../src/lib/domain/types.js';
 
 interface CrossRate {
@@ -616,6 +619,8 @@ const BETWEEN: [id: CurrencyId, unit: string, from: number, to: number, a: numbe
 	['X-OTL', 'lira', 1845, 1848, 1.0903, 1.12],
 	['X-OTL', 'lira', 1851, 1852, 1.1075, 1.175],
 	['X-OTL', 'lira', 1854, 1854, 1.175, 1.155],
+	// Coin. The paper kaime fell to 400 piastres to the gold lira in 1861 (Pamuk 2000, p. 211).
+	['X-OTL', 'lira', 1856, 1861, 1.155, 1.249],
 	['X-OTL', 'lira', 1865, 1867, 1.285, 1.0879],
 	['X-OTL', 'lira', 1872, 1872, 1.0981, 1.1037]
 ];
@@ -631,6 +636,245 @@ const ESTIMATES: CrossRate[] = BETWEEN.flatMap(([id, unit, from, to, a, b]) =>
 		note: `An estimate: no rate was found for ${from === to ? 'this year' : `${from}–${to}`}, so it is taken at the middle of Clio Infra’s nearest rates, ${digits(a)} ${unit} to the pound in ${from - 1} and ${digits(b)} in ${to + 1}: ${digits(Math.sqrt(a * b))} (derived), and the pound’s rate to the dollar.`
 	}))
 );
+
+// ── The Soviet rouble: the State Bank's rates ─────────────────────────────────
+const GOSBANK = read(
+	'Bank of Russia, file of the State Bank of the USSR’s rates for foreign currencies: the US dollar (USD.xls)',
+	'https://web.archive.org/web/20130203063808/http://www.cbr.ru/currency_base/OldDataFiles/USD.xls',
+	['1.9434', '5.0617', '5.30']
+);
+const ARNOLD_ROUBLE = read(
+	'Arnold, A. Z. (1937). Banks, Credit, and Money in Soviet Russia. New York: Columbia University Press, p. 447',
+	'https://archive.org/details/in.ernet.dli.2015.190041',
+	'at the high exchange rates fixed by the government'
+);
+/** Roubles to the dollar in force on the first of each month; 1936 from April, when the rouble was cut to three francs. */
+const ROUBLE: Record<number, number[]> = {
+	1930: [1.9434],
+	1931: [1.9434],
+	1932: [1.9434],
+	1933: [
+		1.9434, 1.9434, 1.9434, 1.9434, 1.7474, 1.6325, 1.538, 1.4505, 1.366, 1.27, 1.2906, 1.2411
+	],
+	1934: [
+		1.2434, 1.2167, 1.1592, 1.1575, 1.1455, 1.1564, 1.1537, 1.1552, 1.1375, 1.1459, 1.1554, 1.1548
+	],
+	1935: [
+		1.1509, 1.1611, 1.1468, 1.156, 1.1518, 1.1566, 1.147, 1.1488, 1.1527, 1.1554, 1.1552, 1.1558
+	],
+	1936: [5.0617, 5.06, 5.06, 5.03, 5.04, 5.06, 5.06, 5.061, 5.051],
+	1937: [5.04, 5.05, 5.062, 5.119, 5.273, 5.277, 5.278, 5.3, 5.3, 5.3, 5.3, 5.3]
+};
+const roubleHow = (year: number) =>
+	year === 1936
+		? 'The mean of nine months from 1 April 1936, when the rouble was cut to a quarter. It was 1.15 to the dollar until then.'
+		: year > 1937
+			? 'It was 5.30 from July 1937 until March 1950.'
+			: year < 1933
+				? 'It was the same in every month.'
+				: 'The mean of twelve months.';
+const SOVIET: CrossRate[] = Array.from({ length: 20 }, (_, i) => 1930 + i).map((year) => ({
+	id: year < 1947 ? 'X-SUB' : 'X-SUL',
+	to: 'USD',
+	year,
+	ratio: ROUBLE[year] ? mean(ROUBLE[year]) : 5.3,
+	tier: 'D' as const,
+	source: 'gosbank-usd',
+	note: `The State Bank’s official rate. ${roubleHow(year)} Foreigners in the country had to change their money at it, but on the black market a dollar bought far more roubles. ${cited(GOSBANK, ARNOLD_ROUBLE)}`
+}));
+
+// ── China's yuan on the open market in Chungking ──────────────────────────────
+const CHUNGKING = read(
+	'Foreign Relations of the United States, 1944, vol. VI, China, document 683, memorandum by the Secretary of the Treasury to President Roosevelt',
+	'https://history.state.gov/historicaldocuments/frus1944v06/d683',
+	['36 yuan for $1', '45 yuan for $1', '80 yuan for $1', '85 yuan for $1', '175 yuan for $1']
+);
+const CHUNGKING_1944 = read(
+	'Xu Huiwei (徐惠伟), 抗战时期国民政府金融财政政策述析, p. 2 of the article',
+	'https://qks.sufe.edu.cn/J/PDFFull/A160824008680.pdf',
+	'在黑市其兑换率'
+);
+const CHUNGKING_1945 = read(
+	'Foreign Relations of the United States, 1945, vol. VII, China, document 561, Chungking, 19 December 1945',
+	'https://history.state.gov/historicaldocuments/frus1945v07/d561',
+	[
+		'finance their expenditures in China by the sale of U. S. currency on the open market without opposition from the Chinese authorities',
+		'as high as CN dollars 3,000 in July and as low as 800 in September',
+		'It is now around 1350 in Chungking'
+	]
+);
+const SHANGHAI_1946 = read(
+	'Foreign Relations of the United States, 1946, vol. X, China, document 686',
+	'https://history.state.gov/historicaldocuments/frus1946v10/d686',
+	'has been set at CN dollars 2020 to US dollar 1 since March 5'
+);
+const SHANGHAI_AUGUST = read(
+	'Foreign Relations of the United States, 1946, vol. X, China, document 722, footnote 44',
+	'https://history.state.gov/historicaldocuments/frus1946v10/d722',
+	'Exchange rate was established at 3350 CN to one U. S. dollar'
+);
+const CHUNGKING_JULY = read(
+	'Foreign Relations of the United States, 1944, vol. VI, China, document 689',
+	'https://history.state.gov/historicaldocuments/frus1944v06/d689',
+	'at rates from $180 to $200 Chinese currency equal to U. S. $1.00'
+);
+/** The year's average along straight lines between dated rates, [month from the start of the year, yuan to the dollar]. */
+const along = (dated: [month: number, rate: number][]) =>
+	dated
+		.slice(1)
+		.reduce((sum, [m, r], i) => sum + ((m - dated[i]![0]) * (r + dated[i]![1])) / 2, 0) / 12;
+const YUAN_NOTE = 'The official rate was 20.';
+const YUAN: CrossRate[] = [
+	...(
+		[
+			[
+				1942,
+				along([
+					[0, 18.8324],
+					[8, 36],
+					[12, 45]
+				]),
+				`About 32 on the open market: from 18.8, the average of 1941, to 36 in August and 45 in December (derived). ${YUAN_NOTE} ${cited(CHUNGKING)}`,
+				'D'
+			],
+			[
+				1943,
+				along([
+					[0, 45],
+					[8, 80],
+					[12, 85]
+				]),
+				`About 69 on the open market in Chungking: from 45 the December before to 80 in August and 85 in December (derived). ${YUAN_NOTE} ${cited(CHUNGKING)}`,
+				'D'
+			],
+			[
+				1944,
+				along([
+					[0, 85],
+					[2, 175],
+					[3, 250],
+					[4, 200],
+					[5, 175],
+					[7, 190],
+					[12, 542.2]
+				]),
+				`About 257 on the open market in Chungking: 175 to 250 from February to July, and 542 at the end of the year (derived). ${YUAN_NOTE} ${cited(CHUNGKING, CHUNGKING_JULY, CHUNGKING_1944)}`,
+				'D'
+			],
+			[
+				1945,
+				1350,
+				`The open market’s rate in Chungking in December. It had been 542 a year before, 3,000 in July and 800 in September, so any one day may be far from it. US offices in China paid their way by selling dollars at this market’s rates. ${cited(CHUNGKING_1945)}`,
+				'D'
+			],
+			[
+				1946,
+				(2020 * 167 + 3350 * 135) / 302,
+				`The Central Bank’s rate when the exchange market was reopened: 2,020 from 5 March and 3,350 from 19 August, weighted by days (derived). ${cited(SHANGHAI_1946, SHANGHAI_AUGUST)}`,
+				'C'
+			]
+		] as const
+	).map(([year, ratio, note, tier]) => ({
+		id: 'X-CNU',
+		to: 'USD',
+		year,
+		ratio,
+		tier,
+		source: 'frus-china-1944',
+		note
+	})),
+	{
+		id: 'X-CNU',
+		to: 'USD',
+		year: 1948,
+		ratio: Math.exp(
+			mean(
+				[178_900, 213_250, 411_154, 661_154, 1_166_923, 2_290_000, 6_430_000, 10_700_000].map(
+					Math.log
+				)
+			)
+		),
+		tier: 'E',
+		source: 'shanghai-prices-1958',
+		note: `The geometric mean of Shanghai’s market rates, January to August (derived): from 178,900 to 10.7 million, so it is right for no month but April or May. The gold yuan replaced this money on 19 August. The monthly rates are in 上海解放前后物价资料汇编 (1958), p. 117.`
+	}
+];
+
+// ── Greece under occupation: drachmas to the gold sovereign in Athens ─────────
+const SOVEREIGNS = read(
+	'South-Eastern European monetary and economic statistics from the nineteenth century to World War II (2014), Greece, tables GR7_A and GR7_M, series GR7C, and p. 140',
+	'https://bankofalbania.org/Publications/SEEMHN/SEEMHN_Data_Volume',
+	['Drachma/British gold sovereign (value)', '130870', '486053.3']
+);
+/** Fine gold in a sovereign, in troy ounces. */
+const SOVEREIGN_GOLD = 7.322381 / 31.1034768;
+const DRACHMA: CrossRate[] = (
+	[
+		[
+			1942,
+			130_870,
+			'D',
+			'The mean of the twelve month-ends: 21,500 drachmas in January, 353,000 in October.'
+		],
+		[
+			1943,
+			486_053.3,
+			'D',
+			'The mean of the twelve month-ends: 144,000 drachmas in January, 1.56 million in December.'
+		],
+		[
+			1944,
+			Math.exp(
+				mean(
+					[
+						3_112_000, 5_520_000, 14_720_000, 35_700_000, 102_964_000, 126_260_870, 364_230_769,
+						2_390_846_153, 18_528_000_000, 2_583_111_000_000
+					].map(Math.log)
+				)
+			),
+			'E',
+			'The geometric mean of the month-ends, January to October (derived): from 3 million drachmas to 2.6 trillion, so it is right for no month but June or July.'
+		]
+	] as const
+).map(([year, perSovereign, tier, how]) => ({
+	id: 'X-GRR',
+	to: 'XAU',
+	year,
+	ratio: perSovereign / SOVEREIGN_GOLD,
+	tier,
+	source: 'seemhn',
+	note: `By the price of a gold sovereign on the Athens market, at its 7.32 g of gold and the US price of gold (derived). ${how} The drachma was collapsing under the occupation. ${cited(SOVEREIGNS)}`
+}));
+
+// ── Thailand after the war ────────────────────────────────────────────────────
+const BAHT_1947 = read(
+	'Sakharet, C. (1957). Thailand’s Balance of Payments and its Effect on the External Value of her Money. University of Ottawa, thesis, p. 77',
+	'https://ruor.uottawa.ca/bitstreams/c8c5e780-acb9-4a8e-8d32-a3d96d1bd1c4/download',
+	[
+		'dropped from 27 bahts to one dollar at the beginning of 1947 to 19 bahts at the end of the year',
+		'was from 24 bahts in 1947 to 22.23 bahts in 1950'
+	]
+);
+const BAHT: CrossRate[] = [
+	{
+		id: 'THB',
+		to: 'USD',
+		year: 1946,
+		ratio: 27,
+		tier: 'D',
+		source: 'sakharet-1957',
+		note: `The black market’s 27 at the start of 1947, carried back to 1946. The official rate from May 1946 was about 10. ${citeText(BAHT_1947)}`
+	},
+	{
+		id: 'THB',
+		to: 'USD',
+		year: 1947,
+		ratio: 24,
+		tier: 'C',
+		source: 'sakharet-1957',
+		note: `The open market’s average; it fell from 27 to 19 in the year. The official rate was 9.95. ${citeText(BAHT_1947)}`
+	}
+];
 
 // ── Fixed ratios ──────────────────────────────────────────────────────────────
 interface Peg {
@@ -890,6 +1134,10 @@ const BERTSCH = read(
 	'https://d1i1jdw69xsqx0.cloudfront.net/digitalhimalaya/collections/journals/bot/pdf/bot_1996_03_01.pdf',
 	'(in 1947) 50 Srang were worth 3.33 Mexican silver dollars in Sakya'
 );
+const BERTSCH_1959 = read(BERTSCH.citation, BERTSCH.url!, [
+	'the value of the Rupee in paper Srang was 26.1',
+	'(in 1947) 50 Srang were worth 3.33 Mexican silver dollars in Sakya'
+]);
 /** Fine silver in a Mexican dollar, in troy ounces. */
 const MEXICAN_DOLLAR = 24.44 / 31.1034768;
 
@@ -969,7 +1217,160 @@ const VIETNAM: Peg[] = [
 	}
 ];
 
+/** Srang to the Indian rupee between 3.75 in 1937, 8.04 in 1947 and 26.1 in 1959: the same rate of fall each year. */
+const SRANG: Peg[] = [
+	...Array.from(
+		{ length: 9 },
+		(_, i) => [1938 + i, 3.75 * (8.04 / 3.75) ** ((i + 1) / 10)] as const
+	),
+	...Array.from(
+		{ length: 11 },
+		(_, i) => [1948 + i, 8.04 * (26.1 / 8.04) ** ((i + 1) / 12)] as const
+	)
+].flatMap(([year, ratio]): Peg[] => {
+	const how = `An estimate: no dated rate was found, so the srang is taken to fall evenly between 3.75 to the Indian rupee in 1937, 8.04 in 1947 and 26.1 in 1959: ${fig(ratio)} (derived).`;
+	const srang: Peg = {
+		id: 'X-XTS',
+		to: 'INR',
+		ratio,
+		years: [year, year],
+		tier: 'D',
+		note: how,
+		cite: BERTSCH_1959
+	};
+	return year > 1941
+		? [srang]
+		: [
+				srang,
+				{
+					...srang,
+					id: 'X-XTB',
+					ratio: (ratio * 20) / 3,
+					note: `${how} At 6⅔ tangkas to the srang, ${fig((ratio * 20) / 3)} tangkas.`
+				}
+			];
+});
+const LIGANDA_MN = doc('liganda-mn', 'Soviet Ruble (1924) at 1 : 1');
+const FOURTH: Peg[] = [
+	{
+		id: 'MNT',
+		to: 'X-SUB',
+		ratio: 1,
+		years: [1929, 1929],
+		tier: 'D',
+		note: 'Fixed at par with the Soviet rouble, at its official rate. The tögrög’s own gold value, 51.8 US cents in August 1928, gives the same within 1%, and a CIA paper’s 0.96 rouble 4% less.',
+		cite: LIGANDA_MN
+	},
+	{
+		id: 'MNT',
+		to: 'X-SUB',
+		ratio: 1,
+		years: [1930, 1942],
+		tier: 'E',
+		note: 'Fixed at par with the Soviet rouble by one list, at the rouble’s official rate. The Bank of Mongolia’s history says the tögrög lost value in 1930–33, without a figure, and from 1943 the CIA has 1.31 roubles to one.',
+		cite: LIGANDA_MN
+	},
+	{
+		id: 'X-INO',
+		to: 'INR',
+		ratio: ASSAY,
+		years: [1854, 1867],
+		tier: 'D',
+		note: 'No rate was found before 1868. The official one of that year, by assay, 116 rupees 14 annas 6 pies of Hyderabad for 100 Indian, is carried back, as both were silver coins.',
+		cite: HYDERABAD_LAW
+	},
+	{
+		id: 'X-VNO',
+		to: 'USD',
+		ratio: Math.sqrt(30 * 35 * 2940),
+		years: [1955, 1955],
+		tier: 'D',
+		note: 'An estimate, the middle (geometric mean) of about 1,050 in 1954, by the piastre, and the 2,940 that followed from the rate agreed with China on 25 November 1955.',
+		cite: DONG_1956
+	},
+	{
+		id: 'X-VNL',
+		to: 'USD',
+		ratio: 1.51,
+		years: [1975, 1975],
+		tier: 'D',
+		note: 'The official rate from 22 September 1975, the day this đồng came in.',
+		cite: doc('liganda-south-vietnam', 'US Dollar at 1 : 1.51')
+	},
+	{
+		id: 'X-VNL',
+		to: 'USD',
+		ratio: 2.131 / 1.16752237,
+		years: [1977, 1977],
+		tier: 'D',
+		note: 'The official rate, 2.131 to the IMF’s special drawing right, at the year’s 1.168 dollars to it (derived). By the North’s đồng, 2.54 to the dollar and 0.8 of these to one, it would be 2.03.',
+		cite: doc('liganda-south-vietnam', 'SDR at 1 : 2.131')
+	},
+	{
+		id: 'X-CNM',
+		to: 'JPY',
+		ratio: 1,
+		years: [1935, 1935],
+		tier: 'D',
+		note: 'At par with the Japanese yen from September 1935. For the months before, off silver since October 1934, no rate was found.',
+		cite: book('lon-yearbook-1941-42', 186, 'Manchuria yuan = Yen 1')
+	},
+	{
+		id: 'X-CNJ',
+		to: 'JPY',
+		ratio: 1,
+		years: [1937, 1937],
+		tier: 'D',
+		note: 'First issued in December 1937. The par with the Japanese yen, fixed in October 1938, is carried back to it.',
+		cite: book('lon-yearbook-1942-44', 202, 'Meng Chiang Yuan')
+	},
+	{
+		id: 'X-ICP',
+		to: 'X-FRR',
+		ratio: 0.1,
+		years: [1941, 1941],
+		tier: 'D',
+		note: 'At the peg of 10 French francs, the franc being at Vichy’s official rate. From the Japanese occupation it was reckoned in yen, which had no rate to the dollar.',
+		cite: wiki('French Indochinese piastre', [
+			'when the piastre was pegged to the franc at a rate of 1 piastre = 10 francs',
+			"in December 1945, to avoid the French franc's devaluation, the peg was changed to 1 piastre = 17 francs"
+		])
+	},
+	{
+		id: 'X-ICP',
+		to: 'X-FRR',
+		ratio: 0.1,
+		years: [1945, 1945],
+		tier: 'D',
+		note: 'At the peg of 10 French francs, restored after the war and raised to 17 in the last days of December. Before the autumn the colony was cut off.',
+		cite: wiki('French Indochinese piastre', [
+			'when the piastre was pegged to the franc at a rate of 1 piastre = 10 francs',
+			"in December 1945, to avoid the French franc's devaluation, the peg was changed to 1 piastre = 17 francs"
+		])
+	},
+	{
+		id: 'HKD',
+		to: 'GBP',
+		ratio: 16,
+		years: [1945, 1945],
+		tier: 'C',
+		note: 'The fixed rate of 16 to the pound sterling, restored with British rule in September 1945. Until then the Japanese army’s yen was the everyday money.',
+		cite: wiki('Hong Kong dollar', 'with the pre-war rate of HK$16 = £1 being restored.')
+	},
+	{
+		id: 'PHP',
+		to: 'USD',
+		ratio: 2,
+		years: [1945, 1945],
+		tier: 'C',
+		note: 'The fixed rate of two to the US dollar, in force before the occupation and until independence in 1946. The Japanese occupation’s pesos were a separate money.',
+		cite: wiki('Philippine peso', 'to the U.S. dollar was maintained until independence in 1946.')
+	}
+];
+
 export const R174_PEGS: Peg[] = [
+	...SRANG,
+	...FOURTH,
 	...AFGHAN,
 	...TIBET,
 	...VIETNAM,
@@ -1074,6 +1475,10 @@ export const R174_CROSS: CrossRate[] = [
 	...OTTOMAN,
 	...PERSIA_OLD,
 	...ESTIMATES,
+	...SOVIET,
+	...YUAN,
+	...DRACHMA,
+	...BAHT,
 	{
 		id: 'X-XTS',
 		to: 'XAG',
@@ -1126,5 +1531,19 @@ export const R174_CITES: { label: string; cite: Citation }[] = [
 	{ label: 'X-IRQ 1886–93', cite: PERSIA_TABLE },
 	{ label: 'X-IRQ 1895–96', cite: KERMAN_1895 },
 	{ label: 'X-IRQ 1895', cite: ISFAHAN_1895 },
-	{ label: 'X-XTS 1947', cite: BERTSCH }
+	{ label: 'X-XTS 1947', cite: BERTSCH },
+	...[GOSBANK, ARNOLD_ROUBLE].map((cite) => ({ label: 'X-SUB and X-SUL 1930–49', cite })),
+	...[
+		CHUNGKING,
+		CHUNGKING_JULY,
+		CHUNGKING_1944,
+		CHUNGKING_1945,
+		SHANGHAI_1946,
+		SHANGHAI_AUGUST
+	].map((cite) => ({
+		label: 'X-CNU 1942–46',
+		cite
+	})),
+	{ label: 'X-GRR 1942–44', cite: SOVEREIGNS },
+	{ label: 'THB 1946–47', cite: BAHT_1947 }
 ];
