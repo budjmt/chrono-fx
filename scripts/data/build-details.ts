@@ -61,9 +61,10 @@ export const LEFT_OUT: Record<string, string> = {
 };
 
 /**
- * What the API's plain text garbles, put right as the article's page has it: superscripts, set
- * fractions, and places where an image or template left only its commas. The Portuguese escudo's
+ * What the API's plain text garbles, put right as the article's page has it (superscripts, set
+ * fractions, and places where an image or template left only its commas). The Portuguese escudo's
  * paragraph on writing amounts loses every "$" ("2500 means 25.00 escudos") and is left out.
+ * Also statements other sources show to be wrong, marked […].
  */
 const GARBLED: Record<string, [garbled: string | RegExp, right: string][]> = {
 	'Portuguese escudo': [[/^Amounts in escudos were written as .*$/m, '']],
@@ -71,14 +72,32 @@ const GARBLED: Record<string, [garbled: string | RegExp, right: string][]> = {
 		['= 11⁄2 shillings', '= 1½ shillings'],
 		['about 111⁄12 shillings', 'about 1 11⁄12 shillings']
 	],
+	// Wrong by other sources (docs/research/m0-data-sources.md, 2026-12-28), so left out: the phoenix
+	// was a sixth of the Spanish dollar; the sum of 1994 was 1,000 sum-coupons; Germany took Albania's
+	// gold, from Rome in 1943.
+	'Phoenix (currency)': [[' at a rate of 6 phoenixes = 1 kuruş.', ' […].']],
+	'Uzbekistani sum': [
+		[' The Government replaced the Soviet Ruble with the Sum at par on 16 July 1994.', ' […]']
+	],
+	'Albanian lek': [
+		[
+			/ Following the Italian invasion of Albania, the entire gold reserves.*?devaluation of the leke\./,
+			' […]'
+		]
+	],
 	'Hungarian pengő': [['2×1021', '2×10²¹']],
 	'United Arab Emirates dirham': [
 		['code: AED; ;)', 'code: AED)'],
 		['currency symbol, , derived', 'currency symbol, derived']
 	]
 };
+/** Ten colonies' articles have 1,000 to 1; the Funding Act of 1790 took the bills at 100 to 1. */
+const CONTINENTAL =
+	/ The continental currency was replaced by the (?:U\.S\.|United States) dollar at (?:the|a) rate of 1,?000 continental dollars = 1 U\.S\. dollar(?: in 1793)?\./gi;
 export const ungarbled = (title: string, text: string): string =>
-	(GARBLED[title] ?? []).reduce((t, [from, to]) => t.replace(from, to), text);
+	(GARBLED[title] ?? [])
+		.reduce((t, [from, to]) => t.replace(from, to), text)
+		.replace(CONTINENTAL, ' […]');
 
 /** The sections of an article's full text: heading and body, after the lead. */
 export function sections(text: string): { heading: string; body: string }[] {

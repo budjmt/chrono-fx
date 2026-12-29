@@ -5855,9 +5855,18 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: '“It was subdivided into 100 centavos and when it was introduced, it was worth 8 reales”: the Central American peso of 8 reales. That money had long been mixed with foreign coin, so each converts by its own value, not through this link.'
 	}),
-	link('X-OTK', 'X-GRP', '1828', 1 / 6, 'C', {
-		...WIKI('Phoenix (currency)', '2026-12-15'),
-		note: '“The phoenix replaced the Ottoman kuruş (called grosi γρόσι, plural γρόσια grosia by the Greeks) at a rate of 6 phoenixes = 1 kuruş”, so a sixth of a kuruş to the phoenix (derived). Few were minted, and most trade went on in foreign coin.'
+	link('X-OTK', 'X-GRP', '1828', 12.2892 / 6, 'C', {
+		...OFFICIAL(
+			'X-OTK → X-GRP',
+			read(
+				'Athens Voice, “Φοίνικας: Η ιστορία του πρώτου νομίσματος του ελληνικού κράτους” (in Greek)',
+				'https://www.athensvoice.gr/greece/703404_foinikas-i-istoria-toy-protoy-nomismatos-toy-ellinikoy-kratoys',
+				'Ο φοίνικας ισοδυναμούσε με το 1/6 του ισπανικού δίστηλου'
+			),
+			undefined,
+			'2026-12-28'
+		),
+		note: 'Derived: the phoenix was set at a sixth of the Spanish dollar, and a dollar was about 12.29 kuruş in 1828 (this app’s rate for that year), so about 2 kuruş to the phoenix. Wikipedia gives “6 phoenixes = 1 kuruş”, but the coin’s 3.75 g of fine silver was about a sixth of a dollar’s. Few were minted, and most trade went on in foreign coin.'
 	}),
 	link('PES', 'X-PEB', '1875-08-01', 1, 'B', {
 		...OFFICIALS('PES → X-PEB', dargent2021(159, 'un decreto del 1 de agosto de 1875')),

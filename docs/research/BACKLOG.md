@@ -3261,7 +3261,7 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   Honduras, El Salvador and Ecuador and to the Straits dollar (C).
   Then three new predecessors with no values: the silver escudo of Spain (`X-ESE`, 1864–1868, to the peseta at 2½
   pesetas, which now starts in 1868, not CLDR's 1800), the Nicaraguan peso (`X-NIP`, 1878–1911, to the córdoba at 12½)
-  and the Greek phoenix (`X-GRP`, 1828–1831, from the Ottoman kuruş at 6 to the kuruş, to the drachma at par); and
+  and the Greek phoenix (`X-GRP`, 1828–1831, from the Ottoman kuruş at 6 to the kuruş, corrected on 2026-12-28 to about 2 kuruş each; to the drachma at par); and
   sterling to the Newfoundland dollar at 50 pence (display only).
   Then the West African CFA franc to Guinea's franc on 1 March 1960 at par (B, French Wikipedia, “Franc guinéen”).
   Still open, no changeover rate found: the Estonian mark (Estonian Wikipedia gives only the Tallinn banks' later buying

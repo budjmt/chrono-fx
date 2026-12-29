@@ -230,6 +230,11 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 
 	// ── Terms that restrict reuse: single facts are cited, nothing is copied ──
 	{
+		licence: '© Athens Voice, for personal use only; facts cited, with short quotes',
+		read: 'athensvoice.gr/oroi-hrisis, 2026-12-28: no copying or republishing but for personal use',
+		ids: ['lineage-703404_foinikas-i-istoria-toy-protoy-nomismatos-toy-ellinikoy-kratoys']
+	},
+	{
 		licence: '© SIX, reproduction and reuse not allowed; facts cited',
 		read: 'six-group.com, Terms of Use: “presentations, brochures, flyers, graphics, texts, designs, charts, etc., may not be reproduced or reused in any way or used for commercial purposes”',
 		ids: ['iso4217']

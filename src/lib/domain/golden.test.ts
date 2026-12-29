@@ -865,6 +865,10 @@ describe('golden: historical exchange rates', () => {
 		near(amount(run(1, 'X-LVU', 1919, 'X-DEP', 1919)), 2, 1e-4);
 		near(amount(run(1, 'X-GRP', 1830, 'X-FRR', 1830)), 0.9, 1e-4);
 		expect(run(1, 'X-GRP', 1830, 'X-FRR', 1830)).toMatchObject({ tier: 'D' });
+		// A sixth of the Spanish dollar, not of the kuruş: about 2 kuruş at the changeover.
+		const kurus = history.lineage.find((l) => l.from === 'X-OTK' && l.to === 'X-GRP');
+		expect(kurus).toMatchObject({ tier: 'C' });
+		near(kurus!.ratio, 12.2892 / 6, 1e-6);
 	});
 
 	it('Colombia’s peso of 8 reales, 1819–1846, at the silver of the small coin in use (R-136)', () => {

@@ -121,6 +121,19 @@ const leeward = (sterling: string): Excerpt[] => [
 	),
 	en(CHALMERS(78, ['The next step was to assimilate the money of account to sterling', sterling]))
 ];
+/** The end of the Continental bills, on the pages of the colonies that issued them. */
+const FUNDING_ACT = en(
+	read(
+		'An Act making provision for the [payment of the] Debt of the United States, 4 August 1790, ch. 34, § 3, 1 Stat. 138, 140',
+		'https://www.govinfo.gov/content/pkg/STATUTE-1/pdf/STATUTE-1-Pg138.pdf',
+		[
+			'a loan to the full amount of the said domestic debt be, and the same is hereby proposed',
+			'the sums which shall be subscribed thereto, be payable in certificates issued for the said debt',
+			'And in the bills of credit issued by the authority of the United States in Congress assembled, at the rate of one hundred dollars in the said bills, for one dollar in specie.'
+		]
+	)
+);
+
 /** A passage's language, by its script where that tells: one page may quote Russian and English. */
 export const olderLanguage = (id: string, cite: Citation): string | undefined => {
 	if (cite.article) return undefined;
@@ -2742,7 +2755,14 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Albanian lek',
-					"From 1926 to 1939, the Albanian leke adhered to the gold standard de jure, with leke banknotes being convertible to gold. The leke's conversion to gold was guaranteed and the issue of gold francs was limited to three million units. Due to the gold standard, until 1939, the leke did not undergo significant inflation, and the amount of currency in circulation remained relatively constant. Following the Italian invasion of Albania, the entire gold reserves of Albania, totaling 300,000 gold francs, were confiscated and sent to the Reichsbank in Berlin."
+					"From 1926 to 1939, the Albanian leke adhered to the gold standard de jure, with leke banknotes being convertible to gold. The leke's conversion to gold was guaranteed and the issue of gold francs was limited to three million units. Due to the gold standard, until 1939, the leke did not undergo significant inflation, and the amount of currency in circulation remained relatively constant."
+				)
+			),
+			en(
+				read(
+					'International Court of Justice, Monetary Gold Removed from Rome in 1943 (Italy v. France, United Kingdom and United States), overview of the case',
+					'https://www.icj-cij.org/case/19',
+					'A certain quantity of monetary gold was removed by the Germans from Rome in 1943. It was later recovered in Germany and found to belong to Albania.'
 				)
 			)
 		]
@@ -5601,10 +5621,10 @@ export const HISTORIES: History[] = [
 		id: 'X-LVT',
 		excerpts: [
 			en(
-				wiki(
-					'Latvian lats',
-					'The first lats (symbol: ℒ︁𝓈) was first introduced on 3 August 1922, replacing the first Latvian ruble at a rate of ℒ︁𝓈 1 = Rbls 50. The lats was pegged against the gold standard from its introduction until 28 September 1936, when it was pegged against the British pound sterling  at a rate of 1 £ = 25,22 ℒ︁𝓈. However, as the pound still retained the standard, a link of sorts existed until 1940. As  Formally, the peg against the pound was in effect until 26 September 1939, when it was abolished to the decline of the pound due to the Second World War and the lats became a floating currency, regulated only if the exchange rate against the US dollar or the Swedish krona fluctuated for more than 5%.'
-				)
+				wiki('Latvian lats', [
+					'The first lats (symbol: ℒ︁𝓈) was first introduced on 3 August 1922, replacing the first Latvian ruble at a rate of ℒ︁𝓈 1 = Rbls 50. The lats was pegged against the gold standard from its introduction until 28 September 1936, when it was pegged against the British pound sterling  at a rate of 1 £ = 25,22 ℒ︁𝓈. However, as the pound still retained the standard, a link of sorts existed until 1940.',
+					'the peg against the pound was in effect until 26 September 1939, when it was abolished to the decline of the pound due to the Second World War and the lats became a floating currency, regulated only if the exchange rate against the US dollar or the Swedish krona fluctuated for more than 5%.'
+				])
 			)
 		]
 	},
@@ -7516,10 +7536,10 @@ export const HISTORIES: History[] = [
 		id: 'SBD',
 		excerpts: [
 			en(
-				doc(
-					'enwiki-solomon-islands-dollar',
-					'The Solomon Islands dollar was introduced in 1977, replacing the Australian dollar at par, following independence. Until 1979, the two dollars remained equal, then for five months the SI$ was pegged at SI$1 = A$1.05 (apparently revalued to reduce imported inflation), and later floated. Economic stagnation ensued, so over the next 28 years, and especially during the civil war of 2000–2003, inflationary pressure reduced the Solomon Islands dollar to be worth 15 Australian cents.'
-				)
+				doc('enwiki-solomon-islands-dollar', [
+					'The Solomon Islands dollar was introduced in 1977, replacing the Australian dollar at par',
+					'Until 1979, the two dollars remained equal, then for five months the SI$ was pegged at SI$1 = A$1.05 (apparently revalued to reduce imported inflation), and later floated. Economic stagnation ensued, so over the next 28 years, and especially during the civil war of 2000–2003, inflationary pressure reduced the Solomon Islands dollar to be worth 15 Australian cents.'
+				])
 			)
 		]
 	},
@@ -7690,9 +7710,10 @@ export const HISTORIES: History[] = [
 			en(
 				doc(
 					'enwiki-delaware-pound',
-					'The State of Delaware issued Continental currency denominated in £sd and Spanish dollars, with the dollar equal to 7 shillings and 6 pence. The Continental currency was replaced by the U.S. dollar at the rate of 1000 continental dollars = 1 U.S. dollar.'
+					'The State of Delaware issued Continental currency denominated in £sd and Spanish dollars, with the dollar equal to 7 shillings and 6 pence.'
 				)
-			)
+			),
+			FUNDING_ACT
 		]
 	},
 	{
@@ -7746,9 +7767,10 @@ export const HISTORIES: History[] = [
 			en(
 				doc(
 					'enwiki-pennsylvania-pound',
-					'In March 1723, it issued Colonial Scrip, paper bills of credit to the amount of $60,000, made them a legal tender in all payments on pain of confiscating the debt or forfeiting the commodity, imposed sufficient penalties on all persons who presumed to make any bargain or sale on cheaper terms in case of being paid in gold or silver, and provided for the gradual reduction of the bills by enacting that one-eighth of the principal, as well as the whole interest, should be paid annually. Pennsylvania made no loans but on land security or plate deposited in the loan office, and obliged borrowers to pay 5% for the sums they took up. The scheme worked so well that, in the latter end of the year, the government emitted bills to the amount of $150,000 on the same terms. In 1729 there was a new emission of $150,000 to be reduced one-sixteenth a year. Pennsylvania was one of the last colonies that emitted a paper currency. In 1775, the colonial "scrip" currency was replaced by Continental currency. The Commonwealth of Pennsylvania issued Continental currency denominated in £sd and Spanish dollars, with 1 dollar equalling 7 shillings and 6 pence. The continental currency was replaced by the United States dollar at a rate of 1000 continental dollars = 1 U.S. dollar in 1793.'
+					'In March 1723, it issued Colonial Scrip, paper bills of credit to the amount of $60,000, made them a legal tender in all payments on pain of confiscating the debt or forfeiting the commodity, imposed sufficient penalties on all persons who presumed to make any bargain or sale on cheaper terms in case of being paid in gold or silver, and provided for the gradual reduction of the bills by enacting that one-eighth of the principal, as well as the whole interest, should be paid annually. Pennsylvania made no loans but on land security or plate deposited in the loan office, and obliged borrowers to pay 5% for the sums they took up. The scheme worked so well that, in the latter end of the year, the government emitted bills to the amount of $150,000 on the same terms. In 1729 there was a new emission of $150,000 to be reduced one-sixteenth a year. Pennsylvania was one of the last colonies that emitted a paper currency. In 1775, the colonial "scrip" currency was replaced by Continental currency. The Commonwealth of Pennsylvania issued Continental currency denominated in £sd and Spanish dollars, with 1 dollar equalling 7 shillings and 6 pence.'
 				)
-			)
+			),
+			FUNDING_ACT
 		]
 	},
 	{
@@ -7763,9 +7785,10 @@ export const HISTORIES: History[] = [
 			en(
 				doc(
 					'enwiki-virginia-pound',
-					'The State of Virginia issued Continental currency denominated in £sd and Spanish dollars, with 1 dollar = 6/–. The continental currency was replaced by the U.S. dollar at a rate of 1000 continental dollars = 1 U.S. dollar.'
+					'The State of Virginia issued Continental currency denominated in £sd and Spanish dollars, with 1 dollar = 6/–.'
 				)
-			)
+			),
+			FUNDING_ACT
 		]
 	},
 	{
@@ -7942,9 +7965,10 @@ export const HISTORIES: History[] = [
 			en(
 				doc(
 					'enwiki-georgia-pound',
-					'The State of Georgia issued Continental currency denominated in £sd and Spanish dollars, at 1 dollar = 5 shillings, i.e. £1 = $4. The continental currency was replaced by the U.S. dollar at the rate of 1000 continental dollars = 1 U.S. dollar.'
+					'The State of Georgia issued Continental currency denominated in £sd and Spanish dollars, at 1 dollar = 5 shillings, i.e. £1 = $4.'
 				)
-			)
+			),
+			FUNDING_ACT
 		]
 	},
 	{
@@ -10186,9 +10210,18 @@ export const HISTORIES: History[] = [
 		excerpts: [
 			en(
 				wiki('Chilean peso (1817–1960)', [
-					'Although the adoption of the peso to replace the colonial real dates back to 1817, with the beginning of the New Fatherland period, the Spanish currency system continued to be used, in which 8 reales were equal to 1 peso and 16 reales to 1 escudo. In 1835, copper coins denominated in centavos were introduced, but it was not until 1851 that the real and escudo denominations ceased to be issued and new issues in centavos and diezmos (worth 10 centavos) began. The custom of using the old Spanish monetary system persisted in Chile until January 9, 1851, when the decimal system was adopted by law, in which 1 peso was made up of 10 diezmos or 100 centavos.',
-					'A gold standard was adopted in 1885, pegging the peso to the British pound sterling at a rate of 13+1⁄3 pesos = 1 pound (1 peso = 1 shilling and 6 pence); this was reduced in 1926 to 40 pesos = 1 pound (1 peso = 6 pence).'
+					'Although the adoption of the peso to replace the colonial real dates back to 1817, with the beginning of the New Fatherland period, the Spanish currency system continued to be used, in which 8 reales were equal to 1 peso and 16 reales to 1 escudo. In 1835, copper coins denominated in centavos were introduced, but it was not until 1851 that the real and escudo denominations ceased to be issued and new issues in centavos and diezmos (worth 10 centavos) began. The custom of using the old Spanish monetary system persisted in Chile until January 9, 1851, when the decimal system was adopted by law, in which 1 peso was made up of 10 diezmos or 100 centavos.'
 				])
+			),
+			es(
+				read(
+					'Biblioteca Nacional de Chile, Memoria Chilena, “Ley de Conversión Metálica”',
+					'https://www.memoriachilena.gob.cl/602/w3-article-94906.html',
+					[
+						'Publicada como ley en el Diario Oficial el 11 de febrero de 1895, la conversión se haría al cambio de 18 peniques y desde junio del mismo año, el propio Estado pagaría sus billetes a quienes lo solicitaran en las monedas metálicas establecidas para su valor.',
+						'La población los hacía sonar para dar a conocer la noticia y se movía intensamente para procurar tener las monedas. Mayor fue el júbilo cuando aparecieron las primeras monedas de oro, el 1º de junio del mismo año. Habían terminado los 17 años del reinado del papel moneda.'
+					]
+				)
 			),
 			en(
 				book('conant-1915', 513, [
@@ -10296,7 +10329,8 @@ export const HISTORIES: History[] = [
 					'The whole amount issued in New York from 1709 to the last issue in 1786 was not large',
 					'special and repeated methods of taxation adopted for its extinction were as successfully carried out as the resources of the country would allow.'
 				])
-			)
+			),
+			FUNDING_ACT
 		]
 	},
 	{
@@ -11035,7 +11069,8 @@ export const HISTORIES: History[] = [
 					'ccpl-cash-credit',
 					'In January 1796, for example, the City Council of Charleston ratified an ordinance declaring that henceforth all public accounts in the city “shall be kept in dollars, cents, and milles.”'
 				)
-			)
+			),
+			FUNDING_ACT
 		]
 	},
 	{
@@ -12053,6 +12088,22 @@ export const HISTORIES: History[] = [
 				)
 			)
 		]
+	},
+	{
+		id: 'X-CTC',
+		excerpts: [FUNDING_ACT]
+	},
+	{
+		id: 'X-NCC',
+		excerpts: [FUNDING_ACT]
+	},
+	{
+		id: 'X-NHC',
+		excerpts: [FUNDING_ACT]
+	},
+	{
+		id: 'X-RIC',
+		excerpts: [FUNDING_ACT]
 	}
 ];
 

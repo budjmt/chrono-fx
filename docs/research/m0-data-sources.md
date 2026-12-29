@@ -4912,8 +4912,16 @@ All 646 pages with quoted passages or an added section were read whole, for the 
 - **Mended:** cut-off passages quoted again with the words before them (Corinth, Nevis, New York, South Carolina), and superscripts and fractions that plain text loses ("10¹²", "2⅔").
 - **Added:** passages on the page's own subject for pages that had none: Iraq's "Swiss dinars", North Korea's revaluation of 2009, Burma's demonetisation, Liberia's $5 coin, Danzig's mark, Trinidad's
   dollar of 1935, Colombia's UVR (Ley 546 of 1999), the massa, the kahavanu, the Indo-Scythian coins and Solon's price of an ox.
-- **Contradictions seen, not settled:** Wikipedia's Uzbek sum "at par" in July 1994 (its own history says 1,000 coupon sum); its Greek phoenix, "6 phoenixes = 1 kuruş"; the Albanian gold sent to
-  Berlin after an Italian invasion; Chile's gold standard of 1885 (perhaps 1895); 1,000 Continental dollars to 1 US dollar (perhaps 100). Left as quoted.
+- **Contradictions seen, then checked (2026-12-28).** The wrong statements are no longer quoted:
+  - _Greek phoenix_, "6 phoenixes = 1 kuruş": it was a sixth of the Spanish dollar (Athens Voice, on the coin's history), which its 3.75 g of fine silver bears out. The changeover from the kuruş used the
+    wrong figure, 0.17 kuruş to the phoenix; it is now about 2 (derived: 12.29 kuruş to the dollar in 1828, over 6), tier C. The phoenix's yearly value, by the drachma, was right and is unchanged.
+  - _Continental dollar_, "1,000 to 1" in ten colonies' articles: the Funding Act of 4 August 1790 (1 Stat. 140) took the bills "at the rate of one hundred dollars in the said bills, for one dollar in specie",
+    now quoted there. The changeover already had 100.
+  - _Uzbek sum_, "at par" for the rouble in July 1994: 1,000 sum-coupons to the sum, by the decree the changeover cites.
+  - _Chile's gold standard_ of "1885": the conversion law is of 11 February 1895, at 18 pence (Memoria Chilena).
+  - _Albania's gold_, sent to Berlin after the Italian invasion: German officials took it from Rome in September 1943 (Bank of Albania, _Historia_, p. 63; the ICJ's Monetary Gold case). The Bank gives 8,062,826.90
+    francs, not 300,000.
+  - _Solomon Islands dollar_, "following independence" in 1977: independence came on 7 July 1978 (CIA World Factbook, 1990). Those words are left out.
 
 ### The Japanese mon and the Oceanian occupation pound (2026-12-25)
 
