@@ -642,7 +642,11 @@ export const ALSO: Record<
 		['h:Golden Horde', 1411, 1494, true]
 	],
 	// The khanate had no mint of its own: its hoards are of Moscow's coins
-	'X-RUM': [['h:Khanate of Kazan', 1440, 1551, true]],
+	'X-RUM': [
+		['h:Khanate of Kazan', 1440, 1551, true],
+		// Ivan IV's kopeks at Isker, from the khanate's first tribute to Moscow
+		['h:Khanate of Sibir', 1555, 1587, true]
+	],
 	'X-EGM': [
 		// At Qasr Ibrim, in letters and deeds, at Egypt's own rates
 		['h:Makuria', 1172, 1414, true],
@@ -691,7 +695,7 @@ export const ALSO: Record<
 	XAU: [
 		// "The to-do list of the blank states" in docs/research/m0-data-sources.md
 		['h:Hunnic Empire', 430, 468, true],
-		// Sent to the Tang as a bride-gift about 640 and 702, and otherwise to 736; then silk (X-XSK)
+		// Sent to the Tang as a bride-gift about 640 and 702, and gathered as tax in 708–709; then silk (X-XSK)
 		['h:Tibetan Empire', 640, 799, true],
 		['h:Tibetans', 1000, 1259, true],
 		['h:Tibet', 1363, 1649, true],
@@ -919,6 +923,8 @@ export const ALSO: Record<
 		['h:Khalkha Mongols', 1636, 1695, true]
 	],
 	'X-XKS': [['h:Kazakh Khanate', 1700, 1847, true]],
+	// Tribute, to the khans and from them ("Sibir, and Tibet again" in docs/research/m0-data-sources.md)
+	'X-XSB': [['h:Khanate of Sibir', 1429, 1587, true]],
 	// Herds as payment, and a measure of price among the Nogais only, as far as is known ("The steppe in antiquity" and "The steppe after
 	// antiquity" there): sheep for all livestock where the texts name them, and horses where they name only
 	// those. The years after antiquity are those that the account covers, or a span about it.
@@ -946,7 +952,9 @@ export const ALSO: Record<
 		// From when the chronicles of Rus first tell of them; horses offered in 1103 and given in the 1220s
 		['h:Kimek-Kipchak confederation', 1055, 1235, true],
 		['h:Cuman-Kipchak Confederation', 1056, 1065, true],
-		['h:Four Oirats', 1402, 1474, true]
+		['h:Four Oirats', 1402, 1474, true],
+		// Sold to the Song for cloth and tea, from its first years
+		['h:Tibetans', 960, 999, true]
 	],
 	'X-XYP': [
 		// The Tarim's towns, under the khans of Yarkand and then the Dzungars
@@ -1640,9 +1648,14 @@ export const AREA_NOTES: Record<CurrencyId, MapNote> = {
 		url: 'https://zh.wikisource.org/wiki/後漢書_(維基文庫點校本)/卷90'
 	},
 	'X-XHO': {
-		text: 'Shown over peoples of the steppe who paid, or offered, bride-prices, taxes, damages or ransoms in horses. It isn’t known that they reckoned prices in them.',
+		text: 'Shown over peoples of the steppe who paid, or offered, bride-prices, taxes, damages or ransoms in horses, and over Tibetans who sold them for cloth and tea. It isn’t known that they reckoned prices in them.',
 		source: 'Sui shu, ch. 84 (in Chinese)',
 		url: 'https://zh.wikisource.org/wiki/隋書_(維基文庫點校本)/卷84'
+	},
+	'X-XSB': {
+		text: 'Shown over the Khanate of Sibir, whose people paid tribute in sable and other furs. It isn’t known that they reckoned prices in them. Eastern coins and Russian kopeks were used at its capital.',
+		source: 'Naumenko and others (2019)',
+		url: 'https://www.sociostudies.org/journal/articles/2091073/'
 	}
 };
 
@@ -1725,15 +1738,6 @@ export const STATE_NOTES: Record<ShapeRef, StateNote[]> = {
 	'h:Khmer Empire': [
 		{ from: 802, to: 1295, ...ANGKOR },
 		{ from: 1298, to: 1431, ...ANGKOR }
-	],
-	'h:Khanate of Sibir': [
-		{
-			from: 1429,
-			to: 1587,
-			text: 'Eastern coins and Russian kopeks have been found at its capital. Its northern subjects paid their tribute in sable and other furs.',
-			source: 'Naumenko and Bortnikova (2019)',
-			url: 'https://www.sociostudies.org/journal/articles/2091073/'
-		}
 	],
 	'h:Inca Empire': [
 		{
@@ -1860,6 +1864,7 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 		['t:UZ', 1294, null]
 	],
 	'X-XBD': (['MN', 'CN'] as const).map((c) => [`t:${c}`, 1571, null]),
+	'X-XSB': [['t:RU', 1429, null]],
 	'X-XKS': [['t:KZ', 1700, null]],
 	'X-XYP': [['t:CN', 1635, null]],
 	'X-XDF': [['t:SD', 1793, null]],

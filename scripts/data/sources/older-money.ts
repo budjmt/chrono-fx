@@ -186,6 +186,18 @@ export const OLDER_MONEY: Currency[] = [
 		metal: 'XAG'
 	},
 	{
+		id: 'X-XSB',
+		name: 'Sable skin (Siberia)',
+		aliases: ['sable', 'fur', 'furs', 'pelt', 'yasak', 'соболь', 'пушнина', 'Sibir', 'Siberia'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// The khanate's years on the map.
+		validFrom: 1429,
+		validTo: 1587,
+		kind: 'other'
+	},
+	{
 		id: 'X-XKS',
 		name: 'Sheep (Kazakh steppe)',
 		aliases: ['sheep', 'баран', 'овца', 'қой', 'Kazakh Khanate', 'Kazakh'],
@@ -700,6 +712,16 @@ export const LISTED = {
 		'https://www.sxlib.org.cn/dfzy/sczl/wwgjp/qt_5799/201808/t20180806_929563.html',
 		['初以五十普尔为一腾格', '以钱五十文合银一两']
 	),
+	XSB: read(
+		'N. I. Kostomarov, Очерк торговли Московского государства в XVI и XVII столетиях (1857), on furs, after the Trade Book',
+		'https://ru.wikisource.org/wiki/Очерк_торговли_Московского_государства_в_XVI_и_XVII_столетиях_(Костомаров)',
+		'В конце XVI века в Холмогорах соболи, которые обходились в Перми по 10 р. за сорок, продавались по 25 р.'
+	),
+	XSBt: read(
+		'The Nikon Chronicle on the embassy of 1555, in a study of Ivan IV and Siberia (DrevLit)',
+		'https://drevlit.ru/docs/russia/XVI/1560-1580/Ivan_IV/1/text.php',
+		'давати государю со всякого чёрного человека по соболю, да дороге государеву по белке с человека'
+	),
 	XDF: read(
 		'Mohammed ibn-Omar El-Tounsy, Voyage au Darfour (1845), ch. IX',
 		'https://www.gutenberg.org/ebooks/79165',
@@ -806,6 +828,19 @@ const XYP_POINTS: Point[] = [
 		source: 'qing-pul',
 		how: 'One pul: fifty made a tenge, and a tenge was worth a tael of silver, 37.3 g: 0.75 g (derived). The rate was reported in 1759, of the coins in use until then. The khans of Yarkand’s own, before 1700, have no value.',
 		cites: [LISTED.XYP]
+	}
+];
+const XSB_POINTS: Point[] = [
+	{
+		// "The end of the 16th century", to the end of the khanate.
+		years: [1580, 1587],
+		grams: 16.3,
+		low: 16.3,
+		high: 40.8,
+		tier: 'E',
+		source: 'kostomarov-sable',
+		how: 'One sable skin at Perm, the way into Siberia, at the end of the 16th century: 10 roubles for forty, so a quarter of a rouble of 65.28 g of silver: 16.3 g (derived). At Kholmogory by the White Sea it was 25 roubles, 40.8 g each. Fine skins cost many times more. No price inside the khanate is known.',
+		cites: [LISTED.XSB]
 	}
 ];
 const XDF_POINTS: Point[] = [
@@ -1119,6 +1154,7 @@ export const OLDER_SERIES: AncientSeries[] = [
 	{ id: 'X-XYU', hub: 'XAG', reach: 0, anchors: points('X-XYU', XYU_POINTS) },
 	{ id: 'X-XMD', hub: 'XAG', reach: 0, anchors: points('X-XMD', XMD_POINTS) },
 	{ id: 'X-XBD', hub: 'XAG', reach: 0, anchors: points('X-XBD', XBD_POINTS) },
+	{ id: 'X-XSB', hub: 'XAG', reach: 0, anchors: points('X-XSB', XSB_POINTS) },
 	{ id: 'X-XKS', hub: 'XAG', reach: 0, anchors: points('X-XKS', XKS_POINTS) },
 	{ id: 'X-XYP', hub: 'XAG', reach: 0, anchors: points('X-XYP', XYP_POINTS) },
 	{ id: 'X-XDF', hub: 'XAG', reach: 0, anchors: points('X-XDF', XDF_POINTS) },
@@ -1291,6 +1327,17 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		])
 	],
 	[
+		'X-XSB',
+		read(LISTED.XSBt.citation, LISTED.XSBt.url, [
+			'давати государю со всякого чёрного человека по соболю, да дороге государеву по белке с человека, а чёрных у собя людей сказали 30 тысящь семьсот'
+		]),
+		read(
+			LISTED.XSB.citation,
+			LISTED.XSB.url,
+			'При сборе ясаков слово соболь, как в рыбной торговле слово рыба, имело вообще значение меха, так что, например, три бобра зачислены были за восемь соболей; шкуры других зверей измерялись также единицею названия соболь'
+		)
+	],
+	[
 		'X-XDF',
 		read(LISTED.XDF.citation, LISTED.XDF.url, [
 			'Le toukkiyéh est une pièce d’étoffe de coton, longue de dix pyks',
@@ -1442,6 +1489,7 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 
 /** The languages of the passages above that aren't English, Wikipedia's aside. */
 export const OLDER_LANGUAGES: Record<string, string> = {
+	'X-XSB': 'ru',
 	'X-XKS': 'ru',
 	'X-XOV': 'ru',
 	'X-XHO': 'ru',

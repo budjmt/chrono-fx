@@ -4683,6 +4683,32 @@ The third round, asked for by the user: firmer ground for the Kipchaks, the Oghu
 
 **Blank states** fell from 27.9% to 27.1% of the map's area times years to 1885 (derived; those with a note count as blank).
 
+## Sibir, and Tibet again (2026-12-29, R-175)
+
+The fourth round, asked for by the user: firmer ground for the weak ones of the third, and the Khanate of Sibir.
+
+**Sibir: a new good, the sable skin (`X-XSB`), 1429–1587, dotted, and Russian kopeks (`X-RUM`) beside it, 1555–87, dotted.**
+
+- **Tribute in furs, to the khans:** the Khanty and Mansi "paid tribute to Siberian Tatars in the form of sables and other furs" ([Naumenko and others 2019](https://www.sociostudies.org/journal/articles/2091073/)). No date is given, and the authors are not writing about the khanate itself.
+- **And from them, by the head:** in 1555 the envoys of Yediger, the ruler of Sibir, offered Moscow a sable and a squirrel a year for each common man, of whom they said there were 30,700 (давати государю со всякого чёрного человека по соболю, да дороге государеву по белке с человека: the Nikon Chronicle, in [a study on DrevLit](https://drevlit.ru/docs/russia/XVI/1560-1580/Ivan_IV/1/text.php)). What came was 700 sables in 1556, 1,000 in 1557, and 1,000 from Kuchum in 1571.
+- **A unit, but under Moscow:** in gathering the fur tribute, "sable" meant fur at large. Three beavers were entered as eight sables, and other skins were counted in sables ([Kostomarov 1857](<https://ru.wikisource.org/wiki/Очерк_торговли_Московского_государства_в_XVI_и_XVII_столетиях_(Костомаров)>), after _Акты исторические_ IV, 53). Nothing shows the khanate doing so.
+- **The years:** those of its borders on the map. The evidence is of 1555–71, so the start in 1429 is an inference.
+- **The price, E:** at the end of the 16th century sables cost 10 roubles for forty at Perm and 25 at Kholmogory (Kostomarov, after the Trade Book). So **a skin is 0.25 rouble, or 16.3 g of silver** at 65.28 g to the rouble (derived), and up to 40.8 g. It is entered for 1580–87, the khanate's last years. It is a price at the edge of Siberia, not in it. Later ones are far higher: 1.25 roubles each at Novgorod in 1608, and 86 roubles for forty at Yeniseysk in 1647.
+- **The kopeks:** [Adamov 2015](http://www.gramota.net/materials/3/2015/12-1/1.html), pp. 13–16, counts 53 silver coins of Ivan IV from recent work at Isker, the capital, beside coins of Central Asia. Only 6 of the 77 coins he counts are pierced for wear. He holds that Russian coins passed there long before Yermak came. **Against him:** Sobolev, that Siberia had no money before the Russians and the coins were merchants' or ornaments, and Bustanov, that money was very little used (both as Adamov cites them); Maslyuzhenko and Tataurov think that Yermak's Cossacks may have brought some of the finds ([2015](https://zaimka.ru/maslyuzhenko-isker/)). The start in 1555, with the tribute to Moscow, is a choice of ours. It holds for the capital, hence the dots.
+- **The eastern coins** are not drawn: the ones named are late Jochid and Central Asian, of several rulers, and no one coin stands for them.
+- **The old note is gone** ("Eastern coins and Russian kopeks have been found at its capital…"). What it said is in the note on the sable.
+
+**Tibet:**
+
+- **Gold was paid inside the Empire too.** The Old Tibetan Annals for 708–709: "They gathered many gold taxes from the subjects" ('bangs la gser khral mang po bsdus: [Dotson 2009](https://austriaca.at/0xc1aa5572%200x00223ce8.pdf), p. 105). Dotson notes that "from" is his reading of _la_. This is a good deal better than the bride-gifts, which went to another court.
+- **Horses beside the barley, 960–999** (`X-XHO`, dotted). In the first years of the Song, Tibetans were among those from whom it got its horses (招馬唯吐蕃、回紇、党項…). It paid the frontier peoples in copper coin until 983, when officials said that they melted the coins down for vessels, and then in cloth, tea and other goods (先是，以銅錢給諸蕃馬直。八年，有司言戎人得錢，銷鑄為器，乃以布帛茶及他物易之: [_Song shi_ 198](<https://zh.wikisource.org/wiki/宋史_(維基文庫點校本)/卷198>)). So there is now an account of the 10th century itself, that coin was not used as money there. It is of the north-eastern border.
+- **Barley, 850–999, is still an inference.** Nothing new was found for it. Taxes in the Empire were in barley, wheat, millet and peas (PT 1111, in [Dotson 2009](https://austriaca.at/0xc1aa5572%200x00223ce7.pdf), "Land and Taxation").
+- **The _srang_:** Takeuchi's guess that a _srang_ of _dmar_ was a string of 1,000 coins is confirmed as his (Dotson 2009, note 104, after Takeuchi 1995, p. 26).
+
+**The Kipchaks: nothing firmer.** Two more searches, for bride-prices, fines and taxes among them and among the Cumans in Hungary, found nothing. Golden's essay on the _Codex Cumanicus_ would not load. Next would be Berend's _At the Gate of Christendom_ on the Cuman laws of 1279, and the Codex's own word lists.
+
+**Blank states** fell from 27.1% to 26.4% of the map's area times years to 1885 (derived; those with a note count as blank).
+
 ## The to-do list of the blank states (2026-12-28, R-166)
 
 From [the report's section 15](incoming/2026-12-27-R-166-money-in-blank-states.md#15-to-do-what-is-ready-and-what-is-pending), whose sections give the evidence for every area. What carries a value was opened again through a page-fetching tool; most areas rest on what the report's author read, some of it search extracts only.

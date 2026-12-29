@@ -3739,6 +3739,19 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.sxlib.org.cn/dfzy/sczl/wwgjp/qt_5799/201808/t20180806_929563.html'
 		}
 	},
+	'kostomarov-sable': {
+		id: 'kostomarov-sable',
+		name: 'Kostomarov: sable at Perm and Kholmogory',
+		url: 'https://ru.wikisource.org/wiki/Очерк_торговли_Московского_государства_в_XVI_и_XVII_столетиях_(Костомаров)',
+		license: 'Public domain (1857)',
+		ref: {
+			type: 'book',
+			author: 'Костомаров, Н. И.',
+			title: 'Очерк торговли Московского государства в XVI и XVII столетиях',
+			date: '1857',
+			url: 'https://ru.wikisource.org/wiki/Очерк_торговли_Московского_государства_в_XVI_и_XVII_столетиях_(Костомаров)'
+		}
+	},
 	'tounsy-darfour': {
 		id: 'tounsy-darfour',
 		name: 'El-Tounsy: cloth and the dollar in Darfur',

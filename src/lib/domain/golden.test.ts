@@ -6094,6 +6094,7 @@ describe('golden: old money for the map (R-166)', () => {
 		['X-XYU', 15, 'XAG', 12.9],
 		['X-XMD', 1294, 'XAG', 1.68],
 		['X-XBD', 1571, 'XAG', 287],
+		['X-XSB', 1585, 'XAG', 16.3],
 		['X-XKS', 1827, 'XAG', 31],
 		['X-XYP', 1728, 'XAG', 0.75],
 		['X-XDF', 1807, 'XAG', 6.06],
@@ -6114,8 +6115,8 @@ describe('golden: old money for the map (R-166)', () => {
 		['X-XMA', 850, 'XAG', 2.4]
 	] as const)('has the metal in %s in %i', (id, year, metal, grams) => {
 		const r = run(1, id, year, metal, year, 'cti');
-		// Two rest on a price that has to be guessed at
-		const tier = id === 'X-XKS' || id === 'X-XBR' ? 'E' : 'D';
+		// Three rest on a price that has to be guessed at, or was paid elsewhere
+		const tier = ['X-XKS', 'X-XBR', 'X-XSB'].includes(id) ? 'E' : 'D';
 		expect(r).toMatchObject({ ok: true, tier });
 		near(amount(r) * 31.1034768, grams, 1e-4);
 	});

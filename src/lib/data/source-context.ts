@@ -4861,6 +4861,12 @@ export const CONTEXT: Record<
 		context:
 			'The rate of the old copper pul to silver that a Qing general reported to the emperor in 1759. It is one rate, from the end of the coin’s time.'
 	},
+	'kostomarov-sable': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'What sable skins cost at Perm at the end of the 16th century, by a historian of 1857 from a merchants’ handbook. Skins varied widely in price, and none is known from inside the khanate of Sibir.'
+	},
 	'tounsy-darfour': {
 		group: 'fx',
 		tier: 'D',

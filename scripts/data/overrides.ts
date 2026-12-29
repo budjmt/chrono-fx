@@ -898,6 +898,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-XYU': ['AF', 'TJ', 'UZ'],
 	'X-XMD': ['UZ', 'KG', 'KZ'],
 	'X-XBD': ['MN', 'CN'],
+	'X-XSB': ['RU'],
 	'X-XKS': ['KZ'],
 	'X-XYP': ['CN'],
 	'X-XDF': ['SD'],
@@ -7565,6 +7566,13 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		crop: { x: 0.52, y: 0.28, width: 0.45, height: 0.34 },
 		trim: false,
 		alt: 'A herd of horses in Mongolia; a horse or a cow counted as one bodo'
+	},
+	'X-XSB': {
+		file: 'Martes zibellina (sable) fur skins.jpg',
+		shape: 'object',
+		crop: { x: 0.12, y: 0.05, width: 0.86, height: 0.68 },
+		trim: false,
+		alt: 'Two sable skins, from the collection of a furriers’ school in Frankfurt, about 1978'
 	},
 	'X-XKS': {
 		file: 'Fettschwanzschafe Usbekistan.JPG',

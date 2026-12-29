@@ -513,7 +513,15 @@ it('draws a unit of account over the countries that shared it', () => {
 	expect(names('X-TRR', 1973)).not.toContain('Cuba');
 	expect(names('X-TRR', 1974)).toContain('Cuba');
 	expect(names('X-TRR', 1977)).toHaveLength(10);
-	expect(Object.keys(map.notes).sort()).toEqual(['X-EUA', 'X-TRR', 'X-XHO', 'X-XOV', 'XDR', 'XEU']);
+	expect(Object.keys(map.notes).sort()).toEqual([
+		'X-EUA',
+		'X-TRR',
+		'X-XHO',
+		'X-XOV',
+		'X-XSB',
+		'XDR',
+		'XEU'
+	]);
 });
 
 it('draws the SDR over the IMF’s members in the scheme', () => {
@@ -666,7 +674,17 @@ it('has gold, silk, barley and gold again in Tibet', () => {
 	expect(refs('X-XBL', 1000)).toEqual([]);
 	expect(refs('XAU', 1000)).toContain('h:Tibetans');
 	expect(rough('X-XBL', 950)).toBe(true);
+	expect(refs('X-XHO', 970)).toContain('h:Tibetans');
 	expect(stateNoteAt(map, 'h:Tibetans', 950)).toBeUndefined();
+});
+
+it('has sable in Sibir, with Russian kopeks beside it from 1555', () => {
+	expect(refs('X-XSB', 1450)).toEqual(['h:Khanate of Sibir']);
+	expect(refs('X-XSB', 1587)).toEqual(['h:Khanate of Sibir']);
+	expect(refs('X-RUM', 1554)).not.toContain('h:Khanate of Sibir');
+	expect(refs('X-RUM', 1555)).toContain('h:Khanate of Sibir');
+	expect(rough('X-XSB', 1450)).toBe(true);
+	expect(stateNoteAt(map, 'h:Khanate of Sibir', 1450)).toBeUndefined();
 });
 
 it('gives no island to a neighbour whose outline is not on it', () => {
