@@ -168,7 +168,10 @@ export const SECTION_FOR: Partial<Record<string, string>> = {
 	'X-XVD': 'Gold ducat of Venice',
 	'X-XAR': 'Athenian coinage',
 	'X-UYN': 'Introduction',
-	'X-THS': 'Photduang coinage'
+	'X-THS': 'Photduang coinage',
+	// Kept whatever the length of the passages: sycee behind the customs tael, and how Burma came to the note.
+	'X-CNK': 'Imperial China',
+	'X-MMJ': 'History'
 };
 
 /** Characters of text below which a page gets a section whatever its grade: a lead of one sentence says little. */

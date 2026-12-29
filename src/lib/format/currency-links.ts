@@ -242,6 +242,8 @@ const ON_PAGE: Record<CurrencyId, Record<string, CurrencyId>> = {
 	'X-ITC': { 'italian lire': 'X-ITS' },
 	// Medieval Hungary's own, not North Macedonia's.
 	'X-HUA': { denar: 'X-HUA', denars: 'X-HUA' },
+	// Ragusa's own dinar, a twelfth of the perpera.
+	'X-XRP': { denar: 'X-XRP', denars: 'X-XRP' },
 	// The Attic one, which the same article sets against the Phoenician.
 	'X-XNB': { 'greek drachma': 'X-XAR' },
 	'X-NIR': { 'peso moneda corriente': 'X-NIP' },
