@@ -361,6 +361,17 @@ export const NOTES: Note[] = [
 		]
 	},
 	{
+		id: 'X-CRM',
+		text: 'In six of the contracts behind these rates, of 1721 to 1784, the rate comes from the price put on an enslaved person. Two of them were buying their own freedom. The contracts are records of slavery in colonial Costa Rica. The historian José Corrales writes that cacao would not have been produced there on such a scale without enslaved labour.',
+		cites: [
+			read(
+				'Corrales, J. R. (2008). La esclavitud en Cartago 1750–1775. Diálogos, special number, p. 789',
+				'https://revistas.ucr.ac.cr/index.php/dialogos/article/view/31202',
+				'la producción de cacao no se hubiese dado en esa escala, sin la mano de obra esclava'
+			)
+		]
+	},
+	{
 		id: 'X-CDK',
 		text: 'Katanga proclaimed its independence from the Congo on 11 July 1960. In 1961 the UN Security Council rejected the claim that it was “a sovereign independent nation”.',
 		cites: [

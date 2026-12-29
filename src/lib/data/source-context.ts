@@ -454,7 +454,7 @@ export const CONTEXT: Record<
 		tierNote:
 			'D for 1699–1715, 1722 and 1735: single contracts, early or low, or a middle of two rates.',
 		context:
-			'Costa Rica’s cacao peso against the silver peso, 1699–1817: sales, loans, dowries and endowments that state an amount in both. Most have about 1.5 from 1755; the treasury counted two for one. The silver peso is taken as the Spanish dollar, though worn or cut coin may have passed for less.'
+			'Costa Rica’s cacao peso against the silver peso, 1699–1817: sales, some of them of enslaved people, loans, dowries, endowments and purchases of freedom that state an amount in both. Most have about 1.5 from 1755; the treasury counted two for one. The silver peso is taken as the Spanish dollar, though worn or cut coin may have passed for less.'
 	},
 	'hening-4': {
 		group: 'fx',

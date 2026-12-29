@@ -2047,7 +2047,7 @@ const CACAO_PESO: Point[] = [
 	cacao(
 		[1725, 1726],
 		2,
-		'Two for one. June 1725: an enslaved boy bought for 150 pesos of silver or 300 of cacao. January 1726: 550 pesos in cacao, tallow, garlic and other goods, 275 in silver. Chacón gives two for one as the usual practice.',
+		'Two for one. June 1725: a deed gives the price of an enslaved boy as 150 pesos of silver or 300 of cacao. January 1726: 550 pesos in cacao, tallow, garlic and other goods, 275 in silver. Chacón gives two for one as the usual practice.',
 		[
 			CARTAGO(2, 549, 'en 150 pesos de plata ó 300 pesos de cacao'),
 			CARTAGO(
@@ -2194,7 +2194,7 @@ const CACAO_PESO: Point[] = [
 	cacao(
 		[1784, 1784],
 		1.5,
-		'10 May 1784: an old man, enslaved, was valued at 50 pesos of cacao and paid 33 pesos 3 reales of silver for his freedom, so 1.5 (derived). The treasury counted two for one, as a royal order of 5 April 1783 says.',
+		'10 May 1784: an enslaved man of advanced age, valued at 50 pesos of cacao in an estate, paid 33 pesos 3 reales of silver for his freedom, so 1.5 (derived). The treasury counted two for one, as a royal order of 5 April 1783 says.',
 		[
 			CARTAGO(
 				4,
