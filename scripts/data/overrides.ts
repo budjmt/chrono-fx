@@ -2321,6 +2321,167 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 				'Shows a note of this currency; no freely licensed picture of one was found, and the British Museum’s is not for download.'
 		}
 	},
+	// R-086, 2026-12-28: ANS images under the Public Domain Mark unless said otherwise; a dealer's own photographs, which it licenses on Flickr.
+	'Nabataean drachm of Aretas IV, front (ANS 2017.38.172)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2017/2017.38.172.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/2017.38.172',
+		license: 'Public domain',
+		author: 'ANS 2017.38.172. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Nabataean drachm of Aretas IV, back (ANS 2017.38.172)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2017/2017.38.172.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/2017.38.172',
+		license: 'Public domain',
+		author: 'ANS 2017.38.172. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Shaybanid tanga, Bukhara, 1585, front (ANS 2000.7.266)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2000/2000.7.266.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/2000.7.266',
+		license: 'Public domain',
+		author: 'ANS 2000.7.266. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Shaybanid tanga, Bukhara, 1585, back (ANS 2000.7.266)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2000/2000.7.266.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/2000.7.266',
+		license: 'Public domain',
+		author: 'ANS 2000.7.266. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Janid tanga, Bukhara, 1603–04, front (ANS 2000.7.290)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2000/2000.7.290.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/2000.7.290',
+		license: 'Public domain',
+		author: 'ANS 2000.7.290. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Janid tanga, Bukhara, 1603–04, back (ANS 2000.7.290)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2000/2000.7.290.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/2000.7.290',
+		license: 'Public domain',
+		author: 'ANS 2000.7.290. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Dirham of Abd al-Rahman I, 783–84, front (ANS 1971.316.258)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1971/1971.316.258.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1971.316.258',
+		license: 'Public domain',
+		author: 'ANS 1971.316.258. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Dirham of Abd al-Rahman I, 783–84, back (ANS 1971.316.258)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1971/1971.316.258.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1971.316.258',
+		license: 'Public domain',
+		author: 'ANS 1971.316.258. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Dirham of Abd al-Rahman III, 950–51, front (ANS 1917.215.1604)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1917/1917.215.1604.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1917.215.1604',
+		license: 'Public domain',
+		author: 'ANS 1917.215.1604. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Dirham of Abd al-Rahman III, 950–51, back (ANS 1917.215.1604)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1917/1917.215.1604.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1917.215.1604',
+		license: 'Public domain',
+		author: 'ANS 1917.215.1604. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Yarkand pul, 1727–45, front (ANS 1920.153.98)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1920/1920.153.98.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1920.153.98',
+		license: 'Public domain',
+		author: 'ANS 1920.153.98. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Yarkand pul, 1727–45, back (ANS 1920.153.98)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1920/1920.153.98.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1920.153.98',
+		license: 'Public domain',
+		author: 'ANS 1920.153.98. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Didrachm of Perdiccas III, front (ANS 1963.268.54)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1963/1963.268.54.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1963.268.54',
+		license: 'Public domain',
+		author: 'ANS 1963.268.54. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Didrachm of Perdiccas III, back (ANS 1963.268.54)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1963/1963.268.54.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1963.268.54',
+		license: 'Public domain',
+		author: 'ANS 1963.268.54. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Gold kahavanu, seated figure (ANS 1970.7.1)': {
+		image: 'scripts/pictures/originals/gold-kahavanu-seated-ans-1970.7.1.jpg',
+		page: 'https://numismatics.org/collection/1970.7.1',
+		license: 'Public domain',
+		author: 'ANS 1970.7.1. American Numismatic Society (cropped and turned)',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Gold kahavanu, standing figure (ANS 1970.7.1)': {
+		image: 'scripts/pictures/originals/gold-kahavanu-standing-ans-1970.7.1.jpg',
+		page: 'https://numismatics.org/collection/1970.7.1',
+		license: 'Public domain',
+		author: 'ANS 1970.7.1. American Numismatic Society (cropped and turned)',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'North Korean 10 chon, 1959, back (ANS 2001.23.3)': {
+		image: 'scripts/pictures/originals/north-korea-10-chon-1959-back-ans-2001.23.3.jpg',
+		page: 'https://numismatics.org/collection/2001.23.3',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 2001.23.3. American Numismatic Society (cropped and turned)',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'North Korean 10 chon, 1959, front (ANS 2001.23.3)': {
+		image: 'scripts/pictures/originals/north-korea-10-chon-1959-front-ans-2001.23.3.jpg',
+		page: 'https://numismatics.org/collection/2001.23.3',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 2001.23.3. American Numismatic Society (cropped and turned)',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'North Korean 5 chon, 1959, back (ANS 1974.118.5)': {
+		image: 'scripts/pictures/originals/north-korea-5-chon-1959-back-ans-1974.118.5.jpg',
+		page: 'https://numismatics.org/collection/1974.118.5',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1974.118.5. American Numismatic Society (cropped and turned)',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'North Korean 5 chon, 1959, front (ANS 1974.118.5)': {
+		image: 'scripts/pictures/originals/north-korea-5-chon-1959-front-ans-1974.118.5.jpg',
+		page: 'https://numismatics.org/collection/1974.118.5',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1974.118.5. American Numismatic Society (cropped and turned)',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Yemeni imadi riyal, 1344 AH, front (Flickr, bmebay)': {
+		image: 'scripts/pictures/originals/yemen-imadi-riyal-1926-front-flickr-bmebay.jpg',
+		page: 'https://www.flickr.com/photos/159790300@N03/37720123994',
+		license: 'CC BY-NC 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/2.0/',
+		author: 'bmebay',
+		via: 'Flickr'
+	},
+	'Yemeni imadi riyal, 1344 AH, back (Flickr, bmebay)': {
+		image: 'scripts/pictures/originals/yemen-imadi-riyal-1926-back-flickr-bmebay.jpg',
+		page: 'https://www.flickr.com/photos/159790300@N03/37547860375',
+		license: 'CC BY-NC 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/2.0/',
+		author: 'bmebay',
+		via: 'Flickr'
+	},
 	// R-086, 2026-12-25: images under the Public Domain Mark, as each object's page says.
 	'Azores 20 réis, 1795, front (ANS 1983.156.8)': {
 		image: 'https://numismatics.org/collectionimages/19501999/1983/1983.156.8.obv.noscale.jpg',
@@ -7322,6 +7483,170 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Eth-diamond-(color).svg',
 			shape: 'object',
 			alt: 'Ethereum logo in the Ethereum Foundation’s rainbow colours'
+		}
+	],
+	// R-086, 2026-12-28: currencies catalogued since with no picture
+	'X-XNB': [
+		{
+			file: 'Nabataean drachm of Aretas IV, front (ANS 2017.38.172)',
+			shape: 'coin',
+			alt: 'Silver drachm of Aretas IV of the Nabataeans, 9 BCE – 40 CE: the king (American Numismatic Society)'
+		},
+		{
+			file: 'Nabataean drachm of Aretas IV, back (ANS 2017.38.172)',
+			shape: 'coin',
+			alt: 'The other side of the drachm of Aretas IV, 9 BCE – 40 CE (American Numismatic Society)'
+		}
+	],
+	'X-XSH': [
+		{
+			file: 'Shaybanid tanga, Bukhara, 1585, front (ANS 2000.7.266)',
+			shape: 'coin',
+			alt: 'Silver tanga of the Shaybanid khan Abdullah II, 993 AH (1585) (American Numismatic Society)'
+		},
+		{
+			file: 'Shaybanid tanga, Bukhara, 1585, back (ANS 2000.7.266)',
+			shape: 'coin',
+			alt: 'The other side of the tanga of Abdullah II, 993 AH (1585) (American Numismatic Society)'
+		},
+		{
+			file: 'Janid tanga, Bukhara, 1603–04, front (ANS 2000.7.290)',
+			shape: 'coin',
+			alt: 'Silver tanga of the Janid khan Baqi Muhammad, Bukhara, 1012 AH (1603–04) (American Numismatic Society)'
+		},
+		{
+			file: 'Janid tanga, Bukhara, 1603–04, back (ANS 2000.7.290)',
+			shape: 'coin',
+			alt: 'The other side of the tanga of Baqi Muhammad, 1012 AH (1603–04) (American Numismatic Society)'
+		}
+	],
+	'X-XCO': [
+		{
+			file: 'Dirham of Abd al-Rahman I, 783–84, front (ANS 1971.316.258)',
+			shape: 'coin',
+			alt: 'Silver dirham of the emir Abd al-Rahman I of Córdoba, 167 AH (783–84), pierced later (American Numismatic Society)'
+		},
+		{
+			file: 'Dirham of Abd al-Rahman I, 783–84, back (ANS 1971.316.258)',
+			shape: 'coin',
+			alt: 'The other side of the dirham of Abd al-Rahman I, 167 AH (783–84) (American Numismatic Society)'
+		},
+		{
+			file: 'Dirham of Abd al-Rahman III, 950–51, front (ANS 1917.215.1604)',
+			shape: 'coin',
+			alt: 'Silver dirham of the caliph Abd al-Rahman III, Madinat al-Zahra, 339 AH (950–51) (American Numismatic Society)'
+		},
+		{
+			file: 'Dirham of Abd al-Rahman III, 950–51, back (ANS 1917.215.1604)',
+			shape: 'coin',
+			alt: 'The other side of the dirham of Abd al-Rahman III, 339 AH (950–51) (American Numismatic Society)'
+		}
+	],
+	'X-XYP': [
+		{
+			file: 'Yarkand pul, 1727–45, front (ANS 1920.153.98)',
+			shape: 'coin',
+			alt: 'Copper pul of Yarkand, 1727–45, struck under Dzungar rule (American Numismatic Society)'
+		},
+		{
+			file: 'Yarkand pul, 1727–45, back (ANS 1920.153.98)',
+			shape: 'coin',
+			alt: 'The other side of the copper pul of Yarkand, 1727–45 (American Numismatic Society)'
+		}
+	],
+	'X-XMK': [
+		{
+			file: 'Didrachm of Perdiccas III, front (ANS 1963.268.54)',
+			shape: 'coin',
+			alt: 'Silver stater (didrachm) of Perdiccas III of Macedon, 365–359 BCE: Heracles (American Numismatic Society)'
+		},
+		{
+			file: 'Didrachm of Perdiccas III, back (ANS 1963.268.54)',
+			shape: 'coin',
+			alt: 'The other side of the stater of Perdiccas III, 365–359 BCE: a horse (American Numismatic Society)'
+		},
+		{
+			file: 'Archelaos, Stater, 413-399 BC, HGC 3-I-794.jpg',
+			shape: 'coin',
+			round: false,
+			trim: false,
+			alt: 'Silver stater of Archelaus of Macedon, 413–399 BCE, both sides: a rider; a goat'
+		}
+	],
+	'X-XKH': [
+		{
+			file: 'Gold kahavanu, seated figure (ANS 1970.7.1)',
+			shape: 'coin',
+			alt: 'Gold kahavanu of Sri Lanka, 980–1070: the side with a seated figure (American Numismatic Society)'
+		},
+		{
+			file: 'Gold kahavanu, standing figure (ANS 1970.7.1)',
+			shape: 'coin',
+			alt: 'Gold kahavanu of Sri Lanka, 980–1070: the side with a standing figure (American Numismatic Society)'
+		}
+	],
+	'X-KPL': [
+		{
+			file: 'North Korean 10 chon, 1959, back (ANS 2001.23.3)',
+			shape: 'coin',
+			alt: '10 chon coin of North Korea, 1959: the value (American Numismatic Society)'
+		},
+		{
+			file: 'North Korean 10 chon, 1959, front (ANS 2001.23.3)',
+			shape: 'coin',
+			alt: '10 chon coin of North Korea, 1959: the state emblem (American Numismatic Society)'
+		},
+		{
+			file: 'North Korean 5 chon, 1959, back (ANS 1974.118.5)',
+			shape: 'coin',
+			alt: '5 chon coin of North Korea, 1959: the value (American Numismatic Society)'
+		},
+		{
+			file: 'North Korean 5 chon, 1959, front (ANS 1974.118.5)',
+			shape: 'coin',
+			alt: '5 chon coin of North Korea, 1959: the state emblem (American Numismatic Society)'
+		}
+	],
+	'X-YEM': [
+		{
+			file: 'Yemeni imadi riyal, 1344 AH, front (Flickr, bmebay)',
+			shape: 'coin',
+			alt: 'Silver imadi riyal of Imam Yahya of Yemen, 1344 AH (1925–26)'
+		},
+		{
+			file: 'Yemeni imadi riyal, 1344 AH, back (Flickr, bmebay)',
+			shape: 'coin',
+			alt: 'The other side of the imadi riyal of 1344 AH (1925–26)'
+		}
+	],
+	'X-XYU': [
+		{
+			file: 'Tetradrachm Heraos NMAT H377-1.jpg',
+			shape: 'coin',
+			alt: 'Silver tetradrachm of Heraus, a Yuezhi ruler, about 1–30 CE: his portrait (National Museum of Antiquities of Tajikistan)'
+		},
+		{
+			file: 'Heraios coin.jpg',
+			shape: 'coin',
+			round: false,
+			trim: false,
+			alt: 'Silver tetradrachm of Heraus, about 1–30 CE, both sides: his portrait; the king on horseback, crowned by Victory'
+		}
+	],
+	'X-NVD': [
+		{
+			file: 'Four Novgorod dengas, 1420-1478.jpg',
+			shape: 'coin',
+			crop: { x: 0.265, y: 0.525, width: 0.215, height: 0.45 },
+			alt: 'Four silver dengas of Novgorod, 1420–78, both sides'
+		},
+		{
+			file: 'Two Novgorod dengas, 1420-1478.jpg',
+			shape: 'coin',
+			icon: false,
+			round: false,
+			trim: false,
+			alt: 'Two silver dengas of Novgorod, 1420–78, both sides'
 		}
 	],
 	// R-171

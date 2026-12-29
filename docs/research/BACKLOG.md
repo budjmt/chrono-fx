@@ -5758,16 +5758,15 @@ own money, as has `X-INJ` since a second search that day; `X-ITC` has a stand-in
     Noonans and Heritage refused a script, and Biddr asked it to slow down. None of these was opened further; what is known of their lots comes from web search results.
     Noble and London Coins allow reading, but their searches gave nothing of use to a script. Spink's [website terms](https://storage.spink.com/source/terms-and-conditions/T_and_C_Website_English.pdf)
     allow one copy for personal use only.
+  - **APIs:** eBay's Browse API covers items on sale now, not past sales. Its Marketplace Insights API covers about 90 days of sales, for partners eBay approves; using the Browse API in production needs eBay's approval and a contract too. eBay's
+    [licence](https://developer.ebay.com/join/api-license-agreement) requires a listing's content to be deleted once the listing is no longer public, so its photographs could not be kept. No public API was found for Heritage, LiveAuctioneers,
+    Delcampe, acsearch, Sixbid or NumisBids. Numista has one, which the project uses. The eBay terms were read in search extracts, not in full.
   - **Seen at auction:** Ruanda-Urundi's notes of 1960, often as specimens ([Spink 14008, lot 1447](https://spink.com/lot/14008001447), 100 francs); Haiti's 10 and 20 gourdes of 22 July 1871
     (Heritage 61180, lots 99098 and 99099); the Solomon Islands' 10 shillings of 2 January 1926, no. A/1 04001 (Spink, [reported in 2016](https://www.solomontimes.com/news/british-solomon-islands-10-shillings-worth-thousands/8519)),
     and 5 shillings, no. A/1 05483 (Noble 121, 2019); a Transvaal £1 of 25 January 1872, no. 5279 (Noonans). No sale was found of a Maryland tobacco note or of Mongolia's loan notes of 1921.
   - **Numista:** its API gives each photograph's licence. For the notes above, none has an open one. The north-eastern yuan's [100 yuan](https://en.numista.com/214349) is CC BY-SA.
-- **Free photographs found the same day, not yet added,** for currencies catalogued since with no picture:
-  - American Numismatic Society: the Nabataean drachm (`X-XNB`, [2017.38.172](https://numismatics.org/collection/2017.38.172)), Shaybanid tanga (`X-XSH`, [2000.7.266](https://numismatics.org/collection/2000.7.266)), gold kahavanu (`X-XKH`, [1970.7.1](https://numismatics.org/collection/1970.7.1)),
-    a tetradrachm it gives to Kujula Kadphises (`X-XYU`, [1995.51.328](https://numismatics.org/collection/1995.51.328)), dirhams of Córdoba (`X-XCO`, [1971.316.258](https://numismatics.org/collection/1971.316.258)), Yarkand pul (`X-XYP`, [1920.153.98](https://numismatics.org/collection/1920.153.98)) and
-    North Korean chon of 1959 (`X-KPL`, [2001.23.3](https://numismatics.org/collection/2001.23.3), CC BY-NC).
-  - Commons: Macedonian staters (`X-XMK`, [Archelaos](https://commons.wikimedia.org/w/index.php?curid=73613076), [Amyntas III](https://commons.wikimedia.org/w/index.php?curid=77298948), the Cleveland Museum's), [Novgorod dengas](https://commons.wikimedia.org/w/index.php?curid=108047162) (`X-NVD`, CC0) and [Heraios](https://commons.wikimedia.org/w/index.php?curid=53879422) (`X-XYU`).
-  - Flickr: an [imadi riyal of 1344 AH](https://www.flickr.com/photos/159790300@N03/37720123994) (`X-YEM`, CC BY-NC); that the photograph is the uploader's own is not checked.
+- **Free photographs found the same day and added** (commit `R-086: …`; details in [scripts/pictures/README.md](../../scripts/pictures/README.md)), for currencies catalogued since with no picture: `X-XNB`, `X-XSH`, `X-XKH`,
+  `X-XCO`, `X-XYP`, `X-KPL`, `X-XMK`, `X-NVD`, `X-XYU` and `X-YEM`.
   - Nothing free yet: `X-MUL`, `X-XMD`, `X-UGC`, `X-SNG`, `X-XBD`, `X-XGZ`, `X-XDF`, and `X-CNE` outside Numista. Commons refused further searches that day, so it was searched only through Openverse. Not searched for:
     `X-XBR`, `X-XKS`, `X-XSK` and the units counted in cattle, horses, sheep and rice.
   - **A lead not followed:** the same letter says _Two Centuries of American Banking_ (Clain-Stefanelli, 1975), p. 14, pictures a Virginia receipt of 1743 for 561 pounds of

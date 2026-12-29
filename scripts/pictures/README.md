@@ -1011,6 +1011,20 @@ No coin or note of any of the eight exists, so each is shown by its logo. Souven
   ([sensitivities](../../docs/sensitivities.md)). The front is the side with the signatures; the two sides of
   the 3 dollars and 50 cents were labelled the other way round until 2026-12-28.
 
+## Ten currencies without a picture, 2026-12-28
+
+Currencies catalogued since the last pass, found while searching auction records (R-086). None of these pictures comes from an auction site.
+
+- **American Numismatic Society**, images under the Public Domain Mark: the Nabataean drachm (X-XNB, 2017.38.172), a Shaybanid and a Janid tanga (X-XSH, 2000.7.266 and 2000.7.290), two dirhams of Córdoba
+  (X-XCO, 1971.316.258 and 1917.215.1604), the Yarkand pul (X-XYP, 1920.153.98; the catalogue dates it 1727–45, under the Dzungars), a stater of Perdiccas III (X-XMK, 1963.268.54, which it calls a didrachm)
+  and the gold kahavanu (X-XKH, 1970.7.1, dated 980–1070). Its North Korean 10 and 5 chon of 1959 (X-KPL, 2001.23.3 and 1974.118.5) are CC BY-NC 4.0.
+  The kahavanu and the chon lie on their sides beside a ruler in the museum's photographs, so the app's copies are cropped and turned, and their credits say so.
+- **Commons:** a stater of Archelaus (X-XMK, CNG's own photograph, CC BY-SA 2.5), Heraus's tetradrachm (X-XYU, one photographed in the National Museum of Antiquities of Tajikistan, public domain,
+  and one of CNG's, CC BY-SA 3.0) and four dengas of Novgorod (X-NVD, CC0).
+- **Flickr:** the imadi riyal of 1344 AH (X-YEM), a dealer's own photographs, which it licenses there as CC BY-NC 2.0.
+- **Not used:** the ANS's tetradrachm of Kujula Kadphises (1995.51.328), which it dates 50–90 CE, after X-XYU's end; Commons's `Anonymous Gold Kahavanu.jpg`, about 1056–1236, after X-XKH's end; and
+  Numista's 100 yuan of the north-east (X-CNE, N# 214349), CC BY-SA, as Numista is a collectors' site.
+
 ## Three captions checked on 2026-12-25
 
 - **Genbun koban (X-JPR):** Commons's `Genbun Inari Koban Kin.jpg` was taken out. It shows two foxes facing a jewel,
