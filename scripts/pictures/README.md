@@ -968,6 +968,18 @@ the source's words. `pnpm data:catalog` adds "The back is blank." to their capti
   Its [collection](https://dcr.lib.unc.edu/record/8ca0236d-361d-40fe-a87a-488a9e559220/) of 252 records is all North Carolina's
   money; the records read are marked "Public Domain". It opens in a browser after a check that a person must tick, and its robots
   file closes the search and the images to scripts.
+- UNC's other collections, searched in the browser on 2026-12-28 for "banknote", "paper money", "currency", "coin" and "Confederate
+  note dollar". They settle no more backs. What they hold:
+  - [Paper Currency & Banknotes in the André Savine Collection](https://dcr.lib.unc.edu/record/3e48e3a0-9d24-45a3-8fdb-ab26a4c2c020/):
+    59 notes, bonds and coupons, mostly Russian, 1898 on. The two records read (CK.1124.610 and 618) have a front and a back, describe
+    both in words and say "Public Domain"; the full-size files are only by request to the Wilson Library. Besides the Tsarist, South Russian
+    and Soviet notes: Transcaucasia's 50 roubles (CK.1124.585), Ukraine's 10 hryven of 1918 (586), Poland's 1,000 złotych (597) and
+    a Swiss 100 francs (601).
+  - Its Omsk bond for 50 roubles, 1 May 1919 ([CK.1124.618](https://dcr.lib.unc.edu/record/64d6fbd4-92b8-486c-8893-eade603273eb)), is
+    described as "[reverse blank]". The user saw a printed pattern on the back of Katz's 25 roubles, so X-RUS keeps no line.
+  - The Cooleemee Mill Town Collection has six scans of foreign notes; the three opened are a Japanese-occupation 1 peso, a note's back
+    numbered 50, and Algeria's 5 francs of 16 November 1942. Their terms were not read.
+  - The Preston Davie Collection's folder 23 shows only North Carolina's bills of 1780.
 - Still unsettled, with what was tried:
   - X-PEP 100 pesos 1867: banknote.ws (S353) shows only the front and does not mention the back.
   - X-STR 5,000 réis 1868: banknote.ws lists it (Angola P-10 stamped "S. Thomé") without a word on the back; so does the
