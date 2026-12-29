@@ -252,7 +252,7 @@ test.describe('time dimension (M2)', () => {
 	});
 
 	test('tells years with monthly data from those known by the year only', async ({ page }) => {
-		// Indonesia's high inflation ran from 1962; only 1968 has months.
+		// Indonesia's high inflation ran from 1962; only 1967 (rates alone) and 1968 have months.
 		await page.goto('/?from=IDR&fromYear=1968&to=USD&amount=100');
 		const side = page.locator('.side').first();
 		await expect(side.locator('.spans .by-month')).toHaveCount(1);
@@ -260,7 +260,7 @@ test.describe('time dimension (M2)', () => {
 		await side.getByRole('button', { name: 'Monthly data: which years' }).click();
 		await expect(
 			page.getByRole('dialog', { name: 'Monthly data: which years' }).locator('.years')
-		).toHaveText('1968');
+		).toHaveText('1967–1968');
 		await expect(side.locator('.by-day')).toHaveCount(0);
 
 		// Germany's has days too, from July 1922: marked on the slider, and in its months.
