@@ -211,8 +211,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-167](#r-167) | Did Italian Somaliland's 5 and 10 lire of 1925 circulate?                        | P3  | done       | Claude Code |                                              |
 | [R-171](#r-171) | Currencies on collectors' sites that the catalogue lacks                         | P3  | done       | Claude Code |                                              |
 | [R-172](#r-172) | Indonesia's rupiah in 1963–64: the rate that applied                             | P3  | done       | Claude Code |                                              |
+| [R-173](#r-173) | Governments’ holdings of the eight digital assets, by date                       | P3  | open       |             |                                              |
 
-Next free ID: **R-173**.
+Next free ID: **R-174**.
 
 ---
 
@@ -7891,3 +7892,15 @@ P3 · Suited to: Codex or Claude Code · Origin: R-171 (2026-12-25)
   The rates came from Indonesia's decrees, not from Bank Indonesia.
 - **Left open:** the app's 1965 (1,062.5) is still Reinhart and Rogoff's: 250 to November, then December at the new rupiah's rate. The certificates' prices in 1965 would be needed to do better.
 - **Acceptance:** S1–S4; the rates of 1963–64 by date from the IMF or Bank Indonesia, which transactions each applied to, and a yearly figure proposed for both years.
+
+<a id="r-173"></a>
+
+### R-173 · Governments’ holdings of the eight digital assets, by date
+
+P3 · Suited to: Deep Research then Codex · Origin: user request of 2026-12-28 · [Brief](investigations/R-173-government-digital-assets/TASK.md)
+
+- **Question:** how much BTC, ETH, DOGE, LTC, XRP, SOL, USDC and USDT has each government held, and on what dates, by official records? Is there enough to show on a map over time?
+- **Why governments:** no public source places holders in general. Addresses carry no country, and the country figures found are surveys or models of crypto as a whole (the brief lists what was looked at).
+- **First part:** the PlusToken judgment (China, 2020), which is reported to list six of the eight assets, and the United States.
+- **Gate:** research only. Spec §2 and D8 limit digital assets to prices, so showing holdings needs the user's decision after the handoff.
+- **Acceptance:** S1, S2, S4 and S5; a tier for each figure (S3); a table of dated holdings and events by government and asset; “no record found” kept apart from zero; and a recommendation for each asset: map, list or leave out.
