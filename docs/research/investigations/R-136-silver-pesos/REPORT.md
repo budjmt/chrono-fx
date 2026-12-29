@@ -1223,6 +1223,45 @@ The other years are estimates (E).
 - **The value:** the Guatemalan peso's 22.86 g of silver, as `X-GTP` has it. Four shillings held 20.92 g and an American dollar in quarters 22.4 g (derived). The low end is cut silver, a fifth lighter in Dunlop's time (1844–46, p. 323). C for 1866–68; D for 1869, carried on.
 - **Limits:** the decree is of 22 October, and all of 1866 takes its value. It is the value of the silver money only: copper was still made and used, and no rate for it was found. Around 1870 the departments differed, one taking only round silver, another cut, another silver and copper (Lazo, 1888, p. 73).
 
-**1863–65 stay empty.** The copper pesos of 1862 lost value and went out of use (Lazo, 1888, p. 73), and by 1866 the money was silver, worth about 64 times as much. No source found says when the change came or what the copper passed for on the way. An estimate could be wrong by that whole factor, more than an order of magnitude. Searched: the US _Commercial Relations_ for 1862–67 (Omoa's consul reports only for 1862, when copper money was itself an export), Squier (1870), and Honduran histories. A table of foreign coins of 1860 and Castillo Flores (1974) weren't found.
+**1863–65 stayed empty** (filled with an estimate later the same day, §34). The copper pesos of 1862 lost value and went out of use (Lazo, 1888, p. 73), and by 1866 the money was silver, worth about 64 times as much. No source found says when the change came or what the copper passed for on the way. An estimate could be wrong by that whole factor, more than an order of magnitude. Searched: the US _Commercial Relations_ for 1862–67 (Omoa's consul reports only for 1862, when copper money was itself an export), Squier (1870), and Honduran histories. A table of foreign coins of 1860 and Castillo Flores (1974) weren't found.
 
 **Audit:** an independent audit confirmed the prices, quotations and arithmetic. It corrected the beans to the pound (400 to 320), supplied the count of 1777 and the range of 1763–68, and asked for sources for three statements about Honduras. Two are now cited, and one, the date the nickel became law, is gone.
+
+## 34. Cacao's price at Veracruz, and an estimate for Honduras's 1863–65 (2026-12-28)
+
+The user asked to keep trying for the Honduran peso's 1863–65 and for more cacao prices.
+
+### The Mesoamerican cacao bean: 40 years of 1701–1818, D and E
+
+Ruiz Abreu prints a table of the price of Tabasco's cacao at the port of Veracruz, in his [thesis](https://tesiunamdocumentos.dgb.unam.mx/pmig2016/0192003/0192003.pdf) (UNAM, 1993, Cuadro 2, p. 20) and again in the [_Historia general de Tabasco_](https://cultura.tabasco.gob.mx/wp/wp-content/uploads/2022/02/historia-general-de-tabasco-TOMO-II-cabrera-PRIMERA-PARTE.pdf) (1994, II, p. 13). Both were read on the page images, and they agree. He took the prices mostly from documents in Mexico's national archive. All the readings are in [cacao-veracruz-1701-1818.csv](data/cacao-veracruz-1701-1818.csv); 39 years are used.
+
+| Years | Unit | Pesos | Beans to the real (derived) | Tier |
+| --- | --- | --- | --- | --- |
+| 1701 | carga | 30 | 100 | D |
+| 1745–47 | carga | 17–20 | 150–176 | D |
+| 1748–61 (7 years) | carga | 9–13 | 240–333 | E |
+| 1784–1801 (17 years) | fanega | 26–40 | 139–214 | D |
+| 1805–09 | fanega | 55–74 | 75–101 | D |
+| 1810–18 (6 years) | fanega | 32–60 | 93–174 | D; 1812 E |
+
+- **By the carga:** 24,000 beans, a count, so beans to the real are 24,000 over the price in reales.
+- **By the fanega:** about 44,400 beans, from his own weights (p. 10): 27 kg to the carga and 50 kg to the fanega (derived). Other fanegas are recorded, from 64 to 110 pounds (Miño, pp. 118 and 152), so this is the weaker half. The range allows 320 beans to the pound (§33) and 480.
+- **The top of the range** is Mexico City's price. For Tabasco's cacao Miño's Annex 2 (p. 187) has 4 reales a pound in 1793 (an inventory price, p. 154), 6½–7 in 1806, 7 in 1807 and 12 in 1812. Other years take the one direct comparison found, for Caracas cacao in 1779: bought at Veracruz at 46 pesos a fanega and retailed at up to 5 reales a pound (p. 152), about 1.5 times (derived).
+- **Why 1748–61 are E:** Maracaibo's and Caracas's cacao cost 3¼ to 4⅜ reales a pound in Mexico City in 1754–58, two to three times the port's price of Tabasco's. **1812 is E:** Mexico City paid about five times the port's price, in the middle of the war of independence.
+- **Against the counts:** 1803's price makes 150 to the real, where Humboldt counted 144; 1804's makes 113. 1784's makes 139, near Viera's 128 of 1777. The prices of 1757–61 make 273–333, far from the count of 160 about 1763. A count stays wherever there is one, and the notes of 1745, 1761 and 1805 say that the kind of evidence changes there.
+- **1741, E:** for the sales tax on cacao entering Mexico City, Tabasco's was put at "7 y 8p. @" (Miño, p. 127), so about 170 beans to the real (derived). That this is the cacao's value per arroba, not the tax, is an inference.
+- **Limits:** these are prices of cacao as goods. Nobody is recorded giving these numbers of beans in change.
+- **Not used:** 1765–67, priced by a "tercio" whose size he doesn't give; 1803–04, where Humboldt's count stands; and the table's years before 1701, which already have counts or ranges. Miño (p. 162) also has 80 to 100 beans to the half real for the eighteenth century, undated.
+
+### The Honduran peso, 1863–65, E
+
+No dated rate was found, again. The years now carry an estimate, under the rule of 2026-12-28 that a year stays empty only until there is something better ([sourcing guide](../../sourcing-guide.md#when-to-leave-a-year-empty)).
+
+- **The value:** about 213 copper pesos for one in silver, the geometric middle (derived) of two bounds. The upper is the copper peso's last known rate, 64 for one. The lower is the metal in the coin, about 709 for one.
+- **The metal:** a coin of 27.8 g ([Rodríguez](https://revistabucentauro.com/numismatica/monedas-antiguas-de-honduras-los-pesos-de-1862/)), taken as the 8 pesos though the article doesn't say which, at 17½ cents a pound, New York's lowest price of 1861 ([_Copper Manual_](https://archive.org/details/coppermanualcop03cogoog/page/n152), 1899, p. 144). 1861 is the last year before American prices were in depreciated paper.
+- **Why between them:** Lazo (p. 73) says the coin lost value and went out of use. He adds that when it came back as small change, from 1870, it was at a value so low that nobody could bring in more without loss. Both point below 64 for one.
+- **What it doesn't show:** silver passed too, and a peso in silver was worth 64 times as much or more. The rate from 1866 is the silver one, so the jump that year is a change of coin. The note says so.
+- **Why not go between 1862 and 1866:** they are different coins, so the years between would be a value nobody used.
+- **Searched this time:** the full text of Zepeda Ordóñez (2024); Rodríguez; the Coin Collector's Journal (1888); a [study of the provisional coins](https://archive.org/details/lorenzohonduras8reales) (2026), whose rates are Wells's of the 1850s; a thesis on Honduran money; archive.org's full text for the coquimba and the _moneda provisional_; and Google Books. Stickney's _Monetary History of Central America_ (2017) and Castillo Flores (1974) weren't found online, and are the best leads.
+
+**Audit:** an independent audit confirmed all 39 readings on both printings, the silver and the arithmetic. It corrected the beans to the fanega (35,200 to 44,400), lowered 1748–61 and 1812 to E, found the comparison of 1779 and the valuation of 1741, asked for the notes on changes of evidence, and took Honduras's estimate off the copper's last rate, which was its upper bound.

@@ -6412,6 +6412,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://doi.org/10.18234/secuencia.v0i88.1214'
 		}
 	},
+	'ruiz-abreu-1994': {
+		id: 'ruiz-abreu-1994',
+		name: 'Ruiz Abreu (1994): the price of Tabasco’s cacao at Veracruz, 1701–1818',
+		url: 'https://cultura.tabasco.gob.mx/wp/wp-content/uploads/2022/02/historia-general-de-tabasco-TOMO-II-cabrera-PRIMERA-PARTE.pdf',
+		license:
+			'© the author and the Government of Tabasco (free to read online); figures cited as facts',
+		ref: {
+			type: 'book',
+			author: 'Ruiz Abreu, C. E.',
+			date: '1994',
+			title: 'La economía de Tabasco en la Colonia (Historia general de Tabasco, II)',
+			publisher: 'Gobierno del Estado de Tabasco',
+			url: 'https://cultura.tabasco.gob.mx/wp/wp-content/uploads/2022/02/historia-general-de-tabasco-TOMO-II-cabrera-PRIMERA-PARTE.pdf'
+		}
+	},
 	'covarrubias-2000': {
 		id: 'covarrubias-2000',
 		name: 'Covarrubias (2000): cacao beans as small change in Mexico City, 1763–68',

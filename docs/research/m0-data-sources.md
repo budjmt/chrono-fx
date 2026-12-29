@@ -5103,7 +5103,7 @@ The rates are in `sources/gap-years-r174.ts`, with a verbatim quotation for each
 - **`MNT` 1930–42:** the Bank of Mongolia's history says the rate fell in 1930–33, without a figure. The _Statesman's Year-Books_ of 1930 and 1934 and Russian and English web searches have none.
 - **`X-RUV` 1919 and 1920** stay E: no dated market series turned up.
 - **`X-LRL`:** the _Statesman's Year-Books_ of 1878–95 give no market rate. Those of 1881–86 turn paper dollars into pounds at 5, a fixed rule, so they are not used.
-- **`X-HNP` 1863–65:** the copper peso of 1862 was worth about a sixty-fourth of the silver money of 1866, too far for an estimate. 1866–69 were filled later (R-136, §33).
+- **`X-HNP` 1863–65:** the copper peso of 1862 was worth about a sixty-fourth of the silver money of 1866, too far to estimate between. 1866–69 were filled later (R-136, §33), and 1863–65 with a rough estimate, E (R-136, §34).
 - **`X-INO` 1854–67:** nothing before the official rate of 1868.
 - **`X-OTL` 1856–61:** Pamuk (2000, p. 211) has the paper kaime at 200–220 to the gold lira in the Crimean War and 400 in 1861, but the rates on either side are for coin, so an estimate would mislead.
 - **`THB` 1942–45:** the baht was at par with the yen from 1942, but the yen has no rate to the dollar in these years. Shenoy in the IMF's _Staff Papers_ (1950) is refused to automated reading.
@@ -5173,7 +5173,7 @@ The rates are in `sources/gap-years-r174.ts`, with a verbatim quotation for each
 And these for other reasons:
 
 - **`X-DER` 1945–48:** 1946–48 were filled in the fifth pass, below. **`X-YUF` 1945–54:** the user's decision (R-015).
-- **`X-HNP` 1863–65:** copper gave way to silver worth about 64 times as much, at a date nobody gives.
+- **`X-HNP` 1863–65:** copper gave way to silver worth about 64 times as much, at a date nobody gives. Later filled with a rough estimate, E (R-136, §34).
 
 **A fifth pass, the same day: neutral currencies, gold and free markets.** The user's words: "for the empty ones or big jumps, can you look for a rate to any neutral economy that would be realistic, and then convert from there?" Only prices people really dealt at count, not clearing or decreed rates.
 
@@ -5242,3 +5242,9 @@ The Archivos Nacionales' _Índice de los protocolos de Cartago_, vols. 1–5 (19
 - **Zepeda Ordóñez (2024)**, _La Tribuna_, with the text of the decree of 22 October 1866; read in a browser, since the site refuses scripts. With Swett (1868) and Watkins (1867), both in the public domain, for `X-HNP`, 1866–69, C and D.
 
 [R-136, §33](investigations/R-136-silver-pesos/REPORT.md).
+
+## Tabasco's cacao at Veracruz, 1701–1818 (2026-12-28, R-136)
+
+- **Ruiz Abreu (1994)**, in _Historia general de Tabasco_, II, p. 13; the same table is in his thesis (UNAM, 1993, Cuadro 2, p. 20), free to read online, all rights reserved; figures cited as facts. Prices in pesos by the carga (to 1761) and the fanega (from 1784), mostly from Mexico's national archive. Used for `X-MXC`, 39 years, D and E, with 1741 from Miño Grijalva (2013, p. 127), E.
+
+[R-136, §34](investigations/R-136-silver-pesos/REPORT.md).

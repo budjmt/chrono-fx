@@ -3043,8 +3043,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['JPY', 1942],
 			['X-ICP', 1943],
 			['HKD', 1943],
-			['X-DER', 1945],
-			['X-HNP', 1864]
+			['X-DER', 1945]
 		] as const)
 			expect(run(1, id, y, 'USD', y, 'cti').ok, `${id} ${y}`).toBe(false);
 	});
@@ -4856,7 +4855,47 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		}
 		near(beans(1777), 128, 1e-4); // 16 to a quarter of the half real
 		expect(silver(1777)).toMatchObject({ tier: 'C' });
-		expect(silver(1745)).toMatchObject({ tier: 'E' });
+		expect(silver(1740)).toMatchObject({ tier: 'E' });
+	});
+
+	it('values cacao by Tabasco’s price at Veracruz, 1701–1818 (R-136)', () => {
+		const OZ = 31.1034768;
+		const silver = (y: number) => run(1, 'X-MXC', y, 'XAG', y, 'cti');
+		const real = (y: number) => (y < 1728 ? 25.561 : y < 1772 ? 24.809 : 24.443) / 8;
+		const beans = (y: number) => real(y) / (amount(silver(y)) * OZ);
+		const fanega = (50 * 24_000) / 27;
+		for (const [y, pesos, count] of [
+			[1701, 30, 24_000], // by the carga of 24,000 beans
+			[1745, 17, 24_000],
+			[1784, 40, fanega], // by the fanega of 50 kg, a carga being 27 kg
+			[1793, 32, fanega],
+			[1799, 26, fanega],
+			[1805, 74, fanega], // the dearest
+			[1818, 60, fanega]
+		] as const) {
+			near(beans(y), count / (pesos * 8), 1e-4);
+			expect(silver(y)).toMatchObject({ tier: 'D' });
+		}
+		// Far below Mexico City's prices, so an order of magnitude.
+		for (const [y, pesos, count] of [
+			[1748, 12.5, 24_000], // 12 to 13
+			[1757, 9, 24_000], // the cheapest
+			[1812, 32, fanega]
+		] as const) {
+			near(beans(y), count / (pesos * 8), 1e-4);
+			expect(silver(y)).toMatchObject({ tier: 'E' });
+		}
+		// The tax valuation of 1741: 7 and 8 pesos an arroba of 11.5 kg.
+		near(beans(1741), (11.5 * 24_000) / 27 / 60, 1e-4);
+		expect(silver(1741)).toMatchObject({ tier: 'E' });
+		// The range's top is Mexico City's price: 4 reales a pound in 1793, 12 in 1812.
+		const top = (y: number) =>
+			(real(y) * history.fx['X-MXC']!.anchors!.find((x) => x.year === y)!.low!) / OZ;
+		near(top(1793), 320 / 4, 1e-4);
+		near(top(1812), 320 / 12, 1e-4);
+		// The counts stand where there is one, though 1803 and 1804 have prices too.
+		near(beans(1803), 144, 1e-4);
+		near(beans(1765), 160, 1e-4);
 	});
 
 	it('values the New Kingdom copper deben in silver, 100 to 1 and later 60 to 1 (R-034)', () => {
@@ -9701,9 +9740,15 @@ describe('golden: currencies named in other currencies’ articles (2026-12-21)'
 		const { value, low } = history.fx['X-HNP']!.anchors!.find((x) => x.year === 1862)!;
 		near(value / low!, 64 / 20, 1e-3); // Squier's 20 in 1858 is the other end
 		near(grams('X-HNP', 1862), 8 * grams('X-HNR', 1862), 1e-3);
-		// The copper lost its value in 1863–65, and no rate was found; the money of 1866 was silver.
-		for (const y of [1863, 1864, 1865])
-			expect(run(1, 'X-HNP', y, 'XAG', y, 'cti').ok, `${y}`).toBe(false);
+		// No rate was found for 1863–65: E, between the copper's last one and the metal in the coin.
+		const metal = (27.8 / 8 / 453.59237) * 0.175 * 371.25 * 0.06479891;
+		for (const y of [1863, 1864, 1865]) {
+			near(grams('X-HNP', y), Math.sqrt((silver / 64) * metal), 1e-3);
+			expect(run(1, 'X-HNP', y, 'XAG', y, 'cti')).toMatchObject({ tier: 'E' });
+		}
+		const copper = history.fx['X-HNP']!.anchors!.find((x) => x.year <= 1864 && x.year > 1862)!;
+		near(OZ / copper.high!, metal, 1e-3);
+		near(OZ / copper.low!, silver / 64, 1e-3);
 		for (const [y, tier] of [
 			[1866, 'C'],
 			[1868, 'C'],

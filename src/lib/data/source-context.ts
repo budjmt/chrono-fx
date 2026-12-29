@@ -454,6 +454,13 @@ export const CONTEXT: Record<
 		context:
 			'The Mesoamerican cacao bean, 1718–1735: the yearly price of a pound of cacao in Mexico City, turned into beans to the real at 320 beans to the pound, the count a witness of the time gives. It is the price of cacao as goods; no count of beans given in change was found for these years.'
 	},
+	'ruiz-abreu-1994': {
+		group: 'fx',
+		tier: 'D',
+		tierNote: 'E for 1748–1761 and 1812, when cacao cost several times as much in Mexico City.',
+		context:
+			'The Mesoamerican cacao bean, in 39 years from 1701 to 1818: the price of Tabasco’s cacao at the port of Veracruz, turned into beans to the real at 24,000 beans to the carga, or about 44,400 to the fanega of 50 kg. It is the wholesale price of cacao as goods, not a count of beans given in change. Cacao cost more in Mexico City.'
+	},
 	'covarrubias-2000': {
 		group: 'fx',
 		tier: 'C',
@@ -464,7 +471,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'The Mesoamerican cacao bean, 1777: 128 to the real in Mexico City, from Juan de Viera’s description of the city, as Miño quotes it. His pages also give the market’s rule for turning a pound’s price into beans, used for 1718–1735.'
+			'The Mesoamerican cacao bean, 1777: 128 to the real in Mexico City, from Juan de Viera’s description of the city, as Miño quotes it. His pages also give the market’s rule for turning a pound’s price into beans, used for 1718–1735, and a tax valuation of 1741, an order of magnitude.'
 	},
 	'zepeda-2024': {
 		group: 'fx',
@@ -796,8 +803,9 @@ export const CONTEXT: Record<
 	'heritage-3032': {
 		group: 'fx',
 		tier: 'D',
+		tierNote: 'E for the copper peso of 1863–1865, an estimate.',
 		context:
-			'What Honduras’s copper money was worth in 1859–62. An auction catalogue’s note, which names no source.'
+			'What Honduras’s copper money was worth in 1859–62. An auction catalogue’s note, which names no source. For 1863–65 no rate was found: the copper peso takes a rough estimate between this rate and the copper in the coin.'
 	},
 	'eckfeldt-1842': {
 		group: 'fx',

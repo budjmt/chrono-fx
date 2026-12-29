@@ -3588,6 +3588,7 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   Costa Rica's cacao peso (`X-CRM`, 1699–1817) was added there.
   Later the same day: 160 to the real in 1763–68 (Covarrubias, 2000) and 128 in 1777 (Viera, in Miño, 2013), C, and 1718–35 from the price of a pound of cacao
   (Quiroz, 2014), D ([§33](investigations/R-136-silver-pesos/REPORT.md)). Leads: a decree of 1591 at 150 to the real (Zavala, 1987), and Nicaragua's cacao money to 1869.
+  Then 39 years of 1701–1818 from the price of Tabasco's cacao at Veracruz (Ruiz Abreu, 1994), D and E, and 1741, E (§34 there). The same day `X-HNP` 1863–65 was filled with a rough estimate (E), between the copper peso's last known rate and its metal; a dated rate would improve it.
   <a id="r-044"></a>
 
 **Closed 2026-12-24 by Claude Code** (commit `R-037, …: …`). A verdict for each chain the question names:
@@ -7970,7 +7971,7 @@ corrected. A second pass filled `X-IRQ` before 1900, `X-INO` 1868–1903, `X-RSN
 `X-XTB` 1881–1905 and 1920–37, `X-XTS` 1920–37 and 1947, `X-VNO` 1956–57, `X-VNH` 1970–78 and `X-VNL` 1978. A fourth, after
 the user's rule of 2026-12-28 (below), filled `X-SUB` and `X-SUL` 1930–49, `X-CNU` 1942–46, `X-GRR` 1942–44, `THB` 1946–47, `MNT` 1929–42, and estimates
 for `X-LRL`, `X-INO`, `X-OTL`, `X-INB`, `X-ETS`, `X-XTS`, `X-XTB` and others. A fifth, by neutral currencies, gold and free markets,
-filled `X-CNN` 1942–45 and `X-DER` 1946–48, and put market rates in place of the official ones in `X-GRR` 1941, `X-GRC` 1945 and `JPY` 1946–48. `JPY` 1943–45 are estimates from black-market prices (E). Still empty: `X-DER` 1945, `X-HNP` 1863–65 (1866–69 were filled the same day, [R-136, §33](investigations/R-136-silver-pesos/REPORT.md)), `THB` 1942–45 and the other wartime money nobody
+filled `X-CNN` 1942–45 and `X-DER` 1946–48, and put market rates in place of the official ones in `X-GRR` 1941, `X-GRC` 1945 and `JPY` 1946–48. `JPY` 1943–45 are estimates from black-market prices (E). Still empty: `X-DER` 1945, `THB` 1942–45 and the other wartime money nobody
 could change into dollars; `X-RUV` stays E. **The rule:** a year is left empty only until there are better data, or where practically no real conversions
 could be made at the stated rate ([sourcing guide](sourcing-guide.md#when-to-leave-a-year-empty)). See
 [m0-data-sources.md](m0-data-sources.md#exchange-rates-for-years-that-lacked-one-2026-12-28-r-174).

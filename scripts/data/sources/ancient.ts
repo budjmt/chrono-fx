@@ -11105,6 +11105,79 @@ const COVARRUBIAS = (page: number, quote: string | string[]) =>
 		'https://historicas.unam.mx/publicaciones/publicadigital/libros/moneda/372_04_03_MonedaMenuda.pdf',
 		quote
 	);
+/**
+ * Tabasco's cacao at the port of Veracruz, 1701–1818 (R-136, 2026-12-28): Ruiz Abreu's table of prices
+ * in pesos, by the carga to 1761 and by the fanega from 1784. By his own weights (p. 10) a carga of
+ * 24,000 beans was 27 kg and a fanega 50 kg, so a fanega held about 44,400. The range takes the
+ * market's 320 beans to the pound and a carga of 50 pounds (480), at a fanega of 110 pounds. His prices
+ * of 1765–67 are by the "tercio", whose size he doesn't give, and aren't used; the counts of 1763–68,
+ * 1777 and 1803–04 stand instead of the prices.
+ */
+const RUIZ_TABLE = read(
+	'Ruiz Abreu, C. E. (1994). La economía de Tabasco en la Colonia. In Historia general de Tabasco, II. Villahermosa: Gobierno del Estado de Tabasco, p. 13; the same table in his thesis (UNAM, 1993), Cuadro 2, p. 20',
+	'https://tesiunamdocumentos.dgb.unam.mx/pmig2016/0192003/0192003.pdf',
+	'Precios del cacao de Tabasco en el puerto de Veracruz (en pesos)'
+);
+const RUIZ_WEIGHTS = read(
+	'Ruiz Abreu, C. E. (1993). La economía agrícola de Tabasco en la colonia. Master’s thesis, UNAM, p. 10',
+	'https://tesiunamdocumentos.dgb.unam.mx/pmig2016/0192003/0192003.pdf',
+	[
+		'tres xiquipiles era una carga (24 000 granos), que pesaba 27 kilos',
+		'fanegas de cacao, que a razón de 50 kilos cada una'
+	]
+);
+const BEANS_PER_KG = 24_000 / 27;
+const FANEGA_110 = MINO(118, 'fanegas (de 110 libras)');
+const CACAO_ANNEX = MINO(187, 'Precios de cacao en la Ciudad de México, 1721-1814 (en reales)');
+const CACAO_1779 = MINO(152, [
+	'el llegado a Veracruz últimamente se compró a 46 pesos fanega',
+	'o hasta 5 rs. menudeo por libra'
+]);
+/** Mexico City's retail price over Veracruz's in 1779: 5 reales a pound against 46 pesos a fanega. */
+const CACAO_RETAIL = (5 * 110) / (46 * 8);
+const cacaoAtVeracruz = (
+	year: number,
+	unit: 'carga' | 'fanega',
+	/** Pesos: one price, or the lowest and highest printed. */
+	pesos: number | [number, number],
+	/** Tabasco's cacao in Mexico City that year, reales a pound: the lowest and highest printed. */
+	city?: [number, number],
+	more = ''
+): Standard => {
+	const [least, most] = typeof pesos === 'number' ? [pesos, pesos] : pesos;
+	const middle = (least + most) / 2;
+	const real = year < 1728 ? REAL_SILVER : year < 1772 ? REAL_1728 : REAL_1772;
+	const byCount = unit === 'carga';
+	const count = byCount ? 24_000 : 50 * BEANS_PER_KG;
+	const bean = (price: number, beans: number) => (real * price * 8) / beans;
+	const printed = least === most ? `${least}` : `${least}–${most}`;
+	// 1748–61: far below what cacao cost in Mexico City, so an order of magnitude.
+	const cheap = year >= 1748 && year <= 1761;
+	const above = city
+		? `Tabasco’s cacao was ${city[0] === city[1] ? city[0] : `${city[0]} to ${city[1]}`} reales a pound in Mexico City that year, the top of the range.`
+		: cheap
+			? 'Cacao cost about two to three times as much in Mexico City: Maracaibo’s and Caracas’s were 3¼ to 4⅜ reales a pound in 1754–58. The top of the range is 3¼ reales.'
+			: 'Cacao was dearer in Mexico City: in 1779 its shops asked about 1.5 times the price at the port, the top of the range.';
+	return {
+		years: [year, year],
+		grams: bean(middle, count),
+		low: bean(least, byCount ? count : 110 * 480),
+		high: city
+			? (real * city[1]) / 320
+			: cheap
+				? (real * 3.25) / 320
+				: bean(most, byCount ? count : 110 * 320) * CACAO_RETAIL,
+		tier: cheap || year === 1812 ? 'E' : 'D',
+		how: `From the wholesale price of cacao, not a count of beans in change: Tabasco’s cacao at Veracruz was ${printed} pesos a ${unit} in ${year}, about ${(count / (middle * 8)).toFixed(0)} beans to the real (derived), at 24,000 beans to the carga${byCount ? '' : ' of 27 kg and 50 kg to the fanega; other fanegas are recorded'}. ${above}${more}`,
+		cites: [
+			RUIZ_TABLE,
+			RUIZ_WEIGHTS,
+			...(byCount ? [] : [FANEGA_110, CACAO_POUND_RULE, CARGA_WEIGHT]),
+			...(city || cheap ? [CACAO_ANNEX] : [CACAO_1779])
+		],
+		source: 'ruiz-abreu-1994'
+	};
+};
 const CACAO_STANDARDS: Standard[] = [
 	cacaoRange([1540, 1554], 200, 180, 'the middle sixteenth century'),
 	{
@@ -11168,6 +11241,7 @@ const CACAO_STANDARDS: Standard[] = [
 		source: 'gemelli-1699-6'
 	},
 	cacaoRange([1698, 1700], 140, 50, 'the seventeenth century'),
+	cacaoAtVeracruz(1701, 'carga', 30),
 	cacaoByPound(1718, 3 + 1 / 2, '3½'),
 	cacaoByPound(1721, 3 + 3 / 5, '3⅗'),
 	cacaoByPound(1722, 3 + 2 / 5, '3⅖'),
@@ -11179,6 +11253,46 @@ const CACAO_STANDARDS: Standard[] = [
 	cacaoByPound(1729, 3 + 3 / 4, '3¾'),
 	cacaoByPound(1730, 3 + 1 / 2, '3½'),
 	cacaoByPound(1735, 3 + 1 / 2, '3½', 'Tabasco'),
+	{
+		years: [1741, 1741],
+		grams: (REAL_1728 * 7.5 * 8) / (11.5 * BEANS_PER_KG),
+		low: (REAL_1728 * 7 * 8) / (25 * 480),
+		high: (REAL_1728 * 8 * 8) / (25 * 320),
+		tier: 'E',
+		how: `From a price of cacao, not a count of beans in change: for the sales tax on cacao entering Mexico City in 1741, Tabasco’s was put at 7 and 8 pesos an arroba. That this is its value, not the tax, is an inference from the size of the figure. At 25 pounds (11.5 kg) to the arroba and 24,000 beans to 27 kg, it is about ${((11.5 * BEANS_PER_KG) / 60).toFixed(0)} beans to the real (derived).`,
+		cites: [
+			MINO(127, [
+				'Se cobraron de alcabalas en 1741 por concepto de ingreso del cacao a la Ciudad de México',
+				'Tabasco 7 y 8p. @'
+			]),
+			RUIZ_WEIGHTS,
+			CACAO_POUND_RULE,
+			CARGA_WEIGHT
+		],
+		source: 'mino-2013'
+	},
+	cacaoAtVeracruz(
+		1745,
+		'carga',
+		17,
+		undefined,
+		' The figures for 1718–35 are shop prices in Mexico City, so part of the difference from them is the kind of price.'
+	),
+	cacaoAtVeracruz(1746, 'carga', 20),
+	cacaoAtVeracruz(1747, 'carga', 18),
+	cacaoAtVeracruz(1748, 'carga', [12, 13]),
+	cacaoAtVeracruz(1749, 'carga', [12, 13]),
+	cacaoAtVeracruz(1750, 'carga', [10, 12]),
+	cacaoAtVeracruz(1751, 'carga', [9, 10]),
+	cacaoAtVeracruz(1753, 'carga', [10, 12]),
+	cacaoAtVeracruz(1757, 'carga', 9),
+	cacaoAtVeracruz(
+		1761,
+		'carga',
+		11,
+		undefined,
+		' From 1763 the figure is a count of beans in change, so much of the jump is the kind of evidence.'
+	),
 	{
 		years: [1763, 1768],
 		grams: REAL_1728 / 160,
@@ -11231,6 +11345,23 @@ const CACAO_STANDARDS: Standard[] = [
 		],
 		source: 'mino-2013'
 	},
+	cacaoAtVeracruz(1784, 'fanega', 40),
+	cacaoAtVeracruz(1785, 'fanega', 32),
+	cacaoAtVeracruz(1787, 'fanega', 28),
+	cacaoAtVeracruz(1788, 'fanega', 26),
+	cacaoAtVeracruz(1789, 'fanega', 26),
+	cacaoAtVeracruz(1790, 'fanega', 28),
+	cacaoAtVeracruz(1791, 'fanega', 30),
+	cacaoAtVeracruz(1792, 'fanega', 30),
+	cacaoAtVeracruz(1793, 'fanega', 32, [4, 4]),
+	cacaoAtVeracruz(1794, 'fanega', 36),
+	cacaoAtVeracruz(1795, 'fanega', 40),
+	cacaoAtVeracruz(1796, 'fanega', 40),
+	cacaoAtVeracruz(1797, 'fanega', 40),
+	cacaoAtVeracruz(1798, 'fanega', 40),
+	cacaoAtVeracruz(1799, 'fanega', 26),
+	cacaoAtVeracruz(1800, 'fanega', 28),
+	cacaoAtVeracruz(1801, 'fanega', 40),
 	{
 		years: [1803, 1804],
 		grams: REAL_1772 / 144,
@@ -11250,7 +11381,30 @@ const CACAO_STANDARDS: Standard[] = [
 			GIBSON_358
 		],
 		source: 'humboldt-1811-3'
-	}
+	},
+	cacaoAtVeracruz(
+		1805,
+		'fanega',
+		74,
+		undefined,
+		' The price at the port rose from 49 pesos in 1804 to 74. The figure for 1803–04 is Humboldt’s count of beans in change, so the rest of the jump is the kind of evidence.'
+	),
+	cacaoAtVeracruz(1806, 'fanega', 70, [6.5, 7]),
+	cacaoAtVeracruz(1807, 'fanega', 70, [7, 7]),
+	cacaoAtVeracruz(1808, 'fanega', 70),
+	cacaoAtVeracruz(1809, 'fanega', 55),
+	cacaoAtVeracruz(1810, 'fanega', 40),
+	cacaoAtVeracruz(1811, 'fanega', 35),
+	cacaoAtVeracruz(
+		1812,
+		'fanega',
+		32,
+		[12, 12],
+		' That is about five times the price at the port, in the middle of the war of independence.'
+	),
+	cacaoAtVeracruz(1816, 'fanega', 36),
+	cacaoAtVeracruz(1817, 'fanega', 42),
+	cacaoAtVeracruz(1818, 'fanega', 60)
 ];
 /**
  * The Kushan gold dinara (R-024, 2026-12-14; R-128, 2026-12-20): about 8 g, struck from Vima
@@ -15826,6 +15980,8 @@ const HONDURAS_REAL: Standard[] = [
 		source: 'heritage-3032'
 	}
 ];
+/** The copper in a peso of 1862 at New York's lowest price of 1861, in grams of silver by the dollar. */
+const HN_COPPER = (27.8 / 8 / 453.59237) * 0.175 * (371.25 * 0.06479891);
 const HONDURAS_SILVER_PESO: Standard[] = [
 	{
 		years: [1862, 1862],
@@ -15833,13 +15989,39 @@ const HONDURAS_SILVER_PESO: Standard[] = [
 		low: HN_SILVER.later / 64,
 		high: HN_SILVER.later / 20,
 		tier: 'D',
-		how: 'The first peso was copper, struck in England to replace the old provisional coins and counted in the same money: about 64 for one in silver (derived), from an auction catalogue that names no source; Squier had 20 in 1858 (the top of the range). It was accepted at first, then lost value and went out of use; no rate was found for 1863–65.',
+		how: 'The first peso was copper, struck in England to replace the old provisional coins and counted in the same money: about 64 for one in silver (derived), from an auction catalogue that names no source; Squier had 20 in 1858 (the top of the range). It was accepted at first, then lost value and went out of use.',
 		cites: [
 			HERITAGE_64,
 			heritage2014Honduras('the denominations of these coins are stated in Moneda Provisional'),
 			lazo1888(
 				73,
 				'Tuvo esta moneda aceptación al principio, pero cuando se notó la gran cantidad que había en circulación, fué perdiendo su valor y hasta dejó de circular.'
+			)
+		],
+		source: 'heritage-3032'
+	},
+	{
+		years: [1863, 1865],
+		grams: Math.sqrt((HN_SILVER.later / 64) * HN_COPPER),
+		low: HN_COPPER,
+		high: HN_SILVER.later / 64,
+		tier: 'E',
+		how: `A rough estimate for the copper peso of 1862: no rate was found for these years. A peso in silver, which passed too, was worth 64 times as much or more. The copper lost value and went out of use, at a date no source gives. So this is the geometric middle, about ${Math.sqrt((64 * HN_SILVER.later) / HN_COPPER).toFixed(0)} for one in silver (derived), between its last known rate, 64, and the copper in the coin: 27.8 g, taken as the 8 pesos, at New York’s lowest copper price of 1861, the last year before American prices were in depreciated paper. From 1866 the rate here is the silver one, so the jump that year is a change of coin, not a rise in value.`,
+		cites: [
+			HERITAGE_64,
+			lazo1888(73, [
+				'Tuvo esta moneda aceptación al principio, pero cuando se notó la gran cantidad que había en circulación, fué perdiendo su valor y hasta dejó de circular.',
+				'dándole un valor tal, que fuese imposible introducir otra igual sin pérdida'
+			]),
+			read(
+				'Rodríguez, Y. Monedas antiguas de Honduras: los pesos de 1862. Bucentauro',
+				'https://revistabucentauro.com/numismatica/monedas-antiguas-de-honduras-los-pesos-de-1862/',
+				'Tenían un diámetro de 41 mm y pesaban 27.80 gramos.'
+			),
+			read(
+				'Copper Manual, vol. 2 (New York: D. Houston & Co., 1899), p. 144, 1861: 17½ to 27 cents a pound',
+				'https://archive.org/details/coppermanualcop03cogoog/page/n152',
+				'the highest and lowest prices in cents per pound for Lake Superior refined ingot copper in the New York market for the past 38 years'
 			)
 		],
 		source: 'heritage-3032'

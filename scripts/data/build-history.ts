@@ -353,6 +353,7 @@ const SHORT: Record<string, string> = {
 	'cartago-protocolos': 'the notaries of Cartago',
 	'quiroz-2014': 'Quiroz (2014)',
 	'covarrubias-2000': 'Covarrubias (2000)',
+	'ruiz-abreu-1994': 'Ruiz Abreu (1994)',
 	'mino-2013': 'Miño Grijalva (2013)',
 	'zepeda-2024': 'a Honduran decree of 1866',
 	'board-of-trade-journal': 'the Board of Trade’s journal',
