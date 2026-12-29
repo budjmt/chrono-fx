@@ -4847,7 +4847,13 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(value('X-MAI', 'X-MAC', 1675), (3.5 * 0.75) / 20, 1e-5); // a quarter off for coin
 		near(value('X-MAI', 'X-MAC', 1683), 2 / 20, 1e-5); // a third off
 		near(value('X-USK', 'X-XSD', 1779), 1, 1e-5); // a buck, a dollar
-		for (const y of [1762, 1770, 1788, 1806]) near(value('X-USK', 'X-XSD', y), 1, 1e-5); // 7s 6d in 1762
+		for (const y of [1759, 1762, 1770, 1788, 1806]) near(value('X-USK', 'X-XSD', y), 1, 1e-5); // 7s 6d in 1762
+		near(value('X-USS', 'X-SCC', 1716), 5 / 20, 1e-5); // five shillings a pound
+		near(value('X-USS', 'X-SCC', 1718), 1, 1e-5); // a pound of skins, a pound of money
+		near(value('X-USS', 'X-SCC', 1741), 17.25 / 20, 1e-5);
+		near(value('X-USS', 'X-SCC', 1757), 15 / 20, 1e-5);
+		near(value('X-USS', 'X-SCC', 1762), 1527.4375 / 1834, 1e-5); // the auction, not the store's 10s
+		near(value('X-USM', 'X-XSD', 1823), 1 / 20, 1e-5); // 2½ hand-widths to the real
 		near(value('X-USH', 'X-XSD', 1791), 1 / 2, 1e-5); // 100 chalks, or $50
 		for (const y of [1796, 1797]) near(value('X-USH', 'X-XSD', y), 1 / 4, 1e-5);
 		near(value('X-USF', 'X-XSD', 1785), 20 / 6, 1e-5); // six shillings to the dollar

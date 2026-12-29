@@ -617,6 +617,8 @@ const periods = new Map<string, Period[]>();
 		'X-BRA',
 		'X-BRP',
 		'X-USH',
+		'X-USS',
+		'X-USM',
 		'X-USF',
 		'X-BRK',
 		'X-PTI',

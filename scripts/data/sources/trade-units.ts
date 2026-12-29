@@ -33,7 +33,9 @@ import {
 	MARANHAO_CLOTH,
 	MORE_AMERICAN_GOODS,
 	PARA_CACAO,
-	PEARLS
+	PEARLS,
+	CHUMASH_BEADS,
+	TRADE_SKINS
 } from './american-goods-more.js';
 import { RICE_AND_SILK, SILK } from './rice-silk.js';
 import { CROP_UNITS, MARYLAND_TOBACCO, STIPEND_RICE, VIRGINIA_TOBACCO } from './crop-units.js';
@@ -1342,6 +1344,9 @@ export const TRADE_UNIT_SERIES: AncientSeries[] = [
 	{ id: 'X-MAI', hub: 'X-MAC', reach: 3, anchors: points('X-MAI', CORN) },
 	// 18 years part the rates of 1788 and 1806, all of about a dollar, though 1788’s may be two.
 	{ id: 'X-USK', hub: 'X-XSD', reach: 18, anchors: points('X-USK', BUCKS) },
+	// A pound was at 15 or 16 shillings on both sides of the longest gap joined, 1748 to 1757.
+	{ id: 'X-USS', hub: 'X-SCC', reach: 9, anchors: points('X-USS', TRADE_SKINS) },
+	{ id: 'X-USM', hub: 'X-XSD', reach: 0, anchors: points('X-USM', CHUMASH_BEADS) },
 	{ id: 'X-USL', hub: 'X-XSD', reach: 6, anchors: points('X-USL', DEERSKINS) },
 	{ id: 'X-USY', hub: 'USD', reach: 0, anchors: points('X-USY', DENTALIUM) },
 	{ id: 'X-VER', hub: 'X-XSD', reach: 0, anchors: points('X-VER', PEARLS) },

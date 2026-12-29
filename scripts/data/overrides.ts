@@ -984,6 +984,8 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-BRA': ['BR'],
 	'X-BRP': ['BR'],
 	'X-USH': ['US'],
+	'X-USS': ['US'],
+	'X-USM': ['US'],
 	'X-USF': ['US'],
 	'X-BRK': ['BR'],
 	'X-USW': ['US'], // New England, New Netherland and New York
@@ -1130,6 +1132,8 @@ export const PLACES: Record<string, string[]> = {
 	'X-BRA': ['Rio de Janeiro', 'Bahia'],
 	'X-BRP': ['Maranhão', 'Piauí'],
 	'X-USH': ['Creek (Muscogee) country'],
+	'X-USS': ['South Carolina', 'Cherokee country'],
+	'X-USM': ['Chumash country', 'Santa Barbara Channel'],
 	'X-USF': ['State of Franklin', 'Washington District'],
 	'X-BRK': ['Pará', 'Belém'],
 	'X-CWP': ['Curaçao', 'Curaçou'],
@@ -15130,6 +15134,9 @@ export const NO_FLAG: Record<string, string> = {
 	'X-BRA': 'Rio de Janeiro and Bahia under Portugal, not the Republic of Brazil',
 	'X-BRP': 'the Portuguese State of Maranhão, not all of Brazil',
 	'X-BRK': 'the captaincy of Pará under Portugal, not the Republic of Brazil',
+	'X-USS': 'a trade between a British colony and Indigenous nations, before the United States',
+	'X-USM':
+		'the country of the Chumash, colonised by Spain and later held by Mexico, not the State of California',
 	'X-USH': 'the country of the Creek (Muscogee) towns, not the States of Georgia or Alabama',
 	'X-USF': 'the State of Franklin, never admitted to the Union, not Tennessee',
 	'X-USK': 'the country of the Lenape, Shawnee and their neighbours, not the State of Ohio',

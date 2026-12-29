@@ -1373,7 +1373,7 @@ The user asked for the newest study of axe-money, for better buckskin data, and 
 
 ### Axe-money
 
-- **The newest study** is Montalvo-Puente, Lago, Cardarelli, Constantine-Castro and Pérez-Molina (2026), "Counting rather than weighing", _Journal of Archaeological Science: Reports_ 69 ([record](https://cris.unibo.it/handle/11585/1030593), CC BY). From 3,588 pieces of 500–1532 it finds no standard weight but two sizes, and reads them as money that was counted. Only the abstract was read, and it gives no rate. The publisher's page tests for robots, and the university's copy refuses scripts.
+- **The newest study** is Montalvo-Puente, Lago, Cardarelli, Constantine-Castro and Pérez-Molina (2026), "Counting rather than weighing", _Journal of Archaeological Science: Reports_ 69 ([record](https://cris.unibo.it/handle/11585/1030593), CC BY). From 3,588 pieces of 500–1532 it finds no standard weight but two sizes, and reads them as money that was counted. Only the abstract was read at first; the whole study was read later that day and gives no rate (section 38). The publisher's page tests for robots, and the university's copy refuses scripts.
 - **Chincha, Peru:** the colonial _Aviso_, printed in [Rostworowski 1970](https://revistas.ucm.es/index.php/REAA/article/download/REAA7070110135A/25537) (p. 171), says that Chincha's people "compraban y vendian con cobre" and had fixed what each _marco_ of copper was worth. It does not say how much. It adds that they valued gold at "más de diez veces el peso de plata". That is a floor for gold against silver, not a rate for copper, so nothing was added.
 
 ### Decisions
@@ -1395,3 +1395,39 @@ The user asked for the newest study of axe-money, for better buckskin data, and 
 - **Leads:** 49 buckskins at 5s. in Philadelphia in October 1712 (Hanna, vol. 2); peltry prices in livres at Fort Chartres in December 1766 (_The New Régime_, p. 361); the Pittsburgh Waste Book of 1759–60; Braund on the Creek trade.
 
 **Audit and review:** an independent audit found the chalk rate of December 1797 and the cacao price of 1744, showed that the cacao value of 1730 rested on a proposed wage, and corrected a sentence on Franklin's salaries, the money of 1761–63, the source of 1788 and Pará's end date. Its new readings were checked in the texts. A sensitivity review led to the name "Creek chalk (Muscogee)", the notes on Cherokee land and on Indigenous labour in Pará, and clearer wording on the robbery and the ransom.
+
+## 38. Carolina's trade deerskins, Chumash beads, bucks from 1759, and the map's colours (2026-12-29)
+
+The user saved the full axe-money study, asked for the work to go on, and then said that axe-money's colour was too near cacao's. The readings are in [deerskins-carolina-1716-65.csv](data/deerskins-carolina-1716-65.csv) and [american-goods.csv](data/american-goods.csv).
+
+| Good                                     | Code    | Years valued                          | Rate                                                                            | Tier |
+| ---------------------------------------- | ------- | ------------------------------------- | ------------------------------------------------------------------------------- | ---- |
+| South Carolina trade deerskin, the pound | `X-USS` | 1716–18, 1741–45, 1748, 1757, 1762–65 | 5s. of the colony's money in 1716, about £1 by 1718, 14s. to 17s. 3d. from 1741 | C, D |
+| Chumash shell beads, the hand-width      | `X-USM` | 1823                                  | 20 to the Spanish dollar                                                        | E    |
+| Ohio country buckskin                    | `X-USK` | 1759–60 (new)                         | a dollar a buck                                                                 | D    |
+
+### Axe-money: the study in full
+
+It gives no rate for Ecuador or Peru. The 3,588 pieces fall into two sizes, with middle heights of 4.9 and 7.8 cm, and follow no standard of weight. The authors read them as money that was counted, and say that it was hard for them to serve "as a standard of value" (p. 12). One lead was not read: the Anonymous of Quito on what working axes were worth (Salomon 2011, pp. 176–178). Dalton's thesis on Chincha (Deep Blue) refuses scripts.
+
+### Decisions
+
+- **Carolina, 1716–18:** the colony's commissioners set 5s. a pound for buying skins. Goods bought from merchants were priced in skins at 2s. 6d., or money "at double the Rate", which is the same 5s. By December 1717 a piece of cloth cost 76 pounds of skins "or the same Sum of current Money". So 1717 has the middle of the year, at D.
+- **1741–48:** a list of "the Price of Leather" that the governor found in a book of entries in 1753. It does not say "a pound"; a letter of 1757 does.
+- **1762–65:** the public's auctions in Charleston, divided by the weight of each load carried down. Matching a load to the next sale is an inference. The store at Keowee took paper at only 10s. a pound in 1762 and called it a loss, so that is the end of the range.
+- **The years between** are joined up to 9 years apart (E). 1719–40 stays empty.
+- **Bucks, 1759–60:** the [Pittsburgh Waste Book](https://digital.library.pitt.edu/islandora/object/pitt%3A31735061278424), the ledger of Pennsylvania's agent, takes fall deerskins at 1s. 6d. a pound. 319 skins on five of its pages averaged 6s. 6d., and a five-pound skin came to the 7s. 6d. of a dollar. The ledger does not say which were bucks, so D.
+- **Chumash beads:** Fauvelle (2024, 2025) reports, from Woodward 1934 (p. 119), Daniel Hill's two and a half hand-widths to the real. Hill reached the coast in 1823. The report may be as late as about 1840, and whether he meant the breadth of a hand or a turn round it is not known.
+- **No price of a person is used.** The Carolina papers have them, as the trade also bought enslaved Indigenous people; the note says so.
+
+### The map's colours
+
+A currency that follows no other takes the hue of its code. The hues of codes that differ only in the last letter are 1° apart, so cacao, axe-money and cotton cloaks were all one violet, and six kinds of American skins, beads and paper one blue. 42 currencies of the Americas added in R-136 now have a first colour set by hand (`FIRST` in `src/lib/domain/lineage-colours.ts`). Each was chosen by a search for the greatest distance, in both themes, from whatever was in use in the same place, beside it, or there within 30 years. Currencies there before R-136 keep their colours, and so do lines of descent that run into them. The pounds of the thirteen colonies, which are older entries, are still alike: Massachusetts, Pennsylvania and Virginia are within 9° of each other.
+
+### Looked for and not added
+
+- **Quito's _chaquira_:** still no price.
+- **Fort Wayne:** Poinsatte has deerskins at $1.25, a "nominal" price with no year. It is the end of the range for 1806.
+- **Leads:** Woodward 1934 (_Masterkey_ 8(4), pp. 118–123) for Hill's own words; more pages of the Waste Book; deerskin prices of 1719–40.
+
+**Audit and review:** an independent audit found the prices of 1718, 1741–57 and the auctions of 1762–65, which replaced a store's rate of 10s. for 1762, and corrected the page and date of the beads. Its figures were checked on the page images. A sensitivity review led to the notes on enslaved Indigenous people and on the missions, and to the place lines.

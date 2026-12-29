@@ -8,6 +8,10 @@ import { AFRICAN_COMPANY } from './american-goods.js';
 import {
 	CHALK_SKINS,
 	CHALK_TROUBLE,
+	CHUMASH_AGE,
+	FAUVELLE_PONCO,
+	SKIN_SLAVES,
+	SKIN_TABLE,
 	DENTALIUM_MONEY,
 	FRANKLIN_MONEY,
 	PARA_COIN_ARRIVES,
@@ -386,12 +390,30 @@ export const NOTES: Note[] = [
 	},
 	{
 		id: 'X-USK',
-		text: 'Its dates start with an early price in bucks: in 1748 Conrad Weiser, Pennsylvania’s envoy, told the people of Logstown on the Ohio that a cask of whiskey would cost them five. No value in money was found before 1761.',
+		text: 'Its dates start with an early price in bucks: in 1748 Conrad Weiser, Pennsylvania’s envoy, told the people of Logstown on the Ohio that a cask of whiskey would cost them five. No value in money was found before 1759.',
 		cites: [
 			read(
 				'Weiser, C. (1748). Journal of a Tour to the Ohio, in Thwaites, R. G., ed. (1904), Early Western Travels, vol. 1',
 				'https://www.gutenberg.org/ebooks/73714',
 				'every cask of Whiskey shall be sold to You for 5 Bucks in your Town'
+			)
+		]
+	},
+	{
+		id: 'X-USS',
+		text: 'South Carolina ran the trade with its Indigenous neighbours itself in 1716–18, and with the Cherokee in 1762–65. In 1718 its price list for trade within the settlements put a gun at 16 pounds of heavy dressed deerskin. The colony’s commissioners also had enslaved Indigenous people bought, and sold them at auction in Charleston. No price in money was found between 1718 and 1741.',
+		cites: [SKIN_TABLE, SKIN_SLAVES]
+	},
+	{
+		id: 'X-USM',
+		text: 'Shell beads were money in the region for over a thousand years before Europeans came. The dates here are those of two written accounts, not of the beads. In these years Spanish missions relied on Chumash labour. In 1792 José Longinos Martínez called the unit a ponco: two turns about the wrist and the extended third finger. How Hill’s hand-width relates to it is not known.',
+		cites: [
+			CHUMASH_AGE,
+			FAUVELLE_PONCO,
+			read(
+				'US National Park Service. Native Inhabitants, Channel Islands National Park',
+				'https://www.nps.gov/chis/learn/historyculture/nativeinhabitants.htm',
+				'The mission system depended on the use of native labor to propel industry and the economy'
 			)
 		]
 	},

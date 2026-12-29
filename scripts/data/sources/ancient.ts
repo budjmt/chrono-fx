@@ -3940,6 +3940,7 @@ export interface AncientSeries {
 		| 'X-MXC'
 		| 'X-BBC'
 		| 'X-MAC'
+		| 'X-SCC'
 		| 'X-PTR';
 	reach: number;
 	anchors: AncientAnchor[];

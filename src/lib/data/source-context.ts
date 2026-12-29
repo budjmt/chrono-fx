@@ -1525,6 +1525,31 @@ export const CONTEXT: Record<
 		context:
 			'The average price of a buckskin at Fort Wayne in February 1806, from a booklet that names no source.'
 	},
+	'pittsburgh-waste-book': {
+		group: 'fx',
+		tier: 'D',
+		context: 'What deerskins were worth at Pittsburgh in 1759–60, in an agent’s ledger.'
+	},
+	'sc-indian-trade-1718': {
+		group: 'fx',
+		tier: 'C',
+		context: 'What a pound of deerskin was worth in South Carolina’s money in 1716–18.'
+	},
+	'sc-indian-affairs-1754': {
+		group: 'fx',
+		tier: 'C',
+		context: 'What a pound of deerskin was worth in South Carolina’s money in 1741–48.'
+	},
+	'sc-cherokee-trade-1765': {
+		group: 'fx',
+		tier: 'C',
+		context: 'What a pound of deerskin was worth in South Carolina’s money in 1757–65.'
+	},
+	'fauvelle-2025': {
+		group: 'fx',
+		tier: 'E',
+		context: 'What Chumash shell beads were worth in Spanish reales, as a sailor reported it.'
+	},
 	'swan-1855': {
 		group: 'fx',
 		tier: 'C',

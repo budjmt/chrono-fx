@@ -4636,6 +4636,80 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.rrcs.org/downloads/ohios%20historic%20indians%2038%20pages.pdf'
 		}
 	},
+	'pittsburgh-waste-book': {
+		id: 'pittsburgh-waste-book',
+		name: 'Pittsburgh Waste Book, deerskins at Pittsburgh: 1759–60',
+		url: 'https://digital.library.pitt.edu/islandora/object/pitt%3A31735061278424',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Allen, G.',
+			date: '1760',
+			title: 'Pittsburgh Waste Book, 19 June 1759 – 19 June 1760',
+			detail:
+				'Manuscript ledger, Darlington Collection, University of Pittsburgh, images 5, 8, 60, 90 and 120',
+			url: 'https://digital.library.pitt.edu/islandora/object/pitt%3A31735061278424'
+		}
+	},
+	'sc-indian-trade-1718': {
+		id: 'sc-indian-trade-1718',
+		name: 'South Carolina’s Indian trade commissioners, deerskins (1955): 1716–18',
+		url: 'https://scdah.sc.gov/research-and-genealogy/resources/native-american-resources',
+		license: 'Figures cited as facts',
+		ref: {
+			type: 'book',
+			author: 'McDowell, W. L. (ed.)',
+			date: '1955',
+			title:
+				'Journals of the Commissioners of the Indian Trade, September 20, 1710 – August 29, 1718',
+			detail:
+				'Columbia: South Carolina Archives Department, pp. 72, 92, 162, 171, 241, 263, 269, 313',
+			url: 'https://scdah.sc.gov/research-and-genealogy/resources/native-american-resources'
+		}
+	},
+	'sc-indian-affairs-1754': {
+		id: 'sc-indian-affairs-1754',
+		name: 'South Carolina’s Indian affairs papers, deerskins (1958): 1741–48',
+		url: 'https://scdah.sc.gov/research-and-genealogy/resources/native-american-resources',
+		license: 'Figures cited as facts',
+		ref: {
+			type: 'book',
+			author: 'McDowell, W. L. (ed.)',
+			date: '1958',
+			title: 'Documents Relating to Indian Affairs, May 21, 1750 – August 7, 1754',
+			detail: 'Columbia: South Carolina Archives Department, p. 388',
+			url: 'https://scdah.sc.gov/research-and-genealogy/resources/native-american-resources'
+		}
+	},
+	'sc-cherokee-trade-1765': {
+		id: 'sc-cherokee-trade-1765',
+		name: 'South Carolina’s Cherokee trade directors, deerskins (1970): 1757–65',
+		url: 'https://scdah.sc.gov/research-and-genealogy/resources/native-american-resources',
+		license: 'Figures cited as facts',
+		ref: {
+			type: 'book',
+			author: 'McDowell, W. L. (ed.)',
+			date: '1970',
+			title: 'Documents Relating to Indian Affairs, 1754–1765',
+			detail:
+				'Columbia: South Carolina Department of Archives and History, pp. 387, 518–54, 566, 597',
+			url: 'https://scdah.sc.gov/research-and-genealogy/resources/native-american-resources'
+		}
+	},
+	'fauvelle-2025': {
+		id: 'fauvelle-2025',
+		name: 'Fauvelle, Chumash shell beads as money (2025): 1823',
+		url: 'https://doi.org/10.1007/s10816-025-09694-9',
+		license: 'CC BY 4.0',
+		ref: {
+			type: 'article',
+			author: 'Fauvelle, M.',
+			date: '2025',
+			title: 'The Trade Theory of Money: External Exchange and the Origins of Money',
+			detail: 'Journal of Archaeological Method and Theory 32:23, p. 6, citing Woodward 1934',
+			url: 'https://doi.org/10.1007/s10816-025-09694-9'
+		}
+	},
 	'swan-1855': {
 		id: 'swan-1855',
 		name: 'Swan, chalks in the Creek trade (in Schoolcraft 1855): 1791',

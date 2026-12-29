@@ -2,9 +2,9 @@
  * More goods that were money in the Americas (R-136, 2026-12-29): Indian corn in Massachusetts, bucks and
  * shaved deerskins west of the Appalachians, the Klamath River's dentalium shells, Caracas's pearls, and sugar and
  * cotton cloth in Brazil; and, added later that day, the Creek trade's chalk, the State of Franklin's
- * money and Pará's cacao. Each point is a rate that its source states, or simple arithmetic on one
+ * money and Pará's cacao; and South Carolina's trade deerskins and the Chumash shell beads. Each point is a rate that its source states, or simple arithmetic on one
  * (derived). The evidence, with what was left out, is in
- * docs/research/investigations/R-136-silver-pesos/REPORT.md, sections 36 and 37.
+ * docs/research/investigations/R-136-silver-pesos/REPORT.md, sections 36 to 38.
  */
 import type { Currency, Tier, Year } from '../../../src/lib/domain/types.js';
 import { book, read, type Citation } from '../cite.js';
@@ -109,6 +109,45 @@ export const MORE_AMERICAN_GOODS: Currency[] = [
 		],
 		1653,
 		1749
+	),
+	// Deerskins were counted as money before this: these are the years with a price in money.
+	good(
+		'X-USS',
+		'South Carolina trade deerskin (pound)',
+		[
+			'deerskin',
+			'heavy dressed deerskin',
+			'leather',
+			'skins',
+			'Cherokee',
+			'Catawba',
+			'Winyah',
+			'Waccamaw',
+			'Keowee',
+			'Charleston',
+			'Carolina'
+		],
+		1716,
+		1765
+	),
+	// From the first account of it as money to the year Hill's rate is put at.
+	good(
+		'X-USM',
+		'Chumash shell beads (hand-width)',
+		[
+			'shell bead',
+			'Olivella',
+			'ponco',
+			'achum',
+			'shell money',
+			'Chumash',
+			'Santa Barbara',
+			'Channel Islands',
+			'California'
+		],
+		1792,
+		1823,
+		{ wiki: 'Chumash people' }
 	),
 	// The first and last years in which it was found as a unit of account (Swan p. 261; Hawkins).
 	good(
@@ -520,7 +559,28 @@ const BIGGS = read(
 	'https://archive.org/details/narrativeofcapti00bigg',
 	['which they considered equal to $260 in silver', 'took their thirty dollars of balance']
 );
+const WASTE_BOOK = (image: string, quote: string | string[]) =>
+	read(
+		`Allen, G. (1759–60). Pittsburgh Waste Book, image ${image}. University of Pittsburgh, Darlington Collection`,
+		`https://digital.library.pitt.edu/islandora/object/pitt%3A31735061278424-${image}`,
+		quote
+	);
 export const BUCKS: Point[] = [
+	{
+		years: [1759, 1760],
+		value: 1,
+		low: 0.77,
+		high: 1.7,
+		tier: 'D',
+		source: 'pittsburgh-waste-book',
+		how: 'One Spanish dollar, as in 1761. Pennsylvania’s agent at Pittsburgh took fall deerskins by weight at 1s 6d a pound, so a skin of five pounds came to 7s 6d, a dollar (derived). The ledger does not say which were bucks. The 319 fall skins read on five of its pages averaged 6s 6d; the lots ran from 4s 6d a skin to 9s 9d, the ends of the range. Summer and shaved skins, which were lighter, are left out.',
+		cites: [
+			WASTE_BOOK('0005', '3 Fall Skins 13 lb 1/6 19 6'),
+			WASTE_BOOK('0060', '1 Fall Skin Wt 3 lb at 1/6 0 4 6'),
+			WASTE_BOOK('0090', '6 Fall Skins Wt 39 a 1/6 2 18 6'),
+			DOLLAR_AT_7S6D
+		]
+	},
 	{
 		years: [1761, 1763],
 		value: 1,
@@ -557,9 +617,11 @@ export const BUCKS: Point[] = [
 	{
 		years: [1806, 1806],
 		value: 1,
+		low: 0.8,
+		high: 1,
 		tier: 'D',
 		source: 'ohs-tribes',
-		how: 'One US dollar: the average price of a buckskin by the trader at Fort Wayne on 8 February 1806, as the Ohio Historical Society gives it without naming its source. Doeskins were 67 to 75 cents. Howe gives the same dollar for the early days of Mount Vernon, Ohio. The dollar is taken as a Spanish one, which was worth about the same.',
+		how: 'One US dollar: the average price of a buckskin by the trader at Fort Wayne on 8 February 1806, as the Ohio Historical Society gives it without naming its source. Doeskins were 67 to 75 cents. Howe gives the same dollar for the early days of Mount Vernon, Ohio. A history of Fort Wayne has $1.25 a deerskin, a “nominal” price with no year, the end of the range. The dollar is taken as a Spanish one, which was worth about the same.',
 		cites: [
 			read(
 				'Ohio Historical Society. Historic American Indian Tribes of Ohio, p. 13',
@@ -570,6 +632,266 @@ export const BUCKS: Point[] = [
 				'Howe, H. (1852). Historical Collections of Ohio, p. 274',
 				'https://archive.org/details/historicalcollec00howe_2',
 				'According to their skin currency'
+			),
+			read(
+				'Poinsatte, C. (1976). Outpost in the Wilderness: Fort Wayne, 1706–1828, p. 42',
+				'https://www.gutenberg.org/ebooks/55762',
+				'Skins were worth deer, $1.25'
+			)
+		]
+	}
+];
+
+// ── South Carolina's trade deerskins ──────────────────────────────────────────
+const SC_TRADE = (page: number, part: string, quote: string | string[]) =>
+	read(
+		`Journals of the Commissioners of the Indian Trade, 1710–1718 (McDowell, W. L., ed., 1955), p. ${page}`,
+		`https://scdah.sc.gov/sites/scdah/files/Documents/Research%20and%20Genealogy/Resources/Order%20of%20the%20Palmetto/Commisioners%20of%20the%20Indian%20Trade_Vol1_Chapter2%20,%20Pages%20${part}.pdf`,
+		quote
+	);
+const SC_RESOURCES =
+	'https://scdah.sc.gov/sites/scdah/files/Documents/Research%20and%20Genealogy/Resources/Native%20American%20Resources';
+const CHEROKEE_TRADE = (page: number, quote: string | string[]) =>
+	read(
+		`Documents Relating to Indian Affairs, 1754–1765 (McDowell, W. L., ed., 1970), p. ${page}`,
+		`${SC_RESOURCES}/${page < 390 ? 'Ch2_Pgs342_389' : page < 557 ? 'Ch3_Pgs508_556' : 'Ch3_Pgs557_598'}.pdf`,
+		quote
+	);
+export const SKIN_TABLE = SC_TRADE(
+	269,
+	'218%20thru%20321',
+	'Quantity and Quality of Goods for Pounds of heavy drest Deer Skins'
+);
+export const SKIN_SLAVES = SC_TRADE(
+	162,
+	'132%20thru%20217',
+	'Account of the Sale of seven Indian Slaves, sold this Day at Vandieu'
+);
+export const SKIN_MONEY = CHEROKEE_TRADE(
+	566,
+	'allowing ten Shillings, in lieu of every Pound of heavy drest Deer Skins'
+);
+const LEATHER_1753 = read(
+	'Documents Relating to Indian Affairs, 1750–1754 (McDowell, W. L., ed., 1958), p. 388',
+	`${SC_RESOURCES}/Commisioners%20of%20the%20Indian%20Trade_Vol2_Chapter2.3%20pages%20340-413.pdf`,
+	['the Price of Leather was 17 s. and 17/6', 'The Price of Leather among the Cherokees']
+);
+const LEATHER_1757 = CHEROKEE_TRADE(387, '50 Weight of Leather. It comes to at 15 per Lb. £37.10.');
+/** Shillings a pound, as pounds of deerskin to the pound of South Carolina's money. */
+const perPound = (shillings: number) => 20 / shillings;
+/** The prices of 1741–48 that the governor found in a book of entries in 1753 (p. 388). */
+const leather = (year: Year, mid: number, least: number, most: number, said: string): Point => ({
+	years: [year, year],
+	value: perPound(mid),
+	...(least < most ? { low: perPound(most), high: perPound(least) } : {}),
+	tier: 'C',
+	source: 'sc-indian-affairs-1754',
+	how: `${said}, as the governor of South Carolina found in a book of entries in 1753 (derived). “Leather” is dressed deerskin. The entry does not say that the price is for a pound: a letter of 1757 does, at 15 shillings.`,
+	cites: [LEATHER_1753, LEATHER_1757]
+});
+/** The public's auctions in Charleston for ready money: what they fetched, over the weight carried down. */
+const auction = (
+	year: Year,
+	mid: number,
+	least: number,
+	most: number,
+	said: string,
+	cites: Citation[]
+): Point => ({
+	years: [year, year],
+	value: perPound(mid),
+	low: perPound(most),
+	high: perPound(least),
+	tier: 'C',
+	source: 'sc-cherokee-trade-1765',
+	how: `${said} (derived: what the skins fetched, over the weight carried down from Keowee). The loads held some light skins and a few beaver.`,
+	cites
+});
+export const TRADE_SKINS: Point[] = [
+	{
+		years: [1716, 1716],
+		value: 4,
+		low: 8 / 3,
+		high: 4,
+		tier: 'C',
+		source: 'sc-indian-trade-1718',
+		how: 'Four pounds of heavy dressed deerskin to the pound of South Carolina’s money, from the five shillings a pound that the colony’s commissioners set for buying from Native hunters (derived). They sold 190 skins for cash at 7s 6d a pound that July, the end of the range.',
+		cites: [
+			SC_TRADE(
+				72,
+				'66%20thru131',
+				'White Deer Skins, from a Pound upwards, five Shillings per Pound Weight'
+			),
+			SC_TRADE(92, '66%20thru131', [
+				'at the Rate of five Shillings per Pound',
+				'one hundred and ninety Deer Skins (for Cash) at seven Shillings and six Pence per Pound'
+			])
+		]
+	},
+	{
+		years: [1717, 1717],
+		value: 2,
+		low: 1,
+		high: 4,
+		tier: 'D',
+		source: 'sc-indian-trade-1718',
+		how: 'About two pounds of heavy dressed deerskin to the pound of South Carolina’s money: the middle of a year in which skins rose from five shillings a pound in March to 20 in December, the ends of the range (derived). In March a debt in skins at 2s 6d could be paid in money at double. In December cloth cost 76 pounds of skins or £76.',
+		cites: [
+			SC_TRADE(171, '132%20thru%20217', 'at double the Rate and Prices'),
+			SC_TRADE(
+				241,
+				'218%20thru%20321',
+				'after the Rate of seventy-six Pounds of Skins per Peece, or the same Sum of current Money'
+			)
+		]
+	},
+	{
+		years: [1718, 1718],
+		value: 1,
+		low: 0.86,
+		high: 1,
+		tier: 'D',
+		source: 'sc-indian-trade-1718',
+		how: 'One pound of heavy dressed deerskin to the pound of South Carolina’s money, as in December 1717. An auction in March 1718 came to about 23 shillings a pound, the end of the range: 77 skins fetched £137 19s, taken at the 1.54 pounds that such skins averaged that summer (derived).',
+		cites: [
+			SC_TRADE(
+				313,
+				'218%20thru%20321',
+				'four hundred and eighty heavy drest Deer, weighing seven hundred and forty Pounds Weight'
+			),
+			SC_TRADE(263, '218%20thru%20321', [
+				'the Sale of seventy-seven Skins at Vendue',
+				'one hundred thirty-seven Pounds, nineteen Shillings'
+			]),
+			SC_TRADE(
+				241,
+				'218%20thru%20321',
+				'after the Rate of seventy-six Pounds of Skins per Peece, or the same Sum of current Money'
+			)
+		]
+	},
+	leather(1741, 17.25, 17, 17.5, '17s to 17s 6d in the Creek country in February 1741'),
+	leather(1742, 17.25, 17, 17.5, '17s to 17s 6d in the Creek country in February and August 1742'),
+	leather(1743, 15.125, 14, 16.25, '16s 3d in January 1743 and 14s in May, in the Creek country'),
+	leather(
+		1744,
+		15.25,
+		14,
+		16,
+		'15s 6d in the Cherokee country in March 1744, and 14s to 16s in the Creek country in June'
+	),
+	leather(1745, 16.125, 16, 16.5, '16s to 16s 6d in the Cherokee country in 1745'),
+	leather(1748, 15.75, 15, 16.5, '15s to 16s 6d in the Cherokee country in August 1748'),
+	{
+		years: [1757, 1757],
+		value: perPound(15),
+		tier: 'C',
+		source: 'sc-cherokee-trade-1765',
+		how: '15 shillings a pound, from the £37 10s that a messenger’s pay of 50 pounds of leather came to at Fort Prince George, Keowee, in June 1757 (derived).',
+		cites: [LEATHER_1757]
+	},
+	{
+		years: [1762, 1762],
+		value: 1834 / 1527.4375,
+		low: 1834 / 1527.4375,
+		high: 2,
+		tier: 'C',
+		source: 'sc-cherokee-trade-1765',
+		how: 'About 16s 8d a pound at the public’s auction in Charleston that November (derived: £1,527 8s 9d for a load of 1,834 pounds). The public store at Keowee allowed only ten shillings a pound to those who paid it in paper money, the end of the range, and called that a loss.',
+		cites: [
+			CHEROKEE_TRADE(518, 'one thousand eight hundred and thirty-four Weight'),
+			CHEROKEE_TRADE(
+				519,
+				'one thousand five hundred twenty-seven Pounds, eight Shillings and nine Pence'
+			),
+			SKIN_MONEY
+		]
+	},
+	auction(
+		1763,
+		14.023,
+		13.68,
+		14.907,
+		'About 14 shillings a pound at three auctions in Charleston, from 14s 11d in February 1763 to 13s 8d in November',
+		[
+			CHEROKEE_TRADE(521, 'Total—2138 Lb. Wt.'),
+			CHEROKEE_TRADE(
+				524,
+				'one thousand five hundred ninety-three Pounds, ten Shillings and five Pence'
+			),
+			CHEROKEE_TRADE(526, 'eight thousand and fifty-eight Pounds Weight of drest Deer Skins'),
+			CHEROKEE_TRADE(
+				529,
+				'five thousand six hundred twenty-five Pounds, seventeen Shillings and eleven Pence'
+			),
+			CHEROKEE_TRADE(533, 'four thousand one hundred and nine Pounds Weight of drest Deer Skins'),
+			CHEROKEE_TRADE(
+				534,
+				'two thousand eight hundred and ten Pounds, thirteen Shillings and two Pence'
+			)
+		]
+	),
+	auction(
+		1764,
+		13.936,
+		13.488,
+		15.246,
+		'About 14 shillings a pound at two auctions in Charleston, 13s 6d in April 1764 and 15s 3d in November',
+		[
+			CHEROKEE_TRADE(538, 'three thousand three hundred and eighty-five Pounds Weight'),
+			CHEROKEE_TRADE(
+				540,
+				'two thousand two hundred eighty-two Pounds, fifteen Shillings and three Pence'
+			),
+			CHEROKEE_TRADE(545, 'one thousand one hundred and fifty-nine and an [half] Pounds'),
+			CHEROKEE_TRADE(546, 'eight hundred and eighty-three Pounds, eighteen Shillings and one Penny')
+		]
+	),
+	auction(
+		1765,
+		15.218,
+		13,
+		15.624,
+		'About 15s 3d a pound at two auctions in Charleston, in June and October 1765. That May a pound was worth at least 13 shillings at Keowee, the end of the range',
+		[
+			CHEROKEE_TRADE(548, '334 Deer Skins and Beaver weighing 676½ Pounds'),
+			CHEROKEE_TRADE(549, 'five hundred and twenty-eight Pounds, nine Shillings and four Pence'),
+			CHEROKEE_TRADE(553, 'six hundred ninety-eight of drest Deer Skins'),
+			CHEROKEE_TRADE(554, 'five hundred and seventeen Pounds, seven Shillings and nine Pence'),
+			CHEROKEE_TRADE(
+				597,
+				'worth (at least) thirteen Shillings, at Keowee, and fourteen, if not fifteen, in this Town'
+			)
+		]
+	)
+];
+
+// ── The Chumash shell beads ───────────────────────────────────────────────────
+const FAUVELLE = (quote: string | string[]) =>
+	read(
+		'Fauvelle, M. (2025). The Trade Theory of Money. Journal of Archaeological Method and Theory 32:23, p. 6',
+		'https://doi.org/10.1007/s10816-025-09694-9',
+		quote
+	);
+export const CHUMASH_AGE = FAUVELLE('as money for over a thousand years prior to European contact');
+export const CHUMASH_MONEY = FAUVELLE('In their trading they use beads for money');
+export const FAUVELLE_PONCO = FAUVELLE([
+	'The unit of exchange is a ponco of beads',
+	'two turns of the strings about the wrist and the extended third finger'
+]);
+export const CHUMASH_BEADS: Point[] = [
+	{
+		years: [1823, 1823],
+		value: 20,
+		tier: 'E',
+		source: 'fauvelle-2025',
+		how: 'Twenty hand-widths of beads to the Spanish dollar, from the two and a half to the real that the sailor Daniel Hill reported (derived). It is put at 1823, when he first came to the coast: the report may be from as late as about 1840. His own words were not read, only a modern account of them. Whether he meant the breadth of a hand or a turn round it is not known, which could double the length.',
+		cites: [
+			FAUVELLE('at the rate of two and a half hand-widths of beads per Spanish real'),
+			read(
+				'Goleta History. The Man Who Named Goleta',
+				'https://goletahistory.com/the-man-who-named-goleta/',
+				'He first set foot in our neck of the woods at Refugio Bay in 1823'
 			)
 		]
 	}

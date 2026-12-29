@@ -3599,6 +3599,10 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   2026-12-29: better rates for `X-USK`, and `X-USH`, `X-USF` and `X-BRK` added (§37 there). Still no rate for axe-money in
   Ecuador and Peru, Chumash beads or Quito's _chaquira_. Leads: the full text of Montalvo-Puente and others 2026, the
   Pittsburgh Waste Book of 1759–60, the Fort Wayne trading house's records, and Braund on the Creek trade.
+  2026-12-29: `X-USS` (Carolina's trade deerskins) and `X-USM` (Chumash beads) added, `X-USK` valued from 1759, and 42 American
+  currencies given map colours of their own (§38 there). The axe-money study was read in full and gives no rate. Leads: Woodward
+  1934 for Hill's bead rate, Salomon 2011 (pp. 176–178) for Quito's axes, and deerskin prices of 1719–40. The pounds of the
+  thirteen colonies are still nearly alike in colour.
   <a id="r-044"></a>
 
 **Closed 2026-12-24 by Claude Code** (commit `R-037, …: …`). A verdict for each chain the question names:

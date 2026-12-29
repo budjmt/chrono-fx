@@ -5471,6 +5471,14 @@ The Archivos Nacionales' _Índice de los protocolos de Cartago_, vols. 1–5 (19
 
 [R-136, §33](investigations/R-136-silver-pesos/REPORT.md).
 
+## Carolina's deerskins, Chumash beads and Pittsburgh's skins (2026-12-29, R-136)
+
+The evidence and what was left out are in [R-136 §38](investigations/R-136-silver-pesos/REPORT.md).
+
+- **In copyright, figures cited as facts:** the South Carolina archives' three volumes on the Indian trade and Indian affairs (McDowell, ed., 1955, 1958 and 1970), free to read on the archives' site. The documents themselves are of 1716–65.
+- **CC BY 4.0:** Fauvelle 2025. Its figure for the beads comes from Woodward 1934, which was not read.
+- **Public domain:** the Pittsburgh Waste Book, a manuscript of 1759–60. The University of Pittsburgh marks its copyright "undetermined". The site checks for browsers, so its pages were read in one.
+
 ## Buckskins, the Creek chalk, Franklin's money and Pará's cacao (2026-12-29, R-136)
 
 Four rates for goods and units of account in the Americas. The evidence is in [R-136 §37](investigations/R-136-silver-pesos/REPORT.md).

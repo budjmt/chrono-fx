@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import catalog from '../../../static/data/core/catalog.json' with { type: 'json' };
+import places from '../../../static/data/map/places.json' with { type: 'json' };
 import { colourOf, hueFor } from './currency-colour.js';
 import { lineageColours } from './lineage-colours.js';
-import type { LineageLink } from './types.js';
+import type { Currency, LineageLink } from './types.js';
 
 const link = (from: string, to: string, date: string) =>
 	({ from, to, date, ratio: 1, tier: 'A', source: 's', citation: 'c' }) as LineageLink;
@@ -45,4 +47,54 @@ it('the commodities are in the colours of what they are', () => {
 	expect(wheat.chroma).toBeGreaterThan(barley.chroma!);
 	// Whatever the catalog carries for them.
 	expect(colourOf({ id: 'XAU', colour: { hue: 10, shade: 0 } })).toEqual(gold);
+});
+
+describe('the goods that were money in the Americas', () => {
+	const colours = new Map(
+		(catalog.currencies as unknown as Currency[]).map((c) => [c.id, colourOf(c)])
+	);
+	/** How far apart two look (OKLab), in the theme where they are the nearer. */
+	const apart = (a: string, b: string) => {
+		const at = (id: string, l: number, c: number) => {
+			const { hue, shade, chroma = 1 } = colours.get(id)!;
+			const turn = (hue * Math.PI) / 180;
+			return [l + shade, c * chroma * Math.cos(turn), c * chroma * Math.sin(turn)] as const;
+		};
+		const far = (l: number, c: number) =>
+			Math.hypot(...at(a, l, c).map((x, i) => x - at(b, l, c)[i]!));
+		return Math.min(far(0.5, 0.19), far(0.46, 0.11) * 1.4); // the dark theme's colours are paler
+	};
+
+	it('stand apart from what was in use beside them', () => {
+		// They were 0.01 to 0.04 apart, all one violet.
+		expect(apart('X-MXC', 'X-MXH')).toBeGreaterThan(0.2);
+		expect(apart('X-MXC', 'X-MXQ')).toBeGreaterThan(0.2);
+		expect(apart('X-MXH', 'X-MXQ')).toBeGreaterThan(0.1);
+	});
+
+	it('are never alike in one country at one time', () => {
+		const goods = ['X-MXH', 'X-MXQ', 'X-BRA', 'X-BRP', 'X-BRK', 'X-USS', 'X-USK', 'X-USL', 'X-USH'];
+		goods.push(
+			'X-USM',
+			'X-USY',
+			'X-USB',
+			'X-MAI',
+			'X-MDT',
+			'X-VAT',
+			'X-BOC',
+			'X-COT',
+			'X-CLT',
+			'X-PYH'
+		);
+		const alike: string[] = [];
+		for (const { uses } of places.places as unknown as {
+			uses: [string, number, number | null][];
+		}[])
+			for (const [good, from, to] of uses)
+				if (goods.includes(good))
+					for (const [other, since, until] of uses)
+						if (other !== good && since <= (to ?? Infinity) && from <= (until ?? Infinity))
+							if (apart(good, other) < 0.05) alike.push(`${good} ${other}`);
+		expect([...new Set(alike)]).toEqual([]);
+	});
 });

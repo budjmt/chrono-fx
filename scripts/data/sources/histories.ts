@@ -38,7 +38,9 @@ import {
 	MARANHAO_MONEY,
 	PEARL_MONEY,
 	PELTRY_MONEY,
-	SUGAR_AS_MONEY
+	SUGAR_AS_MONEY,
+	CHUMASH_MONEY,
+	SKIN_MONEY
 } from './american-goods-more.js';
 import { HANSEN_WANG, TAN_HORSES } from './rice-silk.js';
 import { LIVESTOCK_HISTORIES } from './livestock.js';
@@ -2625,6 +2627,14 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-BRP',
 		excerpts: [pt(MARANHAO_MONEY)]
+	},
+	{
+		id: 'X-USS',
+		excerpts: [en(SKIN_MONEY)]
+	},
+	{
+		id: 'X-USM',
+		excerpts: [en(CHUMASH_MONEY)]
 	},
 	{
 		id: 'X-USH',
