@@ -1745,27 +1745,26 @@ export const HISTORIES: History[] = [
 	},
 	{
 		id: 'X-ESY',
+		// The article's opening, that the lliura never had a coin, is left out: Feliu has a gold real of
+		// one lliura from 1343 (docs/research/m0-data-sources.md, 2026-12-29).
 		excerpts: [
 			ca(
 				doc('cawiki-lliura-mallorquina', [
-					"La lliura mallorquina era una unitat monetària referencial de compte que mai tingué expressió monetària. Derivava del sistema barceloní que a la vegada era un sistema monetari de tradició carolíngia i es fonamentava en el pes de l'argent, de manera que una lliura corresponia a 327 g d'argent. Els seus divisors eren 20 sous o també 240 diners.",
-					"Aquestes equivalències foren constants al llarg de l'edat mitjana i moderna, per la qual cosa anà divergint progressivament de la moneda circulant que, a causa de les distintes polítiques monetàries, varià la llei i el pes al llarg de la història."
+					'Els seus divisors eren 20 sous o també 240 diners.',
+					"Amb independència de la seva correlació amb la moneda circulant, la lliura i els seus divisors no varen perdre en cap moment la seva funció d'unitat de compte, de manera que s'utilitzà, gaire bé exclusivament, per fixar el valor de les coses entre els segles xiii al xix."
 				])
 			),
-			{
-				// The next paragraph.
-				follows: true,
-				lang: 'ca',
-				cite: doc(
-					'cawiki-lliura-mallorquina',
-					"Amb independència de la seva correlació amb la moneda circulant, la lliura i els seus divisors no varen perdre en cap moment la seva funció d'unitat de compte, de manera que s'utilitzà, gaire bé exclusivament, per fixar el valor de les coses entre els segles xiii al xix."
-				)
-			},
 			ca(
 				doc(
 					'cawiki-sistema-monetari-mallorqui',
 					"El sistema monetari mallorquí és l'organització monetària de que es va dotar el Regne de Mallorca a partir de l'any 1300, en que fou creat per Jaume II de Mallorca fins que fou definitivament abolit el 1858, tot i que des de finals del regnat de Felip V s'havien deixat de batre els seus valors a conseqüència de la Guerra de Successió, tot i dos breus períodes de batiments excepcionals en temps de Ferran VII."
 				)
+			),
+			ca(
+				book('feliu-1991', 464, [
+					"El ral mallorquí fou creat per Jaume II de Mallorca l'any 1300 i valorat en 16 diners, que el 1343 serien ja 24.",
+					"la seva unitat bàsica era el ral d'or, creat el 1343, amb una talla de 60 per marc, igual que la de la moneda de plata, una llei de 958.33 mil-lèsimes i valor d'una lliura. El ral d'or tot just si va arribar a l'Edat Moderna, donat que el 1508 fou substituït pel ducat, de talla 67 per marc, llei de 989.58 millèsimes i valorat a 32 sous."
+				])
 			)
 		]
 	},
@@ -1786,6 +1785,13 @@ export const HISTORIES: History[] = [
 				book('arcus-jantovan-2020', 75, [
 					'Astfel, unui leu îi era atribuită valoarea de 40 de parale, ca și piastrului'
 				])
+			),
+			ro(
+				book(
+					'arcus-jantovan-2020',
+					40,
+					'descoperirile monetare din a doua jumatate a secolului al XVIII-lea și începutul secolului al XIX-lea reprezentate de monedele otomane de argint din ambele Principate reprezintă cele mai importante emisiuni monetare din circulație.'
+				)
 			),
 			ro(
 				doc(
@@ -3211,6 +3217,16 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-ATP',
 		excerpts: [
+			en(
+				read(
+					'AEIOU Österreich-Lexikon, “Geldwesen” (English version), in the Austria-Forum',
+					'https://austria-forum.org/af/AEIOU/Geldwesen/Geldwesen_english',
+					[
+						'The medieval pfennigs were silver coins of different weight and fineness, which were counted or weighed when used for payment. Units of account were the "Pfund" (pound, for 240 pfennigs)',
+						'the pfennig was the only stamped coin.'
+					]
+				)
+			),
 			en(
 				doc(
 					'enwiki-pfennig',
@@ -5916,6 +5932,25 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Florin',
 					'The first minting of the florin occurred in 1252 in Florence. The golden coin was 3.49 g and had a diameter of 19.9 mm. At the time the value of the florin was equal to the lira of 20 shillings (soldi), with a shilling divided into 12 pfennigs (piccoli). However, by 1500 the florin had appreciated; seven lire amounted to one florin.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-XLP',
+		excerpts: [
+			en(
+				wiki('Coinage of Philip IV of France', [
+					'This landmark coin of Philip the Fair, called a "Masse d\'or"',
+					'It was minted from 10 January 1296 to August 1310.',
+					'At minting, the coin was attributed an account value of 25 sols tournois (one pound parisis).'
+				])
+			),
+			fr(
+				read(
+					'Dérens, J. “Parisis, monnaie”, Encyclopædia Universalis',
+					'https://www.universalis.fr/encyclopedie/parisis-monnaie/',
+					"Avec la réforme monétaire de Saint Louis et la frappe de nouvelles espèces monétaires (gros sou tournois, écu d'or), le denier parisis tend à se transformer en monnaie d'appoint, mais le sou et la livre parisis subsistent comme monnaie de compte concurremment avec le sou et la livre tournois, d'utilisation beaucoup plus générale. Ce double système de monnaie de compte subsista jusqu'en 1667 : à cette date, la livre parisis fut supprimée"
 				)
 			)
 		]

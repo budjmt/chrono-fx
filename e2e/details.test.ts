@@ -277,7 +277,7 @@ test('a series of points, not yearly rates, is listed with its sources (R-034)',
 		dialog.getByRole('heading', { name: 'Exchange rate, or value in other money' })
 	).toBeVisible();
 	const data = dialog.locator('section[aria-labelledby="detail-data"]');
-	await expect(data).toContainText('1400–1692');
+	await expect(data).toContainText('1400–1490');
 	await expect(data).toContainText('Rogers, J. E. T. (1882)');
 	await expect(data).not.toContainText('No annual series');
 });

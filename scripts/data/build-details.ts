@@ -79,6 +79,11 @@ const GARBLED: Record<string, [garbled: string | RegExp, right: string][]> = {
 	'Uzbekistani sum': [
 		[' The Government replaced the Soviet Ruble with the Sum at par on 16 July 1994.', ' […]']
 	],
+	// The denier parisis was struck after Louis IX, by Philip IV and Charles V among others (2026-12-29).
+	'Livre parisis': [
+		[/ Louis IX ceased minting the Paris livre but it continued[^.]*\./, ' […]'],
+		[' Louis IX ceased minting it and it was finally', ' […] it was finally']
+	],
 	'Albanian lek': [
 		[
 			/ Following the Italian invasion of Albania, the entire gold reserves.*?devaluation of the leke\./,
@@ -134,6 +139,7 @@ export function headingYears(heading: string): [number, number] | undefined {
  * full the page is otherwise.
  */
 export const SECTION_FOR: Partial<Record<string, string>> = {
+	'X-XLP': 'History',
 	'X-HUT': 'Adópengő', // R-141: in the pengő's article
 	'X-IEO': 'First pound',
 	// The article covers all early American money; its own section (R-093).

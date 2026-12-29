@@ -6507,7 +6507,7 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		file: '1 Schilling - Michael Kuchmeister of Sternberg, 1414-1422.png',
 		shape: 'coin',
 		crop: 'left',
-		alt: 'Schilling of Grand Master Michael Küchmeister, 1414–1422'
+		alt: 'Schilling of Grand Master Michael Küchmeister, 1414–1422: 60 made a mark'
 	},
 	'X-XAM': {
 		file: 'Coin of Almoravid ruler Ali ibn Yusuf, struck at the Isbiliya (Seville) mint.jpg',
@@ -7175,7 +7175,7 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		file: 'Kurushturkishottoman (FindID 442839).jpg',
 		shape: 'coin',
 		crop: { x: 0.09, y: 0.075, width: 0.84, height: 0.86 },
-		alt: 'Ottoman 6 kuruş of Mahmud II, dated 1808 (AH 1223) (Portable Antiquities Scheme)'
+		alt: 'Ottoman 6 kuruş of Mahmud II, dated 1808 (AH 1223): Wallachia struck no leu, and Ottoman silver circulated there (Portable Antiquities Scheme)'
 	},
 	'X-BEG': {
 		file: 'Double patard of Charles the Bold, Duke of Burgundy and Count of Flanders (1467-1477). (FindID 237020).jpg',
@@ -9161,7 +9161,7 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		{
 			file: 'Deutscher Orden- Winrich von Kniprode - Münzkabinett, Berlin - 5534712.jpg',
 			shape: 'coin',
-			alt: 'Halbschoter of the Teutonic Order, from about 1360–1370'
+			alt: 'Halbschoter of the Teutonic Order, from about 1360–1370: 48 made a mark'
 		}
 	],
 	'X-XAM': [
@@ -13121,12 +13121,12 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		{
 			file: 'Monnaie - France, Philippe IV, denier parisis - btv1b11294550k (1 of 2).jpg',
 			shape: 'coin',
-			alt: 'Denier parisis of Philip IV, 1285–1314'
+			alt: 'Denier parisis of Philip IV, 1285–1314: 240 made a livre'
 		},
 		{
 			file: 'Monnaie - France, Charles V, denier parisis - btv1b112948767 (1 of 2).jpg',
 			shape: 'coin',
-			alt: 'Denier parisis of Charles V, 1364–1380'
+			alt: 'Denier parisis of Charles V, 1364–1380: 240 made a livre'
 		}
 	],
 	'X-XOP': [
@@ -13428,7 +13428,7 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		{
 			file: "Monnaie - Espagne, Charles III d'Autriche, dieciocheno, 1707, Valence - btv1b11335985b (1 of 2).jpg",
 			shape: 'coin',
-			alt: 'Dieciocheno of the Archduke Charles, Valencia, 1707'
+			alt: 'Dieciocheno of the Archduke Charles, Valencia, 1707: 18 diners, of which 240 made a lliura'
 		},
 		{
 			file: 'MAN Hispalois dobleducado Valencia FernandoII.jpg',
@@ -13438,7 +13438,7 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		{
 			file: 'Dihuité de Felipe III de España. Ceca de Valencia. Museo de Prehistoria de Valencia.jpg',
 			shape: 'coin',
-			alt: 'Silver dihuité of Philip III, Valencia, 1598–1621 (Museu de Prehistòria de València)'
+			alt: 'Silver dihuité of Philip III, Valencia, 1598–1621: 18 diners, of which 240 made a lliura (Museu de Prehistòria de València)'
 		},
 		{
 			file: 'Real of Martin I, Valencia, 1396–1410 (KENOM 429195)',
@@ -13450,7 +13450,7 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		{
 			file: 'Monnaie - Espagne, royaume de Majorque, Charles Ier, ducat, Majorque - btv1b11335769j (1 of 2).jpg',
 			shape: 'coin',
-			alt: 'Gold ducat of Charles I, Majorca, 1516–1556'
+			alt: 'Gold ducat of Charles I, Majorca, 1516–1556, worth 32 to 34 sous: more than a lliura and a half'
 		},
 		{
 			file: 'Monnaie - Majorque, Ferdinand VII, Palma de Majorque, 30 sous, 1808 - btv1b11354989d (1 of 2).jpg',
@@ -13465,29 +13465,29 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		{
 			file: 'Monnaie - Espagne, Aragon, Charles II, denier, Majorque - btv1b11335979q (1 of 2).jpg',
 			shape: 'coin',
-			alt: 'Copper denier of Charles II, Majorca, 1665–1700 (Bibliothèque nationale de France)'
+			alt: 'Copper denier (diner) of Charles II, Majorca, 1665–1700: 240 made a lliura (Bibliothèque nationale de France)'
 		},
 		{
 			file: "Monnaie - Espagne, royaume de Majorque, Alphonse V d'Aragon, réal, Majorque - btv1b11335149f (1 of 2).jpg",
 			shape: 'coin',
-			alt: 'Silver real of Alfonso V of Aragon, Majorca, 1416–1458 (Bibliothèque nationale de France)'
+			alt: 'Silver real of Alfonso V of Aragon, Majorca, 1416–1458, worth 2 sous: a tenth of a lliura (Bibliothèque nationale de France)'
 		},
 		{
 			file: 'Monnaie - Espagne, royaume de Majorque, Jaime II, 1 réal, Majorque - btv1b113355779 (1 of 2).jpg',
 			shape: 'coin',
-			alt: 'Silver real of James II of Majorca, about 1300 (Bibliothèque nationale de France)'
+			alt: 'Silver real of James II of Majorca, about 1300, worth 16 diners: a fifteenth of a lliura (Bibliothèque nationale de France)'
 		}
 	],
 	'X-ROW': [
 		{
 			file: 'Kurushturkishottoman (FindID 442839).jpg',
 			shape: 'coin',
-			alt: 'Ottoman 6 kuruş of Mahmud II, dated 1808 (AH 1223) (Portable Antiquities Scheme)'
+			alt: 'Ottoman 6 kuruş of Mahmud II, dated 1808 (AH 1223): Wallachia struck no leu, and Ottoman silver circulated there (Portable Antiquities Scheme)'
 		},
 		{
 			file: 'Impero ottomano, monete, in argento, 07 selim III, 1789-1807 ca.jpg',
 			shape: 'coin',
-			alt: 'Ottoman silver coin of Selim III, 1789–1807 (Kars Museum)'
+			alt: 'Ottoman silver coin of Selim III, 1789–1807, of the coinage that circulated in Wallachia (Kars Museum)'
 		}
 	],
 	'X-BEG': [
@@ -13509,7 +13509,7 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		{
 			file: 'Monnaie - Pays-Bas, Flandre, Philippe II le Hardi, gros - btv1b11341369z (1 of 2).jpg',
 			shape: 'coin',
-			alt: 'Silver groat of Philip the Bold, Flanders, 1384–1404'
+			alt: 'Silver groat of Philip the Bold, Flanders, 1384–1404: 240 made a pound'
 		},
 		{
 			file: 'Double gros Botdraeger Louis II comte de Flandre (25053169292).jpg',
@@ -13519,7 +13519,7 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		{
 			file: 'Monnaie - Pays-Bas méridionaux, Flandre, Louis Ier, Gros "au lion" - btv1b11354955c (1 of 2).jpg',
 			shape: 'coin',
-			alt: 'Silver groat with the lion of Louis of Nevers, Count of Flanders, 1322–1346'
+			alt: 'Silver groat with the lion of Louis of Nevers, Count of Flanders, 1322–1346: 240 made a pound'
 		}
 	],
 	'X-BEB': [

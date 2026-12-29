@@ -5308,3 +5308,24 @@ Nine goods with a recorded rate, and day wages for "In days of work". The eviden
 - **Ruiz Abreu (1994)**, in _Historia general de Tabasco_, II, p. 13; the same table is in his thesis (UNAM, 1993, Cuadro 2, p. 20), free to read online, all rights reserved; figures cited as facts. Prices in pesos by the carga (to 1761) and the fanega (from 1784), mostly from Mexico's national archive. Used for `X-MXC`, 39 years, D and E, with 1741 from Miño Grijalva (2013, p. 127), E.
 
 [R-136, §34](investigations/R-136-silver-pesos/REPORT.md).
+
+## Units of account and the coins pictured with them (R-128, 2026-12-29)
+
+Every page whose text calls its currency a unit of account, or says it was never coined, was compared with its
+pictures, and so was every page none of whose captions names the currency's own unit. The pictures are of the right
+coins; some captions did not say how the coin counted in the unit, and two texts were wrong.
+
+- **Majorcan lliura (`X-ESY`).** Catalan Wikipedia says that the lliura "mai tingué expressió monetària". Feliu (1991,
+  p. 464 and Quadre VIII, p. 473) has a gold real worth one lliura (240 diners), created in 1343 and replaced in 1508
+  by a ducat of 32 sous. The article's opening is left out, and Feliu is quoted instead. The captions' values are his:
+  the silver real 16 diners in 1300 and 24 from 1343, the ducat 32 to 34 sous in 1508–56. Not found: the treseta's value.
+- **Livre parisis (`X-XLP`).** Wikipedia says that Louis IX stopped minting it. Deniers parisis of Philip IV and
+  Charles V survive (the Bibliothèque nationale's, pictured), and Philip IV's _masse d'or_ was issued at one pound
+  parisis. The sentence is left out (`GARBLED`). Encyclopædia Universalis gives the end in 1667; in copyright, short quote.
+- **Wallachian leu (`X-ROW`).** The pictures are Ottoman coins, as no leu was struck before 1867. The captions now say
+  so, and Arcuș-Jantovan (2020, p. 40) is quoted on Ottoman silver in both principalities.
+- **Viennese pfund (`X-ATP`).** The page did not say what a pfund was. AEIOU's encyclopedia does: 240 pfennigs, a unit
+  of account. Free to read, all rights reserved; short quote.
+- **Captions given the coin's share of the unit:** the Teutonic Order's schilling (60 to the mark) and Halbschoter
+  (48, twice Foltz's 24 Skot), the Flemish groat (240 to the pound), and the Valencian dieciocheno (18 diners, Mateos
+  Royo 2011, p. 212).
