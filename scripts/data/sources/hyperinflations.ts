@@ -6,6 +6,7 @@ import { monthNumber } from '../../../src/lib/domain/period.js';
 import type { CurrencyId, EconomyId, Year } from '../../../src/lib/domain/types.js';
 import { citeText, read } from '../cite.js';
 import type { MonthlyPrices, Months } from '../monthly.js';
+import { RUPIAH_BE_1967, RUPIAH_BE_NOTE, WB_RUPIAH_1967 } from './rupiah-1967.js';
 import { US_CON_MONTHLY_PRICES } from './continental-prices.js';
 import { CONTINENTAL_MONTHLY_RATES } from './phillips.js';
 import { CSA_MONTHLY_PRICES, CSA_MONTHLY_RATES } from './schwab.js';
@@ -400,6 +401,20 @@ const ZW_CASH =
 	'It follows the rate for bank transfers. Prices in cash rose far less: a boiled egg cost 2,000 times as much on 21 October as on 1 August, while the dollar’s parallel price rose 3.3 million times.';
 
 export const HYPERINFLATIONS: Hyperinflation[] = [
+	{
+		// The BIS's months hold July's 137 from January (R-172).
+		economy: 'ID',
+		years: [1967, 1967],
+		rates: [
+			{
+				currency: 'IDR',
+				source: 'wb-as143a',
+				values: run(1967, 1, RUPIAH_BE_1967),
+				tier: 'C',
+				note: `${RUPIAH_BE_NOTE} ${citeText(WB_RUPIAH_1967)}`
+			}
+		]
+	},
 	{
 		// Statistisches Reichsamt (1925): IV.1, p. 33, and II.1 a), p. 6. The months average to the
 		// yearly figures it prints (1,885.78 marks per dollar in 1922; 534,914 million in 1923).

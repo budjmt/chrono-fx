@@ -20,13 +20,14 @@
  *
  * Ceylon 1948: the UN's table of exchange rates, from data the IMF supplied.
  *
- * Indonesia 1963–66 (R-172, 2026-12-28): what a dollar of rubber exports earned, certificates and premiums
- * included, by Pitt's yearly averages. Reinhart and Rogoff have the official rates, at which little was paid: 45,
+ * Indonesia 1962–66 (R-172, 2026-12-28): what a dollar of rubber exports earned, certificates and premiums
+ * included, by Pitt's yearly averages. 1967: the central bank's certificate (B.E.) rate, the mean of the months. Reinhart and Rogoff have the official rates, at which little was paid: 45,
  * 250 from April 1964, and 10 new rupiah from December 1965.
  */
 import { book, citeText, read, type Citation } from '../cite.js';
 import type { CurrencyId, Tier } from '../../../src/lib/domain/types.js';
 import { HIGH_INFLATION_NOTE } from '../curation.js';
+import { RUPIAH_BE_1967, RUPIAH_BE_NOTE, WB_RUPIAH_1967 } from './rupiah-1967.js';
 
 const LIN =
 	'Lin Zi-Xin (2013), Encompassing Villages with Cities (doctoral thesis, National Taiwan University), appendix table 5';
@@ -49,7 +50,7 @@ const IMF_1960 = book('imf-ar-1960', 129, [
 
 const UN_CEYLON = book('un-syb-1955', 462, ['Ceylon (Rupee)', '30.22']);
 
-// ── Indonesia, 1963–64 ────────────────────────────────────────────────────────
+// ── Indonesia, 1962–67 ────────────────────────────────────────────────────────
 const commerce = (date: string, page: number, item: string, quote: string | string[]) =>
 	read(
 		`US Department of Commerce, International Commerce, ${date}, p. ${page}`,
@@ -130,8 +131,14 @@ export const RUPIAH_DECREE_1965 = read(
 		'ditetapkan sebesar Rp. 9.750,- (sembilan ribu tujuh ratus lima puluh rupiah) untuk tiap US $ 1,- hasil f.o.b. netto dari ekspor'
 	]
 );
+const RUPIAH_GATT_1962 = read(
+	'GATT, Consultations under Article XVIII:12(b) with Indonesia, BOP/26, 15 May 1963, p. 3',
+	'https://www.wto.org/gatt_docs/English/SULPDF/90360133.pdf',
+	'Exporters have been granted the use of 15 per cent of foreign currency earnings of all exports except petroleum'
+);
 /** Rupiah per dollar of rubber exports, and on the free market: columns 1 and 4. Old rupiah to 1965, then new. */
 const RUBBER: Record<number, [exports: number, free: number]> = {
+	1962: [136.5, 760.42],
 	1963: [320.55, 1456],
 	1964: [788.35, 3004],
 	1965: [2683, 14_083],
@@ -156,7 +163,7 @@ const rupiah = (
 	};
 };
 const CERTIFICATES_1965 =
-	'Until 20 December exporters got 250 old rupiah and certificates, which sold for 27 times that in April. From 21 December they got 10,000 old rupiah, or 10 new.';
+	'Until 20 December exporters got 250 old rupiah and certificates, which sold for 27 times that in April, and sold the dollars they could keep for more still. From 21 December they got 10,000 old rupiah, or 10 new.';
 
 const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 const times = (n: number, v: number): number[] => Array<number>(n).fill(v);
@@ -188,7 +195,7 @@ export interface MidcenturyRate {
 	id: CurrencyId;
 	year: number;
 	value: number;
-	source: 'lin-2013' | 'imf-fx' | 'un-syb-1955-fx' | 'pitt-1981';
+	source: 'lin-2013' | 'imf-fx' | 'un-syb-1955-fx' | 'pitt-1981' | 'wb-as143a';
 	tier: Tier;
 	note: string;
 }
@@ -243,6 +250,12 @@ export const MIDCENTURY_FX: MidcenturyRate[] = [
 	},
 	rupiah(
 		'X-IDP',
+		1962,
+		'The official rate was 45, but from 5 March exporters could sell certificates for 15% of their dollars to the highest bidder.',
+		[RUPIAH_GATT_1962]
+	),
+	rupiah(
+		'X-IDP',
 		1963,
 		'The official 45 stayed on paper after 26 May, when exporters began to get 315 and could keep some of their dollars.',
 		[RUPIAH_DECREE_1963]
@@ -260,7 +273,15 @@ export const MIDCENTURY_FX: MidcenturyRate[] = [
 		1966,
 		'The official rate was 10, but exporters also got certificates for part of their dollars, worth 75 to 130 to the dollar from June to October.',
 		[RUPIAH_COMMERCE_1966]
-	)
+	),
+	{
+		id: 'IDR',
+		year: 1967,
+		value: mean(RUPIAH_BE_1967),
+		source: 'wb-as143a',
+		tier: 'C',
+		note: `${RUPIAH_BE_NOTE} This is the average of the twelve months. Rubber exporters earned less, 103 on average (Pitt 1981), as part of their dollars was taken at 10 until July and taxed after. ${citeText(WB_RUPIAH_1967)}`
+	}
 ];
 
 export const MIDCENTURY_FX_CITES: { label: string; cite: Citation }[] = [
@@ -270,8 +291,10 @@ export const MIDCENTURY_FX_CITES: { label: string; cite: Citation }[] = [
 	{ label: 'TWD 1957–58, the government’s rate', cite: IMF_1958 },
 	{ label: 'TWD 1959–60, the government’s rate', cite: IMF_1960 },
 	{ label: 'LKR 1948 (UN)', cite: UN_CEYLON },
-	{ label: 'X-IDP, IDR 1963–66, rubber exports', cite: PITT },
-	{ label: 'X-IDP, IDR 1963–66, rubber for all exports', cite: PITT_RUBBER },
+	{ label: 'X-IDP, IDR 1962–66, rubber exports', cite: PITT },
+	{ label: 'X-IDP 1962, certificates', cite: RUPIAH_GATT_1962 },
+	{ label: 'IDR 1967, the central bank’s rates', cite: WB_RUPIAH_1967 },
+	{ label: 'X-IDP, IDR 1962–66, rubber for all exports', cite: PITT_RUBBER },
 	{ label: 'X-IDP 1964, certificates in November', cite: RUPIAH_CERTIFICATES_1964 },
 	{ label: 'X-IDP 1965, certificates in April', cite: RUPIAH_CERTIFICATES_1965 },
 	{ label: 'IDR 1965, the decree', cite: RUPIAH_DECREE_1965 },

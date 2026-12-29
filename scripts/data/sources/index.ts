@@ -10127,6 +10127,20 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/united-nations-statistical-yearbook_1955'
 		}
 	},
+	'wb-as143a': {
+		id: 'wb-as143a',
+		name: 'World Bank, Current Economic Position and Prospects of Indonesia (1968), table 43',
+		url: 'https://documents1.worldbank.org/curated/en/341901468266149276/pdf/multi0page.pdf',
+		license: 'World Bank document, publicly disclosed; no licence stated',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '1968',
+			title: 'Current Economic Position and Prospects of Indonesia',
+			detail: 'report AS-143a, statistical appendix, table 43, from Bank Negara Indonesia Unit I',
+			url: 'https://documents1.worldbank.org/curated/en/341901468266149276/pdf/multi0page.pdf'
+		}
+	},
 	'pitt-1981': {
 		id: 'pitt-1981',
 		name: 'Pitt, Alternative trade strategies and employment in Indonesia (1981), table 5.10',

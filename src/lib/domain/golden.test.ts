@@ -1738,16 +1738,20 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(tierAt(history.fx.CRC!, 1946)).toBe('C');
 	});
 
-	it('has the rupiah of 1963–66 at what exporters earned, not the official rate (R-172)', () => {
+	it('has the rupiah of 1962–67 at the rates trade paid, not the official rate (R-172)', () => {
 		const perDollar = (id: string, year: number) => amount(run(1, 'USD', year, id, year));
-		near(perDollar('X-IDP', 1962), 45, 1e-5);
+		near(perDollar('X-IDP', 1961), 45, 0.01);
 		// Pitt, table 5.10: old rupiah to 1965, then new.
+		near(perDollar('X-IDP', 1962), 136.5, 1e-5);
 		near(perDollar('X-IDP', 1963), 320.55, 1e-5);
 		near(perDollar('X-IDP', 1964), 788.35, 1e-5);
 		near(perDollar('X-IDP', 1965), 2683, 1e-5);
 		near(perDollar('IDR', 1965), 2.683, 1e-5);
 		near(perDollar('IDR', 1966), 36, 1e-5);
-		for (const year of [1963, 1964, 1965]) expect(tierAt(history.fx['X-IDP']!, year)).toBe('D');
+		// The central bank's certificate rate, the mean of twelve months.
+		near(perDollar('IDR', 1967), 1622.5 / 12, 1e-5);
+		for (const year of [1962, 1963, 1964, 1965])
+			expect(tierAt(history.fx['X-IDP']!, year)).toBe('D');
 		expect(tierAt(history.fx.IDR!, 1966)).toBe('D');
 	});
 

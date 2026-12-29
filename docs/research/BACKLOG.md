@@ -7892,7 +7892,8 @@ P3 · Suited to: Codex or Claude Code · Origin: R-171 (2026-12-25)
   The rates came from Indonesia's decrees, not from Bank Indonesia.
 - **Extended to 1965–66 and corrected the same day, at the user's request:** 320.55, 788.35 and 2,683 old rupiah for 1963–65, and 36 new for 1966, all D ([data pass](m0-data-sources.md#indonesias-rupiah-in-196366-2026-12-28-r-172)). They are Pitt's yearly averages of what rubber exports earned.
   The 460 for 1964 was too low: it took 520 to hold all year, but the certificates' price had nearly quadrupled by late November.
-- **Left open:** 1962 is still the official 45, where Pitt has 136.50, and 1967 is the World Bank's 149.58, where Pitt has 103.38.
+- **1962 and 1967 settled the same day, at the user's request** ([data pass](m0-data-sources.md#the-rupiah-in-1962-and-1967-and-a-check-on-1965-2026-12-28-r-172)): 1962 is Pitt's 136.50, D. 1967 is 135.21, D, the central bank's certificate rate averaged over twelve months, and its months are now shown too. 1965's 2,683 holds: it can be rebuilt to within about 2%.
+- **Left open:** the certificates' prices from June to December 1965, which that check has to estimate.
 - **Acceptance:** S1–S4; the rates of 1963–64 by date from the IMF or Bank Indonesia, which transactions each applied to, and a yearly figure proposed for both years.
 
 <a id="r-173"></a>

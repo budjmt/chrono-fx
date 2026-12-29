@@ -3177,7 +3177,13 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'What a US dollar earned Indonesia’s rubber exporters on average in 1963–1966, when the official rate was mostly on paper: the surrender rate, certificates, premiums and dollars they could keep. The free market’s rate was three to five times as high.'
+			'What a US dollar earned Indonesia’s rubber exporters on average in 1962–1966, when the official rate was mostly on paper: the surrender rate, certificates, premiums and dollars they could keep. The free market’s rate was three to six times as high.'
+	},
+	'wb-as143a': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Indonesia’s rupiah in 1967: the market rate of export certificates, the basic rate for foreign trade, by month from the central bank. The free market’s rate was about a tenth higher.'
 	},
 	'un-syb-1955-fx': {
 		group: 'fx',

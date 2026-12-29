@@ -340,6 +340,7 @@ const SHORT: Record<string, string> = {
 	'un-syb-1955-fx': 'the UN Statistical Yearbook 1955',
 	'zunino-2009': 'Zunino (2009)',
 	'pitt-1981': 'Pitt (1981)',
+	'wb-as143a': 'the World Bank’s 1968 report',
 	'dgbas-cpi': 'Taiwan’s statistics office',
 	'istat-foi': 'Istat',
 	'abs-retail-prices': 'the Australian Bureau of Statistics',
@@ -1546,7 +1547,9 @@ function buildMonthly(
 			const main = currencyOf(e, y);
 			const yearly = main && fxPoints.get(main.id)?.get(y);
 			if (!main || main.economy !== e || !yearly) continue;
-			if (curated.some((r) => r.currency === main.id)) continue;
+			// Rates of our own replace a database's in the years they cover.
+			if (curated.some((r) => r.currency === main.id && monthsOf(y).some((m) => r.values.has(m))))
+				continue;
 			const chain = [1, ...chainFactors(main.id)];
 			const hit = rates
 				.map((r) => {
