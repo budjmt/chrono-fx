@@ -2883,6 +2883,49 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/sim_middle-east-journal_summer-1953_7_3'
 		}
 	},
+	'syb-1896': {
+		id: 'syb-1896',
+		name: 'The Statesman’s Year-Book (1896): krans to the pound, 1884–95',
+		url: 'https://archive.org/details/statesmansyearbo1896londuoft',
+		license: 'Public domain (published 1896)',
+		ref: {
+			type: 'book',
+			date: '1896',
+			title: 'The Statesman’s Year-Book',
+			container: 'Macmillan',
+			detail: 'p. 814',
+			url: 'https://archive.org/details/statesmansyearbo1896londuoft'
+		}
+	},
+	'fo-persia-1896': {
+		id: 'fo-persia-1896',
+		name: 'British consular reports on Kerman and Isfahan (1896): krans to the pound',
+		url: 'https://archive.org/details/diplomaticconsul1657grea',
+		license: 'Public domain (published 1896)',
+		ref: {
+			type: 'report',
+			date: '1896',
+			title: 'Diplomatic and Consular Reports: Persia',
+			container: 'Foreign Office, London',
+			detail: 'no. 1671, p. 10; no. 1662, p. 3',
+			url: 'https://archive.org/details/diplomaticconsul1657grea'
+		}
+	},
+	'sakharet-1957': {
+		id: 'sakharet-1957',
+		name: 'Sakharet, Thailand’s Balance of Payments (1957): baht to the dollar on the open market',
+		url: 'https://ruor.uottawa.ca/bitstreams/c8c5e780-acb9-4a8e-8d32-a3d96d1bd1c4/download',
+		license: 'In copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'report',
+			author: 'Sakharet, C.',
+			date: '1957',
+			title: 'Thailand’s Balance of Payments and its Effect on the External Value of her Money',
+			container: 'University of Ottawa, thesis',
+			detail: 'p. 77',
+			url: 'https://ruor.uottawa.ca/bitstreams/c8c5e780-acb9-4a8e-8d32-a3d96d1bd1c4/download'
+		}
+	},
 	'spalding-1924': {
 		id: 'spalding-1924',
 		name: 'Spalding, Eastern Exchange, Currency and Finance (1924): krans to the pound',

@@ -2,8 +2,11 @@
  * Years that had no rate, 1903–51 (R-174, 2026-12-28; docs/research/m0-data-sources.md): Siam's tical
  * 1903–07, the Saudi riyal 1929–51, Persia's kran 1913–20, the Ottoman paper lira 1915–20, the Belgian
  * Congo's franc 1915–18 and the tögrög in 1929. Read on the page images unless a note says otherwise.
+ *
+ * A second pass the same day: Persia's kran 1827–96, the Ottoman lira 1845–72, the baht 1946–47, and, as fixed
+ * ratios (R174_PEGS), Hyderabad's rupee 1868–1903, Serbia's dinar 1868–72 and Nepal's rupee.
  */
-import { citeText, read, type Citation } from '../cite.js';
+import { book, citeText, read, type Citation } from '../cite.js';
 import type { CurrencyId, Tier } from '../../../src/lib/domain/types.js';
 
 interface CrossRate {
@@ -537,11 +540,291 @@ const TOGROG = read(
 	'1928 оны 8 дугаар сарын 1-ний өдөр гэхэд төгрөг нь албан ёсны алтан баталгаанд орж, 51.8 америк центтэй тэнцэх болжээ'
 );
 
+// ── Persia before 1900 ────────────────────────────────────────────────────────
+// Persia's years run from 21 March: a calendar year is a quarter of one and three of the next.
+const PERSIA_TABLE = read(
+	'The Statesman’s Year-Book, 1896, p. 814, “Rate of Exchange for the Year”',
+	ia('statesmansyearbo1896londuoft'),
+	['1886–87', '850,000', '253,730', '33½', '1893–94', '170,000', '50']
+);
+const KERMAN_1895 = read(
+	'Report on the trade of the Kerman consular district, 1894–95, Diplomatic and Consular Reports no. 1671 (1896), p. 10',
+	ia('diplomaticconsul1657grea'),
+	[
+		'At the beginning of 1895 the value of 1l. sterling was 48 krans',
+		'during the spring 55 and even 56 krans was touched',
+		'in December, 1895, the price was about 51 krans'
+	]
+);
+const ISFAHAN_1895 = read(
+	'Report on the trade of Ispahan and Yezd, 1894–95, Diplomatic and Consular Reports no. 1662 (1896), p. 3',
+	ia('diplomaticconsul1657grea'),
+	'in March last it reached the totally abnormal figure of 57 krans'
+);
+/** Krans to the pound in the year from March; 1887–88 isn't in the table, so it is taken between its neighbours. */
+const KRANS: Record<number, number> = {
+	1885: 33.5,
+	1886: 33.5,
+	1887: 33.75,
+	1888: 34,
+	1889: 33,
+	1890: 34,
+	1891: 35,
+	1892: 38,
+	1893: 50
+};
+const PERSIA_OLD: CrossRate[] = [
+	...[1886, 1887, 1888, 1889, 1891, 1893].map((year): CrossRate => {
+		const ratio = KRANS[year - 1]! / 4 + (KRANS[year]! * 3) / 4;
+		return {
+			id: 'X-IRQ',
+			to: 'GBP',
+			year,
+			ratio,
+			tier: year === 1887 ? 'D' : 'C',
+			source: 'syb-1896',
+			note: `${ratio.toFixed(1)} krans to the pound (derived), and the pound’s rate to the dollar: a quarter of the average for the Persian year to March ${year}, ${KRANS[year - 1]}, and three of the next year’s, ${KRANS[year]}.${year === 1887 || year === 1888 ? ' The table leaves out 1887–88, taken here as 33¾, between the 33½ before and the 34 after.' : ''} ${citeText(PERSIA_TABLE)}`
+		};
+	}),
+	{
+		id: 'X-IRQ',
+		to: 'GBP',
+		year: 1895,
+		ratio: mean([48, 55.5, 51]),
+		tier: 'C',
+		source: 'fo-persia-1896',
+		note: `51.5 krans to the pound (derived), and the pound’s rate to the dollar: the average of 48 in January, 55 to 56 in spring and 51 in December, at Kerman, which dealt through Yezd. Isfahan had 57 in March. ${cited(KERMAN_1895, ISFAHAN_1895)}`
+	},
+	{
+		id: 'X-IRQ',
+		to: 'GBP',
+		year: 1896,
+		ratio: Math.sqrt(51 * 51.2),
+		tier: 'D',
+		source: 'fo-persia-1896',
+		note: `An estimate, 51.1 krans to the pound (derived), and the pound’s rate to the dollar: between 51 in December 1895 and 51.2 in 1897. ${citeText(KERMAN_1895)}`
+	}
+];
+
+/** Years without a rate, taken at the middle (geometric mean) of the nearest rates to the pound on either side. */
+const BETWEEN: [id: CurrencyId, unit: string, from: number, to: number, a: number, b: number][] = [
+	['X-IRQ', 'krans', 1827, 1833, 17.2, 20],
+	['X-IRQ', 'krans', 1835, 1841, 20, 20],
+	['X-IRQ', 'krans', 1843, 1843, 20, 20.4],
+	['X-IRQ', 'krans', 1849, 1850, 21, 22.1],
+	['X-IRQ', 'krans', 1855, 1855, 22.3, 22],
+	['X-IRQ', 'krans', 1865, 1865, 22.5, 23.92],
+	['X-OTL', 'lira', 1845, 1848, 1.0903, 1.12],
+	['X-OTL', 'lira', 1851, 1852, 1.1075, 1.175],
+	['X-OTL', 'lira', 1854, 1854, 1.175, 1.155],
+	['X-OTL', 'lira', 1865, 1867, 1.285, 1.0879],
+	['X-OTL', 'lira', 1872, 1872, 1.0981, 1.1037]
+];
+const digits = (x: number) => Number(x.toPrecision(3)).toString();
+const ESTIMATES: CrossRate[] = BETWEEN.flatMap(([id, unit, from, to, a, b]) =>
+	Array.from({ length: to - from + 1 }, (_, i): CrossRate => ({
+		id,
+		to: 'GBP',
+		year: from + i,
+		ratio: Math.sqrt(a * b),
+		tier: 'D',
+		source: 'clio-gbp',
+		note: `An estimate: no rate was found for ${from === to ? 'this year' : `${from}–${to}`}, so it is taken at the middle of Clio Infra’s nearest rates, ${digits(a)} ${unit} to the pound in ${from - 1} and ${digits(b)} in ${to + 1}: ${digits(Math.sqrt(a * b))} (derived), and the pound’s rate to the dollar.`
+	}))
+);
+
+// ── Thailand after the war ────────────────────────────────────────────────────
+const BAHT_1947 = read(
+	'Sakharet, C. (1957). Thailand’s Balance of Payments and its Effect on the External Value of her Money. University of Ottawa, thesis, p. 77',
+	'https://ruor.uottawa.ca/bitstreams/c8c5e780-acb9-4a8e-8d32-a3d96d1bd1c4/download',
+	[
+		'dropped from 27 bahts to one dollar at the beginning of 1947 to 19 bahts at the end of the year',
+		'was from 24 bahts in 1947 to 22.23 bahts in 1950'
+	]
+);
+const BAHT: CrossRate[] = [
+	{
+		id: 'THB',
+		to: 'USD',
+		year: 1946,
+		ratio: 27,
+		tier: 'D',
+		source: 'sakharet-1957',
+		note: `The black market’s 27 at the start of 1947, carried back to 1946. The official rate from May 1946 was about 10. ${citeText(BAHT_1947)}`
+	},
+	{
+		id: 'THB',
+		to: 'USD',
+		year: 1947,
+		ratio: 24,
+		tier: 'C',
+		source: 'sakharet-1957',
+		note: `The open market’s average; it fell from 27 to 19 in the year. The official rate was 9.95. ${citeText(BAHT_1947)}`
+	}
+];
+
+// ── Fixed ratios ──────────────────────────────────────────────────────────────
+interface Peg {
+	id: CurrencyId;
+	to: CurrencyId;
+	ratio: number;
+	years: [number, number];
+	tier: Tier;
+	note: string;
+	cite: Citation;
+}
+/** 116 rupees 14 annas 6 pies Hali sicca to 100 of the government's. */
+const ASSAY = (116 + 14 / 16 + 6 / 192) / 100;
+const HYDERABAD_LAW = read(
+	'Law, J. (1914). Modern Hyderabad (Deccan), p. 142',
+	'https://en.wikisource.org/wiki/Modern_Hyderabad_(Deccan)/Chapter_17',
+	'fixed the official rate of exchange between it and the British Government rupee at Rs. 16-14-6'
+);
+const RESIDENT = (year: string, page: number, quote: string | string[]) =>
+	read(
+		`Report on the Administration of the Hyderabad Assigned Districts for ${year}, p. ${page}`,
+		ia('india.history.resource.108167'),
+		quote
+	);
+const HYDERABAD_1874 = RESIDENT('1873–74', 95, [
+	'the assay rate of exchange, viz., Halli Sicca Rupees 116-14-6 per 100 Government Rupees',
+	'since the above date, the market rate has always been above the assay rate'
+]);
+const HYDERABAD_1876 = RESIDENT(
+	'1876–77',
+	76,
+	'at the same rate at which the season bills were sold, viz., Halli Sicca Rs. 114-12-11 per 100 Government Rs.'
+);
+const HYDERABAD_1877 = RESIDENT('1876–77', 84, [
+	'15,00,000 @ 115-5-9 per 100',
+	'below the assay rate of Hallee Sicca Rs. 116-14-6 per Government Rs. 100'
+]);
+const HYDERABAD_1894 = read(
+	'Grundy, J. Report of the Inspection of Mines in India for the year ending the 30th June 1894, p. 61',
+	ia('india.history.resource.108642'),
+	['approximate normal relative values', '100 British rupees = 122 Halli Sicca rupees']
+);
+const HYDERABAD_1904 = read(
+	'The Bombay Gazette, 21 November 1904',
+	ia('india.history.resource.21018'),
+	'From the normal relation of about 116 Halli Sicca rupees to 100 British rupees, the exchange has varied during the last five years between 129 and 106'
+);
+const FRANC_1868 = read(
+	'Gnjatović, D. (2015). “Principality of Serbia on the road towards European monetary standards”, Bankarstvo 2/2015, p. 27',
+	'https://www.casopisbankarstvo.rs/Portals/0/Casopis/2015/2/UBS-Bankarstvo-2-2015-Gnjatovic.pdf',
+	'With fixing the value of one tax para to the value of one French centime, the parity was established between the French franc and the future national monetary unit dinar'
+);
+const NEPAL = book('nrb-wp-3', 12, 'Data for 1935, 1936 and 1940 were not available');
+const hyderabad = (
+	years: [number, number],
+	ratio: number,
+	tier: Tier,
+	note: string,
+	cite: Citation
+): Peg => ({ id: 'X-INO', to: 'INR', ratio, years, tier, note, cite });
+export const R174_PEGS: Peg[] = [
+	hyderabad(
+		[1868, 1873],
+		ASSAY,
+		'C',
+		'The official rate, by assay: 116 rupees 14 annas 6 pies of Hyderabad for 100 Indian. The British Resident’s money orders were sold at it until January 1874.',
+		HYDERABAD_1874
+	),
+	hyderabad(
+		[1874, 1875],
+		ASSAY,
+		'D',
+		'The official rate, by assay, 116 rupees 14 annas 6 pies of Hyderabad for 100 Indian. The market asked more in 1874, by how much isn’t said.',
+		HYDERABAD_1874
+	),
+	hyderabad(
+		[1876, 1876],
+		(114 + 12 / 16 + 11 / 192) / 100,
+		'C',
+		'114 rupees 12 annas 11 pies of Hyderabad for 100 Indian, the rate of the Resident’s bills in the season of 1876–77.',
+		HYDERABAD_1876
+	),
+	hyderabad(
+		[1877, 1877],
+		(115 + 5 / 16 + 9 / 192) / 100,
+		'C',
+		'115 rupees 5 annas 9 pies of Hyderabad for 100 Indian, the average rate of the Resident’s bills from February to April. A famine report took the rupee of later that year at a round 20% below the Indian.',
+		HYDERABAD_1877
+	),
+	hyderabad(
+		[1878, 1892],
+		ASSAY,
+		'D',
+		'No yearly rate was found. The official one, 116 rupees 14 annas 6 pies of Hyderabad for 100 Indian, is close to the “normal relation of about 116” that a newspaper gave in 1904; the market moved around it.',
+		HYDERABAD_LAW
+	),
+	hyderabad(
+		[1893, 1894],
+		1.22,
+		'D',
+		'122 rupees of Hyderabad for 100 Indian, a colliery’s “approximate normal” rate in the year to June 1894.',
+		HYDERABAD_1894
+	),
+	hyderabad(
+		[1895, 1898],
+		Math.sqrt(1.22 * Math.sqrt(1.06 * 1.29)),
+		'D',
+		'An estimate, 119½ rupees of Hyderabad for 100 Indian: the middle (geometric mean) of 122 in 1893–94 and 117 for 1899–1903. The rupee lost value after its free coinage ended in 1893.',
+		HYDERABAD_1904
+	),
+	hyderabad(
+		[1899, 1903],
+		Math.sqrt(1.06 * 1.29),
+		'D',
+		'117 rupees of Hyderabad for 100 Indian, the middle (geometric mean) of the 106 to 129 it moved between in these five years, sometimes within two months.',
+		HYDERABAD_1904
+	),
+	{
+		id: 'X-RSN',
+		to: 'X-FRR',
+		ratio: 1,
+		years: [1868, 1868],
+		tier: 'D',
+		note: 'At par with the French franc, as the decree of March 1868 meant the coinage to be. The old tax para still passed at 95 to the franc, and the new coins came out only in February 1869.',
+		cite: FRANC_1868
+	},
+	{
+		id: 'X-RSN',
+		to: 'X-FRR',
+		ratio: 1,
+		years: [1869, 1872],
+		tier: 'C',
+		note: 'At par with the French franc: the para of the first coins, of copper, was the centime. The dinar was named in the law of 1873, and foreign coins did most of the paying.',
+		cite: FRANC_1868
+	},
+	{
+		id: 'NPR',
+		to: 'INR',
+		ratio: Math.sqrt(1.31 * 1.44),
+		years: [1935, 1936],
+		tier: 'D',
+		note: 'An estimate, 1.37 to the Indian rupee: the middle (geometric mean) of 1.31 in 1934 and 1.44 in 1937. The central bank has no rate for these years.',
+		cite: NEPAL
+	},
+	{
+		id: 'NPR',
+		to: 'INR',
+		ratio: Math.sqrt(1.48 * 1.28),
+		years: [1940, 1940],
+		tier: 'D',
+		note: 'An estimate, 1.38 to the Indian rupee: the middle (geometric mean) of 1.48 in 1939 and 1.28 in 1941. The central bank has no rate for this year.',
+		cite: NEPAL
+	}
+];
+
 export const R174_CROSS: CrossRate[] = [
 	...SIAM,
 	...SAUDI,
 	...PERSIA,
 	...OTTOMAN,
+	...PERSIA_OLD,
+	...ESTIMATES,
+	...BAHT,
 	...[1915, 1916, 1917, 1918].map((year): CrossRate => ({
 		id: 'X-BCF',
 		to: 'GBP',
@@ -591,5 +874,9 @@ export const R174_CITES: { label: string; cite: Citation }[] = [
 		cite
 	})),
 	{ label: 'X-BCF 1915–18', cite: CONGO },
-	{ label: 'MNT 1929', cite: TOGROG }
+	{ label: 'MNT 1929', cite: TOGROG },
+	{ label: 'X-IRQ 1886–93', cite: PERSIA_TABLE },
+	{ label: 'X-IRQ 1895–96', cite: KERMAN_1895 },
+	{ label: 'X-IRQ 1895', cite: ISFAHAN_1895 },
+	{ label: 'THB 1946–47', cite: BAHT_1947 }
 ];

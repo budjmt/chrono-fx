@@ -2,6 +2,7 @@
  * Hand-curated corrections to the history data, from the data audit. Each entry states why it
  * exists; the validation check (validate.ts) is there to catch new problems of the same kind.
  */
+import { R174_PEGS } from './sources/gap-years-r174.js';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -1061,6 +1062,39 @@ const REUNION_PREMIUM: {
 		tier: 'C',
 		how: 'Taken at par. A local ordinance of 16 July 1839 put the island’s accounts into francs; its bank opened in 1853.',
 		cite: doc('liganda-re', 'French Franc (1795) at 1 : 1')
+	},
+	// R-174: years without a rate, at the middle of the premiums on either side.
+	{
+		years: [1853, 1853],
+		percent: 1.7,
+		tier: 'D',
+		how: 'An estimate: no premium was found for this year. 1.7% is the middle of par to 1852 and 3½% in 1854.',
+		cite: book('fuma-1998', 172, 'subissaient une dépréciation de 3 à 4%')
+	},
+	{
+		years: [1856, 1873],
+		percent: 5.2,
+		tier: 'D',
+		how: 'An estimate: no premium was found for these years. 5.2% is the middle of 3% in 1855 and 7½% in August 1874.',
+		cite: REVUE_MARITIME_1876
+	},
+	{
+		years: [1876, 1877],
+		percent: 16.5,
+		tier: 'D',
+		how: 'An estimate: no premium was found for these years. 16.5% is the middle of 8½% in July 1875 and 25% in 1878.',
+		cite: REVUE_MARITIME_1876
+	},
+	{
+		years: [1938, 1943],
+		percent: 0.5,
+		tier: 'D',
+		how: 'An estimate: no premium was found for these years. ½% is the middle of 1% in 1937 and par in 1944. Martinique’s money orders cost ½ to 1%.',
+		cite: book(
+			'buffon-2002',
+			62,
+			'Trésor permet désormais, sans frais, les transferts de fonds entre les'
+		)
 	},
 	{
 		years: [1854, 1854],
@@ -2784,6 +2818,7 @@ const YEMEN_FREE_MARKET = read(
 );
 
 export const FX_PEGS: Peg[] = [
+	...R174_PEGS,
 	// R-171: the Sana'a market's rate for the Yemeni rial, before the UN's figures of 1973–89.
 	{
 		id: 'YER',

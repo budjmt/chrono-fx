@@ -4343,6 +4343,24 @@ export const CONTEXT: Record<
 		context:
 			'The riyal’s value in US dollars in the market at Jidda, in the middle of each month, by the adviser who set up the Saudi Arabian Monetary Agency. The app takes the average of the twelve.'
 	},
+	'syb-1896': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A yearly average the year-book used to turn Persia’s customs revenue into pounds; the sums agree with its rates. The Persian years begin in March, so each calendar year is made of two, and 1887–88 is missing.'
+	},
+	'fo-persia-1896': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'British consuls’ remarks on the exchange in 1895: a few dated rates, not a series. Kerman dealt in sterling through Yezd.'
+	},
+	'sakharet-1957': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A thesis that gives the open market’s yearly average for 1947 and its first and last rates, for a time when the official rate was under half as many baht to the dollar.'
+	},
 	'spalding-1924': {
 		group: 'fx',
 		tier: 'C',

@@ -1179,7 +1179,7 @@ describe('golden: historical exchange rates', () => {
 		// Between 7% and the crisis of 1858 (R-136); Réunion's 1876 has nothing.
 		near(perFranc('X-MQF', 1857), 1.1175, 1e-4);
 		expect(run(1, 'X-MQF', 1857, 'X-FRR', 1857, 'cti')).toMatchObject({ tier: 'D' });
-		expect(run(1, 'X-REF', 1876, 'X-FRR', 1876, 'cti').ok).toBe(false);
+		expect(run(1, 'X-REF', 1876, 'X-FRR', 1876, 'cti')).toMatchObject({ tier: 'D' }); // R-174, an estimate
 		expect(run(1, 'X-REF', 1935, 'X-FRR', 1935, 'cti')).toMatchObject({ tier: 'B' });
 		expect(run(1, 'X-GPF', 1902, 'X-FRR', 1902, 'cti')).toMatchObject({ tier: 'B' });
 		expect(run(1, 'X-GPF', 1897, 'X-FRR', 1897, 'cti')).toMatchObject({ tier: 'C' });
@@ -2595,8 +2595,8 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(usd('X-INO', 1909)).toMatchObject({ tier: 'C' });
 		// The Indian rupee isn't Hyderabad's under a new name: its own rate goes on before 1959.
 		near(of('INR', 1949), 3.6093, 1e-3);
-		// The Gazetteer says the rate swung violently in 1901 and 1902: no value before 1904.
-		expect(at(history.fx['X-INO']!, 1902) ?? null).toBeNull();
+		// The rate swung between 106 and 129 in 1899–1903: the middle, at tier D (R-174).
+		expect(usd('X-INO', 1902)).toMatchObject({ tier: 'D' });
 		near(of('X-KRJ', 1895) / of('JPY', 1895), 5, 1e-4);
 		near(of('X-KRJ', 1905) / of('JPY', 1905), 10.175, 1e-4);
 		expect(at(history.fx['X-KRJ']!, 1900) ?? null).toBeNull();
@@ -2882,7 +2882,24 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['MNT', 'USD', 1929, 1.9305, 'D'],
 			['X-INO', 'INR', 1955, 7 / 6, 'C'],
 			['X-INL', 'INR', 1947, 28.5 / 28, 'B'],
-			['X-INL', 'INR', 1949, 28.5 / 28, 'C']
+			['X-INL', 'INR', 1949, 28.5 / 28, 'C'],
+			// The second pass. The Statesman's Year-Book of 1896, p. 814: 33½, 34, 33, 35, 38 and 50 krans.
+			['X-IRQ', 'GBP', 1840, 20, 'D'],
+			['X-IRQ', 'GBP', 1886, 33.5, 'C'],
+			['X-IRQ', 'GBP', 1889, 33.25, 'C'],
+			['X-IRQ', 'GBP', 1893, 47, 'C'],
+			['X-IRQ', 'GBP', 1895, 51.5, 'C'],
+			['X-OTL', 'GBP', 1872, 1.1009, 'D'],
+			['X-INO', 'INR', 1870, 1.16906, 'C'], // 116-14-6 to 100
+			['X-INO', 'INR', 1876, 1.14807, 'C'], // 114-12-11
+			['X-INO', 'INR', 1893, 1.22, 'D'],
+			['X-INO', 'INR', 1902, 1.16936, 'D'], // between 106 and 129
+			['X-RSN', 'X-FRR', 1870, 1, 'C'],
+			['X-REF', 'X-FRR', 1865, 1.052, 'D'],
+			['X-REF', 'X-FRR', 1940, 1.005, 'D'],
+			['NPR', 'INR', 1935, 1.37346, 'D'],
+			['THB', 'USD', 1946, 27, 'D'],
+			['THB', 'USD', 1947, 24, 'C']
 		];
 		for (const [id, to, y, units, tier] of table) {
 			const r = run(1, id, y, to, y, 'cti');
@@ -2893,9 +2910,9 @@ describe('golden: data backlog (2026-11-30)', () => {
 		for (const [id, y] of [
 			['THB', 1944],
 			['MNT', 1935],
-			['NPR', 1935],
-			['X-LRL', 1901],
-			['X-RSN', 1870]
+			['X-OTL', 1858], // the paper crisis
+			['X-INO', 1860],
+			['X-LRL', 1901]
 		] as const)
 			expect(run(1, id, y, 'USD', y, 'cti').ok, `${id} ${y}`).toBe(false);
 	});
@@ -8003,12 +8020,12 @@ describe('golden: the remaining Asian gaps and the afghani (R-013, R-106, 2026-1
 		expect([rate('X-ICP', 1926).tier, rate('X-ICP', 1920).tier]).toEqual(['A', 'B']);
 	});
 
-	it('Nepal’s market rate against the Indian rupee, with its three missing years', () => {
+	it('Nepal’s market rate against the Indian rupee, with estimates for its three missing years', () => {
 		const r = run(1, 'INR', 1946, 'NPR', 1946);
 		near(amount(r), 0.71, 1e-5);
 		expect(r).toMatchObject({ tier: 'C' });
 		for (const y of [1935, 1936, 1940])
-			expect(run(1, 'INR', y, 'NPR', y, 'cti').ok, String(y)).toBe(false);
+			expect(run(1, 'INR', y, 'NPR', y, 'cti'), String(y)).toMatchObject({ tier: 'D' }); // R-174
 	});
 
 	it('the afghani at the official rates the IMF printed, not its dataset’s', () => {
