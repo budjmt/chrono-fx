@@ -11,11 +11,10 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inflateRawSync } from 'node:zlib';
 import { geoArea, geoContains, geoCentroid } from 'd3-geo';
-import type { Feature, FeatureCollection, MultiPolygon, Point, Polygon, Position } from 'geojson';
-import { feature, merge, quantize } from 'topojson-client';
+import type { Feature, FeatureCollection, MultiPolygon, Point, Polygon } from 'geojson';
+import { merge } from 'topojson-client';
 import { topology } from 'topojson-server';
-import { planarRingArea, presimplify, simplify } from 'topojson-simplify';
-import type { GeometryCollection, Topology } from 'topojson-specification';
+import type { GeometryCollection } from 'topojson-specification';
 import { nameIn, type Area, type MapData, type ShapeRef } from '../../src/lib/domain/map.js';
 import { utcDateOf } from '../../src/lib/domain/period.js';
 import type { Catalog, Currency, Source, Year } from '../../src/lib/domain/types.js';
@@ -48,26 +47,33 @@ import {
 	WESTERN_SAHARA,
 	type StateCode
 } from './map-regions.js';
-import { kept } from './map-reuse.js';
+import { kept, Results, sha, shapeHash, type Store } from './map-reuse.js';
 import { EXTRA_PERIODS, VALIDITY_FIXES } from './lineage.js';
 import { BORDERS_OF, STATES } from './map-states.js';
 import { INCLUDE_NON_TENDER, WITHDRAWN_TERRITORIES } from './overrides.js';
-import { timelinePlaces } from './map-places.js';
+import { timelinePlaces, type Cover } from './map-places.js';
 import type { BorderFile } from '../../src/lib/components/CurrencyMap/borders.js';
-import { alongLakes, clipped, type Dated, overTheShore, without } from './map-coast.js';
-import { closed, shared } from './map-edges.js';
+import { borders, type Border } from './map-borders.js';
+import { clipped, type Dated, without } from './map-coast.js';
+import { coastsOf, ENTRY as COASTS, landOf, type Land } from './map-coasts.js';
+import { closed } from './map-edges.js';
 import { colonies, withColonies } from './map-colonies.js';
 import { contested, datesOf, disputedIn } from './map-contested.js';
 import { withDetail, withMeasures } from './map-detail.js';
-import { COLUMNS, gridded, iceByDecade, ROWS, type September } from './map-ice.js';
+import { largest, wound } from './map-rings.js';
+import { iceOf } from './map-septembers.js';
 import { readShapefile, unzipped } from './shapefile.js';
-import h5wasm, { type Dataset } from 'h5wasm/node';
 import { writeDataFile } from './write.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const OUT = resolve(root, 'static/data/map');
 const CACHE = resolve(root, '.cache/map');
 const refresh = process.argv.includes('--refresh');
+/** What earlier builds worked out (map-reuse.ts). */
+const store: Store = {
+	dir: resolve(root, '.cache/build-state/map'),
+	fresh: process.argv.includes('--force')
+};
 const require = createRequire(import.meta.url);
 
 type Shape = Polygon | MultiPolygon;
@@ -138,21 +144,6 @@ const features = (json: Buffer) =>
 	(JSON.parse(json.toString()) as FeatureCollection<Shape, Props>).features;
 
 /**
- * Rings the way D3 reads them on a sphere: a polygon is what lies to the right of its outer ring,
- * so one drawn the other way would cover the rest of the world.
- */
-function wound(shape: Shape): MultiPolygon {
-	const polygons = shape.type === 'Polygon' ? [shape.coordinates] : shape.coordinates;
-	const area = (ring: Position[]) => geoArea({ type: 'Polygon', coordinates: [ring] });
-	const turn = (ring: Position[], hole: boolean) =>
-		area(ring) > 2 * Math.PI !== hole ? ring.toReversed() : ring;
-	return {
-		type: 'MultiPolygon',
-		coordinates: polygons.map((rings) => rings.map((r, i) => turn(r, i > 0)))
-	};
-}
-
-/**
  * Shapes joined into one, by the edges that only one of them has: neighbours lose the border between
  * them, and a part of a larger one is cut out of it.
  */
@@ -165,102 +156,24 @@ function joined(shapes: Shape[]): MultiPolygon {
 	);
 }
 
-/** Every September from 1850, on one grid. */
-async function septembers(): Promise<Map<Year, September>> {
+/** The Arctic's sea ice, by decade. */
+async function ice() {
 	const path = resolve(CACHE, 'sibt1850.nc');
 	const zip = await file('sibt');
 	if (refresh || !existsSync(path)) writeFileSync(path, unzipped(zip)('.nc'));
-	await h5wasm.ready;
-	const ice = new h5wasm.File(path, 'r').get('seaice_conc') as Dataset;
-	const out = new Map<Year, September>();
-	for (let month = 8; month < ice.shape![0]!; month += 12)
-		out.set(
-			1850 + (month - 8) / 12,
-			ice.slice([
-				[month, month + 1],
-				[0, ROWS],
-				[0, COLUMNS]
-			]) as September
-		);
-	const land = out.get(1850)!;
-	for (const year of INDEXED) {
-		const rings = readShapefile(await file(`nsidc-${year}`)).flatMap((r) => r.parts);
-		out.set(year, gridded(rings, land));
-	}
-	return out;
+	const later: [Year, Buffer][] = [];
+	for (const year of INDEXED) later.push([year, await file(`nsidc-${year}`)]);
+	return kept(
+		store,
+		'ice',
+		['scripts/data/map-septembers.ts'],
+		[sha(zip), ...later.map(([year, zip]) => `${year} ${sha(zip)}`)],
+		() => iceOf(path, later)
+	);
 }
 
 const extent = (list: number[]): [number, number] =>
 	list.reduce(([a, b], n) => [Math.min(a, n), Math.max(b, n)], [Infinity, -Infinity]);
-
-interface Border {
-	shape: Shape;
-	props: Record<string, string | number>;
-}
-
-/** The area of a shape on the plate, in square degrees. */
-function planarArea(topo: Topology, object: GeometryCollection['geometries'][number]): number {
-	const shape = (feature(topo, object as never) as unknown as Feature<MultiPolygon>).geometry;
-	return shape.coordinates.reduce((sum, [ring]) => sum + planarRingArea(ring as never), 0);
-}
-
-/** Borders as TopoJSON, simplified: triangles under `detail` square degrees are flattened. */
-function borders(layers: Record<string, Border[]>, detail: number, steps = 1e5): Topology {
-	const collection = (list: Border[]): FeatureCollection<MultiPolygon> => ({
-		type: 'FeatureCollection',
-		features: list.map(({ shape, props }) => ({
-			type: 'Feature',
-			properties: props,
-			geometry: wound(shape)
-		}))
-	});
-	const full = topology(
-		Object.fromEntries(Object.entries(layers).map(([k, v]) => [k, collection(v)])),
-		1e6
-	);
-	const weighed = presimplify(full as never) as Topology;
-	// A small country or island keeps more of its points, or it would shrink to nothing.
-	const size = new Map<number, number>();
-	const arcsOf = (a: unknown): number[] =>
-		typeof a === 'number' ? [a < 0 ? ~a : a] : (a as unknown[]).flatMap(arcsOf);
-	for (const object of Object.values(weighed.objects))
-		for (const g of (object as GeometryCollection).geometries) {
-			const area = planarArea(weighed, g as never);
-			for (const i of arcsOf((g as { arcs: unknown }).arcs))
-				size.set(i, Math.min(size.get(i) ?? 1, area));
-		}
-	weighed.arcs.forEach((arc, i) => {
-		for (const point of arc) point[2]! /= Math.max(1e-6, size.get(i) ?? 1);
-	});
-	return unturned(shared(quantize(simplify(weighed as never, detail) as never, steps) as Topology));
-}
-
-/**
- * Without the specks that simplifying turned over: their few points left lie the other way round,
- * and D3 would take one for the rest of the world.
- */
-function unturned(topo: Topology): Topology {
-	/** Which way a ring goes on the plate: outer ones clockwise, holes the other way. */
-	const clockwise = (arcs: number[]) => {
-		const { geometry } = feature(topo, { type: 'Polygon', arcs: [arcs] } as never) as never as {
-			geometry: Polygon;
-		};
-		const ring = geometry.coordinates[0]!;
-		const twice = ring.reduce((sum, [x, y], i) => {
-			const [nx, ny] = ring[(i + 1) % ring.length]!;
-			return sum + (x! * ny! - nx! * y!);
-		}, 0);
-		return twice < 0;
-	};
-	for (const object of Object.values(topo.objects))
-		for (const g of (object as GeometryCollection).geometries as { arcs: number[][][] }[]) {
-			const kept = g.arcs
-				.filter(([outer]) => clockwise(outer!))
-				.map(([outer, ...holes]) => [outer!, ...holes.filter((h) => !clockwise(h))]);
-			if (kept.length) g.arcs = kept;
-		}
-	return topo;
-}
 
 /** In square kilometres. */
 const LEAST_LAKE = 2500;
@@ -696,6 +609,7 @@ async function main() {
 		// Western Sahara has a row for the whole.
 	].filter((r) => r !== SAHARA_WEST && r !== SAHARA_EAST);
 	const began = performance.now();
+	const covered = new Results<[ShapeRef, Cover][]>(store, 'covers', 'scripts/data/map-places.ts');
 	const places = timelinePlaces(
 		areas,
 		territories,
@@ -705,8 +619,10 @@ async function main() {
 			...states.map((s) => ({ ...s, ref: `c:${s.code}` as ShapeRef })),
 			...past.map((p) => ({ ...p, ref: `h:${p.name}` as ShapeRef }))
 		],
-		now
+		now,
+		covered
 	);
+	covered.save();
 	const rows = writeDataFile(resolve(OUT, 'places.json'), 'map', { places });
 	console.log(
 		`  places: ${(rows.json.length / 1024).toFixed(0)} KB, ${places.length} places, ${((performance.now() - began) / 1000).toFixed(0)} s`
@@ -725,100 +641,116 @@ async function main() {
 		const { json } = writeDataFile(resolve(OUT, `${name}.json`), 'map', topo as never);
 		console.log(`  ${name}: ${(json.length / 1024).toFixed(0)} KB`);
 	};
-	save(
-		'today',
-		withMeasures(
-			borders(
-				{
-					territories: layer(territories),
-					regions: layer(regions),
-					unassigned: layer(unassigned.map((f) => [String(f.properties.BRK_A3), f.geometry])),
-					lakes,
-					ice: [
-						...iceByDecade(await septembers()).map(({ shape, from, to }) => ({
-							shape,
-							props: { id: 'Arctic sea ice', from, to }
-						}))
-					],
-					// Not leases (Baikonur, Guantánamo) or zones inside a country (Korea's demilitarized one).
-					disputed: disputed
-						.filter(
-							(f) =>
-								!NOT_DISPUTED.has(String(f.properties.BRK_A3)) &&
-								!['Lease', 'Overlay'].includes(String(f.properties.TYPE))
-						)
-						.flatMap((f) => {
-							const id = String(f.properties.BRK_A3);
-							return disputedIn(id).map(([from, to], run) => ({
-								shape: f.geometry,
-								props: {
-									id,
-									...contested(f.properties),
-									...datesOf(id, run),
-									from,
-									...(to !== null && { to })
-								}
-							}));
-						})
-				},
-				0.002
+	/** A file of borders, or what it was while the shapes and the code were the same. */
+	const drawnFrom = (list: Border[]) =>
+		list.map(({ shape, props }) => `${shapeHash(shape)} ${JSON.stringify(props)}`);
+	const today = {
+		territories: layer(territories),
+		regions: layer(regions),
+		unassigned: layer(unassigned.map((f) => [String(f.properties.BRK_A3), f.geometry])),
+		lakes,
+		ice: (await ice()).map(({ shape, from, to }) => ({
+			shape,
+			props: { id: 'Arctic sea ice', from, to }
+		})),
+		// Not leases (Baikonur, Guantánamo) or zones inside a country (Korea's demilitarized one).
+		disputed: disputed
+			.filter(
+				(f) =>
+					!NOT_DISPUTED.has(String(f.properties.BRK_A3)) &&
+					!['Lease', 'Overlay'].includes(String(f.properties.TYPE))
 			)
-		)
-	);
+			.flatMap((f) => {
+				const id = String(f.properties.BRK_A3);
+				return disputedIn(id).map(([from, to], run) => ({
+					shape: f.geometry,
+					props: {
+						id,
+						...contested(f.properties),
+						...datesOf(id, run),
+						from,
+						...(to !== null && { to })
+					}
+				}));
+			})
+	};
+	const DRAWING = ['scripts/data/map-borders.ts', 'scripts/data/map-detail.ts'];
+	const files: [name: string, topo: Promise<BorderFile>][] = [
+		[
+			'today',
+			kept(
+				store,
+				'today',
+				DRAWING,
+				Object.entries(today).flatMap(([name, list]) => [name, ...drawnFrom(list)]),
+				() => withMeasures(borders(today, 0.002))
+			)
+		]
+	];
+
 	// Today's land, with what no country has: the map draws nothing beyond it.
 	const land = [...territories.values(), ...unassigned.map((f) => f.geometry)];
 	const waters = lakes.map((l) => l.shape);
-	/** Over today's shore, and along its lakes: as before where neither has changed. */
-	const coasts = <T extends Dated>(list: T[], places: Shape[] = []): T[] =>
-		kept(
-			resolve(root, '.cache/build-state/coasts'),
-			[list, land, places, waters],
-			() => alongLakes(overTheShore(list, land, places), waters),
-			process.argv.includes('--force')
-		);
-	save(
+	/** Of all that a source's coasts come from: a neighbour's border can move one. */
+	const ground = sha(...[...land, ...waters].map(shapeHash));
+	let shared: Promise<Land> | undefined;
+	/** Over today's shore, and along its lakes; read only if a file is to be drawn again. */
+	const coasts = async <T extends Dated>(name: string, list: T[], places: Shape[] = []) =>
+		coastsOf(store, name, list, await (shared ??= landOf(store, land)), places, waters);
+	const drawStates = async (list: Promise<Border[]>, detail: number, steps?: number) =>
+		withDetail(borders({ states: await list }, detail, steps));
+
+	const asShapes = states.map(({ code, from, to, shape }) => ({
+		shape,
+		props: { id: String(code), from, to }
+	}));
+	files.push([
 		'1886',
-		withDetail(
-			borders(
-				{
-					states: coasts(states, [...territories.values()]).map(({ code, from, to, shape }) => ({
-						shape,
-						props: { id: String(code), from, to }
-					}))
-				},
+		kept(store, '1886', [...DRAWING, COASTS], [ground, ...drawnFrom(asShapes)], () =>
+			drawStates(
+				coasts('cshapes', states, [...territories.values()]).then((list) =>
+					list.map(({ shape }, i) => ({ ...asShapes[i]!, shape }))
+				),
 				0.004
 			)
 		)
+	]);
+	/** Areas drawn in the borders of another year: in the file of the years they are drawn in. */
+	const lent = Map.groupBy(
+		Object.values(areas)
+			.flat()
+			.filter(([, , , , as]) => as !== undefined),
+		([ref]) => ref
 	);
-	/** Drawn in the borders of another year: in the file of the years they are drawn in. */
-	const lent = (ref: ShapeRef, p: { from: Year; to: Year }, from: Year, to: Year) =>
-		Object.values(areas).some((list) =>
-			list.some(
-				([r, a, b, , as]) =>
-					as !== undefined &&
-					r === ref &&
-					p.from <= as &&
-					as <= p.to &&
-					a <= to &&
-					(b ?? now) >= from
-			)
-		);
-	const reaching = coasts(past);
-	for (const [name, from, to, detail] of eras)
-		save(
+	const drawnIn = (p: (typeof past)[number], from: Year, to: Year) =>
+		(p.from <= to && p.to >= from) ||
+		!!lent
+			.get(`h:${p.name}`)
+			?.some(([, a, b, , as]) => p.from <= as! && as! <= p.to && a <= to && (b ?? now) >= from);
+	const asPolities = past.map(({ name, from, to, shape }) => ({
+		shape,
+		props: { id: name, from, to }
+	}));
+	const all = sha(ground, ...drawnFrom(asPolities));
+	let reaching: Promise<typeof past> | undefined;
+	for (const [name, from, to, detail] of eras) {
+		const which = past.flatMap((p, i) => (drawnIn(p, from, to) ? [i] : []));
+		files.push([
 			name,
-			withDetail(
-				borders(
-					{
-						states: reaching
-							.filter((p) => (p.from <= to && p.to >= from) || lent(`h:${p.name}`, p, from, to))
-							.map((p) => ({ shape: p.shape, props: { id: p.name, from: p.from, to: p.to } }))
-					},
+			kept(store, name, [...DRAWING, COASTS], [all, which.join(' ')], () =>
+				drawStates(
+					(reaching ??= coasts('cliopatria', past)).then((list) =>
+						which.map((i) => ({ ...asPolities[i]!, shape: list[i]!.shape }))
+					),
 					detail,
 					2e4
 				)
 			)
-		);
+		]);
+	}
+	// All begun before any is awaited: the coasts of both sources are worked out side by side.
+	const drawnFiles = await Promise.all(files.map(([, topo]) => topo));
+	files.forEach(([name], i) => save(name, drawnFiles[i]!));
 
 	for (const { code, from, to } of states)
 		for (const y of [from, to])
@@ -865,12 +797,6 @@ async function main() {
 	console.log(
 		`  use: ${(json.length / 1024).toFixed(0)} KB, ${Object.keys(areas).length} currencies`
 	);
-}
-
-/** A shape's largest part, whose centre lies in it more often than the whole's. */
-function largest(shape: MultiPolygon): Polygon {
-	const parts = shape.coordinates.map((c): Polygon => ({ type: 'Polygon', coordinates: c }));
-	return parts.reduce((a, b) => (geoArea(b) > geoArea(a) ? b : a));
 }
 
 function sources(): Source[] {

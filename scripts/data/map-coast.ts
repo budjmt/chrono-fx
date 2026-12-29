@@ -10,8 +10,8 @@ import clipper from './clipper.js';
 
 type Shape = Polygon | MultiPolygon;
 type Point = { X: number; Y: number };
-type Path = Point[];
-type Box = [west: number, south: number, east: number, north: number];
+export type Path = Point[];
+export type Box = [west: number, south: number, east: number, north: number];
 
 export interface Dated {
 	from: Year;
@@ -204,16 +204,22 @@ export function united(rings: Position[][]): MultiPolygon {
 	);
 }
 
+const whole = new WeakMap<Shape, Path[]>();
+/** A shape's rings joined: a colony is cut out of one state after another. */
+function joined(shape: Shape): Path[] {
+	let paths = whole.get(shape);
+	if (!paths) whole.set(shape, (paths = combine(ClipType.ctUnion, pathsOf(shape), [])));
+	return paths;
+}
+
 /** A shape without what others cover, nor the slivers under `least` square degrees that leaves; none if nothing is left. */
 export function without(shape: Shape, others: Shape[], least: number): MultiPolygon | undefined {
-	const left = combine(
-		ClipType.ctDifference,
-		pathsOf(shape),
-		others.flatMap((o) => combine(ClipType.ctUnion, pathsOf(o), []))
-	).filter((path) => {
-		const area = clipper.Clipper.Area(path);
-		return area < 0 || area > least * UNIT ** 2;
-	});
+	const left = combine(ClipType.ctDifference, pathsOf(shape), others.flatMap(joined)).filter(
+		(path) => {
+			const area = clipper.Clipper.Area(path);
+			return area < 0 || area > least * UNIT ** 2;
+		}
+	);
 	return left.some((path) => clipper.Clipper.Area(path) > 0) ? shapeOf(left, []) : undefined;
 }
 
@@ -226,6 +232,82 @@ const BESIDE = 0.15;
 /** Half as wide as a ribbon of land that is a sliver too, in degrees: under two miles each way. */
 const RIBBON = 0.015;
 
+/** What a lake changes in a state near it. */
+export interface AtLake {
+	/** Taken from it. */
+	lost: Path[];
+	/** Added to it. */
+	won: Path[];
+}
+
+/** A lake's water, its rings joined. */
+export const waterOf = (lake: Shape): Path[] => combine(ClipType.ctUnion, pathsOf(lake), []);
+
+/** The states whose boxes meet a lake's, by their place in the list. */
+export const besideWater = (all: Outline[], water: Path[]): number[] => {
+	const box = boxOf(water);
+	return all.flatMap((o, i) => (meet(o.box, box) ? [i] : []));
+};
+
+/** What a lake changes in each of the states beside it (`alongLakes`). */
+export function atLake(water: Path[], states: Outline[]): AtLake[] {
+	const { Area } = clipper.Clipper;
+	const [w, s, e, n] = boxOf(water);
+	const by = UNIT / 2;
+	const frame = [
+		{ X: w - by, Y: s - by },
+		{ X: e + by, Y: s - by },
+		{ X: e + by, Y: n + by },
+		{ X: w - by, Y: n + by }
+	];
+	const beside = offset(water, BESIDE);
+	const here = states.map((o) => {
+		const own = combineIn([w - by, s - by, e + by, n + by], ClipType.ctIntersection, o.paths, [
+			frame
+		]);
+		const land = combine(ClipType.ctDifference, own, water);
+		// A state that has no more than that is no sliver.
+		const elsewhere = [w - by > o.box[0], s - by > o.box[1], e + by < o.box[2], n + by < o.box[3]];
+		// Those of its own, and what joins one to it, or runs along the shore, as a ribbon.
+		const broad = grown(grown(land, -RIBBON), RIBBON);
+		const ribbons = combine(ClipType.ctDifference, land, broad, PolyFillType.pftNonZero);
+		let slivers = [...combine(ClipType.ctIntersection, land, broad), ...ribbons].filter(
+			(path) =>
+				Area(path) > TOUCH * UNIT ** 2 &&
+				Area(path) < SLIVER * UNIT ** 2 &&
+				!combine(ClipType.ctDifference, [path], beside).length
+		);
+		let main = combine(ClipType.ctDifference, land, slivers);
+		if (!elsewhere.includes(true) && !main.length) [main, slivers] = [land, []];
+		const shore = main.length
+			? combine(ClipType.ctIntersection, offset(main, WATER), water, PolyFillType.pftNonZero)
+			: [];
+		return { o, own, slivers, main, shore, lost: [] as Path[], won: [] as Path[] };
+	});
+	for (const one of here)
+		for (const other of here) {
+			if (one === other || other.o.from > one.o.to || one.o.from > other.o.to) continue;
+			for (const sliver of one.slivers)
+				if (combine(ClipType.ctIntersection, grown([sliver], ROUGH), other.main).length) {
+					one.lost.push(sliver);
+					other.won.push(sliver);
+				}
+			const taken = combine(ClipType.ctIntersection, one.own, other.shore);
+			one.lost.push(...taken);
+			other.won.push(...taken);
+		}
+	return here.map(({ lost, won }) => ({ lost, won }));
+}
+
+/** A state with what all the lakes change in it. */
+export const withLakes = (paths: Path[], { lost, won }: AtLake): MultiPolygon =>
+	shapeOf(
+		combine(ClipType.ctDifference, paths, lost).filter(
+			(path) => Math.abs(clipper.Clipper.Area(path)) > TOUCH * UNIT ** 2
+		),
+		won
+	);
+
 /**
  * States whose borders follow a lake's far shore, or its near one, without the slivers beyond it.
  * Malawi had some of Tanzania's shore from 1886 to 2011, where the lake and the borders are from
@@ -233,73 +315,23 @@ const RIBBON = 0.015;
  * water near it: the border is under the lake then, also once both are simplified. Islands stay.
  */
 export function alongLakes<T extends Dated>(states: T[], lakes: Shape[]): T[] {
-	const all = states.map((state) => {
-		const paths = pathsOf(state.shape);
-		return { state, paths, box: boxOf(paths), lost: [] as Path[], won: [] as Path[] };
-	});
-	const { Area } = clipper.Clipper;
-	for (const lake of lakes) {
-		const water = combine(ClipType.ctUnion, pathsOf(lake), []);
-		const [w, s, e, n] = boxOf(water);
-		const by = UNIT / 2;
-		const frame = [
-			{ X: w - by, Y: s - by },
-			{ X: e + by, Y: s - by },
-			{ X: e + by, Y: n + by },
-			{ X: w - by, Y: n + by }
-		];
-		const beside = offset(water, BESIDE);
-		const here = all
-			.filter((o) => meet(o.box, [w, s, e, n]))
-			.map((o) => {
-				const own = combineIn([w - by, s - by, e + by, n + by], ClipType.ctIntersection, o.paths, [
-					frame
-				]);
-				const land = combine(ClipType.ctDifference, own, water);
-				// A state that has no more than that is no sliver.
-				const elsewhere = [
-					w - by > o.box[0],
-					s - by > o.box[1],
-					e + by < o.box[2],
-					n + by < o.box[3]
-				];
-				// Those of its own, and what joins one to it, or runs along the shore, as a ribbon.
-				const broad = grown(grown(land, -RIBBON), RIBBON);
-				const ribbons = combine(ClipType.ctDifference, land, broad, PolyFillType.pftNonZero);
-				let slivers = [...combine(ClipType.ctIntersection, land, broad), ...ribbons].filter(
-					(path) =>
-						Area(path) > TOUCH * UNIT ** 2 &&
-						Area(path) < SLIVER * UNIT ** 2 &&
-						!combine(ClipType.ctDifference, [path], beside).length
-				);
-				let main = combine(ClipType.ctDifference, land, slivers);
-				if (!elsewhere.includes(true) && !main.length) [main, slivers] = [land, []];
-				const shore = main.length
-					? combine(ClipType.ctIntersection, offset(main, WATER), water, PolyFillType.pftNonZero)
-					: [];
-				return { o, own, slivers, main, shore };
-			});
-		for (const one of here)
-			for (const other of here) {
-				const { state } = one.o;
-				if (one === other || other.o.state.from > state.to || state.from > other.o.state.to)
-					continue;
-				for (const sliver of one.slivers)
-					if (combine(ClipType.ctIntersection, grown([sliver], ROUGH), other.main).length) {
-						one.o.lost.push(sliver);
-						other.o.won.push(sliver);
-					}
-				const taken = combine(ClipType.ctIntersection, one.own, other.shore);
-				one.o.lost.push(...taken);
-				other.o.won.push(...taken);
-			}
+	const all = states.map(outlineOf);
+	const changes = states.map((): AtLake => ({ lost: [], won: [] }));
+	for (const water of lakes.map(waterOf)) {
+		const here = besideWater(all, water);
+		atLake(
+			water,
+			here.map((i) => all[i]!)
+		).forEach(({ lost, won }, at) => {
+			changes[here[at]!]!.lost.push(...lost);
+			changes[here[at]!]!.won.push(...won);
+		});
 	}
-	return all.map(({ state, paths, lost, won }) => {
-		if (!lost.length && !won.length) return state;
-		const left = combine(ClipType.ctDifference, paths, lost).filter(
-			(path) => Math.abs(Area(path)) > TOUCH * UNIT ** 2
-		);
-		return { ...state, shape: shapeOf(left, won) };
+	return states.map((state, i) => {
+		const { lost, won } = changes[i]!;
+		return lost.length || won.length
+			? { ...state, shape: withLakes(all[i]!.paths, { lost, won }) }
+			: state;
 	});
 }
 
@@ -340,6 +372,94 @@ function squares(paths: Path[]): { paths: Path[]; box: Box }[] {
 	return out;
 }
 
+/** Paths in a part of the world, and the box they are in. */
+interface Tile {
+	paths: Path[];
+	box: Box;
+}
+
+/** Today's land, as `Coasts` asks about it. */
+export interface Shores {
+	/** Each landmass, in squares. */
+	masses: { box: Box; tiles: Tile[] }[];
+	/** Farther than `REACH` from any shore. */
+	inland: Tile[];
+	/** Each of its shapes, the rings joined. */
+	each: Tile[];
+}
+
+export function shoresOf(land: Shape[]): Shores {
+	const each = land.map((shape) => {
+		const paths = combine(ClipType.ctUnion, pathsOf(shape), []);
+		return { paths, box: boxOf(paths) };
+	});
+	const whole = combine(
+		ClipType.ctUnion,
+		each.flatMap(({ paths }) => paths),
+		[],
+		PolyFillType.pftNonZero
+	);
+	return {
+		masses: whole
+			.filter((path) => clipper.Clipper.Area(path) > LANDMASS * UNIT ** 2)
+			.map((path) => ({ box: boxOf([path]), tiles: squares([path]) })),
+		inland: squares(offset(whole, -REACH)),
+		each
+	};
+}
+
+/** A state's borders in the clipping's numbers, and its years. */
+export interface Outline {
+	from: Year;
+	to: Year;
+	paths: Path[];
+	box: Box;
+}
+export function outlineOf({ from, to, shape }: Dated): Outline {
+	const paths = pathsOf(shape);
+	return { from, to, paths, box: boxOf(paths) };
+}
+
+/** What a state has reached over, if anything. */
+export type Reach = Path[] | undefined;
+
+/** What a state would reach over if there were no others. */
+export interface Alone {
+	paths: Path[];
+	/** Of those, if there are any. */
+	box: Box | undefined;
+	/** The landmasses there of which it holds next to nothing. */
+	barred: number[];
+}
+
+/** A state that another may meet: its own land, what it reaches over, or both. */
+export interface Beside {
+	at: number;
+	own: boolean;
+	over: boolean;
+}
+
+/** For each state, those of the same years whose boxes meet that of what it may reach over. */
+export function besides(
+	all: Omit<Outline, 'paths'>[],
+	alone: { box: Box | undefined }[]
+): Beside[][] {
+	return all.map(({ from, to }, k) => {
+		const first = alone[k]!.box;
+		const out: Beside[] = [];
+		if (first)
+			all.forEach((o, at) => {
+				if (at === k || o.from > to || from > o.to) return;
+				const own = meet(o.box, first);
+				// Those after it take what it leaves.
+				const theirs = at < k ? alone[at]!.box : undefined;
+				const over = !!theirs && meet(theirs, first);
+				if (own || over) out.push({ at, own, over });
+			});
+		return out;
+	});
+}
+
 /**
  * The states of a source, each reaching over today's shore where its own coast is near it, but not
  * into a state of the same years or what that has reached over, nor inland: New Sweden and Maryland
@@ -348,68 +468,78 @@ function squares(paths: Path[]): { paths: Path[]; box: Box }[] {
  * landmass of which it holds next to nothing: specks of the Kalmar Union in Ireland became whole
  * counties, and Norway's Hebrides ran into Ulster (the user, 2026-12-27).
  */
-export function overTheShore<T extends Dated>(
-	states: T[],
-	land: Shape[],
-	places: Shape[] = []
-): T[] {
-	const apart = places.map((shape) => {
-		const paths = combine(ClipType.ctUnion, pathsOf(shape), []);
-		return {
-			paths,
-			box: boxOf(paths),
-			wide: undefined as Path[] | undefined,
-			shore: undefined as Path[] | undefined
-		};
-	});
-	const whole = combine(
-		ClipType.ctUnion,
-		land.flatMap((shape) => combine(ClipType.ctUnion, pathsOf(shape), [])),
-		[],
-		PolyFillType.pftNonZero
-	);
-	const masses = whole
-		.filter((path) => clipper.Clipper.Area(path) > LANDMASS * UNIT ** 2)
-		.map((path) => ({ box: boxOf([path]), tiles: squares([path]) }));
-	/** Farther than that from any shore. */
-	const inland = squares(offset(whole, -REACH));
-	const all = states.map((state) => {
-		const paths = pathsOf(state.shape);
-		return {
-			state,
-			paths,
-			box: boxOf(paths),
-			clean: undefined as Path[] | undefined,
-			/** What it has reached over, once that is known. */
-			added: undefined as { paths: Path[]; box: Box } | undefined
-		};
-	});
+export class Coasts {
+	private joined: (Path[] | undefined)[] = [];
+	/** Of what each has reached over. */
+	private boxes: (Box | undefined)[] = [];
+	private apart: (Tile & { wide?: Path[]; shore?: Path[] })[];
+
+	constructor(
+		private all: Outline[],
+		private shores: Shores,
+		/** Which shapes of the land no state reaches over unless its outline touches them. */
+		places: number[] = []
+	) {
+		this.apart = places.map((i) => ({ ...shores.each[i]! }));
+	}
+
 	/** Its rings joined, outer ones wound one way and holes the other. */
-	const clean = (o: (typeof all)[number]) => (o.clean ??= combine(ClipType.ctUnion, o.paths, []));
-	const by = REACH * UNIT;
-	return all.map((o) => {
-		const { state, paths, box } = o;
+	private clean(i: number): Path[] {
+		return (this.joined[i] ??= combine(ClipType.ctUnion, this.all[i]!.paths, []));
+	}
+
+	/** What state `k` would reach over if there were no others. */
+	alone(k: number): Alone {
+		const { box } = this.all[k]!;
 		// Rings of one state touch: together, or each would be offset into the next.
-		let added = combine(
+		const paths = combine(
 			ClipType.ctDifference,
-			offset(clean(o), REACH),
-			inland.filter((i) => meet(i.box, box, by)).flatMap((i) => i.paths)
+			offset(this.clean(k), REACH),
+			this.shores.inland.filter((i) => meet(i.box, box, REACH * UNIT)).flatMap((i) => i.paths)
 		);
-		if (!added.length) return state;
-		const reached = boxOf(added);
-		for (const other of all) {
-			if (other === o || other.state.from > state.to || state.from > other.state.to) continue;
-			if (meet(other.box, reached))
-				added = combineIn(reached, ClipType.ctDifference, added, clean(other));
-			if (added.length && other.added && meet(other.added.box, reached))
-				added = combineIn(reached, ClipType.ctDifference, added, other.added.paths);
-			if (!added.length) return state;
+		const first = paths.length ? boxOf(paths) : undefined;
+		return { paths, box: first, barred: first ? this.barred(k, first) : [] };
+	}
+
+	/** The landmasses there of which state `k` holds next to nothing. */
+	private barred(k: number, box: Box): number[] {
+		// Only the rings near a square: with all of them the build took twice as long.
+		const rings = this.clean(k).map((path) => ({ path, box: boxOf([path]) }));
+		return this.shores.masses.flatMap(({ box: far, tiles }, m) => {
+			if (!meet(far, box)) return [];
+			let held = 0;
+			for (const t of tiles) {
+				if (held > HOLD * UNIT ** 2) return [];
+				const near = rings.filter((ring) => meet(ring.box, t.box)).map((ring) => ring.path);
+				if (!near.length) continue;
+				for (const path of combineIn(t.box, ClipType.ctIntersection, near, t.paths))
+					held += clipper.Clipper.Area(path);
+			}
+			return held > HOLD * UNIT ** 2 ? [] : [m];
+		});
+	}
+
+	/** What is left of `added`, in `box`, by others' own land and what they reach over. */
+	past(added: Path[], box: Box, beside: Beside[], over: (i: number) => Reach): Path[] {
+		for (const { at, own, over: also } of beside) {
+			if (!added.length) break;
+			if (own) added = combineIn(box, ClipType.ctDifference, added, this.clean(at));
+			const theirs = also ? over(at) : undefined;
+			if (added.length && theirs && meet((this.boxes[at] ??= boxOf(theirs)), box))
+				added = combineIn(box, ClipType.ctDifference, added, theirs);
 		}
-		const near = apart.filter((p) => meet(p.box, reached));
+		return added;
+	}
+
+	/** What state `k` reaches over, of what the others left of it. */
+	reach(k: number, added: Path[], { box: reached, barred }: Omit<Alone, 'paths'>): Reach {
+		if (!added.length || !reached) return undefined;
+		const { box } = this.all[k]!;
+		const near = this.apart.filter((p) => meet(p.box, reached));
 		const foreign = near.filter(
 			(p) =>
 				!meet(p.box, box) ||
-				!combineIn(common(p.box, box), ClipType.ctIntersection, clean(o), p.paths).some(
+				!combineIn(common(p.box, box), ClipType.ctIntersection, this.clean(k), p.paths).some(
 					(path) => clipper.Clipper.Area(path) > TOUCH * UNIT ** 2
 				)
 		);
@@ -425,29 +555,40 @@ export function overTheShore<T extends Dated>(
 				...foreign.flatMap((p) => p.paths),
 				...sea
 			]);
+			if (!added.length) return undefined;
 		}
-		if (added.length) {
-			const now = boxOf(added);
-			// Only the rings near a square: with all of them the build took twice as long.
-			const rings = clean(o).map((path) => ({ path, box: boxOf([path]) }));
-			for (const { box: far, tiles } of masses) {
-				if (!meet(far, now)) continue;
-				let held = 0;
-				for (const t of tiles) {
-					if (held > HOLD * UNIT ** 2) break;
-					const near = rings.filter((ring) => meet(ring.box, t.box)).map((ring) => ring.path);
-					if (!near.length) continue;
-					for (const path of combineIn(t.box, ClipType.ctIntersection, near, t.paths))
-						held += clipper.Clipper.Area(path);
-				}
-				if (held > HOLD * UNIT ** 2) continue;
-				const there = tiles.filter((t) => meet(t.box, now)).flatMap((t) => t.paths);
-				added = combine(ClipType.ctDifference, added, there, PolyFillType.pftNonZero);
-				if (!added.length) break;
-			}
+		const now = boxOf(added);
+		for (const m of barred) {
+			const { box: far, tiles } = this.shores.masses[m]!;
+			if (!meet(far, now)) continue;
+			const there = tiles.filter((t) => meet(t.box, now)).flatMap((t) => t.paths);
+			added = combine(ClipType.ctDifference, added, there, PolyFillType.pftNonZero);
+			if (!added.length) return undefined;
 		}
-		if (!added.length) return state;
-		o.added = { paths: added, box: boxOf(added) };
-		return { ...state, shape: shapeOf(paths, added) };
+		return added;
+	}
+
+	/** State `k` with what it reaches over. */
+	with(k: number, over: Path[]): MultiPolygon {
+		return shapeOf(this.all[k]!.paths, over);
+	}
+}
+
+/** Every state over the shore, one after another (`Coasts`). */
+export function overTheShore<T extends Dated>(
+	states: T[],
+	land: Shape[],
+	places: number[] = []
+): T[] {
+	const outlines = states.map(outlineOf);
+	const coasts = new Coasts(outlines, shoresOf(land), places);
+	const over: Reach[] = [];
+	const alone = states.map((_, k) => coasts.alone(k));
+	const beside = besides(outlines, alone);
+	return states.map((state, k) => {
+		const { paths, box } = alone[k]!;
+		const left = box ? coasts.past(paths, box, beside[k]!, (i) => over[i]) : [];
+		const reach = (over[k] = coasts.reach(k, left, alone[k]!));
+		return reach ? { ...state, shape: coasts.with(k, reach) } : state;
 	});
 }

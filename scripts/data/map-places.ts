@@ -7,6 +7,7 @@ import type { MultiPolygon, Polygon, Position } from 'geojson';
 import type { Area, MapData, ShapeRef } from '../../src/lib/domain/map.js';
 import type { Continent, PlaceUse, TimelinePlace } from '../../src/lib/domain/place-timeline.js';
 import type { CurrencyId, Year } from '../../src/lib/domain/types.js';
+import { sha, shapeHash, type Results } from './map-reuse.js';
 
 type Shape = Polygon | MultiPolygon;
 /** A state's borders in some years. */
@@ -174,7 +175,7 @@ const boxOf = (parts: Part[]): Box => [
 ];
 
 /** What a shape holds of a place, and whether a good part of the shape lies there. */
-interface Cover {
+export interface Cover {
 	share: number;
 	mostly: boolean;
 }
@@ -186,27 +187,38 @@ export function timelinePlaces(
 	/** Regions with a row of their own. */
 	apart: Iterable<string>,
 	states: StateShape[],
-	now: Year
+	now: Year,
+	/** How shapes covered the rows before. */
+	before?: Results<[ShapeRef, Cover][]>
 ): TimelinePlace[] {
 	const measured = (shape: Shape) => {
 		const parts = partsOf(shape);
 		return { parts, box: boxOf(parts), points: pointsIn(parts) };
 	};
 	const continent = continents();
-	const rows = [
-		...[...territories].map(([code, shape]) => ({
-			ref: `t:${code}` as ShapeRef,
-			...measured(shape)
-		})),
-		...[...apart].map((r) => ({ ref: `r:${r}` as ShapeRef, ...measured(regions.get(r)!) }))
+	const listed = [
+		...[...territories].map(([code, shape]) => ({ ref: `t:${code}` as ShapeRef, shape })),
+		...[...apart].map((r) => ({ ref: `r:${r}` as ShapeRef, shape: regions.get(r)! }))
 	];
+	const rowsHash = sha(...listed.flatMap(({ ref, shape }) => [ref, shapeHash(shape)]));
+	const rows = listed.map(({ ref }) => ({ ref }));
+	let measuredRows: ({ ref: ShapeRef } & ReturnType<typeof measured>)[] | undefined;
 
 	/** How each shape of the map covers each row, where it does. */
 	const covers = (shape: Shape): Map<ShapeRef, Cover> => {
+		const key = sha(rowsHash, shapeHash(shape));
+		const had = before?.get(key);
+		if (had) return new Map(had);
+		const found = coversOf(shape);
+		before?.set(key, [...found]);
+		return found;
+	};
+	const coversOf = (shape: Shape): Map<ShapeRef, Cover> => {
+		measuredRows ??= listed.map(({ ref, shape }) => ({ ref, ...measured(shape) }));
 		const parts = partsOf(shape);
 		let points: Position[] | undefined;
 		const out = new Map<ShapeRef, Cover>();
-		for (const row of rows) {
+		for (const row of measuredRows) {
 			const near = parts.filter((p) => meets(p.box, row.box));
 			if (!near.length) continue;
 			const share = shareOf(row.points, near);
