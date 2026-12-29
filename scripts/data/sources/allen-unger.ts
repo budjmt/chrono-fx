@@ -10,7 +10,7 @@
  */
 import { wartimeAnchors } from './state-scales.js';
 import type { Tier, Year } from '../../../src/lib/domain/types.js';
-import { book, citeText, read, wiki } from '../cite.js';
+import { book, citeText, ncColonialRecords, read, wiki } from '../cite.js';
 import type { AncientAnchor, AncientSeries } from './ancient.js';
 import { TROY_OUNCE } from './bullion.js';
 import { cachedCsv } from './csv.js';
@@ -540,6 +540,9 @@ const COLONIAL_POUNDS: {
 			[1745, 1750],
 			[1754, 1775]
 		],
+		more: {
+			1715: ' This is the rate the law set for the paper money. The market rates on either side show that it probably passed for less.'
+		},
 		colony: 'North Carolina'
 	},
 	{
@@ -733,6 +736,65 @@ const EARLY_RATINGS: Record<
 			source: 'mccusker-1978'
 		}
 	],
+	// R-136 (2026-12-28): the first bills of credit, before McCusker's first rate and between his of 1715 and 1722.
+	'X-NCC': [
+		{
+			years: [1712, 1712],
+			shillings: 0,
+			grams: STERLING_G * (3 / 4),
+			tier: 'D',
+			how: 'the first paper money, taken at the value of “proclamation money”, £133⅓ to £100 sterling, as it passed “for some small time”; until then trade was mostly by barter',
+			cite: citeText(
+				ncColonialRecords(
+					'IV',
+					576,
+					'supposed to be equal in value to so much proclamation money and past as such for some small time'
+				)
+			),
+			source: 'nc-colonial-records'
+		},
+		{
+			years: [1713, 1714],
+			shillings: 0,
+			grams: STERLING_G * (3 / 4) * 0.6,
+			tier: 'D',
+			how: 'a second issue took about 40% off the paper’s value, to £222 for £100 sterling. No rate for 1714 was found. 1713’s value is kept, though £24,000 more was issued, so 1714 may be too high. The £150 of 1715 is what the law set for the paper, not a sign of recovery',
+			cite: citeText(
+				ncColonialRecords(
+					'IV',
+					576,
+					'This last emission depreciated the value of the whole about 40 ⅌ cent.'
+				)
+			),
+			source: 'nc-colonial-records'
+		},
+		{
+			years: [1716, 1720],
+			shillings: 0,
+			grams: STERLING_G / Math.sqrt((20 / 9) * 2.5),
+			tier: 'D',
+			how: 'an estimate, the middle (geometric mean) of £222 for £100 sterling in 1713 and £250 in early 1721. The £150 of 1715 was the law’s rate, not the market’s, and isn’t used. In January 1717 the governor wrote that the paper was “at a vast discount”',
+			cite: citeText(
+				ncColonialRecords('II', 270, 'public Bills of Credit which are at a vast discount')
+			),
+			source: 'nc-colonial-records'
+		},
+		{
+			years: [1721, 1721],
+			shillings: 0,
+			grams: STERLING_G / 2.5,
+			tier: 'D',
+			how: '£250 for £100 sterling, from one letter of 5 February 1721: a missionary’s creditors had to take £250 of his local pay for each £100 sterling owed. The next rate, for 1722, is £500, so 1721 may be too high',
+			cite: citeText(
+				ncColonialRecords(
+					'II',
+					417,
+					'my creditors were obliged to take parish pay with the advance of £150 ⅌ Ct in lieu of Stg money.'
+				)
+			),
+			source: 'nc-colonial-records'
+		}
+	],
 	'X-MDC': [
 		{
 			years: [1659, 1701],
@@ -759,7 +821,7 @@ const earlyAnchors = (id: string, colony: string): AncientAnchor[] =>
 			value: TROY_OUNCE / grams,
 			tier: r.tier,
 			source: r.source ?? (id === 'X-MDC' ? 'chalmers-1893' : 'crosby-1875'),
-			note: `The ${colony} pound, ${from}–${to}: ${r.how}. ${r.grams ? `At sterling’s 111.358 g of silver to the pound` : `At the piece of eight’s 25.561 g of silver`}, 20 shillings held ${grams.toFixed(2)} g (derived). ${r.cite}`
+			note: `The ${colony} pound, ${from === to ? from : `${from}–${to}`}: ${r.how}. ${r.grams ? `At sterling’s 111.358 g of silver to the pound` : `At the piece of eight’s 25.561 g of silver`}, 20 shillings held ${grams.toFixed(2)} g (derived). ${r.cite}`
 		};
 	});
 
@@ -869,7 +931,7 @@ const stateAnchors = (id: string, colony: string): AncientAnchor[] => {
 
 /**
  * Years McCusker found no rate for, between two he did (R-136, 2026-12-25). Only where the two agree
- * within a quarter or so: North Carolina's 1716–21, when the pound fell to under a third, stay empty.
+ * within a quarter or so. North Carolina's 1716–21, when the pound fell to under a third, are in EARLY_RATINGS.
  */
 const UNRATED: Record<string, [from: Year, to: Year, more?: string][]> = {
 	'X-NJC': [
@@ -929,7 +991,7 @@ export async function colonialPounds(): Promise<AncientSeries[]> {
 						name: c.name,
 						from,
 						until,
-						tierOf: () => c.tier ?? 'C',
+						tierOf: (year) => (c.id === 'X-NCC' && year === 1715 ? 'D' : (c.tier ?? 'C')),
 						describe: (run) =>
 							`The ${c.colony} pound of account held ${run.grams.toFixed(2)} g of silver, ${span(run)}: ${c.basis ?? 'McCusker’s rate of exchange on London (Money and Exchange in Europe and America, 1600–1775)'}, at sterling’s silver (Allen–Unger, Global Commodity Prices, “${c.name}”).${(run.from === run.to && c.more?.[run.from]) || ''}${run.from === c.coinAgain ? ' This is the pound in coin: the state’s act of November 1781 ended its paper, except for some taxes. The jump from 1781 is a change of money, not a recovery.' : ''}`
 					})

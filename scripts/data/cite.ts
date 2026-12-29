@@ -9075,6 +9075,38 @@ export const marcelin1892 = (page: number, quote: string): Citation =>
 		archive('hatisesguerresc00marcgoog'),
 		quote
 	);
+/** Port-au-Prince's daily, on the page images of the Digital Library of the Caribbean (R-136). */
+export const nouvelliste = (
+	date: string,
+	issue: string,
+	page: number,
+	quote: string | string[]
+): Citation =>
+	read(
+		`Le Nouvelliste (Port-au-Prince), ${date}, p. ${page}`,
+		`https://dloc.com/UF00000081/${issue}`,
+		quote
+	);
+/** The colonial records of North Carolina (Saunders, ed.), on the page images (R-136). */
+export const ncColonialRecords = (
+	volume: 'II' | 'IV',
+	page: number,
+	quote: string | string[]
+): Citation =>
+	read(
+		`Saunders, W. L. (Ed.) (1886). The Colonial Records of North Carolina, vol. ${volume}. Raleigh, p. ${page}`,
+		archive(
+			volume === 'II' ? 'state-records-north-carolina_1713-1728_2' : 'colonialrecordso04nort'
+		),
+		quote
+	);
+/** Read on the page images (R-136). */
+export const beyer1823 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Beyer, E. (1823). Beyträge zur Kenntniß des gegenwärtigen Zustandes der Kolonie Suriname. Nuremberg: Schrag, p. ${page}`,
+		archive('bub_gb_7nk6AAAAcAAJ'),
+		quote
+	);
 export const marcelin1896 = (page: number, quote: string): Citation =>
 	read(
 		`Marcelin, F. (1896). Haïti et sa Banque nationale. Paris: Kugelmann, p. ${page}`,

@@ -736,7 +736,7 @@ New Jersey, Maryland, Virginia, North Carolina and Georgia had years with no val
 | North Carolina | 1730; 1732–34; 1742–44; 1751–53 | 22.28 and 17.14 g; 17.14 and 12.95 g; 11.14 g both; 83.54 and 66.83 g |
 | Georgia | 1766–67; 1769–71; 1773–74 | 102.66 and 102.25 g; 102.25 and 102.41 g; 102.41 and 103.13 g |
 
-Maryland's 1703–08 may hide a single step to the proclamation rate (100 to 84 g; an inference from the two figures). North Carolina's 1712–14 and 1716–21 stay empty: its pound fell to under a third between 1715 and 1722, and nothing dates the fall.
+Maryland's 1703–08 may hide a single step to the proclamation rate (100 to 84 g; an inference from the two figures). North Carolina's 1712–14 and 1716–21 were left empty here, as its pound fell to under a third between 1715 and 1722. They are filled in [§29](#29-haitis-1903-and-the-last-gaps-2026-12-28).
 
 ### Still open
 
@@ -919,9 +919,9 @@ Older rows corrected:
 - **Dollars or francs.** The sources give a premium on _exchange_, without saying on which money. It is taken on the American dollar, as for 1890–1918. If it was on the franc, the gourde was about 3% lower.
 - **The dates are loose.** Deléage gives none for the fall to 27 or 28%; L.-J. Marcelin puts it in 1885. The 43% of 1890 followed a civil war, so 1887 may be too high and 1889 too low.
 - **Two issues of paper.** The notes voted in October 1884, still being engraved then ([FRUS 1885](https://history.state.gov/historicaldocuments/frus1885/d340), document 340), were the second issue, of 1885.
-- **1903 stays empty.** The US consul has gold "rising from 150 to 600 per cent" that year, 2.5 to 7 gourdes. No dated reading was found in American newspapers, the 1903 trade bulletins, Dalbémar (1913), Firmin (1905) or Marcelin.
+- **1903 stayed empty here;** it is filled in [§29](#29-haitis-1903-and-the-last-gaps-2026-12-28). The US consul has gold "rising from 150 to 600 per cent" that year, 2.5 to 7 gourdes. No dated reading was found in American newspapers, the 1903 trade bulletins, Dalbémar (1913), Firmin (1905) or Marcelin.
 - **Not read:** Gallica's _Documents pour l'histoire d'Haïti. Révolutions de 1888–1889_, which refuses scripts, and Châtelain's _La Banque nationale_ (1954).
-- **Suriname, 1803–05, 1808–10 and 1815**, was not searched again: R-129 had read its newspaper by eye. The Demerara papers give no Surinam rate either.
+- **Suriname, 1803–05, 1808–10 and 1815** (estimated in §29), was not searched again: R-129 had read its newspaper by eye. The Demerara papers give no Surinam rate either.
 
 ### Saint-Domingue's livre (`X-HTL`), 1796–1800
 
@@ -930,3 +930,70 @@ No new source. The par of 150 livres to 100 livres tournois was already carried 
 ### Checks
 
 **Checked by the financial-history auditor** before integration, and its points checked again here on the pages. It found the rates of 1812 and 1815, the misread fraction of 1829 and the date of the compensation money, and showed that Haiti already had state paper in 1884 and that the value for 1886 was too low. Saint-Domingue's five years were not part of the audit.
+
+## 29. Haiti's 1903 and the last gaps (2026-12-28)
+
+### Haiti's gourde (`HTG`), 1903 and 1901
+
+[_Le Nouvelliste_](https://dloc.com/UF00000081), Port-au-Prince's daily, printed the premium on American gold several times a week. The Digital Library of the Caribbean has 297 issues of 1903, with the scanned text of each page as a public file.
+
+| Year | Gourdes to the dollar | Tier | Source |
+| --- | --- | --- | --- |
+| 1903 | 2.59 (2.35 to 2.92) | C | 53 quotations, at least two a month, read on the page images. The mean of the twelve months' means is a premium of 158.6% (derived) |
+| 1901 | 2.24 (was 2.25, D) | C | Paul Dreyfus in _L'Économiste français_, 7 February 1903, [reprinted](https://dloc.com/UF00000081/12763) on 12 March 1903, p. 2: "la prime sur l'or américain a varié pendant la même année de 101,25 à 140 65 %, soit une moyenne de 123 3/4 %" |
+
+| Month of 1903 | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Premium, % | 138 | 155 | 175 | 153 | 151 | 163 | 173 | 149 | 144 | 159 | 179 | 165 |
+
+- **The readings** are in [haiti-1903.csv](data/haiti-1903.csv), each with its issue and page.
+- **A premium, not a price.** On 7 January the paper turns 300,000 gourdes "à 20 % de prime" into 250,000 in American gold. On 28 February drafts on France at 166½% are "2 à 2 3/4 % de prime" above gold at 160%, which works only for premiums.
+- **Dreyfus's other averages are partly misprinted:** "118 3/4 en 1890, 172 1/4 en 1896 et 112 1/4 en 1900". 172¼ is the Mint's 1899, and 1890 was nearer 18¾ (an inference). He warns that Haitian statistics deserve little trust. The Gonaïves consul's 125% bears out 1901.
+- **The consul's "from 150 to 600 per cent" describes 1904.** By the scanned text of the same paper, the premium was 152 on 28 January 1904, 265 in April and 600 on 8 October. The year 1903 closed at 143, and the Mint has 135 as 1904's lowest.
+
+### North Carolina's pound (`X-NCC`), 1712–21
+
+| Years | Paper pounds to £100 sterling | Silver | Tier | Source |
+| --- | --- | --- | --- | --- |
+| 1712 | 133⅓ | 83.52 g | D | [Colonial Records IV](https://archive.org/details/colonialrecordso04nort), p. 576, the governor's account of about 1740: "supposed to be equal in value to so much proclamation money and past as such for some small time" |
+| 1713–14 | 222 | 50.11 g | D | the same: "This last emission depreciated the value of the whole about 40 ⅌ cent." 1714 keeps 1713's value |
+| 1716–20 | 236 | 47.25 g | D | geometric mean of 222 (1713) and 250 (1721), derived. Governor Eden, 17 January 1717 ([Colonial Records II](https://archive.org/details/state-records-north-carolina_1713-1728_2), p. 270): "at a vast discount" |
+| 1721 | 250 | 44.54 g | D | John Urmston, 5 February 1720/1, II pp. 416–417: "my creditors were obliged to take parish pay with the advance of £150 ⅌ Ct in lieu of Stg money" |
+
+- McCusker's 150 for 1715 is the rate of that year's act, not the market's. It is now D, says so, and isn't used for the years after it.
+- 1714 and 1721 may be too high: more paper was issued in 1714, and the next rate, for 1722, is 500.
+- The account of 1740 has the bills "depreciated nigh 8 ⅌ cent" by 1722. It is so printed, and doesn't fit the five for one it gives next. Bullock (1900) doubts it too. It isn't used.
+
+### New Jersey and Maryland, 1781
+
+| State | Paper for one in coin | Silver | Tier | Source |
+| --- | --- | --- | --- | --- |
+| New Jersey | 2 | 33.41 g | D | _New Jersey Gazette_, 23 May 1781 ([Documents, 2nd ser., vol. 5](https://archive.org/details/ser2newjerseyrev05newjuoft), p. 251): "already at two or more for one in hard money" |
+| Maryland | 3.47 | 19.27 g | D | [Behrens](https://archive.org/details/IA41541116_0028) (1923), p. 74, the law for the taxes of 1782: "one pound six shillings of the emission of 1781, 'red money,' for one dollar of specie", the dollar being 7s 6d (derived) |
+
+- Both are the state's own new bills. The rows to 1780 follow Continental money, which was then failing, so the jump is a change of money.
+- **Maryland's range is wide:** at par in the summer, 2 for one three months later, and £500 for £100 of goods at Frederick in November. Phillips (p. 208) has "280 or 7 state dollars, for one of specie" in May and June. Behrens also has the "Continental State" bills at 3 for one.
+- **Georgia in 1781 and South Carolina in 1781–82 stay empty.** British forces held the capitals, and no rate for the states' own money was found.
+
+### Suriname's cards (`X-SRC`) and the Dominican paper (`X-DOT`)
+
+All D, and every note says that no rate for the year was found.
+
+| Years | Value | How |
+| --- | --- | --- |
+| Suriname 1803, 1804, 1805 | 14.8, 17.4, 20.4 guilders to the pound | an even yearly fall from 12.6 (1802) to 24 (1806), derived |
+| Suriname 1808, 1809, 1810 | 28.5, 33.9, 40.4 | the same from 24 (1807) to 48 (1811) |
+| Suriname 1815 | 122 to 100 Dutch guilders | geometric mean of Lans's 120 (1814) and Wolbers's 125 at the handover of February 1816 (p. 625) |
+| Dominican paper 1866 | 2.67 to the silver peso | geometric mean of face value (October 1865) and 7.14 (October 1867). García, vol. 4, p. 78: a decree of 14 April took the treasury notes for duties "al precio corriente de la onza el día del pago", so they had probably left their face value |
+
+- **Beyer** ([1823](https://archive.org/details/bub_gb_7nk6AAAAcAAJ), p. 64) says that after the second British occupation the cards "fiel … auf 48 fl. pr. Pf. Sterl.", which supports the direction to 1811. He also has them rise only once the Dutch were back, to 150 in 1816, against the 120 and 125 above. 1815 may therefore be too high in value. He gives no year for the 48.
+
+### Searched without a rate
+
+- **Honduras's peso, 1863–69:** Swett's _A Trip to British Honduras, and to San Pedro_ (1868) has American silver at full value there, but says nothing of the copper. Leiva's manifesto (1875) doesn't mention money (by its scanned text). The first results of a full-text search of dLOC gave nothing. Castillo Flores (1974) is still unseen.
+- **Suriname:** the first results of the same search.
+- **New Jersey:** two papers on state money after 1780, at the Minneapolis Fed and the NBER, refuse scripts and were not read. Rates of 1.25 to 5 for one in 1780–83 are quoted from the first (a search extract, unverified).
+
+### Checks
+
+**Checked by the financial-history auditor** before integration, and its points checked again here on the pages. It confirmed the quotations, the arithmetic and 19 of the first 48 readings for 1903. It found the five extra readings, the French review behind 1901's average, Phillips's 7 for one, and the April decree. The first draft had North Carolina at 194 for 1716–20, from the law's rate of 1715.

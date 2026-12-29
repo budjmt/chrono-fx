@@ -11,8 +11,10 @@
  *   one for debts "payable in the Current lawful Money of this State" made before 9 June 1780, so it
  *   describes the state's pound until then.
  * - Pennsylvania, Delaware and Maryland: Phillips (1866), Appendix D, pp. 206–208, for Continental
- *   money. The state's own bills are taken to have passed alike (an inference), to 1780. In May 1781
- *   Maryland's new bills stood at 7 for one in coin and Continental money at 280, so 1781 is left out.
+ *   money. The state's own bills are taken to have passed alike (an inference), to 1780.
+ * - New Jersey and Maryland in 1781: the state's own new bills, by a letter in the New Jersey Gazette and by
+ *   Maryland's law for the taxes of 1782. They were worth far more than Continental money, which stood at
+ *   280 for one in Maryland in May 1781.
  *
  * Phillips reprints South Carolina's table with errors (832 for May 1779, where the law has 950). The
  * law starts in April 1777, but McCusker's rate is kept for that year.
@@ -39,6 +41,16 @@ const JERSEY_ACT = read(
 	'New Jersey, Act of 6 January 1781, in Acts of the Council and General Assembly of the State of New-Jersey (1784), p. 160',
 	'https://archive.org/details/bim_eighteenth-century_acts-of-the-council-and-_new-jersey_1784',
 	'agreeably to the following Scale of Depreciation'
+);
+const JERSEY_LETTER = read(
+	'New Jersey Gazette, 23 May 1781, in Documents Relating to the Revolutionary History of the State of New Jersey, 2nd ser., vol. 5 (1917), p. 251',
+	'https://archive.org/details/ser2newjerseyrev05newjuoft',
+	'our state money. The common conversation is, that it is already at two or more for one in hard money'
+);
+const MARYLAND_RED = read(
+	'Behrens, K. L. (1923). Paper Money in Maryland, 1727–1789. Baltimore: Johns Hopkins Press, p. 74',
+	'https://archive.org/details/IA41541116_0028',
+	'one pound six shillings of the emission of 1781, “red money,” for one dollar of specie'
 );
 /** The yearly means (derived) of the daily table in chapter 296, pp. 246–248, taken at mid-month. */
 const jerseyDebts = (ratio: string) =>
@@ -92,6 +104,8 @@ interface Scale {
 	notes?: Record<Year, string>;
 	/** Years before the scale, taken at the old rating. */
 	par?: [Year, Year];
+	/** 1781, in the state's own new bills. */
+	own?: { paper: number; how: string; cite: Citation; source: string };
 	/** Years after the paper, back at the rating. */
 	coin?: {
 		years: [Year, Year];
@@ -131,6 +145,12 @@ export const STATE_SCALES: Record<string, Scale> = {
 			1780: 'January to May only: by the state’s law, from 9 June 1780 the scale was for debts in Continental money, not in its own pound.'
 		},
 		par: [1775, 1776],
+		own: {
+			paper: 2,
+			how: 'by common talk in May, as a letter in the state’s newspaper reported it: “two or more”, so the pound may be too high here',
+			cite: JERSEY_LETTER,
+			source: 'nj-gazette-1781'
+		},
 		coin: {
 			years: [1782, 1783],
 			rating: 7.5,
@@ -197,7 +217,13 @@ export const STATE_SCALES: Record<string, Scale> = {
 		inferred: true,
 		tiers: { 1780: 'D' },
 		notes: {
-			1780: 'By May 1781 Maryland’s own new bills stood at 7 for one, against 280 for Continental money, so 1781 is left empty.'
+			1780: 'By May 1781 Maryland’s own new bills stood at 7 for one, against 280 for Continental money, so 1781 is in the state’s own bills.'
+		},
+		own: {
+			paper: 26 / 7.5,
+			how: 'the “red money” of that summer, £1 6s to the Spanish dollar, as the state took it for the taxes of 1782. Rates that year ran from par to 7 for one, so this could be wrong either way: in May and June 7 of the state’s dollars went for one in coin (Phillips 1866, p. 208), while the red money was taken at par for the taxes of 1781, had “fallen a hundred per cent” in three months (read here as 2 for one) and in November bought a fifth of its face in goods at Frederick',
+			cite: MARYLAND_RED,
+			source: 'behrens-1923'
 		},
 		coin: {
 			years: [1782, 1783],
@@ -344,6 +370,17 @@ export const wartimeAnchors = (id: string): AncientAnchor[] => {
 			tier: s.tiers?.[year] ?? 'C',
 			source: SCALE_SOURCES[id] ?? 'phillips-1866',
 			note: `The ${s.colony} pound in paper, ${year}: ${ratio(paper)} for one in coin, the mean of ${months.length === 12 ? 'the year’s months' : `${months.length} months`} by ${s.law}${moved ? `, from ${ratio(months[0]!)} at the start to ${ratio(months.at(-1)!)} at the end` : ''}. In coin the pound was ${hard.toFixed(2)} g of silver, at ${s.ratingText} to the Spanish dollar; in paper, ${(hard / paper).toFixed(2)} g (derived).${s.inferred ? ' The scale is for Continental money; the state’s own bills are taken to have passed alike (an inference).' : ''}${more ? ` ${more}` : ''} New York’s pound is shown in coin for these years. ${citeText(s.cite)}`
+		});
+	}
+	if (s.own) {
+		const { paper, how, cite, source } = s.own;
+		out.push({
+			year: 1781,
+			span: 0,
+			value: (TROY_OUNCE / hard) * paper,
+			tier: 'D',
+			source,
+			note: `The ${s.colony} pound in the state’s own new bills, 1781: about ${ratio(paper)} for one in coin, ${how}. In coin the pound was ${hard.toFixed(2)} g of silver, at ${s.ratingText} to the Spanish dollar; in these bills, ${(hard / paper).toFixed(2)} g (derived). The jump from 1780 is a change of money, not a recovery: ${s.inferred ? 'until then the scale is for Continental money' : 'the value for 1780 is for the older paper, which had collapsed'}. ${citeText(cite)}`
 		});
 	}
 	if (s.coin) {

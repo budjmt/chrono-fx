@@ -4221,6 +4221,30 @@ export const CONTEXT: Record<
 		context:
 			'Demerara’s own newspaper. It gives the dollar’s value in sterling and guilders in 1812, and the rate at which the colony took bills on London for taxes in 1813.'
 	},
+	nouvelliste: {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A daily newspaper of Port-au-Prince. It printed the premium on American gold several times a week in 1903; 53 of its quotations make the year’s average. It also reprinted a French review’s average for 1901.'
+	},
+	'nc-colonial-records': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Official papers and letters of colonial North Carolina: a governor’s account of the paper money since 1712, and letters of 1717 and 1721 on what it was worth.'
+	},
+	'nj-gazette-1781': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A letter to New Jersey’s newspaper in May 1781, on what the state’s new paper money passed for in coin.'
+	},
+	'behrens-1923': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A study of Maryland’s paper money. It gives the rate at which the state took its bills of 1781 for taxes, and letters on what they bought.'
+	},
 	'deleage-1887': {
 		group: 'fx',
 		tier: 'D',

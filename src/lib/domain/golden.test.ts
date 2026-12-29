@@ -566,7 +566,16 @@ describe('golden: historical exchange rates', () => {
 		near(amount(run(1, 'X-VAC', 1700, 'XAG', 1700, 'cti')) * 31.1034768, 101.257, 1e-3);
 		near(amount(run(1, 'X-NJC', 1710, 'XAG', 1710, 'cti')) * 31.1034768, 72.183, 1e-3);
 		expect(run(1, 'X-VAC', 1700, 'XAG', 1700, 'cti')).toMatchObject({ tier: 'D' });
-		expect(run(1, 'X-NCC', 1718, 'XAG', 1718, 'cti').ok).toBe(false);
+		// North Carolina's first bills: proclamation money, 40% less, the middle of £222 and £250, £250 per £100 sterling.
+		for (const [y, perHundred] of [
+			[1712, 400 / 3],
+			[1713, 2000 / 9],
+			[1718, 235.7],
+			[1721, 250]
+		] as const) {
+			near(amount(run(1, 'X-NCC', y, 'XAG', y, 'cti')) * 31.1034768, 11135.81 / perHundred, 1e-3);
+			expect(run(1, 'X-NCC', y, 'XAG', y, 'cti'), `${y}`).toMatchObject({ tier: 'D' });
+		}
 		near(amount(run(1, 'X-GAC', 1737, 'XAG', 1737, 'cti')) * 31.1034768, 111.3581, 1e-3);
 		expect(run(1, 'X-GAC', 1737, 'XAG', 1737, 'cti')).toMatchObject({ tier: 'C' });
 		expect(run(1, 'X-GAC', 1750, 'XAG', 1750, 'cti')).toMatchObject({ tier: 'D' });
@@ -673,6 +682,8 @@ describe('golden: historical exchange rates', () => {
 			['X-PAC', 1779, 7.5, 262.5 / 12, 'C'], // Phillips (1866), p. 207
 			['X-DEC', 1779, 7.5, 262 / 12, 'C'], // p. 208
 			['X-MDC', 1780, 7.5, 802 / 12, 'D'],
+			['X-NJC', 1781, 7.5, 2, 'D'], // the states' own new bills
+			['X-MDC', 1781, 7.5, 26 / 7.5, 'D'],
 			['X-VAC', 1777, 6, 31.5 / 12, 'C'], // the act of November 1781
 			['X-VAC', 1781, 6, 4745 / 12, 'D'],
 			['X-NCC', 1778, 8, 50.75 / 12, 'C'], // the act of 1783
@@ -691,9 +702,8 @@ describe('golden: historical exchange rates', () => {
 		// Where the state's scale ends, or follows only Continental money, the pound has no value.
 		for (const [id, year] of [
 			['X-SCC', 1782],
-			['X-GAC', 1781],
-			['X-NJC', 1781],
-			['X-MDC', 1781]
+			['X-SCC', 1781],
+			['X-GAC', 1781]
 		] as const)
 			expect(run(1, id, year, 'XAG', year, 'cti').ok, id).toBe(false);
 	});
@@ -985,6 +995,7 @@ describe('golden: historical exchange rates', () => {
 
 	it('the Dominican paper of 1865–70 and silver peso of 1877–1905 (R-136)', () => {
 		for (const [y, rate, tier] of [
+			[1866, Math.sqrt(1_250_000 / 175_000), 'D'], // between face value and 1867
 			[1867, 1_250_000 / 175_000, 'C'],
 			[1868, 400, 'C'], // a fall of more than tenfold, as nobody took it any longer (R-007)
 			[1870, 400, 'C']
@@ -992,7 +1003,6 @@ describe('golden: historical exchange rates', () => {
 			near(amount(run(1, 'MXP', y, 'X-DOT', y)), rate, 1e-4);
 			expect(run(1, 'MXP', y, 'X-DOT', y), `${y}`).toMatchObject({ tier });
 		}
-		expect(run(1, 'X-DOT', 1866, 'USD', 1866)).toMatchObject({ ok: false });
 		near(amount(run(1, 'MXP', 1890, 'X-DOS', 1890)), 1, 1e-4);
 		for (const [y, rate, tier] of [
 			[1897, 7.09 / 3, 'C'],
@@ -2479,8 +2489,6 @@ describe('golden: data backlog (2026-11-30)', () => {
 
 	it('values the missing American currencies (R-129)', () => {
 		const of = (id: string, y: number) => at(history.fx[id]!, y)!;
-		const none = (id: string, y: number) =>
-			expect(at(history.fx[id]!, y) ?? null, `${id} ${y}`).toBeNull();
 		const one = (from: string, y: number, to: string) => amount(run(1, from, y, to, y, 'cti'));
 		const tier = (id: string, y: number, t: string) =>
 			expect(run(100, id, y, 'USD', y, 'cti'), `${id} ${y}`).toMatchObject({ ok: true, tier: t });
@@ -2546,7 +2554,11 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(of('X-SRC', 1821) / of('NLG', 1821), 2.5, 1e-4); // not Wolbers's 1.82
 		near(of('X-SRC', 1823) / of('NLG', 1823), 2.8, 1e-4);
 		tier('X-SRC', 1823, 'C'); // B to the Dutch guilder, whose own rate is C
-		for (const y of [1803, 1804, 1805, 1808, 1809, 1810, 1815]) none('X-SRC', y);
+		// Estimates on an even fall between the dated rates (R-136).
+		near(of('X-SRC', 1804) / of('GBP', 1804), Math.sqrt(12.6 * 24), 1e-4);
+		near(of('X-SRC', 1809) / of('GBP', 1809), Math.sqrt(24 * 48), 1e-4);
+		near(of('X-SRC', 1815) / of('NLG', 1815), Math.sqrt(1.5), 1e-4);
+		for (const y of [1803, 1804, 1805, 1808, 1809, 1810, 1815]) tier('X-SRC', y, 'D');
 
 		// Texas: the notes' price in cents, then taken for taxes at par in the Union.
 		near(of('X-TXD', 1839), 1 / 0.375, 1e-4);
@@ -9735,8 +9747,9 @@ describe('golden: Haiti’s paper gourde, 1885–1919 (2026-12-25)', () => {
 			[1898, 2.48, 'C'],
 			[1899, 2.7225, 'C'],
 			[1900, 2.12, 'C'],
-			[1901, 2.25, 'D'],
+			[1901, 2.2375, 'C'],
 			[1902, 2.38, 'C'],
+			[1903, 2.586, 'C'], // 53 of Le Nouvelliste’s quotations
 			[1904, 5, 'C'],
 			[1905, 6.225, 'C'],
 			[1908, 7.42, 'C'],
@@ -9753,13 +9766,6 @@ describe('golden: Haiti’s paper gourde, 1885–1919 (2026-12-25)', () => {
 			const r = run(1, 'USD', year, 'HTG', year, 'cti');
 			near(amount(r), gourdes, 1e-4);
 			expect(r.ok && r.tier, String(year)).toBe(tier);
-		}
-	});
-
-	it('shows the years between known rates as orders of magnitude at best', () => {
-		for (const year of [1903]) {
-			const r = run(1, 'USD', year, 'HTG', year, 'cti');
-			expect(!r.ok || r.tier === 'E', String(year)).toBe(true);
 		}
 	});
 });

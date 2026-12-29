@@ -12,8 +12,18 @@
  * The Mint's own answers start in 1897. They were read on the page images for 1897–1902 and 1915–18. Those for
  * 1890–96 and 1901 are the US consuls': the report from Port-au-Prince has a table for 1890–96, which the
  * National Bank of Haiti's (Mint report of 1900, p. 373) repeats except for 37½ in 1896; the consul at Cape
- * Haitien has 17, 13, 18, 22 and 39% for 1892–96. 1914 is one dispatch. Nothing usable was found for 1903
- * ("from 150 to 600 per cent").
+ * Haitien has 17, 13, 18, 22 and 39% for 1892–96. 1914 is one dispatch.
+ *
+ * 1903 is from the daily Le Nouvelliste: 53 of its quotations, at least two a month, read on the page images
+ * (docs/research/investigations/R-136-silver-pesos/data/haiti-1903.csv). The range a consul gave, "from 150
+ * to 600 per cent", fits 1904, when the same paper goes from 152 in January to 600 in October. Its "Or
+ * américain … 149 %" is a premium, not a price: on 7 January 300,000 gourdes "à 20 % de prime" are 250,000 in
+ * American gold, and on 28 February drafts on France at 166½% stand 2 to 2¾% above gold at 160%. (The bonds
+ * in the same table are prices.)
+ *
+ * 1901 is Paul Dreyfus's average in L'Économiste français, which the paper reprinted. He sets it beside "118 3/4
+ * en 1890, 172 1/4 en 1896 et 112 1/4 en 1900": 172¼ is the Mint's figure for 1899, and 1890 was nearer 18¾,
+ * so two of the three are misprinted. The Gonaïves consul's 125% bears out 1901.
  *
  * 1885–89 (R-136, 2026-12-28) are from Deléage, who was there in 1886, and two Haitian writers named Marcelin.
  * The premium is on exchange ("la prime du change"), not said to be on the dollar or on the franc. The state's first paper of 1884
@@ -25,6 +35,7 @@ import {
 	doc,
 	marcelin1892,
 	marcelin1896,
+	nouvelliste,
 	read,
 	type Citation
 } from '../cite.js';
@@ -169,6 +180,16 @@ const LOAN_1886 = marcelin1896(55, 'Billets contre or (change très élevé)');
 const FEBRUARY_1890 = marcelin1892(86, 'En février de cette année (1890) le change était à 43 %');
 const UP_TO_50 = marcelin1896(57, 'le change souvent montait jusqu’à 50 0/0');
 
+const LOW_1903 = nouvelliste('9 January 1903', '12710', 2, 'Le change est toujours à 135 %');
+const HIGH_1903 = nouvelliste('30 November 1903', '12988', 2, 'Or Américain……G 192 %');
+/** The mean of the twelve months' means (derived), from the readings in haiti-1903.csv. */
+const PREMIUM_1903 = 158.6;
+const AVERAGE_1901 = read(
+	'Dreyfus, P., in L’Économiste français, 7 February 1903, reprinted in Le Nouvelliste (Port-au-Prince), 12 March 1903, p. 2',
+	'https://dloc.com/UF00000081/12763',
+	'la prime sur l’or américain a varié pendant la même année de 101,25 à 140 65 %, soit une moyenne de 123 3/4 %'
+);
+
 export const HAITI_FX: GapYearRate[] = [
 	row(
 		1885,
@@ -211,10 +232,17 @@ export const HAITI_FX: GapYearRate[] = [
 	),
 	row(
 		1901,
-		rate(125),
-		'us-consuls-haiti',
-		'D',
-		`2.25 paper gourdes to the dollar (derived), at Gonaïves. A report from another port that August has a premium of about 150%. ${citeText(YEAR_1901)}`
+		rate(123.75),
+		'nouvelliste',
+		'C',
+		`${rate(123.75).toFixed(2)} paper gourdes to the dollar (derived): American gold was at an average premium of 123¾% in the year. The US consul at Gonaïves has 125%. A report from another port that August has about 150%, above the 101¼ to about 141% that the average is drawn from. ${citeText(AVERAGE_1901)} ${citeText(YEAR_1901)}`
+	),
+	row(
+		1903,
+		rate(PREMIUM_1903),
+		'nouvelliste',
+		'C',
+		`${rate(PREMIUM_1903).toFixed(2)} paper gourdes to the dollar (derived): American gold was at an average premium of about 159%, the mean of the twelve months in 53 of the Port-au-Prince daily’s quotations. It ran from 135% in January to 192% in March and November, and ended the year at 143%. ${citeText(LOW_1903)} ${citeText(HIGH_1903)}`
 	),
 	...MINT.map(([year, premium, quote]) =>
 		row(
@@ -271,6 +299,9 @@ export const HAITI_CITES: { label: string; cite: Citation }[] = [
 	{ label: 'HTG 1890–96', cite: TABLE_1896 },
 	{ label: 'HTG 1900', cite: YEAR_1900 },
 	{ label: 'HTG 1901', cite: YEAR_1901 },
+	{ label: 'HTG 1901, the average', cite: AVERAGE_1901 },
+	{ label: 'HTG 1903, January', cite: LOW_1903 },
+	{ label: 'HTG 1903, November', cite: HIGH_1903 },
 	{ label: 'HTG 1914', cite: JUNE_1914 },
 	{ label: 'HTG 1916', cite: YEAR_1916 },
 	{ label: 'HTG 1917', cite: FIVE_SINCE },

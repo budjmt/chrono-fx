@@ -7,6 +7,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { worstTier } from '../../src/lib/domain/reliability.js';
 import {
+	beyer1823,
 	dargent2021,
 	BOOKS,
 	becker1968,
@@ -1215,6 +1216,30 @@ type Peg = {
 const SURINAME_PER_100: Record<number, number> = {
 	...{ 1816: 158, 1817: 175, 1818: 173, 1819: 185, 1820: 200, 1821: 250, 1822: 260, 1823: 280 },
 	1825: 301
+};
+
+/** A year between two dated rates in guilders to the pound, at an even yearly fall (R-136). */
+const surinameEstimate = (
+	year: number,
+	[y0, r0]: [number, number],
+	[y1, r1]: [number, number],
+	direction: string,
+	ends: Citation[]
+): Peg => {
+	const ratio = r0 * (r1 / r0) ** ((year - y0) / (y1 - y0));
+	return {
+		id: 'X-SRC',
+		to: 'GBP',
+		ratio,
+		years: [year, year],
+		tier: 'D',
+		note: `An estimate: about ${ratio.toFixed(0)} guilders of card money to the pound sterling. No rate for the year was found. It lies on an even fall between ${r0} in ${y0} and ${r1} in ${y1} (derived). ${direction} A book of 1823 says the paper fell to 48 at some time after the British came back in 1804, without a year.`,
+		cite: beyer1823(
+			64,
+			'nach der zweyten englischen Besitznahme, fiel es auf 48 fl. pr. Pf. Sterl.'
+		),
+		also: ends
+	};
 };
 
 /** Pence sterling for a paper sol, 90-day bills on London, yearly (Banco Central de Reserva del Perú, R-136). */
@@ -3359,6 +3384,15 @@ export const FX_PEGS: Peg[] = [
 			'De wisselkoers was aanstonds f 12— met 5 pc Agio en in Amsterdam circa f 10—10 zodat de Eygenaaren meer dan f 2— p. r £ stg verloren'
 		)
 	},
+	...[1803, 1804, 1805].map((y) =>
+		surinameEstimate(
+			y,
+			[1802, 12.6],
+			[1806, 24],
+			'The year 1806 is itself a later scholar’s reading. If the fall came only after May 1804, the paper was worth more than this in 1803–04.',
+			[fabius1917(486, 'In 1806 moest voor een pond sterling reeds ƒ24.- papier gegeven worden')]
+		)
+	),
 	{
 		id: 'X-SRC',
 		to: 'GBP',
@@ -3380,6 +3414,24 @@ export const FX_PEGS: Peg[] = [
 			'in plaats van ƒ12,— voor een pond sterling thans ƒ24.— moest worden betaald'
 		)
 	},
+	...[1808, 1809, 1810].map((y) =>
+		surinameEstimate(
+			y,
+			[1807, 24],
+			[1811, 48],
+			'If 48 was reached before 1811, the paper was worth less than this.',
+			[
+				wolbers1861(
+					555,
+					'in plaats van ƒ12,— voor een pond sterling thans ƒ24.— moest worden betaald'
+				),
+				wolbers1861(
+					625,
+					'dat ƒ48 kaartengeld gelijk stond met een pond sterling of ƒ12 dus als 4 tot 1'
+				)
+			]
+		)
+	),
 	{
 		id: 'X-SRC',
 		to: 'GBP',
@@ -3421,6 +3473,19 @@ export const FX_PEGS: Peg[] = [
 		tier: 'D',
 		note: 'A premium of 20% on Dutch money, 14 years before 1828.',
 		cite: lans1842(178, 'de agio, die in 14 jaren tijds van 20 % tot op 215 % gestegen was')
+	},
+	{
+		id: 'X-SRC',
+		to: 'NLG',
+		ratio: Math.sqrt(1.2 * 1.25),
+		years: [1815, 1815],
+		tier: 'D',
+		note: 'An estimate: no rate for the year was found. It lies between premiums on Dutch money of 20% in 1814 and 25% when the Dutch took the colony back in February 1816 (derived). A book of 1823 says instead that the paper rose only after that, to 150 for 100 Dutch guilders in 1816, so it may be shown too high here.',
+		cite: wolbers1861(
+			625,
+			'tijdens de overgave der kolonie aan Nederland de agio op het kaartengeld slechts 25 procent bedroeg'
+		),
+		also: [beyer1823(64, 'so stieg auch der Werth dieses Papiergeldes')]
 	},
 	...Object.entries(SURINAME_PER_100).map(([y, n]): Peg => ({
 		id: 'X-SRC',
@@ -7194,6 +7259,18 @@ export const FX_PEGS: Peg[] = [
 		tier: 'D',
 		note: 'The face value: the decree of 23 October 1865 issued the notes in silver pesos. No market rate was found, and older paper had already lost nearly all its value. The silver peso (peso fuerte) is taken as the Mexican one.',
 		cite: garciaModerna(34, 'de un valor de cien mil pesos fuertes en billetes')
+	},
+	{
+		id: 'X-DOT',
+		to: 'MXP',
+		ratio: Math.sqrt(1_250_000 / 175_000),
+		years: [1866, 1866],
+		tier: 'D',
+		note: 'An estimate: no rate for the year was found. It is the middle (geometric mean, derived) of face value in October 1865 and about 7 to one in October 1867. The true figure could be up to 2.7 times higher or lower. A decree of 14 April let importers pay duties in these treasury notes at “the current price of the onza”, the gold coin, on the day, which suggests they no longer passed at face value.',
+		cite: garciaModerna(
+			78,
+			'billetes del tesoro, debiendo conformarse, cuando lo hicieran en esta última, al precio corriente de la onza el día del pago'
+		)
 	},
 	{
 		id: 'X-DOT',

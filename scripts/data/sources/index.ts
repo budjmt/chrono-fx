@@ -795,6 +795,70 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-28'
 		}
 	},
+	nouvelliste: {
+		id: 'nouvelliste',
+		name: 'Le Nouvelliste, Port-au-Prince (the premium on American gold, 1901 and 1903)',
+		url: 'https://dloc.com/UF00000081',
+		license:
+			'Public domain (newspaper of 1903); read in the Digital Library of the Caribbean, figures and short quotations used',
+		ref: {
+			type: 'webpage',
+			author: 'Le Nouvelliste',
+			date: '1903',
+			title: 'Le Nouvelliste',
+			detail:
+				'53 issues of 1903; for 1901, 12 March 1903, p. 2, reprinting P. Dreyfus in L’Économiste français',
+			url: 'https://dloc.com/UF00000081',
+			retrieved: '2026-12-28'
+		}
+	},
+	'nc-colonial-records': {
+		id: 'nc-colonial-records',
+		name: 'Colonial Records of North Carolina, vols. II and IV (1886): the first paper money, 1712–21',
+		url: 'https://archive.org/details/colonialrecordso04nort',
+		license: 'Public domain (published 1886)',
+		ref: {
+			type: 'book',
+			author: 'Saunders, W. L. (Ed.)',
+			date: '1886',
+			title: 'The Colonial Records of North Carolina',
+			detail: 'Vol. II, pp. 270 and 416–417; vol. IV, p. 576',
+			url: 'https://archive.org/details/colonialrecordso04nort',
+			retrieved: '2026-12-28'
+		}
+	},
+	'nj-gazette-1781': {
+		id: 'nj-gazette-1781',
+		name: 'New Jersey Gazette, 23 May 1781 (reprinted 1917): the state’s own money',
+		url: 'https://archive.org/details/ser2newjerseyrev05newjuoft',
+		license: 'Public domain (published 1917)',
+		ref: {
+			type: 'book',
+			author: 'Scott, A. (Ed.)',
+			date: '1917',
+			title:
+				'Documents Relating to the Revolutionary History of the State of New Jersey, 2nd ser., vol. 5',
+			detail: 'P. 251',
+			url: 'https://archive.org/details/ser2newjerseyrev05newjuoft',
+			retrieved: '2026-12-28'
+		}
+	},
+	'behrens-1923': {
+		id: 'behrens-1923',
+		name: 'Behrens, Paper Money in Maryland, 1727–1789 (1923): the red money of 1781',
+		url: 'https://archive.org/details/IA41541116_0028',
+		license: 'Public domain in the United States (published 1923)',
+		ref: {
+			type: 'book',
+			author: 'Behrens, K. L.',
+			date: '1923',
+			title: 'Paper Money in Maryland, 1727–1789',
+			publisher: 'Johns Hopkins Press',
+			detail: 'Pp. 72–74',
+			url: 'https://archive.org/details/IA41541116_0028',
+			retrieved: '2026-12-28'
+		}
+	},
 	'deleage-1887': {
 		id: 'deleage-1887',
 		name: 'Deléage, Haïti en 1886 (the premium on exchange, 1885–86)',

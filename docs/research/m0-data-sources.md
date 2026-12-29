@@ -4313,7 +4313,7 @@ already explained in their notes. What it changed:
     document 519): 1½ million gourdes at $312,500, which also shows that a premium of 380% means 4.8. 1915 ran from 430 to 870%; that September the American
     admiral used five (FRUS 1915, document 617). For 1918 the Mint has 300 to 400%, against General Catlin's five, so D.
 
-  - **Still missing:** 1903 (a consul has "from 150 to 600 per cent"). 1884–89 were filled on 2026-12-28 from Deléage and Marcelin (R-136, §28). The Mint's report of 1904 doesn't have Haiti's answers. Nothing for 1884–89 in
+  - 1903 came on 2026-12-28 from the daily _Le Nouvelliste_ (dLOC, public domain): 53 quotations, a premium of 158.6%; the same paper reprints a French review's average for 1901, 123¾% (R-136, §29). 1884–89 were filled on 2026-12-28 from Deléage and Marcelin (R-136, §28). The Mint's report of 1904 doesn't have Haiti's answers. Nothing for 1884–89 in
     the Mint's reports, _Foreign Relations_, the consuls' _Commercial Relations_ or the Statesman's Year-Book of those years; a law of October 1884 issued two million
     gourdes "to circulate on a par with the silver money" (FRUS 1885, document 340).
   - **Sources:** 1904–11 and 1913, Haiti's answers in the US Mint's annual reports, C. 1895 was first the Statesman's Year-Book of 1896 (p. 664), which doesn't
