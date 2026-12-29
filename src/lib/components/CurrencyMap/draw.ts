@@ -597,7 +597,7 @@ export function* drawing(
 	};
 	/** Bands on a flat map. */
 	const banding = (fills: string[]) => {
-		const { wide, filled } = bandsAt(pattern);
+		const { wide, filled } = bandsAt(fills.length, pattern);
 		const size: [number, number] = [fills.length * wide * scale, 4 / ratio];
 		return repeated(ctx, `${pattern} ${fills.join()}`, size, ratio, [x, y], -Math.PI / 4, (t) => {
 			t.fillStyle = colours.halo;
@@ -610,7 +610,7 @@ export function* drawing(
 	};
 	/** The bands of an area on the globe: they bend with it, and are the same from every side. */
 	const banded = (shape: Part, fills: string[]) => {
-		const { wide, filled } = bandsAt(pattern);
+		const { wide, filled } = bandsAt(fills.length, pattern);
 		// Counted from the area's middle to its north east, and each drawn along the third way.
 		const { near: middle, right, up } = axes([-shape.centre[0], -shape.centre[1], 0]);
 		const add = (a: number[], b: number[], m: number) =>

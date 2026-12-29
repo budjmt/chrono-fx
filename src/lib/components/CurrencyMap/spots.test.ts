@@ -1,6 +1,16 @@
 import { geoDistance } from 'd3-geo';
 import { expect, it } from 'vitest';
-import { BAND, bandsAt, dashesAt, gridAt, placeOn, spots, towards, turnOf } from './spots.js';
+import {
+	bandsAt,
+	dashesAt,
+	gridAt,
+	leastOf,
+	placeOn,
+	splits,
+	spots,
+	towards,
+	turnOf
+} from './spots.js';
 
 const CANADA: [number, number] = [-98, 61];
 const key = (at: number[]) => at.map((v) => v.toFixed(6)).join();
@@ -63,17 +73,29 @@ it.each([1, 2, 3, 4, 5])('zooms without a jump: dots in %i colours', (of) => {
 		expect((turns.filter((t) => t === turn).length * of) / turns.length).toBeCloseTo(1, 0);
 });
 
-it('has bands of one width at every scale, about the same on the screen', () => {
+it.each([2, 3])('has bands of one width at every scale: %i colours', (of) => {
 	for (let scale = 100; scale < 90_000; scale *= 1.01) {
-		const { wide, filled } = bandsAt(scale);
-		expect(wide * scale).toBeGreaterThanOrEqual(BAND - 1e-6);
-		expect(wide * scale).toBeLessThan(2 * BAND + 1e-6);
+		const { wide, filled } = bandsAt(of, scale);
+		expect(wide * scale).toBeGreaterThanOrEqual(leastOf(of) - 1e-6);
+		expect(wide * scale).toBeLessThan((of + 1) * leastOf(of) + 1e-6);
 		// All but the light edge.
 		expect((wide - filled) * scale).toBeCloseTo(1.8);
 	}
 });
 
-it('halves them over a few frames, sooner if it is far behind', () => {
+it('splits bands in a zoom that goes on, not where one may end', () => {
+	// Two colours: into three, at three times their least width.
+	expect(splits(3.05, 2)).toBe(1);
+	expect(splits(3.3, 2, 0, false)).toBe(0);
+	expect(splits(3.3, 2, 0, true)).toBe(1);
+	// But not left too wide, nor too narrow.
+	expect(splits(4, 2, 0, false)).toBe(1);
+	expect(splits(0.7, 2, 0, false)).toBe(-1);
+	// To and fro by a notch of the wheel.
+	expect(splits(3.3 / 1.15, 2, 1, true)).toBe(1);
+});
+
+it('splits them over a few frames, sooner if it is far behind', () => {
 	const frames = (to: number) => {
 		let [at, count] = [0, 0];
 		while (at !== to && count < 100) {
@@ -83,10 +105,12 @@ it('halves them over a few frames, sooner if it is far behind', () => {
 		}
 		return count;
 	};
-	expect(frames(1)).toBeGreaterThan(5);
-	expect(frames(1)).toBeLessThan(20);
+	expect(frames(1)).toBeGreaterThan(4);
+	expect(frames(1)).toBeLessThan(10);
 	expect(frames(-1)).toBe(frames(1));
 	expect(frames(4)).toBeLessThan(3 * frames(1));
+	// And with the zoom itself.
+	expect(towards(0, 1, 16, 0.2)).toBeGreaterThan(3 * towards(0, 1, 16));
 });
 
 it('zooms without a jump: dashes', () => {

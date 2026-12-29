@@ -549,23 +549,24 @@ test('stripes are all as wide as each other at any zoom', async ({ page }) => {
 	await changes(map, () => dialog.getByRole('checkbox', { name: 'Names' }).uncheck());
 	// Arabia, in the Abbasid Caliphate: gold and silver coins.
 	const at = await placeOf(map, [44, 24.5]);
-	const zoom = (times: number) =>
+	/** Notches of a wheel, so many milliseconds apart: as quick as a hand, or all at once. */
+	const zoom = (times: number, apart = 0, deltaY = -50) =>
 		map.evaluate(
-			(c, { x, y, times }) => {
+			async (c, { x, y, times, apart, deltaY }) => {
 				const { left, top } = c.getBoundingClientRect();
 				const [clientX, clientY] = [left + x, top + y];
-				for (let i = 0; i < times; i++)
-					c.dispatchEvent(
-						new WheelEvent('wheel', { deltaY: -50, clientX, clientY, cancelable: true })
-					);
+				for (let i = 0; i < times; i++) {
+					if (i && apart) await new Promise((done) => setTimeout(done, apart));
+					c.dispatchEvent(new WheelEvent('wheel', { deltaY, clientX, clientY, cancelable: true }));
+				}
 			},
-			{ ...at, times }
+			{ ...at, times, apart, deltaY }
 		);
 	/** How wide each stripe is along a line through there, without the first and last. */
 	const widths = () =>
 		map.evaluate((c: HTMLCanvasElement, { x, y }) => {
 			const ratio = c.width / c.clientWidth;
-			const wide = Math.round(100 * ratio);
+			const wide = Math.round(170 * ratio);
 			const { data } = c
 				.getContext('2d')!
 				.getImageData(Math.round(x * ratio) - wide / 2, Math.round(y * ratio), wide, 1);
@@ -581,14 +582,23 @@ test('stripes are all as wide as each other at any zoom', async ({ page }) => {
 			}
 			return runs.slice(1, -1).map((n) => n / ratio);
 		}, at);
-	await zoom(16);
-	for (let i = 0; i < 6; i++) {
-		await zoom(3);
+	await zoom(22);
+	const even = async () => {
 		await still(map);
 		const all = await widths();
 		expect(all.length).toBeGreaterThan(1);
 		expect(Math.max(...all) - Math.min(...all)).toBeLessThan(4);
+		return all[0]!;
+	};
+	// Stopped after every few notches, in and out again: also just as they are being split.
+	const seen = [await even()];
+	for (const way of [-100, -100, -100, -100, -100, -100, 100, 100, 100, 100]) {
+		await zoom(3, 50, way);
+		seen.push(await even());
 	}
+	// They were split on the way in, and made one again on the way out.
+	expect(seen.slice(1, 7).some((w, i) => w < seen[i]!)).toBe(true);
+	expect(seen.slice(7).some((w, i) => w > seen[i + 6]!)).toBe(true);
 });
 
 test('an area in borders of today has a line round it over another’s dots', async ({ page }) => {

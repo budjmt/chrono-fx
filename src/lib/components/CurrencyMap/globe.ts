@@ -322,12 +322,12 @@ export function globe(
 		put(ctx, look, view, tiles, fading) {
 			const { right, up, near } = axes(view.turn);
 			const turn = [0, 1, 2].flatMap((k) => [right[k]!, up[k]!, near[k]!]);
-			const halved = stage.begin(look, palette, view, { turn, near });
+			const splitting = stage.begin(look, palette, view, { turn, near });
 			const inner = (t: GlobeTile) =>
 				t.seen && dot(t.seen.near, near) < 1 - 1e-6 ? t.seen.inner : t.count;
 			for (const t of tiles) stage.lay(t, inner(t));
 			if (fading) stage.lay(fading.tile, inner(fading.tile), fading.strength);
-			const more = stage.lines(look, { ...view, round: { turn, near } }) || halved;
+			const more = stage.lines(look, { ...view, round: { turn, near } }) || splitting;
 			ctx.setTransform(1, 0, 0, 1, 0, 0);
 			ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 			ctx.setTransform(look.ratio, 0, 0, look.ratio, 0, 0);

@@ -9,7 +9,7 @@
  */
 import type { Painted } from './draw.js';
 import { createLines, type Place } from './lines.js';
-import { BAND, EDGE, halvings, NEAR, SPOT, towards } from './spots.js';
+import { EDGE, leastOf, NEAR, splits, SPOT, towards } from './spots.js';
 import type { Look } from './tiles.js';
 
 /** A drawing on its way, or its mask. */
@@ -27,11 +27,17 @@ export interface Laid {
 const ROWS = 1024;
 /** Its columns: how many colours and whether dots; six colours; the size of the area and its middle; its bands. */
 const COLUMNS = 16;
-/** Added to how often bands are halved, which can be less than never. */
-const HALVINGS = 64;
-/** The least and most room for a band: of an area's width, and of its usual width. */
+/** Added to how often bands are split, which can be less than never. */
+const SPLITS = 64;
+/** An area less than this many pixels across for each colour has narrower bands. */
+const ROOM = 28.6;
+/** How wide its bands are, of the usual. */
 const smallness = (extent: number, colours: number) =>
-	Math.min(1, Math.max(0.4, extent / (colours * 2.6 * BAND)));
+	Math.min(1, Math.max(0.4, extent / (colours * ROOM)));
+/** A zoom goes on if there was a step so long before, in milliseconds, and this one is so large, as a power of two. */
+const [AGO, STEP] = [250, 0.012];
+/** How often bands of the usual width were split, by their colours: the same in another year, or in a map opened again. */
+const usual = new Map<number, number>();
 /** On a screen of more pixels than this, a tablet's, the mask has half as many to a side, to save memory. */
 const LARGE = 2.5e6;
 
@@ -57,25 +63,25 @@ vec4 cell(float row, float column) {
 float number(vec4 c) { return (floor(c.r * 255. + .5) * 256. + floor(c.g * 255. + .5)) / 65535.; }
 
 /**
- * As bandsAt (spots.ts), \`s\` along the way across them. While they are halved, the second colour of each
- * half goes over the first from its end: \`cell\` 10 says how often they were, and how far on that is.
+ * As bandsAt (spots.ts), \`s\` along the way across them. While each is split, those of the other colours
+ * grow in its middle: \`cell\` 10 says how often they were, and how far on that is.
  */
 vec3 bands(float row, float n, float s, float small, float soft) {
-	vec4 halved = floor(cell(row, 10.) * 255. + .5);
-	float half_ = exp2(${f(HALVINGS)} - halved.r - 1.), on = halved.g / 255.;
-	float i = floor(s / half_), wide = half_ * scale, edge = ${f(EDGE)} * small;
-	float at = (s / half_ - i) * wide, split = wide * (1. - on);
-	float was = mod(floor(i / 2.), n), now = mod(i, n);
-	// What lies next to it: the end of the half before, and the start of the next.
-	float before = on > 0. ? mod(i - 1., n) : mod(floor((i - 1.) / 2.), n);
-	float next = on < 1. ? mod(floor((i + 1.) / 2.), n) : mod(i + 1., n);
-	float first = on < 1. ? was : now, last = on > 0. ? now : was;
+	vec4 split = floor(cell(row, 10.) * 255. + .5);
+	float across = pow(n + 1., ${f(SPLITS)} - split.r), on = split.g / 255.;
+	float i = floor(s / across), wide = across * scale, edge = ${f(EDGE)} * small;
+	float at = (s / across - i) * wide, grown = wide / (n + 1.) * on, side = (wide - (n - 1.) * grown) / 2.;
+	float turn = at < side ? 0. : at >= wide - side ? n : 1. + floor((at - side) / grown);
 	// As much of the light edge as there is in this pixel: each colour ends in one.
-	float low = at - .5 / soft, high = at + .5 / soft, lit = 0.;
-	if (before != first) lit += max(0., min(0., high) - max(-edge, low));
-	if (was != now && on > 0. && on < 1.) lit += max(0., min(split, high) - max(split - edge * min(1., 3. * on), low));
-	if (last != next) lit += max(0., min(wide, high) - max(wide - edge, low));
-	return mix(light, cell(row, 1. + (at < split ? was : now)).rgb, 1. - clamp(lit * soft, 0., 1.));
+	float low = at - .5 / soft, high = at + .5 / soft;
+	float lit = max(0., min(0., high) - max(-edge, low)) + max(0., min(wide, high) - max(wide - edge, low));
+	float thin = min(edge, grown / 2.);
+	for (int j = 0; j < 6; j++) {
+		if (float(j) >= n || on <= 0.) break;
+		float end = side + float(j) * grown;
+		lit += max(0., min(end, high) - max(end - thin, low));
+	}
+	return mix(light, cell(row, 1. + mod(i + turn, n)).rgb, 1. - clamp(lit * soft, 0., 1.));
 }
 
 /** As gridAt and turnOf there. */
@@ -123,7 +129,7 @@ vec3 patterned(float row, vec3 ground) {
 	// Finer in an area too small for two of its bands, or a few dots: it had one colour, or none.
 	return head.g > .5
 		? dots(row, n, q, clamp(extent / 60., .5, 1.), soft, ground)
-		: bands(row, n, s, clamp(extent / (n * 2.6 * ${f(BAND)}), .4, 1.), soft);
+		: bands(row, n, s, clamp(extent / (n * ${f(ROOM)}), .4, 1.), soft);
 }
 
 /** Which pattern a pixel of the mask has: 0 where it has none, or a mixture of two. */
@@ -174,7 +180,7 @@ export interface Palette {
 	/** What to paint an area with in the mask. */
 	colour(painted: Painted, extent: number, middle?: [number, number]): string;
 	clear(): void;
-	/** Halves the bands that have become too wide at this scale; true if that is still going on. */
+	/** Splits the bands that have become too wide at this scale; true if that is still going on. */
 	step(scale: number): boolean;
 	/** On the graphics chip, as it is now. */
 	ready(): void;
@@ -313,7 +319,7 @@ export function createStage() {
 		},
 		/**
 		 * Clears the screen for a frame. `turn`: the globe's, by columns, and what of it is nearest. True if its
-		 * bands are being halved, and will be other in the next.
+		 * bands are being split, and will be other in the next.
 		 */
 		begin(
 			look: Look,
@@ -393,10 +399,10 @@ export function createStage() {
 			let rows = new Map<Painted, Map<string, string>>();
 			let next = 1;
 			let changed = false;
-			/** Those with bands: how often they were halved, and are to be. */
+			/** Those with bands: how often they were split, and are to be. */
 			let banded: { row: number; colours: number; extent: number; now?: number; to?: number }[] =
 				[];
-			let last = { at: 0, scale: 0 };
+			let last = { at: 0, scale: 0, zoomed: 0 };
 			const calm = matchMedia('(prefers-reduced-motion: reduce)');
 			const put = (column: number, colour: string, row = next) => {
 				ctx.fillStyle = colour;
@@ -443,18 +449,25 @@ export function createStage() {
 					const at = performance.now();
 					const ms = Math.min(34, at - last.at);
 					// To somewhere else at once: nothing goes on on the way.
-					const jumps = calm.matches || Math.abs(Math.log2(scale / last.scale)) > 0.6;
-					last = { at, scale };
+					const step = Math.abs(Math.log2(scale / last.scale));
+					const jumps = calm.matches || step > 0.6;
+					const zooming = step >= STEP && at - last.zoomed < AGO;
+					last = { at, scale, zoomed: step > 0 ? at : last.zoomed };
 					let more = false;
 					for (const b of banded) {
-						const room = scale / (BAND * smallness(b.extent * scale, b.colours));
+						const small = smallness(b.extent * scale, b.colours);
 						const was = b.now;
-						b.to = halvings(room);
-						b.now = was === undefined || jumps ? b.to : towards(was, b.to, ms);
+						const room = scale / (leastOf(b.colours) * small);
+						// All of the usual width together; a small area's by the scale alone, as nothing keeps them.
+						if (small === 1) {
+							b.to = splits(room, b.colours, usual.get(b.colours), zooming);
+							usual.set(b.colours, b.to);
+						} else b.to = splits(room, b.colours);
+						b.now = was === undefined || jumps ? b.to : towards(was, b.to, ms, step);
 						more ||= b.now !== b.to;
 						if (b.now === was) continue;
 						const whole = Math.floor(b.now);
-						put(10, `rgb(${whole + HALVINGS} ${Math.round((b.now - whole) * 255)} 0)`, b.row);
+						put(10, `rgb(${whole + SPLITS} ${Math.round((b.now - whole) * 255)} 0)`, b.row);
 						changed = true;
 					}
 					return more;
