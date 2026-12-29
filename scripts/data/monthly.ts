@@ -39,6 +39,8 @@ export interface MonthlyPrices {
 }
 
 export interface MonthPoint {
+	/** What people paid, not an official rate: a jump in it is real. */
+	market?: true;
 	value: number;
 	source: string;
 	tier: Tier;
@@ -270,7 +272,8 @@ export const JUMP_NOTE =
 export function rateJumps(points: Map<number, MonthPoint>): void {
 	for (const [m, p] of points) {
 		const prev = points.get(m - 1);
-		if (!prev || Math.abs(Math.log(p.value / prev.value)) <= Math.log(MAX_MONTH_MOVE)) continue;
+		if (!prev || p.market || Math.abs(Math.log(p.value / prev.value)) <= Math.log(MAX_MONTH_MOVE))
+			continue;
 		for (const x of [prev, p]) {
 			x.tier = 'D';
 			if (!x.note?.includes(JUMP_NOTE)) x.note = x.note ? `${x.note} ${JUMP_NOTE}` : JUMP_NOTE;

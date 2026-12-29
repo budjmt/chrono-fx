@@ -13,6 +13,7 @@
  * practically nobody could convert at the rate): the Soviet rouble 1930–49, China's yuan 1942–46, the
  * drachma 1942–44, the baht 1946–47, the tögrög 1929–42, and estimates between known years.
  */
+import { SOVEREIGN_GOLD } from './older-inflations.js';
 import { book, citeText, doc, read, wiki, type Citation } from '../cite.js';
 import type { CurrencyId, Tier } from '../../../src/lib/domain/types.js';
 
@@ -806,8 +807,6 @@ const SOVEREIGNS = read(
 	'https://bankofalbania.org/Publications/SEEMHN/SEEMHN_Data_Volume',
 	['Drachma/British gold sovereign (value)', '130870', '486053.3']
 );
-/** Fine gold in a sovereign, in troy ounces. */
-const SOVEREIGN_GOLD = 7.322381 / 31.1034768;
 const DRACHMA: CrossRate[] = (
 	[
 		[
@@ -843,7 +842,7 @@ const DRACHMA: CrossRate[] = (
 	ratio: perSovereign / SOVEREIGN_GOLD,
 	tier,
 	source: 'seemhn',
-	note: `By the price of a gold sovereign on the Athens market, at its 7.32 g of gold and the US price of gold (derived). ${how} The drachma was collapsing under the occupation. ${cited(SOVEREIGNS)}`
+	note: `By the price of a gold sovereign on the Athens market, at its 7.32 g of gold and the US price of gold, $35 an ounce (derived). ${how} The drachma was collapsing under the occupation. ${cited(SOVEREIGNS)}`
 }));
 
 // ── Thailand after the war ────────────────────────────────────────────────────

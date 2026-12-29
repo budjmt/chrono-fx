@@ -51,6 +51,20 @@ describe('golden: months', () => {
 		near(amount(run(1, 'USD@1944-01', 'X-MYJ@1944-01')), (4.55 * 60) / 7 / 4.03, 1e-5);
 	});
 
+	it('values the wartime drachma by the gold sovereign in Athens (R-174)', () => {
+		// 21,500, 353,000 and 2.583 trillion drachmas to a sovereign, 7.32 g of gold at $35 an ounce.
+		const sovereign = (7.322381 / 31.1034768) * 35;
+		for (const [month, drachmas] of [
+			['1942-01', 21_500],
+			['1942-10', 352_870],
+			['1944-10', 2_583_111_000_000]
+		] as const) {
+			const r = run(1, `USD@${month}`, `X-GRR@${month}`);
+			near(amount(r), drachmas / sovereign, 1e-4);
+			expect(r).toMatchObject({ tier: 'D' });
+		}
+	});
+
 	it('the occupation yuans of Beijing and Shanghai (Wong 2025, Table 6, R-095)', () => {
 		near(rise('X-CNF', '1942-01', '1944-01'), 1492 / 533, 1e-6);
 		near(rise('X-CNN', '1941-08', '1944-11'), 94_170 / 1008, 1e-6);

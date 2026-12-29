@@ -1552,7 +1552,7 @@ function buildMonthly(
 			const [now, before] = [priced.get(m), priced.get(m - 1)];
 			return now && before ? now.value / before.value : 1;
 		};
-		for (const { currency, source, values, hub, tier, note } of curated) {
+		for (const { currency, source, values, hub, tier, note, market } of curated) {
 			const out = fxOut.get(currency) ?? new Map<number, MonthPoint>();
 			for (const [m, printed] of values) {
 				const y = monthAt(m).year;
@@ -1560,7 +1560,13 @@ function buildMonthly(
 				if (perDollar === undefined) throw new Error(`${currency} ${y}: no rate for ${hub}`);
 				const value = printed * perDollar;
 				if (y >= ep.from && y <= ep.to)
-					out.set(m, rateMonth({ value, source, tier, ...(note ? { note } : {}) }, rise(m)));
+					out.set(
+						m,
+						rateMonth(
+							{ value, source, tier, ...(note ? { note } : {}), ...(market ? { market } : {}) },
+							rise(m)
+						)
+					);
 			}
 			fxOut.set(currency, out);
 		}

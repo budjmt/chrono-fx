@@ -158,6 +158,20 @@ describe('monthly exchange rates', () => {
 		expect([...points.values()].map((p) => p.tier)).toEqual(['A', 'D', 'D', 'A']);
 	});
 
+	it('keep their tier across a jump in a market’s own rate', () => {
+		const points = new Map(
+			[1, 100].map((value, i) => [
+				monthNumber(1944, 9) + i,
+				{ value, source: 's', tier: 'C' as 'C' | 'D', market: true as const, note: undefined }
+			])
+		);
+		rateJumps(points as never);
+		expect([...points.values()].map((p) => [p.tier, p.note])).toEqual([
+			['C', undefined],
+			['C', undefined]
+		]);
+	});
+
 	it('are written as runs from the first month, with gaps', () => {
 		const p = (value: number, tier: 'A' | 'B') => ({ value, source: 's', tier });
 		const s = toMonthlySeries(

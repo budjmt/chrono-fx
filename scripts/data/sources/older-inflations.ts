@@ -28,6 +28,8 @@ export interface CuratedRates {
 	hub?: CurrencyId;
 	tier: Tier;
 	note?: string;
+	/** A market's own rate, so a jump in it isn't a change of official rate. */
+	market?: true;
 }
 
 const average = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
@@ -315,6 +317,9 @@ export const GR_PRICES: MonthlyPrices = {
 	])
 };
 
+/** Fine gold in a sovereign, in troy ounces. */
+export const SOVEREIGN_GOLD = 7.322381 / 31.1034768;
+
 export const GR_RATES: CuratedRates[] = [
 	{
 		currency: 'X-GRR',
@@ -327,6 +332,30 @@ export const GR_RATES: CuratedRates[] = [
 		]),
 		tier: 'C',
 		note: 'The Bank of Greece’s official rate. The occupation began in April 1941.'
+	},
+	{
+		// R-174. Table GR7_M, column CL: month-ends, "against the British gold sovereign traded on the Athens
+		// money market" (p. 140). November 1944's 43.2 trillion is left out: the drachma was replaced on the 11th.
+		currency: 'X-GRR',
+		source: 'seemhn',
+		values: new Map(
+			[
+				...run(1942, 1, [
+					...[
+						21500, 21500, 37250, 50500, 59030, 58830, 130500, 196210, 217530, 352870, 273000, 151720
+					],
+					...[
+						144350, 134710, 161320, 170500, 239625, 307175, 322240, 355230, 419120, 762400, 1253080
+					],
+					...[1562890, 3112000, 5520000, 14720000, 35700000, 102964000, 126260870, 364230769],
+					...[2390846153, 18528000000, 2583111000000]
+				])
+			].map(([m, drachmas]) => [m, drachmas / SOVEREIGN_GOLD])
+		),
+		hub: 'XAU',
+		market: true,
+		tier: 'D',
+		note: 'The price of a gold sovereign in Athens at the month’s end, at its 7.32 g of gold and the US price of gold, $35 an ounce (derived).'
 	}
 ];
 
