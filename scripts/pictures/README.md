@@ -956,9 +956,21 @@ the source's words. `pnpm data:catalog` adds "The back is blank." to their capti
   [Spink's example](https://www.spink.com/lot/CSS112A000002)); X-TZR 1 rupie 1915 (the user says it has a back); and X-RUS 25
   roubles 1919 (the user, from [Katz's example](https://katzauction.com/lot/558482): no words on the back, but a printed
   pattern different from the front's).
-- Still unsettled: X-NCC 10 shillings 1754, X-BCD 10 dollars 1862, X-PEP 100 pesos 1867, X-STR 5,000 réis 1868, the X-LBN
-  labour note, X-JPM's small silver, the Kaiyuan Tongbao and Han Wu Zhu, and X-ZAR's rix-dollars. For the last, banknote.ws
-  says "uniface" of the 20 rix-dollars it lists, dated 1808 and 1823, but it lists none of 1814.
+- A seventh pass, on 2026-12-28. X-BCD 10 dollars 1862 is a gold coin and not blank: the dies have
+  the engraver's name "below the wreath on the reverse" ([CNA E-Bulletin 23](https://rcna.ca/ebulletin/EBulletin23_October20_2005.pdf)).
+- Still unsettled, with what was tried:
+  - X-NCC 10 shillings 1754: the Newman portal's page for the issue gives denominations and numbers printed, not backs; UNC's
+    collection shows a bot check; Notre Dame's site did not answer.
+  - X-PEP 100 pesos 1867: banknote.ws (S353) shows only the front and does not mention the back.
+  - X-STR 5,000 réis 1868: banknote.ws lists it (Angola P-10 stamped "S. Thomé") without a word on the back; so does the
+    Caixa Geral de Depósitos' study.
+  - X-LBN labour note: Commons has two photographs of Manchester Museum's two hours, both of the front. A dealer says the 1 hour
+    notes it has seen were printed on the back later, as advertising, so backs vary.
+  - X-ZAR 20 rix-dollars 1814: banknote.ws says "uniface" of the 20 rix-dollars it lists, dated 1808 and 1823, but it lists
+    none of 1814. X-ZAR 1 rix-dollar 1822: Numista says the backs vary.
+  - X-JPM's small silver: [a dealer](https://buysell-kaitori.com/column/coin-keichomameitagin_kaitori/) says that Keichō pieces are as a
+    rule stamped on one side only, with rare ones stamped on both. That does not settle the pieces pictured.
+  - The Kaiyuan Tongbao and Han Wu Zhu: some have marks on the back, and ours are shown only from the front.
 - Notes from 1950 on were taken to be printed on both sides and not looked up.
 
 ## The digital assets' logos (2026-12-28)
