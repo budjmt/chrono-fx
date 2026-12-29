@@ -4281,6 +4281,66 @@ export const CONTEXT: Record<
 		context:
 			'Hearings on the American occupation of Haiti, which began in 1915. Officers who served there describe holding the gourde at five to the dollar.'
 	},
+	'siam-press-rates': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Siam’s tical on London, 1903–07, while the government raised it step by step from 21.75 to the pound to 13. The averages are for Siam’s own years, April to March, so each calendar year here is made of two; no average was found for 1905–06 (D).'
+	},
+	'fo406-jedda': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Saudi riyal against the gold sovereign, 1929–38: a legal par of 10 to March 1931, then dated market figures from the Legation’s reports and its reports on the pilgrimage. The coin moved with the seasons, so a year rests on one to four figures.'
+	},
+	'mej-1947-riyal': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The riyal in January of each year from the Netherlands Trading Society in Jidda, the official 30 US cents, and the market’s range in 1945. In the war sovereigns cost far more in Jidda than their gold, so 1940 and 1941 are estimates (D).'
+	},
+	'us-legation-jidda': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'One figure for the riyal in June 1942, 26.93 US cents. By June 1943 the market had it at 51.53.'
+	},
+	'young-1953-riyal': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The riyal’s value in US dollars in the market at Jidda, in the middle of each month, by the adviser who set up the Saudi Arabian Monetary Agency. The app takes the average of the twelve.'
+	},
+	'spalding-1924': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Persia’s kran on London in 1913 and 1915. 1913 is the average of the year from March; 1915 is made of six months’ quotations, which ran from 54½ to 69.'
+	},
+	'near-east-weekly': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A weekly magazine’s figures from Tehran, Smyrna and Constantinople: the British Legation’s averages for Persian years, merchants’ letters, and from June 1920 a table of exchanges. The Persian years end in March, so each calendar year is made of two.'
+	},
+	'pamuk-2005': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Istanbul’s price of the gold lira in paper money at the end of each year, 1915–18, with figures for early 1916 and mid-1917. The app draws lines between them. Paper was worth less in the provinces.'
+	},
+	'bnb-1952': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The Belgian Congo’s franc in the First World War: fixed at 25.50 to the pound, and kept there.'
+	},
+	'mongolbank-2019': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The tögrög’s official gold value in August 1928, 51.8 US cents, used for 1929. The rate fell from 1930, by how much it doesn’t say.'
+	},
 	'cia-north-korea-1957': {
 		group: 'fx',
 		tier: 'D',

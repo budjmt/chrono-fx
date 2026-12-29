@@ -2834,12 +2834,57 @@ describe('golden: data backlog (2026-11-30)', () => {
 	it('takes the Saudi riyal back to 1928 by dated rates (R-119)', () => {
 		const sar = history.fx.SAR!;
 		near(at(sar, 1928)! / at(history.fx.GBP!, 1928)!, 10, 1e-4);
-		near(at(sar, 1933)!, 23 / 5.11589, 1e-4); // December's pound, not the year's
 		near(at(sar, 1943)!, 1 / 0.3, 1e-4);
 		expect(run(100, 'SAR', 1943, 'USD', 1943, 'cti')).toMatchObject({ tier: 'B' });
 		expect(run(100, 'SAR', 1928, 'USD', 1928, 'cti')).toMatchObject({ tier: 'C' });
 		near(at(sar, 1952)!, 3.75, 1e-9); // unchanged
-		for (const y of [1930, 1938, 1946]) expect(at(sar, y) ?? null).toBeNull();
+	});
+
+	it('fills years without a rate, 1903–51, from dated reports (R-174)', () => {
+		const table: [string, string, number, number, string][] = [
+			['THB', 'GBP', 1903, 18.67, 'C'],
+			['THB', 'GBP', 1904, 18.025, 'C'],
+			['THB', 'GBP', 1905, 17.239, 'D'],
+			['THB', 'GBP', 1906, 15.338, 'C'],
+			['THB', 'GBP', 1907, 13.914, 'C'],
+			['SAR', 'USD', 1931, 2.893, 'D'],
+			['SAR', 'USD', 1932, 3.699, 'C'],
+			['SAR', 'USD', 1933, 3.598, 'C'], // 22 to the gold pound, not the pound sterling
+			['SAR', 'USD', 1934, 2.852, 'C'],
+			['SAR', 'USD', 1937, 2.427, 'C'],
+			['SAR', 'USD', 1939, 3.216, 'C'],
+			['SAR', 'USD', 1942, 3.713, 'C'],
+			['SAR', 'USD', 1945, 3.077, 'D'],
+			['SAR', 'USD', 1946, 3.769, 'B'],
+			['SAR', 'USD', 1951, 3.704, 'B'],
+			['X-IRQ', 'GBP', 1913, 54.375, 'C'],
+			['X-IRQ', 'GBP', 1916, 43.5, 'C'],
+			['X-IRQ', 'GBP', 1918, 27.75, 'C'],
+			['X-IRQ', 'GBP', 1920, 29.91, 'C'],
+			['X-OTL', 'USD', 1915, 0.2274, 'C'],
+			['X-OTL', 'USD', 1917, 0.8291, 'D'],
+			['X-OTL', 'GBP', 1919, 3.65, 'C'],
+			['X-OTL', 'GBP', 1920, 4.333, 'C'],
+			['X-BCF', 'GBP', 1916, 25.5, 'B'],
+			['MNT', 'USD', 1929, 1.9305, 'D'],
+			['X-INO', 'INR', 1955, 7 / 6, 'C'],
+			['X-INL', 'INR', 1947, 28.5 / 28, 'B'],
+			['X-INL', 'INR', 1949, 28.5 / 28, 'C']
+		];
+		for (const [id, to, y, units, tier] of table) {
+			const r = run(1, id, y, to, y, 'cti');
+			expect(r, `${id} ${y}`).toMatchObject({ ok: true, tier });
+			expect(1 / amount(r) / units, `${id} ${y}`).toBeCloseTo(1, 3);
+		}
+		// No source was found for these.
+		for (const [id, y] of [
+			['THB', 1944],
+			['MNT', 1935],
+			['NPR', 1935],
+			['X-LRL', 1901],
+			['X-RSN', 1870]
+		] as const)
+			expect(run(1, id, y, 'USD', y, 'cti').ok, `${id} ${y}`).toBe(false);
 	});
 
 	it('values the Danzig gulden by the League’s rates, with its own prices (R-120)', () => {
@@ -3301,7 +3346,6 @@ describe('golden: data backlog (2026-11-30)', () => {
 		for (const [id, y, to] of [
 			['X-INB', 1890, 'INR'],
 			['X-INB', 1908, 'INR'],
-			['X-INL', 1946, 'INR'],
 			['X-ITJ', 1920, 'ITL'],
 			['X-ITJ', 1923, 'ITL']
 		] as const)

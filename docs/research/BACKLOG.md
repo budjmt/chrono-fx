@@ -212,8 +212,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-171](#r-171) | Currencies on collectors' sites that the catalogue lacks                         | P3  | done       | Claude Code |                                              |
 | [R-172](#r-172) | Indonesia's rupiah in 1963–64: the rate that applied                             | P3  | done       | Claude Code |                                              |
 | [R-173](#r-173) | Governments’ holdings of the eight digital assets, by date                       | P3  | done       | Claude Code |                                              |
+| [R-174](#r-174) | Exchange rates for the years that lack one                                       | P2  | done       | Claude Code |                                              |
 
-Next free ID: **R-174**.
+Next free ID: **R-175**.
 
 ---
 
@@ -7948,7 +7949,11 @@ Showing any of it later needs a new decision, a check of reuse terms and an inde
 
 P2 · Suited to: Claude Code · Origin: the audit of thin pages (2026-12-28)
 
-**Claimed 2026-12-28 by Claude Code.**
+**Done 2026-12-28 by Claude Code.** Filled: `THB` 1903–07, `SAR` 1929–51, `X-IRQ` 1913 and 1915–20, `X-OTL` 1915–20,
+`X-BCF` 1915–18, `X-INO` 1951–59, `X-INL` 1945–49 and `MNT` 1929; `HTG` 1903 came from R-136. The riyal of 1933 was
+corrected. Still open, with what was searched: `MNT` 1930–42, `X-REF`, `X-LRL`, `X-HNP`, `NPR`, `X-RSN`, `X-INO` to 1903, and the
+older years of `X-IRQ` and `X-OTL`; `X-RUV` stays E. See
+[m0-data-sources.md](m0-data-sources.md#exchange-rates-for-years-that-lacked-one-2026-12-28-r-174).
 
 - **Question:** which of these years can be given a rate? Each currency's missing years, from `history.json` against `catalog.json`:
   - `THB` 1903–07 (and 1942–47); `SAR` 1929–32, 1934–42 and 1944–51; `MNT` 1929–42; `HTG` 1903; `NPR` 1935–36 and 1940;

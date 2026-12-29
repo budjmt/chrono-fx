@@ -2740,6 +2740,153 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/inquiryintooccu00conggoog/page/n663'
 		}
 	},
+	'siam-press-rates': {
+		id: 'siam-press-rates',
+		name: 'Hong Kong Telegraph (1906), Board of Trade Journal (1907) and Japan Times (1909): ticals to the pound',
+		url: 'https://archive.org/details/NPTG19060323',
+		license: 'Public domain in the United States (published 1906–09)',
+		ref: {
+			type: 'article',
+			date: '1906',
+			title: 'The Siamese Coinage',
+			container: 'Hong Kong Telegraph',
+			detail:
+				'23 March 1906, p. 5; Board of Trade Journal, 26 December 1907, p. 627; Japan Times, 11 December 1909, p. 5',
+			url: 'https://archive.org/details/NPTG19060323'
+		}
+	},
+	'fo406-jedda': {
+		id: 'fo406-jedda',
+		name: 'British Legation, Jedda, reports in the Foreign Office’s confidential print (FO 406): riyals to the gold pound',
+		url: 'https://archive.org/details/eastern-affairs',
+		license: 'No terms found (British official papers); figures cited as facts, with short quotes',
+		ref: {
+			type: 'report',
+			author: 'British Legation, Jedda',
+			date: '1940',
+			title: 'Eastern Affairs: further correspondence',
+			container: 'Foreign Office confidential print',
+			detail: 'FO 406/68–78',
+			url: 'https://archive.org/details/eastern-affairs'
+		}
+	},
+	'mej-1947-riyal': {
+		id: 'mej-1947-riyal',
+		name: '“Monetary Problems of Saudi Arabia”, Middle East Journal (1947): riyals to the sovereign, 1939–45',
+		url: 'https://archive.org/details/sim_middle-east-journal_1947-04_1_2',
+		license: 'In copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			date: '1947',
+			title: 'Monetary Problems of Saudi Arabia',
+			container: 'Middle East Journal',
+			detail: '1(2), pp. 171–173, notes 2 and 3',
+			url: 'https://archive.org/details/sim_middle-east-journal_1947-04_1_2'
+		}
+	},
+	'us-legation-jidda': {
+		id: 'us-legation-jidda',
+		name: 'American Legation, Jidda, telegram of 22 June 1943: the riyal’s value a year before',
+		url: 'https://archive.org/details/saudi-arabia-records',
+		license: 'US federal government document (public domain)',
+		ref: {
+			type: 'report',
+			author: 'American Legation, Jidda',
+			date: '1943',
+			title: 'Telegram no. 55, 22 June 1943',
+			container: 'State Department',
+			detail: 'file 890F.515/15',
+			url: 'https://archive.org/details/saudi-arabia-records'
+		}
+	},
+	'young-1953-riyal': {
+		id: 'young-1953-riyal',
+		name: 'Young, Saudi Arabian Currency and Finance (1953): the riyal at Jidda by month, 1946–53',
+		url: 'https://archive.org/details/sim_middle-east-journal_summer-1953_7_3',
+		license: 'In copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Young, A. N.',
+			date: '1953',
+			title: 'Saudi Arabian Currency and Finance',
+			container: 'Middle East Journal',
+			detail: '7(3), table III, p. 368',
+			url: 'https://archive.org/details/sim_middle-east-journal_summer-1953_7_3'
+		}
+	},
+	'spalding-1924': {
+		id: 'spalding-1924',
+		name: 'Spalding, Eastern Exchange, Currency and Finance (1924): krans to the pound',
+		url: 'https://archive.org/details/dli.ernet.1012',
+		license: 'Public domain in the United States (published 1924)',
+		ref: {
+			type: 'book',
+			author: 'Spalding, W. F.',
+			date: '1924',
+			title: 'Eastern Exchange, Currency and Finance',
+			container: 'Pitman',
+			detail: 'pp. 149–150',
+			url: 'https://archive.org/details/dli.ernet.1012'
+		}
+	},
+	'near-east-weekly': {
+		id: 'near-east-weekly',
+		name: 'The Near East (London), 1919–20: krans and Turkish piastres to the pound',
+		url: 'https://archive.org/details/neareast1919julytodec',
+		license: 'Public domain in the United States (published 1919–20)',
+		ref: {
+			type: 'article',
+			date: '1920',
+			title: 'The Near East',
+			container: 'London',
+			detail:
+				'11 July 1919, p. 51; 29 August 1919, p. 234; 12 December 1919, p. 680; and weekly in 1920',
+			url: 'https://archive.org/details/neareast1919julytodec'
+		}
+	},
+	'pamuk-2005': {
+		id: 'pamuk-2005',
+		name: 'Pamuk, The Ottoman economy in World War I (2005): paper lira to the gold lira',
+		url: 'https://web.archive.org/web/2024/https://ata.bogazici.edu.tr/sites/ata.boun.edu.tr/files/faculty/sevket.pamuk/pamuk_sevket_the_ottoman_economy_in_world_war_i.pdf',
+		license: 'In copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'chapter',
+			author: 'Pamuk, Ş.',
+			date: '2005',
+			title: 'The Ottoman economy in World War I',
+			container: 'The Economics of World War I (Cambridge University Press)',
+			detail: 'table 4.4, p. 129',
+			url: 'https://web.archive.org/web/2024/https://ata.bogazici.edu.tr/sites/ata.boun.edu.tr/files/faculty/sevket.pamuk/pamuk_sevket_the_ottoman_economy_in_world_war_i.pdf'
+		}
+	},
+	'bnb-1952': {
+		id: 'bnb-1952',
+		name: 'Banque Nationale de Belgique, Bulletin d’Information et de Documentation (June 1952): the Congo’s money',
+		url: 'https://www.nbb.be/doc/ts/publications/economicreview/1952/1952.06.01-bull.pdf',
+		license: 'No terms found; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Banque Nationale de Belgique',
+			date: '1952',
+			title: 'Bulletin d’Information et de Documentation',
+			detail: 'June 1952, p. 317',
+			url: 'https://www.nbb.be/doc/ts/publications/economicreview/1952/1952.06.01-bull.pdf'
+		}
+	},
+	'mongolbank-2019': {
+		id: 'mongolbank-2019',
+		name: 'Bank of Mongolia, Мөнгө, санхүү, баялаг no. 12 (2019): the tögrög’s gold value',
+		url: 'https://www.mongolbank.mn/file/files/documents/MB_sanhuu12.pdf',
+		license: 'No terms found; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Монголбанк',
+			date: '2019',
+			title: 'Мөнгө, санхүү, баялаг',
+			detail: 'no. 12, p. 10',
+			url: 'https://www.mongolbank.mn/file/files/documents/MB_sanhuu12.pdf'
+		}
+	},
 	'cia-north-korea-1957': {
 		id: 'cia-north-korea-1957',
 		name: 'CIA, The Foreign Trade of North Korea 1946–56 (1957), and its estimate of the national product (1959): won to the dollar',

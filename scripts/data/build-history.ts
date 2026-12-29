@@ -243,6 +243,7 @@ import { URUGUAY_FX } from './sources/uruguay-fx.js';
 import { GAP_YEARS_CROSS, GAP_YEARS_FX } from './sources/gap-years-fx.js';
 import { R014_CROSS } from './sources/gap-years-r014.js';
 import { R024_CROSS, R024_FX } from './sources/gap-years-r024.js';
+import { R174_CROSS } from './sources/gap-years-r174.js';
 import { HAITI_FX } from './sources/haiti-fx.js';
 import { MD_SN, TRANSNISTRIA_FX, TRANSNISTRIA_PRICES } from './sources/transnistria.js';
 import { SO_SL, SOMALILAND_FX, SOMALILAND_PRICES } from './sources/somaliland.js';
@@ -325,6 +326,16 @@ const SHORT: Record<string, string> = {
 	'simon-1810': 'Simon (1810)',
 	'mccullough-1983': 'McCullough (1983)',
 	'cia-north-korea-1957': 'the CIA',
+	'siam-press-rates': 'reports of the time',
+	'fo406-jedda': 'the British Legation in Jedda',
+	'mej-1947-riyal': 'the Middle East Journal (1947)',
+	'us-legation-jidda': 'the American Legation in Jidda',
+	'young-1953-riyal': 'Young (1953)',
+	'spalding-1924': 'Spalding (1924)',
+	'near-east-weekly': 'The Near East (1919–20)',
+	'pamuk-2005': 'Pamuk (2005)',
+	'bnb-1952': 'the National Bank of Belgium',
+	'mongolbank-2019': 'the Bank of Mongolia',
 	'us-mint-haiti': 'the US Mint',
 	'dalton-1855': 'Dalton (1855)',
 	'demerary-gazette': 'the Demerary Royal Gazette',
@@ -2541,7 +2552,8 @@ async function main() {
 		...SIBERIA_FX,
 		...CIVIL_WAR_FX,
 		...ID_OCC_FX,
-		...DANZIG_FX
+		...DANZIG_FX,
+		...R174_CROSS // after `bullion`: the riyal's rates are in gold
 	]) {
 		const pts = fxPoints.get(p.id) ?? new Map();
 		const to = p.to === 'USD' ? { value: 1, tier: 'A' as Tier } : fxPoints.get(p.to)?.get(p.year);

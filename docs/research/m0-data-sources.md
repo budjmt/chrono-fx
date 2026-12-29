@@ -4852,9 +4852,7 @@ market's rate, then 2% less (derived), so 1919–20 are D.
 
 **Egyptian pound, 1891–92 (C).** Clio Infra has no figure. The tariff's 97.5 piastres to the sovereign, as for 1885–89. Its 1890 and 1893 are within 1% of it.
 
-**Still missing:** the Siamese baht, 1903–07. The rate rose in steps from 21.75 to about 13 to the pound (Wikipedia), but the dates of the steps weren't found: the paper at
-Johns Hopkins, _History and Analysis of the Monetary System of Thailand 1902–1942_, refused automated reading (HTTP 403), and Ingram's _Economic Change in Thailand_ (appendix D)
-isn't open. No Statesman's Year-Book of 1903–10 was found at the Internet Archive.
+**The Siamese baht, 1903–07,** was filled the same day from newspapers of the time: see [R-174](#exchange-rates-for-years-that-lacked-one-2026-12-28-r-174).
 
 **The Heraus coins' date is disputed.** The Yuezhi tetradrachm (`X-XYU`, to 29 CE) has its value in 1–29 CE from MacDowall's article on Heraus. Bracey's
 _Kushan Dynasty iv_ (pp. 6 and 11) gives the same coins to the Kushan king Kujula Kadphises, in the "mid-late 1st century", after Cribb (1993), who has about 30–80 CE. If so, the
@@ -5031,3 +5029,41 @@ The rates are column 1 of table 5.10 in Pitt, "Alternative trade strategies and 
 - **Tier D for all three:** the free rate was over five times as high in 1962 and 1965, and prices more than doubled in 1967. The months of 1967 are C.
 - **Read how:** table 43 and AS-132's table 35 on page images; tables 36 and 52 and the GATT paper in their text layers.
 - **Other rates for 1967, not used:** the US Treasury reckoned at 122 on 31 March and 30 June, and 179 on 31 December ([reports](https://www.govinfo.gov/content/pkg/GOVPUB-T63_100-0f6bf56c53116165b41c6ac230f1d518/pdf/GOVPUB-T63_100-0f6bf56c53116165b41c6ac230f1d518.pdf)).
+
+## Exchange rates for years that lacked one (2026-12-28, R-174)
+
+The rates are in `sources/gap-years-r174.ts`, with a verbatim quotation for each. Yearly figures made from other figures are derived. Figures were read on page images unless marked "text layer".
+
+| Currency | Years         | Rate                                                                      | Tier                             | Source                                                                                                                                                                                                                   |
+| -------- | ------------- | ------------------------------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `THB`    | 1903–07       | 18.67, 18.03, 17.24, 15.34 and 13.91 to the pound                         | C; 1905 D                        | [_Hong Kong Telegraph_](https://archive.org/details/NPTG19060323), 1906-03-23, p. 5; _Board of Trade Journal_, 1907-12-26, p. 627; [_Japan Times_](https://archive.org/details/japan-times-1909-12-11), 1909-12-11, p. 5 |
+| `SAR`    | 1929–38       | riyals to the gold pound: 10, 10, 14.1, 18, 22, 23.5, 19.5, 19.25, 20, 22 | C; 1929–31, 1935 and 1938 D      | British Legation, Jedda, in [FO 406/68–77](https://archive.org/details/eastern-affairs)                                                                                                                                  |
+| `SAR`    | 1939–45       | 3.22, 3.21, 3.33, 3.71, 3.33 (as before), 3.33 and 3.08 to the dollar     | C; 1940, 1941 and 1945 D; 1943 B | [_Middle East Journal_ 1(2)](https://archive.org/details/sim_middle-east-journal_1947-04_1_2), pp. 171–173; the US Legation's telegram of 1943-06-22                                                                     |
+| `SAR`    | 1946–51       | 3.77, 3.99, 4.27, 4.40, 4.46 and 3.70 to the dollar                       | B                                | Young, [_Middle East Journal_ 7(3)](https://archive.org/details/sim_middle-east-journal_summer-1953_7_3), table III, p. 368                                                                                              |
+| `X-IRQ`  | 1913, 1915–20 | krans to the pound: 54.4; 61.4, 43.5, 32.5, 27.75, 26.25 and 29.9         | C                                | Spalding (1924), pp. 149–150; [_The Near East_](https://archive.org/details/neareast1919julytodec), 1919-08-29, p. 234, and weekly in 1920                                                                               |
+| `X-OTL`  | 1915          | the gold lira, $4.40                                                      | C                                | Giraud & Co. in _The Near East_, 1919-07-11, p. 51                                                                                                                                                                       |
+| `X-OTL`  | 1916–18       | paper to the gold lira: 1.54, 3.65 and 4.54                               | D                                | Pamuk (2005), table 4.4, p. 129                                                                                                                                                                                          |
+| `X-OTL`  | 1919–20       | 365 and 433 piastres to the pound                                         | C                                | _The Near East_, 1919-07-11, p. 51, 1919-12-12, p. 680, and weekly in 1920                                                                                                                                               |
+| `X-BCF`  | 1915–18       | 25.50 to the pound                                                        | B                                | National Bank of Belgium, [_Bulletin_](https://www.nbb.be/doc/ts/publications/economicreview/1952/1952.06.01-bull.pdf), June 1952, p. 317                                                                                |
+| `X-INO`  | 1951–59       | 7 to 6 Indian rupees                                                      | C                                | Wikipedia, "Hyderabadi rupee"                                                                                                                                                                                            |
+| `X-INL`  | 1945–49       | 1.018 to the Indian rupee                                                 | B to 1947, then C                | [_Travancore Administration Report_](https://archive.org/details/pli.kerala.rare.42602) for 1946–47, p. 5                                                                                                                |
+| `MNT`    | 1929          | $0.518, the gold value of August 1928                                     | D                                | Bank of Mongolia (2019), [no. 12](https://www.mongolbank.mn/file/files/documents/MB_sanhuu12.pdf), p. 10 (its text)                                                                                                      |
+
+- **Siam:** the averages are for Siam's years, April to March, so a calendar year is a quarter of one and three of the next. None was found for 1905–06; the government's 16 to the pound took effect in January 1906.
+- **Corrected, the riyal in 1933:** from 4.50 to 3.60 to the dollar (C). The Statesman's Year-Book of 1934 calls 23 in December 1933 a rate for the pound _sterling_. The Legation has about 21 to the _gold_ pound in 1933 (FO 406/71, p. 77) and 22 to 25 in 1934, so the 23 was for the gold pound too. As the app has no gold price for 1933, the gold pound is taken at 124.21 French francs, which kept their gold value.
+- **The riyal in the war:** 1943 and 1944 have the official 30 cents. In the market a riyal was worth about 50 cents in 1943, as coins were scarce. The rate a pilgrim or merchant met was the market's; the oil company and the legations had the official one. In 1940 a sovereign cost 36 rupees in Jidda against 29 elsewhere (FO 406/78, p. 134), so 1940 and 1941 are estimates.
+- **Persia in 1915:** the Legation kept to 54 for the year to March 1916; Spalding's dated quotations run from 54½ to 69. The quotations are used. In 1919 a bank reckoned 30 by the end of October (text layer), against the Legation's 26.
+- **The Ottoman lira of 1915–20 is the paper one.** Giraud's premiums on gold (95% in December 1916, 525% at the end of 1917, 470% in 1918) are higher than Pamuk's for 1917–18; Istanbul's are used. For 1920, Smyrna's letters go to May and London's weekly table from June.
+- **The quotations of 1919–20** are in [near-east-1920.csv](investigations/R-174-missing-rates/data/near-east-1920.csv) and [smyrna-1919-20.csv](investigations/R-174-missing-rates/data/smyrna-1919-20.csv), most from the text layer; two tables were checked on the page.
+
+**Still without a rate, and what was searched:**
+
+- **`MNT` 1930–42:** the Bank of Mongolia's history says the rate fell in 1930–33, without a figure. The Internet Archive's full text has nothing more.
+- **`X-RUV` 1919 and 1920** stay E: no dated market series turned up.
+- **`X-REF`, `X-LRL` and `X-HNP`:** nothing in the Internet Archive's full text beyond what earlier passes used.
+- **`NPR` 1935, 1936 and 1940:** Nepal Rastra Bank's working paper 3 says "Data for 1935, 1936 and 1940 were not available".
+- **`X-RSN` 1868–72:** Serbia had only bronze coins of its own, and no source gives them a rate.
+- **`X-INO` 1854–1903:** the rate swung widely in 1901–02, and no table was found.
+- **`X-IRQ` before 1893, 1895–96, and `X-OTL` 1845–72:** scattered years. Issawi's _Economic History of Iran_ isn't open. Pamuk (2000, p. 211) has the kaime at 200–220 to the gold lira in the Crimean War and 400 in 1861, but the app's rates for the years around are for coin, so it wasn't used.
+- **`THB` 1942–47:** outside the task. A lead: Shenoy in the IMF's _Staff Papers_ (1950), unread.
+- **Refused automated reading, and left alone:** the Johns Hopkins paper on Siam, Qatar Digital Library, core.ac.uk, Hong Kong's newspaper texts (histsyn), De Gruyter and Global Financial Data.

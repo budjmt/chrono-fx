@@ -5277,6 +5277,18 @@ export const FX_PEGS: Peg[] = [
 		cite: doc('census-hyderabad-1931', 'Price B.G. Rs. 6 or O.S. Rs. 7')
 	},
 	{
+		id: 'X-INO',
+		to: 'INR',
+		ratio: 7 / 6,
+		years: [1951, 1959],
+		tier: 'C',
+		note: 'Derived from the legal rate of 1950, 7 Hyderabad rupees to 6 Indian, at which the old money passed and was called in.',
+		cite: wiki('Hyderabadi rupee', [
+			'with the relationship of 7 Hyderabadi rupees = 6 Indian rupees being used',
+			'not demonetised until 1959'
+		])
+	},
+	{
 		id: 'X-KRJ',
 		to: 'JPY',
 		ratio: 5,
@@ -5379,15 +5391,7 @@ export const FX_PEGS: Peg[] = [
 		note: 'Derived from the par of 1928: 10 riyals to the gold pound. It was not a market rate: the coin’s silver was worth about half as much.',
 		cite: doc('syb-1934', 'Ten Riyals = £1 (gold) at par')
 	},
-	{
-		id: 'SAR',
-		to: 'USD',
-		ratio: 23 / 5.11589,
-		years: [1933, 1933],
-		tier: 'C',
-		note: 'Derived from December 1933: 23 riyals to the pound, then 5.1159 US dollars (Federal Reserve, Banking and Monetary Statistics, p. 681).',
-		cite: doc('syb-1934', 'in December, 1933, was quoted at 23 to the £ sterling')
-	},
+	// 1929–42 and 1944–51 are in sources/gap-years-r174.ts.
 	{
 		id: 'SAR',
 		to: 'USD',
@@ -6619,7 +6623,7 @@ export const FX_PEGS: Peg[] = [
 		ratio: 21.75,
 		years: [1902, 1902],
 		tier: 'C',
-		note: 'Derived from the rate at the change of 27 November 1902, when the baht left the silver basis at 21.75 to the pound and was then raised step by step to the peg of 13 in 1908. The years 1903–1907 have no figures.',
+		note: 'Derived from the rate at the change of 27 November 1902, when the baht left the silver basis at 21.75 to the pound and was then raised step by step to the peg of 13 in 1908.',
 		cite: wiki('Thai baht', [
 			'Until 27 November 1902, the baht was fixed on a purely silver basis, with 15 grams of silver to the baht.',
 			'Beginning at 21.75 baht per British £, the currency rose in value until, in 1908, a fixed peg to the British pound sterling was established of 13 baht per £.'

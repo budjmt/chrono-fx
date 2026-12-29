@@ -1329,11 +1329,11 @@ const KORI: Point[] = [
 ];
 const TRAVANCORE: Point[] = [
 	{
-		years: [1906, 1944],
+		years: [1906, 1947],
 		value: 28.5 / 28,
 		tier: 'B',
 		source: 'travancore-manual-1906',
-		how: 'The state’s fixed rate: 28½ chuckrams to the British rupee and 28 to its own, so 1.018 to the Indian rupee (derived). Its administration reports of 1928–29 and 1943–44 still put the chuckram at 6.74 pies, the same rate.',
+		how: 'The state’s fixed rate: 28½ chuckrams to the British rupee and 28 to its own, so 1.018 to the Indian rupee (derived). Its administration reports of 1928–29, 1943–44 and 1946–47 still put the chuckram at 6.74 pies, the same rate.',
 		cites: [
 			read(
 				'Nagam Aiya, V. (1906). The Travancore State Manual, vol. III. Trivandrum: Government Press, p. 540',
@@ -1351,6 +1351,25 @@ const TRAVANCORE: Point[] = [
 			read(
 				'Travancore Administration Report, 1943–44, “The Currency”',
 				ia('in.ernet.dli.2015.105961'),
+				'the copper chuckram (6·74 pies) and the cash (0·42 pie)'
+			),
+			read(
+				'Travancore Administration Report, 1122 M.E. (1946–47), p. 5',
+				ia('pli.kerala.rare.42602'),
+				'the copper chuckram (6·74 pies) and the cash (0·42 pie)'
+			)
+		]
+	},
+	{
+		years: [1948, 1949],
+		value: 28.5 / 28,
+		tier: 'C',
+		source: 'travancore-manual-1906',
+		how: 'The state’s fixed rate, 1.018 to the Indian rupee (derived), carried on from the report of 1946–47, the last one read.',
+		cites: [
+			read(
+				'Travancore Administration Report, 1122 M.E. (1946–47), p. 5',
+				ia('pli.kerala.rare.42602'),
 				'the copper chuckram (6·74 pies) and the cash (0·42 pie)'
 			)
 		]
