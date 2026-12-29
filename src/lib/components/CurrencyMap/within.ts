@@ -15,6 +15,8 @@ export interface Within<T> {
 	ground?: T;
 	/** Only what of it lies in this one. */
 	part?: Shape;
+	/** Drawn over other money: its edge is lost among the dots of that without a line. */
+	over?: boolean;
 	/** Stands in for an older area, but is drawn over what is known, or it would be seen nowhere. */
 	above?: boolean;
 }
@@ -27,6 +29,8 @@ const COARSE = 1;
 const MOSTLY = 0.9;
 /** Less of it there is only that. */
 const HARDLY = 0.02;
+/** So much of it over other money, and it has a line round it: not where neighbours' borders cross a little. */
+const EDGED = 0.15;
 const points = new WeakMap<Shape, [number, number][]>();
 /** Places spread over an area, at least its middle. */
 function placesIn(shape: Shape): [number, number][] {
@@ -101,7 +105,12 @@ export function withAround<T>(
 		const who = [...new Set([...a.who, ...others])].filter((c) => c !== ground).slice(0, MOST);
 		// Nothing but what is used all over it anyway.
 		if (!who.length) return { ...a, who: [ground!], approximate: false };
-		return { ...a, who, ...(ground !== undefined && { ground }) };
+		return {
+			...a,
+			who,
+			...(shareIn(a.shape, b.shape) >= EDGED && { over: true }),
+			...(ground !== undefined && { ground })
+		};
 	};
 	const all = areas.map((a) =>
 		a.approximate && a.who.length && standsIn(a) && hidden(a) ? { ...a, above: true } : a

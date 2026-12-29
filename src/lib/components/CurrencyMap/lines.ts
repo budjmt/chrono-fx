@@ -7,7 +7,7 @@ import { geoGraticule10, type GeoProjection } from 'd3-geo';
 import type { Position } from 'geojson';
 import type { MapProjection } from '#lib/stores/prefs.svelte.js';
 import { levelFor, type Box, type Shape } from './borders.js';
-import { bandOf, isDot, near, onScreen } from './draw.js';
+import { bandOf, EDGED, edgedIn, isDot, near, onScreen } from './draw.js';
 import { tilesOf } from './pieces.js';
 import { DATE_LINE, MERCATOR_EDGE, projectionAhead } from './projections.js';
 import { createRim, islandsIn, type Islands } from './rim.js';
@@ -409,7 +409,10 @@ export function createLines(gl: WebGLRenderingContext, drawLand: () => void) {
 		}
 		// Not the chosen area's own border and coast: a dark line of its edge is there.
 		gl.stencilFunc(gl.EQUAL, 1, 9);
+		const edged = outlines(edgedIn(scene));
+		line(edged, colours.halo, EDGED.halo);
 		line(outlines(scene.time), colours.time, 0.9);
+		line(edged, colours.time, EDGED.line);
 		gl.stencilFunc(gl.EQUAL, 0, 8);
 		const edge = scene.time.length ? colours.time : colours.grid;
 		line(shore, edge, 0.7);

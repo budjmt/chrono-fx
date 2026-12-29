@@ -25,7 +25,7 @@ describe('withAround', () => {
 			[area('h:Texas', 1, ['TXD'], true), area('h:US', 5, ['USD'])],
 			never
 		);
-		expect(texas).toMatchObject({ who: ['TXD'], ground: 'USD', approximate: true });
+		expect(texas).toMatchObject({ who: ['TXD'], ground: 'USD', approximate: true, over: true });
 	});
 
 	it('has dots of several currencies around too', () => {
@@ -50,8 +50,21 @@ describe('withAround', () => {
 		} as unknown as Shape;
 		const [, whole, part, ...more] = withAround([babylonia, seleucid], never);
 		expect(whole).toBe(babylonia);
-		expect(part).toMatchObject({ who: ['XBS'], ground: 'XSE', part: seleucid.shape });
+		expect(part).toMatchObject({ who: ['XBS'], ground: 'XSE', part: seleucid.shape, over: true });
 		expect(more).toHaveLength(0);
+	});
+
+	it('has no line round what only crosses its neighbour a little', () => {
+		const ontario = area('r:Ontario', 1, ['CAP'], true);
+		const states = area('h:US', 5, ['USD']);
+		states.shape = {
+			...states.shape,
+			box: [0, -1, 9, 1],
+			contains: ([x]: [number, number]) => x >= 0.8
+		} as unknown as Shape;
+		const all = withAround([ontario, area('h:Far', 0.5, ['X']), states], never);
+		expect(all.some((a) => a.part === states.shape)).toBe(true);
+		expect(all.some((a) => a.over)).toBe(false);
 	});
 
 	it('draws a stand-in over what is known where its money would be hidden', () => {

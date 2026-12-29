@@ -591,6 +591,34 @@ test('stripes are all as wide as each other at any zoom', async ({ page }) => {
 	}
 });
 
+test('an area in borders of today has a line round it over another’s dots', async ({ page }) => {
+	const { dialog, map } = await openMap(page);
+	await setYear(dialog, '1118');
+	await dialog.getByText('Map and borders').click();
+	await changes(map, () => dialog.getByRole('checkbox', { name: 'Names' }).uncheck());
+	// Nor the borders of the year: the Tibetans' is there.
+	await changes(map, () => dialog.getByRole('checkbox', { name: 'Borders in 1118' }).uncheck());
+	await still(map);
+	// Where Sichuan's paper money reaches into the Tibetans' area: nothing else is dark there.
+	const from = await placeOf(map, [97.5, 33.5]);
+	const to = await placeOf(map, [101, 30.5]);
+	const dark = await map.evaluate(
+		(c: HTMLCanvasElement, { from, to }) => {
+			const ratio = c.width / c.clientWidth;
+			const [x, y, w, h] = [from.x, from.y, to.x - from.x, to.y - from.y].map((v) =>
+				Math.round(v * ratio)
+			) as [number, number, number, number];
+			const { data } = c.getContext('2d')!.getImageData(x, y, w, h);
+			let count = 0;
+			for (let i = 0; i < data.length; i += 4)
+				if (Math.max(data[i]!, data[i + 1]!, data[i + 2]!) < 100) count++;
+			return count / w;
+		},
+		{ from, to }
+	);
+	expect(dark).toBeGreaterThan(0.5);
+});
+
 test('the map turns as a globe, and remembers its projection', async ({ page }) => {
 	const { dialog, map } = await openMap(page);
 	await dialog.getByText('Map and borders').click();

@@ -28,8 +28,20 @@ export interface Painted {
 	part?: Shape;
 	/** Drawn over what is known, though it stands in for an older area. */
 	above?: boolean;
+	/** Drawn over other money, among whose dots its edge would be lost (`within.ts`). */
+	over?: boolean;
 	/** Covers the colour of a larger area it is part of, which would show through its gaps. */
 	blank: boolean;
+}
+
+/** The line round an area over other money: how wide it is, and the light band under it. */
+export const EDGED = { line: 1, halo: 3 };
+/** Those that have one: a state of the year has its border, if borders are shown. */
+export function edgedIn(scene: Scene): Shape[] {
+	const time = new Set(scene.time);
+	return [...new Set(scene.painted.flatMap((p) => (p.over ? [p.shape] : [])))].filter(
+		(s) => !time.has(s)
+	);
 }
 
 export interface Label {
@@ -749,6 +761,11 @@ export function* drawing(
 			outlined.add(shape);
 		}
 		yield;
+	}
+	if (!m) {
+		const edged = together(edgedIn(scene).filter(seen));
+		line(edged, colours.halo, EDGED.halo);
+		line(edged, colours.time, EDGED.line);
 	}
 	if (!m && scene.time.length)
 		line(together(scene.time.filter((s) => !outlined.has(s))), colours.time, 0.9);

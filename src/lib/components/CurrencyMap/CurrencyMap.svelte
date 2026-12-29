@@ -368,7 +368,7 @@
 			return (byRef.get(ref) ?? []).map((shape) => ({ shape, who, approximate, blank }));
 		});
 		return withAround(all, standsIn).map(
-			({ shape, who, ground, approximate, blank, part, above }) => {
+			({ shape, who, ground, approximate, blank, part, above, over }) => {
 				const own = who.map(colourOf);
 				const colours = ground ? dotsOn(colourOf(ground), own) : setApart(own);
 				return {
@@ -378,7 +378,8 @@
 					blank,
 					...(ground && { ground: colour(ground) }),
 					...(part && { part }),
-					...(above && { above })
+					...(above && { above }),
+					...(over && { over })
 				};
 			}
 		);
