@@ -961,14 +961,14 @@ the source's words. `pnpm data:catalog` adds "The back is blank." to their capti
   pattern different from the front's).
 - A seventh pass, on 2026-12-28. X-BCD 10 dollars 1862 is a gold coin and not blank: the dies have
   the engraver's name "below the wreath on the reverse" ([CNA E-Bulletin 23](https://rcna.ca/ebulletin/EBulletin23_October20_2005.pdf)).
+- X-NCC 10 shillings 1754 is marked blank by inference, as the user decided on 2026-12-28: no source describes its back, but others of the issue's twelve denominations are blank. UNC's
+  collection photographs the backs of the [30 shillings](https://dcr.lib.unc.edu/record/e26f25f9-be9d-4385-86d1-34e22d757342) and
+  the [4 pence](https://dcr.lib.unc.edu/record/67c7231b-8777-4d9f-9e67-a7c8388d1345), with owners' handwriting and no printing (the
+  lower part of the 4 pence was not seen), and Notre Dame says it of the 30 and 40 shillings. [Newman](https://archive.org/details/earlypapermoneyo1997newm) lists the issue without a printed back, and says that he generally pictures the backs that are printed. UNC has no 10 shillings of 1754 and no bill of 1729.
+  Its [collection](https://dcr.lib.unc.edu/record/8ca0236d-361d-40fe-a87a-488a9e559220/) of 252 records is all North Carolina's
+  money; the records read are marked "Public Domain". It opens in a browser after a check that a person must tick, and its robots
+  file closes the search and the images to scripts.
 - Still unsettled, with what was tried:
-  - X-NCC 10 shillings 1754: no source describes its back, but others of the issue's twelve denominations are blank. UNC's
-    collection photographs the backs of the [30 shillings](https://dcr.lib.unc.edu/record/e26f25f9-be9d-4385-86d1-34e22d757342) and
-    the [4 pence](https://dcr.lib.unc.edu/record/67c7231b-8777-4d9f-9e67-a7c8388d1345), with owners' handwriting and no printing (the
-    lower part of the 4 pence was not seen), and Notre Dame says it of the 30 and 40 shillings. UNC has no 10 shillings of 1754 and no bill of 1729.
-    Its [collection](https://dcr.lib.unc.edu/record/8ca0236d-361d-40fe-a87a-488a9e559220/) of 252 records is all North Carolina's
-    money; the records read are marked "Public Domain". It opens in a browser after a check that a person must tick, and its robots
-    file closes the search and the images to scripts.
   - X-PEP 100 pesos 1867: banknote.ws (S353) shows only the front and does not mention the back.
   - X-STR 5,000 réis 1868: banknote.ws lists it (Angola P-10 stamped "S. Thomé") without a word on the back; so does the
     Caixa Geral de Depósitos' study.
