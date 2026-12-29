@@ -548,14 +548,19 @@ const OUTLAWED = HUFF(
 	'After the first year of occupation, Japanese administrations outlawed the use of pre-war currencies. Their mere possession was deemed criminal and led to draconian punishment'
 );
 const PEGGED = (what: string) =>
-	`There is no yearly rate to the dollar for 1942–45. Japan kept ${what} officially at one yen, and the yen has no dollar rate in those years, when Japan was at war with the United States.`;
+	`There is no yearly rate to the dollar for 1942–45. Japan kept ${what} officially at one yen, but practically nobody could change yen into dollars while Japan was at war with the United States. The yen’s own figures for 1943–45 are only rough estimates from prices in Japan.`;
 const OUTLAWED_NOTE = (what: string) =>
 	`There is no rate for 1942–44, during the Japanese occupation. After its first year the Japanese administration made it a crime to use or hold pre-war money such as ${what}.`;
 const WARTIME_NOTES: Note[] = [
 	{
 		id: 'JPY',
-		text: 'There is no yearly rate to the dollar for 1942–45, when Japan was at war with the United States. The yen’s rates with the currencies of Japan’s colonies, of the countries it occupied, and of Thailand and French Indochina were set by governments, so they were not market rates.',
+		text: 'Practically nobody could change yen into dollars from 1942 to 1945, when Japan was at war with the United States. The figures for 1943–45 are rough estimates, worked back from the black market’s dollar rate of 1946 by black-market food prices in Japan. No such prices were found for 1942, so it has no rate. The yen’s rates with the currencies of Japan’s colonies, of the countries it occupied, and of Thailand and French Indochina were set by governments, so they were not market rates.',
 		cites: [
+			read(
+				'Bank of Japan, Institute for Monetary and Economic Studies (2018). Black Market Prices during World War II in Japan: An Estimate Using the Hedonic Approach. Discussion Paper 2018-E-17',
+				'https://www.imes.boj.or.jp/research/papers/english/18-E-17.pdf',
+				'This paper derives data related to the black-market prices of goods during World War II (WWII) in Japan'
+			),
 			SCHULER(
 				'Taiwan, Korea, and Manchuria were also parts of the Japanese yen currency zone through their older pegs to the yen.'
 			),
@@ -595,7 +600,7 @@ const WARTIME_NOTES: Note[] = [
 	},
 	{
 		id: 'X-CNF',
-		text: 'There is no yearly rate to the dollar for 1942–45. Japan kept this yuan officially at one yen, and the yen has no dollar rate in those years. The official rate was too high: from December 1941 to May 1944 wholesale prices rose nearly fourfold in Beijing, and by a fifth in Tokyo by its official index (both derived).',
+		text: 'There is no yearly rate to the dollar for 1942–45. Japan kept this yuan officially at one yen, but that rate was too high: from December 1941 to May 1944 wholesale prices rose nearly fourfold in Beijing, and by a fifth in Tokyo by its official index (both derived).',
 		cites: [
 			YEN_PEGS,
 			TAKAGI('the overvaluation of the official rate fixed to the Japanese yen'),
@@ -609,7 +614,7 @@ const WARTIME_NOTES: Note[] = [
 	},
 	{
 		id: 'THB',
-		text: 'There is no yearly rate to the dollar for 1942–45. Thailand was allied to Japan and had Japanese troops in the country. In 1942 the two governments agreed to lower the baht from about 1.56 yen to one yen, and the yen has no dollar rate in those years.',
+		text: 'There is no yearly rate to the dollar for 1942–45. Thailand was allied to Japan and had Japanese troops in the country. In 1942 the two governments agreed to lower the baht from about 1.56 yen to one yen. That rate was set by agreement, not by a market.',
 		cites: [
 			read(
 				'Foreign Relations of the United States, 1942, vol. I, document 808',
