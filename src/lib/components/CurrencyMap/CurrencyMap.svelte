@@ -1027,6 +1027,10 @@
 								)}, {@render from('nsidc')}); in earlier years that of the 1850s, paler, as nothing
 								is known of theirs.
 							</p>
+							<p>
+								Coasts are today’s in every year. In early years some were different, above all at
+								the head of the Persian Gulf.
+							</p>
 						</div>
 						<!-- eslint-enable svelte/no-navigation-without-resolve -->
 					</details>
