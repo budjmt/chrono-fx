@@ -8002,13 +8002,13 @@ P3 · Suited to: Claude Code · Origin: the user (2026-12-29), after R-166
 
 - **Question:** which blank states can be given money that a source supports? A note saying that none is known explains a blank, but doesn't close it.
 - **Done 2026-12-29:** sheep for the Xiongnu and the Xianbei, horses for the Wusun and the Göktürks ([evidence](m0-data-sources.md#the-steppe-in-antiquity-sheep-and-horses-2026-12-29-r-175)).
+- **Done 2026-12-29, the second round:** sheep for the Yenisei Kyrgyz, the Northern Yuan, the Tümed and the Nogais; horses for the Oghuz, the Kipchaks and the Four Oirats ([evidence](m0-data-sources.md#the-steppe-after-antiquity-sheep-and-horses-2026-12-29-r-175)). Would strengthen it: a text on payment among the Kipchaks themselves, and one on the Mongols between 1375 and 1570.
 - **Next, the largest first** (millions of km² times years, derived):
-  - Kimek-Kipchaks, 750–1235 (957): Ibn Fadlan on the Oghuz, the Rus chronicles, Rus law's prices of livestock.
-  - Northern Yuan, 1375–1570 (760), and the Four Oirats, 1402–74 (151): livestock before the word _bodo_ is attested; the report's section 31 has prices from 1405.
   - Khanate of Sibir, 1429–1587 (598): furs, if a source has them as payment inside the khanate.
   - Tibet, 623–799 and 850–999 (757): barley, and the _srang_ through goods, not metal.
   - Kush (461) and the Indus (464): only if new evidence turns up.
   - The Maya before 600 (417): cacao and cloth.
   - Scythia, 650–224 BCE (377): Lucian's _Toxaris_, Khazanov, and what the arrowhead money was used for.
-  - The Rouran, 402–422 and 515–554 (307); the Türgesh's own coins, 692–749 (216); the Nogai's sheep, 1500–1634 (Trepavlov).
+  - The Rouran, 402–422 and 515–554 (307); the Türgesh's own coins, 692–749 (216); the Kazakhs, 1468–1599 (288: Ibn Ruzbihan's _Mihman-nama_).
+  - The Kimeks before 1055 (438): Gardizi, on sable given for salt.
 - **Acceptance:** S1–S3; each state is drawn with cited evidence, dotted where it shows payment and not price, or stays blank with what was searched.

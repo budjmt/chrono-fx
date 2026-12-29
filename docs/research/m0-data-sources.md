@@ -4620,6 +4620,35 @@ Asked for by the user: keep trying to fill the blank places, also those that a n
   - The Kimek-Kipchaks: Rubruck has the poor trading sheep and skins for millet and flour in 1253, but under the Mongols ([Rockhill's translation](https://depts.washington.edu/silkroad/texts/rubruck.html)).
   - The Türgesh cast coins of their own, which would be the better answer.
 
+## The steppe after antiquity: sheep and horses (2026-12-29, R-175)
+
+The second round, on the medieval steppe. The same two goods, all dotted, and no new price. Texts on Wikisource were read there; the others at the pages linked.
+
+**Sheep (`X-XOV`):**
+
+- **The Yenisei Kyrgyz, 618–762 and 793–907** (the Tang's years; the map has no borders for them between). Bride-prices were in sheep and horses, by the hundred or thousand among the rich: 昏嫁納羊馬以聘，富者或百千計 ([_Xin Tang shu_ 217B](<https://zh.wikisource.org/wiki/新唐書_(維基文庫點校本)/卷217下>)). Their tax was in sable and squirrel (內貂鼠、青鼠為賦).
+- **The Northern Yuan, 1375–1570, and the Tümed, 1547–70.** No account read is of those years. Two stand on either side:
+  - The 1230s: "their trade is by sheep and horses, gold and silver, and silks" (其貿易，以羊馬、金銀、縑帛), and the Mongols bartered sheep and horses for goods brought to the steppe (韃人以羊馬博易之): [_Heida shilüe_](https://zh.wikisource.org/wiki/黑韃事略).
+  - An account of the Mongols north of Datong, of the 1590s: bride-gifts were cattle, horses and other livestock, and "lately" cloth too (其聘儀則取牛馬諸畜，近亦知具布帛). "Formerly" the theft of an ox, sheep, horse or camel cost a fine of three to seven nines (曩時有盜若牛、羊、馬駝者，止罰七九，至三九之數耳): [_Yisu ji_](https://zh.wikisource.org/wiki/夷俗記). It names the year 1592. It is usually given to Xiao Daheng and to 1594, which was not checked.
+  - That the custom held between them is an inference. The _bodo_ takes over in 1571.
+- **The Nogai Horde, 1500–1634.** Anthony Jenkinson, there in 1558: "Use of money they have none, but do barter their cattle for apparel and other necessaries" ([text](https://depts.washington.edu/silkroad/texts/jenkinson/bukhara.html)). "Cattle" then meant livestock at large. Trepavlov thinks "no money" too strong, but has sums more often put in livestock (R-166 report, sections 22 and 31, whose years these are). The old note stays for the years before and after.
+
+**Horses (`X-XHO`):**
+
+- **The Oghuz, 900–1055.** Ibn Fadlan, there in 922: a bride-price was so many garments of Khwarazm, and sometimes camels, horses or the like (А иногда калымом бывают верблюды или лошади или иное подобное). A copy of a [Russian translation](https://proza.ru/2022/10/10/35) was read, which doesn't name its translator. The span about 922 is a choice of ours.
+- **The Kimek-Kipchaks, 1055–1235, and the map's Cuman-Kipchaks, 1056–65.** The thinnest of these. Taken by the Rus in 1103, the khan Belduz offered "gold and silver, horses and livestock" for himself (начал давать за себя окуп — золото и серебро, коней и скот: [Solovyov](<https://ru.wikisource.org/wiki/История_России_с_древнейших_времён_(Соловьёв)/Том_II/Глава_III>), after the chronicle). It was refused. An offer to an enemy is not money among themselves, but the Oghuz before them and Rubruck's poor of 1253 after paid in animals too. The Rus first met them in 1055 ([Wikipedia](https://en.wikipedia.org/wiki/Cumans)). Their note, that hardly any money was used, stays for 750–1054.
+- **The Four Oirats, 1402–74.** In 1449 Esen, who had sought a marriage with the Ming court, sent horses with the words "this is the bride-gift" (貢馬，曰：「此聘禮也。」: [_Mingshi jishi benmo_ 32](https://zh.wikisource.org/wiki/明史紀事本末/卷32)). The court denied that it had agreed.
+
+**Of it all:**
+
+- **It shows payment, not a measure of price,** as before; the Nogais may be the exception. The notes beside the map say so.
+- **The note on the Mongols of 1375–1570 is gone** ("No currency of its own from the mid-14th century. Silver by weight, brick tea, sheep and silk are known as money from later times", [_Religions_ 8](https://mdpi.com/2077-1444/8/11/240)).
+- **Blank states** fell from 29.7% to 27.9% of the map's area times years to 1885 (derived; those with a note count as blank).
+- **Left out:**
+  - The Kazakhs of 1468–1599: search extracts have them trading livestock for cloth in the towns of the Syr Darya, and a ban on selling them cloth under Shaybani Khan, after Ibn Ruzbihan. His text was not read.
+  - The Kimeks before 1055: Gardizi is said to have them giving sable for salt. No text of him would open.
+  - Prices: a horse that Jenkinson was given in 1558 and put at 7 roubles, a sultan's gift; the four pieces of cotton a horse that the Ming paid the Uriankhai in 1414 (_Ming shi_ 328); and the Ming's rates of 1405, whose silk and cotton have no value here yet.
+
 ## The to-do list of the blank states (2026-12-28, R-166)
 
 From [the report's section 15](incoming/2026-12-27-R-166-money-in-blank-states.md#15-to-do-what-is-ready-and-what-is-pending), whose sections give the evidence for every area. What carries a value was opened again through a page-fetching tool; most areas rest on what the report's author read, some of it search extracts only.

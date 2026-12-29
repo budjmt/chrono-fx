@@ -914,18 +914,33 @@ export const ALSO: Record<
 		['h:Khalkha Mongols', 1636, 1695, true]
 	],
 	'X-XKS': [['h:Kazakh Khanate', 1700, 1847, true]],
-	// Herds as payment, not known as a measure of price ("The steppe in antiquity" there): sheep for all
-	// livestock where the texts name them, and horses where they name only those.
+	// Herds as payment, not known as a measure of price ("The steppe in antiquity" and "The steppe after
+	// antiquity" there): sheep for all livestock where the texts name them, and horses where they name only
+	// those. The years after antiquity are those that the account covers, or a span about it.
 	'X-XOV': [
 		['h:Xiongnu', -207, 153, true],
-		['h:Xianbei', 60, 237, true]
+		['h:Xianbei', 60, 237, true],
+		// The Tang's years, whose history tells of them (no borders for 763–792)
+		['h:Yenisei Kyrgyz', 618, 762, true],
+		['h:Yenisei Kyrgyz', 793, 907, true],
+		// Between two accounts, of the 1230s and the 1590s; then the bodo (X-XBD)
+		['h:Northern Yuan', 1375, 1570, true],
+		['h:Tümed', 1547, 1570, true],
+		// About Jenkinson's voyage of 1558, in the years for which Trepavlov has sums put in livestock
+		['h:Nogai Horde', 1500, 1634, true]
 	],
 	'X-XHO': [
 		// To the end of the Western Han and Wang Mang, whose history tells of it (no borders for 144–67 BCE)
 		['h:Wusun', -169, 22, true],
 		// Until Sasanian silver at Turfan (X-XSN)
 		['h:Göktürk Khaganate', 555, 583, true],
-		['h:Eastern Göktürks', 587, 632, true]
+		['h:Eastern Göktürks', 587, 632, true],
+		// Ibn Fadlan was there in 922
+		['h:Oghuz Turks', 900, 1055, true],
+		// From when the chronicles of Rus first tell of them
+		['h:Kimek-Kipchak confederation', 1055, 1235, true],
+		['h:Cuman-Kipchak Confederation', 1056, 1065, true],
+		['h:Four Oirats', 1402, 1474, true]
 	],
 	'X-XYP': [
 		// The Tarim's towns, under the khans of Yarkand and then the Dzungars
@@ -1614,12 +1629,12 @@ export const MEMBERS: Record<
 /** What an area stands for, said beside the map, for a currency that isn't shared as those are. */
 export const AREA_NOTES: Record<CurrencyId, MapNote> = {
 	'X-XOV': {
-		text: 'Shown over peoples of the steppe who paid tribute or bride-prices in horses, cattle and sheep. It isn’t known that they reckoned prices in them.',
+		text: 'Shown over peoples of the steppe who paid tribute, bride-prices or fines in livestock, or traded it for goods. For most of them it isn’t known that they reckoned prices in it.',
 		source: 'Hou Han shu, ch. 90 (in Chinese)',
 		url: 'https://zh.wikisource.org/wiki/後漢書_(維基文庫點校本)/卷90'
 	},
 	'X-XHO': {
-		text: 'Shown over peoples of the steppe who paid bride-prices, taxes or damages in horses. It isn’t known that they reckoned prices in them.',
+		text: 'Shown over peoples of the steppe who paid, or offered, bride-prices, taxes, damages or ransoms in horses. It isn’t known that they reckoned prices in them.',
 		source: 'Sui shu, ch. 84 (in Chinese)',
 		url: 'https://zh.wikisource.org/wiki/隋書_(維基文庫點校本)/卷84'
 	}
@@ -1647,11 +1662,6 @@ const WICKS = {
 	source: 'Wicks, Money, Markets, and Trade in Early Southeast Asia',
 	url: 'https://muse.jhu.edu/book/59404'
 };
-const MONGOLIA: Omit<StateNote, 'from' | 'to'> = {
-	text: 'No currency of its own from the mid-14th century. Silver by weight, brick tea, sheep and silk are known as money from later times.',
-	source: 'Religions 8 (2017), no. 240',
-	url: 'https://mdpi.com/2077-1444/8/11/240'
-};
 const ANGKOR: Omit<StateNote, 'from' | 'to'> = {
 	text: 'Few coins have been found at Angkor’s sites, and it isn’t known that they were money there. Most was paid for in kind, and some large sums in silver or gold ingots.',
 	source: 'Hendrickson and others (2025)',
@@ -1661,6 +1671,11 @@ const TIBET: Omit<StateNote, 'from' | 'to'> = {
 	text: 'Most trade was by barter until contact with China grew in the 13th century.',
 	source: 'The Development of Currency in Tibet, University of Virginia',
 	url: 'https://sources.mandala.library.virginia.edu/node/123153'
+};
+const NOGAI: Omit<StateNote, 'from' | 'to'> = {
+	text: 'An English traveller of the 16th century wrote that no money was used here. Its people sold horses in Russia, for goods and for money.',
+	source: 'Trepavlov, on the Nogais’ trade with Russia',
+	url: 'https://www.reenactor.ru/ARH/PDF/Trepavlov.pdf'
 };
 export const STATE_NOTES: Record<ShapeRef, StateNote[]> = {
 	'h:Indus Valley Civilization': [
@@ -1706,9 +1721,6 @@ export const STATE_NOTES: Record<ShapeRef, StateNote[]> = {
 		{ from: 802, to: 1295, ...ANGKOR },
 		{ from: 1298, to: 1431, ...ANGKOR }
 	],
-	// From 1571 the bodo (ALSO)
-	'h:Northern Yuan': [{ from: 1375, to: 1570, ...MONGOLIA }],
-	'h:Tümed': [{ from: 1547, to: 1570, ...MONGOLIA }],
 	'h:Khanate of Sibir': [
 		{
 			from: 1429,
@@ -1748,7 +1760,7 @@ export const STATE_NOTES: Record<ShapeRef, StateNote[]> = {
 	'h:Kimek-Kipchak confederation': [
 		{
 			from: 750,
-			to: 1235,
+			to: 1054,
 			text: 'Hardly any money seems to have been used on the steppe. Very few graves there hold coins.',
 			source: 'Fedorov-Davydov, Кочевники Восточной Европы',
 			url: 'https://historylib.org/historybooks/German-Alekseevich-Fedorov-Davydov_Kochevniki-Vostochnoy-Evropy-pod-vlastyu-zolotoordynskikh-khanov/18'
@@ -1764,13 +1776,9 @@ export const STATE_NOTES: Record<ShapeRef, StateNote[]> = {
 		}
 	],
 	'h:Nogai Horde': [
-		{
-			from: 1450,
-			to: 1737,
-			text: 'An English traveller of the 16th century wrote that no money was used here. Its people sold horses in Russia, for goods and for money.',
-			source: 'Trepavlov, on the Nogais’ trade with Russia',
-			url: 'https://www.reenactor.ru/ARH/PDF/Trepavlov.pdf'
-		}
+		// Sheep between (ALSO)
+		{ from: 1450, to: 1499, ...NOGAI },
+		{ from: 1635, to: 1737, ...NOGAI }
 	],
 	'h:Funj Sultanate': [
 		{

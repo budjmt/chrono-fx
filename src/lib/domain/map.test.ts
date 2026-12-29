@@ -78,9 +78,9 @@ describe('where currencies were used', () => {
 		expect(stateNoteAt(map, 'h:Tibetans', 999)).toBeDefined();
 		for (const [ref, year] of [
 			['h:First Bulgarian Empire', 800],
-			['h:Kimek-Kipchak confederation', 1100],
+			['h:Kimek-Kipchak confederation', 1000],
 			['h:Ethiopian Empire', 1400],
-			['h:Nogai Horde', 1600]
+			['h:Nogai Horde', 1650]
 		] as const)
 			expect(stateNoteAt(map, ref, year), ref).toBeDefined();
 		expect(stateNoteAt(map, 'h:Tibetans', 1000)).toBeUndefined();
@@ -641,6 +641,21 @@ it('has herds where the peoples of the steppe paid in them', () => {
 	expect(refs('X-XHO', 600)).toEqual(['h:Eastern Göktürks']);
 	expect(rough('X-XOV', -100)).toBe(true);
 	expect(stateNoteAt(map, 'h:Xiongnu', -100)).toBeUndefined();
+});
+
+it('has herds on the steppe after antiquity, up to the bodo', () => {
+	expect(refs('X-XOV', 850)).toEqual(['h:Yenisei Kyrgyz']);
+	expect(refs('X-XHO', 922)).toEqual(['h:Oghuz Turks']);
+	expect(refs('X-XHO', 1103)).toEqual(['h:Kimek-Kipchak confederation']);
+	expect(refs('X-XHO', 1449)).toEqual(['h:Four Oirats']);
+	expect(refs('X-XOV', 1558).toSorted()).toEqual(['h:Nogai Horde', 'h:Northern Yuan', 'h:Tümed']);
+	expect(refs('X-XOV', 1571)).toEqual(['h:Nogai Horde']);
+	expect(refs('X-XBD', 1571).toSorted()).toEqual(['h:Northern Yuan', 'h:Tümed']);
+	expect(rough('X-XHO', 1103)).toBe(true);
+	expect(stateNoteAt(map, 'h:Kimek-Kipchak confederation', 1054)).toBeDefined();
+	expect(stateNoteAt(map, 'h:Kimek-Kipchak confederation', 1055)).toBeUndefined();
+	expect(stateNoteAt(map, 'h:Nogai Horde', 1558)).toBeUndefined();
+	expect(stateNoteAt(map, 'h:Nogai Horde', 1700)).toBeDefined();
 });
 
 it('gives no island to a neighbour whose outline is not on it', () => {
