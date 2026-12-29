@@ -12,6 +12,8 @@
 import type { Tier } from '../../../src/lib/domain/types.js';
 import { citeText, doc, read, type Citation } from '../cite.js';
 import type { AncientSeries } from './ancient.js';
+import { pogrebetsky } from './far-east-roubles.js';
+import { run, type CuratedRates } from './older-inflations.js';
 
 const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 
@@ -154,8 +156,54 @@ export const PRIMORYE_1920 = read(
 	'https://archive.org/details/denezhnoeobraschenieidenezhnyeznakidaln24',
 	'Средний курс за август был равен 84 руб. 22 коп., а за первые 9 дней сентября курс упал до 173 руб.'
 );
-/** New roubles to the yen: 25–30 June, July, August (p. 128), 1–9 September 1920 (p. 125). */
-const PRIMORYE_POINTS = [19.12, 36.7, 84.22, 173];
+const PRIMORYE_YEAR = pogrebetsky('120', [
+	'один рубль золотом по среднему рыночному курсу в 1920 году был равен',
+	'с 6-го июня по 1-е ноября — 430 р. буферными'
+]);
+const PRIMORYE_AUTUMN = pogrebetsky('90', [
+	'9-го сентября иена стоила 200 рублей',
+	'последняя цифра является тем приблизительным уровнем, на котором рубль держится в течении всего октября',
+	'Средний курс частного рынка за ноябрь составлял 1938 рублей, за декабрь—1760 рублей.'
+]);
+/**
+ * New roubles to the yen on the private market. 9 September to 8 October by the day (p. 90, read on the
+ * page image: the OCR text misreads some); 1–9 September is a mean of nine days (p. 125), and from 8
+ * October the rate stayed at about 1,800 to the month's end.
+ */
+const SEPTEMBER = [
+	...Array<number>(9).fill(173),
+	...[235, 320, 290, 300, 405, 450, 420, 350, 360, 370, 360, 350, 332, 360, 400]
+];
+const OCTOBER = [460, 625, 900, 1100, 1325, 1500, ...Array<number>(24).fill(1800)];
+/** June (25–30 only), July, August (p. 128), September, October, November and December (p. 90). */
+const PRIMORYE_MONTHS = [19.12, 36.7, 84.22, mean(SEPTEMBER), mean(OCTOBER), 1938, 1760];
+
+export const PRIMORYE: AncientSeries = {
+	id: 'X-RUP',
+	hub: 'XAU',
+	reach: 0,
+	anchors: [
+		{
+			year: 1920,
+			span: 0,
+			value: 430 * (OZ_G / GOLD_ROUBLE_G),
+			low: 19.12 * (OZ_G / GOLD_ROUBLE_G),
+			high: 1938 * (OZ_G / GOLD_ROUBLE_G),
+			tier: 'D',
+			source: 'pogrebetsky-1924',
+			note: `430 new roubles to the gold rouble of 0.774234 g: the credit office’s average of the market from 6 June to 1 November 1920, the notes’ life as the government’s money. The notes fell steeply, so it fits no one month: from 19 to the yen at the end of June to about 1,800 in October, and 1,938 in November, after the government had gone over to silver. The monthly means from June to October average about 410 to the yen (derived), and the author takes the yen as equal to the gold rouble. The official rate, 9.70 to the yen until 23 September, was not the market’s. ${[PRIMORYE_YEAR, PRIMORYE_1920, PRIMORYE_AUTUMN].map(citeText).join(' ')}`
+		}
+	]
+};
+
+export const PRIMORYE_MONTHLY: CuratedRates = {
+	currency: 'X-RUP',
+	source: 'pogrebetsky-1924',
+	hub: 'JPY',
+	values: run(1920, 6, PRIMORYE_MONTHS),
+	tier: 'D',
+	note: 'Vladivostok’s private market, in roubles to the yen: 25 to 30 June only; the author’s means for July, August, November and December; and the means of his dated prices for September and October (derived). Taken to the dollar at the yen’s rate for the year.'
+};
 
 // ── Georgia ───────────────────────────────────────────────────────────────────
 const GEORGIA_1920 = read(
@@ -195,15 +243,6 @@ export const CIVIL_WAR_FX: Point[] = [
 		note: `Fixed at 40 roubles to the pound, against sterling held in London. ${year === 1918 ? 'The notes came out late in the year.' : 'Notes were changed for sterling until 1 November 1919; no rate is known after that.'} ${citeText(NORTH_FORTY)}${year === 1919 ? ` ${citeText(NORTH_WITHDRAWN)}` : ''}`
 	})),
 	{
-		id: 'X-RUP',
-		to: 'JPY',
-		year: 1920,
-		ratio: mean(PRIMORYE_POINTS),
-		source: 'pogrebetsky-1924',
-		tier: 'D',
-		note: `New roubles for one yen on Vladivostok’s market: the mean (derived) of 19.12 for 25 to 30 June, 36.70 in July, 84.22 in August and 173 for 1 to 9 September 1920 (Pogrebetsky, pp. 125 and 128). The official rate, about 9.50, was not the market’s. On 17 September the yen stood at 350; in December a minister reckoned 1,500. ${citeText(PRIMORYE_1920)}`
-	},
-	{
 		id: 'X-XTR',
 		to: 'GBP',
 		year: 1919,
@@ -238,6 +277,8 @@ const CITES: Citation[] = [
 	CHRISTMAS_1919,
 	...SOUTH_1920,
 	PRIMORYE_1920,
+	PRIMORYE_YEAR,
+	PRIMORYE_AUTUMN,
 	GEORGIA_1920
 ];
 export const CIVIL_WAR_CITES = CITES.map((cite, i) => ({ label: `Civil-war rouble ${i}`, cite }));

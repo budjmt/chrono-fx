@@ -4874,7 +4874,12 @@ tried for some 50 pages. Thirty failed at first, nearly all because Wikipedia li
   lead to Google's scan of the 1921 edition, at Abkhaz World. All the quotations already used agree with it, pages included. Russian Wikipedia's 150 roubles to the French
   franc at the end of 1919 has no source there, and wasn't used.
 - **Primorye rouble `X-RUP`:** Pogrebetsky (1924), whose text was already in hand: the notes ordered in America, and the yen at 1,938 roubles in November 1920 and 1,760 in
-  December. The app's rate is the mean of June to 9 September only. The later months would raise it many times over: open.
+  December. The app's rate was the mean of
+  June to 9 September only, 78 to the yen. It is now the credit office's average of the market for 6 June to 1 November 1920, 430 to the gold rouble (p. 120), D, with the months from
+  June to December beside it. His dated prices, averaged by month, give about 410 to the yen for June to October (derived), so the two agree. Counting November and December, when the
+  government no longer paid in the notes, the mean would be about 820. The assembly's finance commission let taxpayers reckon 540 (p. 121). Pages 90, 120 and 121 were read on the
+  images: the OCR text misreads 540 as 940. The quotations are in
+  [primorye-rouble-1920.csv](investigations/R-096-russia-1917-1924/data/primorye-rouble-1920.csv).
 
 ### The Japanese mon and the Oceanian occupation pound (2026-12-25)
 

@@ -2175,7 +2175,7 @@ the White governments' notes.
 - **2026-12-24, Claude Code** (commit `R-076, R-093, R-095, R-096, R-104: …`): the other moneys of 1918–1923 (`sources/civil-war-roubles.ts`), each in its own years only, without prices.
   Ukraine's karbovanets (`X-UAN`): 1918 at 1⅓ marks, C; 1919 at 65 to the gold rouble, E, though Vienna (about 68 to the pound, March) and Odesa (10–12 to the dollar, autumn) put it higher; 1920 empty,
   the one figure, 5 to the Polish mark, being official. North Russia (`X-RUN`): 40 to the pound, 1918–19, B. South Russia (`X-RUV`): about 700 to the pound in 1919 and 26,400 in 1920 (5,000–100,000), E.
-  Primorye (`X-RUP`): 78.26 to the yen, June to September 1920, D. The Caucasus (`X-XTR`) 1919: 400 to the pound, D. Georgia (`X-GEA`, 1919–1923): 1,150 to the pound in 1920, D; its end is from Wikipedia, "Georgian maneti".
+  Primorye (`X-RUP`): 78.26 to the yen, June to September 1920, D (2026-12-28: 430 to the gold rouble, June to October, and by month). The Caucasus (`X-XTR`) 1919: 400 to the pound, D. Georgia (`X-GEA`, 1919–1923): 1,150 to the pound in 1920, D; its end is from Wikipedia, "Georgian maneti".
 - **2026-12-25, Claude Code** (commit `R-096: …`): Chita's rouble (`X-RUC`, 1920) and the Far Eastern Republic's (`X-RUF`, 1920–21), by month, from Pogrebetsky's page images
   ([every quotation](investigations/R-096-russia-1917-1924/data/far-east-roubles-1920-1921.csv); `sources/far-east-roubles.ts`). To the gold rouble: Chita 375 in April 1920 to 39,444 in August (13,951 for the year);
   the republic 1,409 in October 1920 (Blagoveshchensk, through the Chinese silver dollar), then 16,442 in January 1921 to 116,667 in June and 100,000 in August (59,925 for the year). Years E, months D (October 1920

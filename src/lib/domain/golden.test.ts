@@ -4865,7 +4865,6 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 			['X-RUN', 'GBP', 1919, 40, 'B'],
 			['X-RUV', 'GBP', 1919, 700, 'E'],
 			['X-RUV', 'GBP', 1920, 26_400, 'E'],
-			['X-RUP', 'JPY', 1920, 78.26, 'D'],
 			['X-XTR', 'GBP', 1919, 400, 'D'],
 			['X-GEA', 'GBP', 1920, 1150, 'D']
 		];
@@ -4875,6 +4874,9 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		}
 		// 65 to the gold rouble of 0.774234 g.
 		near(rate('X-UAN', 'XAU', 1919), (65 * 31.1034768) / 0.774234, 1e-4);
+		// 430 to it, the credit office's average for 6 June to 1 November 1920.
+		near(rate('X-RUP', 'XAU', 1920), (430 * 31.1034768) / 0.774234, 1e-4);
+		expect(run(1, 'X-RUP', 1920, 'JPY', 1920, 'cti')).toMatchObject({ tier: 'D' });
 		// The nominal official rate of 1920 is left out.
 		expect(run(1, 'X-UAN', 1920, 'GBP', 1920, 'cti').ok).toBe(false);
 		expect(history.fx['X-RUV']!.anchors!.find((a) => a.year === 1920)).toMatchObject({
