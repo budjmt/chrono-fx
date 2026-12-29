@@ -1136,7 +1136,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'E',
 		context:
-			'The Japanese mon before the koban: gold prices in cash, mostly of Kyoto and Osaka, in 23 years or groups of years from 1432 to 1543 (D) and eight from 1549 to 1590 (E). Other years of 1336–1540 take the level it states, about 3,000 mon to the ryō (E). The ryō was a weight of gold, 4.5 monme, and its fineness is assumed.'
+			'The Japanese mon before the koban: gold prices in cash, mostly of Kyoto and Osaka, in 23 years or groups of years from 1432 to 1543 (D) and eight from 1549 to 1590 (E). Other years of 1336–1540 take the level it states, about 3,000 mon to the ryō (E). The ryō was a weight of gold, 4.5 monme, taken as 88% fine to 1572, as gold pieces and river gold of the time are, and 82% from 1588.'
 	},
 	'dokushi-biyo-1938': {
 		group: 'fx',

@@ -8559,15 +8559,17 @@ const GOLD_RYO_MON: [from: Year, to: Year, low: number, high?: number][] = [
 /** Years between, from the mon's first year in the app: the level Kamiki states, "about 3,000". E. */
 const MON_LEVEL = { from: 1336, to: 1540, mon: 3000 };
 /**
- * The gold in that ryō: 4.5 monme, the Kyoto weight (4.4 in the later 16th century). No assay of the
- * medieval gold itself was found. To 1543 it is taken as river gold: the craft of parting silver from gold
- * is known in Japan only from the 1590s (Izawa and Nakanishi 2014), so gold passed as it was found, and
- * grains from Mutsu, the chief source, are 87.5–87.7% inside. From 1549 mined gold was spreading: the
- * Takeda's gold coins were 81–83%, and a ten-ryō piece of 1588 was about 80% by X-ray and 72.1% by
- * tradition. 95% as the upper limit to 1543 is an assumption.
+ * The gold in that ryō: 4.5 monme, the Kyoto weight (4.4 in the later 16th century). No price says how
+ * fine its gold was. To 1572 it is taken as gold not yet parted from its silver, a craft known in Japan
+ * only from the 1590s (Izawa and Nakanishi 2014). Two measures of that gold agree on 88%: fourteen of the
+ * gold pieces of Fukuji in Kai, buried between about 1425 and 1600, average 88.4% by density (86.1–94.0%),
+ * though made from mined ore; and river gold of eleven places in Mutsu averages 88.2% (83.2–90.5%). Both
+ * averages are derived. The lower limit is the Takeda's stamped coins, 81–83%. From 1588 rulers' stamped
+ * gold was less fine: a ten-ryō piece is 73.9% by assay, about 80% by X-ray and 72.1% by tradition. Which
+ * gold the prices of those years mean isn't known, so 82% is a middle, and the limits take in both.
  */
-const RIVER_GOLD = { fine: 0.876, low: 0.81, high: 0.95 };
-const MINED_GOLD = { fine: 0.82, low: 0.721, high: 0.877 };
+const UNPARTED_GOLD = { fine: 0.88, low: 0.81, high: 0.94 };
+const TOYOTOMI_GOLD = { fine: 0.82, low: 0.721, high: 0.94 };
 const KAMIKI = (page: number, quote: string | string[]) =>
 	read(
 		`Kamiki, T. (1985). Chūsei ni okeru kahei shiyō. Kokumin keizai zasshi, 152 (5), p. ${page}`,
@@ -8585,10 +8587,23 @@ const KYOME_CITE = read(
 	'https://kotobank.jp/word/%E4%BA%AC%E7%9B%AE-1301769',
 	['金の量目は鎌倉時代から1両＝4匁5分が行われ', '16世紀後期に畿内中心に1両＝4匁4分に改まった']
 );
+const FUKUJI_CITE = read(
+	'Kutsuna, T. (2014). In Fukuji iseki (Yamanashi Prefectural Museum report 8), Table 3, p. 58, and pp. 56 and 60',
+	'https://dl.ndl.go.jp/pid/10266664',
+	[
+		'蛭藻金は共に金90wt%以上の高品位の金であり、碁石金も86.1〜89.5wt%',
+		'15世紀第２四半期から江戸時代以前の16世紀代に限定される'
+	]
+);
 const RIVER_GOLD_CITE = read(
-	'Suzuki, S. (2010). Journal of the Geological Society of Japan, 116 (6), 341–346, on the gold of Wakuya, p. 345',
-	'https://www.jstage.jst.go.jp/article/geosoc/116/6/116_6_341/_article/-char/ja/',
-	'砂金粒の内部は，Au87.5～87.7％，Ag12.2～12.5％'
+	'Metoki, K., et al. (2013). Bulletin of the Iwate Prefectural Museum, 30, Table 1, p. 17, from Taguchi and Ozaki (1995)',
+	'https://www2.pref.iwate.jp/~hp0910/kenkyu/data/kenkyu30/no30p13.pdf',
+	'岩手・宮城両県から採集された砂金の調査結果'
+);
+const KOBATA_OBAN_CITE = read(
+	'Kobata, A. (1970). Chūsei kara kinsei e no kahei. Chūsei bungaku, 15, p. 6',
+	'https://doi.org/10.24604/chusei.15_1',
+	'鑑定品位は千分中に金七三九・四といわれ、天正十九、六月日の墨書があり'
 );
 const PARTING_CITE = read(
 	'Izawa, E., & Nakanishi, T. (2014). Gold refining by cementation with salt at Sado. ISIJ International, 54 (5), p. 1105',
@@ -8656,7 +8671,7 @@ const riverMonAnchors = (): AncientAnchor[] => {
 		const gold = (fine: number) => perOunce(monme * MONME * fine);
 		const level = tier === 'E' && from < 1544;
 		const dokushi = [1556, 1572, 1593, 1598].includes(from);
-		const fine = from < 1549 ? RIVER_GOLD : MINED_GOLD;
+		const fine = from < 1588 ? UNPARTED_GOLD : TOYOTOMI_GOLD;
 		return {
 			year: (from + to) / 2,
 			span: (to - from) / 2,
@@ -8682,13 +8697,13 @@ const riverMonAnchors = (): AncientAnchor[] => {
 							? ' Good and worn coins passed at different values, and the source doesn’t say which these were.'
 							: ''
 			} The ryō was then a weight, ${monme} monme (${(monme * MONME).toFixed(1)} g). Its fineness isn’t recorded: ${
-				from < 1549
-					? '87.6% is assumed, as in river gold from Mutsu, since parting silver from gold is known in Japan only from the 1590s.'
-					: '82% is assumed, between the Takeda’s gold coins (81–83%) and a ten-ryō piece of 1588 (72–80%).'
+				from < 1588
+					? '88% is taken, the average of fourteen gold pieces buried between about 1425 and 1600 (86–94%), and of river gold from eleven places in the north-east (83–91%).'
+					: '82% is assumed, between that of a ten-ryō piece of these years (74%) and of earlier gold (about 88%).'
 			} ${citeText(level ? KAMIKI_LEVEL : dokushi ? DOKUSHI_CITE : KAMIKI_TABLE)} ${citeText(KYOME_CITE)} ${
-				from < 1549
-					? `${citeText(RIVER_GOLD_CITE)} ${citeText(PARTING_CITE)}`
-					: `${citeText(KOSHU_GOLD_CITE)} ${citeText(OBAN_1588_CITE)}`
+				from < 1588
+					? `${citeText(FUKUJI_CITE)} ${citeText(RIVER_GOLD_CITE)}`
+					: `${citeText(KOBATA_OBAN_CITE)} ${citeText(FUKUJI_CITE)}`
 			}`
 		};
 	};
@@ -8696,7 +8711,9 @@ const riverMonAnchors = (): AncientAnchor[] => {
 		KAMIKI_TABLE,
 		KAMIKI_LEVEL,
 		KYOME_CITE,
+		FUKUJI_CITE,
 		RIVER_GOLD_CITE,
+		KOBATA_OBAN_CITE,
 		PARTING_CITE,
 		KOSHU_GOLD_CITE,
 		OBAN_1588_CITE

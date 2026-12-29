@@ -2841,7 +2841,7 @@ through gold and silver the ryō comes to 63 monme in 1700, against the official
 rin) is shown only. Since R-066 both units also convert in 1797–1820. Since
 2026-12-25 the mon converts at Edo's market rate, 1733 and 1736–1867 (Shimbo 1976; see m0-data-sources.md), in most years of 1605–1735, and by the price of gold in 1336–1590 (D and E). From
 1871 it is 10,000 to the yen as a unit of account, and the old coins are its units. Still open: the
-mon's empty years and its medieval gold's purity ([what was found, and what is assumed](investigations/R-038-japanese-ryo/2026-12-25-mon-before-1733.md)), and the text of Dajōkan proclamation 658 of 1871; the Osaka rice prices and the Kobe silver–gold and silver–copper rates (Kimura's source;
+mon's empty years, and how fine its gold was in 1588–98 ([what was found, and what is assumed](investigations/R-038-japanese-ryo/2026-12-25-mon-before-1733.md)), and the text of Dajōkan proclamation 658 of 1871; the Osaka rice prices and the Kobe silver–gold and silver–copper rates (Kimura's source;
 Kobe's permission, drafted in [OUTREACH.md](OUTREACH.md) item 5). Alternatives searched 2026-12-10
 ([note](investigations/R-038-japanese-ryo/2026-12-10-alternatives-to-kobe.md)): prices are open through Allen–Unger
 (R-067); no open source of either rate was found.

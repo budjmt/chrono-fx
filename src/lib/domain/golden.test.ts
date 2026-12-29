@@ -5544,8 +5544,8 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 			expect(run(1000, 'X-JPC', year, 'XAU', year, 'cti').ok, `${year}`).toBe(false);
 	});
 
-	it('values the mon before the koban by a weight of river gold (R-038)', () => {
-		// 4.5 monme (4.4 from 1550) of 3.75 g at 87.6%, 82% from 1549: Kamiki's Table 4 (D to 1543, then E), and his
+	it('values the mon before the koban by a weight of unparted gold (R-038)', () => {
+		// 4.5 monme (4.4 from 1550) of 3.75 g at 88%, 82% from 1588: Kamiki's Table 4 (D to 1543, then E), and his
 		// level of 3,000 in the years between (E).
 		for (const [year, mon, monme, tier] of [
 			[1336, 3000, 4.5, 'E'],
@@ -5561,7 +5561,7 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 			[1598, 10_000, 4.4, 'E']
 		] as const) {
 			const r = run(mon, 'X-JPC', year, 'XAU', year, 'cti');
-			near(amount(r) * OZ, monme * 3.75 * (year < 1549 ? 0.876 : 0.82), 1e-3);
+			near(amount(r) * OZ, monme * 3.75 * (year < 1588 ? 0.88 : 0.82), 1e-3);
 			expect(r).toMatchObject({ tier });
 		}
 		// Not carried across the fall of the 1540s, nor to the koban.
