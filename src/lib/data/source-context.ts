@@ -3173,11 +3173,11 @@ export const CONTEXT: Record<
 		context:
 			'What a US dollar earned Uruguay’s exporters on average in 1945–1959, when the state set several rates: a series by García Repetto, read off Zunino’s chart. The free market’s rate, up to two and a half times as high, was only for private services and transfers.'
 	},
-	'us-commerce-rupiah': {
+	'pitt-1981': {
 		group: 'fx',
 		tier: 'D',
 		context:
-			'What banks in Indonesia paid visitors for a US dollar in 1963–1964, and about what exporters made from one, as the US Department of Commerce reported. The official 45 rupiah no longer applied to trade. The parallel market’s rate was about seven times as high.'
+			'What a US dollar earned Indonesia’s rubber exporters on average in 1963–1966, when the official rate was mostly on paper: the surrender rate, certificates, premiums and dollars they could keep. The free market’s rate was three to five times as high.'
 	},
 	'un-syb-1955-fx': {
 		group: 'fx',

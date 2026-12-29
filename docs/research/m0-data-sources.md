@@ -4944,10 +4944,34 @@ The app had the official 45 to the dollar for 1963 and 198.75 for 1964, from Rei
 | 1964-04-17  | 250            | exports and imports, before the exporters' certificates                               | [Perpres 13/1964](https://peraturan.bpk.go.id/Read/73359/Perpres%20No.13%20Tahun%201964.pdf), articles 1 and 6; [Perpu 5/1964](https://peraturan.bpk.go.id/Read/43185/PERPRU%20No.%20005%20Tahun%201964.pdf), articles 1 and 5       |
 | 1964, April | 520            | visitors and diplomats; exporters in all (250, and a fifth of their dollars at 1,350) | [_International Commerce_](https://archive.org/details/sim_international-commerce_1964-05-25_70_21), 1964-05-25, p. 20                                                                                                               |
 
-- **Used:** the visitors' rate, which is also about what exporters made. By days, 1963 is (146 × 45 + 219 × 315) / 365 = 207, and 1964 is (107 × 315 + 259 × 520) / 366 = 460.1 (both derived). The start of 520 is taken as 17 April, the decrees' date; the magazine gives no day.
+- **Used at first, replaced the same day (next section):** the visitors' rate, which is also about what exporters made. By days, 1963 is (146 × 45 + 219 × 315) / 365 = 207, and 1964 is (107 × 315 + 259 × 520) / 366 = 460.1 (both derived). The start of 520 is taken as 17 April, the decrees' date; the magazine gives no day.
 - **Why not 250 for 1964:** the decree's own explanation says the 250 and the certificates belong together, and that 315 was already far too low for exporters.
 - **Checks:** the US Treasury reckoned at 315.0 on 30 June 1963, and went from 314.6 to 516.9 on 23 April 1964 ([amendment](https://www.govinfo.gov/content/pkg/GOVPUB-T63_100-3465e27acacbf9fdf8a34d53fa976aac/pdf/GOVPUB-T63_100-3465e27acacbf9fdf8a34d53fa976aac.pdf)). The IMF kept its own books at a provisional 315 on 30 April 1964 and 1965 (_Annual Reports_, pp. 152 and 146).
 - **Tier D for both,** as before: on the parallel market a dollar cost about 1,460 in 1963 and 3,000 in 1964 (Reinhart and Rogoff's monthly figures, averaged), seven times as much.
 - **Weak point:** before 27 May 1963 exporters also had certificates. The magazine says 350 with every incentive was "almost 40%" more than before (1963-09-23, p. 27), so about 250 (derived). The official 45 is kept for those months, as for 1959–62.
 - **Read how:** the magazine on page images; the decrees in the text layers of the government's and pasal.id's copies.
 - **Not read:** "Multiple Exchange Rates: The Indonesian Experience" (IMF _Staff Papers_, 1966), behind a human check; Perpres 6/1963, on imports, behind a sign-in.
+
+## Indonesia's rupiah in 1963–66 (2026-12-28, R-172)
+
+This replaces the figures of the section above and extends them to 1966. The app had Reinhart and Rogoff's official rates for 1965 (1,062.5 old rupiah) and 1966 (10 new), at which little was paid.
+
+The rates are column 1 of table 5.10 in Pitt, "Alternative trade strategies and employment in Indonesia" (1981), [p. 201](https://www.nber.org/system/files/chapters/c8734/c8734.pdf): the yearly average a dollar of rubber exports earned, "summing the values of all trade policy instruments", certificates, retained dollars, taxes and premiums included (p. 200).
+
+| Year | Before R-172 | First pass | Used now | Free market (Pitt, column 4) | Unit       |
+| ---- | ------------ | ---------- | -------- | ---------------------------- | ---------- |
+| 1963 | 45           | 207        | 320.55   | 1,456                        | old rupiah |
+| 1964 | 198.75       | 460.07     | 788.35   | 3,004                        | old rupiah |
+| 1965 | 1,062.5      | –          | 2,683    | 14,083                       | old rupiah |
+| 1966 | 10           | –          | 36       | 105.67                       | new rupiah |
+
+- **Why rubber:** Pitt calls its rate "an adequate proxy for an average EER, weighted by the value of exports" (p. 200). Rubber was about 57% of exports other than minerals in 1950–69.
+- **What was wrong with 460:** it took the 520 of April 1964 to hold to December. The certificates (SPP) went from 1,350 to 5,000 to the dollar by late November ([1965-01-18](https://archive.org/details/sim_international-commerce_1965-01-18_71_3), p. 34). With a fifth of the dollars in certificates that is 520 rising to 1,250, and about 758 for the year (derived, a straight line between the two dates).
+- **1965:** certificates sold privately at 6,750 at the end of April ([1965-07-05](https://archive.org/details/sim_international-commerce_1965-07-05_71_27), p. 25). [Perpres 20/1965](https://peraturan.bpk.go.id/Read/73335/Perpres%20No.20%20Tahun%201965.pdf) abolished them on 21 December and paid 9,750 on top of the 250: 10,000 old, or 10 new. It is now a dated event for `IDR`.
+- **1966:** the surrender rate stayed at 10. Exporters also got bonus certificates ([Perpres 4/1966](https://peraturan.bpk.go.id/Read/73302/Perpres%20No.%204%20Tahun%201966.pdf), in force 11 February), worth about 75 to the dollar on 9 June ([1966-07-18](https://archive.org/details/sim_international-commerce_1966-07-18_72_29), p. 34) and 120 to 130 in October ([1966-11-07](https://archive.org/details/sim_international-commerce_1966-11-07_72_45), p. 25).
+- **Weak point, 1965:** the certificates alone give about 1,600 for the year (derived), not 2,683. Pitt also counts the dollars exporters could keep, which may explain it; his 1977 thesis, with the working, was not read.
+- **Tier D for all,** as the free market's rate was three to five times as high.
+- **Other rates for 1966, not used:** the US Treasury reckoned at 35.80 on 31 March, 95 on 30 June and 122 on 30 September and 31 December ([reports](https://www.govinfo.gov/content/pkg/GOVPUB-T63_100-b8e9fea1b3806032f899251fd40bb96f/pdf/GOVPUB-T63_100-b8e9fea1b3806032f899251fd40bb96f.pdf)). They are rates for its own accounts, near the free market's.
+- **Neighbouring years:** 1962 is still the official 45 (Pitt: 136.50), so the step from 1962 to 1963 is partly a change of measure. 1967 is the World Bank's 149.58 (Pitt: 103.38).
+- **Read how:** Pitt's table and the decrees on screen in a browser, at zoom; the magazine and the Treasury's reports on page images. Pitt's price-adjusted index (column 3) agrees with columns 1 and 2 to within 1% for 1963–67.
+- **Not used:** Grenville's thesis (Australian National University, 1976) gives free-market averages for these years. Woo and Nasution's table 2.1a prints 235 for 1965–67, from the IMF, without allowing for the new rupiah.

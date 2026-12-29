@@ -10063,19 +10063,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/united-nations-statistical-yearbook_1955'
 		}
 	},
-	'us-commerce-rupiah': {
-		id: 'us-commerce-rupiah',
-		name: 'US Department of Commerce, International Commerce (1963–1964), on Indonesia’s exchange rates',
-		url: 'https://archive.org/details/sim_international-commerce_1964-05-25_70_21',
-		license: 'US government work, public domain',
+	'pitt-1981': {
+		id: 'pitt-1981',
+		name: 'Pitt, Alternative trade strategies and employment in Indonesia (1981), table 5.10',
+		url: 'https://www.nber.org/books-and-chapters/trade-and-employment-developing-countries-volume-1-individual-studies/alternative-trade-strategies-and-employment-indonesia',
+		license:
+			'In copyright (National Bureau of Economic Research), open to read; figures cited as facts, with short quotes',
 		ref: {
-			type: 'article',
-			author: 'US Department of Commerce',
-			date: '1964-05-25',
-			title: 'Indonesia revises trade, exchange rules, reimposes price controls',
-			detail: 'p. 20; and 24 June 1963, p. 22',
-			container: 'International Commerce',
-			url: 'https://archive.org/details/sim_international-commerce_1964-05-25_70_21'
+			type: 'chapter',
+			author: 'Pitt, M. M.',
+			date: '1981',
+			title: 'Alternative trade strategies and employment in Indonesia',
+			detail: 'Table 5.10, p. 201, column 1',
+			container: 'Trade and Employment in Developing Countries, Volume 1: Individual Studies',
+			publisher: 'University of Chicago Press',
+			url: 'https://www.nber.org/system/files/chapters/c8734/c8734.pdf'
 		}
 	},
 	'pl-official-fx': {

@@ -1728,13 +1728,17 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(tierAt(history.fx.CRC!, 1946)).toBe('C');
 	});
 
-	it('has the rupiah of 1963–64 at the rates that applied, not the official 45 (R-172)', () => {
-		const perDollar = (year: number) => amount(run(1, 'USD', year, 'X-IDP', year));
-		near(perDollar(1962), 45, 1e-5);
-		// 45 for 146 days and 315 for 219; then 315 for 107 and 520 for 259.
-		near(perDollar(1963), 207, 1e-5);
-		near(perDollar(1964), 460.07, 1e-4);
-		for (const year of [1963, 1964]) expect(tierAt(history.fx['X-IDP']!, year)).toBe('D');
+	it('has the rupiah of 1963–66 at what exporters earned, not the official rate (R-172)', () => {
+		const perDollar = (id: string, year: number) => amount(run(1, 'USD', year, id, year));
+		near(perDollar('X-IDP', 1962), 45, 1e-5);
+		// Pitt, table 5.10: old rupiah to 1965, then new.
+		near(perDollar('X-IDP', 1963), 320.55, 1e-5);
+		near(perDollar('X-IDP', 1964), 788.35, 1e-5);
+		near(perDollar('X-IDP', 1965), 2683, 1e-5);
+		near(perDollar('IDR', 1965), 2.683, 1e-5);
+		near(perDollar('IDR', 1966), 36, 1e-5);
+		for (const year of [1963, 1964, 1965]) expect(tierAt(history.fx['X-IDP']!, year)).toBe('D');
+		expect(tierAt(history.fx.IDR!, 1966)).toBe('D');
 	});
 
 	it('fills 1942–66 from Reinhart and Rogoff, where no other source has a rate', () => {

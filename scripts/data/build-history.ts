@@ -335,7 +335,7 @@ const SHORT: Record<string, string> = {
 	'us-senate-haiti-1922': 'the US Senate’s inquiry',
 	'un-syb-1955-fx': 'the UN Statistical Yearbook 1955',
 	'zunino-2009': 'Zunino (2009)',
-	'us-commerce-rupiah': 'the US Department of Commerce',
+	'pitt-1981': 'Pitt (1981)',
 	'dgbas-cpi': 'Taiwan’s statistics office',
 	'istat-foi': 'Istat',
 	'abs-retail-prices': 'the Australian Bureau of Statistics',

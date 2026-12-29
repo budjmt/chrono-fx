@@ -20,8 +20,9 @@
  *
  * Ceylon 1948: the UN's table of exchange rates, from data the IMF supplied.
  *
- * Indonesia 1963–64 (R-172, 2026-12-28): what a visitor's dollar bought, and an exporter's brought in all, by
- * days, instead of the official 45 that Reinhart and Rogoff keep to March 1964 and the 250 they have after it.
+ * Indonesia 1963–66 (R-172, 2026-12-28): what a dollar of rubber exports earned, certificates and premiums
+ * included, by Pitt's yearly averages. Reinhart and Rogoff have the official rates, at which little was paid: 45,
+ * 250 from April 1964, and 10 new rupiah from December 1965.
  */
 import { book, citeText, read, type Citation } from '../cite.js';
 import type { CurrencyId, Tier } from '../../../src/lib/domain/types.js';
@@ -82,14 +83,80 @@ export const RUPIAH_COMMERCE_1964 = commerce('25 May 1964', 20, '1964-05-25_70_2
 	'receive rupiah for the f.o.b. value of his exports at the rate of 520 rupiah per U.S. dollar',
 	'A new hard currency buying rate of 520 rupiah per U.S. dollar also was established for short-stay visa holders, tourists, and diplomats. This compares to the former rate of 315 rupiah per U.S. dollar'
 ]);
+/** 75 on 9 June 1966, in the issue of 18 July; between 120 and 130 in October. */
+const RUPIAH_COMMERCE_1966 = commerce('7 November 1966', 25, '1966-11-07_72_45', [
+	'The free market rate for export bonuses has been fluctuating between Rp. 120 and Rp. 130 per U.S. dollar'
+]);
+const RUPIAH_CERTIFICATES_1964 = commerce(
+	'18 January 1965',
+	34,
+	'1965-01-18_71_3',
+	'SPP’s could be purchased through private channels in late November at Rp. 5,000 per U.S. dollar'
+);
+const RUPIAH_CERTIFICATES_1965 = commerce(
+	'5 July 1965',
+	25,
+	'1965-07-05_71_27',
+	'At the end of April, private sales of SPP’s were being made at 27 times the transaction rate of Rp. 250 per U.S. dollar, or Rp. 6,750 per U.S. dollar'
+);
+const RUPIAH_BONUS_1966 = commerce(
+	'18 July 1966',
+	34,
+	'1966-07-18_72_29',
+	'The value of export bonuses was estimated at Rp. 75 per U.S. dollar on June 9'
+);
 const RUPIAH_TREASURY = read(
 	'US Treasury, Treasury Reporting Rates of Exchange as of March 31, 1964, Amendment no. 1',
 	'https://www.govinfo.gov/content/pkg/GOVPUB-T63_100-3465e27acacbf9fdf8a34d53fa976aac/pdf/GOVPUB-T63_100-3465e27acacbf9fdf8a34d53fa976aac.pdf',
 	'Effective April 23, 1964 the Rate of Exchange for Indonesia was changed from 314.6 to 516.9'
 );
-/** Days at 45, then 315 from 27 May 1963; days at 315, then 520 from 17 April 1964. */
-const RUPIAH_1963 = (146 * 45 + 219 * 315) / 365;
-const RUPIAH_1964 = (107 * 315 + 259 * 520) / 366;
+/** Read on the page images of the NBER's copy: table 5.10, p. 201; its notes and the choice of rubber, pp. 199–200. */
+const PITT_URL = 'https://www.nber.org/system/files/chapters/c8734/c8734.pdf';
+const PITT = read(
+	'Pitt, M. M. (1981). Alternative trade strategies and employment in Indonesia. In Trade and Employment in Developing Countries, vol. 1. University of Chicago Press, table 5.10, p. 201',
+	PITT_URL,
+	'Exchange Rates, Variously Defined and Adjusted, Annual Averages, 1950–72'
+);
+const PITT_RUBBER = read(
+	'Pitt (1981), pp. 199–200',
+	PITT_URL,
+	'the rubber exchange rate is an adequate proxy for an average EER, weighted by the value of exports'
+);
+export const RUPIAH_DECREE_1965 = read(
+	'Indonesia, Peraturan Presiden no. 20 of 1965, articles 1, 3 and 6',
+	'https://peraturan.bpk.go.id/Read/73335/Perpres%20No.20%20Tahun%201965.pdf',
+	[
+		'disamping Nilai Traksaksi Rupiah yang berjumlah US $ 1,- = Rp. 250,-',
+		'ditetapkan sebesar Rp. 9.750,- (sembilan ribu tujuh ratus lima puluh rupiah) untuk tiap US $ 1,- hasil f.o.b. netto dari ekspor'
+	]
+);
+/** Rupiah per dollar of rubber exports, and on the free market: columns 1 and 4. Old rupiah to 1965, then new. */
+const RUBBER: Record<number, [exports: number, free: number]> = {
+	1963: [320.55, 1456],
+	1964: [788.35, 3004],
+	1965: [2683, 14_083],
+	1966: [36, 105.67]
+};
+const rupiah = (
+	id: CurrencyId,
+	year: number,
+	how: string,
+	cites: Citation[],
+	per = 1
+): MidcenturyRate => {
+	const [value, free] = RUBBER[year]!;
+	const market = free / per;
+	return {
+		id,
+		year,
+		value: value / per,
+		source: 'pitt-1981',
+		tier: 'D',
+		note: `What a dollar of rubber exports earned, averaged over the year, with certificates and premiums; rubber stands for exports as a whole. ${how} On the free market a dollar cost about ${market >= 1000 ? Math.round(market).toLocaleString('en-GB') : Number(market.toPrecision(3))}. ${[PITT, ...cites].map(citeText).join(' ')}`
+	};
+};
+const CERTIFICATES_1965 =
+	'Until 20 December exporters got 250 old rupiah and certificates, which sold for 27 times that in April. From 21 December they got 10,000 old rupiah, or 10 new.';
 
 const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 const times = (n: number, v: number): number[] => Array<number>(n).fill(v);
@@ -121,7 +188,7 @@ export interface MidcenturyRate {
 	id: CurrencyId;
 	year: number;
 	value: number;
-	source: 'lin-2013' | 'imf-fx' | 'un-syb-1955-fx' | 'us-commerce-rupiah';
+	source: 'lin-2013' | 'imf-fx' | 'un-syb-1955-fx' | 'pitt-1981';
 	tier: Tier;
 	note: string;
 }
@@ -174,22 +241,26 @@ export const MIDCENTURY_FX: MidcenturyRate[] = [
 		tier: 'B',
 		note: `The UN’s average for the year, 30.22 US cents a rupee. ${citeText(UN_CEYLON)}`
 	},
-	{
-		id: 'X-IDP',
-		year: 1963,
-		value: RUPIAH_1963,
-		source: 'us-commerce-rupiah',
-		tier: 'D',
-		note: `The average by days (derived): the official 45 to 26 May, then 315, as exporters and visitors were paid 270 rupiah on top of it for each dollar. The official rate stayed on paper. On the parallel market a dollar cost about 1,460. ${citeText(RUPIAH_DECREE_1963)}`
-	},
-	{
-		id: 'X-IDP',
-		year: 1964,
-		value: RUPIAH_1964,
-		source: 'us-commerce-rupiah',
-		tier: 'D',
-		note: `The average by days (derived): 315 to 16 April, then 520. That is what visitors and diplomats were paid for a dollar, and about what exporters made: 250, and certificates for a fifth of their dollars that sold at 1,350 at first. Importers of the most needed goods paid 250. On the parallel market a dollar cost about 3,000. ${citeText(RUPIAH_DECREE_1964)}`
-	}
+	rupiah(
+		'X-IDP',
+		1963,
+		'The official 45 stayed on paper after 26 May, when exporters began to get 315 and could keep some of their dollars.',
+		[RUPIAH_DECREE_1963]
+	),
+	rupiah(
+		'X-IDP',
+		1964,
+		'From 17 April exporters got 250, and certificates for a fifth of their dollars, whose price went from 1,350 to 5,000 by late November.',
+		[RUPIAH_DECREE_1964]
+	),
+	rupiah('X-IDP', 1965, CERTIFICATES_1965, [RUPIAH_DECREE_1965]),
+	rupiah('IDR', 1965, CERTIFICATES_1965, [RUPIAH_DECREE_1965], 1000),
+	rupiah(
+		'IDR',
+		1966,
+		'The official rate was 10, but exporters also got certificates for part of their dollars, worth 75 to 130 to the dollar from June to October.',
+		[RUPIAH_COMMERCE_1966]
+	)
 ];
 
 export const MIDCENTURY_FX_CITES: { label: string; cite: Citation }[] = [
@@ -199,6 +270,13 @@ export const MIDCENTURY_FX_CITES: { label: string; cite: Citation }[] = [
 	{ label: 'TWD 1957–58, the government’s rate', cite: IMF_1958 },
 	{ label: 'TWD 1959–60, the government’s rate', cite: IMF_1960 },
 	{ label: 'LKR 1948 (UN)', cite: UN_CEYLON },
+	{ label: 'X-IDP, IDR 1963–66, rubber exports', cite: PITT },
+	{ label: 'X-IDP, IDR 1963–66, rubber for all exports', cite: PITT_RUBBER },
+	{ label: 'X-IDP 1964, certificates in November', cite: RUPIAH_CERTIFICATES_1964 },
+	{ label: 'X-IDP 1965, certificates in April', cite: RUPIAH_CERTIFICATES_1965 },
+	{ label: 'IDR 1965, the decree', cite: RUPIAH_DECREE_1965 },
+	{ label: 'IDR 1966, export bonuses in June', cite: RUPIAH_BONUS_1966 },
+	{ label: 'IDR 1966, export bonuses in October', cite: RUPIAH_COMMERCE_1966 },
 	{ label: 'X-IDP 1963, the decree', cite: RUPIAH_DECREE_1963 },
 	{ label: 'X-IDP 1963, 315 to the dollar', cite: RUPIAH_COMMERCE_1963 },
 	{ label: 'X-IDP 1964, the decree', cite: RUPIAH_DECREE_1964 },

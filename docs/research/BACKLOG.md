@@ -7890,7 +7890,9 @@ P3 · Suited to: Codex or Claude Code · Origin: R-171 (2026-12-25)
   That supports 207 for 1963, and gives about 458 for 1964 if the change came on 17 April, a date only liganda has (derived: (107 × 315 + 259 × 516.9) / 366).
 - **Done 2026-12-28 by Claude Code:** 207 for 1963 and 460 for 1964, both still D ([data pass](m0-data-sources.md#indonesias-rupiah-in-196364-2026-12-28-r-172)). The decrees and the US Commerce Department give the rates by date and by transaction, and the IMF kept its own books at 315.
   The rates came from Indonesia's decrees, not from Bank Indonesia.
-- **Left open:** the app's 1965 (1,062.5) is still Reinhart and Rogoff's: 250 to November, then December at the new rupiah's rate. The certificates' prices in 1965 would be needed to do better.
+- **Extended to 1965–66 and corrected the same day, at the user's request:** 320.55, 788.35 and 2,683 old rupiah for 1963–65, and 36 new for 1966, all D ([data pass](m0-data-sources.md#indonesias-rupiah-in-196366-2026-12-28-r-172)). They are Pitt's yearly averages of what rubber exports earned.
+  The 460 for 1964 was too low: it took 520 to hold all year, but the certificates' price had nearly quadrupled by late November.
+- **Left open:** 1962 is still the official 45, where Pitt has 136.50, and 1967 is the World Bank's 149.58, where Pitt has 103.38.
 - **Acceptance:** S1–S4; the rates of 1963–64 by date from the IMF or Bank Indonesia, which transactions each applied to, and a yearly figure proposed for both years.
 
 <a id="r-173"></a>

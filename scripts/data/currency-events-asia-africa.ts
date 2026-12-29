@@ -12,7 +12,8 @@ import {
 	RUPIAH_COMMERCE_1963,
 	RUPIAH_COMMERCE_1964,
 	RUPIAH_DECREE_1963,
-	RUPIAH_DECREE_1964
+	RUPIAH_DECREE_1964,
+	RUPIAH_DECREE_1965
 } from './sources/midcentury-fx.js';
 import type { OfficialEvent } from './currency-events-official.js';
 
@@ -1697,6 +1698,15 @@ const ASIA: OfficialEvent[] = [
 		'Visitors now got 520 for a US dollar, up from 315. Trade was at 250, but exporters could sell certificates for a fifth of their dollars, which made about 520 too.',
 		RUPIAH_COMMERCE_1964,
 		RUPIAH_DECREE_1964
+	),
+	on(
+		'IDR',
+		'1965-12-21',
+		'devaluation',
+		'A',
+		[10, 'USD'],
+		'Exporters now got 10 new rupiah (10,000 old) for a US dollar, instead of 250 old and certificates.',
+		RUPIAH_DECREE_1965
 	),
 	on(
 		'X-PHF',
