@@ -1768,17 +1768,6 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		])
 	],
 	[
-		'X-XSB',
-		read(LISTED.XSBt.citation, LISTED.XSBt.url, [
-			'давати государю со всякого чёрного человека по соболю, да дороге государеву по белке с человека, а чёрных у собя людей сказали 30 тысящь семьсот'
-		]),
-		read(
-			LISTED.XSB.citation,
-			LISTED.XSB.url,
-			'При сборе ясаков слово соболь, как в рыбной торговле слово рыба, имело вообще значение меха, так что, например, три бобра зачислены были за восемь соболей; шкуры других зверей измерялись также единицею названия соболь'
-		)
-	],
-	[
 		'X-XDF',
 		read(LISTED.XDF.citation, LISTED.XDF.url, [
 			'Le toukkiyéh est une pièce d’étoffe de coton, longue de dix pyks',
@@ -1931,10 +1920,7 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 /** The languages of the passages above that aren't English, Wikipedia's aside. */
 export const OLDER_LANGUAGES: Record<string, string> = {
 	'X-CNO': 'zh',
-	'X-XSB': 'ru',
 	'X-XKS': 'ru',
-	'X-XOV': 'ru',
-	'X-XHO': 'ru',
 	'X-XYP': 'zh',
 	'X-XDF': 'fr',
 	'X-XCO': 'es'

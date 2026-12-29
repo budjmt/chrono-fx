@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Catalog, Details } from '../../src/lib/domain/types.js';
 import { book, quotes } from './cite.js';
+import { GOODS_HISTORIES } from './sources/goods-histories.js';
 import {
 	excerptText,
 	HISTORIES,
@@ -56,6 +57,17 @@ describe('histories', () => {
 			const text = quotations(h[0]!).flatMap((q) => q.paragraphs);
 			expect(text.join('').length, id).toBeGreaterThan(400);
 		}
+	});
+	// docs/research/sourcing-guide.md: a goods page has no article, so its passages are the whole story.
+	it('tell enough of each good that was money', () => {
+		const thin = Object.keys(GOODS_HISTORIES).filter((id) => {
+			const parts = quotations(HISTORIES.find((h) => h.id === id)!)
+				.flatMap((q) => q.paragraphs)
+				.flatMap((p) => p.split(/\s*\[…\]\s*/).filter(Boolean));
+			const length = parts.join('').length;
+			return length < 400 || length / parts.length < 90;
+		});
+		expect(thin).toEqual([]);
 	});
 	it('have one entry per currency', () => {
 		const ids = HISTORIES.map((h) => h.id);

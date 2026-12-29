@@ -200,6 +200,12 @@ cite: wiki('Kyrgyz som', 'replacing the Russian ruble … at a rate of 1 som = R
 - **Don't quote a claim that something is obvious.** "Obviously", "of course", "as is well known" and the like tell the
   reader to take a statement on trust. Leave the words out, or quote the evidence instead, unless the passage itself
   gives the reason. A test in `histories.test.ts` looks for them in quoted histories.
+- **Quoted histories tell a story; length alone doesn't show it.** The passage that proves a rate is seldom enough. The
+  passages of a page should say why the thing was money, what it bought or who was paid in it (a named person, place or
+  scene if a source has one), and when it stopped, in order of time. Count the characters in each piece as well as in
+  all: seven clipped phrases can pass a length test. A currency without a Wikipedia article needs more, as the
+  passages are all its text. `histories.test.ts` holds the goods in `goods-histories.ts` to 400 characters and an average
+  piece of 90, which is a floor and not the aim.
 - **Check the quote says what you claim.** A sentence giving the wrong year (the Rhodesia and
   Nyasaland federation "in 1956") is not a source for the right one. Leave the entry out instead.
 - **Public-domain books** go in `DOCS` in [cite.ts](../../scripts/data/cite.ts), such as the CIA World

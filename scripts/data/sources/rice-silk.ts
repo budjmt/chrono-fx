@@ -64,7 +64,7 @@ export const TAN = (page: string, quote: string | string[]) =>
 		quote
 	);
 /** On silk paid for the Uighurs' horses, with its poems and letters in translation. */
-export const TAN_HORSES = (page: number, quote: string | string[]) =>
+export const TAN_HORSES = (page: number | string, quote: string | string[]) =>
 	read(
 		`Tan Mei Ah (2013). Exonerating the Horse Trade for the Shortage of Silk: Yuan Zhen’s “Yin Mountain Route”. Journal of Chinese Studies 57, p. ${page}`,
 		'https://www.cuhk.edu.hk/ics/journal/articles/v57p049.pdf',

@@ -105,7 +105,7 @@ export const AMERICAN_GOODS: Currency[] = [
 ];
 
 // ── Aztec cloaks ──────────────────────────────────────────────────────────────
-const ROJAS = (page: number, quote: string | string[]) =>
+export const ROJAS = (page: number | string, quote: string | string[]) =>
 	read(
 		`Rojas, J. L. de (1987). La moneda indígena en México. Revista Española de Antropología Americana XVII, p. ${page}`,
 		'https://revistas.ucm.es/index.php/REAA/article/download/REAA8787110075A/24801/0',
@@ -182,7 +182,7 @@ const BAKEWELL = read(
 	'https://estadisticas.bcrp.gob.pe/estadisticas/series/documentos/Anexo-CHE-Tomo-II-630.pdf',
 	['Coca (cesto)', '272 maravedís']
 );
-const ACOSTA = read(
+export const ACOSTA = read(
 	'Acosta, J. de (1590), quoted in Medina, J. T. (1912). Las monedas usadas por los indios de América. Buenos Aires: Coni, p. 11',
 	'https://archive.org/details/monedasusadaspor00medi',
 	'En el Perú sirve de lo mismo la coca'
@@ -195,7 +195,6 @@ const coca = (years: [Year, Year], pesos: number, sales: number): Point => ({
 	how: `A basket of coca at Potosí was ${pesos.toFixed(2)} pesos of 8 reales, the average of ${sales} sale${sales === 1 ? '' : 's'} before notaries. It is the price of coca as goods, at a town where it also served as money.`,
 	cites: [BAKEWELL, ACOSTA]
 });
-export const COCA_MONEY = ACOSTA;
 export const COCA: Point[] = [
 	coca([1587, 1587], 11.43, 4),
 	coca([1589, 1589], 10.86, 32),
@@ -250,7 +249,7 @@ export const PESO_HUECO: Point[] = [
 ];
 
 // ── Chiloé's boards ───────────────────────────────────────────────────────────
-const URBINA = (page: number, quote: string | string[]) =>
+export const URBINA = (page: number | string, quote: string | string[]) =>
 	read(
 		`Urbina, M. X. (2011). Análisis histórico-cultural del alerce en la Patagonia septentrional occidental, Chiloé, siglos XVI al XIX. Magallania 39 (2), p. ${page}`,
 		'https://www.redalyc.org/pdf/506/50621641005.pdf',
@@ -325,7 +324,7 @@ const VANEGAS = (page: number, quote: string | string[]) =>
 		'https://www.redalyc.org/pdf/3803/380370401002.pdf',
 		quote
 	);
-const VANEGAS_THESIS = (page: number, quote: string | string[]) =>
+export const VANEGAS_THESIS = (page: number, quote: string | string[]) =>
 	read(
 		`Vanegas Durán, C. M. (2016). Doctoral thesis, UNAM, p. ${page}`,
 		'https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000745627/3/0745627.pdf',
@@ -449,10 +448,6 @@ const HARLOW = (page: number, quote: string) =>
 		'https://archive.org/details/historyofbarbado0000unse',
 		quote
 	);
-export const SUGAR_EXCERPTS = [
-	SUGAR_MONEY,
-	CHALMERS(61, 'sugar supplanted tobacco as the general staple')
-];
 export const BARBADOS_SUGAR: Point[] = [
 	{
 		years: [1652, 1652],

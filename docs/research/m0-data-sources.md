@@ -5551,3 +5551,22 @@ Juyi's charcoal-seller paid in silk (Waley 1918, public domain), and silk giving
 - **Not used as rates:** the horse for two bolts (before 673), the 40 or 50 bolts of the horse trade, which was a treaty
   as much as a sale (Tan 2013, pp. 64–69), and Peng's _dou_ of rice for a bolt in the famine of about 627.
 - **Not found:** a picture of a bolt marked as tax. Wikimedia Commons' search was too busy to answer.
+
+## Goods that were money (R-128, 2026-12-29)
+
+The user called the silk page weak and asked about rice and the other goods. The earlier audit had missed them:
+
+- **It counted characters, with a bar of 400.** Silk had 483, in seven clipped pieces averaging 69.
+- **It held a page without an article to the same bar as one with.** Goods have no Wikipedia article of their own.
+- **The later review of order and relevance judged what was there,** not what was missing.
+- **The American goods were added after it,** each with the one clause that proves its rate.
+
+The passages of 21 goods are now in `scripts/data/sources/goods-histories.ts`, rewritten in order of time, and the
+guinée's in `histories.ts` are fuller. The rule is in the sourcing guide and a test keeps the floor. New sources, all
+public domain or short quotes: Plutarch's _Poplicola_ (Project Gutenberg 674), Joyce 1913 p. 277, Acosta in Grimston's
+translation of 1604 (Hakluyt Society, 1880), the Commissioners of the Indian Trade's table of rates (1718), and Felt
+1839 pp. 16, 21, 41 and 243; Hildreth 1848 p. 138 (a certificate for "seven bucks and one doe"). None of it changes a rate.
+
+- **Slips put right:** Chaunu's web edition has “camicería”, “pulperfas” and “cou” for “carnicería”, “pulperías” and
+  “con”; Medina's scan has “(pie” for “que”. Rojas was read on the page images.
+- **Not found:** more on Costa Rica's cacao peso (`X-CRM`) than its two documents.

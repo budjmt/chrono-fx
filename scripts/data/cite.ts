@@ -1523,6 +1523,13 @@ export const DOCS: Record<
 		text: 'https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0007/tlg007/tlg0007.tlg007.perseus-eng2.xml',
 		html: true
 	},
+	// R-128: cattle and sheep as the early Romans' money. Public domain; Project Gutenberg #674.
+	'plutarch-publicola': {
+		citation:
+			'Plutarch, Poplicola 11, in Plutarch’s Lives, translated by J. Dryden and others, revised by A. H. Clough (1859)',
+		url: 'https://www.gutenberg.org/ebooks/674',
+		text: 'https://www.gutenberg.org/cache/epub/674/pg674.txt'
+	},
 	'plutarch-solon-grc': {
 		citation:
 			'Plutarch, Solon 23.3, Greek text, ed. B. Perrin (1914), Perseus Digital Library (CC BY-SA)',
@@ -2532,7 +2539,7 @@ export const DOCS: Record<
 	},
 	'joyce-1913-2-cattle': {
 		citation:
-			'Joyce, P. W. (1913). A Social History of Ancient Ireland, 2nd ed., vol. 2. Dublin: Gill, pp. 385–386',
+			'Joyce, P. W. (1913). A Social History of Ancient Ireland, 2nd ed., vol. 2. Dublin: Gill, pp. 277 and 385–386',
 		url: 'https://archive.org/details/socialhistory2nd02joycuoft',
 		text: 'https://archive.org/download/socialhistory2nd02joycuoft/socialhistory2nd02joycuoft_djvu.txt'
 	},
@@ -2560,6 +2567,12 @@ export const DOCS: Record<
 	'felt-1839': {
 		citation:
 			'Felt, J. B. (1839). An Historical Account of Massachusetts Currency. Boston: Perkins & Marvin, pp. 196 and 211',
+		url: 'https://archive.org/details/historicalaccoun00feltuoft',
+		text: 'https://archive.org/download/historicalaccoun00feltuoft/historicalaccoun00feltuoft_djvu.txt'
+	},
+	'felt-1839-corn': {
+		citation:
+			'Felt, J. B. (1839). An Historical Account of Massachusetts Currency. Boston: Perkins & Marvin, pp. 16, 21, 41 and 243',
 		url: 'https://archive.org/details/historicalaccoun00feltuoft',
 		text: 'https://archive.org/download/historicalaccoun00feltuoft/historicalaccoun00feltuoft_djvu.txt'
 	},
@@ -2647,7 +2660,7 @@ export const DOCS: Record<
 	},
 	'gibb-1929': {
 		citation:
-			'Ibn Battuta, Travels in Asia and Africa, 1325–1354, trans. H. A. R. Gibb (London: Routledge, 1929), pp. 243, 333 and note 14',
+			'Ibn Battuta, Travels in Asia and Africa, 1325–1354, trans. H. A. R. Gibb (London: Routledge, 1929), pp. 150, 240, 243–244, 333 and note 14',
 		url: 'https://archive.org/details/dli.ernet.16353',
 		text: 'https://archive.org/download/dli.ernet.16353/16353-Ibn%20Battuta%20Travels%20In%20Asia%20And%20Africa_djvu.txt'
 	},

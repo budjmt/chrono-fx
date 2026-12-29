@@ -18,32 +18,10 @@ import { CHITA_APRIL, CHITA_BARRED, CHITA_LAW, FER_END, FER_EXCHANGE } from './f
 import { BROCK, HARIGAMI } from './crop-units.js';
 import { WORLD_TODAY } from './missing-currencies.js';
 import { MASAKI, PALLAVER_2015, PASQUIER } from './africa-money.js';
-import {
-	AXES,
-	BEAD_MONEY,
-	BOARD_MONEY,
-	CLOAK_MONEY,
-	CLOTH_MONEY,
-	COCA_MONEY,
-	SAGUIER,
-	SUGAR_EXCERPTS
-} from './american-goods.js';
-import {
-	BUCK_MONEY,
-	CACAO_MONEY,
-	CHALK_MONEY,
-	CORN_MONEY,
-	DENTALIUM_MONEY,
-	FRANKLIN_MONEY,
-	MARANHAO_MONEY,
-	PEARL_MONEY,
-	PELTRY_MONEY,
-	SUGAR_AS_MONEY,
-	CHUMASH_MONEY,
-	SKIN_MONEY
-} from './american-goods-more.js';
+import { AXES, BEAD_MONEY, SAGUIER } from './american-goods.js';
+import { DENTALIUM_MONEY, FRANKLIN_MONEY, CHUMASH_MONEY } from './american-goods-more.js';
 import { HANSEN_WANG, TAN_HORSES } from './rice-silk.js';
-import { LIVESTOCK_HISTORIES } from './livestock.js';
+import { GOODS_HISTORIES } from './goods-histories.js';
 import { OLDER_HISTORIES, OLDER_LANGUAGES } from './older-money.js';
 import type { CurrencyHistory, CurrencyId } from '../../../src/lib/domain/types.js';
 import {
@@ -2455,30 +2433,6 @@ export const HISTORIES: History[] = [
 		]
 	},
 	{
-		id: 'X-XRI',
-		excerpts: [
-			en(
-				wiki('Koku', [
-					'The amount of rice production measured in koku was the metric by which the magnitude of a feudal domain (han) was evaluated.',
-					'As a rule of thumb, one koku was considered a sufficient quantity of rice to feed one person for one year.'
-				])
-			),
-			en(
-				read(
-					'A history of money in Japan (course reader, University of Delaware)',
-					'https://www1.udel.edu/History-old/figal/Hist138/Text/er/rjh4.pdf',
-					'rice and silk continued to be used as the measure of the price of land'
-				)
-			),
-			en(
-				wiki(
-					'Goryeo coinage',
-					'Following the prohibition, rice and cloth were the medium of exchange.'
-				)
-			)
-		]
-	},
-	{
 		id: 'X-XSK',
 		// In order of time: the edict of 221, silk in daily dealings, the Tang's three
 		// moneys, a soldier's accounts, the horse trade, the poem, and Japan.
@@ -2565,88 +2519,28 @@ export const HISTORIES: History[] = [
 		]
 	},
 	{
-		id: 'X-MXQ',
-		excerpts: [es(CLOAK_MONEY[0]!), en(CLOAK_MONEY[1]!)]
-	},
-	{
 		id: 'X-MXH',
 		excerpts: [en(AXES[0]!.cites[0]!)]
-	},
-	{
-		id: 'X-BOC',
-		excerpts: [es(COCA_MONEY)]
 	},
 	{
 		id: 'X-PYH',
 		excerpts: [es(SAGUIER(3, 'equivalentes a seis reales de plata'))]
 	},
 	{
-		id: 'X-CLT',
-		excerpts: [es(BOARD_MONEY)]
-	},
-	{
-		id: 'X-COT',
-		excerpts: [es(CLOTH_MONEY)]
-	},
-	{
-		id: 'X-BBS',
-		excerpts: [en(SUGAR_EXCERPTS[0]!)]
-	},
-	{
-		id: 'X-AGS',
-		excerpts: [en(SUGAR_EXCERPTS[1]!)]
-	},
-	{
 		id: 'X-USB',
 		excerpts: [en(BEAD_MONEY)]
-	},
-	{
-		id: 'X-MAI',
-		excerpts: [en(CORN_MONEY)]
-	},
-	{
-		id: 'X-USK',
-		excerpts: [en(BUCK_MONEY)]
-	},
-	{
-		id: 'X-USL',
-		excerpts: [en(PELTRY_MONEY)]
 	},
 	{
 		id: 'X-USY',
 		excerpts: [en(DENTALIUM_MONEY)]
 	},
 	{
-		id: 'X-VER',
-		excerpts: [es(PEARL_MONEY)]
-	},
-	{
-		id: 'X-BRA',
-		excerpts: [en(SUGAR_AS_MONEY)]
-	},
-	{
-		id: 'X-BRP',
-		excerpts: [pt(MARANHAO_MONEY)]
-	},
-	{
-		id: 'X-USS',
-		excerpts: [en(SKIN_MONEY)]
-	},
-	{
 		id: 'X-USM',
 		excerpts: [en(CHUMASH_MONEY)]
 	},
 	{
-		id: 'X-USH',
-		excerpts: [en(CHALK_MONEY)]
-	},
-	{
 		id: 'X-USF',
 		excerpts: [en(FRANKLIN_MONEY)]
-	},
-	{
-		id: 'X-BRK',
-		excerpts: [pt(CACAO_MONEY)]
 	},
 	{
 		id: 'X-SNG',
@@ -2665,9 +2559,12 @@ export const HISTORIES: History[] = [
 					'La pièce de guinée et la barrique de mil constituent les unités de valeur'
 				)
 			),
-			fr(doc('mage-1868', 'La guinée, dans le haut Sénégal, est une véritable monnaie')),
 			fr(
-				doc('mage-1868', ['on m’en demanda la valeur de 40 pièces de guinée (plus de 900 francs)'])
+				doc('mage-1868', [
+					'La guinée, dans le haut Sénégal, est une véritable monnaie ; c’est pour cela que j’en avais fait provision ; mais elle a relativement peu de valeur à Ségou.',
+					'J’allai examiner les chevaux, quelques-uns étaient très-beaux. Je cherchai à en marchander un',
+					'J’achetai alors un joli mouton pour 10 coudées de guinée, et deux bouteilles de beurre pour 6 coudées.'
+				])
 			),
 			en(MASAKI(77, 'In 1907, the use of commodity currency for tax payments was prohibited'))
 		]
@@ -3558,34 +3455,6 @@ export const HISTORIES: History[] = [
 					'alike in Canada and in the New England Colonies, dearth of coin led to the prevalence of barter in early years. The commodities used as currency were mainly furs and grain in both cases',
 					'In 1669 the Council declared wheat a legal tender at four francs'
 				])
-			)
-		]
-	},
-	{
-		id: 'X-XBL',
-		excerpts: [
-			en(
-				// Only the first clause: barley was counted by volume, not weighed in shekels (below).
-				doc('enwiki-barley', 'In ancient Mesopotamia, barley was used as a form of money')
-			),
-			en(
-				wiki('Ancient Mesopotamian units of measurement', [
-					'ŠE system Š used to count barley by volume',
-					'A sila was about 1 liter.'
-				])
-			),
-			en(
-				book('englund-2011', 45, [
-					'pictographic representation of the bevelled',
-					'rim bowl, a clay bowl with a capacity equal to a standardized daily ration in Mesopotamia'
-				])
-			),
-			en(
-				book(
-					'englund-2011',
-					45,
-					'It therefore seems reasonable to assume that the numerical sign N 1 represents one month-ration for one labourer in the archaic period.'
-				)
 			)
 		]
 	},
@@ -11857,7 +11726,8 @@ export const HISTORIES: History[] = [
 			)
 		]
 	},
-	...[...OLDER_HISTORIES, ...LIVESTOCK_HISTORIES].map(([id, ...cites]) => ({
+	...Object.entries(GOODS_HISTORIES).map(([id, excerpts]) => ({ id, excerpts })),
+	...OLDER_HISTORIES.map(([id, ...cites]) => ({
 		id,
 		excerpts: cites.map((cite) => ({ cite, lang: olderLanguage(id, cite) }))
 	})),

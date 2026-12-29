@@ -534,7 +534,7 @@ export const CORN: Point[] = [
 ];
 
 // ── Bucks and deerskins ───────────────────────────────────────────────────────
-const ZEISBERGER = (page: number, quote: string | string[]) =>
+export const ZEISBERGER = (page: number | string, quote: string | string[]) =>
 	read(
 		`Zeisberger, D. (1910). History of the Northern American Indians, written 1779–80 (A. B. Hulbert and W. N. Schwarze, eds.). Columbus: Ohio State Archaeological and Historical Society, p. ${page}`,
 		'https://archive.org/details/zeisbergerhistnaind00zeisrich',
@@ -643,7 +643,7 @@ export const BUCKS: Point[] = [
 ];
 
 // ── South Carolina's trade deerskins ──────────────────────────────────────────
-const SC_TRADE = (page: number, part: string, quote: string | string[]) =>
+export const SC_TRADE = (page: number, part: string, quote: string | string[]) =>
 	read(
 		`Journals of the Commissioners of the Indian Trade, 1710–1718 (McDowell, W. L., ed., 1955), p. ${page}`,
 		`https://scdah.sc.gov/sites/scdah/files/Documents/Research%20and%20Genealogy/Resources/Order%20of%20the%20Palmetto/Commisioners%20of%20the%20Indian%20Trade_Vol1_Chapter2%20,%20Pages%20${part}.pdf`,
@@ -898,7 +898,7 @@ export const CHUMASH_BEADS: Point[] = [
 ];
 
 // ── The Creek trade's chalk ───────────────────────────────────────────────────
-const SWAN = (page: number, quote: string) =>
+export const SWAN = (page: number | string, quote: string | string[]) =>
 	read(
 		`Swan, C. (1795). Position and State of Manners and Arts in the Creek, or Muscogee Nation, in 1791, in Schoolcraft, H. R. (1855), Information Respecting the … Indian Tribes, vol. 5, p. ${page}`,
 		'https://archive.org/details/historicalstatis05scho',
@@ -969,7 +969,7 @@ export const FRANKLIN: Point[] = [
 	}
 ];
 
-const HOUCK = (page: number, quote: string | string[]) =>
+export const HOUCK = (page: number | string, quote: string | string[]) =>
 	read(
 		`Houck, L. (1908). A History of Missouri, vol. 2. Chicago: R. R. Donnelley, p. ${page}`,
 		'https://archive.org/details/historyofmissour02houc',
@@ -1059,7 +1059,7 @@ export const DENTALIUM: Point[] = [
 ];
 
 // ── Caracas's pearls ──────────────────────────────────────────────────────────
-const CHAUNU = (quote: string | string[]) =>
+export const CHAUNU = (quote: string | string[]) =>
 	read(
 		'Chaunu, P. (1959). Séville et l’Atlantique, 1504–1650: Structures et conjoncture, vol. 1, ch. 12, notes 86–88, quoting the minutes of the Caracas council',
 		'https://books.openedition.org/iheal/5745',
@@ -1088,7 +1088,7 @@ export const PEARLS: Point[] = [
 ];
 
 // ── Brazil's sugar and cloth ──────────────────────────────────────────────────
-const LIMA_SUGAR = (page: number, quote: string | string[]) =>
+export const LIMA_SUGAR = (page: number, quote: string | string[]) =>
 	read(
 		`Lima, F. C. G. C. (2012). Sugar and metals as commodity money in colonial Brazil. IE-UFRJ Discussion Paper 008, p. ${page}`,
 		'https://www.ie.ufrj.br/images/IE/TDS/2012/008_2012_IE_TD_008.pdf',
@@ -1183,7 +1183,7 @@ export const BRAZIL_SUGAR: Point[] = [
 	])
 ];
 
-const LIMA_CLOTH = (page: number, quote: string | string[]) =>
+export const LIMA_CLOTH = (page: number | string, quote: string | string[]) =>
 	read(
 		`Lima, A. J. da S. (2006). Do “dinheiro da terra” ao “bom dinheiro”: moeda natural e moeda metálica na Amazônia colonial (1706–1750). Dissertation, UFPA, p. ${page}`,
 		'https://www.repositorio.ufpa.br/bitstream/2011/4221/1/Dissertacao_DinheiroTerraBom.pdf',
@@ -1279,7 +1279,6 @@ export const MARANHAO_CLOTH: Point[] = [
 ];
 
 // ── Pará's cacao ──────────────────────────────────────────────────────────────
-export const CACAO_MONEY = LIMA_CLOTH(36, 'considerado “bom dinheiro”');
 export const PARA_LABOUR = [
 	LIMA_CLOTH(75, 'para a extração e cultivo dos gêneros'),
 	LIMA_CLOTH(62, 'os vendiam para os moradores, por preços estipulados, pagos com a moeda natural')

@@ -5,7 +5,7 @@
  * evidence, and the prices left out, are in docs/research/m0-data-sources.md, "Livestock as a measure".
  */
 import type { Currency, Tier, Year } from '../../../src/lib/domain/types.js';
-import { citeText, doc, read, wiki, type Citation } from '../cite.js';
+import { citeText, doc, read, type Citation } from '../cite.js';
 import type { AncientAnchor, AncientSeries } from './ancient.js';
 import { TROY_OUNCE, type BullionRatio } from './bullion.js';
 import { LISTED } from './older-money.js';
@@ -78,7 +78,7 @@ const HITTITE_LAWS = read(
 	'https://sourcebooks.web.fordham.edu/ancient/1650nesilim.asp',
 	'a great cow costs seven half-shekels of silver, a sheep one half-shekel of silver'
 );
-const PRAVDA = (quote: string | string[]) =>
+export const PRAVDA = (quote: string | string[]) =>
 	read(
 		'Klyuchevsky, Русская Правда (Russian Wikisource)',
 		'https://ru.wikisource.org/wiki/Русская_Правда_(Ключевский)',
@@ -99,12 +99,12 @@ const DING = read(
 	'https://www.sohu.com/a/618783254_121124715',
 	'每马15到20绢，则可以换得铜钱6 900文到9 200文'
 );
-const BATTUTA = read(
+export const BATTUTA = read(
 	'Ibn Battuta, Travels, in Tiesenhausen’s translation of 1884 (Vostlit)',
 	'https://www.vostlit.info/Texts/rus5/Battuta_2/text1.phtml?id=12573',
 	'отличному коню цена 50 или 60 дирхемов тамошних'
 );
-const TREPAVLOV = read(
+export const TREPAVLOV = read(
 	'V. V. Trepavlov, on the Nogais’ horse trade with Russia (2000)',
 	'https://www.reenactor.ru/ARH/PDF/Trepavlov.pdf',
 	'в первой половине XVI в. составляла 1,5-2 руб.'
@@ -122,7 +122,7 @@ const EDICT = (...quote: string[]) =>
 		'https://kark.uib.no/antikk/dias/priceedict.pdf',
 		[...quote, 'Refined silver of the first quality 1 lb 6.000']
 	);
-const CURTLER = (quote: string | string[]) =>
+export const CURTLER = (quote: string | string[]) =>
 	read(
 		'W. H. R. Curtler, A Short History of English Agriculture (1909), chapter I',
 		'https://www.gutenberg.org/files/16594/16594-h/16594-h.htm',
@@ -678,46 +678,3 @@ export const livestockRatios = (): BullionRatio[] => [
 ];
 
 export const LIVESTOCK_CITES = CITES;
-
-/** What the sources say of each, for its details (histories.ts). */
-export const LIVESTOCK_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
-	[
-		'X-XOV',
-		read(
-			LISTED.XKS.citation,
-			LISTED.XKS.url,
-			'Выгоды, получаемые киргизом от овцы, чрезвычайно важны: он питается мясом ее, он укрывается от холода шубою, выделанною из ее кожи, покрывает жилище свое войлоками из ее шерсти'
-		),
-		LISTED.XKS,
-		PRAVDA('за овцу — 5 кун')
-	],
-	[
-		'X-XCT',
-		wiki(
-			'History of money',
-			'After the domestication of cattle and the start of cultivation of crops in 9000–6000 BC, livestock and plant products were used as money.'
-		),
-		wiki(
-			'Cattle',
-			'Cattle originally meant movable personal property, especially livestock of any kind, as opposed to real property'
-		),
-		PRAVDA('за вола — гривну (50 кун)'),
-		CURTLER('an ox, a cow, and a plough horse were the same price, 4s.')
-	],
-	[
-		'X-XHO',
-		CURTLER(
-			'In the time of Athelstan a horse was worth 120d., an ox 30d., a cow 20d., a sheep 5d., a hog 8d.'
-		),
-		read(
-			BATTUTA.citation,
-			BATTUTA.url,
-			'Лошадей в этой земле чрезвычайно много и стоят они безделицу. Так отличному коню цена 50 или 60 дирхемов тамошних, равняющихся одному нашему динару или около того.'
-		),
-		read(
-			TREPAVLOV.citation,
-			TREPAVLOV.url,
-			'Таможенные книги первой половины XVII в. фиксируют диапазон цен на ногайских жеребцов в 3-8 руб., на ногайских кобыл - в 1,5-5 руб.'
-		)
-	]
-];
