@@ -30,8 +30,11 @@ import {
 } from './american-goods.js';
 import {
 	BUCK_MONEY,
+	CACAO_MONEY,
+	CHALK_MONEY,
 	CORN_MONEY,
 	DENTALIUM_MONEY,
+	FRANKLIN_MONEY,
 	MARANHAO_MONEY,
 	PEARL_MONEY,
 	PELTRY_MONEY,
@@ -2582,6 +2585,18 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-BRP',
 		excerpts: [pt(MARANHAO_MONEY)]
+	},
+	{
+		id: 'X-USH',
+		excerpts: [en(CHALK_MONEY)]
+	},
+	{
+		id: 'X-USF',
+		excerpts: [en(FRANKLIN_MONEY)]
+	},
+	{
+		id: 'X-BRK',
+		excerpts: [pt(CACAO_MONEY)]
 	},
 	{
 		id: 'X-SNG',

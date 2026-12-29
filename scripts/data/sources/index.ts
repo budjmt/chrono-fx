@@ -4426,7 +4426,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'zeisberger-1910': {
 		id: 'zeisberger-1910',
-		name: 'Zeisberger, buckskins as money in the Ohio country (1910): 1779–88',
+		name: 'Zeisberger, buckskins as money in the Ohio country (1910): 1779–80',
 		url: 'https://archive.org/details/zeisbergerhistnaind00zeisrich',
 		license: 'Public domain',
 		ref: {
@@ -4435,7 +4435,7 @@ export const SOURCES: Record<string, Source> = {
 			date: '1910',
 			title: 'History of the Northern American Indians',
 			detail:
-				'Written 1779–80; Hulbert, A. B. and Schwarze, W. N., eds., Columbus: Ohio State Archaeological and Historical Society; with Biggs 1922',
+				'Written 1779–80; Hulbert, A. B. and Schwarze, W. N., eds., Columbus: Ohio State Archaeological and Historical Society; with Hildreth 1848',
 			url: 'https://archive.org/details/zeisbergerhistnaind00zeisrich'
 		}
 	},
@@ -4481,9 +4481,95 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.ie.ufrj.br/images/IE/TDS/2012/008_2012_IE_TD_008.pdf'
 		}
 	},
+	'biggs-1922': {
+		id: 'biggs-1922',
+		name: 'Biggs, a ransom in buckskins on the Wabash (1922): 1788',
+		url: 'https://archive.org/details/narrativeofcapti00bigg',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Biggs, W.',
+			date: '1922',
+			title:
+				'Narrative of the Captivity of William Biggs among the Kickapoo Indians in Illinois in 1788',
+			detail: 'New York: C. F. Heartman, p. 33',
+			url: 'https://archive.org/details/narrativeofcapti00bigg'
+		}
+	},
+	'johnson-papers-5': {
+		id: 'johnson-papers-5',
+		name: 'Papers of Sir William Johnson, buckskins in traders’ accounts (1927): 1761–63',
+		url: 'https://archive.org/details/papersofsirwilli05johnuoft',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Flick, A. C., ed.',
+			date: '1927',
+			title: 'The Papers of Sir William Johnson, vol. 5',
+			detail: 'Albany: University of the State of New York, pp. 347–356',
+			url: 'https://archive.org/details/papersofsirwilli05johnuoft'
+		}
+	},
+	'ohs-tribes': {
+		id: 'ohs-tribes',
+		name: 'Ohio Historical Society, prices of skins at Fort Wayne: 1806',
+		url: 'https://www.rrcs.org/downloads/ohios%20historic%20indians%2038%20pages.pdf',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Ohio Historical Society',
+			date: '2003',
+			title: 'Historic American Indian Tribes of Ohio',
+			detail: 'Booklet, p. 13; dated by its file',
+			url: 'https://www.rrcs.org/downloads/ohios%20historic%20indians%2038%20pages.pdf'
+		}
+	},
+	'swan-1855': {
+		id: 'swan-1855',
+		name: 'Swan, chalks in the Creek trade (in Schoolcraft 1855): 1791',
+		url: 'https://archive.org/details/historicalstatis05scho',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Swan, C.',
+			date: '1855',
+			title: 'Position and State of Manners and Arts in the Creek, or Muscogee Nation, in 1791',
+			detail:
+				'In Schoolcraft, H. R., Information Respecting the History, Condition and Prospects of the Indian Tribes, vol. 5, pp. 251–283',
+			url: 'https://archive.org/details/historicalstatis05scho'
+		}
+	},
+	'hawkins-1916': {
+		id: 'hawkins-1916',
+		name: 'Hawkins, chalks in the Creek trade (1916): 1796–97',
+		url: 'https://archive.org/details/lettersofbenjami00hawk',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Hawkins, B.',
+			date: '1916',
+			title: 'Letters of Benjamin Hawkins, 1796–1806',
+			detail: 'Savannah: Georgia Historical Society, pp. 229, 262, 270',
+			url: 'https://archive.org/details/lettersofbenjami00hawk'
+		}
+	},
+	'haywood-1823': {
+		id: 'haywood-1823',
+		name: 'Haywood, the State of Franklin’s money (1823): 1785',
+		url: 'https://archive.org/details/civilpoliticalhi00hayw',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Haywood, J.',
+			date: '1823',
+			title: 'The Civil and Political History of the State of Tennessee',
+			detail: 'Reprint, Nashville 1891, p. 163; with Ramsey 1853',
+			url: 'https://archive.org/details/civilpoliticalhi00hayw'
+		}
+	},
 	'lima-2006-cloth': {
 		id: 'lima-2006-cloth',
-		name: 'Lima, cotton cloth as money in Maranhão (2006): 1653–1741',
+		name: 'Lima, cloth and cacao as money in Maranhão and Pará (2006): 1653–1741',
 		url: 'https://www.repositorio.ufpa.br/bitstream/2011/4221/1/Dissertacao_DinheiroTerraBom.pdf',
 		license: 'Copyright; figures cited as facts, with short quotes',
 		ref: {

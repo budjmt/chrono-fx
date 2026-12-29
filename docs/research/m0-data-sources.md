@@ -5410,6 +5410,13 @@ The Archivos Nacionales' _Índice de los protocolos de Cartago_, vols. 1–5 (19
 
 [R-136, §33](investigations/R-136-silver-pesos/REPORT.md).
 
+## Buckskins, the Creek chalk, Franklin's money and Pará's cacao (2026-12-29, R-136)
+
+Four rates for goods and units of account in the Americas. The evidence is in [R-136 §37](investigations/R-136-silver-pesos/REPORT.md).
+
+- **Public domain:** _The Papers of Sir William Johnson_ vol. 5 (1927), Hildreth 1848, Howe 1852, Biggs 1922, Swan's report in Schoolcraft 1855, Hawkins's letters (1916), Haywood 1823 and Ramsey 1853.
+- **In copyright, figures cited as facts:** the Ohio Historical Society's booklet of 2003 (its price list names no source), and Lima 2006, now also for Pará's cacao.
+
 ## Corn, skins, shells, pearls, sugar and cloth as money in the Americas (2026-12-29, R-136)
 
 Seven more goods with a recorded rate. The evidence and what was left out are in [R-136 §36](investigations/R-136-silver-pesos/REPORT.md).

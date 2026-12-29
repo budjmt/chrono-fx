@@ -1115,10 +1115,18 @@ export const ALSO: Record<
 	'X-USK': (['OH', 'IN'] as const).map((c): [ShapeRef, Year, Year, true] => [
 		`r:US-${c}`,
 		1748,
-		1788,
+		1806,
 		true
 	]),
 	'X-USL': [['r:US-MO', 1764, 1807, true]],
+	'X-USH': (['GA', 'AL'] as const).map((c): [ShapeRef, Year, Year, true] => [
+		`r:US-${c}`,
+		1790,
+		1798,
+		true
+	]),
+	'X-USF': [['r:US-TN', 1785, 1788, true]],
+	'X-BRK': [['r:BR-PA', 1723, 1750, true]],
 	'X-USY': [['r:US-CA', 1850, 1872, true]],
 	'X-VER': [['t:VE', 1589, 1605, true]],
 	'X-BRA': (['RJ', 'BA'] as const).map((c): [ShapeRef, Year, Year, true] => [
@@ -1963,6 +1971,9 @@ export const SOMEWHERE_IN: Record<CurrencyId, true | string[]> = {
 	'X-VER': true,
 	'X-BRA': true,
 	'X-BRP': true,
+	'X-USH': true,
+	'X-USF': true,
+	'X-BRK': true,
 	'X-XSD': true, // the Spanish dollar, beside local money
 	'X-XOP': true
 };

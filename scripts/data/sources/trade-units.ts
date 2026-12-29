@@ -25,11 +25,14 @@ import {
 import {
 	BRAZIL_SUGAR,
 	BUCKS,
+	CHALKS,
 	CORN,
 	DEERSKINS,
 	DENTALIUM,
+	FRANKLIN,
 	MARANHAO_CLOTH,
 	MORE_AMERICAN_GOODS,
+	PARA_CACAO,
 	PEARLS
 } from './american-goods-more.js';
 import { RICE_AND_SILK, SILK } from './rice-silk.js';
@@ -1337,11 +1340,15 @@ export const TRADE_UNIT_SERIES: AncientSeries[] = [
 	{ id: 'X-USB', hub: 'USD', reach: 5, anchors: points('X-USB', CLAM_BEADS) },
 	// The longest gap between the taxes found is of three years.
 	{ id: 'X-MAI', hub: 'X-MAC', reach: 3, anchors: points('X-MAI', CORN) },
-	{ id: 'X-USK', hub: 'X-XSD', reach: 8, anchors: points('X-USK', BUCKS) },
+	// 18 years part the rates of 1788 and 1806, all of about a dollar, though 1788’s may be two.
+	{ id: 'X-USK', hub: 'X-XSD', reach: 18, anchors: points('X-USK', BUCKS) },
 	{ id: 'X-USL', hub: 'X-XSD', reach: 6, anchors: points('X-USL', DEERSKINS) },
 	{ id: 'X-USY', hub: 'USD', reach: 0, anchors: points('X-USY', DENTALIUM) },
 	{ id: 'X-VER', hub: 'X-XSD', reach: 0, anchors: points('X-VER', PEARLS) },
 	{ id: 'X-BRA', hub: 'X-XSD', reach: 1, anchors: points('X-BRA', BRAZIL_SUGAR) },
-	{ id: 'X-BRP', hub: 'X-PTR', reach: 11, anchors: points('X-BRP', MARANHAO_CLOTH) }
+	{ id: 'X-BRP', hub: 'X-PTR', reach: 11, anchors: points('X-BRP', MARANHAO_CLOTH) },
+	{ id: 'X-USH', hub: 'X-XSD', reach: 5, anchors: points('X-USH', CHALKS) },
+	{ id: 'X-USF', hub: 'X-XSD', reach: 0, anchors: points('X-USF', FRANKLIN) },
+	{ id: 'X-BRK', hub: 'X-PTR', reach: 11, anchors: points('X-BRK', PARA_CACAO) }
 ];
 export const TRADE_UNIT_CITES = CITES;

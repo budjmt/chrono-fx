@@ -1,12 +1,13 @@
 /**
  * More goods that were money in the Americas (R-136, 2026-12-29): Indian corn in Massachusetts, bucks and
  * shaved deerskins west of the Appalachians, the Klamath River's dentalium shells, Caracas's pearls, and sugar and
- * cotton cloth in Brazil. Each point is a rate that its source states, or simple arithmetic on one
+ * cotton cloth in Brazil; and, added later that day, the Creek trade's chalk, the State of Franklin's
+ * money and Pará's cacao. Each point is a rate that its source states, or simple arithmetic on one
  * (derived). The evidence, with what was left out, is in
- * docs/research/investigations/R-136-silver-pesos/REPORT.md, section 36.
+ * docs/research/investigations/R-136-silver-pesos/REPORT.md, sections 36 and 37.
  */
 import type { Currency, Tier, Year } from '../../../src/lib/domain/types.js';
-import { read, type Citation } from '../cite.js';
+import { book, read, type Citation } from '../cite.js';
 import { good } from './american-goods.js';
 import type { Point } from './trade-units.js';
 
@@ -43,7 +44,7 @@ export const MORE_AMERICAN_GOODS: Currency[] = [
 			'Kickapoo'
 		],
 		1748,
-		1788
+		1806
 	),
 	// From the founding of St. Louis to the last large purchase found in peltry.
 	good(
@@ -108,6 +109,61 @@ export const MORE_AMERICAN_GOODS: Currency[] = [
 		],
 		1653,
 		1749
+	),
+	// The first and last years in which it was found as a unit of account (Swan p. 261; Hawkins).
+	good(
+		'X-USH',
+		'Creek chalk (Muscogee)',
+		[
+			'chalk',
+			'chalks',
+			'deerskin',
+			'Muscogee',
+			'Mvskoke',
+			'Creek',
+			'Cusseta',
+			'Coweta',
+			'Tuckabatchee',
+			'Georgia',
+			'Alabama'
+		],
+		1790,
+		1798
+	),
+	// From its first tax law to its end.
+	good(
+		'X-USF',
+		'State of Franklin pound',
+		[
+			'Franklin',
+			'Frankland',
+			'current money of Franklin',
+			'deerskin',
+			'specific articles',
+			'Washington District',
+			'Greeneville',
+			'Tennessee'
+		],
+		1785,
+		1788
+	),
+	// From the first rate found to the arrival of coin in May 1750 (Lima p. 182).
+	good(
+		'X-BRK',
+		'Pará cacao (arroba)',
+		[
+			'cacau',
+			'cacao',
+			'cocoa',
+			'dinheiro da terra',
+			'bom dinheiro',
+			'drogas do sertão',
+			'Belém',
+			'Grão-Pará',
+			'Amazon'
+		],
+		1723,
+		1750
 	)
 ];
 
@@ -449,28 +505,143 @@ export const BUCK_MONEY = ZEISBERGER(57, [
 	'A large buckskin is valued at a Spanish dollar',
 	'two doeskins are regarded as equal in value to one buckskin'
 ]);
+const DOLLAR_AT_7S6D = book('chalmers-1893', 18, [
+	'of the Spanish dollar in the several United States at the date of their Independence',
+	'All other States'
+]);
+const JOHNSON = (page: number, quote: string | string[]) =>
+	read(
+		`Account of losses sustained by David Franks and others, Philadelphia, 19 August 1766, in The Papers of Sir William Johnson, vol. 5 (1927), p. ${page}`,
+		'https://archive.org/details/papersofsirwilli05johnuoft',
+		quote
+	);
+const BIGGS = read(
+	'Biggs, W. (1922). Narrative of the Captivity of William Biggs among the Kickapoo Indians in Illinois in 1788, p. 33',
+	'https://archive.org/details/narrativeofcapti00bigg',
+	['which they considered equal to $260 in silver', 'took their thirty dollars of balance']
+);
 export const BUCKS: Point[] = [
+	{
+		years: [1761, 1763],
+		value: 1,
+		tier: 'C',
+		source: 'johnson-papers-5',
+		how: 'One Spanish dollar, from the 7s 6d a buck at which Philadelphia merchants entered goods sent to the Ohio country in 1761–63 (derived). The shillings are taken as Pennsylvania’s, which rated the dollar at 7s 6d by the time of Independence. The merchants drew up the account in 1766 to claim their losses in Pontiac’s War, and it survives damaged.',
+		cites: [JOHNSON(348, '549 Bucks a 7/6'), JOHNSON(352, 'makes 2023 Bucks a 7/6'), DOLLAR_AT_7S6D]
+	},
 	{
 		years: [1779, 1780],
 		value: 1,
 		tier: 'C',
 		source: 'zeisberger-1910',
-		how: 'One Spanish dollar for a large buckskin, as the missionary David Zeisberger wrote on the Muskingum in 1779–80. Two doeskins made one buck.',
-		cites: [BUCK_MONEY]
+		how: 'One Spanish dollar for a large buckskin, as the missionary David Zeisberger wrote on the Muskingum in 1779–80. Two doeskins made one buck. Fort Laurens gave receipts in bucks in 1779, and Fort Pitt redeemed them.',
+		cites: [
+			BUCK_MONEY,
+			read(
+				'Hildreth, S. P. (1848). Pioneer History, p. 138',
+				'https://archive.org/details/pioneerhistorybe00hild',
+				['a buck was valued at one dollar', 'seven bucks and one doe']
+			)
+		]
 	},
 	{
 		years: [1788, 1788],
-		value: 1 / 2,
+		value: 1,
 		low: 1 / 2,
 		high: 1,
 		tier: 'D',
-		source: 'zeisberger-1910',
-		how: 'Two dollars, from 130 bucks that traders on the Wabash reckoned at $260 in silver in 1788 (derived). It was the ransom of a settler held by Kickapoo people, which the traders advanced in goods. He owed it on credit, and another 30 bucks were settled for $30, so a buck may have been worth only one.',
+		source: 'biggs-1922',
+		how: 'One dollar, as in 1779 and 1806. A settler ransomed from Kickapoo people on the Wabash called a balance of 30 bucks in goods “thirty dollars”. But the traders who had advanced the goods held the 130 bucks he owed them equal to $260 in silver, two dollars each: the end of the range.',
+		cites: [BIGGS]
+	},
+	{
+		years: [1806, 1806],
+		value: 1,
+		tier: 'D',
+		source: 'ohs-tribes',
+		how: 'One US dollar: the average price of a buckskin by the trader at Fort Wayne on 8 February 1806, as the Ohio Historical Society gives it without naming its source. Doeskins were 67 to 75 cents. Howe gives the same dollar for the early days of Mount Vernon, Ohio. The dollar is taken as a Spanish one, which was worth about the same.',
 		cites: [
 			read(
-				'Biggs, W. (1922). Narrative of the Captivity of William Biggs among the Kickapoo Indians in Illinois in 1788, p. 33',
-				'https://archive.org/details/narrativeofcapti00bigg',
-				['which they considered equal to $260 in silver', 'took their thirty dollars of balance']
+				'Ohio Historical Society. Historic American Indian Tribes of Ohio, p. 13',
+				'https://www.rrcs.org/downloads/ohios%20historic%20indians%2038%20pages.pdf',
+				'Buck Skins (always) = 100 cents each'
+			),
+			read(
+				'Howe, H. (1852). Historical Collections of Ohio, p. 274',
+				'https://archive.org/details/historicalcollec00howe_2',
+				'According to their skin currency'
+			)
+		]
+	}
+];
+
+// ── The Creek trade's chalk ───────────────────────────────────────────────────
+const SWAN = (page: number, quote: string) =>
+	read(
+		`Swan, C. (1795). Position and State of Manners and Arts in the Creek, or Muscogee Nation, in 1791, in Schoolcraft, H. R. (1855), Information Respecting the … Indian Tribes, vol. 5, p. ${page}`,
+		'https://archive.org/details/historicalstatis05scho',
+		quote
+	);
+const HAWKINS = (page: number, quote: string | string[]) =>
+	read(
+		`Letters of Benjamin Hawkins, 1796–1806 (1916). Collections of the Georgia Historical Society IX, p. ${page}`,
+		'https://archive.org/details/lettersofbenjami00hawk',
+		quote
+	);
+export const CHALK_MONEY = SWAN(263, 'command the price of 100 chalks, or $50');
+export const CHALK_SKINS = HAWKINS(229, ['Valued in chalks, 4 to the dollar', '10 Deer skins 20']);
+export const CHALK_TROUBLE = SWAN(261, 'when Lang owed him 170 chalks');
+export const CHALKS: Point[] = [
+	{
+		years: [1791, 1791],
+		value: 2,
+		tier: 'C',
+		source: 'swan-1855',
+		how: 'Two chalks to the dollar, from a rifle’s price of 100 chalks, or $50, and a fine of 30 chalks, or $15 (derived). Caleb Swan, a United States deputy agent, reported both of the Creek country in 1791.',
+		cites: [CHALK_MONEY, SWAN(281, 'thirty chalks, or fifteen dollars')]
+	},
+	{
+		years: [1796, 1797],
+		value: 4,
+		low: 3,
+		high: 4,
+		tier: 'C',
+		source: 'hawkins-1916',
+		how: 'Four chalks to the dollar, in the papers of the agent Benjamin Hawkins. Claims by Cusseta hunters whom five white men had robbed by August 1796 went by it, and so did debts sworn to in December 1797: five dollars were 20 chalks. One clerk’s account of July to November 1796 went by three.',
+		cites: [
+			CHALK_SKINS,
+			HAWKINS(262, ['for a gun, 12 dollars, or a set of', 'five dollars paid Joseph 20']),
+			HAWKINS(270, '140 chalks, 3 equal to 1 dollar')
+		]
+	}
+];
+
+// ── The State of Franklin's money ─────────────────────────────────────────────
+const HAYWOOD = (page: number, quote: string | string[]) =>
+	read(
+		`Haywood, J. (1823). The Civil and Political History of the State of Tennessee (1891 ed.), p. ${page}`,
+		'https://archive.org/details/civilpoliticalhi00hayw',
+		quote
+	);
+export const FRANKLIN_MONEY = read(
+	'Ramsey, J. G. M. (1853). The Annals of Tennessee, p. 297',
+	'https://archive.org/details/annalsoftennesse00rams',
+	['deer skins, the pattern, six', 'in current money of the State of Franklin']
+);
+export const FRANKLIN: Point[] = [
+	{
+		years: [1785, 1785],
+		value: 0.3,
+		tier: 'C',
+		source: 'haywood-1823',
+		how: 'Six shillings to the dollar: the state’s law put 2½ dollars at 15 shillings of its money (derived). This is a legal rate. Ramsey wrote in 1853 that many of the goods that paid taxes could then be sold for coin at the law’s prices.',
+		cites: [
+			HAYWOOD(163, 'They by law estimated two dollars and a half to be'),
+			FRANKLIN_MONEY,
+			read(
+				'Ramsey, J. G. M. (1853). The Annals of Tennessee, p. 297',
+				'https://archive.org/details/annalsoftennesse00rams',
+				'convertible into specie, at the prices designated by the law'
 			)
 		]
 	}
@@ -782,5 +953,70 @@ export const MARANHAO_CLOTH: Point[] = [
 			MARANHAO_MONEY
 		],
 		{ low: 1 / 100, high: 1 / 50 }
+	)
+];
+
+// ── Pará's cacao ──────────────────────────────────────────────────────────────
+export const CACAO_MONEY = LIMA_CLOTH(36, 'considerado “bom dinheiro”');
+export const PARA_LABOUR = [
+	LIMA_CLOTH(75, 'para a extração e cultivo dos gêneros'),
+	LIMA_CLOTH(62, 'os vendiam para os moradores, por preços estipulados, pagos com a moeda natural')
+];
+export const PARA_COIN_ARRIVES = LIMA_CLOTH(182, 'em maio de 1750');
+export const PARA_CACAO: Point[] = [
+	cloth(
+		[1723, 1724],
+		1 / 1550,
+		'D',
+		'1,550 réis an arroba in coin, the middle of the 1,500 to 1,600 that it fetched in Portugal in 1724 (derived); in Pará it may have been worth less. There it paid debts at a set rate of 3,600 réis, or about 4,000 once cleared for export, the end of the range. The bishop, owed 800,000 réis, said that he really got 280,000.',
+		[
+			LIMA_CLOTH(103, [
+				'a arroba do cacau valia naquele tempo entre 1$500 e 1$600 réis',
+				'ficava reduzido a 280$000 réis'
+			]),
+			LIMA_CLOTH(86, '3$600 réis para se despachar e depois de despachado por 4$010 réis'),
+			LIMA_CLOTH(154, 'a arroba de cacau 3$600 réis')
+		],
+		{ low: 1 / 4000, high: 1 / 1400 }
+	),
+	cloth(
+		[1730, 1730],
+		1 / 2400,
+		'E',
+		'About 2,400 réis an arroba, between two figures from a royal judge soon after 1729 (derived). Before cacao’s price rose, a craftsman’s 1,200 réis a day in cacao was worth 400 in coin, or 1,200 an arroba. When he wrote, it had passed the set rate of 3,600, to about 4,500. In Portugal it had sold for 2,000 to 2,800 before a rise.',
+		[
+			LIMA_CLOTH(85, [
+				'em um cruzado (400 réis)',
+				'com valor de 3$600 réis por arroba',
+				'naquele momento valia 15 tostões (1$500 réis)'
+			]),
+			LIMA_CLOTH(111, 'antes valia de 2$000 a 2$800 réis')
+		],
+		{ low: 1 / 4500, high: 1 / 1200 }
+	),
+	cloth(
+		[1733, 1733],
+		1 / 4800,
+		'E',
+		'4,800 réis an arroba: the set rate, raised from 3,600 at a meeting that the governor called about September 1733. No price in coin was found. In 1734 merchants in Pará gave 11,000 réis in such goods for a roll of cloth that had sold for 12,000 in coin about 1730, so the two were then close. By 1739 an arroba had fetched 6,000 or 7,000 in Portugal.',
+		[
+			LIMA_CLOTH(42, 'que foi de 3$600 para 4$800 réis por arroba'),
+			LIMA_CLOTH(122, 'maior preço do que 11$000 réis por cada rolo'),
+			LIMA_CLOTH(111, 'com valores de 6$000 ou 7$000 réis a arroba'),
+			LIMA_CLOTH(115, 'Era uma espécie de moeda falsa')
+		],
+		{ low: 1 / 7000, high: 1 / 2400 }
+	),
+	cloth(
+		[1744, 1744],
+		1 / 1875,
+		'E',
+		'About 1,875 réis an arroba. A roll of cotton cloth was bought in Pará for four arrobas in 1744, and a roll had been worth between 5,000 and 10,000 réis in coin in 1740–41: 1,250 to 2,500 an arroba (derived).',
+		[
+			LIMA_CLOTH(39, 'comprados por sua vez a quatro arrobas de cacau por cada rolo'),
+			LIMA_CLOTH(105, 'somente valiam 10$000 ou 8$000 réis'),
+			LIMA_CLOTH(49, 'correra o rolo de pano por somente 5$000 ou 6$000 réis em ouro')
+		],
+		{ low: 1 / 2500, high: 1 / 1250 }
 	)
 ];

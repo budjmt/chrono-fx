@@ -5,7 +5,17 @@
 import type { CurrencyId, CurrencyNote } from '../../../src/lib/domain/types.js';
 import { book, doc, read, wiki, type Citation } from '../cite.js';
 import { AFRICAN_COMPANY } from './american-goods.js';
-import { DENTALIUM_MONEY, PEARL_FISHERY, SUGAR_SLAVERY, VIEIRA } from './american-goods-more.js';
+import {
+	CHALK_SKINS,
+	CHALK_TROUBLE,
+	DENTALIUM_MONEY,
+	FRANKLIN_MONEY,
+	PARA_COIN_ARRIVES,
+	PARA_LABOUR,
+	PEARL_FISHERY,
+	SUGAR_SLAVERY,
+	VIEIRA
+} from './american-goods-more.js';
 import { CHITA_HALF, CHITA_LAW } from './far-east-roubles.js';
 
 const ia = (item: string, leaf?: string) =>
@@ -376,7 +386,7 @@ export const NOTES: Note[] = [
 	},
 	{
 		id: 'X-USK',
-		text: 'Its dates start with an early price in bucks: in 1748 Conrad Weiser, Pennsylvania’s envoy, told the people of Logstown on the Ohio that a cask of whiskey would cost them five. No value in money was found before 1779.',
+		text: 'Its dates start with an early price in bucks: in 1748 Conrad Weiser, Pennsylvania’s envoy, told the people of Logstown on the Ohio that a cask of whiskey would cost them five. No value in money was found before 1761.',
 		cites: [
 			read(
 				'Weiser, C. (1748). Journal of a Tour to the Ohio, in Thwaites, R. G., ed. (1904), Early Western Travels, vol. 1',
@@ -384,6 +394,27 @@ export const NOTES: Note[] = [
 				'every cask of Whiskey shall be sold to You for 5 Bucks in your Town'
 			)
 		]
+	},
+	{
+		id: 'X-USH',
+		text: 'A chalk was a unit of account in the deerskin trade with the Creek (Muscogee) towns, not a coin. In claims of 1796, ten deerskins were 20 chalks. The trade is older than these dates, which are those of the papers found.',
+		cites: [CHALK_SKINS, CHALK_TROUBLE]
+	},
+	{
+		id: 'X-USF',
+		text: 'The state was set up in what is now East Tennessee and never admitted to the Union. Taxes could be paid in goods at set prices, and its officers’ salaries in those goods or in the state’s money: deerskins at six shillings “the pattern”, raccoon or fox skins at 1s 3d, rye whiskey at 2s 6d a gallon. The Cherokee claimed much of its south, and their treaty with the United States in 1785 upheld the claim.',
+		cites: [
+			FRANKLIN_MONEY,
+			wiki('State of Franklin', [
+				'was an unrecognized',
+				'The Cherokee claim to sovereignty over much of the area of southern Franklin'
+			])
+		]
+	},
+	{
+		id: 'X-BRK',
+		text: 'Settlers in Pará relied on Indigenous labour to gather and grow goods such as cacao, and bought enslaved Indigenous people with goods used as money. Coin arrived with the fleet in May 1750.',
+		cites: [...PARA_LABOUR, PARA_COIN_ARRIVES]
 	},
 	{
 		id: 'X-VER',

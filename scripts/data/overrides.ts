@@ -976,6 +976,9 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-VER': ['VE'],
 	'X-BRA': ['BR'],
 	'X-BRP': ['BR'],
+	'X-USH': ['US'],
+	'X-USF': ['US'],
+	'X-BRK': ['BR'],
 	'X-USW': ['US'], // New England, New Netherland and New York
 	'X-XCD': ['US'], // R-092: the Confederate States
 	'X-XCA': ['GT', 'SV', 'HN', 'NI', 'CR'], // R-136: the Federal Republic of Central America
@@ -1119,6 +1122,9 @@ export const PLACES: Record<string, string[]> = {
 	'X-VER': ['Caracas', 'Margarita'],
 	'X-BRA': ['Rio de Janeiro', 'Bahia'],
 	'X-BRP': ['Maranhão', 'Piauí'],
+	'X-USH': ['Creek (Muscogee) country'],
+	'X-USF': ['State of Franklin', 'Washington District'],
+	'X-BRK': ['Pará', 'Belém'],
 	'X-CWP': ['Curaçao', 'Curaçou'],
 	'X-CAL': ['New France', 'Nouvelle-France', 'Quebec', 'Québec', 'Montreal', 'Lower Canada'],
 	'X-ARC': ['Buenos Aires', 'Buenos Ayres'],
@@ -15074,6 +15080,9 @@ export const NO_FLAG: Record<string, string> = {
 	'X-VER': 'Spanish Caracas and Margarita, not the Republic of Venezuela',
 	'X-BRA': 'Rio de Janeiro and Bahia under Portugal, not the Republic of Brazil',
 	'X-BRP': 'the Portuguese State of Maranhão, not all of Brazil',
+	'X-BRK': 'the captaincy of Pará under Portugal, not the Republic of Brazil',
+	'X-USH': 'the country of the Creek (Muscogee) towns, not the States of Georgia or Alabama',
+	'X-USF': 'the State of Franklin, never admitted to the Union, not Tennessee',
 	'X-USK': 'the country of the Lenape, Shawnee and their neighbours, not the State of Ohio',
 	'X-USL': 'the Illinois Country under Spain and just after, not today’s Louisiana',
 	'X-YUL': 'the Yugoslav zone of Trieste and Istria, not all of Yugoslavia',

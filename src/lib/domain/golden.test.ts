@@ -4847,7 +4847,14 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(value('X-MAI', 'X-MAC', 1675), (3.5 * 0.75) / 20, 1e-5); // a quarter off for coin
 		near(value('X-MAI', 'X-MAC', 1683), 2 / 20, 1e-5); // a third off
 		near(value('X-USK', 'X-XSD', 1779), 1, 1e-5); // a buck, a dollar
-		near(value('X-USK', 'X-XSD', 1788), 2, 1e-5);
+		for (const y of [1762, 1770, 1788, 1806]) near(value('X-USK', 'X-XSD', y), 1, 1e-5); // 7s 6d in 1762
+		near(value('X-USH', 'X-XSD', 1791), 1 / 2, 1e-5); // 100 chalks, or $50
+		for (const y of [1796, 1797]) near(value('X-USH', 'X-XSD', y), 1 / 4, 1e-5);
+		near(value('X-USF', 'X-XSD', 1785), 20 / 6, 1e-5); // six shillings to the dollar
+		near(value('X-BRK', 'X-PTR', 1724), 1550, 1e-5);
+		near(value('X-BRK', 'X-PTR', 1730), 2400, 1e-5);
+		near(value('X-BRK', 'X-PTR', 1733), 4800, 1e-5);
+		near(value('X-BRK', 'X-PTR', 1744), 1875, 1e-5);
 		near(value('X-USL', 'X-XSD', 1799), 0.4, 1e-5);
 		near(value('X-USL', 'X-XSD', 1805), 1 / 3, 1e-5);
 		near(value('X-USY', 'USD', 1850), 45, 1e-5);

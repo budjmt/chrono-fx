@@ -1490,7 +1490,7 @@ export const CONTEXT: Record<
 	'zeisberger-1910': {
 		group: 'fx',
 		tier: 'C',
-		context: 'What a buckskin was worth in Spanish dollars in the Ohio country, 1779–88.'
+		context: 'What a buckskin was worth in Spanish dollars in the Ohio country, 1779–80.'
 	},
 	'houck-1908': {
 		group: 'fx',
@@ -1508,10 +1508,44 @@ export const CONTEXT: Record<
 		context:
 			'What an arroba of white sugar paid of debts in Rio de Janeiro and Bahia, 1614–98, by official rates.'
 	},
+	'biggs-1922': {
+		group: 'fx',
+		tier: 'D',
+		context: 'What a buckskin was worth in dollars in 1788, from one settler’s ransom.'
+	},
+	'johnson-papers-5': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a buck was worth in Pennsylvania money, in merchants’ accounts of the Ohio trade, 1761–63.'
+	},
+	'ohs-tribes': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The average price of a buckskin at Fort Wayne in February 1806, from a booklet that names no source.'
+	},
+	'swan-1855': {
+		group: 'fx',
+		tier: 'C',
+		context: 'What a chalk, the Creek trade’s unit of account, was worth in dollars in 1791.'
+	},
+	'hawkins-1916': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a chalk was worth in dollars in 1796–97, in claims and accounts at an agent’s office.'
+	},
+	'haywood-1823': {
+		group: 'fx',
+		tier: 'C',
+		context: 'The State of Franklin’s legal rate for the dollar in 1785.'
+	},
 	'lima-2006-cloth': {
 		group: 'fx',
 		tier: 'D',
-		context: 'What cotton cloth was worth in coin in Maranhão and Piauí, 1653–1741.'
+		context:
+			'What cotton cloth was worth in coin in Maranhão and Piauí, 1653–1741, and cacao in Pará, 1723–44.'
 	},
 	'powers-1877': {
 		group: 'fx',

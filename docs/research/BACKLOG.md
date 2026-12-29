@@ -3596,6 +3596,9 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   2026-12-29: seven more goods (`X-MAI`, `X-USK`, `X-USL`, `X-USY`, `X-VER`, `X-BRA`, `X-BRP`; §36 there). No rate was found for
   axe-money in Ecuador and Peru, Chumash beads or Quito's _chaquira_. Leads: New England cod (Felt), Pará's cacao, clove and
   sarsaparilla (Lima 2006, p. 42), Carolina and Creek deerskins (Braund), and James Kenny's Fort Pitt journal.
+  2026-12-29: better rates for `X-USK`, and `X-USH`, `X-USF` and `X-BRK` added (§37 there). Still no rate for axe-money in
+  Ecuador and Peru, Chumash beads or Quito's _chaquira_. Leads: the full text of Montalvo-Puente and others 2026, the
+  Pittsburgh Waste Book of 1759–60, the Fort Wayne trading house's records, and Braund on the Creek trade.
   <a id="r-044"></a>
 
 **Closed 2026-12-24 by Claude Code** (commit `R-037, …: …`). A verdict for each chain the question names:

@@ -1359,3 +1359,39 @@ The user asked to keep looking for what §35 left missing. Bucks and northern Ca
 - **Corn in 1638, 1639, 1643, 1644, 1659 and 1661:** no rate found, but the scans' text is poor. In 1672 no tax was raised.
 
 **Audit and review:** an independent audit moved a corn rate from 1646 to 1647, corrected two page numbers, showed that the reductions of 1673 and 1678–82 were wrong or unsupported, and supplied 1635, 1641, 1645–46, 1666, 1671, 1677 and 1679, the St. Louis rate of 1805 and the cloth's of 1724 and 1740. The points that changed a value were checked again on the page images or in the text. A sensitivity review led to the notes on enslaved and forced labour, the peoples' names, and a different quotation for the buck: the first came from an account of a captive's death.
+
+## 37. Better buckskin rates, the Creek chalk, Franklin's money and Pará's cacao (2026-12-29)
+
+The user asked for the newest study of axe-money, for better buckskin data, and for the search for the missing goods to go on. The readings are in [american-goods.csv](data/american-goods.csv).
+
+| Good | Code | Years valued | Rate | Tier |
+| --- | --- | --- | --- | --- |
+| Ohio country buckskin | `X-USK` | 1761–63, 1779–80, 1788, 1806 | a dollar a buck | C, D |
+| Creek chalk (Muscogee) | `X-USH` | 1791, 1796–97 | 2, then 4 to the dollar | C |
+| State of Franklin pound | `X-USF` | 1785 | 6s. to the dollar | C |
+| Pará cacao, the arroba | `X-BRK` | 1723–24, 1730, 1733, 1744 | about 1,550 to 4,800 réis | D, E |
+
+### Axe-money
+
+- **The newest study** is Montalvo-Puente, Lago, Cardarelli, Constantine-Castro and Pérez-Molina (2026), "Counting rather than weighing", _Journal of Archaeological Science: Reports_ 69 ([record](https://cris.unibo.it/handle/11585/1030593), CC BY). From 3,588 pieces of 500–1532 it finds no standard weight but two sizes, and reads them as money that was counted. Only the abstract was read, and it gives no rate. The publisher's page tests for robots, and the university's copy refuses scripts.
+- **Chincha, Peru:** the colonial _Aviso_, printed in [Rostworowski 1970](https://revistas.ucm.es/index.php/REAA/article/download/REAA7070110135A/25537) (p. 171), says that Chincha's people "compraban y vendian con cobre" and had fixed what each _marco_ of copper was worth. It does not say how much. It adds that they valued gold at "más de diez veces el peso de plata". That is a floor for gold against silver, not a rate for copper, so nothing was added.
+
+### Decisions
+
+- **Buckskin, 1761–63:** the Philadelphia merchants' account in the [Johnson Papers](https://archive.org/details/papersofsirwilli05johnuoft), vol. 5, pp. 347–352, enters bucks at 7s. 6d. That the money is Pennsylvania's is an inference from where it was drawn up. At 7s. 6d. to the dollar, a buck was a dollar.
+- **1788 changed from two dollars to one.** Biggs has both. The rates of 1779 and 1806 support one, so two is now the end of the range.
+- **1806** comes from an Ohio Historical Society booklet that names no source, so D. The records of the Fort Wayne trading house would settle it.
+- **The years between** are joined at a dollar, tier E (`reach` 18).
+- **Chalk:** Swan's report on 1791 has it twice at two to the dollar. Hawkins's papers have it at four in claims of 1796 and in debts sworn to in December 1797, and at three in one clerk's account.
+- **Franklin:** Haywood gives the law's rate for the dollar, and Ramsey the goods that paid taxes.
+- **Pará's cacao:** the set rate was in local réis, which bought less than coin. Values in coin are used where they could be worked out; 1733 is the set rate.
+
+### Looked for and not added
+
+- **Chumash beads:** the missionaries' answers of 1811 (Kroeber 1908, for San Miguel) speak of "a real of beads" but do not count them.
+- **Quito's _chaquira_:** the _Relaciones geográficas_ (1881–97 edition, 4 vols) have it as jewellery and as merchants' tribute, with no rate.
+- **New England cod:** still one legal rate, £1 10s. a quintal in 1737. Weeden's other figures are market prices.
+- **Pará's clove and sarsaparilla:** set rates only (5,000–5,400 réis an arroba), with no value in coin.
+- **Leads:** 49 buckskins at 5s. in Philadelphia in October 1712 (Hanna, vol. 2); peltry prices in livres at Fort Chartres in December 1766 (_The New Régime_, p. 361); the Pittsburgh Waste Book of 1759–60; Braund on the Creek trade.
+
+**Audit and review:** an independent audit found the chalk rate of December 1797 and the cacao price of 1744, showed that the cacao value of 1730 rested on a proposed wage, and corrected a sentence on Franklin's salaries, the money of 1761–63, the source of 1788 and Pará's end date. Its new readings were checked in the texts. A sensitivity review led to the name "Creek chalk (Muscogee)", the notes on Cherokee land and on Indigenous labour in Pará, and clearer wording on the robbery and the ransom.
