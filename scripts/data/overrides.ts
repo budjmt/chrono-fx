@@ -2208,6 +2208,35 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'National Museum of History, Taipei (國立歷史博物館); cropped',
 		via: 'the Taiwan Cultural Memory Bank'
 	},
+	'Lead money of Upper Burma, chipped off a lump (Temple, Indian Antiquary 57, 1928, plate I, fig. 14)':
+		{
+			image: 'scripts/pictures/originals/burma-lump-lead-money-temple-plate-i-fig-14.jpg',
+			page: 'https://archive.org/details/in.gov.ignca.16359/page/n21/mode/1up',
+			license: 'Public domain',
+			author: 'R. C. Temple, Notes on Currency and Coinage among the Burmese, plate I',
+			via: 'the Indira Gandhi National Centre for the Arts and the Internet Archive'
+		},
+	'Isles of France and Bonaparte 10 livres, 1810 (Zay, 1892, p. 261)': {
+		image: 'scripts/pictures/originals/ile-de-france-10-livres-1810-zay-1892-p-261.jpg',
+		page: 'https://archive.org/details/histoiremontai00zayeuoft/page/n270/mode/1up',
+		license: 'Public domain',
+		author: 'E. Zay, Histoire monétaire des colonies françaises (Paris, 1892)',
+		via: 'the Internet Archive'
+	},
+	// Used under the Centre's own terms (D13, D15): free use of its photographs, with this credit.
+	'Dammur cloth of Sennar, 1920s (Textile Research Centre, Leiden, TRC 2016.0034)': {
+		image: 'scripts/pictures/originals/sudan-dammur-cloth-1920s-trc-leiden-2016-0034.jpg',
+		page: 'https://www.europeana.eu/item/2048233/europeana_fashion_TRC_2016_0034',
+		license: "Textile Research Centre's terms: free use, with credit",
+		licenseUrl: 'https://trc-leiden.nl/trc/index.php/en/collection/trc-collections',
+		author: 'Courtesy Textile Research Centre, Leiden, TRC 2016.0034',
+		via: 'Europeana',
+		use: {
+			basis: 'terms',
+			rationale:
+				'Shows Sudanese cotton cloth of the kind used as money, which no freely licensed picture does.'
+		}
+	},
 	'Tin coin of Tenasserim (British Museum CH.319, front)': {
 		image: 'scripts/pictures/originals/tenasserim-tin-coin-british-museum-ch319-front.jpg',
 		page: 'https://www.britishmuseum.org/collection/object/C_CH-319',
@@ -7489,11 +7518,10 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		alt: 'Ingots of orichalcum, an ancient brass, about 550–500 BCE (Museo archeologico, Gela); no picture of the brass used at Aksum was found'
 	},
 	'X-XGZ': {
-		file: 'Tin and lead pieces of Tenasserim, plate IV of Phayre’s Coins of Arakan, of Pegu, and of Burma, 1882',
+		file: 'Lead money of Upper Burma, chipped off a lump (Temple, Indian Antiquary 57, 1928, plate I, fig. 14)',
 		shape: 'object',
-		crop: { x: 0.335, y: 0.447, width: 0.308, height: 0.232 },
 		trim: false,
-		alt: 'Cast pieces of tin and lead from Tenasserim, drawn for Arthur Phayre’s book of 1882; some may have passed as money. Ganza was copper and lead, and no picture of it was found'
+		alt: 'Two sides of a piece chipped off a lump of lead, probably used as money in Upper Burma about 1840. Pegu’s ganza was lump money too, of copper and lead; no picture of ganza itself was found'
 	},
 	'X-SNG': {
 		file: 'Boilat-12-Princesse mauresse, Trarzas.jpg',
@@ -7772,6 +7800,12 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Pièce de 3 sols, Ile de France et Bourbon de Louis XV, 1715-1774, NM1001 (1 of 2).jpg',
 			shape: 'coin',
 			alt: 'The other side of the 3 sols, with the king’s name (Musée Carnavalet, Paris)'
+		},
+		{
+			file: 'Isles of France and Bonaparte 10 livres, 1810 (Zay, 1892, p. 261)',
+			shape: 'object',
+			icon: false,
+			alt: 'The piastre Decaen, a silver coin of 10 livres for the Isles of France and Bonaparte, 1810, engraved for a book of 1892'
 		}
 	],
 	'X-CNE': [
@@ -7826,6 +7860,14 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	// Goods and livestock: the trade in them (the user, 2026-12-28)
 	'X-XGZ': [
 		{
+			file: 'Tin and lead pieces of Tenasserim, plate IV of Phayre’s Coins of Arakan, of Pegu, and of Burma, 1882',
+			shape: 'object',
+			crop: { x: 0.335, y: 0.447, width: 0.308, height: 0.232 },
+			trim: false,
+			icon: false,
+			alt: 'Cast pieces of tin and lead from Tenasserim, drawn for Arthur Phayre’s book of 1882; some may have passed as money'
+		},
+		{
 			file: 'Tin coin of Tenasserim (British Museum CH.320)',
 			shape: 'coin',
 			round: false,
@@ -7841,7 +7883,7 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Tin coin of Tenasserim (British Museum CH.319, back)',
 			shape: 'coin',
 			round: false,
-			alt: 'The other side of the tin coin of Tenasserim (British Museum)'
+			alt: 'The other side of that tin coin of Tenasserim, 1600s–1700s (British Museum)'
 		},
 		{
 			file: 'Burmese bronze weight with a snake, 1500–1600 (ANS 1957.187.923)',
@@ -7952,15 +7994,23 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-XDF': [
 		{
+			file: 'Dammur cloth of Sennar, 1920s (Textile Research Centre, Leiden, TRC 2016.0034)',
+			shape: 'object',
+			trim: false,
+			alt: 'Dammur, a coarse hand-woven Sudanese cotton cloth, made near Sennar in the 1920s; pieces of it passed as money at Berber in 1814. No picture of Darfur’s own cloth was found'
+		},
+		{
 			file: 'Jibbah Essex Regiment Museum.JPG',
 			shape: 'object',
+			icon: false,
 			crop: { x: 0.12, y: 0.08, width: 0.76, height: 0.56 },
 			trim: false,
-			alt: 'A Sudanese jibba, a patched tunic, of 1885 (Essex Regiment Museum); no picture of Darfur’s own cloth was found'
+			alt: 'A Sudanese jibba, a patched tunic, of 1885 (Essex Regiment Museum)'
 		},
 		{
 			file: "COSV - Darfur 2005 - Draper's shop.jpg",
 			shape: 'object',
+			icon: false,
 			alt: 'A draper’s shop in Darfur, 2005'
 		},
 		{

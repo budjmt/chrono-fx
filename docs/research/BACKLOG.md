@@ -5774,7 +5774,8 @@ own money, as has `X-INJ` since a second search that day; `X-ITC` has a stand-in
     pictures are dealers' or carry no licence. The National Bank of Rwanda's site refuses scripts and the Bank of the Republic of Burundi's was not reachable. One candidate: Commons's 100 francs of 15 September 1960
     (`RwandaBurundiP5-100Francs-600915-donatedth f.jpg`), a collector's site's scan of an image donated to it. Using it as fair use is an exception for the user to decide.
   - **The goods and livestock** (`X-UGC`, `X-SNG`, `X-XBD`, `X-XGZ`, `X-XDF`, `X-XBR`, `X-XKS`, `X-XSK`, cattle, horses, sheep and rice) have pictures since 2026-12-28, some of them stand-ins:
-    see [the pictures README](../../scripts/pictures/README.md#goods-and-livestock-2026-12-28). Still wanted: a ganza, Darfur's cloth and Aksum's brass themselves. Searched later that day without finding
+    see [the pictures README](../../scripts/pictures/README.md#goods-and-livestock-2026-12-28). Still wanted: a ganza, Darfur's cloth and Aksum's brass themselves (nearer stand-ins for the first two were added later that day:
+    a piece of Burmese lump lead money and Sennar's dammur). Searched later that day without finding
     them: the museums above, the V&A, Cleveland, Wellcome, the Library of Congress, _The Indian Antiquary_ for 1897, El-Tounsy's _Voyage au Darfour_ (1845), Masaki's article on guinée cloth (2021, CC BY; its figures are charts and
     maps) and _Archaeology at Aksum, 1993–7_ (its text describes copper strips, but no pieces of brass money were found in it).
   - **A lead not followed:** the same letter says _Two Centuries of American Banking_ (Clain-Stefanelli, 1975), p. 14, pictures a Virginia receipt of 1743 for 561 pounds of

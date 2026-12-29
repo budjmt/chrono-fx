@@ -835,6 +835,9 @@ was read, since a collection's own site may refuse automated requests.
 | Milch cow, cattle, sheep | Fair days at Cahirciveen and Glenties, about 1900 (National Library of Ireland, L_CAB_03872 and L_ROY_09763) | No known copyright restrictions | The photographs' pages on Flickr. |
 | Horse | Rosa Bonheur, The Horse Fair, 1852–55 (Met 87.25) | CC0 | The Met's API: public domain. |
 | Ganza of Pegu | Plate IV of Phayre, Coins of Arakan, of Pegu, and of Burma, 1882 (Internet Archive, `internationalnu01marsgoog`) | Public domain | Printed in 1882. The Archive marks it "not in copyright". |
+| Ganza of Pegu | Piece of lump lead money (R. C. Temple, Notes on Currency and Coinage among the Burmese, plate I, fig. 14; the scan is of the Indian Antiquary 57, 1928, Internet Archive, `in.gov.ignca.16359`) | Public domain | The same plate was printed in the Indian Antiquary 26, 1897. Temple died in 1931. |
+| Livre of the Isles of France and Bourbon | Piastre Decaen, 10 livres, 1810 (Zay, Histoire monétaire des colonies françaises, 1892, p. 261; Internet Archive, `histoiremontai00zayeuoft`) | Public domain | Printed in 1892. |
+| Darfur's cloth | Dammur cloth of Sennar, 1920s (Textile Research Centre, Leiden, TRC 2016.0034) | The Centre's terms (D13, D15): free use, with credit | Its collection page: the photographs "can be used free of charge by anyone who is interested, but please add the reference: 'Courtesy Textile Research Centre, Leiden'", and the number. Read 2026-12-28 in a search engine's extract, as the site asks for a browser check. Europeana's record says "In Copyright", rights "TRC Leiden". |
 | Ganza of Pegu | Burmese bronze weight, 1500–1600 (ANS 1957.187.923) | Public domain | The record's XML (MANTIS): Public Domain Mark for the images. |
 | Moroccan mithqal | Silver mithqals of Rabat, AH 1191 (the photograph at ANS 1917.216.2713), and Marrakesh, AH 1190 (ANS 1917.215.2632), both sides | Public domain | The records' XML (MANTIS): Public Domain Mark for the images. |
 | Chinese silver tael (Qing) | Silver ingot of Nanhai county, 1798 (National Museum of History, Taipei, 83-02755) | CC BY 3.0 TW | Each image's line on the Taiwan Cultural Memory Bank's page: "CC BY 3.0 TW +". |
@@ -1116,6 +1119,15 @@ Eleven gained an icon; Darfur's cloth has a picture in its gallery only.
   Its first two lines read "ὠρόχαλκος, ᾧ χρῶνται πρὸς κόσμον καὶ εἰς συγκοπὴν ἀντὶ νομίσματος".
 - **Uganda's cowries (X-UGC):** figures 81 and 38 of John Roscoe's _The Baganda_ (1911), Buganda's own cowries.
 - **Kazakh sheep (X-XKS):** Prokudin-Gorskii's photograph of fat-tailed sheep in the Golodnaya Steppe, 1905–15 (Library of Congress, "No known restrictions on publication").
+- **Nearer still, later that day:**
+  - Ganza's icon is now a piece of lump lead money (Temple's fig. 14, full size), in place of Phayre's plate, which stays in the gallery. Temple bought it in Mandalay in 1888
+    from a woman who said she had kept it for forty years, and believed it was "genuine currency" (Indian Antiquary 48, 1919, p. 109). He writes: "It was under the name of
+    Ganza that the lump lead or lump spelter currency of Pegu was known to travellers" (p. 149). His piece is lead from Upper Burma, so the caption doesn't call it ganza.
+  - Darfur's cloth has dammur as its icon: undyed cotton, hand spun and woven, labelled "Dammur woven from 'tree' cotton at Hillet Mahmud, Sennar" (Grace Crowfoot's collection). Burckhardt
+    calls dammour at Berber "another substitute for currency", and says its quarter pieces "serve for nothing else than a currency" (Travels in Nubia, p. 234). It is Sennar's cloth, not Darfur's.
+  - The Isles' piastre Decaen of 1810 is added from Zay's engraving.
+  - Searched without a find: Aksum's brass in the reports on Adulis by Peacock and Blue (2007) and by Zazzaro and Manzo; the British Museum's records for "ganza", "dammur" and Darfur
+    cloth; and photographs of the 10 livres of 1810 and the Rwanda and Burundi franc of 1961 there (1857,1221.20 and 1993,1101.94 have none). The Fitzwilliam and the Centre's own site couldn't be read.
 - **Not used:** a photograph of yaks in Tibet (Library of Congress), as Tibet is outside the bodo's area here; Cleveland's Egyptian cattle relief and _Three Horses and Four Grooms_ (CC0) and Hokusai's
   _Rats and rice bales_ (Freer F1904.132, CC0), as those units had pictures by then.
 
