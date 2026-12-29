@@ -676,7 +676,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'The course of exchange at Jamaica in each month of 1836, from the colonial returns: 12 to 19 per cent above the legal £140 currency to £100 sterling.'
+			'The course of exchange at Jamaica in each month of 1836, from the colonial returns: 12 to 19 per cent above the legal £140 currency to £100 sterling. Also British Guiana’s exchange at the end of that year.'
 	},
 	'chalmers-1893': {
 		group: 'fx',
@@ -4196,6 +4196,36 @@ export const CONTEXT: Record<
 		tier: 'C',
 		context:
 			'The US Mint asked every country each year how much more than the local money American gold cost. In Haiti it cost several times the legal price, because the government kept printing paper gourdes.'
+	},
+	'dalton-1855': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A history of British Guiana. Its table of the colony’s salaries for 1815 turns pounds sterling into guilders.'
+	},
+	'martin-1834': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'British Guiana’s exchange on London in the early 1830s, from a survey of the British colonies written at the time.'
+	},
+	'demerary-gazette': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Demerara’s own newspaper. It gives the dollar’s value in sterling and guilders in 1812, and the rate at which the colony took bills on London for taxes in 1813.'
+	},
+	'deleage-1887': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A French visitor to Haiti in 1886. He tells how new paper money pushed up the premium on foreign exchange, and how the National Bank brought it down.'
+	},
+	'marcelin-1892': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A Haitian lawyer on his country’s troubles. He quotes another Haitian writer, Frédéric Marcelin, on the premium on foreign exchange in February 1890, used to estimate the years before it.'
 	},
 	'us-consuls-haiti': {
 		group: 'fx',

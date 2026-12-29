@@ -871,3 +871,62 @@ The peso takes the same 64 for 1862 (D). All were read on the page images, but H
 - **Not read:** Castillo Flores's history of Honduras's coins (1974), which a dealers' newsletter of May 2013 cites. The newsletter refuses scripts, and a collectors' forum on the coins of 1853–62 has a bot check.
 
 **Checked by the financial-history auditor** before integration. It confirmed the quotations and the arithmetic, and found Squier's rate of 1858 and Vera's passage. The first draft had 64 from 1857.
+
+## 28. The Demerara guilder, 1809–37, and Haiti's gourde, 1884–89 (2026-12-28)
+
+### Demerara and Berbice guilder (`X-GYG`), guilders to the pound sterling
+
+Chalmers gives rates for some years only. All 21 missing years now have a value, and three older rows are corrected.
+
+| Years | Guilders | Tier | Source |
+| --- | --- | --- | --- |
+| 1809–11 | 13.9 (12.86 to 15) | D | geometric mean of 1808 and 1812 (derived) |
+| 1812 | 12.86 (to 13) | D | [Royal Gazette](https://www.vc.id.au/edg/18120225edrg.html), 25 February 1812, an almanac's table: "4 s 8 d. the Spanish Dollar … at f 3 the Dollar" (240 ÷ 56 × 3, derived) |
+| 1813 | 12.5 (to 13) | C | [Royal Gazette](https://www.vc.id.au/edg/18130306edrg.html), 6 March 1813, a proclamation: bills taken for taxes "at the rate of f 12 10 to the pound sterling, until further notice" |
+| 1814 | 12.25 (12 to 12.5) | D | geometric mean of 1813 and 1815 (derived) |
+| 1815 | 12 | C | [Dalton](https://archive.org/details/historybritishg01daltgoog) (1855), vol. I, p. 327, the colony's salaries: "800l. Exchange, 12 guilders to the 1l." = 9,600 |
+| 1817–20 | 13 (12 to 14) | D | geometric mean of 1816 and the early 1820s (derived) |
+| 1821–24 | 14 (13¾ to 14¼) | D | Chalmers p. 131, the governor in 1825: "for several years … the medium being therefore 14" |
+| 1828, 1830 | 14.44, 14.81 | D | geometric means of the years on either side (derived) |
+| 1832 | 16.5 (15 to 18) | D | [Martin](https://archive.org/details/historyofbritish02mart) (1834), pp. 133–134: "ranged as high as 16.10", 16 guilders 10 stivers. A peak, so the average was probably lower |
+| 1835 | 13.5 (13 to 14) | D | geometric mean of Martin's 14 and Chalmers's low of 13 (derived) |
+| 1836 | 13.75 | C | [Martin](https://archive.org/details/statisticsofcolo00mart_0) (1839), p. 134, from the Blue Book: 13 guilders 15 stivers on 31 December |
+| 1837 | 14.12 (13¾ to 14½) | D | geometric mean of 1836 and 1838 (derived) |
+
+Older rows corrected:
+
+| Year | Was | Now | Why |
+| --- | --- | --- | --- |
+| 1829 | 14.54, C | 14.625, C | Chalmers p. 133 prints 14½ to 14¾. The first figure had been read as 14⅓ |
+| 1833 | 18, C | 18 (16.5 to 18), D | Martin, writing at the time, has no more than 16½ |
+| 1834 | 13, D | 14, C | Martin: "it is now at 14 f. per £." Chalmers's 13 came "shortly after 1833" with the compensation money, which was paid from August 1835 ([Bank of England](https://www.bankofengland.co.uk/working-paper/2022/the-collection-of-slavery-compensation-1835-43), Working Paper 1,006, PDF p. 7) |
+
+- **"f 12 10"** is 12 guilders 10 stivers, 12½, as a guilder had 20 stivers. The issue of [13 March](https://www.vc.id.au/edg/18130313edrg.html) says the same in words: "altered the Rate of thirteen, to twelve guilders ten the pound sterling". The 13 was fixed on 29 January and published on [6 February](https://www.vc.id.au/edg/18130206edrg.html).
+- **The newspaper.** John Wilmer's transcripts at [vc.id.au](https://www.vc.id.au/edg/transcripts.html) cover 1793–1817 with gaps. The site's `robots.txt` allows the pages. The text of 731 issues (1808, 1810–13, 1815–17 and one each of 1830 and 1831) was searched, by patterns and not line by line. A sterling rate was found only in the issues of February 1812 and February to May 1813. In [April](https://www.vc.id.au/edg/18130420edrg.html) and May 1813 money was sent to London at the same 12½. Bills usually went by sealed tender ("the highest Exchange offered will be preferred"). The film itself was not seen.
+- **The Spanish dollar at three guilders** (Dalton, vol. I, p. 368) gives a pound only with a sterling price for the dollar. The almanac's 4s 8d is used for 1812. No such table was found for 1809–11.
+- **Nothing found** in Rodway's _History of British Guiana_ (vols. I and II) or Netscher (1888).
+
+### Haiti's gourde (`HTG`), gourdes to the dollar
+
+| Years | Gourdes | Tier | Source |
+| --- | --- | --- | --- |
+| 1884 | 1.03 | D | the par of 5 francs, one more year. The state's first paper of its own now circulated; the Bank bought it back and "évita une trop grande dépréciation" ([Deléage](https://manioc.org/sites/default/files/2024-02/haitien188_0.pdf) 1887, p. 183) |
+| 1885 | 1.45 (1.275 to 1.65) | D | geometric mean of Deléage's two premiums, p. 183: "jusqu'à 65 0/0", then "27 ou 28 0/0" |
+| 1886 | 1.41 (1.275 to 1.55) | D | geometric mean (derived) of the 27½% and of his "trois mille gourdes (environ … dix mille francs)", p. 57. [F. Marcelin](https://archive.org/details/hatietsabanquen00marcgoog) (1896), p. 55, has a "change très élevé" in April |
+| 1887–89 | 1.35 (1.275 to 1.5) | D | geometric mean of the 27½% and of February 1890, 43% (F. Marcelin, quoted by [L.-J. Marcelin](https://archive.org/details/hatisesguerresc00marcgoog) 1892, p. 86). F. Marcelin, p. 57, on 1886–92: "souvent montait jusqu'à 50 0/0" |
+
+- **The scanned text of F. Marcelin, p. 57, has 30%; the page has 50%.** The premiums were read on the page images; Deléage's p. 57 in the scanned text.
+- **Dollars or francs.** The sources give a premium on _exchange_, without saying on which money. It is taken on the American dollar, as for 1890–1918. If it was on the franc, the gourde was about 3% lower.
+- **The dates are loose.** Deléage gives none for the fall to 27 or 28%; L.-J. Marcelin puts it in 1885. The 43% of 1890 followed a civil war, so 1887 may be too high and 1889 too low.
+- **Two issues of paper.** The notes voted in October 1884, still being engraved then ([FRUS 1885](https://history.state.gov/historicaldocuments/frus1885/d340), document 340), were the second issue, of 1885.
+- **1903 stays empty.** The US consul has gold "rising from 150 to 600 per cent" that year, 2.5 to 7 gourdes. No dated reading was found in American newspapers, the 1903 trade bulletins, Dalbémar (1913), Firmin (1905) or Marcelin.
+- **Not read:** Gallica's _Documents pour l'histoire d'Haïti. Révolutions de 1888–1889_, which refuses scripts, and Châtelain's _La Banque nationale_ (1954).
+- **Suriname, 1803–05, 1808–10 and 1815**, was not searched again: R-129 had read its newspaper by eye. The Demerara papers give no Surinam rate either.
+
+### Saint-Domingue's livre (`X-HTL`), 1796–1800
+
+No new source. The par of 150 livres to 100 livres tournois was already carried through 1790–95 and 1801–13 at tier D. The years between were empty only because the app had no French money for them, and it now has the franc from 1795. They take the same par, with the franc at 81/80 livre: 8.12 livres to the dollar (derived). That is close to the island's own rating of the Spanish dollar, 8 livres 5 sous. No market rate is known, and every note says so.
+
+### Checks
+
+**Checked by the financial-history auditor** before integration, and its points checked again here on the pages. It found the rates of 1812 and 1815, the misread fraction of 1829 and the date of the compensation money, and showed that Haiti already had state paper in 1884 and that the value for 1886 was too low. Saint-Domingue's five years were not part of the audit.

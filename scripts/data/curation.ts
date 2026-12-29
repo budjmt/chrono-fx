@@ -53,7 +53,8 @@ import {
 	macgregor1833,
 	surinameOrdinances,
 	lans1842,
-	graham1988
+	graham1988,
+	deleage1887
 } from './cite.js';
 import {
 	GUADELOUPE,
@@ -6974,6 +6975,18 @@ export const FX_PEGS: Peg[] = [
 		])
 	},
 	{
+		id: 'HTG',
+		to: 'X-FRR',
+		ratio: 0.2,
+		years: [1884, 1884],
+		tier: 'D',
+		note: 'The par of 5 francs, carried on for a year. The state now issued paper money of its own, which may have passed a little below coin. The National Bank bought it back on time and kept it from falling far. No rate was found.',
+		cite: deleage1887(
+			183,
+			'elle le fit avec régularité, et évita une trop grande dépréciation du papier.'
+		)
+	},
+	{
 		id: 'X-TON',
 		to: 'GBP',
 		ratio: 1,
@@ -7822,7 +7835,7 @@ export const FX_PEGS: Peg[] = [
 		id: 'X-HTL',
 		to: 'X-FRR',
 		ratio: 1.5 * (81 / 80),
-		years: [1801, 1813],
+		years: [1796, 1813],
 		tier: 'D',
 		note: 'Derived from a fixed rate. The par of 150 to 100 livres tournois carried on to the gourde of 1813, with the franc at 81/80 livre: no rate is known for these years.',
 		cite: read(

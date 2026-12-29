@@ -747,9 +747,89 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-18'
 		}
 	},
+	'dalton-1855': {
+		id: 'dalton-1855',
+		name: 'Dalton, The History of British Guiana, vol. I (the colony’s salaries for 1815)',
+		url: 'https://archive.org/details/historybritishg01daltgoog',
+		license: 'Public domain (1855)',
+		ref: {
+			type: 'book',
+			author: 'Dalton, H. G.',
+			date: '1855',
+			title: 'The History of British Guiana',
+			publisher: 'Longman',
+			detail: 'Vol. I, p. 327',
+			url: 'https://archive.org/details/historybritishg01daltgoog',
+			retrieved: '2026-12-28'
+		}
+	},
+	'martin-1834': {
+		id: 'martin-1834',
+		name: 'Martin, History of the British Colonies, vol. II (British Guiana’s exchange, 1831–34)',
+		url: 'https://archive.org/details/historyofbritish02mart',
+		license: 'Public domain (1834)',
+		ref: {
+			type: 'book',
+			author: 'Martin, R. M.',
+			date: '1834',
+			title: 'History of the British Colonies',
+			publisher: 'Cochrane',
+			detail: 'Vol. II, pp. 133–134',
+			url: 'https://archive.org/details/historyofbritish02mart',
+			retrieved: '2026-12-28'
+		}
+	},
+	'demerary-gazette': {
+		id: 'demerary-gazette',
+		name: 'Essequebo and Demerary Royal Gazette, transcribed (the exchange of 1812 and 1813)',
+		url: 'https://www.vc.id.au/edg/18130306edrg.html',
+		license:
+			'Newspaper in the public domain; transcript CC BY-ND-NC 1.0 (figures and short quotations used)',
+		ref: {
+			type: 'webpage',
+			author: 'Wilmer, J. (transcriber)',
+			date: '1813',
+			title: 'Essequebo and Demerary Royal Gazette',
+			detail: '25 February 1812; 6 February, 6 March and 20 April 1813',
+			url: 'https://www.vc.id.au/edg/18130306edrg.html',
+			retrieved: '2026-12-28'
+		}
+	},
+	'deleage-1887': {
+		id: 'deleage-1887',
+		name: 'Deléage, Haïti en 1886 (the premium on exchange, 1885–86)',
+		url: 'https://manioc.org/sites/default/files/2024-02/haitien188_0.pdf',
+		license: 'Public domain (published 1887)',
+		ref: {
+			type: 'book',
+			author: 'Deléage, P.',
+			date: '1887',
+			title: 'Haïti en 1886',
+			publisher: 'Dentu',
+			detail: 'P. 183',
+			url: 'https://manioc.org/sites/default/files/2024-02/haitien188_0.pdf',
+			retrieved: '2026-12-28'
+		}
+	},
+	'marcelin-1892': {
+		id: 'marcelin-1892',
+		name: 'Marcelin, L.-J., Haïti: ses guerres civiles (the premium on exchange in February 1890, quoting F. Marcelin)',
+		url: 'https://archive.org/details/hatisesguerresc00marcgoog',
+		license: 'Public domain (published 1892)',
+		ref: {
+			type: 'book',
+			author: 'Marcelin, L.-J.',
+			date: '1892',
+			title: 'Haïti: ses guerres civiles',
+			publisher: 'Rousseau',
+			detail: 'P. 86',
+			url: 'https://archive.org/details/hatisesguerresc00marcgoog',
+			retrieved: '2026-12-28'
+		}
+	},
 	'martin-1839': {
 		id: 'martin-1839',
-		name: 'Martin, R. M., Statistics of the Colonies of the British Empire (Jamaica’s exchange by month, 1836)',
+		name: 'Martin, R. M., Statistics of the Colonies of the British Empire (the exchanges of Jamaica and British Guiana, 1836)',
 		url: 'https://archive.org/details/statisticsofcolo00mart_0',
 		license: 'Public domain (1839)',
 		ref: {
@@ -758,7 +838,7 @@ export const SOURCES: Record<string, Source> = {
 			date: '1839',
 			title: 'Statistics of the Colonies of the British Empire',
 			publisher: 'W. H. Allen',
-			detail: 'p. 20',
+			detail: 'pp. 20 and 134',
 			url: 'https://archive.org/details/statisticsofcolo00mart_0',
 			retrieved: '2026-12-18'
 		}

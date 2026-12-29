@@ -9038,6 +9038,49 @@ export const scherzer1857 = (page: number, quote: string | string[]): Citation =
 		archive('durchdiemittel00sche'),
 		quote
 	);
+export const dalton1855 = (page: number, quote: string): Citation =>
+	read(
+		`Dalton, H. G. (1855). The History of British Guiana, vol. I. London: Longman, p. ${page}`,
+		archive('historybritishg01daltgoog'),
+		quote
+	);
+/** Demerara's newspaper, in a transcript made from microfilm. */
+export const demerary1813 = (issue: string, page: string, quote: string): Citation =>
+	read(
+		`Essequebo and Demerary Royal Gazette, ${issue} (transcript by J. Wilmer)`,
+		`https://www.vc.id.au/edg/${page}edrg.html`,
+		quote
+	);
+export const martin1834 = (pages: string, quote: string | string[]): Citation =>
+	read(
+		`Martin, R. M. (1834). History of the British Colonies, vol. II. London: Cochrane, pp. ${pages}`,
+		archive('historyofbritish02mart'),
+		quote
+	);
+export const martinGuiana1839 = (quote: string): Citation =>
+	read(
+		'Martin, R. M. (1839). Statistics of the Colonies of the British Empire. London: W. H. Allen, p. 134',
+		archive('statisticsofcolo00mart_0'),
+		quote
+	);
+export const deleage1887 = (page: number, quote: string | string[]): Citation =>
+	read(
+		`Deléage, P. (1887). Haïti en 1886. Paris: Dentu, p. ${page}`,
+		'https://manioc.org/sites/default/files/2024-02/haitien188_0.pdf',
+		quote
+	);
+export const marcelin1892 = (page: number, quote: string): Citation =>
+	read(
+		`Marcelin, L.-J. (1892). Haïti: ses guerres civiles. Paris: Rousseau, p. ${page}`,
+		archive('hatisesguerresc00marcgoog'),
+		quote
+	);
+export const marcelin1896 = (page: number, quote: string): Citation =>
+	read(
+		`Marcelin, F. (1896). Haïti et sa Banque nationale. Paris: Kugelmann, p. ${page}`,
+		archive('hatietsabanquen00marcgoog'),
+		quote
+	);
 export const wells1857 = (page: number, quote: string | string[]): Citation =>
 	read(
 		`Wells, W. V. (1857). Explorations and Adventures in Honduras. New York: Harper, p. ${page}`,

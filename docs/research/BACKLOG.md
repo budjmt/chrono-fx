@@ -3440,8 +3440,8 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   now about 91 albus (it was 106, from 1777's silver).
   The livre of Saint-Domingue (`X-HTL`, 1672–1813) is added, from McCusker (1978), pp. 280–290, in the user's borrowed
   copy: the colonial par of 133⅓ livres to 100 livres tournois (1672–1726), then 150 (C), the Gazette de
-  Saint-Domingue's yearly averages for 1764–1774 (B), and the par carried to 1813 at D (1796–1800 empty: the app has
-  no French money for them). It links to Haiti's first gourde at 8 livres 5 sous (1813, C).
+  Saint-Domingue's yearly averages for 1764–1774 (B), and the par carried to 1813 at D (1796–1800 were empty until
+  2026-12-28, when the app had the franc for them: R-136, §28). It links to Haiti's first gourde at 8 livres 5 sous (1813, C).
   Predecessors, display only: the Danish rigsdaler courant to the Norwegian speciedaler (1.25, B), the Spanish dollar to
   the Costa Rican peso (1, C), the Korean yen to the North Korean won (par, B), the French franc to the Madagascar–Comores
   CFA franc (1.7, B) and to the CFP franc (2.40 in December 1945, B; a duplicate link of 2026-12-15 removed 2026-12-16). Not linked: Haiti's first gourde (it replaced
@@ -6962,7 +6962,7 @@ On 2026-12-25 ([§23](investigations/R-136-silver-pesos/REPORT.md#23-haitis-civi
 Later the same day ([§24](investigations/R-136-silver-pesos/REPORT.md#24-haiti-by-month-and-five-colonial-pounds-2026-12-25)): Haiti's 1868 and 1869 by month, from market letters in two Dutch papers as well as the _Herald_, and estimates for the years McCusker leaves out in five colonies.
 The KB's open file of Dutch papers then gave August 1868, a firmer March 1869 and a sourced 1866 ([§25](investigations/R-136-silver-pesos/REPORT.md#25-haitis-letters-in-the-kbs-open-file-1866-and-186869-2026-12-25)).
 On 2026-12-28 the pounds of seven American states gained their war years, 1775–83, from the states' own scales of depreciation, and Virginia's follows its paper in 1777–81 ([§26](investigations/R-136-silver-pesos/REPORT.md#26-seven-american-states-pounds-in-the-revolutionary-war-177583-2026-12-28)).
-Still without a reading: Haiti in January, June and September 1868. Honduras's copper real (1832–62) and its peso of 1862 gained values on 2026-12-28 ([§27](investigations/R-136-silver-pesos/REPORT.md#27-hondurass-copper-money-183262-2026-12-28)). Still empty: Honduras 1863–69, the Dominican paper in 1866, North Carolina in 1712–14 and 1716–21, New Jersey, Maryland and Georgia in 1781, and South Carolina in 1781–82.
+Still without a reading: Haiti in January, June and September 1868. Honduras's copper real (1832–62) and its peso of 1862 gained values on 2026-12-28 ([§27](investigations/R-136-silver-pesos/REPORT.md#27-hondurass-copper-money-183262-2026-12-28)). The Demerara guilder's 21 missing years between 1809 and 1837 and Haiti's gourde of 1884–89 followed the same day ([§28](investigations/R-136-silver-pesos/REPORT.md#28-the-demerara-guilder-180937-and-haitis-gourde-188489-2026-12-28)). Still empty: Haiti in 1903, Honduras 1863–69, the Dominican paper in 1866, North Carolina in 1712–14 and 1716–21, New Jersey, Maryland and Georgia in 1781, and South Carolina in 1781–82.
 
 The app goes from the Spanish dollar, which it ends in 1821, to the national moneys of the 1850s to 1870s. Between them stood Peru's peso (1822–63), the Central American Republic's (from 1824) and
 Colombia's (1819–37). R-129 has assays by Eckfeldt and Du Bois for each ([report, "Gaps"](investigations/R-129-americas-oceania-currencies/REPORT.md#gaps-not-proposed)).

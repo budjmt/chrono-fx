@@ -1,5 +1,5 @@
 /**
- * Haiti's paper gourde, 1890–1918, mostly from the premium on American gold. Until 2026-12-25 the app had the
+ * Haiti's paper gourde, 1885–1918, mostly from the premium on American gold. Until 2026-12-25 the app had the
  * legal par of 5 francs for these years.
  *
  * The US Mint asked every country for the year's "premium on gold". Its answers mean what they say: a
@@ -12,10 +12,22 @@
  * The Mint's own answers start in 1897. They were read on the page images for 1897–1902 and 1915–18. Those for
  * 1890–96 and 1901 are the US consuls': the report from Port-au-Prince has a table for 1890–96, which the
  * National Bank of Haiti's (Mint report of 1900, p. 373) repeats except for 37½ in 1896; the consul at Cape
- * Haitien has 17, 13, 18, 22 and 39% for 1892–96. 1914 is one dispatch. Nothing usable was found for 1884–89 or
- * 1903 ("from 150 to 600 per cent").
+ * Haitien has 17, 13, 18, 22 and 39% for 1892–96. 1914 is one dispatch. Nothing usable was found for 1903
+ * ("from 150 to 600 per cent").
+ *
+ * 1885–89 (R-136, 2026-12-28) are from Deléage, who was there in 1886, and two Haitian writers named Marcelin.
+ * The premium is on exchange ("la prime du change"), not said to be on the dollar or on the franc. The state's first paper of 1884
+ * stayed near par (curation.ts); its second, two millions voted in October 1884, came out in 1885.
  */
-import { citeText, doc, read, type Citation } from '../cite.js';
+import {
+	citeText,
+	deleage1887,
+	doc,
+	marcelin1892,
+	marcelin1896,
+	read,
+	type Citation
+} from '../cite.js';
 import type { Tier } from '../../../src/lib/domain/types.js';
 import type { GapYearRate } from './gap-years-fx.js';
 
@@ -145,7 +157,42 @@ const LAW_1913 = doc(
 	'at the rate of four and a half gourdes for one dollar gold'
 );
 
+const PAPER_1885 = deleage1887(183, [
+	'jetait de nouveau, en 1885, deux millions de gourdes-papier sur le marché. — La prime du change bondit jusqu’à 65 0/0.',
+	'La prime revint insensiblement à 27 ou 28 0/0.'
+]);
+const FRANCS_1886 = deleage1887(
+	57,
+	'deux ou trois mille gourdes (environ huit ou dix mille francs)'
+);
+const LOAN_1886 = marcelin1896(55, 'Billets contre or (change très élevé)');
+const FEBRUARY_1890 = marcelin1892(86, 'En février de cette année (1890) le change était à 43 %');
+const UP_TO_50 = marcelin1896(57, 'le change souvent montait jusqu’à 50 0/0');
+
 export const HAITI_FX: GapYearRate[] = [
+	row(
+		1885,
+		Math.sqrt(rate(65) * rate(27.5)),
+		'deleage-1887',
+		'D',
+		`An estimate: about 1.45 paper gourdes to the dollar. New paper money sent the premium on exchange up to 65%; it then fell back to 27 or 28%. This is the middle (geometric mean, derived) of 1.65 and 1.275. If the premium was reckoned in francs, it would be about 4% more. ${citeText(PAPER_1885)}`
+	),
+	row(
+		1886,
+		Math.sqrt(rate(27.5) * 1.55),
+		'deleage-1887',
+		'D',
+		`An estimate: about 1.41 paper gourdes to the dollar, between 1.275 and 1.55 (their geometric mean, derived). The premium on exchange was back to 27 or 28% by the time Deléage wrote, late in the year, but a loan of April was made at a “very high” exchange. He also reckons a gourde at 3⅓ to 4 francs, 1.30 to 1.55 to the dollar (derived). ${citeText(PAPER_1885)} ${citeText(FRANCS_1886)} ${citeText(LOAN_1886)}`
+	),
+	...[1887, 1888, 1889].map((year) =>
+		row(
+			year,
+			Math.sqrt(rate(27.5) * rate(43)),
+			'marcelin-1892',
+			'D',
+			`An estimate: about 1.35 paper gourdes to the dollar. No rate for the year was found. It lies between the premiums on exchange of 27½% in 1886 and 43% in February 1890, after the civil war (their geometric mean, derived), so 1887 may be too high and 1889 too low. Between 1886 and 1892 it “often rose to 50%”. ${citeText(FEBRUARY_1890)} ${citeText(UP_TO_50)}`
+		)
+	),
 	...PORT_AU_PRINCE.map(([year, premium, printed]) =>
 		row(
 			year,
@@ -216,6 +263,11 @@ export const HAITI_FX: GapYearRate[] = [
 ];
 
 export const HAITI_CITES: { label: string; cite: Citation }[] = [
+	{ label: 'HTG 1885–86', cite: PAPER_1885 },
+	{ label: 'HTG 1886', cite: LOAN_1886 },
+	{ label: 'HTG 1886, in francs', cite: FRANCS_1886 },
+	{ label: 'HTG 1887–89, February 1890', cite: FEBRUARY_1890 },
+	{ label: 'HTG 1887–89, up to 50%', cite: UP_TO_50 },
 	{ label: 'HTG 1890–96', cite: TABLE_1896 },
 	{ label: 'HTG 1900', cite: YEAR_1900 },
 	{ label: 'HTG 1901', cite: YEAR_1901 },

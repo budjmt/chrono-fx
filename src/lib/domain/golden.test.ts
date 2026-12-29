@@ -751,6 +751,25 @@ describe('golden: historical exchange rates', () => {
 	it('the Demerara guilder against sterling (Chalmers)', () => {
 		near(amount(run(1, 'GBP', 1831, 'X-GYG', 1831)), 15, 1e-3);
 		near(amount(run(1, 'GBP', 1833, 'X-GYG', 1833)), 18, 1e-3);
+		// The years Chalmers leaves out (R-136): the colony's newspaper, Martin, and estimates between rates
+		for (const [year, guilders, tier] of [
+			[1810, 13.9, 'D'],
+			[1812, 12.86, 'D'],
+			[1813, 12.5, 'C'],
+			[1814, 12.25, 'D'],
+			[1815, 12, 'C'],
+			[1818, 13, 'D'],
+			[1823, 14, 'D'],
+			[1829, 14.625, 'C'], // 14½ to 14¾; once misread as 14⅓
+			[1832, 16.5, 'D'],
+			[1834, 14, 'C'], // the low of 13 came with the compensation payments, from August 1835
+			[1835, 13.5, 'D'],
+			[1836, 13.75, 'C']
+		] as const) {
+			const r = run(1, 'GBP', year, 'X-GYG', year);
+			near(amount(r), guilders, 1e-3);
+			expect(r.ok && r.tier, String(year)).toBe(tier);
+		}
 		expect(run(1, 'GBP', 1831, 'X-GYG', 1831)).toMatchObject({ tier: 'C' });
 	});
 
@@ -1215,6 +1234,10 @@ describe('golden: historical exchange rates', () => {
 		const r = run(150, 'X-HTL', 1750, 'X-XLT', 1750);
 		near(amount(r), 100, 0.001);
 		expect(r.ok && r.tier).toBe('C');
+		// The par carried on past the livre tournois, against the franc (R-136: from 1796, not 1801)
+		const f = run(151.875, 'X-HTL', 1798, 'X-FRR', 1798);
+		near(amount(f), 100, 0.01);
+		expect(f.ok && f.tier).toBe('D');
 		const s = run(157.78, 'X-HTL', 1766, 'X-XLT', 1766);
 		near(amount(s), 100, 0.001);
 		// The Gazette's rate is B, but the path runs through the livre tournois's market rate (C).
@@ -9683,9 +9706,13 @@ describe('golden: North Korea’s markets (R-008, R-021)', () => {
 	});
 });
 
-describe('golden: Haiti’s paper gourde, 1890–1919 (2026-12-25)', () => {
+describe('golden: Haiti’s paper gourde, 1885–1919 (2026-12-25)', () => {
 	it('takes the premium on American gold on top of the dollar', () => {
 		for (const [year, gourdes, tier] of [
+			[1885, 1.4504, 'D'], // R-136: between 65% and 27½%
+			[1884, 1.0347, 'D'],
+			[1886, 1.4058, 'D'],
+			[1888, 1.3503, 'D'],
 			[1890, 1.1875, 'C'],
 			[1895, 1.2, 'C'],
 			[1896, 1.39, 'C'],
@@ -9715,7 +9742,7 @@ describe('golden: Haiti’s paper gourde, 1890–1919 (2026-12-25)', () => {
 	});
 
 	it('shows the years between known rates as orders of magnitude at best', () => {
-		for (const year of [1886, 1903]) {
+		for (const year of [1903]) {
 			const r = run(1, 'USD', year, 'HTG', year, 'cti');
 			expect(!r.ok || r.tier === 'E', String(year)).toBe(true);
 		}

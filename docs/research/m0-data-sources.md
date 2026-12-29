@@ -1861,8 +1861,8 @@ worker (tables and pars checked against the page images; transcription in `.cach
 - **1764–1774:** yearly averages of the monthly rates on Paris in the _Gazette de Saint-Domingue_, tables 4.8 (Cap
   Français, pp. 289) and 4.9 (Port-au-Prince, p. 290), B: Cap Français for 1764–1770, the two combined for 1771 as
   McCusker does (152.88, derived), Port-au-Prince for 1772–1774, where Cap Français has only a few months.
-- **1790–1795 and 1801–1813:** the par carried on, D (the franc at 81/80 livre). 1796–1800 stay empty: the app has no
-  French money for them.
+- **1790–1795 and 1801–1813:** the par carried on, D (the franc at 81/80 livre). 1796–1800 were empty
+  until 2026-12-28, when the par was carried through them too: the app now has the franc from 1795 (R-136, §28).
 - **Link:** to Haiti's first gourde in 1813 at 8 livres 5 sous (Wikipedia), which is the island's rating of the
   piastre gourde in a price list of 1786 (p. 286, n. 90).
 
@@ -2938,6 +2938,7 @@ Details in [R-136's report, §16](investigations/R-136-silver-pesos/REPORT.md#16
 - **The American states' pounds, 1784–93** (2026-12-25): Kelly's _Universal Cambist_ (1821), p. 353, public domain, checked against Morris (1782) and Jefferson (1784).
 - **Seven states' pounds in the war, 1775–83** (2026-12-28): the states' own scales of depreciation, paper for one in coin by month. `nj-acts-1784` (New Jersey's acts of 1781), `hening-10-1822` (Virginia, 1781; in place of McCusker's coin rates for 1777–81), `nc-records-24` (North Carolina, 1783), `sc-statutes-1838` (South Carolina, 1783), `georgia-digest-1800` (Georgia, 1783) and `phillips-1866` (Pennsylvania, Delaware, Maryland), all public domain (R-136, §26).
 - **Honduras's copper money, 1832–62** (2026-12-28): `dunlop-1847`, `squier-1855`, `squier-1858`, `scherzer-1857`, `wells-1857` and `lazo-1888`, all public domain, and `heritage-3032`, an auction catalogue's note, copyrighted: one figure and a short quotation. The auction site refuses scripts, so it was read in a browser (R-136, §27).
+- **The Demerara guilder, 1809–37, and Haiti's gourde, 1884–89** (2026-12-28): `dalton-1855`, `martin-1834`, `martin-1839`, `deleage-1887` and `marcelin-1892`, all public domain, and `demerary-gazette`, a newspaper transcript under CC BY-ND-NC 1.0: three figures and short quotations (R-136, §28).
 
 ### Currencies named in other currencies' articles (2026-12-21)
 
@@ -4312,7 +4313,7 @@ already explained in their notes. What it changed:
     document 519): 1½ million gourdes at $312,500, which also shows that a premium of 380% means 4.8. 1915 ran from 430 to 870%; that September the American
     admiral used five (FRUS 1915, document 617). For 1918 the Mint has 300 to 400%, against General Catlin's five, so D.
 
-  - **Still missing:** 1884–89 and 1903 (a consul has "from 150 to 600 per cent"). The Mint's report of 1904 doesn't have Haiti's answers. Nothing for 1884–89 in
+  - **Still missing:** 1903 (a consul has "from 150 to 600 per cent"). 1884–89 were filled on 2026-12-28 from Deléage and Marcelin (R-136, §28). The Mint's report of 1904 doesn't have Haiti's answers. Nothing for 1884–89 in
     the Mint's reports, _Foreign Relations_, the consuls' _Commercial Relations_ or the Statesman's Year-Book of those years; a law of October 1884 issued two million
     gourdes "to circulate on a par with the silver money" (FRUS 1885, document 340).
   - **Sources:** 1904–11 and 1913, Haiti's answers in the US Mint's annual reports, C. 1895 was first the Statesman's Year-Book of 1896 (p. 664), which doesn't

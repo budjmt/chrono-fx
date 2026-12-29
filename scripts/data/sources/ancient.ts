@@ -43,6 +43,10 @@ import {
 	squier1858,
 	vera1899,
 	wells1857,
+	dalton1855,
+	demerary1813,
+	martin1834,
+	martinGuiana1839,
 	eckfeldt1842,
 	eckfeldt1852,
 	flatt1988,
@@ -11585,29 +11589,79 @@ const STAR_PAGODA: Standard[] = [
 ];
 /**
  * The guilder of Demerara, Essequibo and Berbice (R-097, 2026-12-17), in guilders to the pound
- * sterling from the exchanges Chalmers gives, chapter IX (fractions read from the page images).
+ * sterling from the exchanges Chalmers gives, chapter IX (fractions read from the page images). The years
+ * he leaves out (R-136, 2026-12-28) come from Martin and the colony's newspaper; those still without a rate
+ * lie between the rates on either side, at their geometric mean (D).
  */
 const guilder = (
 	years: [Year, Year],
 	value: number,
 	tier: Tier,
 	how: string,
-	cite: Citation,
-	range?: [number, number]
+	cites: Citation | Citation[],
+	range?: [number, number],
+	source = 'chalmers-1893'
 ): AncientAnchor => ({
 	year: (years[0] + years[1]) / 2,
 	span: (years[1] - years[0]) / 2,
 	value,
 	...(range ? { low: range[0], high: range[1] } : {}),
 	tier,
-	source: 'chalmers-1893',
-	note: `${years[0] === years[1] ? years[0] : `${years[0]}–${years[1]}`}: ${how}, ${value} guilders to the pound sterling. ${citeText(checkedOne(`ANCIENT X-GYG ${years.join('–')}`, cite))}`
+	source,
+	note: `${years[0] === years[1] ? years[0] : `${years[0]}–${years[1]}`}: ${how}, ${value} guilders to the pound sterling. ${[
+		cites
+	]
+		.flat()
+		.map((cite) => citeText(checkedOne(`ANCIENT X-GYG ${years.join('–')}`, cite)))
+		.join(' ')}`
 });
 const GUIANA_1829 = CHALMERS(133, [
 	'which had not been higher than',
 	'had risen still higher, to 15, in 1831',
 	'the exchange rose to 18 guilders per pound, as against the eighteenth century'
 ]);
+const GUIANA_1808 = CHALMERS(
+	129,
+	'as the exchange for Government Bills has lately been as high as 15 guilders'
+);
+const GUIANA_1816 = CHALMERS(126, '12 guilders per £. sterling');
+const GUIANA_1825 = CHALMERS(131, [
+	'The exchange for several years has generally continued between',
+	'the medium being therefore 14'
+]);
+const GUIANA_1838 = CHALMERS(134, 'or FL 2,176,129 at the current rate of exchange');
+const GUIANA_FEB_1813 = demerary1813(
+	'6 February 1813',
+	'18130206',
+	'at the rate of Thirteen Guilders to the Pound Sterling'
+);
+const GUIANA_MAR_1813 = demerary1813(
+	'6 March 1813',
+	'18130306',
+	'in payment of Taxes, at the rate of f 12 10 to the pound sterling, until further notice'
+);
+const GUIANA_1834 = martin1834('133–134', [
+	'for many years it has been at 14 f. per £. except for the year 1832, and part of 31 and 33, when it ranged as high as 16.10 f. per £.',
+	'it is now at 14 f. per £.'
+]);
+const GUIANA_1836 = martinGuiana1839(
+	'It is now (December 31, 1836,) at 13:15 guilders to the pound sterling.'
+);
+const GUIANA_1812 = demerary1813(
+	'25 February 1812',
+	'18120225',
+	'The Course of Exchange, of 4 s 8 d. the Spanish Dollar brought into Demerary Currency, at f 3 the Dollar.'
+);
+const GUIANA_APR_1813 = demerary1813(
+	'20 April 1813',
+	'18130420',
+	'1,200 Pounds Sterling, at f 12 - 10'
+);
+const GUIANA_1815 = dalton1855(
+	327,
+	'Colony agents in London, 800l. Exchange, 12 guilders to the 1l. each'
+);
+const GUIANA_LOW_13 = CHALMERS(135, 'by 1838 the exchange was up to');
 const GUIANA_GUILDER: AncientAnchor[] = [
 	guilder(
 		[1796, 1807],
@@ -11621,14 +11675,67 @@ const GUIANA_GUILDER: AncientAnchor[] = [
 		15,
 		'D',
 		'the exchange on government bills, “lately … as high as 15 guilders”',
-		CHALMERS(129, 'as the exchange for Government Bills has lately been as high as 15 guilders')
+		GUIANA_1808
 	),
 	guilder(
-		[1816, 1816],
+		[1809, 1811],
+		13.9,
+		'D',
+		'an estimate, no rate was found: between 15 in 1808 and 12.86 in 1812 (their geometric mean, derived)',
+		[GUIANA_1808, GUIANA_1812],
+		[12.86, 15]
+	),
+	guilder(
+		[1812, 1812],
+		12.86,
+		'D',
+		'from an almanac’s table that reckons the Spanish dollar at 3 guilders and at 4s 8d sterling (240 ÷ 56 × 3, derived); a reckoning, not a market rate',
+		GUIANA_1812,
+		[12.86, 13],
+		'demerary-gazette'
+	),
+	guilder(
+		[1813, 1813],
+		12.5,
+		'C',
+		'the rate at which the colony took bills on London for taxes from 6 March, 12 guilders 10 stivers; from 6 February it had been 13. Money was sent to London at the same 12½ in April',
+		[GUIANA_MAR_1813, GUIANA_FEB_1813, GUIANA_APR_1813],
+		[12.5, 13],
+		'demerary-gazette'
+	),
+	guilder(
+		[1814, 1814],
+		12.25,
+		'D',
+		'no rate was found: between 12½ in 1813 and 12 in 1815 (their geometric mean, derived)',
+		[GUIANA_MAR_1813, GUIANA_1815],
+		[12, 12.5]
+	),
+	guilder(
+		[1815, 1815],
 		12,
 		'C',
-		'Berbice’s paper guilders, reported in 1816 at par',
-		CHALMERS(126, '12 guilders per £. sterling')
+		'the rate at which the colony reckoned its London agents’ pay for the year, equal to the old par; not a market rate',
+		GUIANA_1815,
+		undefined,
+		'dalton-1855'
+	),
+	guilder([1816, 1816], 12, 'C', 'Berbice’s paper guilders, reported in 1816 at par', GUIANA_1816),
+	guilder(
+		[1817, 1820],
+		13,
+		'D',
+		'an estimate, no rate was found: between 12 in 1816 and 14 in the early 1820s (their geometric mean, derived)',
+		[GUIANA_1816, GUIANA_1825],
+		[12, 14]
+	),
+	guilder(
+		[1821, 1824],
+		14,
+		'D',
+		'the governor wrote in 1825 that the exchange had kept near this “for several years”; how many is not said',
+		GUIANA_1825,
+		[13.75, 14.25]
 	),
 	guilder(
 		[1825, 1825],
@@ -11638,10 +11745,30 @@ const GUIANA_GUILDER: AncientAnchor[] = [
 		CHALMERS(131, ['the medium being therefore 14', 'British shilling at 14 stivers'])
 	),
 	guilder([1826, 1827], 14.25, 'D', 'not higher than 14¼', GUIANA_1829),
-	guilder([1829, 1829], 14.54, 'C', 'between 14⅓ and 14¾ (the midpoint)', GUIANA_1829, [
-		14 + 1 / 3,
-		14.75
-	]),
+	guilder(
+		[1828, 1828],
+		14.44,
+		'D',
+		'no rate was found: between those of 1826–27 and 1829 (their geometric mean, derived). Martin has 14 “for many years”',
+		[GUIANA_1829, GUIANA_1834],
+		[14, 14.75]
+	),
+	guilder(
+		[1829, 1829],
+		14.625,
+		'C',
+		'between 14½ and 14¾ (the midpoint)',
+		GUIANA_1829,
+		[14.5, 14.75]
+	),
+	guilder(
+		[1830, 1830],
+		14.81,
+		'D',
+		'no rate was found: between those of 1829 and 1831 (their geometric mean, derived). Martin has 14 “for many years”',
+		[GUIANA_1829, GUIANA_1834],
+		[14, 15]
+	),
 	guilder(
 		[1831, 1831],
 		15,
@@ -11649,20 +11776,63 @@ const GUIANA_GUILDER: AncientAnchor[] = [
 		'the exchange in 1831',
 		CHALMERS(132, 'at the current exchange of 15 guilders per pound')
 	),
-	guilder([1833, 1833], 18, 'C', 'the exchange two years after 1831', GUIANA_1829),
+	guilder(
+		[1832, 1832],
+		16.5,
+		'D',
+		'the highest exchange Martin gives for 1831–33, 16 guilders 10 stivers, so the average was probably lower; Chalmers has 15 in 1831 and 18 by 1833',
+		[GUIANA_1834, GUIANA_1829],
+		[15, 18],
+		'martin-1834'
+	),
+	guilder(
+		[1833, 1833],
+		18,
+		'D',
+		'the exchange two years after 1831, by Chalmers. Martin, writing at the time, has it no higher than 16 guilders 10 stivers',
+		[GUIANA_1829, GUIANA_1834],
+		[16.5, 18]
+	),
 	guilder(
 		[1834, 1834],
-		13,
+		14,
+		'C',
+		'the exchange as Martin was writing, back to that of most years',
+		GUIANA_1834,
+		undefined,
+		'martin-1834'
+	),
+	guilder(
+		[1835, 1835],
+		13.5,
 		'D',
-		'the exchange shortly after 1833, lowered by the compensation paid on the abolition of slavery',
-		CHALMERS(135, 'by 1838 the exchange was up to')
+		'an estimate: between 14 in 1834 and the low of 13 that Chalmers gives after 1833 (their geometric mean, derived). The low came with the compensation paid on the abolition of slavery, which began in August 1835',
+		[GUIANA_1834, GUIANA_LOW_13],
+		[13, 14]
+	),
+	guilder(
+		[1836, 1836],
+		13.75,
+		'C',
+		'the exchange on 31 December, 13 guilders 15 stivers; Martin says that private bills vary from 13 to 16',
+		GUIANA_1836,
+		undefined,
+		'martin-1839'
+	),
+	guilder(
+		[1837, 1837],
+		14.12,
+		'D',
+		'no rate was found: between 13¾ at the end of 1836 and 14½ in 1838 (their geometric mean, derived)',
+		[GUIANA_1836, GUIANA_1838],
+		[13.75, 14.5]
 	),
 	guilder(
 		[1838, 1839],
 		14.5,
 		'C',
 		'the exchange by 1838, and the rate at which the colony’s London stock was valued against its paper in 1839 (£150,077 = 2,176,129 guilders)',
-		CHALMERS(134, 'or FL 2,176,129 at the current rate of exchange')
+		GUIANA_1838
 	)
 ];
 /**
