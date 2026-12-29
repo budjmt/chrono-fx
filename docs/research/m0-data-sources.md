@@ -5187,3 +5187,8 @@ the page images, as the scanned text garbles the tables. Choices between them, a
 
 _Journal of the Board of Trade_ and _Calendar of State Papers, Colonial_ (British History Online, which calls both public domain), Hening's _Statutes_ vol. 4 (1820) and the Nelson letter book (_William and Mary Quarterly_ VII, 1899), all public domain: prices of Virginia tobacco between 1720 and 1736, and the Bahamas' piece of eight at 4s sterling in 1722–28. All D.
 [R-136, §31](investigations/R-136-silver-pesos/REPORT.md).
+
+## Costa Rica's cacao peso (2026-12-28, R-136)
+
+The Archivos Nacionales' _Índice de los protocolos de Cartago_, vols. 1–5 (1909 on, archive.org), in the public domain: summaries of notaries' deeds, 1607–1817. Those that state an amount in cacao and in silver give the rate of `X-CRM`, 1699–1817, C and D. The scanned text garbles some year headings, so the years were read on the page images. The money itself is described in Chacón Hidalgo (_Diálogos_, 2008).
+[R-136, §32](investigations/R-136-silver-pesos/REPORT.md).

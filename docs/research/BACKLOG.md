@@ -3584,6 +3584,8 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   gives no rate. Thompson's paper was not found online. Still open:
   Thompson, "Notes on the Use of Cacao in Middle America" (1956), Gibson's source for eighteenth-century prices
   (pp. 97 ff.), for 1701–1802; and Pradeau's _Numismatic History of Mexico_, Seeger's source for 1555.
+  2026-12-28 (R-136): searched again for 1701–1802 without a dated rate; the books read are in [R-136, §32](investigations/R-136-silver-pesos/REPORT.md).
+  Costa Rica's cacao peso (`X-CRM`, 1699–1817) was added there.
   <a id="r-044"></a>
 
 **Closed 2026-12-24 by Claude Code** (commit `R-037, …: …`). A verdict for each chain the question names:

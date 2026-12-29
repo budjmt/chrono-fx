@@ -349,6 +349,7 @@ const SHORT: Record<string, string> = {
 	'nj-gazette-1781': 'the New Jersey Gazette',
 	'behrens-1923': 'Behrens (1923)',
 	'hening-4': 'Hening’s laws of Virginia',
+	'cartago-protocolos': 'the notaries of Cartago',
 	'board-of-trade-journal': 'the Board of Trade’s journal',
 	'nelson-letters': 'William Nelson’s letters',
 	'csp-bahamas': 'the Calendar of State Papers',
@@ -592,6 +593,7 @@ const periods = new Map<string, Period[]>();
 		'X-PEB', // and its paper sol
 		'X-COB', // Colombia's paper peso, beside the coin
 		'X-PEI', // and the inca of 1880–82
+		'X-CRM', // Costa Rica's cacao, beside silver
 		'X-PTI',
 		'X-INO',
 		'X-INB', // Kutch and Travancore, beside India's rupee (R-024)

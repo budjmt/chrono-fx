@@ -566,6 +566,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-VEP': '$',
 			'X-PEP': 'ps.',
 			'X-XCA': 'ps.',
+			'X-CRM': 'ps',
 			'X-DOS': '$',
 			'X-KER': 'Rs.',
 			'X-LVT': 'Ls',

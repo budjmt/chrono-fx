@@ -510,6 +510,23 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 			]
 		}
 	],
+	'X-CRM': [
+		{
+			name: 'tercio',
+			plural: 'tercios',
+			also: ['zurrón', 'zurrones', 'zurron'],
+			values: always(
+				25,
+				'B',
+				'a bag of 20,000 beans, usually 25 pesos of cacao (100 beans to the real)',
+				read(
+					'Archivos Nacionales, Índice de los protocolos de Cartago, vol. 2 (San José, 1909 on), p. 164',
+					'https://archive.org/details/indicedelosproto02cost/page/n167',
+					'cacao de Matina de 1ª suerte de 20 millares el zurrón y al precio de 25 pesos'
+				)
+			)
+		}
+	],
 	'X-MXC': [
 		{
 			name: 'zontle',

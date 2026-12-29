@@ -1042,6 +1042,8 @@ export const ALSO: Record<
 		['h:Mayan City-States', 600, 849, true],
 		['h:Later Mayan City-States', 850, 1546, true]
 	],
+	// Beside silver, by today's borders
+	'X-CRM': [['t:CR', 1699, 1817, true]],
 	// The Province of Canada, then Ontario and Quebec, until the prairies and British Columbia joined
 	CAD: [
 		[`r:${SOUTH_ONTARIO}`, 1858, 1870, true],

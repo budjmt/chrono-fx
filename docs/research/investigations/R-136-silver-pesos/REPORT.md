@@ -1122,3 +1122,59 @@ The doubloon at £8: 2.50, D. Chalmers (p. 78) says the proclamations of 1838–
 ### Checks
 
 An independent audit read the sources. It found that 1781 had been estimated between a price in paper and one in coin, about 30 times too cheap; 1781 is now empty. It traced the 1731 figure to Nelson's letter, and the 12s to 15s of 1736–38 to London. It also showed that the reasons first given for a price of 6s in 1711–13 weren't in the testimony. All were corrected, along with the notes on the Bahamas, Dominica, 1720, 1776 and 1780.
+
+## 32. Costa Rica's cacao peso (2026-12-28)
+
+A search for Mexico's cacao between 1701 and 1802 found no rate, but it turned up a currency the app lacked. Costa Rica had so little silver in the 18th century that it kept accounts, and paid, in pesos of 8 reales of cacao. It is added as `X-CRM`, "Costa Rican cacao peso".
+
+- **Was it money?** Contracts counted in it from the 1660s. On 8 July 1709 the governor ordered sellers of food to accept it, since "mas fasil les es allar el rreal de cacao, que de plata" ([Chacón Hidalgo 2008](https://revistas.ucr.ac.cr/index.php/dialogos/article/view/31194), pp. 735–736). In 1735 an endowment of "mil pesos de cacao, que es la moneda corriente en esta provincia" was made (_Protocolos_, vol. 3, p. 185).
+- **Beans:** 80 or 100 to the real of cacao, so a bag (_zurrón_ or _tercio_) of 20,000 at 100 was 25 pesos. The bag is entered as a multiple.
+
+**The rate** comes from the Archivos Nacionales' printed index of Cartago's notaries (five volumes, 1909 on, public domain). Some contracts state an amount in cacao and in silver. Each was read on the page image, and its year taken from the heading of its section (some headings were read only in the scanned text). All 35 are in [costa-rica-cacao-1699-1817.csv](data/costa-rica-cacao-1699-1817.csv).
+
+| Year | Pesos of cacao to one of silver | Tier | Volume, page |
+| --- | --- | --- | --- |
+| 1699 | 1 | D | [1, 444](https://archive.org/details/indicedelosproto01cost/page/n447) |
+| 1709 | 1 | D | [2, 164](https://archive.org/details/indicedelosproto02cost/page/n167) |
+| 1715 | 1.19 | D | [2, 286](https://archive.org/details/indicedelosproto02cost/page/n289) |
+| 1721 | 1.52 | C | [2, 451](https://archive.org/details/indicedelosproto02cost/page/n454) |
+| 1722 | 1.62 (1.4 to 1.88) | D | [2, 486](https://archive.org/details/indicedelosproto02cost/page/n489); [2, 498](https://archive.org/details/indicedelosproto02cost/page/n501) |
+| 1723 | 2.08 | C | [2, 520](https://archive.org/details/indicedelosproto02cost/page/n523) |
+| 1725 | 2 | C | [2, 549](https://archive.org/details/indicedelosproto02cost/page/n552) |
+| 1726 | 2 | C | [3, 5](https://archive.org/details/indicedelosproto03cost/page/n8) |
+| 1732 | 1.67 (from 1.51) | C | [3, 113](https://archive.org/details/indicedelosproto03cost/page/n116); [3, 114](https://archive.org/details/indicedelosproto03cost/page/n117) |
+| 1735 | 1.25 | D | [3, 195](https://archive.org/details/indicedelosproto03cost/page/n198) |
+| 1750 | 1.67 | C | [4, 20](https://archive.org/details/indicedelosproto04arch/page/n27) |
+| 1755 | 1.5 | C | [4, 53](https://archive.org/details/indicedelosproto04arch/page/n60) |
+| 1758 | 2 | C | [4, 72](https://archive.org/details/indicedelosproto04arch/page/n79) |
+| 1764 | 2, the treasury’s, as the high end of 1765 | – | [4, 66](https://archive.org/details/indicedelosproto04arch/page/n73) |
+| 1765 | 1.56 (to 2) | C | [4, 124](https://archive.org/details/indicedelosproto04arch/page/n131) |
+| 1766 | 1.5 | C | [4, 134](https://archive.org/details/indicedelosproto04arch/page/n141) |
+| 1768 | 1.5 (to 2) | C | [4, 157](https://archive.org/details/indicedelosproto04arch/page/n164) |
+| 1770 | 1.5 | C | [4, 187](https://archive.org/details/indicedelosproto04arch/page/n194) |
+| 1775 | 1.5 | C | [4, 231](https://archive.org/details/indicedelosproto04arch/page/n238) |
+| 1776 | 1.67 | C | [4, 260](https://archive.org/details/indicedelosproto04arch/page/n267) |
+| 1780 | 1.5 | C | [4, 347](https://archive.org/details/indicedelosproto04arch/page/n354) |
+| 1781 | 1.56 | C | [4, 331](https://archive.org/details/indicedelosproto04arch/page/n338) |
+| 1782 | 1.5 | C | [4, 383](https://archive.org/details/indicedelosproto04arch/page/n390); [4, 407](https://archive.org/details/indicedelosproto04arch/page/n414) |
+| 1784 | 1.5 (to 2) | C | [4, 444](https://archive.org/details/indicedelosproto04arch/page/n451) |
+| 1788 | 1.5 | C | [5, 52](https://archive.org/details/indicedelosproto05cost/page/n55) |
+| 1797 | 1.5 | C | [5, 190](https://archive.org/details/indicedelosproto05cost/page/n193) |
+| 1808 | 1.5 | C | [5, 335](https://archive.org/details/indicedelosproto05cost/page/n338) |
+| 1811 | 1.5 | C | [5, 415](https://archive.org/details/indicedelosproto05cost/page/n418) |
+| 1812 | 1.5 | C | [5, 435](https://archive.org/details/indicedelosproto05cost/page/n438) |
+| 1817 | 1.5 | C | [5, 493](https://archive.org/details/indicedelosproto05cost/page/n496) |
+
+**Choices**
+
+- **Silver** is taken as the Spanish dollar of 8 reales. The contracts say only "plata". Worn or cut coin would have been worth less (inference).
+- **Years:** from 1699, the first contract with a total in both, to 1817, the last in the volumes read. The index may go on. Fernández López ([2020](https://doi.org/10.6084/m9.figshare.12152616.v1)) counts contracts in cacao to the 1820s, fewer after 1780, but gives no silver price. The years between contracts are estimates (E), at most 15 apart.
+- **Two rates ran side by side.** Private contracts settled at about 1.5 from 1755. The treasury counted two for one in 1764 and 1783, and so did a debt of 1758 and an endowment of 1768. The contracts' rate is shown, with 2 as the high end where both are found.
+- **D:** 1699, 1709 and 1735 are single contracts, early or low. 1715 rests on the bag being 25 pesos of cacao. 1722 is the geometric middle of an estate's valuation and the price of a house.
+- **1808–17** are old endowments being paid off, when cacao was no longer much used: the rate for settling debts, not a market's.
+- **Not used:** meat at Cartago in 1790, eight pounds for a silver real and six for one of cacao, makes 1.33, a regulated price (Chacón, p. 739). Two endowments in volume 4, p. 360, at 1.24 and 1.25, don't say when they were converted. A debt of 1691 at 16 pesos the bag (volume 1, p. 355) doesn't say that the 16 are silver. In 1744 a silver debt was changed to as many pesos of cacao, as a favour (volume 3, p. 376).
+- **Some contracts price enslaved people:** 1721, 1725, 1735, 1750, 1780 and 1784. The notes say so and give no names ([sensitivities.md](../../../sensitivities.md)). The row there hasn't been reviewed by the user.
+
+**Mexico's cacao, 1701–1802, stays an estimate.** Read without a dated rate: Villaseñor (1746), Alzate (1768), Pagès (1767), Chappe (1769), Clavigero (1787), Cockburn (1735), and volumes 2, 4 and 5 of Fonseca and Urrutia, whose cacao is valued by weight for the sales tax. Thiéry de Menonville (1777) found the beans used as money at Campeche, eight for an egg. Richard and Giráldez (2017, _Entremons_ 9) could not be opened.
+
+**Checks.** An independent audit read the pages. It found that a loan first dated 1764 is of 1765, where the scanned text garbles the heading, and that thirteen more dated entries were in the volumes, some of them inside stretches first shown as estimates. Those used were read again on the page images. The volumes weren't read page by page, so there may be more. The original deeds, in Costa Rica's Archivo Nacional, weren't seen.

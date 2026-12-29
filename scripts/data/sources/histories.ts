@@ -6036,6 +6036,25 @@ export const HISTORIES: History[] = [
 		]
 	},
 	{
+		id: 'X-CRM',
+		excerpts: [
+			es(
+				read(
+					'Governor Granda y Balbín’s order, Cartago, 8 July 1709, in Chacón Hidalgo, M. (2008). “El cacao como moneda en Costa Rica en el siglo XVIII”. Diálogos, special number, p. 736',
+					'https://revistas.ucr.ac.cr/index.php/dialogos/article/view/31194',
+					'mas fasil les es allar el rreal de cacao, que de plata'
+				)
+			),
+			es(
+				read(
+					'A church endowment, 16 March 1735, in Archivos Nacionales, Índice de los protocolos de Cartago, vol. 3 (San José, 1909 on), p. 185',
+					'https://archive.org/details/indicedelosproto03cost/page/n188',
+					'mil pesos de cacao, que es la moneda corriente en esta provincia por carecerse en ella de toda entrada de plata'
+				)
+			)
+		]
+	},
+	{
 		id: 'X-XCA',
 		excerpts: [
 			en(

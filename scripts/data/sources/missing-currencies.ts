@@ -10,6 +10,8 @@
  * lira, the Katangese franc, the Kutch kori, the Travancore rupee, the liras of Parma and Modena, and the
  * krones of Yugoslavia and Fiume. A second batch added the yugolira, Ragusa's perpera and the rupees of
  * Baroda and Kashmir. Their evidence is in those tasks' entries in docs/research/BACKLOG.md.
+ *
+ * R-136 (2026-12-28) added Costa Rica's cacao peso (docs/research/investigations/R-136-silver-pesos/REPORT.md, §32).
  */
 import type { Currency, Tier, Year } from '../../../src/lib/domain/types.js';
 import { book, citeText, doc, read, wiki, type Citation } from '../cite.js';
@@ -434,6 +436,30 @@ export const MISSING_CURRENCIES: Currency[] = [
 		// The year it was called in; the coins are older (DATA_STARTS). To 31 March 1898 (R-024).
 		validFrom: 1897,
 		validTo: 1898,
+		kind: 'national'
+	},
+	{
+		id: 'X-CRM',
+		name: 'Costa Rican cacao peso',
+		aliases: [
+			'peso de cacao',
+			'real de cacao',
+			'cacao',
+			'cocoa',
+			'tercio',
+			'zurrón',
+			'Costa Rica',
+			'Cartago',
+			'Matina'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'americas',
+		// Contracts counted in it from the 1660s; the first with a total in silver too is of 1699. All
+		// sellers of food had to take it from 8 July 1709. 1817 is the last in the volumes read; the
+		// index goes on, and it had mostly given way to silver by then.
+		validFrom: 1699,
+		validTo: 1817,
 		kind: 'national'
 	}
 ];
@@ -1918,6 +1944,309 @@ const KASHMIR: Point[] = [
 	}
 ];
 
+// ── Costa Rica's cacao peso ───────────────────────────────────────────────────
+/** The index of Cartago's notaries: volume, printed page, image. The pages were read by eye (R-136, 2026-12-28). */
+const CARTAGO = (volume: 1 | 2 | 3 | 4 | 5, page: number, quote: string | string[]) => {
+	const item = `indicedelosproto0${volume}${volume === 4 ? 'arch' : 'cost'}`;
+	const leaf = page + { 1: 3, 2: 3, 3: 3, 4: 7, 5: 3 }[volume];
+	return read(
+		`Archivos Nacionales, Índice de los protocolos de Cartago, vol. ${volume} (San José, 1909 on), p. ${page}`,
+		`${ia(item)}/page/n${leaf}`,
+		quote
+	);
+};
+const CHACON = (page: number, quote: string | string[]) =>
+	read(
+		`Chacón Hidalgo, M. (2008). “El cacao como moneda en Costa Rica en el siglo XVIII”. Diálogos, special number, p. ${page}`,
+		'https://revistas.ucr.ac.cr/index.php/dialogos/article/view/31194',
+		quote
+	);
+const cacao = (
+	years: [Year, Year],
+	value: number,
+	how: string,
+	cites: Citation[],
+	p: { tier?: Tier; low?: number; high?: number } = {}
+): Point => ({ years, value, tier: 'C', source: 'cartago-protocolos', how, cites, ...p });
+const BAG = CARTAGO(
+	2,
+	164,
+	'cacao de Matina de 1ª suerte de 20 millares el zurrón y al precio de 25 pesos'
+);
+/**
+ * Pesos of cacao to the peso of silver, from contracts before Cartago's notaries that state both.
+ * Two for one was the treasury's rate and was sometimes used by others, beside about 1.5 in private.
+ */
+const CACAO_PESO: Point[] = [
+	cacao(
+		[1699, 1699],
+		1,
+		'16 January 1699, a dowry: 80 bags (zurrones) of cacao at 25 pesos each, or failing them 2,000 pesos in silver, so equal (derived). One contract, ten years before cacao had to be accepted.',
+		[
+			CARTAGO(
+				1,
+				444,
+				'80 zurrones de cacao, á $ 25-00 cada uno y en su defecto $ 2000-00 en plata corriente'
+			)
+		],
+		{ tier: 'D' }
+	),
+	cacao(
+		[1709, 1709],
+		1,
+		'4 March 1709, a debt of 242 pesos payable in pearls, silver or cacao, at 25 pesos the bag of 20,000 beans. That was the bag’s count in pesos of cacao, so equal (derived). It is four months before sellers of food had to accept cacao.',
+		[BAG],
+		{ tier: 'D' }
+	),
+	cacao(
+		[1715, 1715],
+		25 / 21,
+		'21 February 1715, a debt to the treasury: payable in money, or in cacao at 21 pesos the bag of 20,000 beans. The bag was 25 pesos of cacao, so 1.19 (derived).',
+		[
+			CARTAGO(
+				2,
+				286,
+				'que pagará en dinero ó en cacao á razón de 21 pesos el tercio de 20 millares'
+			),
+			BAG
+		],
+		{ tier: 'D' }
+	),
+	cacao(
+		[1721, 1721],
+		190 / 125,
+		'29 April 1721: 125 pesos of silver or 190 of cacao, the valuation of an enslaved man, so 1.52 (derived).',
+		[CARTAGO(2, 451, 'se obligan por 125 pesos de plata ó 190 pesos de cacao')]
+	),
+	cacao(
+		[1722, 1722],
+		Math.sqrt(1.4 * 1.875),
+		'1722: 1.62, the geometric middle of two rates (derived). Spring, an estate: cacao trees at 10 reales of silver or 14 of cacao, so 1.4. October, a house: 800 pesos of silver, “or failing that” 1,500 of cacao over some eight months, so 1.875.',
+		[
+			CARTAGO(
+				2,
+				486,
+				'á 10 reales de plata cada uno, 11718 pesos 6 reales plata y en cacao á 14 reales 16406 pesos cacao'
+			),
+			CARTAGO(2, 498, 'Precio: 800 pesos de plata y en su defecto 1500 pesos de cacao')
+		],
+		{ tier: 'D', low: 1.4, high: 1.875 }
+	),
+	cacao(
+		[1723, 1723],
+		200 / (8 * 12),
+		'19 October 1723, land: 200 pesos in eight bags (tercios) of cacao, each reckoned at 12 pesos of silver, so 2.08 (derived).',
+		[
+			CARTAGO(
+				2,
+				520,
+				'Precio: 200 pesos en 8 tercios de cacao, regulados á 12 pesos de plata cada uno'
+			)
+		]
+	),
+	cacao(
+		[1725, 1726],
+		2,
+		'Two for one. June 1725: an enslaved boy bought for 150 pesos of silver or 300 of cacao. January 1726: 550 pesos in cacao, tallow, garlic and other goods, 275 in silver. Chacón gives two for one as the usual practice.',
+		[
+			CARTAGO(2, 549, 'en 150 pesos de plata ó 300 pesos de cacao'),
+			CARTAGO(
+				3,
+				5,
+				'Precio 550 pesos cacao, sebo, ajos y otros géneros que regulados en plata importan 275 pesos'
+			),
+			CHACON(
+				739,
+				'la relación de la moneda de plata con la de cacao era, en la práctica, de dos a uno'
+			)
+		]
+	),
+	cacao(
+		[1732, 1732],
+		400 / 240,
+		'1 July 1732, a dowry: 400 pesos of cacao, “at the current price” 240 in silver, so 1.67 (derived). In April a debt of 498 pesos 2 reales of silver could be paid with 750 of cacao, so 1.51 (derived), if the 750 is for each of the two heirs, as the silver is.',
+		[
+			CARTAGO(3, 114, '400 pesos de cacao que al precio corriente valen en plata 240 pesos'),
+			CARTAGO(3, 113, 'pagará, no habiendo dinero, con 750 pesos de cacao')
+		],
+		{ low: 750 / 498.25, high: 400 / 240 }
+	),
+	cacao(
+		[1735, 1735],
+		400 / 320,
+		'10 October 1735: 400 pesos of cacao or 320 of silver, the price of an enslaved woman, so 1.25 (derived). One sale, below the rates before and after.',
+		[CARTAGO(3, 195, 'Precio 400 pesos de cacao, ó 320 de reales de plata')],
+		{ tier: 'D' }
+	),
+	cacao(
+		[1750, 1750],
+		500 / 300,
+		'May 1750: 300 pesos of silver or 500 of cacao, the price an enslaved man was to pay for his own freedom, so 1.67 (derived). It is stated in the act of 1751 that freed him.',
+		[
+			CARTAGO(
+				4,
+				20,
+				'los 300 pesos plata de su precio o 500 pesos de cacao para obtener la libertad'
+			)
+		]
+	),
+	cacao(
+		[1755, 1755],
+		(864 + 5 / 8) / (576 + 3.5 / 8),
+		'10 July 1755, a couple’s property: 576 pesos 3½ reales of silver are 864 pesos 5 reales of cacao, so 1.5 (derived).',
+		[CARTAGO(4, 53, '576 pesos 3½ reales plata, que valen 864 pesos 5 reales cacao')]
+	),
+	cacao(
+		[1758, 1758],
+		2,
+		'3 June 1758, a debt on a sugar estate: 100 pesos of cacao for 50 of silver, so 2 (derived).',
+		[
+			CARTAGO(
+				4,
+				72,
+				'por la suma de 484 pesos 2 reales de cacao, con obligación de reconocer 100 pesos por 50 pesos de plata'
+			)
+		]
+	),
+	cacao(
+		[1765, 1765],
+		703 / 450,
+		'5 June 1765, a loan: 450 pesos of silver, to be repaid with 28 bags of cacao of 25 pesos each and 3 pesos more, so 1.56 (derived). The treasury counted two for one: its receipt of 24 October 1764 is for 100 pesos of silver or 200 of cacao.',
+		[
+			CARTAGO(
+				4,
+				124,
+				'por 28 zurrones de cacao de 25 pesos cada uno, más 3 pesos de la misma especie, que es lo que corresponde por 450 pesos plata'
+			),
+			CARTAGO(4, 66, 'por 100 pesos plata, ó 200 pesos cacao, importe de su deuda')
+		],
+		{ low: 703 / 450, high: 2 }
+	),
+	cacao(
+		[1766, 1766],
+		1.5,
+		'April 1766, church endowments: 1,200 pesos of cacao or 800 of silver, and 1,725 or 1,150, so 1.5 (derived).',
+		[CARTAGO(4, 134, ['1200 pesos cacao (ú ochocientos plata)', '1725 pesos cacao (1150 plata)'])]
+	),
+	cacao(
+		[1768, 1768],
+		1.5,
+		'16 August 1768: a copper pan sold for 100 pesos of silver or 150 of cacao, so 1.5 (derived). An endowment of the same year counts 8 reales of cacao as 4 of silver for papal bulls, two for one.',
+		[
+			CARTAGO(4, 157, [
+				'en 100 pesos plata o 150 pesos cacao',
+				'8 reales cacao o 4 plata para bulas'
+			])
+		],
+		{ low: 1.5, high: 2 }
+	),
+	cacao(
+		[1770, 1770],
+		1.5,
+		'Late 1770, the fee for a mass: 3 pesos of cacao “correspond to” 2 of silver, so 1.5 (derived).',
+		[CARTAGO(4, 187, 'tres pesos cacao que es lo que corresponde a 2 de plata')]
+	),
+	cacao(
+		[1775, 1775],
+		1.5,
+		'22 September 1775, a debt paid: 150 pesos of cacao “correspond to” 100 of silver, so 1.5 (derived).',
+		[CARTAGO(4, 231, '150 pesos de cacao, que corresponden a los 100 pesos de plata')]
+	),
+	cacao(
+		[1776, 1776],
+		250 / 150,
+		'26 April 1776, a house: 250 pesos of cacao, paid as 150 of silver at 15 pesos the bag, so 1.67 (derived).',
+		[
+			CARTAGO(
+				4,
+				260,
+				'Precio: 250 pesos de cacao que en 150 de plata, a razón de 15 pesos cada tercio de cacao'
+			)
+		]
+	),
+	cacao(
+		[1780, 1780],
+		1.5,
+		'Early 1780, the price of an enslaved child: 100 pesos of silver, “that is” 150 of cacao, so 1.5 (derived).',
+		[CARTAGO(4, 347, 'cien pesos plata, o sean ciento cincuenta pesos cacao')]
+	),
+	cacao(
+		[1781, 1781],
+		25 / 16,
+		'19 January 1781, a debt paid: 16 pesos of silver for each bag of 25 pesos of cacao, “its lawful value today”, so 1.56 (derived).',
+		[
+			CARTAGO(
+				4,
+				331,
+				'a 16 pesos cada tercio de cacao de 25 pesos, que es su legítimo valor en el día'
+			)
+		]
+	),
+	cacao(
+		[1782, 1782],
+		1.5,
+		'January and November 1782: 380 pesos of silver are 570 of cacao, and 118 pesos 6½ reales are 178 pesos 2 reales, so 1.5 (derived).',
+		[
+			CARTAGO(4, 383, '380 pesos plata que en especie de cacao importan 570 pesos'),
+			CARTAGO(4, 407, '118 pesos 6 ½ reales plata, equivalente a 178 pesos 2 reales de cacao')
+		]
+	),
+	cacao(
+		[1784, 1784],
+		1.5,
+		'10 May 1784: an old man, enslaved, was valued at 50 pesos of cacao and paid 33 pesos 3 reales of silver for his freedom, so 1.5 (derived). The treasury counted two for one, as a royal order of 5 April 1783 says.',
+		[
+			CARTAGO(
+				4,
+				444,
+				'fué apreciado en 50 pesos de cacao, los que ha exhibido en 33 pesos 3 reales plata, su equivalente'
+			),
+			CHACON(
+				740,
+				'determinando que cada peso de esta especie equivaliese à medio de plata efectiva'
+			)
+		],
+		{ low: 1.5, high: 2 }
+	),
+	cacao(
+		[1788, 1788],
+		1.5,
+		'1 February 1788, a church endowment: 600 pesos of cacao or 400 of silver, so 1.5 (derived).',
+		[CARTAGO(5, 52, '$ 600 cacao o $ 400 plata')]
+	),
+	cacao(
+		[1797, 1797],
+		1.5,
+		'3 October 1797, a house: 125 pesos of cacao, equivalent to 83 pesos 3½ reales of silver, so 1.5 (derived).',
+		[CARTAGO(5, 190, 'Precio: 125 pesos cacao, equivalentes a 83 pesos 3½ reales de plata')]
+	),
+	cacao(
+		[1808, 1808],
+		1.5,
+		'April 1808: 66 pesos 5½ reales of silver paid for 100 pesos of cacao, an old endowment, so 1.5 (derived). By now cacao was little used in payment, and this is the rate for settling old debts.',
+		[CARTAGO(5, 335, ['Precio 66 pesos 5½ reales plata', 'Esta suma equivale a 100 pesos cacao'])]
+	),
+	cacao(
+		[1811, 1812],
+		1.5,
+		'October 1811 and October 1812, old endowments: 16 pesos 5½ reales of silver to the bag of 25 pesos, and 133 pesos 2½ reales for 200 pesos of cacao, so 1.5 (derived). It is the rate for settling old debts.',
+		[
+			CARTAGO(
+				5,
+				415,
+				'225 pesos cacao que a razón de 16 pesos 5½ reales de plata el tercio hacen 150 pesos 1½ reales'
+			),
+			CARTAGO(5, 435, '133 pesos 2½ reales, igual a 200 pesos cacao')
+		]
+	),
+	cacao(
+		[1817, 1817],
+		1.5,
+		'11 November 1817, an old endowment: 200 pesos of cacao “equal to” 133 pesos 2½ reales of silver, so 1.5 (derived). It is the rate for settling old debts.',
+		[CARTAGO(5, 493, 'Los 200 pesos cacao iguales a 133 pesos 2½ reales de plata')]
+	)
+];
+
 /** The Danish mark's points before Allen and Unger's series, which begins in 1541. */
 export const DANISH_MARK_BEFORE_1541 = points('X-DKM', DANISH);
 
@@ -1944,6 +2273,8 @@ export const MISSING_SERIES: AncientSeries[] = [
 	// 20 years part the rates of 1337 and 1357, and 17 those of 1453 and 1470.
 	{ id: 'X-XRP', hub: 'XAU', reach: 20, anchors: points('X-XRP', RAGUSA) },
 	{ id: 'X-INS', hub: 'INR', reach: 0, anchors: points('X-INS', BARODA) },
-	{ id: 'X-INJ', hub: 'INR', reach: 0, anchors: points('X-INJ', KASHMIR) }
+	{ id: 'X-INJ', hub: 'INR', reach: 0, anchors: points('X-INJ', KASHMIR) },
+	// 15 years part the contracts of 1735 and 1750.
+	{ id: 'X-CRM', hub: 'X-XSD', reach: 15, anchors: points('X-CRM', CACAO_PESO) }
 ];
 export const MISSING_CITES = CITES;

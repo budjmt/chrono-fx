@@ -6379,6 +6379,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/statutesatlargeb10virg'
 		}
 	},
+	'cartago-protocolos': {
+		id: 'cartago-protocolos',
+		name: 'Index of the notaries’ records of Cartago: cacao against silver in Costa Rica, 1699–1817',
+		url: 'https://archive.org/details/indicedelosproto04arch',
+		license: 'Public domain (published by Costa Rica’s government, 1909 on)',
+		ref: {
+			type: 'book',
+			author: 'Archivos Nacionales de Costa Rica',
+			date: '1909',
+			title: 'Índice de los protocolos de Cartago, vols. 1–5 (1607–1817)',
+			publisher: 'Tipografía Nacional',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/indicedelosproto04arch'
+		}
+	},
 	'hening-4': {
 		id: 'hening-4',
 		name: 'Hening, Statutes at Large of Virginia, vol. 4 (1820): tobacco’s rate in money, 1732 and 1736',

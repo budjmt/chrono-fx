@@ -1088,6 +1088,33 @@ describe('golden: historical exchange rates', () => {
 		expect(r).toMatchObject({ tier: 'C' });
 	});
 
+	it('Costa Rica’s cacao peso, from contracts priced in cacao and in silver (R-136)', () => {
+		const at = (y: number) => run(1, 'X-XSD', y, 'X-CRM', y, 'cti');
+		const table: [number, number, string][] = [
+			[1699, 1, 'D'],
+			[1709, 1, 'D'],
+			[1715, 25 / 21, 'D'],
+			[1721, 1.52, 'C'],
+			[1722, 1.62019, 'D'],
+			[1723, 200 / 96, 'C'],
+			[1725, 2, 'C'],
+			[1732, 400 / 240, 'C'],
+			[1735, 1.25, 'D'],
+			[1750, 500 / 300, 'C'],
+			[1755, 1.49995, 'C'],
+			[1758, 2, 'C'],
+			[1765, 703 / 450, 'C'],
+			[1781, 25 / 16, 'C'],
+			[1784, 1.5, 'C'],
+			[1817, 1.5, 'C']
+		];
+		for (const [y, units, tier] of table) {
+			near(amount(at(y)), units, 1e-3);
+			expect(at(y), String(y)).toMatchObject({ tier });
+		}
+		for (const y of [1704, 1745, 1792]) expect(at(y), String(y)).toMatchObject({ tier: 'E' });
+	});
+
 	it('Chile’s peso of 8 reales before 1827, and Guatemala’s peso at 5 francs in 1870', () => {
 		near(amount(run(1, 'X-CLS', 1820, 'XAG', 1820, 'cti')) * 31.1034768, 24.443, 1e-3);
 		near(amount(run(1, 'X-GTP', 1870, 'X-FRR', 1870)), 5, 1e-4);

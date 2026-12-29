@@ -958,6 +958,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-EGF': ['EG', 'TN', 'LY', 'DZ', 'SY', 'LB', 'PS', 'IL', 'JO', 'SA'], // the Fatimid caliphate
 	'X-TNC': ['TN', 'LY', 'DZ', 'ES', 'IT'], // Carthage, with its Spanish, Sicilian and Sardinian mints
 	'X-MXC': ['MX', 'GT', 'BZ', 'SV', 'HN', 'NI'], // Mesoamerica
+	'X-CRM': ['CR'], // R-136: the Spanish province
 	'X-USW': ['US'], // New England, New Netherland and New York
 	'X-XCD': ['US'], // R-092: the Confederate States
 	'X-XCA': ['GT', 'SV', 'HN', 'NI', 'CR'], // R-136: the Federal Republic of Central America
@@ -1086,6 +1087,7 @@ export const PLACES: Record<string, string[]> = {
 	'X-PEC': ['Prince Edward Island'],
 	'X-AUC': ['New South Wales', 'Sydney', 'Port Jackson'],
 	'X-XCA': ['Central America', 'Centro de América', 'New Guatemala'], // R-136
+	'X-CRM': ['Cartago'],
 	'X-CWP': ['Curaçao', 'Curaçou'],
 	'X-CAL': ['New France', 'Nouvelle-France', 'Quebec', 'Québec', 'Montreal', 'Lower Canada'],
 	'X-ARC': ['Buenos Aires', 'Buenos Ayres'],
@@ -1289,6 +1291,19 @@ export const PRE_DECIMAL: Record<string, PreDecimalPeriod | PreDecimalPeriod[]> 
 		cite: wiki(
 			'Tuscan lira',
 			'It was subdivided into 20 soldi, each of 3 quattrini or 12 denari (singular: soldo, quattrino, denaro).'
+		)
+	},
+	'X-CRM': {
+		system: {
+			main: 'pesos',
+			units: [{ name: 'real', plural: 'reales', sign: 'r', also: ['rs', 'rl', 'rls'], per: 8 }],
+			prefixes: ['ps.', 'ps', 'p.']
+		},
+		subdivision: '1 peso = 8 reales de cacao',
+		cite: read(
+			'Chacón Hidalgo, M. (2008). “El cacao como moneda en Costa Rica en el siglo XVIII”. Diálogos, special number, p. 738',
+			'https://revistas.ucr.ac.cr/index.php/dialogos/article/view/31194',
+			'el real como unidad mínima y el peso como máxima, compuesto por 8 reales de cacao'
 		)
 	},
 	// The real de plata. Spain itself also counted in reales of other kinds from 1642.
@@ -6137,6 +6152,11 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		file: 'R.7517 R.14216 Ocho reales (52614937455).jpg',
 		shape: 'coin',
 		alt: 'Silver 8 reales of Peru, Lima, 1822'
+	},
+	'X-CRM': {
+		file: 'Cacao-moneda.jpg',
+		shape: 'object',
+		alt: 'Cacao beans shown as money, beside Spanish silver cob coins'
 	},
 	'X-XCA': {
 		file: 'Central American Republic 8 Reales Coin 1824 Guatemala.png',
@@ -14951,6 +14971,7 @@ export const NO_FLAG: Record<string, string> = {
 	'X-INL': 'the kingdom of Travancore, not the Republic of India',
 	'X-INS': 'Baroda State, not the Republic of India',
 	'X-INJ': 'the State of Jammu and Kashmir, not the Republic of India',
+	'X-CRM': 'the Spanish province of Costa Rica, not the Republic', // R-136
 	'X-YUL': 'the Yugoslav zone of Trieste and Istria, not all of Yugoslavia',
 	'X-XRP': 'the Republic of Ragusa, not Croatia',
 	'X-ITA': 'the Duchy of Parma, not Italy',
@@ -15877,6 +15898,15 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'The Record of News, History and Literature (Richmond, West & Johnston, 1863), a railway’s accounts, image 245',
 			'https://archive.org/details/recordofnews118101863unse/page/n245',
 			'of the receipts over the previous year was $300,000'
+		)
+	},
+	'X-CRM': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'A receipt of 1760, in Chacón Hidalgo, M. (2008). “El cacao como moneda en Costa Rica en el siglo XVIII”. Diálogos, special number, p. 739',
+			'https://revistas.ucr.ac.cr/index.php/dialogos/article/view/31194',
+			'con mas quatro ps de Cacao'
 		)
 	},
 	'X-XCA': {
@@ -18398,6 +18428,14 @@ export const CITED_SYMBOLS: Record<
 			'Rejistro oficial: Coleccion diplomatica (Lima, 1858), Peru’s debt to Colombia; image 31',
 			'https://archive.org/details/rejistrooficial00perugoog/page/n31',
 			'(633,694 ps. 15/100.)'
+		)
+	},
+	'X-CRM': {
+		symbol: 'ps',
+		cite: read(
+			'A receipt of 1760, in Chacón Hidalgo, M. (2008). “El cacao como moneda en Costa Rica en el siglo XVIII”. Diálogos, special number, p. 739',
+			'https://revistas.ucr.ac.cr/index.php/dialogos/article/view/31194',
+			'con mas quatro ps de Cacao'
 		)
 	},
 	'X-XCA': {
