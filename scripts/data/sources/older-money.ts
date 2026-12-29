@@ -1167,7 +1167,15 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		wiki('Timurid Empire', [
 			'The special armorial bearing of Timur is the three circlets set thus to shape a triangle',
 			'This device Timur has ordered to be set on the coins that he has stuck, and on all buildings that he has erected'
-		])
+		]),
+		read(
+			'González de Clavijo, R., Narrative of the Embassy to the Court of Timour, 1403–6, tr. C. R. Markham (1859). London: Hakluyt Society, pp. 139 and 164–165',
+			'https://archive.org/details/narrativeembass01markgoog',
+			[
+				'After they had eaten, one of the Meerzas of the lord came with a silver basin, full of their silver coins, called Tagaes ; and they scattered them over the ambassadors, and over the rest of the company',
+				'They also put hats on their heads, and gave them a bag containing one thousand five hundred bits of silver, being money which they call tangaes, each piece worth two silver rials.'
+			]
+		)
 	],
 	[
 		'X-XSH',

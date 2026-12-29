@@ -1283,7 +1283,16 @@ export const HISTORIES: History[] = [
 	},
 	{
 		id: 'X-MSC',
-		excerpts: leeward('Montserrat, 1st December 1864')
+		excerpts: [
+			en(
+				CHALMERS(76, [
+					"as regards Montserrat, it is stated in Porter's Tables that",
+					'dollars and other Spanish coin were cut by order of the Legislature',
+					'many of the coins stamped in the Virgin Islands are stated to have been previously cut and stamped in Montserrat.'
+				])
+			),
+			...leeward('Montserrat, 1st December 1864')
+		]
 	},
 	{
 		id: 'X-VGC',
@@ -7012,9 +7021,13 @@ export const HISTORIES: History[] = [
 		id: 'X-GWR',
 		excerpts: [
 			en(
-				wiki(
-					'Portuguese Guinean real',
-					'The real was replaced by the escudo at a rate of 1 escudo = 1 000 réis.'
+				read(
+					'Liganda, “Monetary History: Guinea-Bissau”, 1903–1913',
+					'https://liganda.ch/ligmohi/GW_ccyunit.html',
+					[
+						'Portuguese National Overseas Bank opens an office in Bolama and begins issuing paper money under 1864 charter; with the issue of 01.03.1909 the Bolama subsidiary takes over.',
+						'Nominal identical to the Portuguese Milreis, the convertibility of the local paper money was however limited.'
+					]
 				)
 			)
 		]
@@ -7360,6 +7373,16 @@ export const HISTORIES: History[] = [
 				doc(
 					'enwiki-argentine-peso-1983-1985',
 					'The peso argentino replaced the peso ley at a rate of 1 peso argentino = 10,000 pesos ley. It was itself replaced by the austral at a rate of 1 austral = 1000 pesos argentinos.'
+				)
+			),
+			es(
+				read(
+					'La Nación (Buenos Aires), “Por la depreciación, la Argentina tuvo efímeras líneas monetarias”, 1 April 2001',
+					'https://www.lanacion.com.ar/economia/por-la-depreciacion-la-argentina-tuvo-efimeras-lineas-monetarias-nid58208/',
+					[
+						'Al aparecer, el valor más alto era el billete de 100 unidades. Dos años después los había de 10.000.',
+						'se eligió sellar los billetes viejos con la denominación nueva. En los billetes de 1000 pesos argentinos aparecía un sello que decía "un austral".'
+					]
 				)
 			)
 		]
@@ -11270,6 +11293,11 @@ export const HISTORIES: History[] = [
 				])
 			),
 			en(
+				book('edvinsson-2010-ch3', 80, [
+					'the payment of Peter’s pence in 1356–62 was made in a coin that was ‘bad, and of no or inferior value’. When the peasants in 1363 wanted to pay the tax to the Pope in the same bad coins, the tax collectors refused to accept a coin that had been withdrawn from circulation.'
+				])
+			),
+			en(
 				book(
 					'edvinsson-2010-ch3',
 					73,
@@ -11367,6 +11395,12 @@ export const HISTORIES: History[] = [
 					'of 10 Ounces, the Ounce being',
 					'The above coins are struck in several cities of Barbary, and are not considered as accurately minted.'
 				])
+			),
+			en(
+				wiki(
+					'Falus',
+					'From 1862, the falus was allowed to float, while the exchange rate for the silver dirham was fixed: this resulted in currency speculation and depreciation, with effectively two parallel currencies.'
+				)
 			)
 		]
 	},

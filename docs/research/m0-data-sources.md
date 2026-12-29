@@ -4903,6 +4903,14 @@ tried for some 50 pages. Thirty failed at first, nearly all because Wikipedia li
 - **Aksumite brass `X-XBR`:** the _Periplus_ in Schoff's translation, in place of Wikipedia's extracts from it.
 - **Also:** Moldpres on the end of the cupon (`MDC`), and Wikipedia's "Rice broker" (`X-JPS`) and "History of money" (`X-XCT`).
 
+### Six more weak pages (2026-12-28)
+
+- **Timurid tanga:** Clavijo's embassy in Markham's translation (1859), read in the Internet Archive's text layer: tangas scattered over the ambassadors, and a bag of 1,500, "each piece worth two silver rials".
+- **Swedish mark:** the Pope's collectors refuse bad coins in 1363 (Edvinsson, p. 80). **Montserrat:** its cut dollars (Chalmers, p. 76). **Moroccan mithqal:** the falus floated from 1862 (Wikipedia, after Pennell).
+- **Peso argentino:** _La Nación_ on its highest note, from 100 to 10,000 in two years, and the notes stamped "un austral". **Portuguese Guinea's real:** Liganda on its bank's notes from 1903.
+- **Not used:** Carlos Pereira's _La Guinée portugaise_ (1914) has the hut-tax rule, payable in Portuguese money, French coin at 18 centavos the franc or produce; it belongs to the escudo of 1914, not the real.
+- _El Cronista_ (2010) says peso argentino notes went to a million in 1983; those were pesos ley (_La Nación_).
+
 ### Better passages for 17 weak pages (2026-12-28)
 
 - **From books in hand:** the Haikwan tael (Morse, p. 151: "a purely fictitious and non-existent currency"), Philip II's gold (Hill, p. 9), Japanese notes in Burma (Huff, pp. 85, 105, 110), the Bahamas' wrecks and
