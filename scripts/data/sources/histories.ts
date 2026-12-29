@@ -2486,19 +2486,19 @@ export const HISTORIES: History[] = [
 				])
 			),
 			en(
-				HANSEN_WANG(155, [
+				HANSEN_WANG('155–160', [
 					'the government of China, governing an empire of some 60 million people during the Tang dynasty (618–907), implemented a complex financial system that recognised grain, coins and textiles as money.',
 					'for most of the dynasty’s history, coins constituted only a tenth of the money supply.'
 				])
 			),
 			en(
-				HANSEN_WANG(156, [
+				HANSEN_WANG('155–160', [
 					'the dimensions of a bolt of silk held remarkably steady from the third to the tenth century: 56 cm wide and 12 m long',
 					'In certain situations involving large amounts of money, purchasers preferred bolts of cloth to coins since they were lighter and held their value better.'
 				])
 			),
 			en(
-				HANSEN_WANG(160, [
+				HANSEN_WANG('155–160', [
 					'The tomb of a militia soldier named Zuo Chongxi (d. 673) contains two sections of an account book listing expenses in coins and silk. Tang law prescribed that bolts of silk be used for larger transactions, such as purchases of slaves and animals, and the account book documents that Zuo Chongxi followed this practice when he bought a horse for two bolts and a sheep for one.',
 					'He used bolts of silk to buy commodities such as animal feed, rugs and husked millet but paid in coins for a vegetarian feast'
 				])

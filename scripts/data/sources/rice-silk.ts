@@ -70,9 +70,10 @@ export const TAN_HORSES = (page: number, quote: string | string[]) =>
 		'https://www.cuhk.edu.hk/ics/journal/articles/v57p049.pdf',
 		quote
 	);
-export const HANSEN_WANG = (page: number, quote: string | string[]) =>
+/** `page` is a range, '155–160', for passages shown as one quotation: only the first's citation shows. */
+export const HANSEN_WANG = (page: number | string, quote: string | string[]) =>
 	read(
-		`Hansen, V. and Wang, H. (2013). Introduction. Journal of the Royal Asiatic Society 23 (2), p. ${page}`,
+		`Hansen, V. and Wang, H. (2013). Introduction. Journal of the Royal Asiatic Society 23 (2), ${typeof page === 'string' ? 'pp.' : 'p.'} ${page}`,
 		'https://history.yale.edu/sites/default/files/files/VALERIE%20HANSEN%20and%20HELEN%20WANG%20intro.pdf',
 		quote
 	);
