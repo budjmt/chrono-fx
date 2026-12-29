@@ -2162,6 +2162,38 @@ export const COMMONS_AUTHORS: Record<string, string> = {
 };
 
 export const OUTSIDE_FILES: Record<string, OutsideFile> = {
+	// Both are on Commons as "No restrictions". Taken by 1914; Robert French, the Lawrence firm's photographer, died in 1917.
+	'Fair day at Cahirciveen, County Kerry (National Library of Ireland, L_CAB_03872)': {
+		image: 'https://live.staticflickr.com/5128/5263125171_820c6f712b_b.jpg',
+		page: 'https://www.flickr.com/photos/nlireland/5263125171/',
+		license: 'Public domain (no known copyright restrictions)',
+		licenseUrl: 'https://www.flickr.com/commons/usage/',
+		author: 'Lawrence Collection, National Library of Ireland',
+		via: 'The Commons on Flickr'
+	},
+	'Fair day at Glenties, County Donegal (National Library of Ireland, L_ROY_09763)': {
+		image: 'https://live.staticflickr.com/1481/24773002612_21873697e1_b.jpg',
+		page: 'https://www.flickr.com/photos/nlireland/24773002612/',
+		license: 'Public domain (no known copyright restrictions)',
+		licenseUrl: 'https://www.flickr.com/commons/usage/',
+		author: 'Robert French, Lawrence Collection, National Library of Ireland',
+		via: 'The Commons on Flickr'
+	},
+	'Rosa Bonheur, The Horse Fair (Met 87.25)': {
+		image: 'https://images.metmuseum.org/CRDImages/ep/original/DP-23550-001.jpg',
+		page: 'https://www.metmuseum.org/art/collection/search/435702',
+		license: 'CC0',
+		licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+		author: 'Rosa Bonheur',
+		via: 'The Metropolitan Museum of Art'
+	},
+	'Burmese bronze weight with a snake, 1500–1600 (ANS 1957.187.923)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1957/1957.187.923.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1957.187.923',
+		license: 'Public domain',
+		author: 'ANS 1957.187.923. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
 	// The digital assets' logos (R-148), from their projects' own software, under its licence. 2026-12-28.
 	'Litecoin logo (Litecoin Core)': {
 		image:
@@ -7068,11 +7100,11 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		alt: 'A bronze bull of the Geometric period, a votive offering of a kind common at Olympia (Walters Art Museum)'
 	},
 	'X-IEB': {
-		file: 'Kerry cow and calf in Killarney National Park.jpg',
+		file: 'O de Penne Vache Kerry.jpg',
 		shape: 'object',
-		crop: { x: 0.2, y: 0.08, width: 0.8, height: 0.92 },
+		crop: { x: 0.2, y: 0.14, width: 0.62, height: 0.66 },
 		trim: false,
-		alt: 'A Kerry cow and calf at Killarney National Park; the Kerry is an old Irish breed of small dairy cattle'
+		alt: 'A Kerry cow and calf, the old Irish breed of small dairy cattle, drawn by Charles-Olivier de Penne (Maison rustique, 1911)'
 	},
 	'X-USW': {
 		file: 'Wampum at Seneca Iroquois National Museum.jpg',
@@ -7266,6 +7298,84 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'object',
 		crop: { x: 0.3, y: 0.22, width: 0.6, height: 0.45 },
 		alt: 'Ripe ears of wheat'
+	},
+	// The goods and livestock that had no picture (the user, 2026-12-28).
+	'X-XCT': {
+		file: 'De veemarkt, SK-A-3370.jpg',
+		shape: 'object',
+		crop: { x: 0.27, y: 0.36, width: 0.5, height: 0.56 },
+		trim: false,
+		alt: 'The cattle market, watercolour by Willem de Zwart, about 1900 (Rijksmuseum)'
+	},
+	'X-XHO': {
+		file: 'Rosa Bonheur, The Horse Fair (Met 87.25)',
+		shape: 'object',
+		crop: { x: 0.54, y: 0.36, width: 0.32, height: 0.48 },
+		trim: false,
+		alt: 'The Horse Fair, the horse market of Paris painted by Rosa Bonheur, 1852–55 (Metropolitan Museum of Art)'
+	},
+	'X-XOV': {
+		file: 'Flock of sheep.jpg',
+		shape: 'object',
+		crop: { x: 0, y: 0.25, width: 1, height: 0.6 },
+		trim: false,
+		alt: 'Sheep of a research flock in Idaho, United States'
+	},
+	'X-XRI': {
+		file: 'U.S. long grain rice K7577-1.jpg',
+		shape: 'object',
+		crop: { x: 0, y: 0.06, width: 1, height: 0.6 },
+		trim: false,
+		alt: 'Ripe heads of long-grain rice (US Department of Agriculture)'
+	},
+	'X-XSK': {
+		file: 'Court Ladies Preparing Newly Woven Silk (cropped).jpg',
+		shape: 'object',
+		crop: { x: 0, y: 0.05, width: 0.4, height: 0.9 },
+		trim: false,
+		alt: 'Court ladies stretching and ironing newly woven silk, a 12th-century painting after Zhang Xuan of the Tang (Museum of Fine Arts, Boston)'
+	},
+	'X-XBD': {
+		file: 'Mong Horse Herd.jpg',
+		shape: 'object',
+		crop: { x: 0.52, y: 0.28, width: 0.45, height: 0.34 },
+		trim: false,
+		alt: 'A herd of horses in Mongolia; a horse or a cow counted as one bodo'
+	},
+	'X-XKS': {
+		file: 'Fettschwanzschafe Usbekistan.JPG',
+		shape: 'object',
+		crop: { x: 0.12, y: 0.2, width: 0.75, height: 0.72 },
+		trim: false,
+		alt: 'Fat-tailed sheep, the kind kept on the steppe, at a livestock market near Chiroqchi, Uzbekistan, 2008'
+	},
+	'X-XBR': {
+		file: 'Lingotti in oricalco, da contrada bulala , 550-500 ac ca. (gela, museo arch. regionale).jpg',
+		shape: 'object',
+		crop: { x: 0.12, y: 0.05, width: 0.62, height: 0.9 },
+		trim: false,
+		alt: 'Ingots of orichalcum, an ancient brass, about 550–500 BCE (Museo archeologico, Gela); no picture of the brass used at Aksum was found'
+	},
+	'X-XGZ': {
+		file: 'Burmese bronze weight with a snake, 1500–1600 (ANS 1957.187.923)',
+		shape: 'object',
+		crop: { x: 0.2, y: 0.08, width: 0.62, height: 0.84 },
+		trim: false,
+		alt: 'A Burmese bronze weight of 106 g with a snake, 1500–1600 (American Numismatic Society); ganza was paid by weight, and no free picture of it was found'
+	},
+	'X-SNG': {
+		file: 'GommeBakel.jpg',
+		shape: 'object',
+		crop: { x: 0.08, y: 0.3, width: 0.6, height: 0.62 },
+		trim: false,
+		alt: 'Moors trading gum at Bakel on the Senegal, where guinée cloth was the main good given for it, from Frey’s Côte occidentale d’Afrique, 1890'
+	},
+	'X-UGC': {
+		file: 'Ensiimbi, cowrie shells at Igongo cultural center.jpg',
+		shape: 'object',
+		crop: { x: 0.1, y: 0.25, width: 0.48, height: 0.48 },
+		trim: false,
+		alt: 'Cowries (ensiimbi) once used as money, at the Igongo Cultural Centre in Ankole, Uganda'
 	},
 	XAU: { file: 'Gold1oz.jpg', shape: 'object', alt: 'One troy ounce gold bar' },
 	XAG: { file: 'Silver Bar 01.jpg', shape: 'object', alt: '5 kg silver bar' },
@@ -7504,6 +7614,101 @@ export const PICTURE_YEARS: Record<string, number> = {
  * like the rest.
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
+	// Goods and livestock: the trade in them (the user, 2026-12-28)
+	'X-XCT': [
+		{
+			file: 'Otto Piltz - Die Preisverhandlung.jpg',
+			shape: 'object',
+			alt: 'Die Preisverhandlung (“Agreeing the price”): the sale of a cow, painted by Otto Piltz, 1877'
+		},
+		{
+			file: 'Karl Stuhlmüller - Dachauer Viehmarkt 1890.jpg',
+			shape: 'object',
+			alt: 'The cattle market at Dachau, Bavaria, painted by Karl Stuhlmüller, 1890'
+		},
+		{
+			file: 'Fair day at Cahirciveen, County Kerry (National Library of Ireland, L_CAB_03872)',
+			shape: 'object',
+			alt: 'A fair day at Cahirciveen, County Kerry, Ireland, about 1900–1910'
+		}
+	],
+	'X-XHO': [
+		{
+			file: 'Le marché aux chevaux de Paris, 1853.jpg',
+			shape: 'object',
+			alt: 'The horse market of Paris, 1853'
+		}
+	],
+	'X-XOV': [
+		{
+			file: 'Fair day at Glenties, County Donegal (National Library of Ireland, L_ROY_09763)',
+			shape: 'object',
+			alt: 'Sheep for sale on a fair day at Glenties, County Donegal, Ireland, about 1900 (photograph by Robert French)'
+		},
+		{
+			file: 'Fettschwanzschafe Usbekistan.JPG',
+			shape: 'object',
+			alt: 'Fat-tailed sheep at a livestock market near Chiroqchi, Uzbekistan, 2008'
+		}
+	],
+	'X-XRI': [
+		{
+			file: 'Dojima-Rice-Exchange-Osaka-by-Yoshimitsu-Sasaki.png',
+			shape: 'object',
+			alt: 'The Dōjima rice exchange in Osaka, where rice was bought and sold for later delivery, print by Yoshimitsu Sasaki, about 1880'
+		},
+		{
+			file: 'A rice seller weighing out rice in an outdoor bazaar Wellcome V0045528.jpg',
+			shape: 'object',
+			alt: 'A rice seller weighing out rice in a bazaar in Delhi (Wellcome Collection)'
+		},
+		{
+			file: 'OsakaRiceMarket.jpg',
+			shape: 'object',
+			alt: 'Dealers at the Dōjima rice exchange, Osaka, 1914'
+		}
+	],
+	'X-XSK': [
+		{
+			file: 'Tang Silk (10096177555).jpg',
+			shape: 'object',
+			alt: 'Silk cloth of the Tang dynasty (Gansu Provincial Museum, Lanzhou)'
+		}
+	],
+	'X-UGC': [
+		{
+			file: 'Ensimbi at Igongo cultural center.jpg',
+			shape: 'object',
+			alt: 'Cowries in a basket, at the Igongo Cultural Centre in Ankole, Uganda'
+		},
+		{
+			file: 'Currency Evolution from Cowrie Shells to shillings in Ankole by Bank of Uganda inside Igongo Cultural Centre Museum.jpg',
+			shape: 'object',
+			alt: 'From cowries to shillings: a display of Uganda’s money at the Igongo Cultural Centre'
+		}
+	],
+	'X-XBD': [
+		{
+			file: 'Sheep in Mongolia 01.jpg',
+			shape: 'object',
+			alt: 'Sheep in Khövsgöl Province, Mongolia, 2023; five counted as one bodo'
+		}
+	],
+	'X-XDF': [
+		{
+			file: 'William Browne Darfur audience.jpg',
+			shape: 'object',
+			icon: false,
+			alt: 'William Browne before the sultan of Darfur in the 1790s, an illustration of 1880; no picture of the cloth was found'
+		}
+	],
+	'X-XBL': [
+		{
+			file: 'Ripe barley MET 1985.328.24 EGDP010144.jpg',
+			shape: 'object',
+			alt: 'Ripe barley carved on a block from Amarna, Egypt, about 1353–1336 BCE (Metropolitan Museum of Art)'
+		}
+	],
 	// The digital assets in use (R-148, 2026-12-28), beside their logos.
 	BTC: [
 		{
@@ -13751,6 +13956,21 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		}
 	],
 	'X-IEB': [
+		{
+			file: 'Fair day at Cahirciveen, County Kerry (National Library of Ireland, L_CAB_03872)',
+			shape: 'object',
+			alt: 'Cattle for sale on a fair day at Cahirciveen, County Kerry, about 1900–1910'
+		},
+		{
+			file: 'Fair day at Glenties, County Donegal (National Library of Ireland, L_ROY_09763)',
+			shape: 'object',
+			alt: 'Cattle and sheep for sale on a fair day at Glenties, County Donegal, about 1900 (photograph by Robert French)'
+		},
+		{
+			file: 'Kerry = 世界の牛 ケリー（雌） (36311141450).jpg',
+			shape: 'object',
+			alt: 'A Kerry cow led by a halter (JIRCAS photo archive)'
+		},
 		{
 			file: 'The Image of Irelande - plate02.jpg',
 			shape: 'object',

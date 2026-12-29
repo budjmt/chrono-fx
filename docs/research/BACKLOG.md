@@ -5768,8 +5768,9 @@ own money, as has `X-INJ` since a second search that day; `X-ITC` has a stand-in
   - **Numista:** its API gives each photograph's licence. For the notes above, none has an open one. The north-eastern yuan's [100 yuan](https://en.numista.com/214349) is CC BY-SA.
 - **Free photographs found the same day and added** (commit `R-086: …`; details in [scripts/pictures/README.md](../../scripts/pictures/README.md)), for currencies catalogued since with no picture: `X-XNB`, `X-XSH`, `X-XKH`,
   `X-XCO`, `X-XYP`, `X-KPL`, `X-XMK`, `X-NVD`, `X-XYU` and `X-YEM`.
-  - Nothing free yet: `X-MUL`, `X-XMD`, `X-UGC`, `X-SNG`, `X-XBD`, `X-XGZ`, `X-XDF`, and `X-CNE` outside Numista. Commons refused further searches that day, so it was searched only through Openverse. Not searched for:
-    `X-XBR`, `X-XKS`, `X-XSK` and the units counted in cattle, horses, sheep and rice.
+  - Nothing free yet: `X-MUL`, `X-XMD`, and `X-CNE` outside Numista. Commons refused further searches that day, so it was searched only through Openverse.
+  - **The goods and livestock** (`X-UGC`, `X-SNG`, `X-XBD`, `X-XGZ`, `X-XDF`, `X-XBR`, `X-XKS`, `X-XSK`, cattle, horses, sheep and rice) have pictures since 2026-12-28, some of them stand-ins:
+    see [the pictures README](../../scripts/pictures/README.md#goods-and-livestock-2026-12-28). Still wanted: a ganza, a piece of guinée cloth, Darfur's cloth and Aksum's brass themselves.
   - **A lead not followed:** the same letter says _Two Centuries of American Banking_ (Clain-Stefanelli, 1975), p. 14, pictures a Virginia receipt of 1743 for 561 pounds of
     tobacco. The scans on the Internet Archive couldn't be read (errors 500 and 403).
   - **Williamsburg's terms:** its [terms of use](https://www.colonialwilliamsburg.org/terms/) let a personal website show its pictures if the site has no advertisements, sponsors,

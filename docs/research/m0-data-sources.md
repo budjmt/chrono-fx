@@ -4594,7 +4594,7 @@ The unit is the piece, about 15 metres of blue cotton. Treaties, tolls, tribute 
 - **Start:** the standard unit of account by the late 18th century (Guyer and Pallaver 2018, p. 5). 1800 is the start of the map, not of the money.
 - **End:** in 1907 "the use of commodity currency for tax payments was prohibited in this region" (Masaki, p. 77). Among the Moors it went on: blood money of 340 pieces was fixed in the disputes of 1911–14 (Marty, p. 206).
 - **Map,** all dotted: the Senegal valley from Saint-Louis to Bakel, and Trarza, Brakna, Gorgol and Guidimaka, 1800–1907; Kayes 1851–97; Bamako and around 1884–89, where the army paid in it. By today's regions, with straight cuts for Bakel and Bamako, which are the app's own. Not Ségou, where Mage says that it had little value.
-- **No picture:** none was looked for beyond the catalogue's own.
+- **Pictures:** the gum trade at Bakel; none of the cloth itself (2026-12-28, [pictures README](../../scripts/pictures/README.md#goods-and-livestock-2026-12-28)).
 - **Not opened** (the site refused or failed): Masaki 2022 on guinée and the French empire, Kobayashi 2017 (abstract only), "Multiple Monies in Senegambia" (its author not seen), Webb and Curtin; Duchon-Doris 1842 and Baillaud 1902 on Gallica. They are the best leads for values before 1842 and after 1895.
 
 ## The to-do list of the blank states (2026-12-28, R-166)

@@ -832,6 +832,9 @@ was read, since a collection's own site may refuse automated requests.
 | Transvaal pound | £1, 1872 (Scott Balson, tokencoins.com) | Scott Balson's terms (D15): non-profit use (**NC**) | The home page: "Images and text may be used freely in school projects, for display or presentation at numismatic meetings and for other non-profit purposes." |
 | Kashmir chilki rupee | Rupee, Srinagar, VS 1919 (1862), both sides (ANS 1980.99.103) | CC BY-NC 4.0 (**NC**) | The object's page: "Attribution-NonCommercial 4.0 International (CC BY-NC 4.0) (images)". |
 | Azorean real | 20 réis and 10 réis of Maria I, 1795, both sides (ANS 1983.156.8, 1977.135.648) | Public domain | The records' XML and pages (MANTIS): Public Domain Mark for the images. |
+| Milch cow, cattle, sheep | Fair days at Cahirciveen and Glenties, about 1900 (National Library of Ireland, L_CAB_03872 and L_ROY_09763) | No known copyright restrictions | The photographs' pages on Flickr. |
+| Horse | Rosa Bonheur, The Horse Fair, 1852–55 (Met 87.25) | CC0 | The Met's API: public domain. |
+| Ganza of Pegu | Burmese bronze weight, 1500–1600 (ANS 1957.187.923) | Public domain | The record's XML (MANTIS): Public Domain Mark for the images. |
 | Moroccan mithqal | Silver mithqals of Rabat, AH 1191 (the photograph at ANS 1917.216.2713), and Marrakesh, AH 1190 (ANS 1917.215.2632), both sides | Public domain | The records' XML (MANTIS): Public Domain Mark for the images. |
 | Chinese silver tael (Qing) | Silver ingot of Nanhai county, 1798 (National Museum of History, Taipei, 83-02755) | CC BY 3.0 TW | Each image's line on the Taiwan Cultural Memory Bank's page: "CC BY 3.0 TW +". |
 | Vaðmál | Icelandic piece from Laufásbær (National Museum of Iceland 2000-32-13), whole and a detail of its weave | CC BY 4.0 | The article's licence (_Heritage_ 9(8), 332, figure 11), which sets no other terms for the photograph. |
@@ -1040,6 +1043,29 @@ Currencies catalogued since the last pass, found while searching auction records
 - **Flickr:** the imadi riyal of 1344 AH (X-YEM), a dealer's own photographs, which it licenses there as CC BY-NC 2.0.
 - **Not used:** the ANS's tetradrachm of Kujula Kadphises (1995.51.328), which it dates 50–90 CE, after X-XYU's end; Commons's `Anonymous Gold Kahavanu.jpg`, about 1056–1236, after X-XKH's end; and
   Numista's 100 yuan of the north-east (X-CNE, N# 214349), CC BY-SA, as Numista is a collectors' site.
+
+## Goods and livestock, 2026-12-28
+
+Asked for by the user: a clearer picture of the Irish milch cow, some of them of trade, and pictures for the goods that had none.
+Eleven gained an icon; Darfur's cloth has a picture in its gallery only.
+
+- **Milch cow (X-IEB):** the icon is now a drawing of a Kerry cow and calf seen from the side (Maison rustique, 1911), in place of a
+  photograph of two black animals from the front. Added: fair days at Cahirciveen and Glenties, about 1900, and a Kerry cow on a halter.
+  They are eight centuries later than the law texts. No free picture of Irish cattle being sold before the 1800s was found.
+- **The fair days** are "No restrictions" on Commons, a label the build doesn't take. The National Library of Ireland says "No known copyright
+  restrictions" on both (Flickr, read 2026-12-28). It names Robert French as the photographer of the Glenties one, and he died in 1917.
+  It names nobody for Cahirciveen, which it dates to about 1900–1910.
+- **Cattle, horse, sheep, rice, silk and barley (X-XCT, X-XHO, X-XOV, X-XRI, X-XSK, X-XBL):** the good, and people buying or making it where a
+  picture was found.
+- **Bodo (X-XBD):** horses and sheep in today's Mongolia. **Kazakh sheep (X-XKS):** fat-tailed sheep at a market in Uzbekistan.
+- **Uganda's cowries (X-UGC):** shells shown as money at the Igongo Cultural Centre. It is in Ankole, not Buganda, whose rates the app uses.
+- **Stand-ins, and their captions say so:** Aksum's brass (X-XBR) has ingots of orichalcum from Gela, about 550–500 BCE; Pegu's ganza
+  (X-XGZ) a Burmese bronze weight of 1500–1600, which its record calls "not an official Burmese weight"; Darfur's cloth (X-XDF) William Browne before the
+  sultan, from a book by Jules Verne. Guinée cloth (X-SNG) has the gum trade at Bakel, not the cloth.
+- **Not used:** Commons's `Kauri chain.jpg` (a photograph of a plate in a printed book) and `Oricalco.jpg` (its page gives a wreck and a
+  museum that don't match).
+- **Not searched to the end:** Commons limited requests, and its search often failed. The searches for ganza and Burmese weights gave
+  nothing; those for a tin coin of Tenasserim, cloth from Sudan and Pondicherry's guinée were not finished.
 
 ## Three captions checked on 2026-12-25
 
