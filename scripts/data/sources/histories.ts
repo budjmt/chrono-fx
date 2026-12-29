@@ -28,6 +28,15 @@ import {
 	SAGUIER,
 	SUGAR_EXCERPTS
 } from './american-goods.js';
+import {
+	BUCK_MONEY,
+	CORN_MONEY,
+	DENTALIUM_MONEY,
+	MARANHAO_MONEY,
+	PEARL_MONEY,
+	PELTRY_MONEY,
+	SUGAR_AS_MONEY
+} from './american-goods-more.js';
 import { HANSEN_WANG } from './rice-silk.js';
 import { LIVESTOCK_HISTORIES } from './livestock.js';
 import { OLDER_HISTORIES, OLDER_LANGUAGES } from './older-money.js';
@@ -2545,6 +2554,34 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-USB',
 		excerpts: [en(BEAD_MONEY)]
+	},
+	{
+		id: 'X-MAI',
+		excerpts: [en(CORN_MONEY)]
+	},
+	{
+		id: 'X-USK',
+		excerpts: [en(BUCK_MONEY)]
+	},
+	{
+		id: 'X-USL',
+		excerpts: [en(PELTRY_MONEY)]
+	},
+	{
+		id: 'X-USY',
+		excerpts: [en(DENTALIUM_MONEY)]
+	},
+	{
+		id: 'X-VER',
+		excerpts: [es(PEARL_MONEY)]
+	},
+	{
+		id: 'X-BRA',
+		excerpts: [en(SUGAR_AS_MONEY)]
+	},
+	{
+		id: 'X-BRP',
+		excerpts: [pt(MARANHAO_MONEY)]
 	},
 	{
 		id: 'X-SNG',

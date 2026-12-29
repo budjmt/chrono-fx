@@ -5,6 +5,7 @@
 import type { CurrencyId, CurrencyNote } from '../../../src/lib/domain/types.js';
 import { book, doc, read, wiki, type Citation } from '../cite.js';
 import { AFRICAN_COMPANY } from './american-goods.js';
+import { DENTALIUM_MONEY, PEARL_FISHERY, SUGAR_SLAVERY, VIEIRA } from './american-goods-more.js';
 import { CHITA_HALF, CHITA_LAW } from './far-east-roubles.js';
 
 const ia = (item: string, leaf?: string) =>
@@ -371,6 +372,57 @@ export const NOTES: Note[] = [
 				'https://archive.org/details/tribescaliforni00powegoog',
 				'Immense quantities of it were formerly in circulation among the California Indians'
 			)
+		]
+	},
+	{
+		id: 'X-USK',
+		text: 'Its dates start with an early price in bucks: in 1748 Conrad Weiser, Pennsylvania’s envoy, told the people of Logstown on the Ohio that a cask of whiskey would cost them five. No value in money was found before 1779.',
+		cites: [
+			read(
+				'Weiser, C. (1748). Journal of a Tour to the Ohio, in Thwaites, R. G., ed. (1904), Early Western Travels, vol. 1',
+				'https://www.gutenberg.org/ebooks/73714',
+				'every cask of Whiskey shall be sold to You for 5 Bucks in your Town'
+			)
+		]
+	},
+	{
+		id: 'X-VER',
+		text: 'Most of the pearls came from the fisheries around Margarita. By the late 1500s many of the divers there were enslaved Africans. Before them, Indigenous people had been captured and forced to dive.',
+		cites: [
+			wiki('Pearl hunting', [
+				'indigenous peoples were captured and often forced to work as pearl divers',
+				'The pearl industry was partially revived in the late sixteenth century when Spaniards replaced indigenous labor with'
+			]),
+			PEARL_FISHERY
+		]
+	},
+	{
+		id: 'X-BRA',
+		text: 'Much of the sugar was grown and made by enslaved people: at first mostly Indigenous, later mostly African.',
+		cites: [
+			SUGAR_SLAVERY,
+			wiki('Slavery in Brazil', 'Slave labor was the driving force behind the growth of the')
+		]
+	},
+	{
+		id: 'X-BRP',
+		text: 'Indigenous people were paid in this cloth: ordinarily two varas for a month’s work in 1653. The Jesuit António Vieira called these workers “half captive or half free”, and their pay unworthy even to be spoken of.',
+		cites: [VIEIRA]
+	},
+	{
+		id: 'X-USY',
+		text: 'The dates are those of the dollar value, not of the shells. The Yurok, Karuk, Hupa, Tolowa, Wiyot and their neighbours used them long before. They are still used in ceremonies today.',
+		cites: [
+			wiki('Dentalium shell', 'dentalium was traditionally the most important unit of exchange'),
+			read(
+				'Clarke Historical Museum. The Irven & John Becker Memorial Collection',
+				'https://clarkemuseum.org/becker-memorial-collection.html',
+				[
+					'Dentalium utilized by the Yurok, Hupa, Karuk, Tolowa, and Wiyot communities',
+					'Today dentalium is sourced from around the world for use in local ceremonies and daily life'
+				]
+			),
+			DENTALIUM_MONEY
 		]
 	},
 	{

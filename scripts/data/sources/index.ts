@@ -4410,6 +4410,93 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/tribescaliforni00powegoog'
 		}
 	},
+	'mass-records-1853': {
+		id: 'mass-records-1853',
+		name: 'Records of the Massachusetts Bay colony, corn’s rate for taxes: 1633–85',
+		url: 'https://archive.org/details/cu31924026109789',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Shurtleff, N. B., ed.',
+			date: '1853',
+			title: 'Records of the Governor and Company of the Massachusetts Bay in New England',
+			detail: 'Boston: William White, 5 vols; with Felt 1839',
+			url: 'https://archive.org/details/cu31924026109789'
+		}
+	},
+	'zeisberger-1910': {
+		id: 'zeisberger-1910',
+		name: 'Zeisberger, buckskins as money in the Ohio country (1910): 1779–88',
+		url: 'https://archive.org/details/zeisbergerhistnaind00zeisrich',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Zeisberger, D.',
+			date: '1910',
+			title: 'History of the Northern American Indians',
+			detail:
+				'Written 1779–80; Hulbert, A. B. and Schwarze, W. N., eds., Columbus: Ohio State Archaeological and Historical Society; with Biggs 1922',
+			url: 'https://archive.org/details/zeisbergerhistnaind00zeisrich'
+		}
+	},
+	'houck-1908': {
+		id: 'houck-1908',
+		name: 'Houck, deerskins as money at St. Louis (1908): 1776–99',
+		url: 'https://archive.org/details/historyofmissour02houc',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Houck, L.',
+			date: '1908',
+			title: 'A History of Missouri, vol. 2',
+			detail: 'Chicago: R. R. Donnelley, pp. 238, 259–260; with Billon 1886',
+			url: 'https://archive.org/details/historyofmissour02houc'
+		}
+	},
+	'chaunu-1959': {
+		id: 'chaunu-1959',
+		name: 'Chaunu, pearls as money at Caracas (1959): 1595',
+		url: 'https://books.openedition.org/iheal/5745',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Chaunu, P.',
+			date: '1959',
+			title: 'Séville et l’Atlantique, 1504–1650: Structures et conjoncture, vol. 1',
+			detail: 'Paris: SEVPEN, ch. 12; the council’s minutes in notes 86–88',
+			url: 'https://books.openedition.org/iheal/5745'
+		}
+	},
+	'lima-2012-sugar': {
+		id: 'lima-2012-sugar',
+		name: 'Lima, sugar as money in colonial Brazil (2012): 1614–98',
+		url: 'https://www.ie.ufrj.br/images/IE/TDS/2012/008_2012_IE_TD_008.pdf',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Lima, F. C. G. C.',
+			date: '2012',
+			title: 'Sugar and metals as commodity money in colonial Brazil',
+			detail: 'IE-UFRJ Discussion Paper 008',
+			url: 'https://www.ie.ufrj.br/images/IE/TDS/2012/008_2012_IE_TD_008.pdf'
+		}
+	},
+	'lima-2006-cloth': {
+		id: 'lima-2006-cloth',
+		name: 'Lima, cotton cloth as money in Maranhão (2006): 1653–1741',
+		url: 'https://www.repositorio.ufpa.br/bitstream/2011/4221/1/Dissertacao_DinheiroTerraBom.pdf',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Lima, A. J. da S.',
+			date: '2006',
+			title:
+				'Do “dinheiro da terra” ao “bom dinheiro”: moeda natural e moeda metálica na Amazônia colonial (1706–1750)',
+			detail:
+				'Dissertation, Universidade Federal do Pará; the value of 1653 from Vieira in Galante 2009',
+			url: 'https://www.repositorio.ufpa.br/bitstream/2011/4221/1/Dissertacao_DinheiroTerraBom.pdf'
+		}
+	},
 	'spanoghe-1997': {
 		id: 'spanoghe-1997',
 		name: 'Spanoghe, forced-labour wages in the Valley of Mexico (1997): 1530–1633',

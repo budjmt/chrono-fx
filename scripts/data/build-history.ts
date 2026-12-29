@@ -609,6 +609,13 @@ const periods = new Map<string, Period[]>();
 		'X-BBS',
 		'X-AGS',
 		'X-USB',
+		'X-MAI',
+		'X-USK',
+		'X-USL',
+		'X-USY',
+		'X-VER',
+		'X-BRA',
+		'X-BRP',
 		'X-PTI',
 		'X-INO',
 		'X-INB', // Kutch and Travancore, beside India's rupee (R-024)

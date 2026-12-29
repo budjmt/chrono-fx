@@ -22,6 +22,16 @@ import {
 	LEEWARD_SUGAR,
 	PESO_HUECO
 } from './american-goods.js';
+import {
+	BRAZIL_SUGAR,
+	BUCKS,
+	CORN,
+	DEERSKINS,
+	DENTALIUM,
+	MARANHAO_CLOTH,
+	MORE_AMERICAN_GOODS,
+	PEARLS
+} from './american-goods-more.js';
 import { RICE_AND_SILK, SILK } from './rice-silk.js';
 import { CROP_UNITS, MARYLAND_TOBACCO, STIPEND_RICE, VIRGINIA_TOBACCO } from './crop-units.js';
 
@@ -29,6 +39,7 @@ export const TRADE_UNITS: Currency[] = [
 	...CROP_UNITS,
 	...AFRICA_UNITS,
 	...AMERICAN_GOODS,
+	...MORE_AMERICAN_GOODS,
 	...RICE_AND_SILK,
 	{
 		id: 'X-ISV',
@@ -1323,6 +1334,14 @@ export const TRADE_UNIT_SERIES: AncientSeries[] = [
 	{ id: 'X-COT', hub: 'XAU', reach: 21, anchors: points('X-COT', CLOTHS) },
 	{ id: 'X-BBS', hub: 'X-BBC', reach: 12, anchors: points('X-BBS', BARBADOS_SUGAR) },
 	{ id: 'X-AGS', hub: 'X-XSD', reach: 0, anchors: points('X-AGS', LEEWARD_SUGAR) },
-	{ id: 'X-USB', hub: 'USD', reach: 5, anchors: points('X-USB', CLAM_BEADS) }
+	{ id: 'X-USB', hub: 'USD', reach: 5, anchors: points('X-USB', CLAM_BEADS) },
+	// The longest gap between the taxes found is of three years.
+	{ id: 'X-MAI', hub: 'X-MAC', reach: 3, anchors: points('X-MAI', CORN) },
+	{ id: 'X-USK', hub: 'X-XSD', reach: 8, anchors: points('X-USK', BUCKS) },
+	{ id: 'X-USL', hub: 'X-XSD', reach: 6, anchors: points('X-USL', DEERSKINS) },
+	{ id: 'X-USY', hub: 'USD', reach: 0, anchors: points('X-USY', DENTALIUM) },
+	{ id: 'X-VER', hub: 'X-XSD', reach: 0, anchors: points('X-VER', PEARLS) },
+	{ id: 'X-BRA', hub: 'X-XSD', reach: 1, anchors: points('X-BRA', BRAZIL_SUGAR) },
+	{ id: 'X-BRP', hub: 'X-PTR', reach: 11, anchors: points('X-BRP', MARANHAO_CLOTH) }
 ];
 export const TRADE_UNIT_CITES = CITES;

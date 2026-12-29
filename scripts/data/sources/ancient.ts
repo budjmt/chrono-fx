@@ -3936,7 +3936,9 @@ export interface AncientSeries {
 		| 'X-SUB'
 		| 'X-ICP'
 		| 'X-MXC'
-		| 'X-BBC';
+		| 'X-BBC'
+		| 'X-MAC'
+		| 'X-PTR';
 	reach: number;
 	anchors: AncientAnchor[];
 }

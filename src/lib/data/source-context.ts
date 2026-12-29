@@ -1481,6 +1481,38 @@ export const CONTEXT: Record<
 		context:
 			'Muisca cotton cloths in gold pesos: Crown auctions of tribute in 1587–95, and single prices before and after.'
 	},
+	'mass-records-1853': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a bushel of Indian corn (maize) paid of the colony’s taxes, year by year, 1633–85. Corn was legal tender from 1631.'
+	},
+	'zeisberger-1910': {
+		group: 'fx',
+		tier: 'C',
+		context: 'What a buckskin was worth in Spanish dollars in the Ohio country, 1779–88.'
+	},
+	'houck-1908': {
+		group: 'fx',
+		tier: 'C',
+		context: 'What a pound of shaved deerskin was worth at St. Louis under Spain, 1776–99.'
+	},
+	'chaunu-1959': {
+		group: 'fx',
+		tier: 'D',
+		context: 'The rate asked for pearls as money at Caracas in 1595, in the council’s minutes.'
+	},
+	'lima-2012-sugar': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What an arroba of white sugar paid of debts in Rio de Janeiro and Bahia, 1614–98, by official rates.'
+	},
+	'lima-2006-cloth': {
+		group: 'fx',
+		tier: 'D',
+		context: 'What cotton cloth was worth in coin in Maranhão and Piauí, 1653–1741.'
+	},
 	'powers-1877': {
 		group: 'fx',
 		tier: 'E',

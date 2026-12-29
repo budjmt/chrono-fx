@@ -5356,6 +5356,13 @@ The Archivos Nacionales' _Índice de los protocolos de Cartago_, vols. 1–5 (19
 
 [R-136, §33](investigations/R-136-silver-pesos/REPORT.md).
 
+## Corn, skins, shells, pearls, sugar and cloth as money in the Americas (2026-12-29, R-136)
+
+Seven more goods with a recorded rate. The evidence and what was left out are in [R-136 §36](investigations/R-136-silver-pesos/REPORT.md).
+
+- **Public domain:** the Massachusetts Bay colony's _Records_ (Shurtleff's edition, 1853–54), Felt 1839, Zeisberger 1910, Biggs 1922, Houck 1908, Billon 1886, Powers 1877, and Weiser's journal in Thwaites 1904.
+- **In copyright, figures cited as facts:** Chaunu 1959 (open to read at OpenEdition), Lima 2012 on sugar, Lima 2006 on Maranhão's cloth, Galante 2009 (for Vieira's words) and Coimbra 1959 on Brazil's coin.
+
 ## American goods as money, and Mexico's wages (2026-12-29, R-136)
 
 Nine goods with a recorded rate, and day wages for "In days of work". The evidence and what was left out are in [R-136 §35](investigations/R-136-silver-pesos/REPORT.md).

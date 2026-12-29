@@ -1322,3 +1322,40 @@ They don't close the gap. No price of a person was found that ties a good to sil
 - **Axe-money in Ecuador and Peru:** no rate found. A museum's 8,000 beans an axe disagrees with López Tenorio and couldn't be opened.
 
 **Audit and review:** an independent audit confirmed the coca, cloth, board and sugar figures. It found that goods and their silver price gave different days of work, and corrected the peso hueco's span, the Barbados and Leeward ranges, a wrong link and several notes. Borah and Cook was read as page previews and couldn't be rechecked. A sensitivity review led to the notes on slavery, tribute and forced labour.
+
+## 36. Corn, skins, shells, pearls, sugar and cloth as money (2026-12-29)
+
+The user asked to keep looking for what §35 left missing. Bucks and northern California's dentalium now have a dated value, and five more goods turned up on the way. Every corn rate is in [corn-massachusetts-1633-85.csv](data/corn-massachusetts-1633-85.csv); the rest are in [american-goods.csv](data/american-goods.csv).
+
+| Good | Code | Years valued | Quoted in | Tier |
+| --- | --- | --- | --- | --- |
+| Massachusetts Indian corn, the bushel | `X-MAI` | 1633–85 | sterling, Spanish dollars, Massachusetts pounds | C, D |
+| Ohio country buckskin | `X-USK` | 1779–88 | Spanish dollars | C, D |
+| Upper Louisiana deerskin, the pound | `X-USL` | 1776, 1799–1805 | Spanish dollars | C, D |
+| Klamath River dentalium string | `X-USY` | 1850–51 | US dollars | E |
+| Caracas pearl (_rostrillo_) | `X-VER` | 1595 | Spanish dollars | D |
+| Brazilian white sugar, the arroba | `X-BRA` | 1614, 1625, 1641–42, 1697–98 | Spanish dollars, Portuguese réis | D |
+| Maranhão cotton cloth, the vara | `X-BRP` | 1653, 1688, 1724–41 | Spanish dollars, Portuguese réis | D |
+
+### Decisions
+
+- **Corn:** the General Court's own [records](https://archive.org/details/cu31924026109789) (Shurtleff's edition) set what a bushel paid of the colony's taxes. From 1673 the orders often let off part of the tax to those who paid in coin, which gives corn's value in coin: a quarter off in 1673–76, a third in 1677 and 1683, a half by the order of May 1679. The orders found for 1680–82 give no reduction, so a third is assumed there, at D.
+- **Before 1673** the official rate is used, though coin was worth more. Winthrop said in 1634 that corn taken at 6s. would bring him no more than 4; a man paid at 4s. in 1641 "could get but 3"; corn paid out at 3s. about 1654 sold at 2s. 6d. and about 2s. The ranges cover these. Part of the fall at 1673 is only the point where the reductions begin.
+- **Corn's money:** sterling to 1641; the piece of eight at 5s. (order of 1642) to 1651; the colony's own money from 1652.
+- **Bucks:** Zeisberger's "a large buckskin is valued at a Spanish dollar" (1779–80) is the dated source §35 lacked. The $2 of 1788 is a ransom on credit, so D, with $1 as the end of the range.
+- **Deerskins:** 40 cents a pound was the price at New Orleans. The 1776 sum in dollars is Billon's of 1886, so it is not joined to 1799. The St. Louis court's three pounds to the dollar of 1805 was legal tender in winter only.
+- **Dentalium:** Powers's $40–50 "when the Americans first arrived" is put at 1850 (an inference), hence E.
+- **Pearls:** 11 to the real is what the town's attorney asked for in 1595. A slide deck on Venezuelan coins has 11 grains for two reales from 1590, with no source; it is not used.
+- **Sugar:** legal ratings, above the price in coin. 320 réis to the dollar is stated for 1641–43 and is assumed for 1614 and 1625.
+- **Cloth:** 200 réis a vara by law, still true in coin in 1724, but 120 about 1730 and 80–100 by 1740. In Piauí in 1741 it was 50–60 in gold.
+
+### Looked for and not added
+
+- **Axe-money in Ecuador and Peru:** no colonial rate in silver or in other goods was found. The newest study (Montalvo-Puente and others, 2026) couldn't be opened.
+- **Chumash beads and Quito's _chaquira_:** no dated rate.
+- **Cod in New England:** Massachusetts took dry cod for taxes at £1 10s. a quintal in 1737 (Felt); one dated rate, not yet added.
+- **Carolina and Creek deerskins:** the main study (Braund, _Deerskins and Duffels_) isn't open. James Kenny's Fort Pitt journal (_Pennsylvania Magazine of History and Biography_ 37, 1913) wasn't read.
+- **Pará's cacao, clove and sarsaparilla:** official values in réis of about 1740 are in Lima 2006 (p. 42): a lead.
+- **Corn in 1638, 1639, 1643, 1644, 1659 and 1661:** no rate found, but the scans' text is poor. In 1672 no tax was raised.
+
+**Audit and review:** an independent audit moved a corn rate from 1646 to 1647, corrected two page numbers, showed that the reductions of 1673 and 1678–82 were wrong or unsupported, and supplied 1635, 1641, 1645–46, 1666, 1671, 1677 and 1679, the St. Louis rate of 1805 and the cloth's of 1724 and 1740. The points that changed a value were checked again on the page images or in the text. A sensitivity review led to the notes on enslaved and forced labour, the peoples' names, and a different quotation for the buck: the first came from an account of a captive's death.

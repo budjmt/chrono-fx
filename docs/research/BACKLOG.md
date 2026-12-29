@@ -3592,7 +3592,10 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   Then 39 years of 1701–1818 from the price of Tabasco's cacao at Veracruz (Ruiz Abreu, 1994), D and E, and 1741, E (§34 there). The same day `X-HNP` 1863–65 was filled with a rough estimate (E), between the copper peso's last known rate and its metal; a dated rate would improve it.
   2026-12-29: nine goods that were money (`X-MXQ`, `X-MXH`, `X-BOC`, `X-PYH`, `X-CLT`, `X-COT`, `X-BBS`, `X-AGS`, `X-USB`), cacao in
   1528, 1536 and 1540, and Mexico's and Potosí's day wages (§35 there). Prices of people were weighed and not used. Leads: the
-  edition of the _Información_ of 1554 (Scholes and Adams, 1957) for cloaks, and James Kenny's Fort Pitt ledger for buckskins.
+  edition of the _Información_ of 1554 (Scholes and Adams, 1957) for cloaks.
+  2026-12-29: seven more goods (`X-MAI`, `X-USK`, `X-USL`, `X-USY`, `X-VER`, `X-BRA`, `X-BRP`; §36 there). No rate was found for
+  axe-money in Ecuador and Peru, Chumash beads or Quito's _chaquira_. Leads: New England cod (Felt), Pará's cacao, clove and
+  sarsaparilla (Lima 2006, p. 42), Carolina and Creek deerskins (Braund), and James Kenny's Fort Pitt journal.
   <a id="r-044"></a>
 
 **Closed 2026-12-24 by Claude Code** (commit `R-037, …: …`). A verdict for each chain the question names:

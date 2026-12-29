@@ -12,7 +12,7 @@ import type { AncientAnchor } from './ancient.js';
 import { TROY_OUNCE } from './bullion.js';
 import type { Point } from './trade-units.js';
 
-const good = (
+export const good = (
 	id: string,
 	name: string,
 	aliases: string[],
@@ -658,7 +658,7 @@ const wage = (
 	};
 };
 /** Spanish dollars, and the goods priced in them where no wage of the place is known. */
-const IN_DOLLARS = ['X-XSD', 'X-MXH', 'X-PYH', 'X-CLT', 'X-CRM'];
+const IN_DOLLARS = ['X-XSD', 'X-MXH', 'X-PYH', 'X-CLT', 'X-CRM', 'X-VER'];
 const ELSEWHERE =
 	'It stands for Spanish dollars everywhere, though pay differed: about 4 reales for miners drafted at Potosí, where free ones got 11 or 12 in 1615–37, about 3¼ for porters at Lima, 1 to 2 at Bogotá, and more at Buenos Aires in the 1770s. Spain’s pay isn’t covered.';
 const FORCED =

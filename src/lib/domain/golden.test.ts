@@ -4834,6 +4834,30 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(silver(1803)).toMatchObject({ tier: 'C' });
 	});
 
+	it('values corn, skins, shells, pearls, sugar and cloth as money (R-136)', () => {
+		const value = (id: string, hub: string, y: number) => amount(run(1, id, y, hub, y, 'cti'));
+		near(value('X-MAI', 'GBP', 1633), 6 / 20, 1e-5); // six shillings a bushel
+		near(value('X-MAI', 'X-XSD', 1642), 2.5 / 5, 1e-5);
+		near(value('X-MAI', 'X-XSD', 1645), 32 / 60, 1e-5); // 1645’s rate, kept in 1646
+		near(value('X-MAI', 'X-XSD', 1646), 32 / 60, 1e-5);
+		near(value('X-MAI', 'X-XSD', 1647), 36 / 60, 1e-5);
+		near(value('X-MAI', 'X-MAC', 1662), 3 / 20, 1e-5);
+		near(value('X-MAI', 'X-MAC', 1673), (3 * 0.75) / 20, 1e-5);
+		near(value('X-MAI', 'X-MAC', 1678), 1.5 / 20, 1e-5); // half for coin
+		near(value('X-MAI', 'X-MAC', 1675), (3.5 * 0.75) / 20, 1e-5); // a quarter off for coin
+		near(value('X-MAI', 'X-MAC', 1683), 2 / 20, 1e-5); // a third off
+		near(value('X-USK', 'X-XSD', 1779), 1, 1e-5); // a buck, a dollar
+		near(value('X-USK', 'X-XSD', 1788), 2, 1e-5);
+		near(value('X-USL', 'X-XSD', 1799), 0.4, 1e-5);
+		near(value('X-USL', 'X-XSD', 1805), 1 / 3, 1e-5);
+		near(value('X-USY', 'USD', 1850), 45, 1e-5);
+		near(value('X-VER', 'X-XSD', 1595), 1 / 88, 1e-5);
+		near(value('X-BRA', 'X-XSD', 1641), 4, 1e-5); // four pesos
+		near(value('X-BRP', 'X-PTR', 1688), 200, 1e-5);
+		near(value('X-BRP', 'X-PTR', 1724), 200, 1e-5);
+		near(value('X-BRP', 'X-PTR', 1741), 90, 1e-5);
+	});
+
 	it('values the goods that were money in the Americas (R-136)', () => {
 		const value = (id: string, hub: string, y: number) => amount(run(1, id, y, hub, y, 'cti'));
 		// Beans to the real, from pesos a load of 24,000 (Borah and Cook 1958)

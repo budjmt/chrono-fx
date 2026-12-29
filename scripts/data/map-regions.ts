@@ -1113,6 +1113,28 @@ export const ALSO: Record<
 		true
 	]),
 	'X-USB': [['r:US-CA', 1871, 1877, true]],
+	'X-MAI': [['r:US-MA', 1631, 1686, true]],
+	'X-USK': (['OH', 'IN'] as const).map((c): [ShapeRef, Year, Year, true] => [
+		`r:US-${c}`,
+		1748,
+		1788,
+		true
+	]),
+	'X-USL': [['r:US-MO', 1764, 1807, true]],
+	'X-USY': [['r:US-CA', 1850, 1872, true]],
+	'X-VER': [['t:VE', 1589, 1605, true]],
+	'X-BRA': (['RJ', 'BA'] as const).map((c): [ShapeRef, Year, Year, true] => [
+		`r:BR-${c}`,
+		1614,
+		1698,
+		true
+	]),
+	'X-BRP': (['MA', 'PI'] as const).map((c): [ShapeRef, Year, Year, true] => [
+		`r:BR-${c}`,
+		1653,
+		1749,
+		true
+	]),
 	// The Province of Canada, then Ontario and Quebec, until the prairies and British Columbia joined
 	CAD: [
 		[`r:${SOUTH_ONTARIO}`, 1858, 1870, true],
@@ -1935,6 +1957,13 @@ export const SOMEWHERE_IN: Record<CurrencyId, true | string[]> = {
 	'X-BBS': true,
 	'X-AGS': true,
 	'X-USB': true, // R-136: goods, beside other money
+	'X-MAI': true,
+	'X-USK': true,
+	'X-USL': true,
+	'X-USY': true,
+	'X-VER': true,
+	'X-BRA': true,
+	'X-BRP': true,
 	'X-XSD': true, // the Spanish dollar, beside local money
 	'X-XOP': true
 };
