@@ -13460,7 +13460,7 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		{
 			file: 'Monnaie - Espagne, Aragon, Philippe V, treseta, Majorque - btv1b11336034r (2 of 2).jpg',
 			shape: 'coin',
-			alt: 'Copper treseta of Philip V, Majorca, 1722–1724: the arms side (Bibliothèque nationale de France)'
+			alt: 'Copper treseta of Philip V, Majorca, 1722–1724, worth 6 diners, of which 240 made a lliura: the arms side (Bibliothèque nationale de France)'
 		},
 		{
 			file: 'Monnaie - Espagne, Aragon, Charles II, denier, Majorque - btv1b11335979q (1 of 2).jpg',

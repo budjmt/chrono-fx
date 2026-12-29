@@ -197,6 +197,9 @@ cite: wiki('Kyrgyz som', 'replacing the Russian ruble … at a rate of 1 som = R
   infobox field. Infoboxes aren't in the text the check reads.
 - **Quote enough to be unambiguous, no more.** Several quotes can be passed as an array. They are
   matched case-insensitively with whitespace normalised (non-breaking spaces count).
+- **Don't quote a claim that something is obvious.** "Obviously", "of course", "as is well known" and the like tell the
+  reader to take a statement on trust. Leave the words out, or quote the evidence instead, unless the passage itself
+  gives the reason. A test in `histories.test.ts` looks for them in quoted histories.
 - **Check the quote says what you claim.** A sentence giving the wrong year (the Rhodesia and
   Nyasaland federation "in 1956") is not a source for the right one. Leave the entry out instead.
 - **Public-domain books** go in `DOCS` in [cite.ts](../../scripts/data/cite.ts), such as the CIA World

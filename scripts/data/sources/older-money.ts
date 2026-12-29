@@ -1147,17 +1147,34 @@ const biran = (quote: string | string[]) =>
 		quote
 	);
 
+/** Rapson's catalogue of the Western Satraps' coins, read on the page images. */
+const RAPSON = (page: string, leaf: string, quote: string[]) =>
+	read(
+		`Rapson, E. J. (1908). Catalogue of the Coins of the Andhra Dynasty, the Western Kṣatrapas… London: British Museum, ${page}`,
+		`https://archive.org/details/catalogueofcoins00brit/page/${leaf}`,
+		quote
+	);
+
 export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	[
 		'X-XWS',
+		// Checked on the page images. The inscriptions are of Ṛṣabhadatta, Nahapana's son-in-law.
+		RAPSON('pp. clxxxiv–clxxxv', 'n187', [
+			'these silver coins, though called ‘kārṣāpaṇas,’ only weigh from 34 to 36 grains, instead of about 58 grains as would be theoretically required',
+			'One of the inscrr. contains the important information that the rate of exchange between the kārṣāpaṇa and the gold coin of the period, the suvarṇa, was as 1 to 35.'
+		]),
+		RAPSON('p. lviii, on an inscription in a cave at Nasik', 'n61', [
+			'Records the gift of a cave and certain endowments to support the monks living in it during the rainy season.',
+			'Among these endowments, one investment of 2000 kārṣāpaṇas with a guild of weavers at Govardhana bears interest at the rate of 1 per cent. per mensem',
+			'and the amount thus forthcoming annually, viz. 240 kārṣāpaṇas, provides the 20 monks living in the cave during the rainy season with 12 kārṣāpaṇas each for clothing.'
+		]),
 		read(
 			'Rapson, E. J. (1908). Catalogue of the Coins of the Andhra Dynasty, the Western Kṣatrapas… London: British Museum, pp. lxxxviii–lxxxix',
 			'https://distantreader.org/stacks/trust/uc2/uc2_ark+=13960=t0wq0830r.txt',
 			[
 				'The immense hoard of some 13,250 silver coins, which was discovered in 1906 near the village of Jogalthembi in the Nasik Dist., the Northern Mahratta Country, consisted solely of coins of Nahapana and of coins of Nahapana restruck by his conqueror'
 			]
-		),
-		BUD('These coins were obviously popular as a means of exchange')
+		)
 	],
 	[
 		'X-XTT',

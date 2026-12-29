@@ -5353,7 +5353,10 @@ coins; some captions did not say how the coin counted in the unit, and two texts
 - **Majorcan lliura (`X-ESY`).** Catalan Wikipedia says that the lliura "mai tingué expressió monetària". Feliu (1991,
   p. 464 and Quadre VIII, p. 473) has a gold real worth one lliura (240 diners), created in 1343 and replaced in 1508
   by a ducat of 32 sous. The article's opening is left out, and Feliu is quoted instead. The captions' values are his:
-  the silver real 16 diners in 1300 and 24 from 1343, the ducat 32 to 34 sous in 1508–56. Not found: the treseta's value.
+  the silver real 16 diners in 1300 and 24 from 1343, the ducat 32 to 34 sous in 1508–56.
+  The treseta was 6 diners: Boada Salom, “Intent fallit de batre moneda a Mallorca el 1769”, _Acta Numismàtica_ 47
+  (2017), whose list of the coins planned in 1769 has “Treseta (6 diners)”, and the Museu de Menorca's coin of 1722,
+  marked 6.
 - **Livre parisis (`X-XLP`).** Wikipedia says that Louis IX stopped minting it. Deniers parisis of Philip IV and
   Charles V survive (the Bibliothèque nationale's, pictured), and Philip IV's _masse d'or_ was issued at one pound
   parisis. The sentence is left out (`GARBLED`). Encyclopædia Universalis gives the end in 1667; in copyright, short quote.
@@ -5364,3 +5367,12 @@ coins; some captions did not say how the coin counted in the unit, and two texts
 - **Captions given the coin's share of the unit:** the Teutonic Order's schilling (60 to the mark) and Halbschoter
   (48, twice Foltz's 24 Skot), the Flemish groat (240 to the pound), and the Valencian dieciocheno (18 diners, Mateos
   Royo 2011, p. 212).
+
+## Quotes that call something obvious (R-128, 2026-12-29)
+
+The Western Satraps' page quoted "These coins were obviously popular as a means of exchange" (Bud), without the reason.
+It is replaced by Rapson (1908, public domain, page images on archive.org): the coin's name and weight, its rate of 35
+to the gold coin, and a cave inscription at Nasik recording money lent to a guild of weavers to clothe monks. Every
+quoted passage was then searched for such words in the main languages quoted. Five were cut to the fact alone
+(`X-EGA`, `X-EGG`, `X-GPF`, `X-ING`, `X-MMS`). Three were kept, as the passage gives its reason: `X-CNB` (the prices
+follow), `X-SDM` (the confiscations follow) and `X-XOX` (the victims were choice ones).

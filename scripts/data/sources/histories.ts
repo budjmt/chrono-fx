@@ -1498,11 +1498,10 @@ export const HISTORIES: History[] = [
 				)
 			),
 			fr(
-				book(
-					'schnakenbourg-1991',
-					35,
-					'les différentes monnaies coloniales sont complètement indépendantes de celui-ci et, naturellement, entre elles.'
-				)
+				book('schnakenbourg-1991', 35, [
+					'les différentes monnaies coloniales sont complètement indépendantes de celui-ci et',
+					'entre elles.'
+				])
 			),
 			fr(
 				book(
@@ -2138,10 +2137,10 @@ export const HISTORIES: History[] = [
 		id: 'X-EGA',
 		excerpts: [
 			en(
-				FRAGNER(
-					797,
-					'The original coin weighed about 3.45 gm and corresponded in standard and fineness to the Venetian ducat (zecchino) or Florentine fiorino. The Italian coins had gained favor because of their constant weight and fineness, and so equivalent issues came to be struck in the Islamic world. The Egyptian ašrafī was clearly distinguishable from the usual gold coin, the dinar, and was disseminated to the Islamic east along with the ducat'
-				)
+				FRAGNER(797, [
+					'The original coin weighed about 3.45 gm and corresponded in standard and fineness to the Venetian ducat (zecchino) or Florentine fiorino. The Italian coins had gained favor because of their constant weight and fineness, and so equivalent issues came to be struck in the Islamic world. The Egyptian ašrafī',
+					'was disseminated to the Islamic east along with the ducat'
+				])
 			),
 			en(
 				BACHARACH(
@@ -2343,9 +2342,10 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
-				DEBEN(
-					'On the well-known Juridical stela from the reign of the Sixteenth Dynasty king Nebiryraw I, debt of 60 gold deben (consisting in fact of gold, copper, grain, and clothes as listed on the stela) was worth the governorship of el-Kab.'
-				)
+				DEBEN([
+					'On the',
+					'Juridical stela from the reign of the Sixteenth Dynasty king Nebiryraw I, debt of 60 gold deben (consisting in fact of gold, copper, grain, and clothes as listed on the stela) was worth the governorship of el-Kab.'
+				])
 			)
 		]
 	},
@@ -2417,7 +2417,7 @@ export const HISTORIES: History[] = [
 		excerpts: [
 			en(
 				doc('enwiki-coinage-of-india', [
-					'The Gupta Empire produced large numbers of gold coins depicting the Gupta kings performing various rituals, as well as silver coins clearly influenced by those of the earlier Western Satraps by Chandragupta II.',
+					'The Gupta Empire produced large numbers of gold coins depicting the Gupta kings performing various rituals, as well as silver coins',
 					'The gold coinage of Guptas, with its many types and infinite varieties and its inscriptions in Sanskrit, are examples of pure Indian art.',
 					"Their era starts from around 320 with Chandragupta I's accession to the throne."
 				])
@@ -11371,7 +11371,7 @@ export const HISTORIES: History[] = [
 		excerpts: [
 			en(
 				doc('yule-ava-1858', [
-					'It is well known that the Burmese have no coinage.',
+					'the Burmese have no coinage.',
 					'Silver bullion is, according to a system at once rude and complicated, the medium of their transactions'
 				])
 			),

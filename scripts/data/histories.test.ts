@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Catalog, Details } from '../../src/lib/domain/types.js';
-import { book } from './cite.js';
+import { book, quotes } from './cite.js';
 import {
 	excerptText,
 	HISTORIES,
@@ -13,6 +13,22 @@ import {
 } from './sources/histories.js';
 
 describe('histories', () => {
+	// docs/research/sourcing-guide.md: a passage may say so only if it gives its reason.
+	it('quotes nothing that is called obvious without its reason', () => {
+		const taken =
+			/(?<![\p{L}])(obviously|obvious|evidently|clearly|undoubtedly|doubtless|no doubt|without doubt|of course|naturally|needless to say|unquestionably|surely|manifestly|well[- ]known|évidemment|sans (?:aucun )?doute|bien (?:entendu|sûr)|naturellement|offenbar|offensichtlich|selbstverständlich|zweifellos|bekanntlich|obviamente|evidentemente|sin duda|desde luego|naturalmente|ovviamente|senza dubbio|sem dúvida|uiteraard|natuurlijk|ongetwijfeld|очевидно|несомненно|конечно|разумеется|oczywiście|niewątpliwie|desigur|òbviament|sens dubte)(?![\p{L}])/iu;
+		// The passage's own next words give the reason.
+		const explained = new Set(['X-CNB', 'X-SDM', 'X-XOX']);
+		const found = HISTORIES.filter((h) => !explained.has(h.id)).flatMap((h) =>
+			h.excerpts.flatMap(({ cite }) =>
+				quotes(cite)
+					.filter((q) => taken.test(q))
+					.map((q) => `${h.id}: ${q}`)
+			)
+		);
+		expect(found).toEqual([]);
+	});
+
 	it('show the source’s words alone, parts joined where some are left out', () => {
 		expect(excerptText(book('blet-lemarquand-2010', 179, 'a'))).toBe('a');
 		expect(excerptText(book('blet-lemarquand-2010', 179, ['a', 'b']))).toBe('a […] b');
