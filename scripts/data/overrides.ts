@@ -9885,6 +9885,13 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	GBP: [
 		{
+			// "Pay to the order of", signed by Montgomery Brothers: a draft, though Commons calls it a banknote.
+			file: 'BelfastBankingCo-2Pounds NewYorkBranch 1866 UlsterMuseum-Belfast 20220531.jpg',
+			shape: 'note',
+			icon: false,
+			alt: 'Draft for £2 on the Belfast Banking Company, drawn by Montgomery Brothers of New York and paid in 1866: an order to pay, not a banknote (Ulster Museum)'
+		},
+		{
 			file: 'ENGLAND, LONDON, EDWARD I, 1279-1307 -NEW COINAGE PENNY a - Flickr - woody1778a.jpg',
 			shape: 'coin',
 			alt: 'Silver penny of Edward I, London, 1279–1307'
