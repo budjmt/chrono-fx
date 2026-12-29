@@ -6,7 +6,13 @@
  * where a footnote mark or some words are left out.
  */
 import { cigManchuria, slatin } from './collector-currencies.js';
-import { bechhofer, NORTH_FORTY, NORTH_KOPECKS, PRIMORYE_1920 } from './civil-war-roubles.js';
+import {
+	bechhofer,
+	NORTH_FORTY,
+	NORTH_OLD,
+	NORTH_KOPECKS,
+	PRIMORYE_1920
+} from './civil-war-roubles.js';
 import { SYMES_END, SYMES_ISSUE, SYMES_PAR } from './biafra.js';
 import {
 	CHITA_APRIL,
@@ -675,6 +681,13 @@ export const HISTORIES: History[] = [
 					'Principality of Lucca and Piombino',
 					'The principality adopted the French franc as its currency, though few special local coins were minted.'
 				)
+			),
+			it(
+				doc('itwiki-franco-lucca', [
+					'Aveva lo stesso valore del franco francese, accanto al quale circolava, ed era diviso in 100 centesimi.',
+					"Nel 1808 la lira italiana del Regno d'Italia di Napoleone sostituì il franco alla pari.",
+					'Furono emesse le monete da 5 ed 1 franco in argento e quelle da 5 e 3 centesimi in rame.'
+				])
 			)
 		]
 	},
@@ -682,10 +695,15 @@ export const HISTORIES: History[] = [
 		id: 'X-VAT',
 		excerpts: [
 			en(
-				wiki(
-					'Tobacco in the American colonies',
-					'In 1713, the General Assembly (under the leadership of Governor Alexander Spotswood) passed a Tobacco Act requiring the inspection of all tobacco intended for export or for use as legal tender.'
-				)
+				wiki('Tobacco in the American colonies', [
+					'From the 1640s to the 1690s the value of tobacco would be highly unstable, government officials would help stabilize tobacco by reducing the amount of tobacco produced, standardizing the size of a tobacco hogshead, and prohibiting shipments of bulk tobacco.'
+				])
+			),
+			en(
+				wiki('Tobacco in the American colonies', [
+					'In 1713, the General Assembly (under the leadership of Governor Alexander Spotswood) passed a Tobacco Act requiring the inspection of all tobacco intended for export or for use as legal tender.',
+					'In 1730, the Virginia House of Burgesses standardized and improved quality of tobacco exported by establishing the Tobacco Inspection Act of 1730, which required inspectors to grade tobacco at 40 specified locations.'
+				])
 			)
 		]
 	},
@@ -697,13 +715,29 @@ export const HISTORIES: History[] = [
 					'Ragusan perpera',
 					'The subunits were Ragusan denars (one perpera equalled 12 denars) and Ragusan soldi (72 soldi for one perpera).'
 				)
+			),
+			en(
+				book('kelly-cambist-1821', 284, [
+					'Accounts are kept in Ducats of 40 Grossetti, each Grossetto being divided into 6 Soldi.',
+					'The principal Silver coins are, the Tallaro',
+					'the Perpero, of 12 Grossetti, worth 4d. nearly ; the half Perpero, and the Grossetto in proportion.'
+				])
 			)
 		]
 	},
 	{
 		// R-096: the money of the governments of 1918–1920 without an article of their own.
 		id: 'X-RUN',
-		excerpts: [en(NORTH_FORTY), en(NORTH_KOPECKS)]
+		excerpts: [
+			en(NORTH_FORTY),
+			en(NORTH_KOPECKS),
+			en(NORTH_OLD),
+			en(
+				doc('hansard-1919-11-19', [
+					'Arrangements were made for roubles issued as pay to be exchanged locally before the troops left North Russia.'
+				])
+			)
+		]
 	},
 	{
 		id: 'X-RUV',
@@ -1302,6 +1336,19 @@ export const HISTORIES: History[] = [
 				CHALMERS(78, [
 					'The next step was to assimilate the money of account to sterling',
 					'Dominica, 13th June 1842'
+				])
+			),
+			en(
+				book('chalmers-1893', 73, [
+					'In the autumn of 1798 Dominica likewise passed a Currency Act',
+					'between which and this Island the relation is so great',
+					'that any difference in the values established in the two colonies must make gold and silver the subject instead of being the medium of trade between them.'
+				])
+			),
+			en(
+				book('chalmers-1893', 75, [
+					'the silversmith in this Island cuts them for',
+					'The piece cut out is a scolloped round; on one side of each the letter D is stamped within a circle.'
 				])
 			)
 		]
@@ -2478,6 +2525,12 @@ export const HISTORIES: History[] = [
 					'Goryeo coinage',
 					'Following the prohibition, rice and cloth were the medium of exchange.'
 				)
+			),
+			en(
+				wiki('Koku', [
+					'The amount of rice production measured in koku was the metric by which the magnitude of a feudal domain (han) was evaluated.',
+					'As a rule of thumb, one koku was considered a sufficient quantity of rice to feed one person for one year.'
+				])
 			)
 		]
 	},
@@ -2497,7 +2550,19 @@ export const HISTORIES: History[] = [
 					'a complex financial system that recognised grain, coins and textiles as money'
 				)
 			),
-			en(HANSEN_WANG(156, '56 cm wide and 12 m long'))
+			en(HANSEN_WANG(156, '56 cm wide and 12 m long')),
+			en(
+				book('peng-1994', 209, [
+					'The people "watered grain to make profit, and made thin silk for use in the market.',
+					'Watering grain and thinning out silk greatly reduced this use value, and so the rationale for their use as money no longer existed.'
+				])
+			),
+			en(
+				book('peng-1994', 212, [
+					'bronze cash were most commonly employed in the political centers.',
+					'Remote frontier regions did not use coins at all.'
+				])
+			)
 		]
 	},
 	{
@@ -2543,7 +2608,10 @@ export const HISTORIES: History[] = [
 				)
 			),
 			fr(doc('mage-1868', 'La guinée, dans le haut Sénégal, est une véritable monnaie')),
-			en(MASAKI(77, 'In 1907, the use of commodity currency for tax payments was prohibited'))
+			en(MASAKI(77, 'In 1907, the use of commodity currency for tax payments was prohibited')),
+			fr(
+				doc('mage-1868', ['on m’en demanda la valeur de 40 pièces de guinée (plus de 900 francs)'])
+			)
 		]
 	},
 	{
@@ -6539,7 +6607,13 @@ export const HISTORIES: History[] = [
 		id: 'X-TZS',
 		excerpts: [
 			en(doc('syb-1896', 'The dollar has a fixed value of 2 rupees 2 annas')),
-			en(wiki('Zanzibari ryal', 'circulated alongside the Indian rupee and Maria Theresa thaler'))
+			en(wiki('Zanzibari ryal', 'circulated alongside the Indian rupee and Maria Theresa thaler')),
+			en(
+				wiki('Zanzibari ryal', [
+					'In 1882 (A.H. 1299), coins were introduced in denominations of 1 pysa, 1⁄4, 1⁄2, 1, 2+1⁄2 and 5 ryals. The pysa was struck in copper, with the 1⁄4, 1⁄2 and 1 ryal in silver and the 2+1⁄2 and 5 ryals struck in gold.',
+					'Only the 1 and 5 ryal were put in circulation; for the 1⁄4, 1⁄2, and 2+1⁄2 ryal only patterns were struck.'
+				])
+			)
 		]
 	},
 	{
@@ -7281,6 +7355,11 @@ export const HISTORIES: History[] = [
 					'enwiki-algerian-dinar',
 					'The dinar was introduced on 1 April 1964, replacing the Algerian new franc at par.'
 				)
+			),
+			en(
+				doc('enwiki-algerian-dinar', [
+					'In 1964, coins in denominations of 1, 2, 5, 10, 20 and 50 centimes, and 1 dinar were introduced, with the 1, 2 and 5 centimes struck in aluminium, the 10, 20 and 50 centimes in aluminium bronze and the 1 dinar in cupro-nickel. The obverses showed the emblem of Algeria, while the reverses carried the values in Eastern Arabic numerals.'
+				])
 			)
 		]
 	},
@@ -7543,6 +7622,12 @@ export const HISTORIES: History[] = [
 					'enwiki-gambian-dalasi',
 					'The dalasi is subdivided into 100 bututs. It replaced the Gambian pound at a rate of 1 pound per 5 dalasis, i.e. 1 dalasi equalling 0.2 pound or 4 shillings.'
 				)
+			),
+			en(
+				doc('enwiki-gambian-dalasi', [
+					'In 1971, coins in denominations of 1, 5, 10, 25 and 50 bututs and 1 dalasi were introduced.',
+					'The reverse designs of the three higher denominations were taken from the corresponding denominations of the previous currency (1, 2 and 4 shillings), with the reverse designs for the lower three coins coming from the 6, 1 and 3 pence coins, respectively.'
+				])
 			)
 		]
 	},
@@ -8162,6 +8247,13 @@ export const HISTORIES: History[] = [
 					'enwiki-tanzanian-shilling',
 					'The Tanzanian shilling replaced the East African shilling on 14 June 1966 at par.'
 				)
+			),
+			en(
+				wiki('Tanzanian shilling', [
+					'Prices in the Tanzanian shilling are written in the form of x/y, where x is the amount above 1 shilling, while y is the amount in cents.',
+					'In 1966, coins were introduced in denominations of -/5, -/10, -/20 and -/50 and 1/=, with the -/5 struck in bronze, the -/10 in nickel-brass (copper-nickel-zinc) and the -/50 and 1/= in cupro-nickel.',
+					'On 14 June 1966, the Benki Kuu Ya Tanzania (Bank of Tanzania) introduced notes for 5/=, 10/=, 20/= and 100/=.'
+				])
 			)
 		]
 	},
@@ -8244,17 +8336,6 @@ export const HISTORIES: History[] = [
 					'including issue of rufiyaa in place of previous rupee',
 					'1982 Maldivian rufiyaa made sole legal medium of exchange'
 				])
-			)
-		]
-	},
-	{
-		id: 'MDC',
-		excerpts: [
-			en(
-				wiki(
-					'Moldovan cupon',
-					'The cupon was the temporary currency of Moldova between 1992 and 1993. It replaced the Soviet rouble at par and was replaced by the leu at a rate of 1 leu = 1,000 cupoane. Notes issued included 50, 200, 1,000, and 5,000 cupoane. It was issued only in paper form.'
-				)
 			)
 		]
 	},
@@ -11626,6 +11707,13 @@ export const HISTORIES: History[] = [
 					'https://archive.org/details/accountofempireo00jack',
 					'The mitkal, called by Europeans ducat, is worth eighth-tenths of a Mexico dollar'
 				)
+			),
+			en(
+				book('kelly-cambist-1821', 260, [
+					'in Fez, Mequinez, Sallee, Mogadore, and all the western parts of Barbary',
+					'of 10 Ounces, the Ounce being',
+					'The above coins are struck in several cities of Barbary, and are not considered as accurately minted.'
+				])
 			)
 		]
 	},
@@ -11645,6 +11733,11 @@ export const HISTORIES: History[] = [
 					'schuler-asia-2005',
 					'The Yemeni imadi, also known as the Yemen dollar, was minted only in small amounts.'
 				)
+			),
+			en(
+				wiki('North Yemeni rial', [
+					'During the reign of Imam Yahya, the first rial coins were issued. Denominations were given on coins as a fraction of the rial, with the "honorific" Imadi appearing on the coins of Imam Yahya and Ahmadi on the coins of Imam Ahmad.'
+				])
 			)
 		]
 	},
@@ -11652,10 +11745,17 @@ export const HISTORIES: History[] = [
 		id: 'X-SDM',
 		excerpts: [
 			en(
-				slatin(
-					541,
-					'the first dollar coined by the Mahdi was made up of seven parts silver and one part copper'
-				)
+				slatin(541, [
+					'with the assistance of Ahmed Wad Suleiman, he began to make his own coinage',
+					'the first dollar coined by the Mahdi was made up of seven parts silver and one part copper, whereas, the last dollar, coined by the Khalifa about a year ago, is composed of two parts silver and five parts copper',
+					'the present dollar is merely a heavy copper coin covered over with a thin layer of silver.'
+				])
+			),
+			en(
+				slatin(542, [
+					'The merchants, of course, object most strongly to these arbitrary measures; but wholesale confiscation of their property, accompanied by flogging and imprisonment, has forced them to realise the futility of attempting to go contrary to the Khalifa’s will.',
+					'In consequence of this introduction of base coinage, the prices of certain articles have risen enormously'
+				])
 			)
 		]
 	},
@@ -11667,13 +11767,37 @@ export const HISTORIES: History[] = [
 					'The NEC is backed by the Central Bank of China',
 					'the Manchukuo currency is exchangeable for it at the rate of 1:1 in Nationalist-controlled areas'
 				])
+			),
+			en(
+				cigManchuria(1, [
+					'The Chinese Communist "Tungpei" currency and that issued by provincial banks are not legal tender in Nationalist areas of Manchuria, and there is a heavy fine and/or jail sentence given for any use of such currency in common business.'
+				])
+			),
+			en(
+				cigManchuria(2, [
+					'the amount of exchange speculation and the scarcity of official exchange for converting this regional currency into U.S. dollars makes for a very fluctuating rate.'
+				])
 			)
 		]
 	},
 	{
 		id: 'X-MUL',
 		excerpts: [
-			en(book('chalmers-1893', 361, 'accounts and calculations were invariably expressed in'))
+			en(
+				book('kelly-cambist-1821', 110, [
+					'Accounts are kept here in two different ways, namely, in Dollars of 100 Cents, which is the mode generally adopted in public or government accounts',
+					'in Dollars of 10 Livres or 200 Sols, which method is mostly used by merchants.',
+					'These are called Colonial Livres, 2 of which equal 1 French Franc.'
+				])
+			),
+			en(
+				book('chalmers-1893', 361, [
+					'in this French Colony accounts and calculations were invariably expressed in " livres coloniales," reckoned 10 to the dollar',
+					'A decimal system was, therefore, in existence before British',
+					'It was the paper money which depreciated the local livre of account.',
+					'In the course of the next seven years the quotation rose to 10 livres, and sometimes as high as 12.'
+				])
+			)
 		]
 	},
 	// R-155, R-024
@@ -11719,6 +11843,13 @@ export const HISTORIES: History[] = [
 					'Parman lira',
 					'After the re-establishment of Parman independence, a national currency was introduced in 1815.'
 				)
+			),
+			en(
+				wiki('Parman lira', [
+					'It weighed 5 grams, and had a purity of 9/10 of silver.',
+					'In 1815, silver coins were introduced in denominations of s.5 and s.10, L.1, L.2 and L.5, together with gold L.20 and L.40.',
+					'All coins until the death of Marie Louise were minted by the Austrian State in Milan.'
+				])
 			)
 		]
 	},
@@ -11795,6 +11926,17 @@ export const HISTORIES: History[] = [
 				wiki('Swiss franc', [
 					'The cantons of Zurich, Schwyz and Glarus, however, maintained a stronger gulden worth 1⁄22 a Cologne mark of fine silver.'
 				])
+			),
+			en(
+				book('kelly-cambist-1821', 374, [
+					'There were formerly here two sorts of money ; currency and money of exchange.',
+					'Sales of merchandize and all daily transactions took place in currency'
+				])
+			),
+			en(
+				book('kelly-cambist-1821', 375, [
+					'Thus the Florin, Zurich currency, contains 164 English Grains of fine silver'
+				])
 			)
 		]
 	},
@@ -11838,6 +11980,11 @@ export const HISTORIES: History[] = [
 				wiki('Ghazan', [
 					'In fiscal policy, Ghazan introduced a unified bi-metallic currency including Ghazani dananeer'
 				])
+			),
+			en(
+				wiki('Ilkhanate', [
+					'His vizir Sadr-ud-Din Zanjani tried to bolster the state finances by adopting paper money from the Yuan dynasty, which remained largely unsuccessful.'
+				])
 			)
 		]
 	},
@@ -11856,6 +12003,19 @@ export const HISTORIES: History[] = [
 		id: 'X-BZC',
 		excerpts: [
 			en(
+				book('chalmers-1893', 139, [
+					'all debts contracted in the Bay of Honduras shall be payable in logwood, unless there shall be a special agreement made between the parties in writing to the contrary.',
+					'exchange was consciously and avowedly by commodities.'
+				])
+			),
+			en(
+				book('chalmers-1893', 140, [
+					'all business in future shall be kept and',
+					'in Jamaica currency, and all former debts contracted in Bay currency shall be reduced to Jamaica currency'
+				])
+			),
+
+			en(
 				CHALMERS(
 					140,
 					'The currency of the Bay was now on a metallic basis. As the system adopted was that of Jamaica, British Honduras suffered under the same disadvantages as that island from the over-rating of gold, and the consequent dearth of silver coin.'
@@ -11871,6 +12031,12 @@ export const HISTORIES: History[] = [
 					'Prior to 1818 the Madras Arcot rupee, of the Fort St. George Mint, as distinguished from other Arcot rupees of native coinage',
 					'the silver rupee in Madras was less important than either the gold pagoda',
 					'Government ordered the pagoda to pass for either 3½ Arcot rupees or 45 fanams'
+				])
+			),
+			en(
+				book('kelly-cambist-1821', 90, [
+					'The Arcot Rupee, which is also coined at the Fort St. George Mint',
+					'It is divided into 16 Annas or 192 Pice, like the other Rupees.'
 				])
 			)
 		]
@@ -11901,6 +12067,17 @@ export const HISTORIES: History[] = [
 					'The transferable rouble was created as a unit of account and bank money in the international trade of countries associated in the Comecon, without a link to their national currency system.',
 					'There was no possibility of exchanging defined amount of national currency for international currency.'
 				])
+			),
+			en(
+				book('kalinski-dwilewicz', 176, [
+					'But above all, it underlined the possibility of paying for goods and services not only in the country where the receivable was coming from, but also in the other member countries.',
+					'Therefore the transferable rouble was not commonly accepted and not exchangeable into goods without limits.'
+				])
+			),
+			en(
+				book('kalinski-dwilewicz', 175, [
+					'The gold content of the transferable rouble shall be 0.987412 gramme of fine gold.'
+				])
 			)
 		]
 	},
@@ -11908,10 +12085,9 @@ export const HISTORIES: History[] = [
 		id: 'X-MDK',
 		excerpts: [
 			en(
-				wiki(
-					'Transnistrian ruble',
-					'This currency consisted solely of banknotes and suffered from high inflation, necessitating the issue of notes overstamped with higher denominations.'
-				)
+				wiki('Transnistrian ruble', [
+					'This currency consisted solely of banknotes and suffered from high inflation, necessitating the issue of notes overstamped with higher denominations. Although issued in 1994, some notes (50 to 5,000 rubles) were issued dated 1993.'
+				])
 			)
 		]
 	},
@@ -11919,10 +12095,12 @@ export const HISTORIES: History[] = [
 		id: 'X-MDR',
 		excerpts: [
 			en(
-				wiki(
-					'Transnistrian ruble',
-					'In 2000, a new ruble was introduced at a rate of 1 new ruble = 1,000,000 second rubles. This new currency consists of both coins and banknotes.'
-				)
+				wiki('Transnistrian ruble', [
+					'In 2000, a new ruble was introduced at a rate of 1 new ruble = 1,000,000 second rubles. This new currency consists of both coins and banknotes.',
+					'Coins dated 2000 were struck in Warsaw and transported via Ukraine to Transnistria in trucks belonging to the Transnistrian Republican Bank.',
+					'on 18 November 2005, the Tiraspol Mint (Тираспольский монетный двор) was opened',
+					'The Transnistrian ruble is generally not accepted as currency outside of Transnistria'
+				])
 			)
 		]
 	},
@@ -11972,7 +12150,18 @@ export const HISTORIES: History[] = [
 			)
 		]
 	},
-	{ id: 'X-JPS', excerpts: [ja(HARIGAMI)] },
+	{
+		id: 'X-JPS',
+		excerpts: [
+			ja(HARIGAMI),
+			ja(
+				read(HARIGAMI.citation, HARIGAMI.url, [
+					'春（2月）1/4，夏（5月）1/4，冬（10月）1/2と3期に分けて支給された。全部を現米で支給することもあるが，通常は一部を金に代えて支給した。',
+					'この相場は江戸市中の米価に準拠しているが，財政・米価・旗本救済などの諸点をも考慮して決定された。'
+				])
+			)
+		]
+	},
 	{
 		id: 'X-YUL',
 		excerpts: [
@@ -11982,12 +12171,42 @@ export const HISTORIES: History[] = [
 					'valuta introdotta dal colonnello Lenac nell’ottobre del 1945 nella zona jugoslava della Venezia Giulia',
 					'Il cambio era fissato a 1 Lira Triestina = 2 Lire italiane.'
 				])
+			),
+			it(
+				book('bolzon-2014', 172, [
+					'la “Lira B”, più comunemente nota come “jugolira”, la quale consentì all’amministrazione militare di favorire la circolazione di liquidità sul territorio e di tagliare i ponti con il sistema monetario italiano.'
+				])
+			),
+			it(
+				book('bolzon-2014', 278, [
+					'Nel 1949 vennero ritirate le jugolire e nella Zona B entrò in vigore il dinaro, la valuta in uso nella RFPJ.'
+				])
 			)
 		]
 	},
 	{
 		id: 'X-INS',
 		excerpts: [
+			en(
+				read(
+					'Desai, G. H. and Clarke, A. B. (1923). Gazetteer of the Baroda State, vol. I, p. 354',
+					'https://archive.org/details/in.ernet.dli.2015.94277',
+					[
+						'The annual output of silver coins from the mint amounted, nearly eighty years ago, to about 75 lakhs of rupees. Each rupee was intrinsically worth 13 annas 11 pies in British currency, but its exchange value was a little more or less than its intrinsic value.',
+						'the currency circulated, with exceptions, throughout the Baroda dominion, and the Mahi and Rewa Kantha States.'
+					]
+				)
+			),
+			en(
+				read(
+					'Desai, G. H. and Clarke, A. B. (1923). Gazetteer of the Baroda State, vol. I, p. 356',
+					'https://archive.org/details/in.ernet.dli.2015.94277',
+					[
+						'His Highness’s Government decided upon the substitution of the British for the Babashahi silver coins, temporarily for a period of 50 years and the British coin was thus made a legal tender in the whole of the Raj from 13th February 1901.'
+					]
+				)
+			),
+
 			en(
 				read(
 					'Desai, G. H. and Clarke, A. B. (1923). Gazetteer of the Baroda State, vol. I, p. 360',
@@ -12008,8 +12227,10 @@ export const HISTORIES: History[] = [
 					'Khajuria, A. “Demonetisation of Jammu & Kashmir Currency: 1898”. Daily Excelsior, 1 December 2024',
 					'https://www.dailyexcelsior.com/demonetisation-of-jammu-kashmir-currency-1898/',
 					[
+						'From 31st March 1898, the local currencies-chilkis (widely used in Jammu) and khams (circulated extensively in Kashmir)-would cease to be recognized as legal tender.',
 						'To transition to the new currency, the people of J&K were required to deposit their chilkis and khams at royal treasuries in exchange for British rupees.',
 						'100 chilkis = 59 British rupees',
+						'The demonetisation affected a combined total of 44 lakh coins in circulation, of which 34 lakhs were chilkis and 10 lakhs were khams.',
 						'The fixed exchange rates undervalued the local coins, leading to a perceived loss in wealth.'
 					]
 				)
@@ -12034,8 +12255,16 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-MDT',
 		excerpts: [
-			en(BROCK(221, 'In 1732 tobacco was made a legal tender in Maryland at 1d. a pound')),
-			en(BROCK(223, 'Tobacco was the great currency of Maryland until just before the Revolution.'))
+			en(
+				BROCK(221, [
+					'In 1732 tobacco was made a legal tender in Maryland at 1d. a pound',
+					'As by inspection tobacco is deemed one-fourth better than tobacco before the inspection took place, 12s. 6d. is now the rule and standard for the 100 pounds of tobacco.',
+					'In the following year, in the same province, all “trash tobacco” was ordered to be burned, and the tax upon every hogshead of tobacco was 1s. 3d.'
+				])
+			),
+			en(
+				BROCK(223, ['Tobacco was the great currency of Maryland until just before the Revolution.'])
+			)
 		]
 	},
 	{
@@ -12046,10 +12275,93 @@ export const HISTORIES: History[] = [
 					'“Unidad de Poder Adquisitivo Constante”, Spanish Wikipedia',
 					'https://es.wikipedia.org/wiki/Unidad_de_Poder_Adquisitivo_Constante',
 					[
-						'era usada para calcular el costo de algunos de los créditos de vivienda.',
-						'Fue creada el 15 de septiembre de 1972'
+						'Fue creada el 15 de septiembre de 1972',
+						'Con la implantación de la UPAC se estableció el sistema de la Corrección Monetaria',
+						'que sería aplicado por las Corporaciones de Ahorro y Vivienda (CAV), para captar recursos del sector privado y luego canalizarlos a la construcción de vivienda.',
+						'aumentaron las cuotas mensuales que se debían pagar por ellos, excediendo la capacidad de pago de los propietarios',
+						'Como resultado, el 16 de septiembre de 1999 se creó una nueva unidad con la cual se calcularían y ajustarían los créditos. Aparece la Unidad de Valor Real (UVR).'
 					]
 				)
+			)
+		]
+	},
+	{
+		id: 'X-CHR',
+		excerpts: [
+			en(
+				wiki('Swiss franc', [
+					'Geneva had its own currency, the florin petite monnaie, with 3+1⁄2 florins equal to the livre courant.'
+				])
+			),
+			en(
+				wiki('Geneva thaler', [
+					'The florin & livre were replaced in 1839 by the Geneva franc, and after 1848 by the Swiss franc.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-SOL',
+		excerpts: [
+			en(
+				wiki('Italian Somaliland lira', [
+					'Decree No.1143 of 18 June 1925 authorized the introduction of the lira as legal tender, replacing the Italian rupee.',
+					'During this period, the Bank of Italy at Mogadishu exchanged the rupees for lire at a rate of eight lire per rupee.',
+					'Only coins of £5 and £10 were issued, which circulated alongside Italian coins and banknotes. From 1938, banknotes for the Italian East African lira also circulated.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-VNT',
+		excerpts: [
+			en(
+				wiki('North Vietnamese đồng', [
+					'In 1946, aluminium 20 xu, 5 hào and 1 đồng and bronze 2 đồng were issued, with the 20 xu coins dated 1945.',
+					'The government (Việt Nam Dân Chủ Cộng Hòa) issued two forms of paper money for this currency, "Vietnamese banknotes" (Giấy Bạc Việt Nam) and "Credit notes" (Tín Phiếu).'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-GQP',
+		excerpts: [
+			en(
+				wiki('Equatorial Guinean peseta', [
+					'The coins were the same size as the corresponding Spanish peseta coins and were minted by Madrid.',
+					'Three denominations of banknotes were issued dated 12 DE OCTUBRE DE 1969. These were 100, 500 and 1000 pesetas. In 1975, notes denominated in ekuele replaced the peseta guineana at par.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-DZB',
+		excerpts: [
+			en(
+				wiki('Algerian budju', [
+					'In the early 19th century, copper coins were issued in denominations of 2 and 5 aspers, billon 1 kharub, silver 3, 4, 6, 8 and 12 muzuna, 1 and 2 budju, and gold 1⁄4, 1⁄2 and 1 sultani.'
+				])
+			)
+		]
+	},
+	{
+		id: 'MDC',
+		excerpts: [
+			en(
+				wiki(
+					'Moldovan cupon',
+					'The cupon was the temporary currency of Moldova between 1992 and 1993. It replaced the Soviet rouble at par and was replaced by the leu at a rate of 1 leu = 1,000 cupoane. Notes issued included 50, 200, 1,000, and 5,000 cupoane. It was issued only in paper form.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-VNO',
+		excerpts: [
+			en(
+				wiki('North Vietnamese đồng', [
+					'In 1951, the National Bank of Vietnam (Ngân hàng quốc gia Việt Nam, not to be confused with its Southern counterpart) introduced notes for 20, 50, 100, 200, 500 and 1000 đồng, with 5000 đồng notes added in 1953. These were the only circulating currency between 1951 and 1958.'
+				])
 			)
 		]
 	}

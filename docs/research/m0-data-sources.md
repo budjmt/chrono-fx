@@ -4881,6 +4881,16 @@ tried for some 50 pages. Thirty failed at first, nearly all because Wikipedia li
   images: the OCR text misreads 540 as 940. The quotations are in
   [primorye-rouble-1920.csv](investigations/R-096-russia-1917-1924/data/primorye-rouble-1920.csv).
 
+**A second round on the shortest pages.** 54 had less than 300 characters of text. Fifty pages now have more, and 11 are still under 300:
+
+- **Books already in hand:** Kelly's _Cambist_ (`X-MUL`, `X-INQ`, `X-CHZ`, `X-XRP`, `X-MAM`), Chalmers (`X-MUL`, `X-BZC`, `X-DMC`), Peng (`X-XSK`), Kaliński (`X-TRR`), Bolzon (`X-YUL`), Mage (`X-SNG`).
+- **Sources already cited, read further:** Slatin on the Mahdi's and the Khalifa's coins (`X-SDM`), the Baroda gazetteer, pp. 354 and 356 (`X-INS`), the 1947 report on Manchuria's
+  currencies, pp. 1–2 (`X-CNE`), and Brock, p. 221 (`X-MDT`). The last two were read on the page images, their text layers being poor.
+- **Wikipedia,** for the others. A page with less than 400 characters of text now gets a further section of its article whatever its grade (`SHORT_PAGE` in `build-details.ts`):
+  the documentation score counts facts, not length, so one-sentence pages could already be graded A.
+- **Left out:** Wikipedia's "equal to 1,000 old rubles" for Transnistria's rouble of 1994 (`X-MDK`). The bank's own chronology, which the app uses, has 100.
+- **Not reached:** the Shaanxi library's page (`X-XYP`) and dokumen.pub (`X-XBD`) didn't answer. World Bank report EMA-25a (`X-YEM`) has no text layer.
+
 ### The Japanese mon and the Oceanian occupation pound (2026-12-25)
 
 The last two catalogue currencies with neither a value nor a link that converts.

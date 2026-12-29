@@ -1176,7 +1176,11 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		read(LISTED.XKH.citation, LISTED.XKH.url, [
 			'The Kahavanu has Gold purity between 18 Karat (75% Au) and 8 Karat (33% Au) with Type I higher in purity than Type II which is higher than Type III in general.',
 			'All these ancient coins have been alloyed with lot more Silver than Copper.'
-		])
+		]),
+		wiki(
+			'Kahavanu',
+			'The obverse is a standing figure, head to the right, crowned in a dhoti (garment)'
+		)
 	],
 	[
 		'X-XYU',
@@ -1204,7 +1208,15 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			'по средней цене минувшего 1827 года, именно по 6 руб. 50 коп.'
 		])
 	],
-	['X-XYP', LISTED.XYP],
+	[
+		'X-XYP',
+		LISTED.XYP,
+		wiki('Xinjiang coins', 'The Dzungars minted pūl (a red copper coin).'),
+		wiki('Red cash', [
+			'Because pūl coins were usually around 98% copper, they tended to be very red in colour',
+			'As the official mint of the Dzungar Khanate was in the city of Yarkent, the Qing used this mint to cast the new "red cash coins"'
+		])
+	],
 	[
 		'X-XDF',
 		read(LISTED.XDF.citation, LISTED.XDF.url, [
@@ -1248,7 +1260,8 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		'X-XBR',
 		wiki('Aksumite currency', [
 			"Though the issuing of minted coins didn't begin until around 270, metal coins may have been used in Aksum centuries prior to centralized minting.",
-			'"which they use[d] for ornaments and for cutting as money"'
+			'"which they use[d] for ornaments and for cutting as money"',
+			'"a little money (denarion) for [use by] foreigners who live there."'
 		])
 	],
 	[
@@ -1339,6 +1352,8 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 /** The languages of the passages above that aren't English, Wikipedia's aside. */
 export const OLDER_LANGUAGES: Record<string, string> = {
 	'X-XKS': 'ru',
+	'X-XOV': 'ru',
+	'X-XHO': 'ru',
 	'X-XYP': 'zh',
 	'X-XDF': 'fr',
 	'X-XCO': 'es'

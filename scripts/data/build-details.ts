@@ -132,6 +132,9 @@ export const SECTION_FOR: Partial<Record<string, string>> = {
 	'X-THS': 'Photduang coinage'
 };
 
+/** Characters of text below which a page gets a section whatever its grade: a lead of one sentence says little. */
+const SHORT_PAGE = 400;
+
 /**
  * The section to add for a currency whose page is thin: the one naming its code, else one
  * whose years fall in its own, else one about its country, else the history. A section about
@@ -208,7 +211,7 @@ export async function buildDetails(
 		...(articles[wikiOf.get(id) ?? '']?.lead ?? []),
 		...(extra[id]?.paragraphs ?? [])
 	];
-	// Pages short of an A (docs/doc-scoring.md): add a further section of the article to one graded C or D,
+	// Short pages (SHORT_PAGE), and those short of an A (docs/doc-scoring.md): add a further section of the article to one graded C or D,
 	// and to one graded B if the section makes it an A.
 	if (summary) {
 		const names = new Intl.DisplayNames(['en'], { type: 'region' });
@@ -226,7 +229,11 @@ export async function buildDetails(
 			if (c.familyOf || !c.wiki || !articles[c.wiki]) continue;
 			const heading = SECTION_FOR[c.id];
 			const { grade } = scoreDoc(c, catalog, base, summary, issuerName);
-			if (!heading && grade === 'A') continue;
+			const length = shown(c.id)
+				.concat(base.histories?.[c.id]?.quotes.flatMap((q) => q.paragraphs) ?? [])
+				.join('').length;
+			const short = length < SHORT_PAGE;
+			if (!heading && !short && grade === 'A') continue;
 			const whole = await fullText(c.wiki);
 			if (!whole) continue;
 			const leftOut = LEFT_OUT[c.wiki];
@@ -257,7 +264,7 @@ export async function buildDetails(
 			);
 			if (!paragraphs.length) continue;
 			const section = { section: pick.heading, paragraphs };
-			if (!heading && grade === 'B') {
+			if (!heading && !short && grade === 'B') {
 				const withIt = { ...base, extra: { [c.id]: section } };
 				if (scoreDoc(c, catalog, withIt, summary, issuerName).grade !== 'A') continue;
 			}

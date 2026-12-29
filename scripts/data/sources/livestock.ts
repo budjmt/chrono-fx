@@ -5,7 +5,7 @@
  * evidence, and the prices left out, are in docs/research/m0-data-sources.md, "Livestock as a measure".
  */
 import type { Currency, Tier, Year } from '../../../src/lib/domain/types.js';
-import { citeText, doc, read, type Citation } from '../cite.js';
+import { citeText, doc, read, wiki, type Citation } from '../cite.js';
 import type { AncientAnchor, AncientSeries } from './ancient.js';
 import { TROY_OUNCE, type BullionRatio } from './bullion.js';
 import { LISTED } from './older-money.js';
@@ -649,11 +649,37 @@ export const LIVESTOCK_CITES = CITES;
 
 /** What the sources say of each, for its details (histories.ts). */
 export const LIVESTOCK_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
-	['X-XOV', PRAVDA('за овцу — 5 кун'), LISTED.XKS],
+	[
+		'X-XOV',
+		PRAVDA('за овцу — 5 кун'),
+		LISTED.XKS,
+		read(
+			LISTED.XKS.citation,
+			LISTED.XKS.url,
+			'Выгоды, получаемые киргизом от овцы, чрезвычайно важны: он питается мясом ее, он укрывается от холода шубою, выделанною из ее кожи, покрывает жилище свое войлоками из ее шерсти'
+		)
+	],
 	[
 		'X-XCT',
 		PRAVDA('за вола — гривну (50 кун)'),
-		CURTLER('an ox, a cow, and a plough horse were the same price, 4s.')
+		CURTLER('an ox, a cow, and a plough horse were the same price, 4s.'),
+		wiki(
+			'Cattle',
+			'Cattle originally meant movable personal property, especially livestock of any kind, as opposed to real property'
+		)
 	],
-	['X-XHO', BATTUTA, TREPAVLOV]
+	[
+		'X-XHO',
+		read(
+			BATTUTA.citation,
+			BATTUTA.url,
+			'Лошадей в этой земле чрезвычайно много и стоят они безделицу. Так отличному коню цена 50 или 60 дирхемов тамошних, равняющихся одному нашему динару или около того.'
+		),
+		TREPAVLOV,
+		read(
+			TREPAVLOV.citation,
+			TREPAVLOV.url,
+			'Таможенные книги первой половины XVII в. фиксируют диапазон цен на ногайских жеребцов в 3-8 руб., на ногайских кобыл - в 1,5-5 руб.'
+		)
+	]
 ];
