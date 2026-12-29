@@ -674,6 +674,9 @@ export const LIVESTOCK_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	],
 	[
 		'X-XHO',
+		CURTLER(
+			'In the time of Athelstan a horse was worth 120d., an ox 30d., a cow 20d., a sheep 5d., a hog 8d.'
+		),
 		read(
 			BATTUTA.citation,
 			BATTUTA.url,

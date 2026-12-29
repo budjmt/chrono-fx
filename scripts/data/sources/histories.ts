@@ -447,6 +447,12 @@ export const HISTORIES: History[] = [
 		excerpts: [
 			de(
 				doc('foltz-1912', [
+					'Rechnungseinheit der preußischen Mark',
+					'Diese wurde gleich 4 Vierdung (fertones) oder gleich 24 Skot gerechnet. Alle drei waren aber bloße Rechnungsmünzen; ausgeprägt wurden im 14. und 15. Jahrhundert vom Orden hauptsächlich Schillinge und Pfennige'
+				])
+			),
+			de(
+				doc('foltz-1912', [
 					'In den Kriegsjahren 1520 und 1521 sank der Wert einer preußischen Mark bis auf 8 Reichspfennig.',
 					'daß seitdem die polnischen und die preußischen Münzen nach einerlei Schrot und Korn geschlagen wurden. Die Mark wurde von nun an auch in Polen gleich 20 Groschen zu 3 Schillingen gerechnet, während 30 Groschen einen polnischen Gulden ausmachten'
 				])
@@ -653,6 +659,11 @@ export const HISTORIES: History[] = [
 					'Netherlands Indies guilder',
 					'The Batavian mint once again struck the silver rupee from 1764 to 1767, valued at 30 stuivers, but in early 1768 production ceased as enough silver coinage had been produced.'
 				)
+			),
+			en(
+				wiki('Netherlands Indies guilder', [
+					'Subsequently, the British minted silver rupees (of the same weight as previous issues, and still worth 30 stuivers or 120 duit) and half rupees, the latter seen as a convenient new denomination for payment, from 1811 to 1817 bearing Javanese and Arabic text and dates, as well as gold half mohurs (rupees) of 1813–1816, this activity continuing for a couple of years after return to Netherlands authority.'
+				])
 			)
 		]
 	},
@@ -693,6 +704,11 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-XRP',
 		excerpts: [
+			en(
+				wiki('Ragusan perpera', [
+					"The Ragusan perpera (Croatian: Dubrovačka perpera) or perpero was a type of silver coin issued and used in the Republic of Ragusa (Dubrovnik). It was minted between 1683 and 1803 and depicted the image of Saint Blaise (Croatian: Sveti Vlaho), the patron of the Republic, on the obverse, carrying a model of the city of Ragusa (modern Dubrovnik) as well as a bishop's crosier in his left hand and giving a blessing with his right one."
+				])
+			),
 			en(
 				wiki(
 					'Ragusan perpera',
@@ -1399,6 +1415,12 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-BSC',
 		excerpts: [
+			en(
+				book('chalmers-1893', 161, [
+					'Wrecks and Pirates were the only hope of Providence, there being no product to trade with except brasiletto wood and salt, which the people exported to the continent and other islands.',
+					"From 1703 to 1717 the Bahamas were a pirates' stronghold"
+				])
+			),
 			en(
 				CHALMERS(161, [
 					'Prior to the year 1750 there is little evidence of the state of the currency in these islands'
@@ -5473,6 +5495,25 @@ export const HISTORIES: History[] = [
 					'Papiermark',
 					'From 1914, the value of the mark fell. The rate of inflation rose following the end of World War I and reached its highest point in October 1923. The currency stabilized in November 1923 after the announcement of the creation of the Rentenmark, although the Rentenmark did not come into circulation until 1924. When it did, it replaced the Papiermark at the rate of 1-trillion (10¹²)-ℳ︁ to RM1. On 30 August 1924 the Rentenmark was replaced by the Reichsmark.'
 				)
+			),
+			en(
+				read(
+					'Kollwitz, K., diary, 1922–23; German History in Documents and Images (in translation)',
+					'https://germanhistorydocs.org/en/weimar-germany-1918-1933/kaethe-kollwitz-on-the-effects-of-hyperinflation-1922-23',
+					[
+						'Mrs. Kohlrausch is riding the streetcar with her six-year-old child. Outside, the child sees telegraph wires going up and down. “Mother, is that the dollar?”',
+						'Hunger! One loaf of bread costs 140 billion! Then it was reduced to 80 billion.'
+					]
+				)
+			),
+			en(
+				read(
+					'Historisches Lexikon Bayerns, “Inflation, 1914–1923”',
+					'https://www.historisches-lexikon-bayerns.de/Lexikon/EN:Inflation,_1914-1923',
+					[
+						'While one kilogram of rye bread cost 163 marks and 1 kilogram of beef 1,800 marks in Berlin on 3 January 1923, the corresponding prices were 233 billion marks and 4 trillion 800 billion marks on 19 November 1923.'
+					]
+				)
 			)
 		]
 	},
@@ -6041,6 +6082,11 @@ export const HISTORIES: History[] = [
 					81,
 					'le dio el carácter de curso forzoso y estableció su paridad con el oro y la plata'
 				)
+			),
+			en(
+				wiki('Peruvian inca', [
+					'The inca appeared on two series of banknotes, one consisting of overprints on earlier notes, the other a regular issue.'
+				])
 			)
 		]
 	},
@@ -6560,6 +6606,11 @@ export const HISTORIES: History[] = [
 		id: 'X-ITT',
 		excerpts: [
 			en(
+				wiki('Tuscan fiorino', [
+					'During the Napoleonic Wars, Tuscany was annexed by France and the French franc was introduced, together with its satellite Italian lira. The previous lira did not disappear, creating a big confusion between the old Tuscan lira and the new Italian lira. So, when Duke Leopold II rose to power in 1824, he decided to introduce a new basic currency.'
+				])
+			),
+			en(
 				wiki(
 					'Tuscan fiorino',
 					'After a brief revolutionary coinage, the fiorino was replaced in 1859 by a provisional currency denominated in "Italian lira", equal to the Sardinian lira, with 1 fiorino = 1.4 Italian lire.'
@@ -6615,6 +6666,12 @@ export const HISTORIES: History[] = [
 					'Zambian pound',
 					'In 1964, the Bank of Zambia introduced notes in denominations of 10/–, £1 and £5.'
 				)
+			),
+			en(
+				wiki('Zambian kwacha', [
+					"A new design to depict the newly independent country's history and struggle was adopted.",
+					'The two currencies – the Rhodesia and Nyasaland pound and the Zambian pound, were allowed to circulate in parallel until December 15, 1965, when the South Rhodesian pound bills and coins were withdrawn from circulation, except for the 3 pence coin which was allowed to circulate alongside its Zambian alternative for a brief period.'
+				])
 			)
 		]
 	},
@@ -7174,6 +7231,13 @@ export const HISTORIES: History[] = [
 					'enwiki-turkmen-manat',
 					'Due to heavy inflation a new manat was introduced on 1 January 2009 at the rate of 5,000 old manats to 1 new manat.'
 				)
+			),
+			en(
+				wiki('Turkmen manat', [
+					'The word "manat" is derived from the Russian word монета ("moneta") meaning "coin," which derived from Latin Monēta.',
+					'All coins of this period had to depict the incumbent president by law.',
+					'Instead of depicting the current head of state, the coins feature a map of Turkmenistan with the Independence Tower superimposed in front of it.'
+				])
 			)
 		]
 	},
@@ -11716,6 +11780,16 @@ export const HISTORIES: History[] = [
 						'The banknotes issued by the ‘Baanka Somaliland’ consisted of six denominations – 5, 10, 20, 50, 100 and 500 shillings.'
 					]
 				)
+			),
+			en(
+				read(
+					'The Financial Express (Dhaka), “Money sold in kilograms at a unique market in Somaliland”, 14 February 2024',
+					'https://thefinancialexpress.com.bd/lifestyle/others/money-sold-in-kilograms-at-a-unique-market-in-somaliland',
+					[
+						'In Hargeisa, the capital of Somaliland, a peculiar market scene unfolds daily, challenging stereotypical commercial transactions.',
+						'Amidst the typical transactions of vegetables and fruits, an unconventional exchange takes centre stage – the buying and selling money.'
+					]
+				)
 			)
 		]
 	},
@@ -11913,6 +11987,12 @@ export const HISTORIES: History[] = [
 				wiki('Geneva thaler', [
 					'The florin & livre were replaced in 1839 by the Geneva franc, and after 1848 by the Swiss franc.'
 				])
+			),
+			en(
+				wiki('Geneva franc', [
+					'The franc replaced the thaler in 1839. It was equal to the French franc. In 1850, the Swiss franc was introduced, with 1 Swiss franc = 1 Geneva franc.',
+					'Billon coins were issued in denominations of 1, 2, 4, 5, 10 and 25 centimes. Small numbers of coins were struck in silver for 5 and 10 francs and in gold for 10 and 20 francs.'
+				])
 			)
 		]
 	},
@@ -12104,6 +12184,53 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-RIC',
 		excerpts: [FUNDING_ACT]
+	},
+	{
+		id: 'X-CNK',
+		excerpts: [
+			en(
+				book('morse-1908', 151, [
+					'The Haikwan tael is the currency in which duties are levied by the Imperial Maritime Customs, but it is a purely fictitious and non-existent currency.',
+					'the invariable practice is to pay all Customs obligations in local currency at a rate of conversion settled on the opening of each of the several Customs Offices, now forty in number.'
+				])
+			),
+			en(
+				doc('cij-1934-1', [
+					'It was never minted nor was it used in any field apart from the Customs. In 1930 the Customs gold unit was adopted for the payment of duties'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-MMJ',
+		excerpts: [
+			en(
+				book('huff-2020', 85, [
+					'In the rice-producing areas of Thailand, Indochina and Burma, peasant rice growers held Japanese notes as a store of value.'
+				])
+			),
+			en(
+				book('huff-2020', 105, [
+					'As the war went on, scrip was, however, increasingly shunned as a store of value.'
+				])
+			),
+			en(
+				book('huff-2020', 110, [
+					'The Philippines and Malaya both demonetized Japanese currency.',
+					'Nor, contrary to expectations, was it accorded post-war value in Burma.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-SAH',
+		excerpts: [
+			en(
+				wiki('Hejaz riyal', [
+					'In 1916, bronze coins were issued for 1⁄8, 1⁄4, 1⁄2 and 1 qirsh together with silver 5, 10 and 20 qirsh. Gold 1 dinar coins were also minted. Turkish and Egyptian coins and Maria Theresa thaler, were countermarked for use in Hejaz, with the name of the kingdom in Arabic: الحجاز.'
+				])
+			)
+		]
 	}
 ];
 
@@ -12248,7 +12375,7 @@ export function withoutRepeats(h: History, shown: string[]): History {
  * was. Any other article introduces the currency and comes first. Judged by reading each page.
  */
 export const ARTICLE_LAST: ReadonlySet<CurrencyId> = new Set(
-	'ADP AFA ALK AOK AON AOR BGL BGM BUK BYB BYR COU CSD ISJ MKN MTP MVP MXP MZM NIC ROL SUR TMM TRL UGS UYI UYP UYW X-ALF X-AMT X-AOZ X-ARF X-ATC X-ATP X-AUC X-BCF X-BDT X-CNB X-CNG X-CNK X-CNL X-CNR X-CNT X-CWP X-DEF X-DKC X-DKM X-DKR X-DOR X-DOS X-EGQ X-ESE X-ESR X-GBP-AU X-GBP-ZA X-GRC X-HKJ X-HTA X-HTB X-HUD X-HUT X-IEO X-ING X-INM X-INT X-INW X-ITE X-ITM X-ITT X-KPA X-KRJ X-LBN X-LSP X-MGC X-MLC X-MMJ X-MMS X-MXC X-NGC X-NIR X-NLL X-OMS X-OTK X-PEB X-PLB X-PLF X-PLO X-QDR X-ROE X-ROU X-RSM X-RSN X-RSO X-RUE X-RUK X-RUM X-SAN X-THS X-TTD X-UGC X-USC X-USD-ZW X-USN X-UYN X-VNL X-VNQ X-XDH X-XFL X-XGK X-XIS X-XMA X-XMS X-XRG X-XTA X-XWG X-XWS X-YUF X-YUG X-YUO XAG XAU YUD YUM YUN YUR ZMK'.split(
+	'ADP AFA ALK AOK AON AOR BGL BGM BUK BYB BYR COU CSD ISJ MKN MTP MVP MXP MZM NIC ROL SUR TMM TRL UGS UYI UYP UYW X-ALF X-AMT X-AOZ X-ARF X-ATC X-ATP X-AUC X-BCF X-BDT X-CNB X-CNG X-CNK X-CNL X-CNR X-CNT X-CWP X-DEF X-DKC X-DKM X-DKR X-DOR X-DOS X-EGQ X-ESE X-ESR X-GBP-AU X-GBP-ZA X-GRC X-HKJ X-HTA X-HTB X-HUD X-HUT X-IEO X-ING X-INM X-INT X-INW X-ITE X-ITM X-ITT X-KPA X-KRJ X-LBN X-LSP X-MGC X-MLC X-MMS X-MXC X-NGC X-NIR X-NLL X-OMS X-OTK X-PEB X-PLB X-PLF X-PLO X-QDR X-ROE X-ROU X-RSM X-RSN X-RSO X-RUE X-RUK X-RUM X-SAN X-THS X-TTD X-UGC X-USC X-USD-ZW X-USN X-UYN X-VNL X-VNQ X-XDH X-XFL X-XGK X-XIS X-XMA X-XMS X-XRG X-XTA X-XWG X-XWS X-YUF X-YUG X-YUO XAG XAU YUD YUM YUN YUR ZMK'.split(
 		' '
 	)
 );

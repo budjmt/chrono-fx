@@ -4903,6 +4903,15 @@ tried for some 50 pages. Thirty failed at first, nearly all because Wikipedia li
 - **Aksumite brass `X-XBR`:** the _Periplus_ in Schoff's translation, in place of Wikipedia's extracts from it.
 - **Also:** Moldpres on the end of the cupon (`MDC`), and Wikipedia's "Rice broker" (`X-JPS`) and "History of money" (`X-XCT`).
 
+### Better passages for 17 weak pages (2026-12-28)
+
+- **From books in hand:** the Haikwan tael (Morse, p. 151: "a purely fictitious and non-existent currency"), Philip II's gold (Hill, p. 9), Japanese notes in Burma (Huff, pp. 85, 105, 110), the Bahamas' wrecks and
+  pirates (Chalmers, p. 161), the Prussian mark (Foltz), the horse in Athelstan's time (Curtler).
+- **Newly read:** Käthe Kollwitz's diary of 1922–23 (GHDI) and the _Historisches Lexikon Bayerns_ on Berlin's prices, for the Papiermark; the _Financial Express_ on Hargeisa's money market (only its description is
+  used: its account of the rate calls a rise a fall); Rapson's British Museum catalogue (1908) on the Jogalthembi hoard, from the Distant Reader's text layer, not the page image.
+- **From Wikipedia's articles in hand:** the Hejaz riyal, Zambian pound, Genevan franc, Java rupee, Ragusan perpera, inca, manat and the Tuscan lira of 1859.
+- **Still weak:** Montserrat's pound, the Peruvian paper sol, the Timurid tanga, the peso argentino and Portuguese Guinea's real. Wikipedia's API refused new articles (429).
+
 ### A reading of every page's History (2026-12-28)
 
 All 646 pages with quoted passages or an added section were read whole, for the order of their texts and for what each passage says.

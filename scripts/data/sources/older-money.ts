@@ -5,7 +5,7 @@
  * with a weight only. The evidence is in docs/research/m0-data-sources.md, "Medieval money for the map".
  */
 import type { Currency, Tier, Year } from '../../../src/lib/domain/types.js';
-import { citeText, read, wiki, type Citation } from '../cite.js';
+import { book, citeText, read, wiki, type Citation } from '../cite.js';
 import type { AncientAnchor, AncientSeries } from './ancient.js';
 import { TROY_OUNCE } from './bullion.js';
 
@@ -1148,7 +1148,17 @@ const biran = (quote: string | string[]) =>
 	);
 
 export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
-	['X-XWS', BUD('These coins were obviously popular as a means of exchange')],
+	[
+		'X-XWS',
+		read(
+			'Rapson, E. J. (1908). Catalogue of the Coins of the Andhra Dynasty, the Western Kṣatrapas… London: British Museum, pp. lxxxviii–lxxxix',
+			'https://distantreader.org/stacks/trust/uc2/uc2_ark+=13960=t0wq0830r.txt',
+			[
+				'The immense hoard of some 13,250 silver coins, which was discovered in 1906 near the village of Jogalthembi in the Nasik Dist., the Northern Mahratta Country, consisted solely of coins of Nahapana and of coins of Nahapana restruck by his conqueror'
+			]
+		),
+		BUD('These coins were obviously popular as a means of exchange')
+	],
 	[
 		'X-XTT',
 		TIMURID(
@@ -1283,6 +1293,10 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	],
 	[
 		'X-XMK',
+		book('hill-1899', 9, [
+			'The exploitation by Philip II of Macedon of the mines of Crenides gave him a gold coinage',
+			'it was eagerly imitated by the barbarians who hovered above Greece.'
+		]),
 		wiki('Stater', [
 			'The use of gold staters in coinage seems mostly of Macedonian origin.',
 			'Gold staters were minted in Gaul by Gallic chiefs modeled after the philippeioi of Philip II of Macedonia'
