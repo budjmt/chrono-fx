@@ -764,8 +764,13 @@ const YUAN: CrossRate[] = [
 			],
 			[
 				1945,
-				1350,
-				`The open market’s rate in Chungking in December. It had been 542 a year before, 3,000 in July and 800 in September, so any one day may be far from it. US offices in China paid their way by selling dollars at this market’s rates. ${cited(CHUNGKING_1945)}`,
+				along([
+					[0, 542.2],
+					[6.5, 3000],
+					[8.5, 800],
+					[12, 1350]
+				]),
+				`About 1,600 on the open market in Chungking: from 542 the December before to 3,000 in July, 800 in September and 1,350 in December (derived), so any one day may be far from it. US offices in China paid their way by selling dollars at this market’s rates. ${cited(CHUNGKING_1944, CHUNGKING_1945)}`,
 				'D'
 			],
 			[
@@ -801,6 +806,123 @@ const YUAN: CrossRate[] = [
 	}
 ];
 
+// ── The Nanking government's yuan (Central Reserve Bank) on Shanghai's free market ─
+const FRUS = (volume: string, slug: string, document: string, place: string, quote: string[]) =>
+	read(
+		`Foreign Relations of the United States, ${volume}, ${document}, ${place}`,
+		`https://history.state.gov/historicaldocuments/${slug}`,
+		quote
+	);
+const CRB_1943 = FRUS(
+	'1943, vol. III',
+	'frus1943v03/d939',
+	'document 939',
+	'Bern, 15 November 1943',
+	[
+		'CRB for one Swiss franc during third quarter 1942, 8.5733 during fourth quarter, 8.894 first quarter 1943, and 21.73 second quarter'
+	]
+);
+const CRB_FRANC = FRUS(
+	'1944, vol. V',
+	'frus1944v05/d1045',
+	'document 1045',
+	'Bern, 12 April 1944',
+	['2,150,000 Swiss francs']
+);
+const CRB_1944 = FRUS('1944, vol. V', 'frus1944v05/d1042', 'document 1042', 'Bern, 30 March 1944', [
+	'20,000 CRB dollars equals unofficial exchange 200 USA dollars',
+	'86,600 CRB dollars equals unofficial exchange 200 USA dollars'
+]);
+const CRB_1945 = FRUS(
+	'1945, vol. VII',
+	'frus1945v07/d873',
+	'document 873',
+	'on Shanghai’s free market, 17 September 1945',
+	['Gold per ounce 4.7 million, U. S. currency 93,000']
+);
+/** Swiss francs to the dollar: 2,150,000 for $500,000. */
+const FRANCS = 4.3;
+/** Yuan for a bar of gold of 10 taels in Shanghai (上海解放前后物价资料汇编, 1958, pp. 118–119), by month. */
+const SHANGHAI_GOLD_1944 = [
+	97_031, 136_586, 144_250, 140_182, 172_500, 209_666, 365_938, 540_577, 583_917, 591_188, 573_955,
+	730_571
+];
+const SHANGHAI_GOLD_1945 = [
+	873_625, 1_989_062, 3_266_600, 7_393_913, 9_626_538, 19_766_666, 61_747_916, 71_250_000,
+	63_642_860
+];
+/** Troy ounces of fine gold in the bar: 10 market taels, 312.5 g, 0.992 fine. */
+const BAR = (312.5 * 0.992) / 31.1034768;
+const GOLD_BOOK = '上海解放前后物价资料汇编 (1958), pp. 118–119';
+const NANKING_YUAN: CrossRate[] = (
+	[
+		[
+			1942,
+			mean([7.955, 8.5733]) * FRANCS,
+			'D',
+			`About 36 in Shanghai, by the Swiss franc: 7.96 yuan a franc from July to September and 8.57 from October to December, at 4.30 francs to the dollar (derived). Earlier months aren’t known. ${cited(CRB_1943, CRB_FRANC)}`
+		],
+		[
+			1943,
+			// The quarters at their middles; the ends of the year lie between them and the dates on either side.
+			along([
+				[0, mean([8.5733, 8.894]) * FRANCS],
+				[1.5, 8.894 * FRANCS],
+				[4.5, 21.73 * FRANCS],
+				[7.5, 100],
+				[12, 100 + (433 - 100) * (4.5 / 6)]
+			]),
+			'D',
+			`In Shanghai: about 38 at the start of the year and 93 in spring, by the Swiss franc at 4.30 to the dollar; 100 unofficially in August, and 433 the next February. The year’s average along straight lines between them (derived). ${cited(CRB_1943, CRB_FRANC, CRB_1944)}`
+		],
+		[
+			1944,
+			(433 * mean(SHANGHAI_GOLD_1944)) / SHANGHAI_GOLD_1944[1]!,
+			'D',
+			`On Shanghai’s free market: 433 in February, moved to the year’s average by the price of gold there, which rose eightfold from January to December (derived). The official rate was 23.43. ${cited(CRB_1944)} Gold: ${GOLD_BOOK}.`
+		],
+		[
+			1945,
+			(mean(SHANGHAI_GOLD_1945) / BAR) * (93_000 / 4_700_000),
+			'E',
+			`By the average price of gold in Shanghai, January to September, with gold at the 50 dollars an ounce it fetched there on 8 September (derived). A dollar cost 93,000 yuan that day, 40,000 about 20 August and 300,000 at its peak earlier that month, so this is an order of magnitude only. ${cited(CRB_1945)} Gold: ${GOLD_BOOK}.`
+		]
+	] as const
+).map(([year, ratio, tier, note]) => ({
+	id: 'X-CNN',
+	to: 'USD',
+	year,
+	ratio,
+	tier,
+	source: 'frus-china-1944',
+	note
+}));
+
+// ── Germany before the currency reform: Reichsmarks on the black market ───────
+// Reinhart and Rogoff's workbook, sheet "black", column GERMANY. It counts in tens of Reichsmarks: its
+// "official" rate is 1.0 until the reform, where the Allies' was 10 marks. Read as marks, the figures are
+// ten times too small, which is why the sources seemed to disagree tenfold (R-014). The US survey of
+// Bavaria, 242 marks on 1 July 1947, and 13.99 new marks on 30 June 1948, confirms the unit.
+const MARKS: Record<number, number[]> = {
+	1946: [33, 32, 27.5, 29, 24.5, 21, 19, 20, 21, 20, 18.5, 17.5],
+	1947: [18, 20, 22.5, 20, 19, 20, 20, 21, 20, 22, 22.5, 23.5],
+	1948: [21.5, 20, 22.5, 23.5, 22.5] // to May; the Deutsche Mark came on 20 June
+};
+const BAVARIA = read(
+	'Bignon, V. (2009). Cigarette Money and Black Market Prices around the 1948 German Miracle. EconomiX working paper 2009-02, table 1, pp. 12 and 18',
+	'https://hal.science/hal-04140893/document',
+	['All prices are denominated in Reichsmark in 1947 and in Deutsche Mark in 1948', '242,23']
+);
+const REICHSMARK: CrossRate[] = Object.entries(MARKS).map(([y, tens]) => ({
+	id: 'X-DER',
+	to: 'USD',
+	year: Number(y),
+	ratio: mean(tens) * 10,
+	tier: 'D',
+	source: 'reinhart-parallel',
+	note: `The black market’s rate, the average of monthly figures${y === '1948' ? ', January to May' : ''}. The workbook counts in tens of Reichsmarks (derived: its official rate is 1, where the Allies’ was 10 marks, a rate for soldiers’ pay). A US survey found an average of 242 marks across 66 Bavarian districts on 1 July 1947, from 40 to 600. ${cited(BAVARIA)}`
+}));
+
 // ── Greece under occupation: drachmas to the gold sovereign in Athens ─────────
 const SOVEREIGNS = read(
 	'South-Eastern European monetary and economic statistics from the nineteenth century to World War II (2014), Greece, tables GR7_A and GR7_M, series GR7C, and p. 140',
@@ -809,6 +931,12 @@ const SOVEREIGNS = read(
 );
 const DRACHMA: CrossRate[] = (
 	[
+		[
+			1941,
+			9_876.1,
+			'D',
+			'The mean of the twelve month-ends: 1,063 drachmas, a fixed price, from January to April, then 4,930 in May and 28,650 in November. The official rate was 152.5 drachmas to the dollar, then 126.25.'
+		],
 		[
 			1942,
 			130_870,
@@ -844,6 +972,25 @@ const DRACHMA: CrossRate[] = (
 	source: 'seemhn',
 	note: `By the price of a gold sovereign on the Athens market, at its 7.32 g of gold and the US price of gold, $35 an ounce (derived). ${how} The drachma was collapsing under the occupation. ${cited(SOVEREIGNS)}`
 }));
+const ATHENS_MAY_1945 = FRUS(
+	'1945, vol. VIII',
+	'frus1945v08/d190',
+	'document 190',
+	'Athens, 24 May 1945',
+	['nearly 3,000 drachmas per dollar in contrast to the official rate of 150']
+);
+const ATHENS_JUNE_1945 = FRUS('1945, vol. VIII', 'frus1945v08/d192', 'document 192', 'note 3', [
+	'500 drachmas to the dollar and 2,000 to the pound'
+]);
+DRACHMA.push({
+	id: 'X-GRC',
+	to: 'XAU',
+	year: 1945,
+	ratio: 25_348 / SOVEREIGN_GOLD,
+	tier: 'D',
+	source: 'seemhn',
+	note: `By the price of a gold sovereign on the Athens market, at its 7.32 g of gold and the US price of gold, $35 an ounce (derived): 3,803 drachmas in January and 104,125 in December, 25,348 on average. The US embassy worked out nearly 3,000 drachmas to the dollar the same way in May. The official rate was 150, and 500 from 5 June. ${cited(SOVEREIGNS, ATHENS_MAY_1945, ATHENS_JUNE_1945)}`
+});
 
 // ── Thailand after the war ────────────────────────────────────────────────────
 const BAHT_1947 = read(
@@ -1475,6 +1622,8 @@ export const R174_CROSS: CrossRate[] = [
 	...PERSIA_OLD,
 	...ESTIMATES,
 	...SOVIET,
+	...NANKING_YUAN,
+	...REICHSMARK,
 	...YUAN,
 	...DRACHMA,
 	...BAHT,
@@ -1543,6 +1692,9 @@ export const R174_CITES: { label: string; cite: Citation }[] = [
 		label: 'X-CNU 1942–46',
 		cite
 	})),
-	{ label: 'X-GRR 1942–44', cite: SOVEREIGNS },
+	{ label: 'X-GRR 1941–44', cite: SOVEREIGNS },
+	...[ATHENS_MAY_1945, ATHENS_JUNE_1945].map((cite) => ({ label: 'X-GRC 1945', cite })),
+	...[CRB_1943, CRB_FRANC, CRB_1944, CRB_1945].map((cite) => ({ label: 'X-CNN 1942–45', cite })),
+	{ label: 'X-DER 1946–48', cite: BAVARIA },
 	{ label: 'THB 1946–47', cite: BAHT_1947 }
 ];

@@ -1833,7 +1833,8 @@ describe('golden: data backlog (2026-11-30)', () => {
 			return (f.values[year - f.start] ?? null) !== null;
 		};
 		expect(has('X-IDP', 1949)).toBe(false);
-		expect(has('X-DER', 1948)).toBe(false);
+		// Reichsmarks on the black market, not the new mark's 3.33 (R-174).
+		near(perDollar('X-DER', 1948), 220, 1e-5);
 		expect(has('X-HUP', 1946)).toBe(false);
 	});
 
@@ -2978,10 +2979,20 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-CNU', 'USD', 1942, 31.777, 'D'],
 			['X-CNU', 'USD', 1943, 69.167, 'D'],
 			['X-CNU', 'USD', 1944, 256.71, 'D'],
-			['X-CNU', 'USD', 1945, 1350, 'D'],
+			['X-CNU', 'USD', 1945, 1589.55, 'D'], // 542, 3,000, 800 and 1,350, joined up
 			['X-CNU', 'USD', 1946, 2614.5, 'D'], // prices more than doubled
 			['X-CNU', 'USD', 1948, 1_084_014, 'E'],
 			// Athens: 130,870 and 486,053 drachmas to the sovereign.
+			['X-GRR', 'XAU', 1941, 9876.1 / 0.23542, 'D'],
+			['X-GRC', 'XAU', 1945, 25_348 / 0.23542, 'D'],
+			// The fifth pass. Shanghai's free market, by the Swiss franc and by gold.
+			['X-CNN', 'USD', 1942, ((7.955 + 8.5733) / 2) * 4.3, 'D'],
+			['X-CNN', 'USD', 1943, 129.706, 'D'],
+			['X-CNN', 'USD', 1944, (433 * 357_196.75) / 136_586, 'D'],
+			// Reichsmarks on the black market: ten times the workbook's 23.58, 20.71 and 22.
+			['X-DER', 'USD', 1946, 235.833, 'D'],
+			['X-DER', 'USD', 1947, 207.083, 'D'],
+			['X-DER', 'USD', 1948, 220, 'D'],
 			['X-GRR', 'XAU', 1942, 130_870 / 0.23542, 'D'],
 			['X-GRR', 'XAU', 1943, 486_053.3 / 0.23542, 'D'],
 			['THB', 'USD', 1946, 27, 'D'],
@@ -3013,13 +3024,17 @@ describe('golden: data backlog (2026-11-30)', () => {
 		const drachma = 1 / amount(run(1, 'X-GRR', 1944, 'XAU', 1944, 'cti'));
 		expect(drachma).toBeGreaterThan(1e9);
 		expect(drachma).toBeLessThan(2e9);
-		// Nobody could change these into dollars, or two rates are too far apart to go between.
+		const nanking = 1 / amount(run(1, 'X-CNN', 1945, 'USD', 1945, 'cti'));
+		expect(nanking).toBeGreaterThan(40_000);
+		expect(nanking).toBeLessThan(93_000);
+		expect(run(1, 'X-CNN', 1945, 'USD', 1945, 'cti')).toMatchObject({ tier: 'E' });
+		// No market rate for these has been found, or two rates are too far apart to go between.
 		for (const [id, y] of [
 			['THB', 1944],
 			['JPY', 1944],
 			['X-ICP', 1943],
 			['HKD', 1943],
-			['X-DER', 1946],
+			['X-DER', 1945],
 			['X-HNP', 1866]
 		] as const)
 			expect(run(1, id, y, 'USD', y, 'cti').ok, `${id} ${y}`).toBe(false);
@@ -7554,7 +7569,6 @@ describe('golden: gaps of the 1940s, and Yugoslavia’s prices 1952–55 (R-014,
 			['X-LVT', 1923, 5.145, 'B'],
 			['X-LTS', 1924, 10.0783, 'B'],
 			['ITL', 1944, 100, 'D'],
-			['X-GRC', 1945, 351.37, 'D'],
 			['XAF', 1945, 70.0629, 'C'],
 			['X-GTP', 1925, 60, 'B'],
 			['X-HUK', 1926, 71510, 'C'],
@@ -7672,7 +7686,7 @@ describe('golden: gaps of the 1940s, and Yugoslavia’s prices 1952–55 (R-014,
 	});
 	it('leaves gaps where the figures contradict each other or have no source', () => {
 		const years: [string, number[]][] = [
-			['X-DER', [1945, 1946, 1947, 1948]],
+			['X-DER', [1945]],
 			['X-PAP', [1948, 1949]]
 		];
 		for (const [id, ys] of years)

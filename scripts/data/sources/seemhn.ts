@@ -49,14 +49,6 @@ const ROWS: Row[] = [
 		what: 'the National Bank of Greece’s rate for the pound'
 	},
 	{
-		id: 'X-GRR',
-		code: 'GR3C_A',
-		years: [1941, 1941],
-		to: 'USD',
-		tier: 'C',
-		what: 'the Bank of Greece’s rate, mostly from before the occupation began in April'
-	},
-	{
 		id: 'X-ROE',
 		code: 'RO3C_A',
 		years: [1882, 1914],

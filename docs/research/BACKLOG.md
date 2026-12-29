@@ -7967,7 +7967,8 @@ corrected. A second pass filled `X-IRQ` before 1900, `X-INO` 1868–1903, `X-RSN
 `X-OTL` before 1873, many of them estimates at tier D. A third filled `X-INB` 1881–92 and 1908–17, `X-AFR` 1899–1918,
 `X-XTB` 1881–1905 and 1920–37, `X-XTS` 1920–37 and 1947, `X-VNO` 1956–57, `X-VNH` 1970–78 and `X-VNL` 1978. A fourth, after
 the user's rule of 2026-12-28 (below), filled `X-SUB` and `X-SUL` 1930–49, `X-CNU` 1942–46, `X-GRR` 1942–44, `THB` 1946–47, `MNT` 1929–42, and estimates
-for `X-LRL`, `X-INO`, `X-OTL`, `X-INB`, `X-ETS`, `X-XTS`, `X-XTB` and others. Still empty: `X-HNP` 1863–69, `THB` 1942–45 and the other wartime money nobody
+for `X-LRL`, `X-INO`, `X-OTL`, `X-INB`, `X-ETS`, `X-XTS`, `X-XTB` and others. A fifth, by neutral currencies, gold and free markets,
+filled `X-CNN` 1942–45 and `X-DER` 1946–48, and put market rates in place of the official ones in `X-GRR` 1941 and `X-GRC` 1945. Still empty: `X-DER` 1945, `X-HNP` 1863–69, `THB` 1942–45 and the other wartime money nobody
 could change into dollars; `X-RUV` stays E. **The rule:** a year is left empty only until there are better data, or where practically no real conversions
 could be made at the stated rate ([sourcing guide](sourcing-guide.md#when-to-leave-a-year-empty)). See
 [m0-data-sources.md](m0-data-sources.md#exchange-rates-for-years-that-lacked-one-2026-12-28-r-174).

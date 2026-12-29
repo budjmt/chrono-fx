@@ -15,8 +15,8 @@
  *
  * Left out, as wrong or in another money: Uruguay 1957–59 (the workbook's "official" 4.16, 7.38 and 10.13 are the free
  * market's rate, the same as its parallel one; trade had 2 to 4 pesos, sources/uruguay-fx.ts), Indonesia 1946–49 (the
- * Dutch guilder of the Indies, not the Republic's rupiah), Germany before the Deutsche Mark (one mark to the dollar; 1945–48 stay empty, because the Allies'
- * ten marks was a rate for soldiers' pay and the black market's figures disagree tenfold, R-014), Mauritius 1946–47 (6.87 rupees,
+ * Dutch guilder of the Indies, not the Republic's rupiah), Germany before the Deutsche Mark (the workbook counts in tens of Reichsmarks;
+ * sources/gap-years-r174.ts has the black market's rate for 1946–48), Mauritius 1946–47 (6.87 rupees,
  * twice the rate its par gives), Liberia 1992–93 (a parallel rate of 4.95 and
  * 4.50, against the IMF's 6.5 and 27–30, R-016).
  */

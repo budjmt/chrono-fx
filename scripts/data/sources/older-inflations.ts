@@ -324,14 +324,9 @@ export const GR_RATES: CuratedRates[] = [
 	{
 		currency: 'X-GRR',
 		source: 'seemhn',
-		values: run(1941, 1, [
-			...Array<number>(4).fill(152.5),
-			null,
-			null,
-			...Array<number>(5).fill(126.25)
-		]),
+		values: run(1941, 1, Array<number>(4).fill(152.5)),
 		tier: 'C',
-		note: 'The Bank of Greece’s official rate. The occupation began in April 1941.'
+		note: 'The Bank of Greece’s official rate. The occupation began in April 1941; the official rate was 126.25 later that year, but gold sold at many times that.'
 	},
 	{
 		// R-174. Table GR7_M, column CL: month-ends, "against the British gold sovereign traded on the Athens
@@ -340,7 +335,8 @@ export const GR_RATES: CuratedRates[] = [
 		source: 'seemhn',
 		values: new Map(
 			[
-				...run(1942, 1, [
+				...run(1941, 5, [
+					...[4930, 7400, 8000, 11220, 12130, 20800, 28650, 21130],
 					...[
 						21500, 21500, 37250, 50500, 59030, 58830, 130500, 196210, 217530, 352870, 273000, 151720
 					],

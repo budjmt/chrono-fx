@@ -2492,7 +2492,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'frus-china-1944': {
 		id: 'frus-china-1944',
-		name: 'Foreign Relations of the United States, 1944–46, China: yuan to the dollar on the open market',
+		name: 'Foreign Relations of the United States, 1943–46: yuan to the dollar on the open markets of Chungking and Shanghai',
 		url: 'https://history.state.gov/historicaldocuments/frus1944v06/d683',
 		license: 'US federal government publication (public domain)',
 		ref: {
@@ -2500,7 +2500,8 @@ export const SOURCES: Record<string, Source> = {
 			author: 'US Department of State',
 			date: '1967',
 			title: 'Foreign Relations of the United States, 1944, vol. VI, China',
-			detail: 'document 683; 1945, vol. VII, document 561; 1946, vol. X, documents 686 and 722',
+			detail:
+				'document 683; 1943, vol. III, document 939; 1944, vol. V, documents 1042 and 1045; 1945, vol. VII, documents 561 and 873; 1946, vol. X, documents 686 and 722',
 			url: 'https://history.state.gov/historicaldocuments/frus1944v06/d683'
 		}
 	},

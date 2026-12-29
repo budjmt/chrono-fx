@@ -4135,7 +4135,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'Dated open-market rates in American telegrams and memoranda, a few in each year. US offices sold dollars at them to pay their way. The yearly figures are drawn between the dates.'
+			'Dated open-market rates in American telegrams and memoranda, a few in each year. In Chungking, US offices sold dollars at them to pay their way. The Nanking government’s yuan is valued by Swiss francs, dollars and gold in Shanghai. The yearly figures are drawn between the dates.'
 	},
 	'sakharet-1957': {
 		group: 'fx',

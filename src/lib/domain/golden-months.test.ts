@@ -55,6 +55,8 @@ describe('golden: months', () => {
 		// 21,500, 353,000 and 2.583 trillion drachmas to a sovereign, 7.32 g of gold at $35 an ounce.
 		const sovereign = (7.322381 / 31.1034768) * 35;
 		for (const [month, drachmas] of [
+			['1941-05', 4930],
+			['1941-12', 21_130],
 			['1942-01', 21_500],
 			['1942-10', 352_870],
 			['1944-10', 2_583_111_000_000]

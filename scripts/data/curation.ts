@@ -10184,19 +10184,6 @@ export const FX_PEGS: Peg[] = [
 		cite: book('lon-yearbook-1942-44', 201, '176.6')
 	},
 	{
-		id: 'X-GRC',
-		to: 'USD',
-		ratio: (155 * 150 + 210 * 500) / 365,
-		years: [1945, 1945],
-		tier: 'D',
-		note: 'The official rate, 150 drachmas to the dollar until the devaluation of 5 June 1945 and 500 after: the mean of the days (derived). In 1946 it was 5,000.',
-		cite: read(
-			'Foreign Relations of the United States, 1945, vol. VIII, document 192, note 3',
-			'https://history.state.gov/historicaldocuments/frus1945v08/d192',
-			'500 drachmas to the dollar and 2,000 to the pound'
-		)
-	},
-	{
 		id: 'X-CLS',
 		to: 'USD',
 		ratio: 100 / 3.215,
