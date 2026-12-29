@@ -14,14 +14,7 @@ import {
 	PRIMORYE_1920
 } from './civil-war-roubles.js';
 import { SYMES_END, SYMES_ISSUE, SYMES_PAR } from './biafra.js';
-import {
-	CHITA_APRIL,
-	CHITA_BARRED,
-	CHITA_LAW,
-	FER_END,
-	FER_EXCHANGE,
-	FER_SOVIET
-} from './far-east-roubles.js';
+import { CHITA_APRIL, CHITA_BARRED, CHITA_LAW, FER_END, FER_EXCHANGE } from './far-east-roubles.js';
 import { BROCK, HARIGAMI } from './crop-units.js';
 import { WORLD_TODAY } from './missing-currencies.js';
 import { MASAKI, PALLAVER_2015, PASQUIER } from './africa-money.js';
@@ -128,14 +121,6 @@ const leeward = (sterling: string): Excerpt[] => [
 	),
 	en(CHALMERS(78, ['The next step was to assimilate the money of account to sterling', sterling]))
 ];
-/** Dominica and the Virgin Islands, joined to the Leeward Islands late (Chalmers wrote in 1893). */
-const LATER_LEEWARDS = en(
-	CHALMERS(60, [
-		'St. Kitts, Antigua, Montserrat, and Nevis were the four original Leeward Islands',
-		'Dominica and the Virgin Islands being added about a century ago'
-	])
-);
-
 /** A passage's language, by its script where that tells: one page may quote Russian and English. */
 export const olderLanguage = (id: string, cite: Citation): string | undefined => {
 	if (cite.article) return undefined;
@@ -221,11 +206,6 @@ export const HISTORIES: History[] = [
 					'Egyptian tetradrachms from Tiberius onwards were composed mainly of copper with silver added.',
 					'Between Nero and Hadrian the standards varied between about 12% and 20% fine.'
 				])
-			),
-			en(
-				book('howgego-2010', 12, [
-					'It initially dropped the tetradrachm to a quarter of the silver of the denarius, and left it with only half as much silver as the denarius even after the recovery in 169/170 to 10% fine.'
-				])
 			)
 		]
 	},
@@ -249,11 +229,6 @@ export const HISTORIES: History[] = [
 				])
 			),
 			en(
-				book('kroll-waggoner-1984', 339, [
-					'points to a sixth century date for the earliest coinage of Aegina as well.'
-				])
-			),
-			en(
 				doc('head-1911-aegina', [
 					'In B.C. 404, after the great defeat of the Athenians, Lysander restored the remnant of the Aeginetan population to their old homes, when they seem to have begun again to strike money. For some unexplained reason, however, the Sea-turtle, the obverse type of all previous coins, was at this time replaced by the Land-tortoise'
 				])
@@ -264,18 +239,14 @@ export const HISTORIES: History[] = [
 		id: 'X-XGK',
 		excerpts: [
 			en(
-				book('kroll-waggoner-1984', 335, [
-					'Kraay has suggested ca. 570-560 as the most probable time for the start of Group I'
-				])
-			),
-			en(
 				doc('head-1911-corinth', [
+					'The Pegasos staters of Corinth',
 					'were the principal medium of exchange along all the coasts of the Corinthian Gulf, and even beyond the seas in Italy and Sicily, where the largest hoards of them have been brought to light.'
 				])
 			),
 			en(
 				doc('head-1911-corinth', [
-					'Thus the Corinthian stater of about 130 grs. would pass as a didrachm side by side with the tetradrachms of Athens, while the Corinthian drachm (1/3 stater) of about 44 grs. was practically equivalent to an Aeginetic hemidrachm.'
+					'In its divisional system the Corinthian coinage possessed a practical advantage over both the Attic and the Aeginetic, which enabled it to pass current in the territories of its great rivals. Thus the Corinthian stater of about 130 grs. would pass as a didrachm side by side with the tetradrachms of Athens, while the Corinthian drachm (1/3 stater) of about 44 grs. was practically equivalent to an Aeginetic hemidrachm.'
 				])
 			),
 			en(
@@ -303,6 +274,12 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
+				book('ajdler-metrology-4', 26, [
+					'One side of the Tyrian shekel depicts the head of Herakles, the most celebrated heir of Greek mythology',
+					'An eagle standing on the prow of a ship is represented on the reverse.'
+				])
+			),
+			en(
 				book(
 					'ajdler-metrology-4',
 					8,
@@ -314,12 +291,6 @@ export const HISTORIES: History[] = [
 					'The need for high quality silver coinage was thus based on a religious rather than an economic reason.'
 				])
 			),
-			en(
-				book('ajdler-metrology-4', 26, [
-					'One side of the Tyrian shekel depicts the head of Herakles, the most celebrated heir of Greek mythology',
-					'An eagle standing on the prow of a ship is represented on the reverse.'
-				])
-			),
 			en(wiki('Tyrian shekel', 'They were replaced by the First Jewish Revolt coinage in 66 AD.'))
 		]
 	},
@@ -327,10 +298,10 @@ export const HISTORIES: History[] = [
 		id: 'X-XAK',
 		excerpts: [
 			en(
-				wiki('Almohad dinar', [
-					'Abd al-Mumin fixed the weight at 2.3 g instead of the 4.72 g then in force according to the Abbasid standard.',
-					"the weight was simply halved. This policy of monetary reform was continued by Abd al-Mumin's successors."
-				])
+				LOCATELLI(
+					42,
+					'The Almoravid dinars, although in use until the end of the twelfth century or shortly after, ceased to be issued between 1147 and 1172, when the Almohads succeeded in conquering the Almoravid territories and introduced their own gold dinars.'
+				)
 			),
 			en(
 				doc(
@@ -339,15 +310,15 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
-				LOCATELLI(
-					33,
-					'The Almohad dinars, also known as masmudini or massamutini in Christian Europe, weighed only 2.30 g and were made of nearly pure gold (99 per cent), although not quite 24 carats.'
-				)
+				wiki('Almohad dinar', [
+					'Abd al-Mumin fixed the weight at 2.3 g instead of the 4.72 g then in force according to the Abbasid standard.',
+					"the weight was simply halved. This policy of monetary reform was continued by Abd al-Mumin's successors."
+				])
 			),
 			en(
 				LOCATELLI(
-					42,
-					'The Almoravid dinars, although in use until the end of the twelfth century or shortly after, ceased to be issued between 1147 and 1172, when the Almohads succeeded in conquering the Almoravid territories and introduced their own gold dinars.'
+					33,
+					'The Almohad dinars, also known as masmudini or massamutini in Christian Europe, weighed only 2.30 g and were made of nearly pure gold (99 per cent), although not quite 24 carats.'
 				)
 			)
 		]
@@ -387,16 +358,16 @@ export const HISTORIES: History[] = [
 		id: 'X-CNZ',
 		excerpts: [
 			en(
-				PENG(
-					474,
-					'One string of Treasure Certificates was equal to 1 ounce of Exchange Certificates, and 2-strings was equal to 1 ounce of silver.'
-				)
-			),
-			en(
 				PENG(477, [
 					'If there were too many notes on the market, they would immediately put out silver to redeem them.',
 					'Southern Song, however, still had copper cash in circulation, whereas Yuan used paper money exclusively.'
 				])
+			),
+			en(
+				PENG(
+					474,
+					'One string of Treasure Certificates was equal to 1 ounce of Exchange Certificates, and 2-strings was equal to 1 ounce of silver.'
+				)
 			),
 			en(
 				wiki(
@@ -430,11 +401,6 @@ export const HISTORIES: History[] = [
 				doc('dewiki-luebische-mark', [
 					'war ab 1502 eine einheitliche Münzregelung für die wendischen (slawischen) Hansestädte Lübeck, Hamburg, Wismar, Lüneburg, Rostock, Stralsund, Anklam',
 					'Im Laufe der Zeit verringerte sich der Wert einer Mark lübisch. Waren 1403 noch fast 42 g Feinsilber in einer Mark vorhanden, verringerte sich dieser Wert bis 1502 bereits um mehr als die Hälfte auf ca. 18 g.'
-				])
-			),
-			en(
-				book('shaw-1895', 383, [
-					'The origin of the common Mint standard of Lübeck and Hamburg was the division of the mark into 16'
 				])
 			),
 			en(
@@ -480,11 +446,6 @@ export const HISTORIES: History[] = [
 			en(
 				wiki('Vijayanagara coinage', [
 					'The standard unit of coin issued by the Karnata Empire was the gold Pagoda or Varaha of 3.4g.'
-				])
-			),
-			en(
-				book('codrington-1924', 93, [
-					'led to the coinage of pagodas by its late feudatories with a consequent variation and diminution of fineness'
 				])
 			)
 		]
@@ -768,8 +729,7 @@ export const HISTORIES: History[] = [
 					'209',
 					'General Denikin’s latest issue of notes was no longer accepted by anybody; the Don roubles also went out of use, except in payment of small accounts'
 				)
-			),
-			en(bechhofer('163', 'six thousand roubles for an English pound note, whereas for a cheque'))
+			)
 		]
 	},
 	{
@@ -795,7 +755,7 @@ export const HISTORIES: History[] = [
 	},
 	{
 		id: 'X-RUF',
-		excerpts: [ru(FER_EXCHANGE), ru(FER_SOVIET), ru(FER_END)]
+		excerpts: [ru(FER_EXCHANGE), ru(FER_END)]
 	},
 	{
 		// R-079 (2026-12-17): the occupation currencies of R-095, from their articles.
@@ -847,17 +807,17 @@ export const HISTORIES: History[] = [
 		id: 'X-CNJ',
 		excerpts: [
 			en(
+				wiki(
+					'History of Chinese currency',
+					'The Bank of Mengjiang issued Mengjiang yuan from 1937 which was pegged to the Japanese military yen and Japanese yen at par.'
+				)
+			),
+			en(
 				wiki('Mengjiang Bank', [
 					'The Chanan Bank turned out to be short-lived, however, and was soon reorganized as the Mengjiang Bank, established on 23 November 1937 and opened on 1 December 1937, on Gulou West Street in Kalgan.',
 					'In addition to banknotes, the Mengjiang Bank minted coins, which had a face partly written in Mongolian script with dating referring to the number of years since the era of Genghis Khan.',
 					'By 1945, the Mengjiang Bank had issued over 4.2 billion yuan in banknotes and coins.'
 				])
-			),
-			en(
-				wiki(
-					'History of Chinese currency',
-					'The Bank of Mengjiang issued Mengjiang yuan from 1937 which was pegged to the Japanese military yen and Japanese yen at par.'
-				)
 			)
 		]
 	},
@@ -917,13 +877,13 @@ export const HISTORIES: History[] = [
 			fr(
 				MERO(
 					179,
-					'Les deux frères frappent respectivement à Arles et Marseille, avec Eligius d’abord, pour un bref moment jusque vers 640, puis seuls, eux et leurs successeurs jusqu’à l’arrêt des frappes d’or vers 675.'
+					'La fabrication au nom des empereurs byzantins se maintient à un titre élevé, autour de 95 % (avec des titres un peu plus bas pour les ateliers de Viviers ou de Valence). On observe un léger décrochage pour Clotaire II (615-629) d’environ 4 % et à nouveau une légère baisse (encore 4 %) pour les émissions de Dagobert (629-639), puis une plongée rapide du titre, doublée d’une augmentation de la dispersion des valeurs.'
 				)
 			),
 			fr(
 				MERO(
 					179,
-					'La fabrication au nom des empereurs byzantins se maintient à un titre élevé, autour de 95 % (avec des titres un peu plus bas pour les ateliers de Viviers ou de Valence). On observe un léger décrochage pour Clotaire II (615-629) d’environ 4 % et à nouveau une légère baisse (encore 4 %) pour les émissions de Dagobert (629-639), puis une plongée rapide du titre, doublée d’une augmentation de la dispersion des valeurs.'
+					'Les deux frères frappent respectivement à Arles et Marseille, avec Eligius d’abord, pour un bref moment jusque vers 640, puis seuls, eux et leurs successeurs jusqu’à l’arrêt des frappes d’or vers 675.'
 				)
 			)
 		]
@@ -947,12 +907,6 @@ export const HISTORIES: History[] = [
 				DEVROEY(
 					197,
 					'L’introduction du denier lourd par Charlemagne durant l’hiver 793/4 marque un véritable tournant dans la standardisation de la monnaie. La masse du denier est relevée de 30% de 1,3 g à 1,7 g'
-				)
-			),
-			fr(
-				DEVROEY(
-					203,
-					'Les nouveaux deniers reprennent la masse (1,7 g), l’aloi (en principe d’argent monnayé pur)'
 				)
 			)
 		]
@@ -1071,12 +1025,6 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
-				HAIDER(50, [
-					'The laboratory results show that all rupee coins have very similar silver content',
-					'(fineness) in the range of 97.9–99.2 percent with an average of 98.8 percent.'
-				])
-			),
-			en(
 				HAIDER(
 					50,
 					'When the fineness of the rupee declined in the eighteenth century, its circulation was localized'
@@ -1120,12 +1068,6 @@ export const HISTORIES: History[] = [
 			),
 			en(
 				PENG(
-					636,
-					'In shunzhi 1 (1644), in imitation of the Ming Dynasty’s arrangements, the Board of Works set up a Treasure Origins Office, and the Board of Revenue a Treasure Spring Office, and they began to mint Shunzhi Circulating Treasure.'
-				)
-			),
-			en(
-				PENG(
 					681,
 					'At the end of xianfeng 6 [1856], there were several silver establishments in Shanghai which issued silver cakes'
 				)
@@ -1136,20 +1078,6 @@ export const HISTORIES: History[] = [
 		// Japanese Wikipedia's "Koban"; the English "Ryō (Japanese coin)" is two sentences.
 		id: 'X-JPR',
 		excerpts: [
-			ja(doc('jawiki-koban', '小判（こばん）とは、江戸時代に流通した金貨の一種である。')),
-			ja(
-				doc(
-					'jawiki-koban',
-					'江戸幕府を開くに先立ち、徳川家康は大判より小型のものとし、墨書を極印に改め一般流通を想定した通貨を発行する構想を持っており、慶長6年（1601年）に徳川家康が後藤家に命じて鋳造させた慶長小判を嚆矢とし、万延元年（1860年）発行の万延小判まで10種が発行された。'
-				)
-			),
-			ja(
-				doc(
-					'jawiki-koban',
-					'後世に金銀産出の衰退、幕府の支出拡大による慢性的な財政難の補填のため、正徳･享保期を除き、時代ごとに主に出目（改鋳利益）の収得を目的とした品位（金含有率）・量目ともに改悪されることが多かった。'
-				)
-			),
-			ja(doc('jawiki-koban', '明治以降新貨条例が施行され、1両は1圓（円）と等価とされ')),
 			en(
 				wiki(
 					'Ryō (Japanese coin)',
@@ -1160,6 +1088,18 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Ryō (Japanese coin)',
 					'The Tokugawa shogunate attempted to create a central currency, based on gold, silver and copper units all exchangeable at fixed rates. Oblong gold coins, called koban, were minted with one koban containing about one ryō of gold, so that koban carried a face value of one ryō. The official rate was set in 1609 at one ryō equal to 50 monme (approx 187 grams) of silver, or 4000 brass coins. However, in reality the relative values between gold, silver and brass currencies fluctuated on an almost daily basis throughout the Edo period.'
+				)
+			),
+			ja(
+				doc(
+					'jawiki-koban',
+					'江戸幕府を開くに先立ち、徳川家康は大判より小型のものとし、墨書を極印に改め一般流通を想定した通貨を発行する構想を持っており、慶長6年（1601年）に徳川家康が後藤家に命じて鋳造させた慶長小判を嚆矢とし、万延元年（1860年）発行の万延小判まで10種が発行された。'
+				)
+			),
+			ja(
+				doc(
+					'jawiki-koban',
+					'後世に金銀産出の衰退、幕府の支出拡大による慢性的な財政難の補填のため、正徳･享保期を除き、時代ごとに主に出目（改鋳利益）の収得を目的とした品位（金含有率）・量目ともに改悪されることが多かった。'
 				)
 			),
 			en(
@@ -1185,9 +1125,6 @@ export const HISTORIES: History[] = [
 					'jawiki-chogin',
 					'額面は天秤による量目の実測値で、商取引において銀何貫、銀何匁と表記される銀目取引の通貨単位であった。'
 				)
-			),
-			ja(
-				doc('jawiki-chogin', '額面は記載されておらず、量目によって貨幣価値が決まる秤量貨幣である')
 			),
 			ja(
 				doc(
@@ -1262,7 +1199,7 @@ export const HISTORIES: History[] = [
 			en(
 				CHALMERS(
 					152,
-					'formerly passed current for 4 s. per peece shold henceforward pass current betweene party and party at 5 s. per peece, provided they are silver'
+					'Yt was herevpon ordered that all peeces of eight wch formerly passed current for 4 s. per peece shold henceforward pass current betweene party and party at 5 s. per peece, provided they are silver'
 				)
 			),
 			en(
@@ -1309,7 +1246,7 @@ export const HISTORIES: History[] = [
 			en(
 				CHALMERS(
 					62,
-					'This step deposed sugar from being the standard, as is shown in the case of Nevis.'
+					'there would appear to have been for some unexplained cause an influx of metallic money, and the Islands proceeded to raise their denominational ratings of current coins. This step deposed sugar from being the standard, as is shown in the case of Nevis.'
 				)
 			),
 			...leeward('Nevis, 18th November 1858')
@@ -1322,7 +1259,6 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-VGC',
 		excerpts: [
-			LATER_LEEWARDS,
 			en(
 				CHALMERS(79, [
 					'There were no troops in the Islands to attract sterling coins, and the commerce of the little community was mainly with St. Thomas and the neighbouring Danish Islands.',
@@ -1340,13 +1276,6 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-DMC',
 		excerpts: [
-			LATER_LEEWARDS,
-			en(
-				CHALMERS(78, [
-					'The next step was to assimilate the money of account to sterling',
-					'Dominica, 13th June 1842'
-				])
-			),
 			en(
 				book('chalmers-1893', 73, [
 					'In the autumn of 1798 Dominica likewise passed a Currency Act',
@@ -1359,6 +1288,12 @@ export const HISTORIES: History[] = [
 					'the silversmith in this Island cuts them for',
 					'The piece cut out is a scolloped round; on one side of each the letter D is stamped within a circle.'
 				])
+			),
+			en(
+				CHALMERS(78, [
+					'The next step was to assimilate the money of account to sterling',
+					'Dominica, 13th June 1842'
+				])
 			)
 		]
 	},
@@ -1366,8 +1301,8 @@ export const HISTORIES: History[] = [
 		id: 'X-VCC',
 		excerpts: [
 			en(
-				CHALMERS(87, [
-					'it is to St. Vincent that the dubious credit attaches of priority in raising the dollar to the ultimate Windward rating of 10'
+				CHALMERS(85, [
+					'A plan was adopted a few years ago of taking out from the centre of each Dollar a circular piece equal to half its weight and stamping both the ring and the central piece'
 				])
 			),
 			en(
@@ -1376,14 +1311,8 @@ export const HISTORIES: History[] = [
 				])
 			),
 			en(
-				CHALMERS(85, [
-					'A plan was adopted a few years ago of taking out from the centre of each Dollar a circular piece equal to half its weight and stamping both the ring and the central piece'
-				])
-			),
-			en(
-				CHALMERS(89, [
-					'The gold coins in circulation are exclusively Spanish and Portuguese',
-					'formerly this coin was the most common throughout the islands'
+				CHALMERS(87, [
+					'St. Vincent was not the first to establish a Windward, as opposed to a Leeward, currency, yet it is to St. Vincent that the dubious credit attaches of priority in raising the dollar to the ultimate Windward rating of 10'
 				])
 			),
 			en(
@@ -1421,7 +1350,7 @@ export const HISTORIES: History[] = [
 			),
 			en(
 				CHALMERS(91, [
-					'passed an Order in Council on 1st April 1841, which abolished the French denominations of account (livres, sous, and deniers), and ordered that the currency of the United Kingdom, known under the denominations of pounds, shillings, and pence sterling, should be the sole and exclusive currency and money of account to be recognised as legal within the Island of St. Lucia.'
+					"the Imperial Government disallowed the Governor's Proclamation, and passed an Order in Council on 1st April 1841, which abolished the French denominations of account (livres, sous, and deniers), and ordered that the currency of the United Kingdom, known under the denominations of pounds, shillings, and pence sterling, should be the sole and exclusive currency and money of account to be recognised as legal within the Island of St. Lucia."
 				])
 			)
 		]
@@ -1498,10 +1427,10 @@ export const HISTORIES: History[] = [
 				])
 			),
 			en(
-				CHALMERS(
-					90,
-					'This measure (which Grenada had been anxious to adopt since 1825, and St. Vincent since 1834) was readily carried out by the passing of a local Act on 16th December 1839 by St. Vincent, and on 24th August 1840 by Grenada.'
-				)
+				CHALMERS(90, [
+					'The next step was to',
+					'adopt sterling denominations of account. This measure (which Grenada had been anxious to adopt since 1825, and St. Vincent since 1834) was readily carried out by the passing of a local Act on 16th December 1839 by St. Vincent, and on 24th August 1840 by Grenada.'
+				])
 			)
 		]
 	},
@@ -1533,13 +1462,6 @@ export const HISTORIES: History[] = [
 					'schnakenbourg-1995',
 					22,
 					"A partir du sommet de Mars 1897, il faut plus de sept ans, jusqu'en Décembre 1904, pour que la prime des traites redescende à 3%."
-				)
-			),
-			fr(
-				book(
-					'schnakenbourg-1991',
-					71,
-					'il faudra tout de même attendre le début de 1910 pour que celui-ci retrouve son niveau antérieur de 2 %'
 				)
 			),
 			fr(
@@ -1699,18 +1621,6 @@ export const HISTORIES: History[] = [
 		excerpts: [
 			ca(
 				doc(
-					'cawiki-diner',
-					"L'arribada del diner a la regió geogràfica que posteriorment serà Catalunya, es va produir durant el període carolingi, en què Carlemany, Lluís el Piadós i Carles el Calb van encunyar diners i òbols a Barcelona, Girona, Empúries i Roses, essent aquestes les primeres emissions cristianes de la península Ibèrica des de la conquesta musulmana"
-				)
-			),
-			en(
-				doc(
-					'enwiki-county-of-barcelona',
-					'in 801, the city of Barcelona was conquered by King Louis the Pious of Aquitaine, and was incorporated into the Frankish kingdom.'
-				)
-			),
-			ca(
-				doc(
 					'cawiki-lliura-barcelonina',
 					'La lliura barcelonina era una unitat monetària encunyada a Barcelona i utilitzada a l’edat mitjana i l’edat moderna a Catalunya.'
 				)
@@ -1723,6 +1633,12 @@ export const HISTORIES: History[] = [
 					'Va ser la moneda oficial de la República Catalana l’any 1641 però ja s’hi usava a l’edat mitjana. A la baixa edat mitjana va arribar a ser una de les monedes més fortes a la Mediterrània i a Europa, malgrat que a partir de finals del segle xiv va anar reculant fora del país en front d’altres monedes. Tot i així, va continuar funcionant com a moneda de compte.'
 				)
 			},
+			ca(
+				doc(
+					'cawiki-diner',
+					"L'arribada del diner a la regió geogràfica que posteriorment serà Catalunya, es va produir durant el període carolingi, en què Carlemany, Lluís el Piadós i Carles el Calb van encunyar diners i òbols a Barcelona, Girona, Empúries i Roses, essent aquestes les primeres emissions cristianes de la península Ibèrica des de la conquesta musulmana"
+				)
+			),
 			en(
 				doc(
 					'enwiki-croat-coin',
@@ -1760,12 +1676,6 @@ export const HISTORIES: History[] = [
 		id: 'X-ESV',
 		excerpts: [
 			ca(
-				doc(
-					'cawiki-lliura-barcelonina',
-					'Els tres sistemes comptaven amb lliures que tenien com a divisors 20 sous o també 240 diners.'
-				)
-			),
-			ca(
 				doc('cawiki-lliura-valenciana', [
 					"La lliura valenciana era una unitat monetària referencial pertanyent a un sistema monetari valencià basat en monedes efectives encunyades des del segle xiii al xviii al País Valencià. La lliura valenciana s'encunyava a la ciutat de València i equivalia a 240 diners (diners valencians), és a dir, a vint sous (sous valencians).",
 					"El sistema monetari valencià, igual que el mallorquí, derivava del sistema barceloní, que a la vegada tenia el seu origen en el carolingi i es fonamentava en el pes de l'argent, de manera que una lliura corresponia a 327 grams de plata."
@@ -1783,12 +1693,6 @@ export const HISTORIES: History[] = [
 		id: 'X-ESY',
 		excerpts: [
 			ca(
-				doc(
-					'cawiki-lliura-barcelonina',
-					'Els tres sistemes comptaven amb lliures que tenien com a divisors 20 sous o també 240 diners.'
-				)
-			),
-			ca(
 				doc('cawiki-lliura-mallorquina', [
 					"La lliura mallorquina era una unitat monetària referencial de compte que mai tingué expressió monetària. Derivava del sistema barceloní que a la vegada era un sistema monetari de tradició carolíngia i es fonamentava en el pes de l'argent, de manera que una lliura corresponia a 327 g d'argent. Els seus divisors eren 20 sous o també 240 diners.",
 					"Aquestes equivalències foren constants al llarg de l'edat mitjana i moderna, per la qual cosa anà divergint progressivament de la moneda circulant que, a causa de les distintes polítiques monetàries, varià la llei i el pes al llarg de la història."
@@ -1805,12 +1709,6 @@ export const HISTORIES: History[] = [
 			},
 			ca(
 				doc(
-					'cawiki-seca-de-mallorca',
-					"Però les emissions regulars no començaren fins a l'any 1300 en que el rei Jaume II de Mallorca creà el sistema monetari mallorquí, de tradició carolíngia, basat en la lliura mallorquina com a unitat de compte, que es dividia en 20 sous i el sou en 12 diners (o bé 240 diners per lliura)."
-				)
-			),
-			ca(
-				doc(
 					'cawiki-sistema-monetari-mallorqui',
 					"El sistema monetari mallorquí és l'organització monetària de que es va dotar el Regne de Mallorca a partir de l'any 1300, en que fou creat per Jaume II de Mallorca fins que fou definitivament abolit el 1858, tot i que des de finals del regnat de Felip V s'havien deixat de batre els seus valors a conseqüència de la Guerra de Successió, tot i dos breus períodes de batiments excepcionals en temps de Ferran VII."
 				)
@@ -1820,28 +1718,6 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-ROW',
 		excerpts: [
-			ro(
-				doc(
-					'rowiki-leu',
-					'Chiar și după ieșirea din uz a talerilor, numele de „leu” a fost păstrat ca termen generic pentru monede.'
-				)
-			),
-			ro(
-				book('cojocarescu-1971', 255, [
-					'Nu se poate spune cu precizie cînd anume leul devine monedă de calcul.'
-				])
-			),
-			ro(
-				book('cojocarescu-1971', 256, [
-					'În această funcție în prima jumătate a secolului al XVIII-lea credem că a fost folosit talerul',
-					'În acest caz, leul este folosit ca monedă de calcul.'
-				])
-			),
-			ro(
-				book('cojocarescu-1971', 257, [
-					'În a doua jumătate a secolului al XVIII-lea, cercetarea documentelor dovedește că leul ca monedă de calcul intră într-o nouă etapă'
-				])
-			),
 			ro(
 				book('arcus-jantovan-2020', 72, [
 					'În Principate leul apare în ultimul sfert al secolului al XVI-lea.'
@@ -1856,6 +1732,12 @@ export const HISTORIES: History[] = [
 				book('arcus-jantovan-2020', 75, [
 					'Astfel, unui leu îi era atribuită valoarea de 40 de parale, ca și piastrului'
 				])
+			),
+			ro(
+				doc(
+					'rowiki-leu',
+					'Chiar și după ieșirea din uz a talerilor, numele de „leu” a fost păstrat ca termen generic pentru monede.'
+				)
 			),
 			ro(
 				doc(
@@ -1938,6 +1820,12 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
+				MUNRO(
+					16,
+					'in 1300, the Flemish silver penny groot, then 11 deniers 12 grains argent-le-roy (95.667 per cent commercially fine), contained 3.794 grams pure silver'
+				)
+			),
+			en(
 				GUILDER(
 					'The most notable version of the latter, the Flemish grote, subsequently depreciated faster than its counterparts in France, from its initial fine silver content of 4.044 g, to around 2.5 g by 1350, and to just 0.815 g before the reforms of 1434.'
 				)
@@ -1945,12 +1833,6 @@ export const HISTORIES: History[] = [
 			en(
 				GUILDER(
 					'And finally, the pound Flemish (pond Vlaams), equal to 240 Flemish grote or 6 gulden'
-				)
-			),
-			en(
-				MUNRO(
-					16,
-					'in 1300, the Flemish silver penny groot, then 11 deniers 12 grains argent-le-roy (95.667 per cent commercially fine), contained 3.794 grams pure silver'
 				)
 			)
 		]
@@ -1966,17 +1848,17 @@ export const HISTORIES: History[] = [
 					'enfin le gros et le demi-gros copiés sur le gros tournois de France.'
 				])
 			),
-			en(
-				GUILDER([
-					'Philip the Good devised a monetary system in 1434 relating the new Dutch currency to that of its neighbors',
-					'The stuiver of 1.63 g fine silver, equal to 2 Flemish grote or 3 Brabant grote'
-				])
-			),
 			nl(
 				doc(
 					'nlwiki-groot',
 					'In de 14e eeuw begon men de munt ook in Vlaanderen te slaan. De munt verspreidde zich snel en werd in Noordwest-Europa een van de standaardmunten. Een munt ter waarde van twee groten duikt er op onder Filips de Stoute (1384-1404), de dubbelgroot of specifiek voor Vlaanderen de botdrager. In de 15e eeuw wordt in de Nederlanden een munthervorming doorgevoerd. De waarde van de dubbelgroot wordt vastgesteld op een twintigste deel van een Rijnlandgulden. In 1496 wordt de laatste enkelgroot geslagen. Rond deze periode komt ook een nieuwe benaming in omloop voor de dubbelgroot, de (Brabantse) stuiver.'
 				)
+			),
+			en(
+				GUILDER([
+					'Philip the Good devised a monetary system in 1434 relating the new Dutch currency to that of its neighbors',
+					'The stuiver of 1.63 g fine silver, equal to 2 Flemish grote or 3 Brabant grote'
+				])
 			)
 		]
 	},
@@ -2121,6 +2003,12 @@ export const HISTORIES: History[] = [
 			en(
 				doc(
 					'enwiki-indo-sasanian-coinage',
+					'Indo-Sasanian coinage was major type of coinage of the post-Gupta Empire period, in the areas of Gujarat and Rajasthan in western India and in the Gangetic region, from the 6th century to the 12th century CE.'
+				)
+			),
+			en(
+				doc(
+					'enwiki-indo-sasanian-coinage',
 					'Around the beginning of the 9th century, coin designs derived from the Sasanians were adopted in the Gangetic region: the Vigrahapala drammas of a certain ruler named Vigrahapala, and later the Adivaraha drammas of the Gurjara-Pratihara ruler Bhoja I (c. 836–886 CE).'
 				)
 			),
@@ -2132,20 +2020,8 @@ export const HISTORIES: History[] = [
 			),
 			en(
 				doc(
-					'enwiki-indo-sasanian-coinage',
-					'Indo-Sasanian coinage was major type of coinage of the post-Gupta Empire period, in the areas of Gujarat and Rajasthan in western India and in the Gangetic region, from the 6th century to the 12th century CE.'
-				)
-			),
-			en(
-				doc(
 					'enwiki-gurjara-pratihara',
 					'The power of the Pratihara dynasty was weakened by dynastic strife, and further diminished as a result of a great raid led by the Rashtrakuta ruler Indra III who, in about 916, sacked Kannauj. Under a succession of rather obscure rulers, the dynasty never regained its former influence. Their feudatories became increasingly powerful, throwing off their allegiance until, by the end of the tenth century, the dynasty controlled little more than the Gangetic Doab.'
-				)
-			),
-			en(
-				doc(
-					'enwiki-gurjara-pratihara',
-					'Much reduced territory of the Gurjara-Pratihara in 1000, and neighbouring South Asian polities, on the eve of the Ghaznavid invasions of the subcontinent.'
 				)
 			)
 		]
@@ -2160,9 +2036,9 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
-				wiki(
-					'History of Chinese currency',
-					'The Mongol-founded Yuan dynasty (Chinese: 元, 1271–1368) also attempted to use paper currency.'
+				PENG(
+					490,
+					'Marco Polo also noted the use of cowry in southwest China: "They use white porcelain, namely the shells one finds in the sea, such as are hung around a dog’s neck. Eighty of them are worth a silver saggio, that is to say, two Venetian grossi'
 				)
 			),
 			en(
@@ -2177,20 +2053,7 @@ export const HISTORIES: History[] = [
 					'The distinctive position in Chinese monetary history of Yunnan’s coinage does not merely rest in its use of haiba sea-cowry, but also in the circumstances of cowry’s abolition. This probably happened after Sun Kewang entered Yunnan.'
 				)
 			),
-			en(PENG(556, 'he prohibited use of the bazi cowry by the people')),
-			en(PENG(849, '1649 Sun Kewang mints Prosperous Dynasty')),
-			en(
-				PENG(
-					490,
-					'Marco Polo also noted the use of cowry in southwest China: "They use white porcelain, namely the shells one finds in the sea, such as are hung around a dog’s neck. Eighty of them are worth a silver saggio, that is to say, two Venetian grossi'
-				)
-			),
-			en(
-				PENG_EARLY(
-					11,
-					'It is possible that the use of cowry in Yunnan during Yuan and Ming times has no direct connection with its use in ancient China.'
-				)
-			)
+			en(PENG(556, 'he prohibited use of the bazi cowry by the people'))
 		]
 	},
 	{
@@ -2198,15 +2061,15 @@ export const HISTORIES: History[] = [
 		excerpts: [
 			en(
 				CHALMERS(
-					213,
-					'It was further stated in 1870 that at that date cowries were very little used, except in the eastern districts, and no further imports of cowries were being made.'
+					217,
+					'Cowries are in general use as currency at 6d. per "head" of 2,000 cowries. Within the colony they are used in procuring articles of less value than the silver unit (3d.); in the interior they still form the recognised currency, though silver is preferred.'
 				)
 			),
 			en(CHALMERS(213, 'In 1859 Governor Bird stated that 16,000 cowries were worth a sovereign.')),
 			en(
 				CHALMERS(
-					217,
-					'Cowries are in general use as currency at 6d. per "head" of 2,000 cowries. Within the colony they are used in procuring articles of less value than the silver unit (3d.); in the interior they still form the recognised currency, though silver is preferred.'
+					213,
+					'It was further stated in 1870 that at that date cowries were very little used, except in the eastern districts, and no further imports of cowries were being made.'
 				)
 			)
 		]
@@ -2214,6 +2077,12 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-EGA',
 		excerpts: [
+			en(
+				FRAGNER(
+					797,
+					'The original coin weighed about 3.45 gm and corresponded in standard and fineness to the Venetian ducat (zecchino) or Florentine fiorino. The Italian coins had gained favor because of their constant weight and fineness, and so equivalent issues came to be struck in the Islamic world. The Egyptian ašrafī was clearly distinguishable from the usual gold coin, the dinar, and was disseminated to the Islamic east along with the ducat'
+				)
+			),
 			en(
 				BACHARACH(
 					88,
@@ -2231,18 +2100,18 @@ export const HISTORIES: History[] = [
 					89,
 					'During the long reign of Qayitbay (872-901/1468-96) the weights of the ashrafi were all below 3.40 g, and the percentage of gold dropped to below 95 per cent; it was debased.'
 				)
-			),
-			en(
-				FRAGNER(
-					797,
-					'The original coin weighed about 3.45 gm and corresponded in standard and fineness to the Venetian ducat (zecchino) or Florentine fiorino. The Italian coins had gained favor because of their constant weight and fineness, and so equivalent issues came to be struck in the Islamic world. The Egyptian ašrafī was clearly distinguishable from the usual gold coin, the dinar, and was disseminated to the Islamic east along with the ducat'
-				)
 			)
 		]
 	},
 	{
 		id: 'X-MXC',
 		excerpts: [
+			en(
+				doc(
+					'enwiki-history-of-chocolate',
+					'Cocoa beans were also used as a currency by at least 400 BC.'
+				)
+			),
 			en(
 				SEEGER(
 					170,
@@ -2261,12 +2130,6 @@ export const HISTORIES: History[] = [
 					'Cacao continued to use as money to the end of the colonial period',
 					'even, according to Riva Palacio, until the first years of the nineteenth century.'
 				])
-			),
-			en(
-				doc(
-					'enwiki-history-of-chocolate',
-					'Cocoa beans were also used as a currency by at least 400 BC.'
-				)
 			)
 		]
 	},
@@ -2286,17 +2149,17 @@ export const HISTORIES: History[] = [
 		id: 'X-XLY',
 		excerpts: [
 			en(
+				wiki(
+					'Electrum',
+					'The earliest known electrum coins, Lydian coins and East Greek coins found under the Temple of Artemis at Ephesus, are currently dated to the first half of the 7th century BC (c.650 BC).'
+				)
+			),
+			en(
 				ACHAEMENID([
 					'Cyrus the Great introduced coins to the Persian Empire after 546 BCE, following his conquest of Lydia and the defeat of its king Croesus, whose father Alyattes had put in place the first coinage in history. With his conquest of Lydia, Cyrus acquired a region in which coinage was invented, developed through advanced metallurgy, and had already been in circulation for about 50 years, making the Lydian Kingdom one of the leading trade powers of the time.',
 					'It seems that Cyrus initially adopted the Lydian coinage as such, and continued to strike Lydia\'s lion-and-bull Croeseid coinage. The stater coins had a weight of 10.7 grams, a standard initially created by Croesus, which was then adopted by the Persians and became commonly known as the "Persic standard".',
 					'Under Darius I, the minting of Croeseids in Sardis was progressively replaced by the minting of Darics and Sigloi.'
 				])
-			),
-			en(
-				wiki(
-					'Electrum',
-					'The earliest known electrum coins, Lydian coins and East Greek coins found under the Temple of Artemis at Ephesus, are currently dated to the first half of the 7th century BC (c.650 BC).'
-				)
 			)
 		]
 	},
@@ -2384,8 +2247,8 @@ export const HISTORIES: History[] = [
 		excerpts: [
 			en(
 				wiki(
-					'Old Kingdom of Egypt',
-					'In ancient Egyptian history, the Old Kingdom is the period spanning c. 2700 – c. 2200 BC.'
+					'Ancient Egypt',
+					'Although the ancient Egyptians did not use coinage until the Late period, they did use a type of money-barter system, with standard sacks of grain and the deben, a weight of roughly 91 g (3 oz) of copper or silver, forming a common denominator.'
 				)
 			),
 			en(
@@ -2396,12 +2259,6 @@ export const HISTORIES: History[] = [
 			en(
 				DEBEN(
 					"From the New Kingdom one deben was equal to about 90 g (3.2 oz; 2.9 ozt) to 95 grams (3.4 oz; 3.1 ozt). It was divided into ten kidet (alt. kit, kite or qedet) of c. 9.0 grams (0.32 oz; 0.29 ozt) to 9.5 grams (0.34 oz; 0.31 ozt), or into what is referred to by Egyptologists as 'pieces', one twelfth of a deben weighing 7.6 g (0.27 oz; 0.24 ozt). It was frequently used to denote value of goods, by comparing their worth to a weight of metal, generally silver or copper. The value of the metal artefacts was expressed by deben, and the weight equalled the value."
-				)
-			),
-			en(
-				wiki(
-					'Ancient Egypt',
-					'Although the ancient Egyptians did not use coinage until the Late period, they did use a type of money-barter system, with standard sacks of grain and the deben, a weight of roughly 91 g (3 oz) of copper or silver, forming a common denominator.'
 				)
 			),
 			en(
@@ -2420,12 +2277,6 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-EGG',
 		excerpts: [
-			en(
-				wiki(
-					'Old Kingdom of Egypt',
-					'In ancient Egyptian history, the Old Kingdom is the period spanning c. 2700 – c. 2200 BC.'
-				)
-			),
 			en(
 				DEBEN(
 					'Stone weights from the Old Kingdom have been found, weighing about 13.6 g (0.48 oz; 0.44 ozt), giving presumed value of the gold deben, e.g. the weighing stone of king Userkaf. The same unit was used for the jasper weighing stone of the First Intermediate Period king Nebkaure Khety. From the Middle Kingdom date deben weight units used for particular metals, referred to as copper deben and gold deben, the former being about twice as heavy (27 g (0.95 oz; 0.87 ozt)) as the latter.'
@@ -2488,16 +2339,16 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
-				doc(
-					'enwiki-seleucid-coinage',
-					'After Antiochus III was defeated in a war against Rome and a large war indemnity had to be paid, silver coinage became scarcer and lighter. There were few new silver coins struck for two decades after the defeat. Bronze mostly replaced silver in mints between 173 BC and 171 BC.'
-				)
-			),
-			en(
 				doc('enwiki-seleucid-coinage', [
 					'Anchor was the symbol of Seleucid dynasty starting from the reign of Seleucus I Nicator in 305 BC, and it was used by his successors.',
 					"Origins of the anchor as a symbol is obscure, but there are several theories about the origin. For instance, it may commemorate Seleucus' career under Ptolemaic rule between 315 BC and 312 BC."
 				])
+			),
+			en(
+				doc(
+					'enwiki-seleucid-coinage',
+					'After Antiochus III was defeated in a war against Rome and a large war indemnity had to be paid, silver coinage became scarcer and lighter. There were few new silver coins struck for two decades after the defeat. Bronze mostly replaced silver in mints between 173 BC and 171 BC.'
+				)
 			)
 		]
 	},
@@ -2523,6 +2374,12 @@ export const HISTORIES: History[] = [
 		id: 'X-XRI',
 		excerpts: [
 			en(
+				wiki('Koku', [
+					'The amount of rice production measured in koku was the metric by which the magnitude of a feudal domain (han) was evaluated.',
+					'As a rule of thumb, one koku was considered a sufficient quantity of rice to feed one person for one year.'
+				])
+			),
+			en(
 				read(
 					'A history of money in Japan (course reader, University of Delaware)',
 					'https://www1.udel.edu/History-old/figal/Hist138/Text/er/rjh4.pdf',
@@ -2534,12 +2391,6 @@ export const HISTORIES: History[] = [
 					'Goryeo coinage',
 					'Following the prohibition, rice and cloth were the medium of exchange.'
 				)
-			),
-			en(
-				wiki('Koku', [
-					'The amount of rice production measured in koku was the metric by which the magnitude of a feudal domain (han) was evaluated.',
-					'As a rule of thumb, one koku was considered a sufficient quantity of rice to feed one person for one year.'
-				])
 			)
 		]
 	},
@@ -2554,13 +2405,6 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
-				HANSEN_WANG(
-					155,
-					'a complex financial system that recognised grain, coins and textiles as money'
-				)
-			),
-			en(HANSEN_WANG(156, '56 cm wide and 12 m long')),
-			en(
 				book('peng-1994', 209, [
 					'The people "watered grain to make profit, and made thin silk for use in the market.',
 					'Watering grain and thinning out silk greatly reduced this use value, and so the rationale for their use as money no longer existed.'
@@ -2571,7 +2415,14 @@ export const HISTORIES: History[] = [
 					'bronze cash were most commonly employed in the political centers.',
 					'Remote frontier regions did not use coins at all.'
 				])
-			)
+			),
+			en(
+				HANSEN_WANG(
+					155,
+					'a complex financial system that recognised grain, coins and textiles as money'
+				)
+			),
+			en(HANSEN_WANG(156, '56 cm wide and 12 m long'))
 		]
 	},
 	{
@@ -2617,10 +2468,10 @@ export const HISTORIES: History[] = [
 				)
 			),
 			fr(doc('mage-1868', 'La guinée, dans le haut Sénégal, est une véritable monnaie')),
-			en(MASAKI(77, 'In 1907, the use of commodity currency for tax payments was prohibited')),
 			fr(
 				doc('mage-1868', ['on m’en demanda la valeur de 40 pièces de guinée (plus de 900 francs)'])
-			)
+			),
+			en(MASAKI(77, 'In 1907, the use of commodity currency for tax payments was prohibited'))
 		]
 	},
 	{
@@ -2680,12 +2531,6 @@ export const HISTORIES: History[] = [
 			en(
 				doc(
 					'joyce-1913-2-cattle',
-					'in all ordinary statements of value in these standards, a sed may be taken as a cow, and a cumal as three seds.'
-				)
-			),
-			en(
-				doc(
-					'joyce-1913-2-cattle',
 					'For general convenience it was laid down that where the payment for anything was half a cumal or less, it might be legally made in one kind of goods — cows, or horses, or silver : from half a cumal to a cumal, it should be in two kinds : above a cumal, in three.'
 				)
 			),
@@ -2716,7 +2561,7 @@ export const HISTORIES: History[] = [
 			en(
 				doc(
 					'perrin-solon',
-					'For although the prices which Solon fixes in his sixteenth table are for choice victims, and naturally many times as great as those for ordinary ones, still, even these are low in comparison with present prices.'
+					'the man who brought in a wolf, was given five drachmas, and for a wolf’s whelp, one; the former sum, according to Demetrius the Phalerian, was the price of an ox, the latter that of a sheep. For although the prices which Solon fixes in his sixteenth table are for choice victims, and naturally many times as great as those for ordinary ones, still, even these are low in comparison with present prices.'
 				)
 			)
 		]
@@ -2731,22 +2576,16 @@ export const HISTORIES: History[] = [
 				])
 			),
 			en(
-				doc('hobson-jobson-1903', [
-					'The cowry table given by Mr. Lindsay at Silhet, circa 1778, exactly agrees with that given by Milburn as in Calcutta use in the beginning of last century, and up to 1854 or thereabouts it continued to be the same',
-					'This gives about 5120 cowries to the Rupee.'
-				])
-			),
-			en(
-				doc(
-					'bowrey-1905',
-					'No other published record, at present known to me, covers the period 1669 — 1679, and this MS. therefore fills a gap in the early history of the doings of the English in Bengal, Madras and the Malay Archipelago.'
-				)
-			),
-			en(
 				doc('bowrey-1905', [
 					'Cowries',
 					'(all the moneys knowne to the ignorant Ourias) are Small Shells, brought from the Islands of Malldiva',
 					'A great quantitie passe for one Rupee, not lesse then 3200, as shall be shewed more largely in the moneys of this Kingdome.'
+				])
+			),
+			en(
+				doc('hobson-jobson-1903', [
+					'The cowry table given by Mr. Lindsay at Silhet, circa 1778, exactly agrees with that given by Milburn as in Calcutta use in the beginning of last century, and up to 1854 or thereabouts it continued to be the same',
+					'This gives about 5120 cowries to the Rupee.'
 				])
 			)
 		]
@@ -2841,20 +2680,13 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Shekel',
-					'As with many ancient units, the shekel had a variety of values depending on the era, government and region; weights between 7 and 17 grams and values of 11, 14, and 17 grams are common.'
+					'Use of the word was first attested in c. 2150 BC under the reign of Naram-Sin of Akkad, and later in c. 1700 BC in the Code of Hammurabi.'
 				)
 			),
 			en(
 				wiki(
 					'Shekel',
-					'Use of the word was first attested in c. 2150 BC under the reign of Naram-Sin of Akkad, and later in c. 1700 BC in the Code of Hammurabi.'
-				)
-			),
-			en(
-				book(
-					'ross-2023',
-					406,
-					'favoured its role as a dominant measure of value (together with grain) from about 2600 BCE until coinage'
+					'As with many ancient units, the shekel had a variety of values depending on the era, government and region; weights between 7 and 17 grams and values of 11, 14, and 17 grams are common.'
 				)
 			)
 		]
@@ -2882,13 +2714,13 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Gold dinar',
-					'This type was used without appreciable change for the whole of the Umayyad period, the coins being struck to a new and carefully controlled standard of 4.25 grams. This weight was reputed to be based on the average of the Byzantine solidi circulating at the time, was called a Mithqal'
+					'In the year 692 CE, the shahada or profession of faith was added onto the obverse and in 694 CE it was added to the reverse. In the year 696–697 CE, images were almost completely removed from coins and were replaced by coins exclusively decorated with inscriptions.'
 				)
 			),
 			en(
 				wiki(
 					'Gold dinar',
-					'In the year 692 CE, the shahada or profession of faith was added onto the obverse and in 694 CE it was added to the reverse. In the year 696–697 CE, images were almost completely removed from coins and were replaced by coins exclusively decorated with inscriptions.'
+					'This type was used without appreciable change for the whole of the Umayyad period, the coins being struck to a new and carefully controlled standard of 4.25 grams. This weight was reputed to be based on the average of the Byzantine solidi circulating at the time, was called a Mithqal'
 				)
 			)
 		]
@@ -2942,15 +2774,14 @@ export const HISTORIES: History[] = [
 		id: 'X-GBP-AU',
 		excerpts: [
 			en(
-				wiki(
-					'Australian pound',
-					'The Deakin government\'s Coinage Act 1909 distinguished between "British coin" and "Australian coin", giving both status as legal tender of equal value.'
-				)
+				wiki('Australian pound', [
+					'In 1855, gold full and half sovereigns (worth, respectively, £1 and 10/– sterling) were first minted by the Sydney Mint. These coins were the only non-Imperial denominations issued by any of the Australian mints until after Federation'
+				])
 			),
 			en(
 				wiki(
 					'Australian pound',
-					'The first coins were issued in 1910, produced by the Royal Mint in London.'
+					'The Deakin government\'s Coinage Act 1909 distinguished between "British coin" and "Australian coin", giving both status as legal tender of equal value.'
 				)
 			),
 			en(
@@ -3025,6 +2856,12 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Thai baht',
+					'The baht was originally known to foreigners by the term tical, which was used in English language text on banknotes until the series 2 1925.'
+				)
+			),
+			en(
+				wiki(
+					'Thai baht',
 					'Its currency value was originally expressed as that of silver of corresponding weight (now defined as 15 grams), and was in use probably as early as the Sukhothai period in the form of bullet coins known in Thai as photduang.'
 				)
 			),
@@ -3032,12 +2869,6 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Thai baht',
 					'Until 27 November 1902, the baht was fixed on a purely silver basis, with 15 grams of silver to the baht. This caused the value of the currency to vary relative to currencies on a gold standard. From 1856 to 1864, the values of certain foreign silver coins were fixed by law, with 5 baht = 3 Spanish dollar = 7 Indian rupees. Before 1880 the exchange rate was fixed at 8 baht per £, falling to 10 to the £ during the 1880s.'
-				)
-			),
-			en(
-				wiki(
-					'Thai baht',
-					'The baht was originally known to foreigners by the term tical, which was used in English language text on banknotes until the series 2 1925.'
 				)
 			)
 		]
@@ -3052,9 +2883,10 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
-				wiki(
-					'Ancient drachma',
-					'The tetradrachm ("four drachmae") coin was perhaps the most widely used coin in the Greek world prior to the time of Alexander the Great (along with the Corinthian stater). Athenian coinage was especially attractive due to the purity of the silver used to create each coin.'
+				book(
+					'kroll-1993-agora26',
+					5,
+					'Scholarship now connects this coinage with the Peisistratid tyranny, placing it between Peisistratos’ return to power in 546 and the adoption of the static Athena head/Owl types, probably in the teens of the 6th century under Hippias.'
 				)
 			),
 			en(
@@ -3063,12 +2895,10 @@ export const HISTORIES: History[] = [
 					"The valuable silver used in Athenian coins was gathered from Athens's Laurium Mines in Attica, which were subject to large-scale use and exploitation beginning in the 6th century BCE."
 				)
 			),
-			en(wiki('Tetradrachm', 'In Athens tetradrachm appeared by c. 515 BC.')),
 			en(
-				book(
-					'kroll-1993-agora26',
-					5,
-					'Scholarship now connects this coinage with the Peisistratid tyranny, placing it between Peisistratos’ return to power in 546 and the adoption of the static Athena head/Owl types, probably in the teens of the 6th century under Hippias.'
+				wiki(
+					'Ancient drachma',
+					'The tetradrachm ("four drachmae") coin was perhaps the most widely used coin in the Greek world prior to the time of Alexander the Great (along with the Corinthian stater). Athenian coinage was especially attractive due to the purity of the silver used to create each coin.'
 				)
 			),
 			en(
@@ -3076,19 +2906,6 @@ export const HISTORIES: History[] = [
 					'It is, in fact, the fundamental modification of the bronze coinage after the Battle of Philippi in 42/1 B.C. that enables us to place the formal end of the New Style silver in that year.',
 					'the decision was taken to abandon the drachm for the denarius'
 				])
-			),
-			en(
-				book('kroll-waggoner-1984', 332, [
-					'Counting back from the Group II owls in the last quarter of the century, the start of the',
-					'would fall around the middle of the century or shortly thereafter.'
-				])
-			),
-			en(
-				book(
-					'kroll-waggoner-1984',
-					329,
-					'a date of ca. 515 or even 510 or 506 for the institution of the owl types is preferable on iconographic and historical grounds'
-				)
 			)
 		]
 	},
@@ -3144,7 +2961,7 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Yugoslav dinar in Serbia and Montenegro',
-					'Coinage became redundant. The 1993 dinar had the largest denomination out of all incarnations of Yugoslav currency: the banknote featuring Jovan Jovanović Zmaj had a face value of 500 billion (5×1011) dinara (pictured). Wages became worthless; if paid in cash, workers had to rush out and spend their wages before they lost their value overnight. Many businesses started to pay wages in goods instead, and a simple barter system developed.'
+					'Coinage became redundant. The 1993 dinar had the largest denomination out of all incarnations of Yugoslav currency: the banknote featuring Jovan Jovanović Zmaj had a face value of 500 billion (5×10¹¹) dinara (pictured). Wages became worthless; if paid in cash, workers had to rush out and spend their wages before they lost their value overnight. Many businesses started to pay wages in goods instead, and a simple barter system developed.'
 				)
 			)
 		]
@@ -3185,12 +3002,6 @@ export const HISTORIES: History[] = [
 				doc(
 					'enwiki-aksumite-currency',
 					'The quality of the Aksumite coins were also closely controlled, usually of high purity. For example, the lowest purity of gold recorded thus far for Aphilas is 90 percent.'
-				)
-			),
-			en(
-				doc(
-					'enwiki-aksumite-currency',
-					'This may have reflected a desire to conform to the Diocletian monetary reform of 301, when the aureus was decreased from 1⁄60 of a Roman pound to 1⁄72. Despite decreases in weight, the purity of the gold was largely maintained, even by later kings.'
 				)
 			)
 		]
@@ -3293,12 +3104,6 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
-				doc(
-					'enwiki-georgian-kuponi',
-					'Kuponi banknotes were issued in five series: four in 1993 and one in 1994. Each denomination was introduced in no more than two series.'
-				)
-			),
-			en(
 				doc('enwiki-georgian-kuponi', [
 					'On 2 October 1995,',
 					'the government of Eduard Shevardnadze replaced the provisional coupon currency with the lari, at a rate of one million to one.'
@@ -3313,12 +3118,6 @@ export const HISTORIES: History[] = [
 				doc(
 					'enwiki-pfennig',
 					'The pfennigs of the Schinderling period, the black pfennigs, were minted from 1457 mainly in southern Germany, especially in Austria and Bavaria, with almost no silver. The so-called Böse Halser ("Evil Halser") of this time essentially consisted of a copper-tin alloy. The period of the so-called Schinderling ended with the phasing out of the 5-lot pfennigs in 1460. The black pfennigs undermined confidence in Austria\'s silver currency for a long time.'
-				)
-			),
-			en(
-				wiki(
-					'Guilder',
-					'In 1753, Austria-Hungary and Bavaria agreed to the Conventions monetary standard which resulted into two differently valued gulden: the Austro-Hungarian florin of the Austrian Empire from 1754 to 1892, and the South German gulden of the Southern German states from 1754, until German unification in 1871.'
 				)
 			)
 		]
@@ -3377,13 +3176,7 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Danish rigsdaler',
-					'Several different currency systems have been used by Denmark from the 16th to 19th centuries. The krone (lit. "crown") first emerged in 1513 as a unit of account worth 8 marks. The more generally used currency system until 1813, however, was the Danish rigsdaler worth 11⁄2 krone (or schlecht daler), 6 marks, or 96 skilling.'
-				)
-			),
-			en(
-				wiki(
-					'Danish rigsdaler',
-					'In 1713, the government introduced notes for 1, 2 and 3 mark, 1, 5, 10, 25, 50 and 100 rigsdaler.'
+					'Several different currency systems have been used by Denmark from the 16th to 19th centuries. The krone (lit. "crown") first emerged in 1513 as a unit of account worth 8 marks. The more generally used currency system until 1813, however, was the Danish rigsdaler worth 1½ krone (or schlecht daler), 6 marks, or 96 skilling.'
 				)
 			)
 		]
@@ -3514,6 +3307,12 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Central Reserve Bank of China',
+					'Banknotes issued by the Central Reserve Bank bear a portrait of Sun Yat-sen, as did the earlier notes issued by the Central Bank of the Republic of China under Chiang Kai-shek.'
+				)
+			),
+			en(
+				wiki(
+					'Central Reserve Bank of China',
 					'Confidence in the bank started to collapse in 1942, together with the prospects for Japanese victory in the Pacific War, leading to hyperinflation.'
 				)
 			),
@@ -3522,12 +3321,6 @@ export const HISTORIES: History[] = [
 					'They established the Central Reserve Bank of China (中央儲備銀行, pinyin: Zhōngyāng Chǔbèi Yínháng) which began issuing CRB yuan in 1941. Although initially set at par with the Nationalist fabi, it also was arbitrarily changed to equal 0.18 Japanese military yen.',
 					"In 1945, the collaborationist regime's currency was also replaced by the Nationalist fabi at 200 CRB yuan = 1 fabi."
 				])
-			),
-			en(
-				wiki(
-					'Central Reserve Bank of China',
-					'Banknotes issued by the Central Reserve Bank bear a portrait of Sun Yat-sen, as did the earlier notes issued by the Central Bank of the Republic of China under Chiang Kai-shek.'
-				)
 			)
 		]
 	},
@@ -3565,13 +3358,6 @@ export const HISTORIES: History[] = [
 					'ŠE system Š used to count barley by volume',
 					'A sila was about 1 liter.'
 				])
-			),
-			en(
-				book(
-					'englund-2011',
-					33,
-					'the simple tokens were gathered in discrete assemblages and encased in clay balls in the periods immediately before the emergence of proto-cuneiform c . 3300 bc'
-				)
 			),
 			en(
 				book('englund-2011', 45, [
@@ -3705,12 +3491,6 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Spanish escudo',
 					'The second escudo was the currency of Spain between 1864 and 1869. It was subdivided into 100 céntimos de escudo. The escudo replaced the real at a rate of 10 reales = 1 escudo. It was itself replaced by the peseta, at a rate of 2+1⁄2 pesetas = 1 escudo, when Spain joined the Latin Monetary Union. The later silver escudo was worth one quarter of the earlier, gold escudo.'
-				)
-			),
-			en(
-				wiki(
-					'Spanish escudo',
-					'Copper coins were issued in denominations of +1⁄2, 1, 2+1⁄2 and 5 céntimos; silver coins of 10, 20 and 40 céntimos, 1 and 2 escudos; and gold coins of 2, 4 and 10 escudos. The 1 escudo was introduced in 1864, followed by the other silver and gold coins in 1865 and the copper coins in 1866. All the coins were minted until 1868, with 10 escudos also minted in 1873 during the First Republic.'
 				)
 			)
 		]
@@ -3887,7 +3667,7 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Russian ruble',
-					'On 17 December 1885, a new standard was adopted which did not change the silver ruble but reduced the gold content to 1.161 grams, pegging the gold ruble to the French franc at a rate of 1 ruble = 4 francs. This rate was revised in 1897 to 1 ruble = 22⁄3 francs (17.424 dolya or 0.77424 g fine gold). This ruble was worth about US$0.5145 in 1914.'
+					'On 17 December 1885, a new standard was adopted which did not change the silver ruble but reduced the gold content to 1.161 grams, pegging the gold ruble to the French franc at a rate of 1 ruble = 4 francs. This rate was revised in 1897 to 1 ruble = 2⅔ francs (17.424 dolya or 0.77424 g fine gold). This ruble was worth about US$0.5145 in 1914.'
 				)
 			),
 			en(
@@ -3981,8 +3761,13 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Yugoslav dinar',
-					'Under this system, the exchange rate reached about 29 dinara to the dollar in 1981, 127 dinara to the dollar by 1984, and 457 dinara to the dollar by 1987.'
+					'This allowed the dinar to float (or perhaps more accurately, sink) more or less freely. Under this system, the exchange rate reached about 29 dinara to the dollar in 1981, 127 dinara to the dollar by 1984, and 457 dinara to the dollar by 1987.'
 				)
+			),
+			en(
+				wiki('Yugoslav dinar', [
+					"Yugoslavia's chronic inflation was poorly managed. Its central bank monetized the debt by growing the money supply. The hyperinflation in the Socialist Federal Republic of Yugoslavia became a serious problem in the 1980s. Between 1971 and 1991, Yugoslavia's annualized inflation was 76%. Only Brazil and Zaire had higher levels of inflation."
+				])
 			)
 		]
 	},
@@ -4011,12 +3796,6 @@ export const HISTORIES: History[] = [
 					'Yugoslav dinar in Serbia and Montenegro',
 					"In the Federal Republic of Yugoslavia, which consisted of the former Yugoslav republics of Serbia and Montenegro, a revaluation took place on 1 July 1992, at a ratio of 10 to 1. Hyperinflation in the country began during this currency's period of circulation."
 				)
-			),
-			en(
-				wiki(
-					'Yugoslav dinar in Serbia and Montenegro',
-					'Coins were issued for this currency in 1992 in denominations of 1, 2, 5, 10 and 50 dinara.'
-				)
 			)
 		]
 	},
@@ -4026,7 +3805,7 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Yugoslav dinar in Serbia and Montenegro',
-					'Yugoslavia re-denominated the dinar for the fifth time on 1 January 1994, at a ratio of 1 billion (109) to 1.'
+					'Yugoslavia re-denominated the dinar for the fifth time on 1 January 1994, at a ratio of 1 billion (10⁹) to 1.'
 				)
 			),
 			en(
@@ -4137,8 +3916,7 @@ export const HISTORIES: History[] = [
 					'enwiki-bam',
 					'The convertible mark was established by the 1995 Dayton Agreement. It replaced the Bosnia and Herzegovina dinar, Croatian kuna and Yugoslav novi dinar as the single currency of Bosnia and Herzegovina in 1998. Mark refers to the Deutsche Mark, the currency to which it was pegged at par.'
 				)
-			),
-			en(doc('enwiki-bam', 'Banknotes of 50 fenings circulated from 1998 to 2003.'))
+			)
 		]
 	},
 	{
@@ -4161,12 +3939,6 @@ export const HISTORIES: History[] = [
 	{
 		id: 'ALL',
 		excerpts: [
-			en(
-				wiki(
-					'Albanian lek',
-					'In 1947, shortly after the Communist Party took power, older coins were withdrawn from circulation and a new coinage was introduced, consisting of zinc 1⁄2 Lek, 1 Lek, 2 Lek and 5 Lek. These all depicted the socialist national crest. This coinage was again minted in 1957 and used until the currency reform of 1965.'
-				)
-			),
 			en(
 				wiki(
 					'Albanian lek',
@@ -4198,7 +3970,7 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Angolan kwanza',
-					"The kwanza was introduced following Angolan independence. It replaced the escudo at par, which was then subdivided into 100 lwei. The 1977 kwanza's ISO 4217 code was AOK. Following a change in currency, a confiscation took place. Individuals could convert only up to 200,000 escudos for kwanzas, and corporations could convert only up to 1,500,000 escudos. This kwanza had a remarkably stable exchange rate of 29.918 kwanzas to the U.S. dollar for the entire 1977-1999 time period."
+					"The kwanza was introduced following Angolan independence. It replaced the escudo at par, which was then subdivided into 100 lwei. The 1977 kwanza's ISO 4217 code was AOK. Following a change in currency, a confiscation took place. Individuals could convert only up to 200,000 escudos for kwanzas, and corporations could convert only up to 1,500,000 escudos."
 				)
 			),
 			en(
@@ -4237,12 +4009,6 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Boliviano (1864–1963)',
-					'In 1940, multiple exchange rates to the U.S. dollar were established (40 and 55 bolivianos = 1 dollar). However, the boliviano continued to fall in value. In 1963, it was replaced by the peso boliviano (ISO 4217: BOP) at a rate of one thousand to one.'
-				)
-			),
-			en(
-				wiki(
-					'Boliviano (1864–1963)',
 					'The first boliviano was introduced in 1864. It was equivalent to eight soles or half a scudo in the former currency. Initially, it was subdivided into 100 centécimos but this was altered to centavos in 1870. The name bolivar was used for an amount of ten bolivianos.'
 				)
 			),
@@ -4250,6 +4016,12 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Boliviano (1864–1963)',
 					'In 1873, the first boliviano banknotes were issued by the Banco Nacional de Bolivia in denominations of 1, 5, 10, 20, 50 and 100 bolivianos. 20 and 40 centavo notes were added in 1875. Notes were also issued by the Banco Agricola, the Banco de Bolivia y Londres, the Banco del Comercio, the Banco Francisco Argandoña, the Banco Industrial de La Paz (later the Banco Industrial), the Banco Mercatil and the Banco Potosi, with denominations of 1, 5, 10, 20, 50 and 100 bolivianos. The last issue of these private banks was made in 1911.'
+				)
+			),
+			en(
+				wiki(
+					'Boliviano (1864–1963)',
+					'In 1940, multiple exchange rates to the U.S. dollar were established (40 and 55 bolivianos = 1 dollar). However, the boliviano continued to fall in value. In 1963, it was replaced by the peso boliviano (ISO 4217: BOP) at a rate of one thousand to one.'
 				)
 			)
 		]
@@ -4264,16 +4036,15 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
-				wiki(
-					'Myanmar kyat',
-					'In 1952, the Union Bank of Burma formed a currency board which took over control of the issuing of currency and a more important change to the currency was the introduction of the decimal system in which 1 kyat was decimalised into 100 pyas.'
-				)
+				wiki('Myanmar kyat', [
+					'The Ks. 50/- and Ks. 100/- notes were demonetised on 15 May 1964. This was the first of several demonetisations, ostensibly carried out with the aim of fighting black marketeering.'
+				])
 			),
 			en(
-				wiki(
-					'Myanmar kyat',
-					"Following the change of the country's name to Myanmar on 20 June 1989, new notes were issued, returning to more practical denominations. Old notes were not demonetised, but simply allowed to fall into disuse through inflation as well as wear and tear. On 1 March 1990, K 1/- notes were issued, followed by Ks.200/- notes on 27 March 1990. On 27 March 1994, notes for K -/50 (50 pyas), Ks. 20/-, Ks. 50/-, Ks. 100/-, and Ks. 500/- were issued, followed on 1 May 1995, by new Ks. 5/- and Ks. 10/- notes. Ks. 1,000/- notes were introduced in November 1998."
-				)
+				wiki('Myanmar kyat', [
+					"On 10 November 1985, Ks. 75/- notes were introduced, the odd denomination possibly chosen because of dictator general Ne Win's predilection for numerology; the Ks. 75/- note was supposedly introduced to commemorate his 75th birthday.",
+					"Only two years later, on 5 September 1987, the government demonetised the Ks. 25/-, Ks. 35/-, and Ks. 75/- notes without warning or compensation, rendering some 75% of the country's currency worthless and eliminating the savings of millions of Burmese people. On 22 September 1987, banknotes for Ks. 45/- and Ks. 90/- were introduced, both of which incorporated Ne Win's favourite number, nine. The resulting economic disturbances led to serious riots and eventually a coup d'état in 1988 by General Saw Maung."
+				])
 			)
 		]
 	},
@@ -4487,12 +4258,6 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Maltese lira',
-					'Between 1914 and 1918, wartime emergency paper money issues were made by the government.'
-				)
-			),
-			en(
-				wiki(
-					'Maltese lira',
 					'Emergency issues between 1914 and 1918 were in denominations of 5 and 10 shillings, ₤1, ₤5 and ₤10. In 1940, notes dated 13 September 1939 in denominations of 2/6, 5/–, 10/– and ₤1 were issued, followed late in the year by a provisional 1/– note overprinted on old 2/– notes dated 20 November 1918. Note production continued after the Second World War in denominations of 10/- and ₤1, with ₤5 notes reintroduced between 1961 and 1963.'
 				)
 			),
@@ -4518,12 +4283,6 @@ export const HISTORIES: History[] = [
 	{
 		id: 'NIO',
 		excerpts: [
-			en(
-				wiki(
-					'Nicaraguan córdoba',
-					"In 1991, coins dated 1987 but actually introduced with that year's re-denomination, in denominations of 5, 10, and 25 centavos and aluminum-bronze 50 centavos. 1 and 5 córdobas were issued."
-				)
-			),
 			en(
 				wiki(
 					'Nicaraguan córdoba',
@@ -4574,12 +4333,6 @@ export const HISTORIES: History[] = [
 	{
 		id: 'STN',
 		excerpts: [
-			en(
-				wiki(
-					'São Tomé and Príncipe dobra',
-					'With the redenomination of the dobra in 2018, coins were introduced in denominations of 10, 20, and 50 cêntimos and one and two dobras.'
-				)
-			),
 			en(
 				wiki(
 					'São Tomé and Príncipe dobra',
@@ -4640,12 +4393,6 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Ugandan shilling',
-					'In 1987, copper-plated-steel 1/= and 2/= and stainless-steel 5/= and 10/= coins were introduced, with the 5/= and 10/= curved-equilateral heptagonal in shape. In 1998, coins for 50/=, 100/=, 200/= and 500/= were introduced. Denominations currently circulating are 50/=, 100/=, 200/=, 500/=, and 1,000/=.'
-				)
-			),
-			en(
-				wiki(
-					'Ugandan shilling',
 					'In 1987, notes were introduced in the new currency in denominations of 5/=, 10/=, 20/=, 50/=, 100/= and 200/=. In 1991, 500/= and 1,000/= notes were added, followed by 5,000/= in 1993, 10,000/= in 1995, 20,000/= in 1999, 50,000/= in 2003 and 2,000/= in 2010. Banknotes currently in circulation are 1,000/=, 2,000/=, 5,000/=, 10,000/=, 20,000/= and 50,000/=. In 2005, the Bank of Uganda was considering whether to replace the low-value notes such as the 1,000/= with coins. The lower denomination notes take a battering in daily use, often being very dirty and sometimes disintegrating.'
 				)
 			)
@@ -4680,6 +4427,12 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Afghan rupee',
+					'The rupee was put into circulation by Afghan Emperor Ahmad Shah Durrani in 1754. The rupee itself was first issued by Sher Shah Suri during his rule of Sur Empire in the sixteenth century; India and Pakistan still use their variant of the rupee since their independence in 1947.'
+				)
+			),
+			en(
+				wiki(
+					'Afghan rupee',
 					'Before 1891, silver rupees circulated with copper fulus or falus, and gold mohur. The three metals had no fixed exchange rate between them, with different regions issuing their own coins.'
 				)
 			),
@@ -4687,12 +4440,6 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Afghan rupee',
 					'In 1891, a new currency was introduced, based on the Kabuli rupee and replacing both that and its Kandahari variant.'
-				)
-			),
-			en(
-				wiki(
-					'Afghan rupee',
-					'The rupee was put into circulation by Afghan Emperor Ahmad Shah Durrani in 1754. The rupee itself was first issued by Sher Shah Suri during his rule of Sur Empire in the sixteenth century; India and Pakistan still use their variant of the rupee since their independence in 1947.'
 				)
 			),
 			en(
@@ -4727,12 +4474,6 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Yuan (currency)',
 					'In the aftermath of the Second World War and during the civil war which followed, Nationalist China suffered from hyperinflation, leading to the introduction of a new currency in 1948, the gold yuan. In the 1940s, larger denominations of notes appeared due to the high inflation. 500 yuan notes were introduced in 1941, followed by 1,000 and 2,000 yuan in 1942, 2,500 and 5,000 yuan in 1945 and 10,000 yuan in 1947.'
-				)
-			),
-			en(
-				wiki(
-					'Yuan (currency)',
-					'After the defeat of Japan in 1945, the Central Bank of China issued a separate currency in the northeast to replace those issued by the puppet banks—north-eastern yuan (Chinese: 東北九省流通券; pinyin: Dōngběi jiǔ shěng liútōngquàn). It was worth 20 of the yuan which circulated in the rest of the country. It was replaced in 1948 by the gold yuan at a rate of 150,000 north-eastern yuan to 1 gold yuan. In 1945, notes were introduced in denominations of 1, 5, 10, 50 and 100 yuan. 500 yuan notes were added in 1946, followed by 1,000 and 2,000 yuan in 1947 and 5000 and 10,000 yuan in 1948.'
 				)
 			)
 		]
@@ -4805,13 +4546,13 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Honduran peso',
-					'The first coin issues in 1862 were a provisional copper coinage in denominations of 1, 2, 4 and 8 pesos. This was followed between 1869 and 1871 by a cupro-nickel coinage in denominations of 1⁄8, 1⁄4, 1⁄2 and 1 real.'
+					'The peso replaced the real at a rate of 1 peso = 8 reales. Initially, the peso was subdivided into 8 reales. In 1871, the currency was decimalized, with the peso subdivided into 100 centavos. The peso was replaced in 1931 by the lempira at par.'
 				)
 			),
 			en(
 				wiki(
 					'Honduran peso',
-					'The peso replaced the real at a rate of 1 peso = 8 reales. Initially, the peso was subdivided into 8 reales. In 1871, the currency was decimalized, with the peso subdivided into 100 centavos. The peso was replaced in 1931 by the lempira at par.'
+					'The first coin issues in 1862 were a provisional copper coinage in denominations of 1, 2, 4 and 8 pesos. This was followed between 1869 and 1871 by a cupro-nickel coinage in denominations of 1⁄8, 1⁄4, 1⁄2 and 1 real.'
 				)
 			),
 			en(
@@ -4896,19 +4637,19 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Moroccan rial',
-					'In 1882, silver 1⁄2, 1, 21⁄2 and 5 dirham and 1 rial coins were issued whilst, in 1902, bronze 1, 2, 5 and 10 mazunas were introduced. Although there were several design changes, these denominations remained otherwise unchanged until 1921.'
-				)
-			),
-			en(
-				wiki(
-					'Moroccan rial',
-					'In Spanish Morocco, the rial was replaced by the Spanish peseta in 1912 at a rate of 1 rial = 5 pesetas. In French Morocco, the rial was replaced in 1921 by the franc at a rate of 1 rial = 10 francs.'
+					'In 1882, silver 1⁄2, 1, 2½ and 5 dirham and 1 rial coins were issued whilst, in 1902, bronze 1, 2, 5 and 10 mazunas were introduced. Although there were several design changes, these denominations remained otherwise unchanged until 1921.'
 				)
 			),
 			en(
 				wiki(
 					'Moroccan rial',
 					'The only paper money issued denominated in rial were issued by the State Bank of Morocco between 1910 and 1917. These were also denominated in francs, with denominations of 4 rials (40 francs) and 20 rials (200 francs).'
+				)
+			),
+			en(
+				wiki(
+					'Moroccan rial',
+					'In Spanish Morocco, the rial was replaced by the Spanish peseta in 1912 at a rate of 1 rial = 5 pesetas. In French Morocco, the rial was replaced in 1921 by the franc at a rate of 1 rial = 10 francs.'
 				)
 			)
 		]
@@ -4941,13 +4682,13 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Straits dollar',
-					'The Board of Commissioners of Currency introduced 5 and 10 dollar notes in 1898, followed by 50 and 100 dollars in 1901 and 1 dollar in 1906. Emergency issues of 10 and 25 cents were made between 1917 and 1920. 1000 dollar notes were issued in 1930 but during the remainder of the 1930s only 1, 5 and 10 dollar notes were issued.'
+					"The Government of Straits Settlements was first authorised to issue currency notes by Ordinance VIII of 1897 during Queen Victoria's reign, which came into operation on 31 August 1898. These notes, although dated 1 September 1898, were not issued to the public until 1 May 1899. Both the Chartered Bank and Hong Kong and Shanghai Bank continued to issue banknotes, which circulated side by side with the official currency. All notes were freely exchangeable with the Mexican dollar or the various other silver coins that were legal tender in the Colony."
 				)
 			),
 			en(
 				wiki(
 					'Straits dollar',
-					"The Government of Straits Settlements was first authorised to issue currency notes by Ordinance VIII of 1897 during Queen Victoria's reign, which came into operation on 31 August 1898. These notes, although dated 1 September 1898, were not issued to the public until 1 May 1899. Both the Chartered Bank and Hong Kong and Shanghai Bank continued to issue banknotes, which circulated side by side with the official currency. All notes were freely exchangeable with the Mexican dollar or the various other silver coins that were legal tender in the Colony."
+					'The Board of Commissioners of Currency introduced 5 and 10 dollar notes in 1898, followed by 50 and 100 dollars in 1901 and 1 dollar in 1906. Emergency issues of 10 and 25 cents were made between 1917 and 1920. 1000 dollar notes were issued in 1930 but during the remainder of the 1930s only 1, 5 and 10 dollar notes were issued.'
 				)
 			)
 		]
@@ -5026,13 +4767,13 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Zaire (currency)',
-					'The new zaire was replaced by the Congolese franc again on 1 July 1998, at an exchange rate of 1 franc = 100,000 new zaires shortly after the Republic of Zaire became the Democratic Republic of the Congo once more, on 16 May 1997.'
+					'In 1993, notes were issued by the Bank of Zaire in denominations of 1, 5, 10 and 50 new makuta, 1, 5, 10, 20, 50 and 100 new zaires. These were followed, in 1994, by notes for 200 and 500 new zaires. In 1995, 1000, 5000 and 10,000 new zaire notes were introduced, whilst in 1996, notes for 20,000, 50,000, 100,000, 500,000 and 1,000,000 new zaires were added. All of the new zaire notes feature a portrait of Mobutu Sésé Seko in uniform with cap.'
 				)
 			),
 			en(
 				wiki(
 					'Zaire (currency)',
-					'In 1993, notes were issued by the Bank of Zaire in denominations of 1, 5, 10 and 50 new makuta, 1, 5, 10, 20, 50 and 100 new zaires. These were followed, in 1994, by notes for 200 and 500 new zaires. In 1995, 1000, 5000 and 10,000 new zaire notes were introduced, whilst in 1996, notes for 20,000, 50,000, 100,000, 500,000 and 1,000,000 new zaires were added. All of the new zaire notes feature a portrait of Mobutu Sésé Seko in uniform with cap.'
+					'The new zaire was replaced by the Congolese franc again on 1 July 1998, at an exchange rate of 1 franc = 100,000 new zaires shortly after the Republic of Zaire became the Democratic Republic of the Congo once more, on 16 May 1997.'
 				)
 			)
 		]
@@ -5135,12 +4876,6 @@ export const HISTORIES: History[] = [
 					'Bahraini dinar',
 					'In 1965, coins were introduced in denominations of 1, 5, 10, 25, 50 and 100 fils. The 1, 5 and 10 fils were struck in bronze, with the others in cupro-nickel. The 1 fils coin was not produced after 1966 and no longer circulates. A bimetallic 100 fils coin was introduced in October 1992. In 1992, brass replaced bronze in the 5 and 10 fils.'
 				)
-			),
-			en(
-				wiki(
-					'Bahraini dinar',
-					'On 16 October 1965 the Bahrain Currency Board introduced notes in denominations of 1⁄4, 1⁄2, 1, 5 and 10 dinars; a 100-fils note was introduced on September 2, 1967.'
-				)
 			)
 		]
 	},
@@ -5168,12 +4903,6 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Brazilian cruzeiro (1967–1986)',
 					'It was introduced as cruzeiro novo, with symbol NCr$, and remained with that denomination between 1967 and 1970 in the transition from the previous standard banknotes issued by American Bank Note Company and Thomas de la Rue to the new banknotes and coins issued mainly by Casa da Moeda do Brasil. It was introduced due to inflation and financial instability in the country, and had a conversion rate of 1 cruzeiro novo = 1000 "old" cruzeiros.'
-				)
-			),
-			en(
-				wiki(
-					'Brazilian cruzeiro (1967–1986)',
-					'coins in the values of 1, 2, 5, 10, 20 and 50 centavos that began to be issued in 1967, as well a new coin of 1 cruzeiro and new banknotes that came to be issued mainly by Casa da Moeda do Brasil in amounts of 1, 5, 10, 50 and 100 cruzeiros from 1970 to 1980.'
 				)
 			)
 		]
@@ -5242,12 +4971,6 @@ export const HISTORIES: History[] = [
 					'Cape Verdean escudo',
 					'The escudo became the currency of Cape Verde in 1914. It replaced the Cape Verdean real at a rate of 1000 réis = 1 escudo. Until 1930, Cape Verde used Portuguese coins, although banknotes were issued by the Banco Nacional Ultramarino specifically for Cape Verde beginning in 1865.'
 				)
-			),
-			en(
-				wiki(
-					'Cape Verdean escudo',
-					'In 1914, the Banco Nacional Ultramarino introduced notes in denominations of 4, 5, 10, 20 and 50 centavos. In 1921, notes for 1, 5, 10, 20, 50 and 100 escudos were issued. The next series of notes, introduced in 1945, omitted all denominations below 5 escudos (which had been replaced by coins) and included 500 escudo notes. 10 escudo notes were replaced by coins in 1953, with the 5 escudo note also withdrawn.'
-				)
 			)
 		]
 	},
@@ -5275,12 +4998,6 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Georgian lari',
 					'On 2 October 1995, the government of Eduard Shevardnadze replaced the provisional coupon currency with the lari, at a rate of one million to one. It has remained fairly stable since then.'
-				)
-			),
-			en(
-				wiki(
-					'Georgian lari',
-					'The National Bank of Georgia announced on 12 November 2015 that, effective 1 January 2018, the old 50 tetri coin, issued since 1995, would be withdrawn from circulation and the coins would lose their legal tender status. The old 50 tetri coin were exchangeable at the National Bank of Georgia and commercial banks of Georgia within one year from 1 January 2018, and from 1 January 2019 only at the National Bank of Georgia.'
 				)
 			),
 			en(
@@ -5326,7 +5043,7 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Guinea-Bissau peso',
-					'The adoption of the CFA Franc in 1997 created a steep inflation, which in turn contributed to the social unrest that led to the 1998 coup.'
+					'Banknotes in denominations of 50, 100, and 500 pesos dated 24-9-1975 (24 September 1975) were issued on 2 March 1976. 1000 peso notes were introduced in 1978, followed by  5000 pesos notes in 1984 and 10,000 pesos notes in 1990.'
 				)
 			),
 			en(
@@ -5338,7 +5055,7 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Guinea-Bissau peso',
-					'Banknotes in denominations of 50, 100, and 500 pesos dated 24-9-1975 (24 September 1975) were issued on 2 March 1976. 1000 peso notes were introduced in 1978, followed by  5000 pesos notes in 1984 and 10,000 pesos notes in 1990.'
+					'The adoption of the CFA Franc in 1997 created a steep inflation, which in turn contributed to the social unrest that led to the 1998 coup.'
 				)
 			)
 		]
@@ -5360,13 +5077,13 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Indian rupee',
-					'India was unaffected by the imperial order-in-council of 1825, which attempted to introduce British sterling coinage to the British colonies. India, at that time, was controlled by the British East India Company. The silver rupee coin continued as the currency of India through the British Raj and beyond. In 1835, British India adopted a mono-metallic silver standard based on the rupee coin; this decision was influenced by a letter written by Lord Liverpool in 1805 extolling the virtues of mono-metallism.'
+					'British East India Company (EIC) was given the right in 1717 to mint coins in the name of the Mughal emperor Farrukhsiyar on the island of Bombay. By 1792 the EIC demonetised all other coins till they were reduced to only 3 types of coins, i.e. EIC, Mughal and Maratha coins. After EIC expanded its control over India, it brought the "Coinage Act of 1835" and started to mint coins in the name of the British king. EIC rule was replaced by British Crown raj which brought the "Paper Currency Act of 1861" and the "Uniform Coinage Act of 1906".'
 				)
 			),
 			en(
 				wiki(
 					'Indian rupee',
-					'British East India Company (EIC) was given the right in 1717 to mint coins in the name of the Mughal emperor Farrukhsiyar on the island of Bombay. By 1792 the EIC demonetised all other coins till they were reduced to only 3 types of coins, i.e. EIC, Mughal and Maratha coins. After EIC expanded its control over India, it brought the "Coinage Act of 1835" and started to mint coins in the name of the British king. EIC rule was replaced by British Crown raj which brought the "Paper Currency Act of 1861" and the "Uniform Coinage Act of 1906".'
+					'India was unaffected by the imperial order-in-council of 1825, which attempted to introduce British sterling coinage to the British colonies. India, at that time, was controlled by the British East India Company. The silver rupee coin continued as the currency of India through the British Raj and beyond. In 1835, British India adopted a mono-metallic silver standard based on the rupee coin; this decision was influenced by a letter written by Lord Liverpool in 1805 extolling the virtues of mono-metallism.'
 				)
 			)
 		]
@@ -5379,6 +5096,12 @@ export const HISTORIES: History[] = [
 					'Iraqi dinar',
 					'Coins were introduced in 1931 and 1932 in denominations of round 1 and 2 fils in bronze, and scalloped 4 and 10 fils in nickel. 20, 50, and 200 fils were 50% silver. The 200 fils coin is also known as a rial. Bronze substituted nickel in the 5 and 10 fils from 1938 to 1943 during the World War II period and reverted to nickel in 1953. Silver 100 fils coins were also introduced in 1953. These coins first depicted King Faisal I from 1931 to 1933, King Ghazi from 1938, and King Faisal II from 1943 until the end of the kingdom.'
 				)
+			),
+			en(
+				wiki('Iraqi dinar', [
+					'The pre-1990 notes became known as Swiss dinars while the new dinar notes were called Iraqi dinars. Due to United States and the international sanctions on Iraq along with excessive government printing, the Iraqi dinar currency devalued quickly. By late 1995, US$1 was valued at 3,000 Iraqi dinars on the black market.',
+					'refused to accept the inflated Iraqi dinar notes (which were issued in huge amounts). Since the supply of Iraqi dinar notes increased while the supply of Swiss dinar notes remained stable (even decreased because of notes taken out of circulation), the Swiss dinar notes appreciated against the Iraqi dinar note.'
+				])
 			)
 		]
 	},
@@ -5426,10 +5149,11 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
-				wiki(
-					'North Korean won',
-					'The first North Korean coins for circulation were minted in 1959 in denominations of 1, 5, and 10 chon. These coins were often restruck with the original dates in later years; however, 1970 and 1974 dates also appear on the 1 and 5 chon. In 1978, 50 chon coins featuring the Chollima Statue and a rising sun were introduced into circulation during the 1979 currency reform to allow greater flexibility for vendors by eliminating the 50 chon banknote and large amounts of "small change" coinage carried. In 1987, 1 won coins featuring the Grand People\'s Study House were introduced, but did not fully replace the 1 won note which remained legal tender.'
-				)
+				wiki('North Korean won', [
+					"From 1978 onwards, the North Korean government maintained a rate of ₩2.16 to each US dollar, which may have been based upon Kim Jong Il's birthday, February 16. Over the decades, however, rampant inflation eroded the currency's value, and from 2001 the government abandoned the rate in favor of those closer to the black market's. A report by defectors from North Korea claimed the black market rate was ₩570 to each Chinese yuan (about ₩4,000 per US dollar) in June 2009.",
+					'The third North Korean won was introduced in a revaluation in November 2009,',
+					'As part of the process, the old notes ceased to be legal tender on 30 November 2009, but notes valued in the new won were not distributed until 7 December 2009. North Koreans were thus unable to exchange any money for goods or services for a week, and most shops, restaurants and transport services were shut down. The only services that remained open were those catering to the political elite and foreigners who both continued to trade exclusively in foreign currency.'
+				])
 			)
 		]
 	},
@@ -5487,12 +5211,6 @@ export const HISTORIES: History[] = [
 	{
 		id: 'MKD',
 		excerpts: [
-			en(
-				wiki(
-					'Macedonian denar',
-					'The first denar was established as a temporary currency on 26 April 1992  in the then-Republic of Macedonia, replacing the 1990 version of the Yugoslav dinar at a 1:1 parity. In May 1993, the currency was reformed and a new denar was introduced, with one new denar being equal to 100 old denars.'
-				)
-			),
 			en(
 				wiki(
 					'Macedonian denar',
@@ -5722,7 +5440,7 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Hamburg mark',
-					"The Vienna Monetary Treaty of 1857 unified the various German currencies with the Vereinsthaler of 162⁄3 g fine silver, with Hamburg's Reichsthaler Banco worth 1.5169 Vereinsthaler. With full German unification in 1871 and the introduction of a uniform German gold mark currency in 1873 there was little need for an institution like the Hamburger Bank to verify the value of the currency of a unified Germany. The bank was closed in 1875 with the Reichsthaler Banco or 3 Marks Banco converted to 4.5 gold marks."
+					"The Vienna Monetary Treaty of 1857 unified the various German currencies with the Vereinsthaler of 16⅔ g fine silver, with Hamburg's Reichsthaler Banco worth 1.5169 Vereinsthaler. With full German unification in 1871 and the introduction of a uniform German gold mark currency in 1873 there was little need for an institution like the Hamburger Bank to verify the value of the currency of a unified Germany. The bank was closed in 1875 with the Reichsthaler Banco or 3 Marks Banco converted to 4.5 gold marks."
 				)
 			)
 		]
@@ -5733,7 +5451,7 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Papiermark',
-					'From 1914, the value of the mark fell. The rate of inflation rose following the end of World War I and reached its highest point in October 1923. The currency stabilized in November 1923 after the announcement of the creation of the Rentenmark, although the Rentenmark did not come into circulation until 1924. When it did, it replaced the Papiermark at the rate of 1-trillion (1012)-ℳ︁ to RM1. On 30 August 1924 the Rentenmark was replaced by the Reichsmark.'
+					'From 1914, the value of the mark fell. The rate of inflation rose following the end of World War I and reached its highest point in October 1923. The currency stabilized in November 1923 after the announcement of the creation of the Rentenmark, although the Rentenmark did not come into circulation until 1924. When it did, it replaced the Papiermark at the rate of 1-trillion (10¹²)-ℳ︁ to RM1. On 30 August 1924 the Rentenmark was replaced by the Reichsmark.'
 				)
 			)
 		]
@@ -5744,7 +5462,7 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Reichsmark',
-					'The Reichsmark was introduced in 1924 as a permanent replacement for the Papiermark. This was necessary due to the 1920s German inflation which had reached its peak in 1923. The exchange rate between the old Papiermark and the Reichsmark was 1 ℛ︁ℳ︁ = 1012 ℳ︁ (one trillion in American English and French, one billion in German and other European languages and British English of the time; see long and short scale). To stabilize the economy and to smooth the transition, the Papiermark was not directly replaced by the Reichsmark, but by the Rentenmark, an interim currency backed by the Deutsche Rentenbank, owning industrial and agricultural real estate assets. The Reichsmark was put on the gold standard at the rate previously used by the German mark, with the U.S. dollar worth 4.20 ℛ︁ℳ︁.'
+					'The Reichsmark was introduced in 1924 as a permanent replacement for the Papiermark. This was necessary due to the 1920s German inflation which had reached its peak in 1923. The exchange rate between the old Papiermark and the Reichsmark was 1 ℛ︁ℳ︁ = 10¹² ℳ︁ (one trillion in American English and French, one billion in German and other European languages and British English of the time; see long and short scale). To stabilize the economy and to smooth the transition, the Papiermark was not directly replaced by the Reichsmark, but by the Rentenmark, an interim currency backed by the Deutsche Rentenbank, owning industrial and agricultural real estate assets. The Reichsmark was put on the gold standard at the rate previously used by the German mark, with the U.S. dollar worth 4.20 ℛ︁ℳ︁.'
 				)
 			)
 		]
@@ -5823,13 +5541,13 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Portuguese Indian escudo',
-					'After Portuguese India was integrated by the Republic of India in 1961, the  Indian rupee became legal tender together with the escudo on 29 December 1961. The escudo was then withdrawn from circulation effective 15 May 1962.'
+					'Coins were introduced in November 1959 in denominations of 10, 30 and 60 centavos, 1, 3 and 6 escudos. The 10 and 30 centavos were struck in bronze, the others in cupro-nickel.  Except for the 10 centavos, which was minted in 1961, none of these coins were produced after 1959.'
 				)
 			),
 			en(
 				wiki(
 					'Portuguese Indian escudo',
-					'Coins were introduced in November 1959 in denominations of 10, 30 and 60 centavos, 1, 3 and 6 escudos. The 10 and 30 centavos were struck in bronze, the others in cupro-nickel.  Except for the 10 centavos, which was minted in 1961, none of these coins were produced after 1959.'
+					'After Portuguese India was integrated by the Republic of India in 1961, the  Indian rupee became legal tender together with the escudo on 29 December 1961. The escudo was then withdrawn from circulation effective 15 May 1962.'
 				)
 			)
 		]
@@ -6108,6 +5826,12 @@ export const HISTORIES: History[] = [
 		id: 'X-VNQ',
 		excerpts: [
 			fr(
+				sapequesPress(
+					'L’Éveil économique de l’Indochine, 5 February 1933',
+					'la ligature vaut 60 grandes sapèques ou 100 petites, ou encore 600 sapèques de zinc'
+				)
+			),
+			fr(
 				schroeder1905(
 					312,
 					'Actuellement (1898), la piastre ne se change plus à Hà nội que contre six ligatures, alors qu’autrefois (1883) elle se changeait facilement contre huit ligatures et quelques tiền'
@@ -6117,12 +5841,6 @@ export const HISTORIES: History[] = [
 				schroeder1905(
 					313,
 					'Les sapèques de zinc manquent de solidité, elles sont très cassantes et se brisent comme du verre'
-				)
-			),
-			fr(
-				sapequesPress(
-					'L’Éveil économique de l’Indochine, 5 February 1933',
-					'la ligature vaut 60 grandes sapèques ou 100 petites, ou encore 600 sapèques de zinc'
 				)
 			)
 		]
@@ -6347,11 +6065,6 @@ export const HISTORIES: History[] = [
 				])
 			),
 			es(
-				garciaModerna(169, [
-					'el papel moneda, que por la voluntad de los tenedores había desaparecido de la circulación'
-				])
-			),
-			es(
 				garciaModerna(190, [
 					'el decreto de 11 de febrero fijando definitivamente el cambio de cuatrocientas unidades papel por un peso fuerte, de las emisiones correspondientes á las decretadas el 23 de octubre de 1865, el 12 de marzo, 13 de abril y 29 de julio de 1866; el 31 de mayo, 20 de octubre y 30 de noviembre de 1867'
 				])
@@ -6420,16 +6133,16 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
-				butlin1953(
-					72,
-					'Before 1810 it meant primarily copper coin, promissory notes and at times wheat. Under Macquarie it was perhaps more restricted, usually signifying promissory notes, while by the middle 1820’s it had come to include dollars when these were reckoned as equivalent to 5s.'
-				)
-			),
-			en(
 				book(
 					'chalmers-1893',
 					244,
 					'a currency, consisting principally of personal promissory notes, was established in the colony'
+				)
+			),
+			en(
+				butlin1953(
+					72,
+					'Before 1810 it meant primarily copper coin, promissory notes and at times wheat. Under Macquarie it was perhaps more restricted, usually signifying promissory notes, while by the middle 1820’s it had come to include dollars when these were reckoned as equivalent to 5s.'
 				)
 			)
 		]
@@ -6563,12 +6276,6 @@ export const HISTORIES: History[] = [
 					'Hyderabadi rupee',
 					'In 1950, the Indian rupee was introduced alongside the local currency, with the relationship of 7 Hyderabadi rupees = 6 Indian rupees being used. In 1951, the Hyderabadi rupee ceased to be issued and the Indian rupee became the main circulating currency, although the Hyderabadi rupee was not demonetised until 1959.'
 				)
-			),
-			en(
-				doc(
-					'hyderabad-bulletin-1949',
-					'The buying and selling exchange rates in July, 1949 stood unchanged at Rs. 116-8-0 and Rs. 116-12-0'
-				)
 			)
 		]
 	},
@@ -6579,12 +6286,6 @@ export const HISTORIES: History[] = [
 				daiIchi1909(
 					3,
 					'In the 11th year of King In-cho (1633 A.D.) an order was given to the Sang pyong chung, which was a kind of famine relief office, to manufacture a copper coin, circular in form, with a square hole in the centre'
-				)
-			),
-			en(
-				daiIchi1909(
-					6,
-					'It was a new system fairly well organized on a silver standard, but poorly carried out.'
 				)
 			),
 			en(
@@ -6615,14 +6316,14 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-TZS',
 		excerpts: [
-			en(doc('syb-1896', 'The dollar has a fixed value of 2 rupees 2 annas')),
 			en(wiki('Zanzibari ryal', 'circulated alongside the Indian rupee and Maria Theresa thaler')),
 			en(
 				wiki('Zanzibari ryal', [
 					'In 1882 (A.H. 1299), coins were introduced in denominations of 1 pysa, 1⁄4, 1⁄2, 1, 2+1⁄2 and 5 ryals. The pysa was struck in copper, with the 1⁄4, 1⁄2 and 1 ryal in silver and the 2+1⁄2 and 5 ryals struck in gold.',
 					'Only the 1 and 5 ryal were put in circulation; for the 1⁄4, 1⁄2, and 2+1⁄2 ryal only patterns were struck.'
 				])
-			)
+			),
+			en(doc('syb-1896', 'The dollar has a fixed value of 2 rupees 2 annas'))
 		]
 	},
 	{
@@ -6674,13 +6375,13 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-XTB',
 		excerpts: [
+			en(doc('walsh-1906', ['the Nepal Government stopped the coining of silver for Tibet.'])),
 			en(
 				doc('walsh-1906', [
 					'the coinage of Tibet is very simple, consisting of a single coin, the tang-ka, the value of which is nominally six annas, though three of them exchange for an Indian rupee.',
 					'Its weight, however, varies'
 				])
 			),
-			en(doc('walsh-1906', ['the Nepal Government stopped the coining of silver for Tibet.'])),
 			en(
 				doc(
 					'bell-1928',
@@ -6723,13 +6424,6 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Sicilian piastra',
 					'The Sicilian piastra was subdivided into 12 tarì, each of 20 grana or 120 piccoli. The oncia was worth 30 tarì'
-				)
-			),
-			it(
-				book(
-					'bianchini-sicilia-v2',
-					210,
-					'con legge del 29 dicembre 1745 il Sovrano venne più solennemente a fare siffatto ragguaglio tra la siciliana e la napolitana moneta'
 				)
 			),
 			it(
@@ -6859,13 +6553,13 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Venetian lira',
-					'The Venetian lira piccola was supplanted in the 19th century by the Italian lira of the Napoleonic Kingdom of Italy in 1806 and the Lombardy-Venetian lira of the Austrian Empire. The Italian lira was reintroduced by the Republic of San Marco in 1848 at par with the French franc, which finally replaced all previous currencies as well as the lira piccola, with the latter valued at 0.5116 Italian lira.'
+					'The provisional government issued silver tolleros worth 10 lire piccole in 1797. These were followed during the Austrian occupation by silver 1⁄2, 1, 1+1⁄2 and 2 lire provinciale worth much less than the lira piccola. Rejection of these coins led to the later issuance of the lira austriaca from 1815 to 1848.'
 				)
 			),
 			en(
 				wiki(
 					'Venetian lira',
-					'The provisional government issued silver tolleros worth 10 lire piccole in 1797. These were followed during the Austrian occupation by silver 1⁄2, 1, 1+1⁄2 and 2 lire provinciale worth much less than the lira piccola. Rejection of these coins led to the later issuance of the lira austriaca from 1815 to 1848.'
+					'The Venetian lira piccola was supplanted in the 19th century by the Italian lira of the Napoleonic Kingdom of Italy in 1806 and the Lombardy-Venetian lira of the Austrian Empire. The Italian lira was reintroduced by the Republic of San Marco in 1848 at par with the French franc, which finally replaced all previous currencies as well as the lira piccola, with the latter valued at 0.5116 Italian lira.'
 				)
 			)
 		]
@@ -6947,12 +6641,6 @@ export const HISTORIES: History[] = [
 					16,
 					'Currency: Spanish currency, mainly gold and silver coins, to 30 September 1898; pound sterling from 1 October 1898.'
 				)
-			),
-			en(
-				doc(
-					'banknotenews-garcia-2012',
-					'Gibraltar adopted sterling currency as the only legal tender in Gibraltar in 1898.'
-				)
 			)
 		]
 	},
@@ -6976,6 +6664,12 @@ export const HISTORIES: History[] = [
 	{
 		id: 'HNL',
 		excerpts: [
+			es(
+				doc(
+					'tunota-lempira-2026',
+					'El 3 de abril de 1926, Honduras dio un giro: adoptó oficialmente el lempira como su moneda nacional.'
+				)
+			),
 			en(
 				wiki(
 					'Honduran lempira',
@@ -6987,18 +6681,13 @@ export const HISTORIES: History[] = [
 					'Honduran lempira',
 					'The Bank of Honduras and the Banco Atlantida issued the first lempira banknotes in 1932. They were in denominations of 1, 2, 5, 10 and 20 lempiras. The Central Bank of Honduras took over production of paper money in 1950, introducing 50 and 100 lempiras notes in 1950, followed by the 500-lempiras note in 1995.'
 				)
-			),
-			es(
-				doc(
-					'tunota-lempira-2026',
-					'El 3 de abril de 1926, Honduras dio un giro: adoptó oficialmente el lempira como su moneda nacional.'
-				)
 			)
 		]
 	},
 	{
 		id: 'MXP',
 		excerpts: [
+			en(wiki('Mexican peso', 'The first Mexican mint to produce pesos was established in 1535.')),
 			en(
 				wiki(
 					'Mexican peso',
@@ -7010,20 +6699,12 @@ export const HISTORIES: History[] = [
 					'Mexican peso',
 					'15 or 16 silver reales were worth a gold escudo, and eight-real coins of 24.44 g fine silver were widely called pesos in Spanish America and dollars in Britain and its American colonies. These pesos, or dollars, were minted from the rich silver mine outputs of modern-day Mexico and Bolivia and exported in large quantities to Europe and Asia. These pesos served as a global silver standard reserve currency until the start of the 20th century and became the model for the various pesos of Spanish America as well as (among others) the United States dollar, Chinese yuan and Japanese yen. Mexican silver pesos of original cap-and-ray design were legal tender in the United States until 1857 and in China until 1935.'
 				)
-			),
-			en(wiki('Mexican peso', 'The first Mexican mint to produce pesos was established in 1535.'))
+			)
 		]
 	},
 	{
 		id: 'SAR',
 		excerpts: [
-			en(doc('syb-1930', 'On January 22, 1928, a new silver currency the Riyal')),
-			en(
-				doc(
-					'syb-1934',
-					'Ten Riyals = £1 (gold) at par, but the Riyal, in December, 1933, was quoted at 23 to the £ sterling'
-				)
-			),
 			en(
 				wiki(
 					'Saudi riyal',
@@ -7031,9 +6712,9 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
-				wiki(
-					'Saudi riyal',
-					'In 1960, the system was changed to 20 qirsh to a riyal, which was followed in 1963 by the introduction of the halala, one hundredth of a riyal. Some Saudi coins still bear denominations in qirsh, but it is no longer commonly used.'
+				doc(
+					'syb-1934',
+					'Ten Riyals = £1 (gold) at par, but the Riyal, in December, 1933, was quoted at 23 to the £ sterling'
 				)
 			),
 			en(
@@ -7042,6 +6723,12 @@ export const HISTORIES: History[] = [
 					'corresponding to 20/04/1952.',
 					'Since then, SAMA has undertaken several key roles, including the issuance of Saudi currency'
 				])
+			),
+			en(
+				wiki(
+					'Saudi riyal',
+					'In 1960, the system was changed to 20 qirsh to a riyal, which was followed in 1963 by the introduction of the halala, one hundredth of a riyal. Some Saudi coins still bear denominations in qirsh, but it is no longer commonly used.'
+				)
 			)
 		]
 	},
@@ -7085,6 +6772,12 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'New Zealand pound',
+					'Between 1852 and 1856, the Colonial Bank of Issue was the only banknote issuing body. Public distrust of these notes soon led to their redemption with Union Bank notes. The discovery of gold in 1861 encouraged competing banks into New Zealand leading to a variety of note issue. By 1924, public demand for convenience in usage led to the six remaining issuing banks agreeing a "Uniform" standard size and colour for each denomination.'
+				)
+			),
+			en(
+				wiki(
+					'New Zealand pound',
 					'Up until the outbreak of the First World War, the New Zealand pound was at parity with one pound sterling.'
 				)
 			),
@@ -7092,12 +6785,6 @@ export const HISTORIES: History[] = [
 				wiki(
 					'New Zealand pound',
 					'As a result of the Great Depression of the early 1930s, the New Zealand agricultural export market to the UK was badly affected. Australian banks, which controlled the New Zealand exchanges with London, devalued the New Zealand pound to match the value of the Australian pound in 1933, from parity or £NZ 1 = £1 sterling to £NZ 1 = 16s sterling (£0.8). In 1948, it returned to parity with sterling or £NZ 1 = £1 sterling.'
-				)
-			),
-			en(
-				wiki(
-					'New Zealand pound',
-					'Between 1852 and 1856, the Colonial Bank of Issue was the only banknote issuing body. Public distrust of these notes soon led to their redemption with Union Bank notes. The discovery of gold in 1861 encouraged competing banks into New Zealand leading to a variety of note issue. By 1924, public demand for convenience in usage led to the six remaining issuing banks agreeing a "Uniform" standard size and colour for each denomination.'
 				)
 			)
 		]
@@ -7109,12 +6796,6 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Burmese rupee',
 					'When Burma was conquered by the British, the Indian rupee replaced the kyat at par. From 1897, the government of India issued notes in Rangoon of the same general type as were issued in India but featuring languages used in Burma rather than those of India. In 1917 and again from 1927, Indian notes were overprinted for use in Burma. When Burma became a separate colony in 1937, a separate issue of paper money was made for use only in Burma but no separate coinage was issued.'
-				)
-			),
-			en(
-				wiki(
-					'Burmese rupee',
-					'Between 1897 and 1922, notes for 5, 10 and 100 rupees were issued which differed from the Indian notes only in the languages used. In 1917, Indian 2+1⁄2 rupees notes were overprinted for use in Burma, with 50 rupees in 1927 and 100 rupees  between 1927 and 1937 also being overprinted for the same purpose.'
 				)
 			)
 		]
@@ -7140,7 +6821,12 @@ export const HISTORIES: History[] = [
 					'United States currency replaced the British West African pound in Liberia in 1935. Starting in 1937, Liberia issued its own coins which circulated alongside US currency.'
 				)
 			),
-			en(doc('liberia-barclay', 'when in December 1943 President Edwin Barclay'))
+			en(
+				wiki('Liberian dollar', [
+					"The flight of suitcase-loads of USD paper by Americo-Liberians following the April 12, 1980, coup d'état created a currency shortage. This was remedied by minting of the Liberian $5 coins. The seven-sided coins were the same size and weight as the one-dollar coin; this prevented corrupt members of elite society leaving the country with Liberia's money.",
+					'The design was modified during the 1990-2004 civil war to ostracize notes looted from the Central Bank of Liberia. This effectively created two currency zones—the new "Liberty" notes were legal tender in government-held areas (primarily Monrovia), while the old notes were legal tender in non-government areas. Each was not considered legal in the other territory.'
+				])
+			)
 		]
 	},
 	{
@@ -7242,12 +6928,6 @@ export const HISTORIES: History[] = [
 					'Ecuadorian peso',
 					'Paper money was only issued by private banks. The Banco Particular de Descuento y Circulación de Guayaquil issued notes between 1862 and 1866 in denominations of 2 and 4 reales and 1, 5, 10, 20, 50, and 100 pesos. The Banco del Ecuador issued denominations of 2 and 4 reales and 1, 4, 5, and 10 pesos between 1868 and 1887. Some 1 and 5 peso notes were later overprinted for use as 80 centavo and 4 sucre notes, due to a conversion rate of 5 pesos = 4 sucres for the notes of this bank.'
 				)
-			),
-			en(
-				wiki(
-					'Ecuadorian peso',
-					'The Banco de Circulación y Descuento issued 4 real and 1, 4, 5, 10, and 20 peso notes in the 1860s, whilst the Banco Nacional issued notes in the 1870s in denominations of 2 and 4 reales and 1, 5, 10, 20, and 100 pesos. The Banco de Quito issued notes in denominations of 2 reales and 1, 5, 10, 20, and 100 pesos between 1874 and 1880; the Banco de la Unión issued notes between 1882 and 1893 in denominations of 1, 5, 10, 20, and 100 pesos; and the Banco Anglo-Ecuatoriano issued notes in 1884 for 1, 5, and 10 pesos.'
-				)
 			)
 		]
 	},
@@ -7268,6 +6948,12 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Iranian qiran',
+					'Until 1876, silver coins were minted in denominations of 1⁄8, 1⁄4, 1⁄2 and 1 qiran. A milled coinage was introduced in 1876, with denominations of 12, 25, 50, 100 and 200 dinar, 1⁄4, 1⁄2, 1, 2 and 5 qiran. Gold coins and banknotes were denominated in toman.'
+				)
+			),
+			en(
+				wiki(
+					'Iranian qiran',
 					'From 1874 to 1895, the value of the qiran depreciated by half relative to sterling, from 1 qiran equal to 9.6d. (25 qirans for £1) to 4.8d. (50 qirans per pound), which then kept that value for the next few years.'
 				)
 			),
@@ -7275,12 +6961,6 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Iranian qiran',
 					'In 1930, it was pegged to sterling at 59.75 qirans per pound, although a regulated parallel market existed where the price of sterling was much higher than the aforementioned legal rate.'
-				)
-			),
-			en(
-				wiki(
-					'Iranian qiran',
-					'Until 1876, silver coins were minted in denominations of 1⁄8, 1⁄4, 1⁄2 and 1 qiran. A milled coinage was introduced in 1876, with denominations of 12, 25, 50, 100 and 200 dinar, 1⁄4, 1⁄2, 1, 2 and 5 qiran. Gold coins and banknotes were denominated in toman.'
 				)
 			)
 		]
@@ -7291,13 +6971,13 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Paraguayan peso',
-					'In 1867, Paraguay issued its first gold coins, for 4 pesos, during the War of the Triple Alliance. Copper coins were issued in 1870 in denominations of 1, 2 and 4 centesimos, followed in 1889 by silver 1 peso. In 1900, cupro-nickel 5, 10 and 20 centavos were introduced, followed in 1925 by cupro-nickel 50 centavos and 1 and 2 pesos. In 1938, aluminium replaced cupro-nickel in these last three denominations, with cupro-nickel 5 and 10 pesos introduced the following year.'
+					'In 1856, the National Treasury issued notes in denominations of 1⁄2 and 4 reales, 1 and 2 pesos. These were followed by notes for 1 and 2 reales, 3, 4, 5 and 10 pesos by 1870.'
 				)
 			),
 			en(
 				wiki(
 					'Paraguayan peso',
-					'In 1856, the National Treasury issued notes in denominations of 1⁄2 and 4 reales, 1 and 2 pesos. These were followed by notes for 1 and 2 reales, 3, 4, 5 and 10 pesos by 1870.'
+					'In 1867, Paraguay issued its first gold coins, for 4 pesos, during the War of the Triple Alliance. Copper coins were issued in 1870 in denominations of 1, 2 and 4 centesimos, followed in 1889 by silver 1 peso. In 1900, cupro-nickel 5, 10 and 20 centavos were introduced, followed in 1925 by cupro-nickel 50 centavos and 1 and 2 pesos. In 1938, aluminium replaced cupro-nickel in these last three denominations, with cupro-nickel 5 and 10 pesos introduced the following year.'
 				)
 			)
 		]
@@ -7307,8 +6987,8 @@ export const HISTORIES: History[] = [
 		excerpts: [
 			en(
 				wiki(
-					'Penny (English coin)',
-					'The penny initially weighed 20 to 22.5 modern grains (1.3 to 1.5 g). It was standardized to 32 Tower grains, 1⁄240 of a Tower pound (approx. 350 g). The alloy was set to sterling silver of .925 fineness in 1158 under King Henry II. The weight standard was changed to the Troy pound (373.242 g) in 1527 under Henry VIII, i.e. a pennyweight became about 1.555 grams. As the purity and weight of the coin was critical, the name of the moneyer who manufactured the coin, and at which mint, often appeared on the reverse side of the coin.'
+					'History of the English penny (c. 600 – 1066)',
+					'It appears likely that production started at roughly the same time at London, Canterbury and East Anglia, perhaps c. 765–70, and the bulk of the coinage – including the portrait coinage – was probably produced in the 770s and 80s.'
 				)
 			),
 			en(
@@ -7319,8 +6999,8 @@ export const HISTORIES: History[] = [
 			),
 			en(
 				wiki(
-					'History of the English penny (c. 600 – 1066)',
-					'It appears likely that production started at roughly the same time at London, Canterbury and East Anglia, perhaps c. 765–70, and the bulk of the coinage – including the portrait coinage – was probably produced in the 770s and 80s.'
+					'Penny (English coin)',
+					'The penny initially weighed 20 to 22.5 modern grains (1.3 to 1.5 g). It was standardized to 32 Tower grains, 1⁄240 of a Tower pound (approx. 350 g). The alloy was set to sterling silver of .925 fineness in 1158 under King Henry II. The weight standard was changed to the Troy pound (373.242 g) in 1527 under Henry VIII, i.e. a pennyweight became about 1.555 grams. As the purity and weight of the coin was critical, the name of the moneyer who manufactured the coin, and at which mint, often appeared on the reverse side of the coin.'
 				)
 			)
 		]
@@ -7680,6 +7360,12 @@ export const HISTORIES: History[] = [
 		id: 'KYD',
 		excerpts: [
 			en(
+				doc('cima-currency', [
+					'The Cayman Islands Currency Board was created by the Currency Law of 1971 for the purpose of administering the physical issue and redemption of currency.',
+					'In 1971, the introduction of Cayman currency was based upon a decimal system consisting of four notes of $1, $5, $10, and $25'
+				])
+			),
+			en(
 				doc(
 					'enwiki-cayman-islands-dollar',
 					'The Cayman Islands dollar was introduced in 1972 (10 years after separation from the Colony of Jamaica), replacing the Jamaican dollar at par. Jamaican currency and Cayman Islands dollars both remained legal tender until 31 August 1972,'
@@ -7698,22 +7384,6 @@ export const HISTORIES: History[] = [
 				follows: true,
 				cite: doc(
 					'enwiki-cayman-islands-dollar',
-					'In 1983, the 1974 law was repealed and replaced by the Currency Law Revised, which itself was replaced in 1997 by section 22 of the Monetary Authority Law.'
-				)
-			},
-			{
-				// After the last, with only a footnote mark between.
-				follows: true,
-				cite: doc(
-					'enwiki-cayman-islands-dollar',
-					'Under section 22 of the 2013 revision of the Monetary Authority Law, the value of the Cayman dollar in United States Dollars is determined by the Governor.'
-				)
-			},
-			{
-				// After the last, with only a footnote mark between.
-				follows: true,
-				cite: doc(
-					'enwiki-cayman-islands-dollar',
 					'In February 2023, it was reported that the Monetary Authority was seeking public input for a new set of coin and banknote designs, which will feature King Charles III. Following the completion of this process, the Monetary Authority will authorise production of the new designs, then gradually phase them into circulation.'
 				)
 			},
@@ -7722,12 +7392,6 @@ export const HISTORIES: History[] = [
 					'enwiki-cayman-islands-dollar',
 					'The Cayman Islands dollar has been pegged to the United States dollar at 1 Cayman Islands dollar = 1.2 U.S. dollars since 1 April 1974.'
 				)
-			),
-			en(
-				doc('cima-currency', [
-					'The Cayman Islands Currency Board was created by the Currency Law of 1971 for the purpose of administering the physical issue and redemption of currency.',
-					'In 1971, the introduction of Cayman currency was based upon a decimal system consisting of four notes of $1, $5, $10, and $25'
-				])
 			)
 		]
 	},
@@ -7815,7 +7479,7 @@ export const HISTORIES: History[] = [
 			en(
 				doc(
 					'enwiki-papua-new-guinean-kina',
-					'The kina was introduced on 19 April 1975 and circulated along with the Australian dollar until 31 December 1975. The two currencies were equal in value (K1 = A$1). The next day, the dollar ceased to be legal tender in Papua New Guinea.[citation needed ]'
+					'The kina was introduced on 19 April 1975 and circulated along with the Australian dollar until 31 December 1975. The two currencies were equal in value (K1 = A$1). The next day, the dollar ceased to be legal tender in Papua New Guinea.'
 				)
 			),
 			en(
@@ -8295,12 +7959,6 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Polish złoty',
-					'The first form of tangible currency in Poland was the denarius (denar), which began circulating in the 10th century. During this period, Polish coinage had a single face value and was minted from bullion (primarily silver, but also compounded with copper and other precious metals). The standard unit of mass used at the time was the grzywna rather than the pound, with one grzywna being equivalent to 240 denars. From the 1300s to the mid-16th century, the Prague groschen (or groat) dominated the market and its high supply reduced the demand for a national currency across Central Europe. Certain cities and autonomous regions of the Polish Kingdom held the privilege of minting their own currency, for instance the shilling (szeląg) in the Duchy of Prussia, which Poland co-adopted in 1526.'
-				)
-			),
-			en(
-				wiki(
-					'Polish złoty',
 					'On 19 November O.S. (1 December N.S.) 1815, the law regarding the monetary system of Congress Poland (in Russia) was passed, which pegged the złoty at 15 kopecks (0.15 Imperial roubles, or almost 2.7 g fine silver) and the groszy at 1⁄2 kopeck, and with silver 1, 2, 5 and 10 złotych coins issued from 1816 to 1855.'
 				)
 			),
@@ -8322,10 +7980,11 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
-				wiki(
-					'Maldivian rufiyaa',
-					'In 1990, the ISO 4217 code was changed from MVQ (Maldive rupee) into MVR (rufiyaa).'
-				)
+				doc('monetaryframeworks-maldives', [
+					'from 1981 by new Maldivian Monetary Authority (MMA), which will in time undertake basic central bank functions',
+					'including issue of rufiyaa in place of previous rupee',
+					'1982 Maldivian rufiyaa made sole legal medium of exchange'
+				])
 			),
 			en(
 				wiki(
@@ -8336,15 +7995,8 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Maldivian rufiyaa',
-					'The previous series of banknotes were issued in 1983 in denominations of Rf. 2, Rf. 5, Rf. 10, Rf. 20, Rf. 50 and Rf. 100. Rf. 500 banknotes were added in 1990, with the Rf. 2 replaced by a coin in 1995.'
+					'In 1990, the ISO 4217 code was changed from MVQ (Maldive rupee) into MVR (rufiyaa).'
 				)
-			),
-			en(
-				doc('monetaryframeworks-maldives', [
-					'from 1981 by new Maldivian Monetary Authority (MMA), which will in time undertake basic central bank functions',
-					'including issue of rufiyaa in place of previous rupee',
-					'1982 Maldivian rufiyaa made sole legal medium of exchange'
-				])
 			)
 		]
 	},
@@ -8435,13 +8087,13 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Hawaiian dollar',
-					"In 1883, Kingdom of Hawai'i official silver coinage were issued in the denominations of one dime (ʻumi keneta in Hawaiian), quarter dollar (hapahā), half dollar (hapalua) and one dollar (ʻakahi dala). 26 proof sets were struck by the Philadelphia Mint and contained the umi keneta, hapaha, hapalua, and akahi dala. 20 proof specimens in the denomination of an eighth dollar (hapawalu) were also struck. The Kingdom of Hawai'i desired to conform to the United States silver coinage denominations and selected the umi keneta over the hapawalu. The silver coins issued for circulation in the Kingdom was struck by the San Francisco Mint."
+					"In 1879, the Department of Finance issued Hawaiʻi's first paper money, silver coin deposit certificates for $10, $20, $50 and $100. However, these notes were issued only in small numbers and US notes made up the bulk of circulating paper money. From 1884, only US gold coins were legal tender for amounts over $10."
 				)
 			),
 			en(
 				wiki(
 					'Hawaiian dollar',
-					"In 1879, the Department of Finance issued Hawaiʻi's first paper money, silver coin deposit certificates for $10, $20, $50 and $100. However, these notes were issued only in small numbers and US notes made up the bulk of circulating paper money. From 1884, only US gold coins were legal tender for amounts over $10."
+					"In 1883, Kingdom of Hawai'i official silver coinage were issued in the denominations of one dime (ʻumi keneta in Hawaiian), quarter dollar (hapahā), half dollar (hapalua) and one dollar (ʻakahi dala). 26 proof sets were struck by the Philadelphia Mint and contained the umi keneta, hapaha, hapalua, and akahi dala. 20 proof specimens in the denomination of an eighth dollar (hapawalu) were also struck. The Kingdom of Hawai'i desired to conform to the United States silver coinage denominations and selected the umi keneta over the hapawalu. The silver coins issued for circulation in the Kingdom was struck by the San Francisco Mint."
 				)
 			)
 		]
@@ -8526,7 +8178,7 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Somali somalo',
-					'On 27 January 1950, Italy was given financial administration of the Territory (of former Italian Somalia). As early as 1948 Italy had been considering the options for currencies in Somalia, in anticipation that the territory would be returned to its control. After rejecting the idea of re-introducing the Italian lira, or a currency linked to the lira, it was decided to introduce a new currency. The new currency was denominated the ‘Somalo’ and it was authorized by the Trusteeship Administration\'s Ordinance No.14 of 16 May 1950. The Somalo was valued at 0.124414 grammes of fine gold and was, significantly, the same value as the East African shilling. By making the Somalo equivalent to the East African shilling, it was anticipated that the transition to the new currency would be as painless as possible.In adopting the value of the East African shilling, it was also decided to utilize the same denominations in which the East African shillings were issued, although not all denominations issued by the East African Currency Board were adopted for the new currency. Notes were prepared in the denominations of 1, 5, 10, 20 and 100 Somali. (‘Somali’ being the plural of ‘Somalo’.) Coins were prepared in denominations of 1 Somalo, 50, 10, 5 and 1 "Centesimi". The designs for the notes and coins were detailed in Ordinances No.15 of 18 May 1950 and No.44 of 22 July 1950.Peter Symes.'
+					'On 27 January 1950, Italy was given financial administration of the Territory (of former Italian Somalia). As early as 1948 Italy had been considering the options for currencies in Somalia, in anticipation that the territory would be returned to its control. After rejecting the idea of re-introducing the Italian lira, or a currency linked to the lira, it was decided to introduce a new currency. The new currency was denominated the ‘Somalo’ and it was authorized by the Trusteeship Administration\'s Ordinance No.14 of 16 May 1950. The Somalo was valued at 0.124414 grammes of fine gold and was, significantly, the same value as the East African shilling. By making the Somalo equivalent to the East African shilling, it was anticipated that the transition to the new currency would be as painless as possible.In adopting the value of the East African shilling, it was also decided to utilize the same denominations in which the East African shillings were issued, although not all denominations issued by the East African Currency Board were adopted for the new currency. Notes were prepared in the denominations of 1, 5, 10, 20 and 100 Somali. (‘Somali’ being the plural of ‘Somalo’.) Coins were prepared in denominations of 1 Somalo, 50, 10, 5 and 1 "Centesimi". The designs for the notes and coins were detailed in Ordinances No.15 of 18 May 1950 and No.44 of 22 July 1950.'
 				)
 			),
 			en(
@@ -8611,12 +8263,6 @@ export const HISTORIES: History[] = [
 					'En 1884, una serie de diferentes monedas fueron marcadas con una flor de lis para su circulación en Puerto Rico. Los reales españoles de 2, 4 y 8, los 5 y 10 céntimos, los 20, 25 y 50 centavos estadounidenses y los dólares fueron todos marcados hasta que fueron canjeados en 1894. En 1895 las monedas de veinte centavos de plata y de un peso fueron introducidos, seguidos en 1896 por las monedas de plata con valor de 5, 10 y 40 centavos',
 					'El Tesoro Nacional emitió billetes de ocho reales en 1812 y 1813, seguido de billetes de tres y cinco pesos entre 1814 y 1819.',
 					'En 1889, el Banco Español de Puerto Rico emitió billetes con denominaciones de 5, 10, 20, 50, 100 y 200 pesos. El Ministerio de Ultramar emitió papel moneda con el valor de 1 peso. Los primeros billetes emitidos bajo la dominación estadounidense los hizo el Banco Español con valor de cinco pesos y estampados con las palabras ¨Moneda americana¨. La segunda emisión incluía pesos y dólares.'
-				])
-			),
-			es(
-				book('navarro-macuquina', 122, [
-					'Se procederá á recoger toda la moneda macuquina existente en',
-					'descuento oficial del doce y medio por ciento con que actualmente'
 				])
 			)
 		]
@@ -8730,13 +8376,6 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
-				doc('yurovsky-1925', [
-					'persisted in calling the notes of reduced denominations',
-					'more cumbrous equivalents, and reckoning in the same, the second decree remedied the inconvenience and the population did eventually get accustomed to',
-					'roubles by the name of one rouble.'
-				])
-			),
-			en(
 				doc('yurovsky-1925-reform', [
 					'During the last months of 1923, the Soviet money tokens ceased altogether to play a part in supporting the rate of the Tchervontzi.',
 					'During the autumn months of 1923 the People’s Commissariat of Finance had been actively engaged in preparing its plans, and in the beginning of 1924 they were put into practice.'
@@ -8748,19 +8387,19 @@ export const HISTORIES: History[] = [
 		id: 'X-SUD',
 		excerpts: [
 			en(
+				book(
+					'arnold-1937',
+					148,
+					'The notes were to be issued in units of 1, 2, 3, 5, 10, 25, and 50 chervontzy, one chervonetz being equal to ten rubles of the former Russian coinage'
+				)
+			),
+			en(
 				doc('yurovsky-1925-chervonets', [
 					'Its action took the form of granting the State Bank authority to issue notes, and it was in this manner that the Tchervonetz came into existence.',
 					'The issue commenced at the end of November, 1922',
 					'it was not until the beginning of the Autumn of 1923, that the Tchervonetz began to be used for the calculation of wages.',
 					'The relation of the Tchervonetz to the pound and dollar began indeed to acquire real significance ; and thanks to this relation the bank notes began actually to represent gold, and prices expressed in Tchervontzi, to assume the character of gold prices.'
 				])
-			),
-			en(
-				book(
-					'arnold-1937',
-					148,
-					'The notes were to be issued in units of 1, 2, 3, 5, 10, 25, and 50 chervontzy, one chervonetz being equal to ten rubles of the former Russian coinage'
-				)
 			),
 			en(
 				book(
@@ -8935,13 +8574,6 @@ export const HISTORIES: History[] = [
 			sq(
 				book(
 					'bank-of-albania-history',
-					88,
-					'Kartëmonedhat e reja të vëna në qarkullim ruajtën prerjet e emisionit të vitit 1947, ndërsa monedhat metalike me prerje 5, 2, 1 dhe 0,5 lekë nuk u këmbyen dhe vazhduan të mbeten në qarkullim.'
-				)
-			),
-			sq(
-				book(
-					'bank-of-albania-history',
 					89,
 					'Këmbimi i monedhës në vitin 1965, u bë në bazë të dekretit nr. 4028, datë 14.07.1965 dhe u realizua nga data 16 gusht deri më 15 tetor të këtij viti. Këmbimi i monedhës së vjetër në lekë me monedhën e re në lekë, u bë në përpjesëtim 10 lekë të vjetra me 1 lek të ri, pa asnjë kufizim.'
 				)
@@ -8997,14 +8629,14 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Netherlands Antillean guilder',
-					'In 1986, Aruba gained a status aparte and left the Netherlands Antilles. Shortly after that, Aruba began to issue its own currency, the Aruban florin, which replaced the Netherlands Antillean guilder at par.'
+					'In Papiamentu, the local language of Aruba, Bonaire and Curaçao, the guilder was called a "florin".'
 				)
 			),
 			en(
-				wiki(
-					'Netherlands Antillean guilder',
-					'In Papiamentu, the local language of Aruba, Bonaire and Curaçao, the guilder was called a "florin".'
-				)
+				wiki('Aruban florin', [
+					'The 5-florin was replaced in 2005 with a round gold-coloured coin, because the old square 5-florin coin was too easy to counterfeit.',
+					'In 1990, the bank issued the same denominations in a colourful new family of notes designed by Aruban artist Evelino Fingal. As director of the Archaeological Museum, Fingal found inspiration in old Indian paintings and pot shards. Fingal combined decorative motifs found on pre-Columbian pottery with pictures of animals unique to the island.'
+				])
 			)
 		]
 	},
@@ -9062,12 +8694,6 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Cruzado Plan',
 					'After the elections, the administration unfroze prices. The following year, inflation reaccelerated to a greater degree than before the plan.'
-				)
-			),
-			en(
-				doc(
-					'bcb-reforms',
-					'instituted the "CRUZADO NOVO" ( New Cruzado) as the unit of the monetary system, corresponding to one thousand "cruzados" and maintained the "centavo".'
 				)
 			)
 		]
@@ -9174,16 +8800,16 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
-				wiki(
-					'Fijian dollar',
-					'Despite Fiji having been a republic since 1987, coins and banknotes continued to feature Queen Elizabeth II until 2013, when her portrait was replaced with pictures of plants and animals.'
-				)
-			),
-			en(
 				book(
 					'imf-ar-1975',
 					66,
 					'The Fund noted the decision of Fiji to maintain the value of its currency in terms of a weighted basket of the currencies of major trading partners rather than in terms of the U.S. dollar.'
+				)
+			),
+			en(
+				wiki(
+					'Fijian dollar',
+					'Despite Fiji having been a republic since 1987, coins and banknotes continued to feature Queen Elizabeth II until 2013, when her portrait was replaced with pictures of plants and animals.'
 				)
 			)
 		]
@@ -9437,16 +9063,16 @@ export const HISTORIES: History[] = [
 	{
 		id: 'SIT',
 		excerpts: [
-			en(
-				wiki(
-					'Slovenian tolar',
-					'The name tolar comes from Thaler, and is cognate with dollar. The tolar was introduced on 8 October 1991. It replaced the 1990 (Convertible) version of Yugoslav dinar at parity. On 28 June 2004, the tolar was pegged against the euro in the ERM II, the European Union exchange rate mechanism.'
-				)
-			),
 			sl(
 				doc(
 					'si-gov-1991',
 					'Čimprejšnja uvedba lastne valute, ki je ena izmed prvin suverenosti, je bila nujna zaradi vdorov zveznih oblasti v monetarni sistem Jugoslavije in s tem samovoljnega dviganja inflacije.'
+				)
+			),
+			en(
+				wiki(
+					'Slovenian tolar',
+					'The name tolar comes from Thaler, and is cognate with dollar. The tolar was introduced on 8 October 1991. It replaced the 1990 (Convertible) version of Yugoslav dinar at parity. On 28 June 2004, the tolar was pegged against the euro in the ERM II, the European Union exchange rate mechanism.'
 				)
 			),
 			en(
@@ -9715,14 +9341,14 @@ export const HISTORIES: History[] = [
 			),
 			en(
 				wiki(
-					'East African shilling',
-					"It was replaced by local currencies (Kenyan shilling, Ugandan shilling, and Tanzanian shilling) following the territories' independence."
+					'East African Currency Board',
+					"For most of its existence, the EACB's main function was to issue and maintain the local East African shilling at par with the British shilling. This was done by ensuring that the local currency was adequately backed by sterling securities."
 				)
 			),
 			en(
 				wiki(
-					'East African Currency Board',
-					"For most of its existence, the EACB's main function was to issue and maintain the local East African shilling at par with the British shilling. This was done by ensuring that the local currency was adequately backed by sterling securities."
+					'East African shilling',
+					"It was replaced by local currencies (Kenyan shilling, Ugandan shilling, and Tanzanian shilling) following the territories' independence."
 				)
 			)
 		]
@@ -9743,15 +9369,15 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
-				doc(
-					'bog-evolution',
-					'The second issue of currency was in early 1965, when Ghana decided to leave the British colonial monetary system and adopt the widely accepted decimal system. Accordingly, Cedi notes and Pesewa coins were introduced on the 19th July, 1965 to replace the Ghana pounds, shillings and pence. The cedi was equivalent to eight shillings and four pence (8s 4d)'
-				)
-			),
-			en(
 				wiki(
 					'West African Currency Board',
 					'Ghana\'s first finance minister Komla Agbeli Gbedemah declared: "A Currency Board is the financial hallmark of colonialism. And it is a dead thing as well, an automatic machine which has no volition of its own".'
+				)
+			),
+			en(
+				doc(
+					'bog-evolution',
+					'The second issue of currency was in early 1965, when Ghana decided to leave the British colonial monetary system and adopt the widely accepted decimal system. Accordingly, Cedi notes and Pesewa coins were introduced on the 19th July, 1965 to replace the Ghana pounds, shillings and pence. The cedi was equivalent to eight shillings and four pence (8s 4d)'
 				)
 			)
 		]
@@ -9822,12 +9448,6 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Jamaican pound',
 					'In 1839 an act was passed by British Parliament declaring that as of December 31, 1840, only sterling coinage would be legal tender in Jamaica, demonetising all of the Spanish coins, with the exception of the gold doubloon which was valued at £3 4s.'
-				)
-			),
-			en(
-				wiki(
-					'Jamaican pound',
-					'The Commissioners of Currency issued the first notes under these laws on 15 March 1920, in the denominations of 2/6, 5/–, and 10/–'
 				)
 			),
 			en(
@@ -9967,8 +9587,7 @@ export const HISTORIES: History[] = [
 					'Danish West Indian rigsdaler',
 					'In 1784 and 1785, some Danish 5 rigsdaler courant notes were reissued for use in the West Indies with new denomination of 6+1⁄4 rigsdaler printed on the previously blank reverses. Regular issues began in 1788 with denominations of 20, 50 and 100 rigsdaler. 5 and 10 rigsdaler notes were added in 1806 when the 20 rigsdaler denomination was discontinued.'
 				)
-			),
-			en(wiki('Danish West Indian daler', 'The daler replaced the rigsdaler in 1849.'))
+			)
 		]
 	},
 	{
@@ -10296,7 +9915,6 @@ export const HISTORIES: History[] = [
 					"En 1855, il faut 12 gourdes papier pour un dollar (ou piastre d'argent), contre 3 dix ans plus tôt. En 1867, il en faut 30 et les émissions papier s'élèvent à 130 millions de gourdes. Au moment de la révolution en décembre 1869, le volume de papier atteint son pic, soit 450 millions."
 				])
 			),
-			en(wiki('Haitian gourde', 'In 1870 the gourde was revalued at a rate of ten to one.')),
 			en(
 				doc('frus-1873-205', [
 					'The revolutions that followed from 1843 necessitated the continual yearly emission of paper money, and caused it to steadily decline in value so as to be worth but twenty gourdes to the American silver dollar at the fall of Soulouque, in 1859; but thirty gourdes to the American silver dollar at the fall of Geffrard, in 1867',
@@ -10309,15 +9927,15 @@ export const HISTORIES: History[] = [
 		id: 'X-HTB',
 		excerpts: [
 			en(
-				doc('frus-1873-208', [
-					'even at the low rate of three hundred paper dollars to one dollar specie, which has been fixed by the government.',
-					'after a delay of four months from the 15th of December instant, the paper currency shall cease entirely to be a legal tender in this republic'
-				])
-			),
-			en(
 				wiki('Haitian gourde', [
 					'In 1870 the gourde was revalued at a rate of ten to one. Only banknotes were issued for this second gourde, with the government issuing notes of G 10 and G 25.',
 					'In 1872, the gourde was again revalued, this time at a rate of three hundred to one. In the early years of this third gourde, only banknotes were being issued and the name piastre was sometimes used instead of gourde, especially on a banknote issue dated 1875.'
+				])
+			),
+			en(
+				doc('frus-1873-208', [
+					'even at the low rate of three hundred paper dollars to one dollar specie, which has been fixed by the government.',
+					'after a delay of four months from the 15th of December instant, the paper currency shall cease entirely to be a legal tender in this republic'
 				])
 			),
 			fr(
@@ -10350,15 +9968,6 @@ export const HISTORIES: History[] = [
 					'In 1854, Portugal adopted a gold standard with the milréis equal to 1.62585 g fine gold. This standard was maintained until 1891.'
 				])
 			),
-			{
-				...en(
-					wiki(
-						'Portuguese real',
-						'In 1911, the escudo replaced the real at the rate of 1 escudo = 1,000 réis as the Portuguese currency unit'
-					)
-				),
-				follows: true
-			},
 			en(
 				book('conant-1915', 320, [
 					'The Bank of Portugal has been from the beginning little more than a gigantic paper-money machine for meeting the necessities of the state.'
@@ -10401,11 +10010,6 @@ export const HISTORIES: History[] = [
 				])
 			),
 			en(
-				book('bccb-1961', 4, [
-					'Currency notes were issued by the Board for the first time on 15th August, 1951, and coins on 15th November, 1955.'
-				])
-			),
-			en(
 				wiki(
 					'British West Indies dollar',
 					'In 1946, a West Indian Currency Conference saw Barbados, British Guiana, the Leeward Islands, Trinidad and Tobago and the Windward Islands agree to establish a unified decimal currency system based on a West Indian dollar to replace the current arrangement of having three different Boards of Commissioners of Currency (for Barbados (which also served the Leeward and Windward Islands), British Guiana and Trinidad & Tobago).'
@@ -10415,6 +10019,11 @@ export const HISTORIES: History[] = [
 				wiki('British West Indies dollar', [
 					'In 1949, the British government formalized the dollar system of accounts in British Guiana and the Eastern Caribbean territories by introducing the British West Indies dollar (BWI$) at the already existing conversion rate of $4.80 per pound sterling (or $1 = 4 shillings 2 pence).',
 					'In 1950, the British Caribbean Currency Board (BCCB) was set up in Trinidad with the sole right to issue notes and coins of the new unified currency and given the mandate of keeping full foreign exchange cover to ensure convertibility at $4.80 per pound sterling.'
+				])
+			),
+			en(
+				book('bccb-1961', 4, [
+					'Currency notes were issued by the Board for the first time on 15th August, 1951, and coins on 15th November, 1955.'
 				])
 			)
 		]
@@ -10452,17 +10061,17 @@ export const HISTORIES: History[] = [
 		id: 'BSD',
 		excerpts: [
 			en(
+				wiki('Bahamian dollar', [
+					'In 1965, the Currency Board Act was enacted to decimalize the Bahamian currency. This act changed the currency designation from the Bahamian pound to the Bahamian dollar, and the dollar became the official currency in 1966.',
+					'the exchange rate between the pound sterling and the Bahamian dollar was set to £1 equaling B$2.857 (1 dollar equal to 7 shillings). This was done to create parity between the US dollar and the Bahamian dollar, but at the time £1 equaled US$2.80, which resulted in one Bahamian dollar equaling 98 US cents.'
+				])
+			),
+			en(
 				book(
 					'imf-ar-1967',
 					129,
 					'The Fund concurred in the par value proposed by the United Kingdom for the new monetary unit of the Bahama Islands, in respect of which the United Kingdom has accepted the Fund Agreement, at the rate of 1.02041 Bahamian dollars per U.S. dollar, effective May 25, 1966.'
 				)
-			),
-			en(
-				wiki('Bahamian dollar', [
-					'In 1965, the Currency Board Act was enacted to decimalize the Bahamian currency. This act changed the currency designation from the Bahamian pound to the Bahamian dollar, and the dollar became the official currency in 1966.',
-					'the exchange rate between the pound sterling and the Bahamian dollar was set to £1 equaling B$2.857 (1 dollar equal to 7 shillings). This was done to create parity between the US dollar and the Bahamian dollar, but at the time £1 equaled US$2.80, which resulted in one Bahamian dollar equaling 98 US cents.'
-				])
 			),
 			en(
 				wiki(
@@ -10551,12 +10160,6 @@ export const HISTORIES: History[] = [
 		id: 'SSP',
 		excerpts: [
 			en(
-				doc(
-					'ss-boss-notes',
-					'Following South Sudan’s independence on 9 July 2011, the Bank of South Sudan introduced the South Sudanese Pound (SSP) on 18 July 2011, replacing the Sudanese Pound. The new currency marked South Sudan’s monetary independence and became the country’s official legal tender.'
-				)
-			),
-			en(
 				book(
 					'imf-south-sudan-2017',
 					12,
@@ -10569,6 +10172,12 @@ export const HISTORIES: History[] = [
 					2,
 					'Monetization of the fiscal deficit led to strong money growth, high inflation and precipitous exchange rate depreciation. Since December 2015, the South Sudanese pound has lost more than 95 percent of its value against the U.S. dollar.'
 				)
+			),
+			en(
+				wiki('South Sudanese pound', [
+					'In February 2021, the Bank of South Sudan issued a SSP 1,000 banknote as part of an effort to combat rising inflation and economic crisis. The maroon banknote features a familiar design of John Garang on the obverse, and an image of two ostriches on the reverse.',
+					'At the time of introduction of the South Sudanese pound in 2011, the exchange rate was SSP 2.75 for US$1. As of 20 August 2024, the commercially available exchange rate was SSP 2290.94 for US$1, and the parallel exchange rate was SSP 4850 for US$1.'
+				])
 			)
 		]
 	},
@@ -10579,12 +10188,6 @@ export const HISTORIES: History[] = [
 				wiki('Chilean peso (1817–1960)', [
 					'Although the adoption of the peso to replace the colonial real dates back to 1817, with the beginning of the New Fatherland period, the Spanish currency system continued to be used, in which 8 reales were equal to 1 peso and 16 reales to 1 escudo. In 1835, copper coins denominated in centavos were introduced, but it was not until 1851 that the real and escudo denominations ceased to be issued and new issues in centavos and diezmos (worth 10 centavos) began. The custom of using the old Spanish monetary system persisted in Chile until January 9, 1851, when the decimal system was adopted by law, in which 1 peso was made up of 10 diezmos or 100 centavos.',
 					'A gold standard was adopted in 1885, pegging the peso to the British pound sterling at a rate of 13+1⁄3 pesos = 1 pound (1 peso = 1 shilling and 6 pence); this was reduced in 1926 to 40 pesos = 1 pound (1 peso = 6 pence).'
-				])
-			),
-			en(
-				wiki('Chilean peso (1817–1960)', [
-					'Beginning in 1932, the value of the peso began to gradually decline, and by the 1940s, inflation began to increase rapidly',
-					'In the context of a policy of national economic sanitation and inflationary control undertaken by the government of Jorge Alessandri, between 1960 and 1975 the peso was replaced by the escudo (Eº).'
 				])
 			),
 			en(
@@ -10603,6 +10206,12 @@ export const HISTORIES: History[] = [
 				])
 			),
 			en(
+				wiki('Chilean peso (1817–1960)', [
+					'Beginning in 1932, the value of the peso began to gradually decline, and by the 1940s, inflation began to increase rapidly',
+					'In the context of a policy of national economic sanitation and inflationary control undertaken by the government of Jorge Alessandri, between 1960 and 1975 the peso was replaced by the escudo (Eº).'
+				])
+			),
+			en(
 				book('bundesbank-metadata', 51, [
 					'1 January 1960: Introduction of the Chilean escudo; conversion rate: 1,000 Chilean pesos = 1 Chilean escudo'
 				])
@@ -10612,13 +10221,6 @@ export const HISTORIES: History[] = [
 	{
 		id: 'JOD',
 		excerpts: [
-			en(
-				book(
-					'imf-ar-1954',
-					81,
-					'The Jordan dinar, which replaced the Palestinian pound, was first put into circulation on July 1, 1950.'
-				)
-			),
 			en(
 				wiki(
 					'Jordanian dinar',
@@ -10684,10 +10286,10 @@ export const HISTORIES: History[] = [
 				])
 			),
 			en(
-				doc(
-					'hickcox-1866',
+				doc('hickcox-1866', [
+					'The money imported from the West Indies was not sufficient however to preserve a specie currency',
 					'It seldom remained here long, so that the currency consisted wholly of paper bills and a few Lyon dollars.'
-				)
+				])
 			),
 			en(
 				doc('hickcox-1866', [
@@ -10877,24 +10479,12 @@ export const HISTORIES: History[] = [
 					15,
 					'In conjunction with the measures taken by South Africa, the authorities of Lesotho reintroduced the dual exchange rate ("financial rand") system that had been discontinued in February 1983. The Central Bank of Lesotho noted that the loti continues to be equal in value to the South African rand.'
 				)
-			),
-			en(
-				book(
-					'bundesbank-metadata',
-					144,
-					'19 January 1980: Introduction of the loti (LSL); conversion rate: 1 (South African) rand = 1 loti'
-				)
 			)
 		]
 	},
 	{
 		id: 'MTL',
 		excerpts: [
-			en(
-				book('bundesbank-metadata', 158, [
-					'1 January 1983: Change of currency name from the Maltese pound (MTP) to the Maltese lira (MTL) 1 January 2008: Introduction of the euro; conversion rate: 0.429300 Maltese lira = 1 euro'
-				])
-			),
 			en(
 				wiki(
 					'Maltese lira',
@@ -10906,6 +10496,11 @@ export const HISTORIES: History[] = [
 					'Maltese lira',
 					'Although the Maltese pound was initially equal to its sterling counterpart, this parity did not survive long after the floating of sterling on 22 June 1972.'
 				)
+			),
+			en(
+				book('bundesbank-metadata', 158, [
+					'1 January 1983: Change of currency name from the Maltese pound (MTP) to the Maltese lira (MTL) 1 January 2008: Introduction of the euro; conversion rate: 0.429300 Maltese lira = 1 euro'
+				])
 			)
 		]
 	},
@@ -10913,15 +10508,15 @@ export const HISTORIES: History[] = [
 		id: 'AFA',
 		excerpts: [
 			en(
-				doc('schuler-asia-2005', [
-					'The decimalized Afghan afghani replaced the Kabuli rupee at 1 afghani = 1.10 Kabuli rupees. As time passed, the government debased the coinage.',
-					'The afghani has never had a sustained period of exchange rate stability since its introduction.'
-				])
-			),
-			en(
 				wiki('Afghan afghani', [
 					'The original afghani (ISO 4217 code: AFA) was introduced in 1923 during the era of King Amanullah Khan, replacing the Afghan rupee that was used since 1891.',
 					'The afghani initially contained 9 grams of silver.'
+				])
+			),
+			en(
+				doc('schuler-asia-2005', [
+					'The decimalized Afghan afghani replaced the Kabuli rupee at 1 afghani = 1.10 Kabuli rupees. As time passed, the government debased the coinage.',
+					'The afghani has never had a sustained period of exchange rate stability since its introduction.'
 				])
 			),
 			en(
@@ -11046,12 +10641,7 @@ export const HISTORIES: History[] = [
 					)
 				),
 				follows: true
-			},
-			en(
-				book('bundesbank-metadata', 197, [
-					'1 January 1999: Introduction of the euro (EUR); conversion rate: 200.482 escudos = 1 euro (initially only as book money, from 2002 onwards also in cash form)'
-				])
-			)
+			}
 		]
 	},
 	{
@@ -11083,20 +10673,9 @@ export const HISTORIES: History[] = [
 		id: 'X-ZAP',
 		excerpts: [
 			en(
-				wiki(
-					'South African pound',
-					'The pound sterling became the standard currency of the Cape of Good Hope colony in 1825 following an imperial order-in-council that was issued for the purpose of introducing sterling coinage into all British colonies. British coins then replaced the Dutch currency.'
-				)
-			),
-			en(
 				wiki('South African pound', [
 					'In 1920, the Treasury issued gold certificate notes. The following year, the South African Reserve Bank was established as the sole note issuing authority. Coins were issued from 1923. The South African pound remained equal to sterling throughout its existence, except for a short period following the abandonment of the gold standard in the United Kingdom in 1931.',
 					'By 1933, Hertzog abandoned the gold standard and the South African pound returned to parity with sterling.'
-				])
-			),
-			en(
-				doc('schuler-africa-2005', [
-					'Gold redeemability of bank notes in effect apparently ceased at this point, which is also when it can be said that a separate South African pound came into existence. The name of the currency comes from the pound sterling.'
 				])
 			),
 			en(
@@ -11115,17 +10694,17 @@ export const HISTORIES: History[] = [
 					'à compter du 25 décembre 1945, 100 francs CFP s’échangeaient contre 240 francs métropolitains.'
 				])
 			),
-			fr(
-				book('fr-ieom-cfp-2014', 17, [
-					'En 1949, il a été décidé que la parité du franc CFP serait désormais déterminée en fonction de l’évolution du franc métropolitain.',
-					'Lors du passage à l’euro (1er janvier 1999), la parité du franc CFP par rapport à l’unité monétaire européenne a été déterminée par simple conversion (décret du 16 décembre 1998 complété par un arrêté du 31 décembre 1998), soit : 1 000 francs CFP = 8,38 euros.'
-				])
-			),
 			en(
 				wiki(
 					'CFP franc',
 					'However, the CFP franc was set at a fixed exchange rate with the US dollar, which played a major role in the economy of the French Pacific territories on account of World War II. That situation ended in September 1949 when the CFP franc was given a fixed exchange rate with the French franc.'
 				)
+			),
+			fr(
+				book('fr-ieom-cfp-2014', 17, [
+					'En 1949, il a été décidé que la parité du franc CFP serait désormais déterminée en fonction de l’évolution du franc métropolitain.',
+					'Lors du passage à l’euro (1er janvier 1999), la parité du franc CFP par rapport à l’unité monétaire européenne a été déterminée par simple conversion (décret du 16 décembre 1998 complété par un arrêté du 31 décembre 1998), soit : 1 000 francs CFP = 8,38 euros.'
+				])
 			)
 		]
 	},
@@ -11207,12 +10786,6 @@ export const HISTORIES: History[] = [
 		id: 'BYB',
 		excerpts: [
 			en(
-				book('imf-areaer-1996', 47, [
-					'On August 20,1994, the rubel become the unit of account replacing the Belarussian ruble',
-					'The conversion took place at the rate of 10 Belarussian rubles per 1 rubel.'
-				])
-			),
-			en(
 				wiki(
 					'Belarusian ruble',
 					'The Belarusian unit of the USSR State Bank had neither the capacity nor the licence to print Soviet banknotes, so the government decided to introduce its own national currency to ease the cash situation.'
@@ -11225,6 +10798,12 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
+				book('imf-areaer-1996', 47, [
+					'On August 20,1994, the rubel become the unit of account replacing the Belarussian ruble',
+					'The conversion took place at the rate of 10 Belarussian rubles per 1 rubel.'
+				])
+			),
+			en(
 				wiki(
 					'Belarusian ruble',
 					'In 2000, a new ruble was introduced (ISO 4217 code BYR), replacing the first at a rate of 1 BYR = 1,000 BYB. This was redenomination with three zeros removed.'
@@ -11235,11 +10814,6 @@ export const HISTORIES: History[] = [
 	{
 		id: 'BYR',
 		excerpts: [
-			en(
-				book('bundesbank-metadata', 25, [
-					'1 January 2000: Introduction of the new Belarusian rouble (BYR); conversion rate: 1,000 Belarusian rouble (old) = 1 Belarusian rouble (new)'
-				])
-			),
 			en(
 				wiki(
 					'Belarusian ruble',
@@ -11263,11 +10837,6 @@ export const HISTORIES: History[] = [
 	{
 		id: 'BYN',
 		excerpts: [
-			en(
-				book('bundesbank-metadata', 25, [
-					'1 July 2016: Introduction of the new Belarusian rouble (BYN); conversion rate: 10,000 Belarusian rouble (old) = 1 Belarusian rouble (new)'
-				])
-			),
 			en(
 				wiki(
 					'Belarusian ruble',
@@ -11397,7 +10966,6 @@ export const HISTORIES: History[] = [
 				])
 			),
 			en(lemkin(592, 'The rate of exchange is 100 dinars to 5 Reichsmarks.')),
-			en(book('lon-yearbook-1941-42', 186, 'in Serbia, the old parity remains in force')),
 			en(
 				wiki(
 					'Serbian dinar',
@@ -11410,21 +10978,16 @@ export const HISTORIES: History[] = [
 		id: 'BBD',
 		excerpts: [
 			en(
-				wiki(
-					'Barbadian dollar',
-					'The present dollar was created after the establishment of the Central Bank of Barbados (CBB), which was founded by an Act of parliament in May, 1972. The Barbados dollar replaced the East Caribbean dollar at par in 1973. Since 5 July 1975, the Barbados dollar has been pegged to the US dollar.'
-				)
-			),
-			en(
 				wiki('Barbadian dollar', [
 					'From 1949, with the introduction of the British West Indies dollar, the currency of Barbados became officially tied with those of the British Eastern Caribbean territories in general.',
 					'In 1965, the Eastern Caribbean dollar replaced the British West Indies dollar in Barbados.'
 				])
 			),
 			en(
-				book('bundesbank-metadata', 24, [
-					'3 December 1973: Introduction of the Barbados dollar (BBD); conversion rate: 1 East Caribbean dollar = 1 Barbados dollar'
-				])
+				wiki(
+					'Barbadian dollar',
+					'The present dollar was created after the establishment of the Central Bank of Barbados (CBB), which was founded by an Act of parliament in May, 1972. The Barbados dollar replaced the East Caribbean dollar at par in 1973. Since 5 July 1975, the Barbados dollar has been pegged to the US dollar.'
+				)
 			)
 		]
 	},
@@ -11464,7 +11027,7 @@ export const HISTORIES: History[] = [
 			en(
 				doc(
 					'ccpl-cash-credit',
-					'gradually eroded the value of the paper bills until it reached the ratio of seven South Carolina pounds to one pound sterling in the late 1720s. Following the British Crown’s purchase of the Carolina colony from the Lords Proprietors in 1729, the value of South Carolina’s paper currency remained stable at or very near the ratio of 7:1 until the early days of the American Revolution.'
+					'These controversial actions, combined with economic setbacks like the Yemasee War of 1715–17, the pirate troubles of 1718, and the Revolution of 1719, gradually eroded the value of the paper bills until it reached the ratio of seven South Carolina pounds to one pound sterling in the late 1720s. Following the British Crown’s purchase of the Carolina colony from the Lords Proprietors in 1729, the value of South Carolina’s paper currency remained stable at or very near the ratio of 7:1 until the early days of the American Revolution.'
 				)
 			),
 			en(
@@ -11560,11 +11123,6 @@ export const HISTORIES: History[] = [
 					'French and North German gold pistoles were easily available and of stable quality & value.',
 					'Hence Bremen accepted the gold standard at 5 Thaler Gold to the 6.0-gram pistole, and retained it until 1873 even after the other North German states switched to the Conventionsthaler.'
 				])
-			),
-			en(
-				book('shaw-1895', 388, [
-					'the merchants of Mecklenburg, Hanover, and Brunswick kept their accounts in gold pistoles'
-				])
 			)
 		]
 	},
@@ -11608,23 +11166,16 @@ export const HISTORIES: History[] = [
 		id: 'X-SEM',
 		excerpts: [
 			en(
+				wiki('Öre', [
+					'During the Middle Ages, the öre was a unit of Swedish currency equal to 1/8 of a mark, 3 örtugar or either 24, 36 or 48 penningar (depending on the geographical area in which it was used).'
+				])
+			),
+			en(
 				book(
 					'edvinsson-2010-ch3',
 					73,
 					'Due to successive debasement of the coin, the mark penningar deteriorated relative to the silver mark during the Middle Ages, from 1:3 in the second half of the 13th century to 1:16 in the late 1510s.'
 				)
-			),
-			en(
-				book(
-					'edvinsson-2010-ch3',
-					82,
-					'During this period the örtug was struck as a coin for the first time, copying the German Witten.'
-				)
-			),
-			en(
-				wiki('Öre', [
-					'During the Middle Ages, the öre was a unit of Swedish currency equal to 1/8 of a mark, 3 örtugar or either 24, 36 or 48 penningar (depending on the geographical area in which it was used).'
-				])
 			)
 		]
 	},
@@ -11667,12 +11218,6 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-XTA',
 		excerpts: [
-			en(
-				wiki('Empire of Trebizond', [
-					'He was the first ruler to issue silver coins, which were known as aspers.',
-					'the export of its own rich natural resources—notably Pontic silver, alum, and agricultural goods like wine and hazelnuts'
-				])
-			),
 			en(
 				book(
 					'grierson-doc5-1999',
@@ -11731,6 +11276,11 @@ export const HISTORIES: History[] = [
 		id: 'X-YEM',
 		excerpts: [
 			en(
+				wiki('North Yemeni rial', [
+					'During the reign of Imam Yahya, the first rial coins were issued. Denominations were given on coins as a fraction of the rial, with the "honorific" Imadi appearing on the coins of Imam Yahya and Ahmadi on the coins of Imam Ahmad.'
+				])
+			),
+			en(
 				read(
 					'World Bank, report EMA-25a (16 October 1970), p. 33',
 					'https://documents.worldbank.org/curated/en/463271468170362225/pdf/multi0page.pdf',
@@ -11742,11 +11292,6 @@ export const HISTORIES: History[] = [
 					'schuler-asia-2005',
 					'The Yemeni imadi, also known as the Yemen dollar, was minted only in small amounts.'
 				)
-			),
-			en(
-				wiki('North Yemeni rial', [
-					'During the reign of Imam Yahya, the first rial coins were issued. Denominations were given on coins as a fraction of the rial, with the "honorific" Imadi appearing on the coins of Imam Yahya and Ahmadi on the coins of Imam Ahmad.'
-				])
 			)
 		]
 	},
@@ -11771,6 +11316,11 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-CNE',
 		excerpts: [
+			en(
+				wiki('Yuan (currency)', [
+					'After the defeat of Japan in 1945, the Central Bank of China issued a separate currency in the northeast to replace those issued by the puppet banks—north-eastern yuan (Chinese: 東北九省流通券; pinyin: Dōngběi jiǔ shěng liútōngquàn). It was worth 20 of the yuan which circulated in the rest of the country. It was replaced in 1948 by the gold yuan at a rate of 150,000 north-eastern yuan to 1 gold yuan.'
+				])
+			),
 			en(
 				cigManchuria(1, [
 					'The NEC is backed by the Central Bank of China',
@@ -11924,18 +11474,6 @@ export const HISTORIES: History[] = [
 					'Florins of 60 Creutzers, or 480 Hellers; or in Florins of 40 Shillings'
 				)
 			),
-			de(
-				read(
-					'Altherr, H. (1910). Das Münzwesen der Schweiz bis zum Jahre 1798. Bern: Stämpfli, pp. 60–61',
-					'https://archive.org/details/dasmnzwesendersc00alth',
-					'24 Blapharte einen rheinischen Gulden gelten'
-				)
-			),
-			en(
-				wiki('Swiss franc', [
-					'The cantons of Zurich, Schwyz and Glarus, however, maintained a stronger gulden worth 1⁄22 a Cologne mark of fine silver.'
-				])
-			),
 			en(
 				book('kelly-cambist-1821', 374, [
 					'There were formerly here two sorts of money ; currency and money of exchange.',
@@ -11946,6 +11484,18 @@ export const HISTORIES: History[] = [
 				book('kelly-cambist-1821', 375, [
 					'Thus the Florin, Zurich currency, contains 164 English Grains of fine silver'
 				])
+			),
+			en(
+				wiki('Swiss franc', [
+					'The cantons of Zurich, Schwyz and Glarus, however, maintained a stronger gulden worth 1⁄22 a Cologne mark of fine silver.'
+				])
+			),
+			de(
+				read(
+					'Altherr, H. (1910). Das Münzwesen der Schweiz bis zum Jahre 1798. Bern: Stämpfli, pp. 60–61',
+					'https://archive.org/details/dasmnzwesendersc00alth',
+					'24 Blapharte einen rheinischen Gulden gelten'
+				)
 			)
 		]
 	},
@@ -11980,6 +11530,11 @@ export const HISTORIES: History[] = [
 		id: 'X-XIK',
 		excerpts: [
 			en(
+				wiki('Ilkhanate', [
+					'His vizir Sadr-ud-Din Zanjani tried to bolster the state finances by adopting paper money from the Yuan dynasty, which remained largely unsuccessful.'
+				])
+			),
+			en(
 				DINAR(4, [
 					'the Il-khan Ḡāzān and his minister Rašīd-al-Dīn initiated a new system intended to standardize the coinage of all their realm',
 					'It was a unit of account, not an actual coin.'
@@ -11988,11 +11543,6 @@ export const HISTORIES: History[] = [
 			en(
 				wiki('Ghazan', [
 					'In fiscal policy, Ghazan introduced a unified bi-metallic currency including Ghazani dananeer'
-				])
-			),
-			en(
-				wiki('Ilkhanate', [
-					'His vizir Sadr-ud-Din Zanjani tried to bolster the state finances by adopting paper money from the Yuan dynasty, which remained largely unsuccessful.'
 				])
 			)
 		]
@@ -12138,6 +11688,11 @@ export const HISTORIES: History[] = [
 		id: 'X-ETS',
 		excerpts: [
 			en(
+				wiki('Ethiopian birr', [
+					'The most widely used medium of exchange was blocks of salt called amole tchew (አሞሌ), which were attested in circulation from their origins in the Danakil Depression to as far south as Lake Zway. Use of amole tchew is documented as late as 1911.'
+				])
+			),
+			en(
 				read(
 					'Álvares, F., Narrative of the Portuguese Embassy to Abyssinia during the Years 1520–1527, trans. Lord Stanley (1881), ch. 44',
 					'https://www.gutenberg.org/files/72622/72622-h/72622-h.htm',
@@ -12157,11 +11712,6 @@ export const HISTORIES: History[] = [
 					'https://archive.org/details/lifeandadventur00coffgoog',
 					'In Gondar, the salt is more valuable, being sometimes ten pieces only per dollar, and at times as low as six.'
 				)
-			),
-			en(
-				wiki('Ethiopian birr', [
-					'The most widely used medium of exchange was blocks of salt called amole tchew (አሞሌ), which were attested in circulation from their origins in the Danakil Depression to as far south as Lake Zway. Use of amole tchew is documented as late as 1911.'
-				])
 			)
 		]
 	},
@@ -12186,7 +11736,6 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-YUL',
 		excerpts: [
-			en(WORLD_TODAY),
 			it(
 				book('bolzon-2014', 119, [
 					'valuta introdotta dal colonnello Lenac nell’ottobre del 1945 nella zona jugoslava della Venezia Giulia',
@@ -12198,6 +11747,7 @@ export const HISTORIES: History[] = [
 					'la “Lira B”, più comunemente nota come “jugolira”, la quale consentì all’amministrazione militare di favorire la circolazione di liquidità sul territorio e di tagliare i ponti con il sistema monetario italiano.'
 				])
 			),
+			en(WORLD_TODAY),
 			it(
 				book('bolzon-2014', 278, [
 					'Nel 1949 vennero ritirate le jugolire e nella Zona B entrò in vigore il dinaro, la valuta in uso nella RFPJ.'
@@ -12220,21 +11770,20 @@ export const HISTORIES: History[] = [
 			),
 			en(
 				read(
-					'Desai, G. H. and Clarke, A. B. (1923). Gazetteer of the Baroda State, vol. I, p. 356',
-					'https://archive.org/details/in.ernet.dli.2015.94277',
-					[
-						'His Highness’s Government decided upon the substitution of the British for the Babashahi silver coins, temporarily for a period of 50 years and the British coin was thus made a legal tender in the whole of the Raj from 13th February 1901.'
-					]
-				)
-			),
-
-			en(
-				read(
 					'Desai, G. H. and Clarke, A. B. (1923). Gazetteer of the Baroda State, vol. I, p. 360',
 					'https://archive.org/details/in.ernet.dli.2015.94277',
 					[
 						'at about the close of the 19th century there were two silver coins, the Babashahi and the British rupees current in Baroda.',
 						'The rate of exchange between the Baroda and British coin ordinarily ranged from 113 to 120 Babashahi coins for 100 British coins.'
+					]
+				)
+			),
+			en(
+				read(
+					'Desai, G. H. and Clarke, A. B. (1923). Gazetteer of the Baroda State, vol. I, p. 356',
+					'https://archive.org/details/in.ernet.dli.2015.94277',
+					[
+						'His Highness’s Government decided upon the substitution of the British for the Babashahi silver coins, temporarily for a period of 50 years and the British coin was thus made a legal tender in the whole of the Raj from 13th February 1901.'
 					]
 				)
 			)
@@ -12288,14 +11837,14 @@ export const HISTORIES: History[] = [
 		id: 'X-MDT',
 		excerpts: [
 			en(
+				BROCK(223, ['Tobacco was the great currency of Maryland until just before the Revolution.'])
+			),
+			en(
 				BROCK(221, [
 					'In 1732 tobacco was made a legal tender in Maryland at 1d. a pound',
 					'As by inspection tobacco is deemed one-fourth better than tobacco before the inspection took place, 12s. 6d. is now the rule and standard for the 100 pounds of tobacco.',
 					'In the following year, in the same province, all “trash tobacco” was ordered to be burned, and the tax upon every hogshead of tobacco was 1s. 3d.'
 				])
-			),
-			en(
-				BROCK(223, ['Tobacco was the great currency of Maryland until just before the Revolution.'])
 			)
 		]
 	},
@@ -12410,13 +11959,6 @@ export const HISTORIES: History[] = [
 	{
 		id: 'UYI',
 		excerpts: [
-			en(
-				read(
-					'Ministry of Economy and Finance of Uruguay, Sovereign Debt Management Unit, “CPI-linked”',
-					'https://www.mef.gub.uy/6383/12/areas/cpi-linked.html',
-					'The index was created with an initial value of 1.0 on June 1st 2002'
-				)
-			),
 			es(
 				read(
 					'Uruguay, Decreto N° 210/002 (12 June 2002), preamble and art. 1',
@@ -12449,6 +11991,64 @@ export const HISTORIES: History[] = [
 					[
 						'Créase la Unidad Previsional (UP) la que tendrá un valor inicial de $ 1,00 (pesos uruguayos uno) el último día calendario del mes de entrada en vigencia de la presente ley.',
 						'la UP variará diariamente hasta acumular la misma variación que haya acumulado el Índice Medio de Salarios Nominales durante el mes inmediato anterior'
+					]
+				)
+			)
+		]
+	},
+	{
+		id: 'X-TTD',
+		excerpts: [
+			en(
+				wiki('Trinidad and Tobago dollar', [
+					'Government offices kept their accounts in British pounds, shillings, and pence until the year 1935. The Currency Interpretation Ordinance of 1934 replaced the system of pounds, shillings and pence with the dollar, retaining the fixed exchange rate of 1 dollar for every 4 shillings 2 pence.',
+					'From 1949, with the introduction of the British West Indies dollar, the currency of Trinidad and Tobago became officially tied up with that of the British Eastern Caribbean territories in general.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-PLF',
+		excerpts: [
+			en(
+				wiki('Danzig gulden', [
+					"From 1914 to 1923, Danzig used the German Papiermark and issued several local 'emergency notes'. Inflation during 1922–23 averaged roughly 2,440% per month.",
+					'In July 1923 it was announced that a new and independent currency (the gulden) was being established with the approval of the League of Nations finance committee to replace the German mark.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-XIS',
+		excerpts: [
+			en(
+				wiki('Indo-Scythians', [
+					'Azes is connected to the Bimaran casket, one of the earliest representations of the Buddha. The reliquary was used for the dedication of a stupa in Bamiran, near Jalalabad in Afghanistan, and placed inside the stupa with several coins of Azes.',
+					'Coinage of the period, such as that of Rajuvula, tends to be crude. It is also debased; the silver content becomes lower and bronze content higher, an alloying technique suggesting a lack of wealth.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-OMS',
+		excerpts: [
+			en(
+				wiki('Omani rial', [
+					'On 7 May 1970 the Saidi rial (named after the House of Al Said, not to be confused with Saudi riyal) was introduced as the currency of Oman to replace the Gulf rupee. It was equal to the British pound sterling and 1 Saidi rial = 21 Gulf rupees. The Saidi rial was subdivided into 1000 baisa. The Omani rial replaced the Saidi rial at par on 11 November 1972.'
+				])
+			)
+		]
+	},
+	{
+		id: 'COU',
+		excerpts: [
+			es(
+				read(
+					'Colombia, Ley 546 de 1999, art. 3',
+					'https://web.archive.org/web/20261209133439/http://www.secretariasenado.gov.co/senado/basedoc/ley_0546_1999.html',
+					[
+						'La Unidad de Valor Real (UVR) es una unidad de cuenta que refleja el poder adquisitivo de la moneda',
+						'El Gobierno Nacional determinará la equivalencia entre la UVR y la Unidad de Poder Adquisitivo Constante, UPAC'
 					]
 				)
 			)
@@ -12592,6 +12192,17 @@ export function withoutRepeats(h: History, shown: string[]): History {
 }
 
 /**
+ * Currencies whose Wikipedia article is not about them first of all, but about a wider subject, a
+ * neighbour, a successor or another period: their passages come before it, to say what the currency
+ * was. Any other article introduces the currency and comes first. Judged by reading each page.
+ */
+export const ARTICLE_LAST: ReadonlySet<CurrencyId> = new Set(
+	'ADP AFA ALK AOK AON AOR BGL BGM BUK BYB BYR COU CSD ISJ MKN MTP MVP MXP MZM NIC ROL SUR TMM TRL UGS UYI UYP UYW X-ALF X-AMT X-AOZ X-ARF X-ATC X-ATP X-AUC X-BCF X-BDT X-CNB X-CNG X-CNK X-CNL X-CNR X-CNT X-CWP X-DEF X-DKC X-DKM X-DKR X-DOR X-DOS X-EGQ X-ESE X-ESR X-GBP-AU X-GBP-ZA X-GRC X-HKJ X-HTA X-HTB X-HUD X-HUT X-IEO X-ING X-INM X-INT X-INW X-ITE X-ITM X-ITT X-KPA X-KRJ X-LBN X-LSP X-MGC X-MLC X-MMJ X-MMS X-MXC X-NGC X-NIR X-NLL X-OMS X-OTK X-PEB X-PLB X-PLF X-PLO X-QDR X-ROE X-ROU X-RSM X-RSN X-RSO X-RUE X-RUK X-RUM X-SAN X-THS X-TTD X-UGC X-USC X-USD-ZW X-USN X-UYN X-VNL X-VNQ X-XDH X-XFL X-XGK X-XIS X-XMA X-XMS X-XRG X-XTA X-XWG X-XWS X-YUF X-YUG X-YUO XAG XAU YUD YUM YUN YUR ZMK'.split(
+		' '
+	)
+);
+
+/**
  * For the details file: each currency's passages, less what `shown` says its page has already. A
  * currency whose passages are all there has none.
  */
@@ -12600,7 +12211,16 @@ export function historiesByCurrency(
 ): Record<CurrencyId, CurrencyHistory> {
 	return Object.fromEntries(
 		HISTORIES.map(
-			(h) => [h.id, { quotes: quotations(withoutRepeats(h, shown(h.id))) }] as const
+			(h) =>
+				[
+					h.id,
+					{
+						...(shown(h.id).length && !ARTICLE_LAST.has(h.id)
+							? { articleFirst: true as const }
+							: {}),
+						quotes: quotations(withoutRepeats(h, shown(h.id)))
+					}
+				] as const
 		).filter(([, h]) => h.quotes.length)
 	);
 }

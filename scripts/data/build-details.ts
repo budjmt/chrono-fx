@@ -60,6 +60,26 @@ export const LEFT_OUT: Record<string, string> = {
 		'Italian lira and German Reichsmark were printed parallel to the kuna and in occupied countries, but were not legal tender in Nazi Germany.'
 };
 
+/**
+ * What the API's plain text garbles, put right as the article's page has it: superscripts, set
+ * fractions, and places where an image or template left only its commas. The Portuguese escudo's
+ * paragraph on writing amounts loses every "$" ("2500 means 25.00 escudos") and is left out.
+ */
+const GARBLED: Record<string, [garbled: string | RegExp, right: string][]> = {
+	'Portuguese escudo': [[/^Amounts in escudos were written as .*$/m, '']],
+	'Ceylonese rixdollar': [
+		['= 11⁄2 shillings', '= 1½ shillings'],
+		['about 111⁄12 shillings', 'about 1 11⁄12 shillings']
+	],
+	'Hungarian pengő': [['2×1021', '2×10²¹']],
+	'United Arab Emirates dirham': [
+		['code: AED; ;)', 'code: AED)'],
+		['currency symbol, , derived', 'currency symbol, derived']
+	]
+};
+export const ungarbled = (title: string, text: string): string =>
+	(GARBLED[title] ?? []).reduce((t, [from, to]) => t.replace(from, to), text);
+
 /** The sections of an article's full text: heading and body, after the lead. */
 export function sections(text: string): { heading: string; body: string }[] {
 	const out: { heading: string; body: string }[] = [];
@@ -202,7 +222,7 @@ export async function buildDetails(
 		const extract = sign
 			? page.extract.replace(/\b((?:symbol|sign):)\s*(?=[,;)])/i, `$1 ${sign}`)
 			: page.extract;
-		articles[t] = { lead: leadParagraphs(extract) };
+		articles[t] = { lead: leadParagraphs(ungarbled(t, extract)) };
 	}
 	// What a currency's page shows of its article: a passage quoted above it doesn't say it again.
 	const extra: NonNullable<Details['extra']> = {};
@@ -239,7 +259,7 @@ export async function buildDetails(
 			const leftOut = LEFT_OUT[c.wiki];
 			if (leftOut && !whole.includes(leftOut))
 				throw new Error(`${c.wiki}: the sentence left out has changed (LEFT_OUT)`);
-			const text = leftOut ? whole.replace(leftOut, '[…]') : whole;
+			const text = ungarbled(c.wiki, leftOut ? whole.replace(leftOut, '[…]') : whole);
 			const words = [
 				...c.issuers.map((t) => issuerName(t).toLowerCase()),
 				c.name.replace(/\s*\(.*\)$/, '').toLowerCase()

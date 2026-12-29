@@ -5,7 +5,7 @@
  * with a weight only. The evidence is in docs/research/m0-data-sources.md, "Medieval money for the map".
  */
 import type { Currency, Tier, Year } from '../../../src/lib/domain/types.js';
-import { book, citeText, read, wiki, type Citation } from '../cite.js';
+import { citeText, read, wiki, type Citation } from '../cite.js';
 import type { AncientAnchor, AncientSeries } from './ancient.js';
 import { TROY_OUNCE } from './bullion.js';
 
@@ -1154,7 +1154,6 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		TIMURID(
 			'In 1392–94, Timur introduced a silver denomination called the tanga across most of his growing realm.'
 		),
-		book('iranica-dirham', 3, 'introduced a new silver coin called the tanka'),
 		wiki('Timurid Empire', [
 			'The special armorial bearing of Timur is the three circlets set thus to shape a triangle',
 			'This device Timur has ordered to be set on the coins that he has stuck, and on all buildings that he has erected'
@@ -1162,21 +1161,21 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	],
 	[
 		'X-XSH',
-		wiki(
-			'Khanate of Bukhara',
-			'He issued coins with the inscription Baqi Muhammad Bahadurkhan and the names of the first four caliphs.'
+		DAVIDOVICH(
+			'436',
+			'Shaybānī Khān’s reforms, which were begun in 1507 and subsequently expanded, created stable conditions for monetary transactions. No subsequent ruler managed to repeat this achievement until 1785'
 		),
 		DAVIDOVICH(
 			'434',
 			'the standard post-reform tanga minted in various cities circulated at the same exchange rate throughout the territories controlled by Shaybānī Khān, regardless of the place of issue.'
 		),
 		DAVIDOVICH(
-			'436',
-			'Shaybānī Khān’s reforms, which were begun in 1507 and subsequently expanded, created stable conditions for monetary transactions. No subsequent ruler managed to repeat this achievement until 1785'
-		),
-		DAVIDOVICH(
 			'443',
 			'The standard weight for the base denomination remained at 1 misqāl (4.8 g).'
+		),
+		wiki(
+			'Khanate of Bukhara',
+			'He issued coins with the inscription Baqi Muhammad Bahadurkhan and the names of the first four caliphs.'
 		),
 		DAVIDOVICH('445', [
 			'During the third stage, tangas were minted with 35–22.5 per cent silver content.',
@@ -1186,6 +1185,9 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	],
 	[
 		'X-XKH',
+		wiki('Kahavanu', [
+			'Kahavanu is a medieval currency from Sri Lanka. The coinage appears to have been initiated shortly before Rajaraja Chola invaded Lanka in 990 AD, and struck through the period when the Cholas dominated the island (1017-1070), and continued by closely similar coins struck for Vijayabahu (1055-1110) after he re-established Sinhala independence in 1070.'
+		]),
 		read(LISTED.XKH.citation, LISTED.XKH.url, [
 			'The Kahavanu has Gold purity between 18 Karat (75% Au) and 8 Karat (33% Au) with Type I higher in purity than Type II which is higher than Type III in general.',
 			'All these ancient coins have been alloyed with lot more Silver than Copper.'
@@ -1197,14 +1199,14 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	],
 	[
 		'X-XYU',
-		LISTED.XYU,
+		wiki('Yuezhi', [
+			'the Yuezhi copied the coinage of Hermeaus on a vast scale, up to around 40 AD, when the design blends into the coinage of the Kushan king Kujula Kadphises.'
+		]),
 		wiki('Heraios', [
 			'The coins bearing the name Heraios were silver and made in the Hellenistic style, using the Greek script.',
 			'Several scholars question his existence as a separate historical figure and suggest that "Heraios" may have been another name for his nominal successor Kujula Kadphises.'
 		]),
-		wiki('Yuezhi', [
-			'the Yuezhi copied the coinage of Hermeaus on a vast scale, up to around 40 AD, when the design blends into the coinage of the Kushan king Kujula Kadphises.'
-		])
+		LISTED.XYU
 	],
 	[
 		'X-XMD',
@@ -1239,6 +1241,8 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	],
 	[
 		'X-XYP',
+		wiki('Xinjiang coins', 'The Dzungars minted pūl (a red copper coin).'),
+		LISTED.XYP,
 		read(
 			'O. Klimeš, on the Xinjiang cast cash in the Náprstek Museum, Annals of the Náprstek Museum (2004), p. 121',
 			'https://publikace.nm.cz/file/a89f5fe0b6dd468a93e70057760f0c04/29696/ANpM_2004_7_Klimes_ocred.pdf',
@@ -1246,8 +1250,6 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 				'Junggar pul circulated chiefly in southern Xinjiang since the initiation of their manufacture, ie. 1700 roughly, till 1768, when the Qing authorities completed their reclamation and started recasting them into the new red cash.'
 			]
 		),
-		LISTED.XYP,
-		wiki('Xinjiang coins', 'The Dzungars minted pūl (a red copper coin).'),
 		wiki('Red cash', [
 			'Because pūl coins were usually around 98% copper, they tended to be very red in colour',
 			'As the official mint of the Dzungar Khanate was in the city of Yarkent, the Qing used this mint to cast the new "red cash coins"'
@@ -1273,11 +1275,11 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	],
 	[
 		'X-XNB',
-		LISTED.XNB,
 		wiki('Nabataean coinage', [
 			'The coinage of Nabataea began under the reign of Aretas II, c. 110 – 96 BC but it was his heir Aretas III, who at the time was in control of land extending to Damascus.',
 			'The local name of the denominations are not known so the Latin denarius and Greek drachma equivalents are used interchangeably.'
-		])
+		]),
+		LISTED.XNB
 	],
 	[
 		'X-XMK',
@@ -1368,12 +1370,12 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	],
 	[
 		'X-NOP',
+		wiki('Harald Hardrada', [
+			"Under Harald's rule, Norway introduced a royal monopoly on the minting of coins. The coins minted under Harald's rule appear to have been accepted as a commonly used currency (as opposed to continued use of primarily foreign-minted coins). Minting of coins likely provided a substantial part of Harald's annual revenues."
+		]),
 		UMK([
 			'Throughout his reign he issued pennies of one main type',
 			"The silver content fell steadily and systematically from the international standard of approximately 90% to an average of only just above 30%. This debasement met with resistance. Old Norse sagas tell of men in the king's service who would not accept King Harald's coins. However, coin finds testify to these coins having been used and hoarded throughout the country."
-		]),
-		wiki('Harald Hardrada', [
-			"Under Harald's rule, Norway introduced a royal monopoly on the minting of coins. The coins minted under Harald's rule appear to have been accepted as a commonly used currency (as opposed to continued use of primarily foreign-minted coins). Minting of coins likely provided a substantial part of Harald's annual revenues."
 		])
 	],
 	[
@@ -1386,6 +1388,13 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	],
 	[
 		'X-XMA',
+		wiki('Early Nusantara coins', [
+			'The currency in Indonesia is based on weight; the most common units were the kati of 750 grams (26 oz), tahil of 38 grams (1.3 oz), masa 2.4 grams (0.085 oz) and kupang 0.6 grams (0.021 oz). These units were legal tender for tax payments.',
+			'Most silver coins are round and known as "sandalwood flower" coins referring to the four-petaled flower (quatrefoil) found on the reverse. The silver coins lasted from the early 9th until the 14th century.',
+			'The obverse of the sandalwood flower coins are stamped with the nagari character ma (abbreviation of masa).',
+			'in the early 10th-century, the shape of one masa changed from a thick and flat coin to a thin and cup-shaped coin.',
+			'The silver coins were presumably served as small change.'
+		]),
 		NUMISTA_MASA(
 			'Silver coinage used in the Malay archipelago between the ninth to thirteenth centuries.'
 		)

@@ -4905,6 +4905,18 @@ tried for some 50 pages. Thirty failed at first, nearly all because Wikipedia li
 - **Aksumite brass `X-XBR`:** the _Periplus_ in Schoff's translation, in place of Wikipedia's extracts from it.
 - **Also:** Moldpres on the end of the cupon (`MDC`), and Wikipedia's "Rice broker" (`X-JPS`) and "History of money" (`X-XCT`).
 
+### A reading of every page's History (2026-12-28)
+
+All 646 pages with quoted passages or an added section were read whole, for the order of their texts and for what each passage says.
+
+- **Order:** the article comes first where it introduces the currency, the passages first on the pages in `ARTICLE_LAST`. Passages were put in order of time on 90 or so pages.
+- **Taken out:** about 90 passages that were cut off from their subject, about another currency, repeated on the page, or bare lists of denominations.
+- **Mended:** cut-off passages quoted again with the words before them (Corinth, Nevis, New York, South Carolina), and superscripts and fractions that plain text loses ("10¹²", "2⅔").
+- **Added:** passages on the page's own subject for pages that had none: Iraq's "Swiss dinars", North Korea's revaluation of 2009, Burma's demonetisation, Liberia's $5 coin, Danzig's mark, Trinidad's
+  dollar of 1935, Colombia's UVR (Ley 546 of 1999), the massa, the kahavanu, the Indo-Scythian coins and Solon's price of an ox.
+- **Contradictions seen, not settled:** Wikipedia's Uzbek sum "at par" in July 1994 (its own history says 1,000 coupon sum); its Greek phoenix, "6 phoenixes = 1 kuruş"; the Albanian gold sent to
+  Berlin after an Italian invasion; Chile's gold standard of 1885 (perhaps 1895); 1,000 Continental dollars to 1 US dollar (perhaps 100). Left as quoted.
+
 ### The Japanese mon and the Oceanian occupation pound (2026-12-25)
 
 The last two catalogue currencies with neither a value nor a link that converts.

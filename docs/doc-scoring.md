@@ -42,7 +42,7 @@ Everything shown is from the cited sources: the added text is Wikipedia's own, n
 the app.
 
 Where no article covers the currency itself (the Merovingian solidus has only the tremissis's), or its
-opening is short or about several currencies (R-118, R-128), its details quote its sources instead (`sources/histories.ts`), before the article: passages
+opening is short or about several currencies (R-118, R-128), its details quote its sources instead (`sources/histories.ts`): passages
 in the source's own words and language, each with its source and page, checked against the
 source by `pnpm data:citations`. No text is written for the app. Where the browser can't translate a
 quotation not in English in the page, it opens it alone on a page in its language
@@ -50,6 +50,12 @@ quotation not in English in the page, it opens it alone on a page in its languag
 marks where a quotation leaves out the source's words. The passages count as an
 article about the currency. Points that need other data (a symbol, a picture, a lineage link, price data) are
 improved where the data is gathered; the report lists what each page still lacks.
+
+The page should read as a story (sweep of 2026-12-28). An article that introduces this very currency
+comes first and the passages follow; one about a wider subject, a neighbour, a successor or another
+period comes after them (`ARTICLE_LAST`). The passages run from what the money was and how it began,
+through its use and worth, to its end. Each must be understandable by itself, with its subject in
+it, and say something of the currency or its culture that the page doesn't say already.
 
 A currency's name is looked for without its years or the app's qualifier ("Uruguayan peso" for
 "Uruguayan peso (to 1975)"). An article that has become a disambiguation page is left out, and

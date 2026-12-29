@@ -9330,10 +9330,15 @@ export const quotes = (c: Citation): string[] => (Array.isArray(c.quote) ? c.quo
 
 const cacheFile = (article: string) => resolve(WIKI_CACHE, `${article.replace(/[ /]/g, '_')}.json`);
 
-/** Whitespace, quotes and dashes vary between renderings; compare without them. */
+/**
+ * Whitespace, quotes and dashes vary between renderings; compare without them. Plain text also
+ * loses superscripts and set fractions ("10¹²" is "1012", "2⅔" "22⁄3"): a quotation has them as the
+ * page does.
+ */
 const norm = (s: string) =>
 	s
 		.normalize('NFC')
+		.replace(/[²³¹⁰⁴-⁹¼-¾⅐-⅞]/g, (c) => c.normalize('NFKC'))
 		.replace(/[‘’ʼ']/g, "'")
 		.replace(/[“”"]/g, '"')
 		.replace(/[‐-―−]/g, '-')

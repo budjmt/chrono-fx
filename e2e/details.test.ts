@@ -290,12 +290,21 @@ test('quoted sources come before a neighbour’s article, each excerpt with its 
 	const first = history.locator('blockquote').first();
 	await expect(first.locator('p')).toHaveCount(3);
 	await expect(first.locator('p').first()).toHaveAttribute('lang', 'fr');
-	await expect(first.locator('p').nth(1)).toHaveText(/^\[…\] Les deux frères/);
+	await expect(first.locator('p').nth(1)).toHaveText(/^\[…\] La fabrication/);
 	await expect(first.getByRole('link')).toHaveCount(2); // its source, and Translate
 	await expect(first).toContainText('Les Mérovingiens continuèrent à frapper en Provence');
 	await expect(first.getByRole('link', { name: /^Blet-Lemarquand/ })).toHaveText(/p\. 179$/);
 	await expect(history.getByRole('heading', { level: 5, name: 'Tremissis' })).toBeVisible();
 	await expect(history).toContainText('From Wikipedia');
+});
+
+test('an article on the currency itself comes before the quoted sources', async ({ page }) => {
+	const dialog = await details(page, 'IQD', /^Details of Iraqi Dinar/);
+	const history = dialog.locator('section.history');
+	await expect(history.locator('blockquote').first()).toBeVisible();
+	const article = (await history.locator('.attribution').boundingBox())!;
+	const quote = (await history.locator('blockquote').first().boundingBox())!;
+	expect(quote.y).toBeGreaterThan(article.y);
 });
 
 test('a currency a quotation names opens its details, by the years it is about', async ({
@@ -356,7 +365,7 @@ test('without a translator, a quotation opens alone on a page in its language', 
 	await expect(page).toHaveURL(/\/quote\.html#lang=fr&p=/);
 	await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
 	await expect(page.locator('blockquote p')).toHaveCount(3);
-	await expect(page.locator('blockquote p').nth(2)).toHaveText(/^\[…\] La fabrication/);
+	await expect(page.locator('blockquote p').nth(2)).toHaveText(/^\[…\] Les deux frères/);
 	await expect(page.locator('footer')).toHaveAttribute('lang', 'en');
 	await expect(page.locator('#source a')).toHaveText(/Blet-Lemarquand.*p\. 179$/);
 	await page.getByRole('link', { name: 'Back to ChronoFX' }).click();

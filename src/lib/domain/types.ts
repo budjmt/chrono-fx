@@ -792,7 +792,8 @@ export interface Details {
 	endings?: Record<CurrencyId, CurrencyNote>;
 	/**
 	 * Passages quoted from sources, for a currency whose Wikipedia article is missing, about
-	 * something else or short on it (scripts/data/sources/histories.ts). Shown before the article.
+	 * something else or short on it (scripts/data/sources/histories.ts). Shown before the article, unless
+	 * `articleFirst`.
 	 */
 	histories?: Record<CurrencyId, CurrencyHistory>;
 	/** What a digital asset is, line by line (scripts/data/sources/asset-facts.ts). */
@@ -804,6 +805,8 @@ export interface Details {
  * work, with that work's citation.
  */
 export interface CurrencyHistory {
+	/** The article introduces this very currency, so it comes before the quotations. */
+	articleFirst?: true;
 	quotes: {
 		/** The source's words, a passage each; parts of one passage are joined by "[…]". */
 		paragraphs: string[];

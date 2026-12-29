@@ -160,6 +160,7 @@
 	/** Why it has no successor, when it ended with none (sources/endings.ts). */
 	const ending = $derived(summary?.successors ? undefined : details?.endings?.[c.id]);
 	const story = $derived(details?.histories?.[c.id]);
+	const articleFirst = $derived(!!article && !!story?.articleFirst);
 	/** What a digital asset is, line by line. */
 	const facts = $derived(details?.facts?.[c.id] ?? []);
 	/** Every digit, as published. */
@@ -444,9 +445,13 @@
 
 		<section class="history" aria-labelledby="detail-history">
 			<h4 id="detail-history">History</h4>
-			{#if story}
-				<!-- Its sources' own words, where the article is missing or a neighbour's. -->
-				{#each story.quotes as q, i (i)}<QuotedPassage {...q} except={c.id} />{/each}
+			<!-- Its sources' own words: after an article on this very currency, which introduces it;
+			     before a neighbour's or a wider one, as then they say what this one was. -->
+			{#snippet passages()}
+				{#each story?.quotes ?? [] as q, i (i)}<QuotedPassage {...q} except={c.id} />{/each}
+			{/snippet}
+			{#if story && !articleFirst}
+				{@render passages()}
 				{#if article}<h5 class="section-name">{c.wiki}</h5>{/if}
 			{/if}
 			{#if article}
@@ -470,6 +475,7 @@
 							.includes(name.toLowerCase().split(' (')[0]!)}
 						{COVERS_OTHERS}{/if}
 				</p>
+				{#if articleFirst}{@render passages()}{/if}
 			{:else if detailsError}
 				<p class="error">
 					{detailsError} <button type="button" onclick={onretry}>Retry</button>

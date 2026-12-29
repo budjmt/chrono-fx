@@ -651,18 +651,16 @@ export const LIVESTOCK_CITES = CITES;
 export const LIVESTOCK_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	[
 		'X-XOV',
-		PRAVDA('за овцу — 5 кун'),
-		LISTED.XKS,
 		read(
 			LISTED.XKS.citation,
 			LISTED.XKS.url,
 			'Выгоды, получаемые киргизом от овцы, чрезвычайно важны: он питается мясом ее, он укрывается от холода шубою, выделанною из ее кожи, покрывает жилище свое войлоками из ее шерсти'
-		)
+		),
+		LISTED.XKS,
+		PRAVDA('за овцу — 5 кун')
 	],
 	[
 		'X-XCT',
-		PRAVDA('за вола — гривну (50 кун)'),
-		CURTLER('an ox, a cow, and a plough horse were the same price, 4s.'),
 		wiki(
 			'History of money',
 			'After the domestication of cattle and the start of cultivation of crops in 9000–6000 BC, livestock and plant products were used as money.'
@@ -670,7 +668,9 @@ export const LIVESTOCK_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		wiki(
 			'Cattle',
 			'Cattle originally meant movable personal property, especially livestock of any kind, as opposed to real property'
-		)
+		),
+		PRAVDA('за вола — гривну (50 кун)'),
+		CURTLER('an ox, a cow, and a plough horse were the same price, 4s.')
 	],
 	[
 		'X-XHO',
@@ -679,7 +679,6 @@ export const LIVESTOCK_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			BATTUTA.url,
 			'Лошадей в этой земле чрезвычайно много и стоят они безделицу. Так отличному коню цена 50 или 60 дирхемов тамошних, равняющихся одному нашему динару или около того.'
 		),
-		TREPAVLOV,
 		read(
 			TREPAVLOV.citation,
 			TREPAVLOV.url,
