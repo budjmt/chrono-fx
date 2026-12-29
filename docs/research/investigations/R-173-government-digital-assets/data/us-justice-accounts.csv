@@ -1,0 +1,9 @@
+date,status,records,value_thousand_usd,url,locator
+2022-09-30,seized,753,287907,https://oig.justice.gov/sites/default/files/reports/24-018_0.pdf,"Note 7, PDF p. 47"
+2022-09-30,forfeited,58,8127,https://oig.justice.gov/sites/default/files/reports/24-018_0.pdf,"Note 7, PDF p. 44"
+2023-09-30,seized,1220,1185540,https://oig.justice.gov/sites/default/files/reports/24-018_0.pdf,"Note 7, PDF p. 46"
+2023-09-30,forfeited,136,6701,https://oig.justice.gov/sites/default/files/reports/24-018_0.pdf,"Note 7, PDF p. 43"
+2024-09-30,seized,1347,1170564,https://oig.justice.gov/sites/default/files/reports/25-044.pdf,"Note 7, PDF p. 51"
+2024-09-30,forfeited,225,184733,https://oig.justice.gov/sites/default/files/reports/25-044.pdf,"Note 7, PDF p. 48"
+2025-09-30,seized,1661,1872153,https://oig.justice.gov/sites/default/files/reports/26-013.pdf,"Note 7, PDF p. 50"
+2025-09-30,forfeited,365,217422,https://oig.justice.gov/sites/default/files/reports/26-013.pdf,"Note 7, PDF p. 48"
