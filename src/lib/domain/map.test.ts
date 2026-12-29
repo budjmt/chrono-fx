@@ -11,6 +11,7 @@ import {
 	changesOf,
 	currenciesAt,
 	nameIn,
+	onlyWhenChosen,
 	shapeName,
 	stateNoteAt,
 	yearsOf,
@@ -458,8 +459,18 @@ it('joins the codes of one currency', () => {
 	const joined = byEntry(map, (id) => index.entry(id));
 	expect(areasAt(joined, 'SUR', 1950).map((a) => a[0])).toEqual(['c:365']);
 	expect(joined.areas['X-SUL']).toBeUndefined();
-	const account = (id: string) => index.get(id)?.kind === 'account';
-	expect(currenciesAt(joined, 1995, account).has('MXV')).toBe(false);
+	const leftOut = (id: string) => onlyWhenChosen(index.get(id)!);
+	expect(currenciesAt(joined, 1995, leftOut).has('MXV')).toBe(false);
+	// Units of account that stay with the other currencies.
+	for (const [id, year] of [
+		['X-CNK', 1900],
+		['X-MBV', 1830],
+		['X-VAT', 1700],
+		['X-XWA', 1900]
+	] as const) {
+		expect(index.get(id)!.kind, id).toBe('account');
+		expect(currenciesAt(joined, year, leftOut).has(id), id).toBe(true);
+	}
 	expect(refs('MXV', 1995)).toEqual(['c:70']);
 });
 

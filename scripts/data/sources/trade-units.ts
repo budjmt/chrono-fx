@@ -51,7 +51,8 @@ export const TRADE_UNITS: Currency[] = [
 		// definition, and from 1837 as the company's own unit, worth a fraction of one.
 		validFrom: 1713,
 		validTo: 1908,
-		kind: 'national',
+		// The company's accounts were in it, and it had tokens of it.
+		kind: 'account',
 		wiki: 'Made beaver'
 	},
 	{

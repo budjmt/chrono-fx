@@ -1622,6 +1622,8 @@ export const OLDER: OlderCurrency[] = [
 		issuers: ['BB', 'TT', 'GD'],
 		region: 'americas',
 		years: [1838, 1951],
+		// Books were kept in it, and Barbados's banks had notes in it.
+		kind: 'account',
 		economy: 'GB',
 		economyProxy: true,
 		cite: book('chalmers-1893', 59, 'mercantile accounts are kept in'),
@@ -4662,6 +4664,8 @@ export const OLDER: OlderCurrency[] = [
 		// The Maritime Customs' unit of account, from the service's founding in 1854 until the
 		// Republic abolished the liang in 1933.
 		years: [1854, 1933],
+		// “A purely fictitious and non-existent currency”: duties were set in it and paid in local money (Morse 1908, p. 151).
+		kind: 'account',
 		economy: 'CN',
 		cite: wiki(
 			'Liang (currency)',

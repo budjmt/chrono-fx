@@ -27,7 +27,8 @@ export const CROP_UNITS: Currency[] = [
 		// The first tax was a pound of tobacco (1619); valued to 1788.
 		validFrom: 1619,
 		validTo: 1788,
-		kind: 'national'
+		// “The official unit of account” by 1624 (Goldberg 2015, p. 26), and paid over as well.
+		kind: 'account'
 	},
 	{
 		id: 'X-MDT',

@@ -2,7 +2,7 @@
  * The map's timeline (docs/spec.md §4.6, W9): each place of today with the currencies used there,
  * laid out in lanes so that those in use together are side by side. No drawing here.
  */
-import type { ShapeRef } from './map.js';
+import { onlyWhenChosen, type ShapeRef } from './map.js';
 import type { Currency, CurrencyId, Year } from './types.js';
 
 export const CONTINENTS = ['Africa', 'Americas', 'Asia', 'Europe', 'Oceania'] as const;
@@ -47,7 +47,7 @@ function joined(id: CurrencyId, uses: PlaceUse[]): PlaceUse[] {
 
 /**
  * The places with the currencies known by several codes under the one they are listed by, as
- * `byEntry` has them on the map. Units of account are left out, but for the one `chosen`,
+ * `byEntry` has them on the map. Those shown `onlyWhenChosen` are left out, but for the one `chosen`,
  * and so are places left with nothing.
  */
 export function placesByEntry(
@@ -60,7 +60,7 @@ export function placesByEntry(
 			const byId = new Map<CurrencyId, PlaceUse[]>();
 			for (const use of p.uses) {
 				const c = entry(use[0]);
-				if (c && (c.kind !== 'account' || c.id === chosen))
+				if (c && (!onlyWhenChosen(c) || c.id === chosen))
 					byId.set(c.id, [...(byId.get(c.id) ?? []), use]);
 			}
 			const uses = [...byId].flatMap(([id, list]) => joined(id, list));

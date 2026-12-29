@@ -93,6 +93,8 @@ describe('placesByEntry', () => {
 		const entry = (id: string) => ({ id, kind: 'account' as const });
 		const places = [place([['ECU', 1979, 1998]]), place([['UDI', 1995, null]])];
 		expect(placesByEntry(places, entry)).toEqual([]);
+		// The customs' tael is there without being chosen.
+		expect(placesByEntry([place([['X-CNK', 1854, 1933]])], entry)).toHaveLength(1);
 		expect(placesByEntry(places, entry, 'ECU').map((p) => p.uses)).toEqual([[['ECU', 1979, 1998]]]);
 	});
 });

@@ -103,6 +103,18 @@ test('a unit of account is on the map only when chosen, over the countries that 
 	await expect(dialog.getByRole('button', { name: /European Currency Unit/ })).toHaveCount(0);
 });
 
+test('a unit of account people paid in stays with the other currencies', async ({ page }) => {
+	const { dialog } = await openMap(page);
+	await setYear(dialog, '1700');
+	await dialog.getByRole('button', { name: /^Virginia tobacco/ }).click();
+	await expect(dialog.getByText(/^A unit of account: for reckoning sums/)).toContainText(
+		'though people also paid in it'
+	);
+	await expect(dialog.getByRole('application')).toHaveAccessibleName(
+		/was used in 1700: .*Virginia/
+	);
+});
+
 test('the SDR, which no country issues, is on the map over the IMF’s members', async ({ page }) => {
 	await page.goto('/');
 	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');

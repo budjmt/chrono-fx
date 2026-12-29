@@ -13,12 +13,14 @@
 	import { notches } from './notches.js';
 	import { sizeOf, withAround, type Within } from './within.js';
 	import {
+		ALSO_PAID_IN,
 		areasAt,
 		byEntry,
 		bordersFor,
 		changesOf,
 		currenciesAt,
 		nameIn,
+		onlyWhenChosen,
 		shapeName,
 		stateNoteAt,
 		yearsOf,
@@ -130,10 +132,13 @@
 	// ── The year ─────────────────────────────────────────────────────────────
 	let year = $state<Year>(NOW);
 	const currency = $derived(id ? index.entry(id) : undefined);
-	/** Units of account are shown only when chosen: nobody paid in them (W1). */
-	const isAccount = (c: CurrencyId) => index.get(c)?.kind === 'account';
+	const leftOut = (id: CurrencyId) => {
+		const c = index.get(id);
+		return !!c && onlyWhenChosen(c);
+	};
 	const account = $derived(currency?.kind === 'account');
-	const verb = $derived(account ? 'used for reckoning' : 'used');
+	const alsoPaid = $derived(!!currency && ALSO_PAID_IN.has(currency.id));
+	const verb = $derived(account && !alsoPaid ? 'used for reckoning' : 'used');
 	const note = $derived(currency && map?.notes[currency.id]);
 	const chosenUnit = $derived(account ? currency?.id : undefined);
 	const timeline = $derived(
@@ -324,7 +329,7 @@
 	const used = $derived.by((): [Currency, Area[]][] => {
 		if (!map) return [];
 		if (currency) return [[currency, areasAt(map, currency.id, year)]];
-		return [...currenciesAt(map, year, isAccount)]
+		return [...currenciesAt(map, year, leftOut)]
 			.map(([c, areas]): [Currency | undefined, Area[]] => [index.get(c), areas])
 			.filter((x): x is [Currency, Area[]] => !!x[0])
 			.sort((a, b) => byStatusThenName(a[0], b[0]));
@@ -346,7 +351,7 @@
 	const others = $derived(
 		!map || !currency
 			? []
-			: [...currenciesAt(map, year, isAccount).values()]
+			: [...currenciesAt(map, year, leftOut).values()]
 					.flat()
 					.filter(([ref, , , approximate]) => ref.startsWith('r:') && !approximate)
 					.map(([ref]) => ref)
@@ -897,7 +902,9 @@
 						{#if currency.issuedBy}<p class="hint">Issued by {currency.issuedBy.text}.</p>{/if}
 						{#if account}
 							<p class="hint">
-								A unit of account: for reckoning sums, not for paying them.
+								A unit of account: for reckoning sums, {alsoPaid
+									? 'though people also paid in it'
+									: 'not for paying them'}.
 								{#if note}
 									{note.text}
 									<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
@@ -905,7 +912,7 @@
 								{/if}
 							</p>
 						{/if}
-						<h3>{account ? 'Used for reckoning' : 'Used'} in {formatYear(year)}</h3>
+						<h3>{account && !alsoPaid ? 'Used for reckoning' : 'Used'} in {formatYear(year)}</h3>
 						{#if places.length}
 							<ul class="places">
 								{#each places as p (p.ref)}
