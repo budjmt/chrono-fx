@@ -841,6 +841,7 @@ was read, since a collection's own site may refuse automated requests.
 | Ganza of Pegu | Plate IV of Phayre, Coins of Arakan, of Pegu, and of Burma, 1882 (Internet Archive, `internationalnu01marsgoog`) | Public domain | Printed in 1882. The Archive marks it "not in copyright". |
 | Ganza of Pegu | Piece of lump lead money (R. C. Temple, Notes on Currency and Coinage among the Burmese, plate I, fig. 14; the scan is of the Indian Antiquary 57, 1928, Internet Archive, `in.gov.ignca.16359`) | Public domain | The same plate was printed in the Indian Antiquary 26, 1897. Temple died in 1931. |
 | Livre of the Isles of France and Bourbon | Piastre Decaen, 10 livres, 1810 (Zay, Histoire monétaire des colonies françaises, 1892, p. 261; Internet Archive, `histoiremontai00zayeuoft`) | Public domain | Printed in 1892. |
+| Darfur's cloth | Cotton _farda_ of Wadai, early 1900s (Musée du quai Branly, 71.1930.42.101) | Fair use (D15; the user's exception, 2026-12-28) | The photograph is marked "© Musée du quai Branly - Jacques Chirac". Its page on reuse (https://www.quaibranly.fr/fr/node/7060) asks for a request, not yet sent (OUTREACH 35). |
 | Darfur's cloth | Dammur cloth of Sennar, 1920s (Textile Research Centre, Leiden, TRC 2016.0034) | The Centre's terms (D13, D15): free use, with credit | Its collection page: the photographs "can be used free of charge by anyone who is interested, but please add the reference: 'Courtesy Textile Research Centre, Leiden'", and the number. Read 2026-12-28 in a search engine's extract, as the site asks for a browser check. Europeana's record says "In Copyright", rights "TRC Leiden". |
 | Ganza of Pegu | Burmese bronze weight, 1500–1600 (ANS 1957.187.923) | Public domain | The record's XML (MANTIS): Public Domain Mark for the images. |
 | Moroccan mithqal | Silver mithqals of Rabat, AH 1191 (the photograph at ANS 1917.216.2713), and Marrakesh, AH 1190 (ANS 1917.215.2632), both sides | Public domain | The records' XML (MANTIS): Public Domain Mark for the images. |
@@ -1144,7 +1145,7 @@ Eleven gained an icon; Darfur's cloth has a picture in its gallery only.
   - Ganza's icon is now a piece of lump lead money (Temple's fig. 14, full size), in place of Phayre's plate, which stays in the gallery. Temple bought it in Mandalay in 1888
     from a woman who said she had kept it for forty years, and believed it was "genuine currency" (Indian Antiquary 48, 1919, p. 109). He writes: "It was under the name of
     Ganza that the lump lead or lump spelter currency of Pegu was known to travellers" (p. 149). His piece is lead from Upper Burma, so the caption doesn't call it ganza.
-  - Darfur's cloth has dammur as its icon: undyed cotton, hand spun and woven, labelled "Dammur woven from 'tree' cotton at Hillet Mahmud, Sennar" (Grace Crowfoot's collection). Burckhardt
+  - Darfur's cloth had dammur as its icon until the _farda_ below was found: undyed cotton, hand spun and woven, labelled "Dammur woven from 'tree' cotton at Hillet Mahmud, Sennar" (Grace Crowfoot's collection). Burckhardt
     calls dammour at Berber "another substitute for currency", and says its quarter pieces "serve for nothing else than a currency" (Travels in Nubia, p. 234). It is Sennar's cloth, not Darfur's.
   - The Isles' piastre Decaen of 1810 is added from Zay's engraving.
   - Searched without a find: Aksum's brass in the reports on Adulis by Peacock and Blue (2007) and by Zazzaro and Manzo; the British Museum's records for "ganza", "dammur" and Darfur
@@ -1153,7 +1154,8 @@ Eleven gained an icon; Darfur's cloth has a picture in its gallery only.
   - **Darfur's cloth: found, but not free.** The Musée du quai Branly has two plain-woven cotton skirt cloths called _farda_ from Wadai, early 1900s: 71.1930.42.100 ("En général importé de Darfour") and
     71.1930.42.101 ("Tissage généralement importé de Darfour"); and a man's belt and cap "Provenant du Darfour" (71.1930.42.8 and 9). Nachtigal, in Wadai in the 1870s, calls the Ferda "Hälfte der Toqqija", half
     the cloth used as money there (Saharâ und Sûdân III, p. 269). The photographs are marked "© Musée du quai Branly - Jacques Chirac", are not among its "Images libres de droit", and need the
-    museum's permission (OUTREACH 35). The Wereldmuseum's photograph of a man with a roll of woven cotton at Golol, Darfur, 1962 (TM-20017425) is marked "COPYRIGHT" and not shown.
+    museum's permission (OUTREACH 35). The user decided the same day to use 101 before it is given, as an exception to D15: it is the icon, whole and with the museum's credit
+    on it. It is a blue cloth of 548 × 137.5 cm, a woman's dress, so not a piece cut as money. The Wereldmuseum's photograph of a man with a roll of woven cotton at Golol, Darfur, 1962 (TM-20017425) is marked "COPYRIGHT" and not shown.
   - **Ganza: no surviving piece is known to the specialists read.** Bob Reis writes that it "traded as ingots and hacked up bits, but we don't see any examples of either anywhere"
     ([Coinage survey for Myanmar](https://anythinganywhere.com/info/a2z/azmyanmar.htm)). The author of _The Large Tin and Lead Coins of Lower Burma_ (2023) applies Caesar Frederick's words on ganza to octagonal
     pieces with Chinese characters: "It is not the money of the King, but every man may stampe it that will"

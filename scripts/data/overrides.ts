@@ -2238,6 +2238,19 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'E. Zay, Histoire monétaire des colonies françaises (Paris, 1892)',
 		via: 'the Internet Archive'
 	},
+	// A museum's photograph without a free license: an exception to D15, as the user decided 2026-12-28. Its permission is to be
+	// asked (OUTREACH 35). Shown whole, with the museum's credit on it.
+	'Cotton farda of Wadai, early 1900s (Musée du quai Branly, 71.1930.42.101)': {
+		image: 'scripts/pictures/originals/wadai-farda-cotton-cloth-quai-branly-71-1930-42-101.jpg',
+		page: 'https://collections.quaibranly.fr/',
+		license: 'Fair use',
+		author: '© Musée du quai Branly - Jacques Chirac, 71.1930.42.101',
+		via: 'its online collections',
+		use: {
+			basis: 'fair-use',
+			rationale: 'Shows cotton cloth of Darfur’s weaving, which no freely licensed picture does.'
+		}
+	},
 	// Used under the Centre's own terms (D13, D15): free use of its photographs, with this credit.
 	'Dammur cloth of Sennar, 1920s (Textile Research Centre, Leiden, TRC 2016.0034)': {
 		image: 'scripts/pictures/originals/sudan-dammur-cloth-1920s-trc-leiden-2016-0034.jpg',
@@ -7729,6 +7742,8 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
  * is otherwise taken to be of the currency's last years.
  */
 export const PICTURE_YEARS: Record<string, number> = {
+	// A cloth of the 1920s, shown for the kind that was money in 1814: after the cloth of Darfur's weaving.
+	'Dammur cloth of Sennar, 1920s (Textile Research Centre, Leiden, TRC 2016.0034)': 1814,
 	// Its caption has the year it was proposed; it is the symbol in use.
 	'XRP symbol (XRP Ledger Dev Portal)': 2026,
 	'Monnaie - Haïti, Président Boyer, 100 centimes, An 26 - btv1b113370165 (1 of 2).jpg': 1829,
@@ -8035,10 +8050,18 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-XDF': [
 		{
+			file: 'Cotton farda of Wadai, early 1900s (Musée du quai Branly, 71.1930.42.101)',
+			shape: 'object',
+			// The icon only: the gallery shows the whole picture.
+			crop: { x: 0.15, y: 0.22, width: 0.66, height: 0.6 },
+			trim: false,
+			alt: 'A cotton cloth (farda) from Wadai, early 1900s, of a weave the museum says was generally imported from Darfur (Musée du quai Branly, Paris). In Wadai in the 1870s a farda was half a toqqija, the cloth used as money'
+		},
+		{
 			file: 'Dammur cloth of Sennar, 1920s (Textile Research Centre, Leiden, TRC 2016.0034)',
 			shape: 'object',
 			trim: false,
-			alt: 'Dammur, a coarse hand-woven Sudanese cotton cloth, made near Sennar in the 1920s; pieces of it passed as money at Berber in 1814. No picture of Darfur’s own cloth was found'
+			alt: 'Dammur, a coarse hand-woven Sudanese cotton cloth, made near Sennar in the 1920s; pieces of it passed as money at Berber in 1814'
 		},
 		{
 			file: 'Jibbah Essex Regiment Museum.JPG',
