@@ -97,4 +97,11 @@ describe('the goods that were money in the Americas', () => {
 							if (apart(good, other) < 0.05) alike.push(`${good} ${other}`);
 		expect([...new Set(alike)]).toEqual([]);
 	});
+
+	it('are never alike among the thirteen colonies', () => {
+		const pounds = 'NH MA RI CT NY NJ PA DE MD VA NC SC GA'.split(' ').map((s) => `X-${s}C`);
+		for (const [i, one] of pounds.entries())
+			for (const other of pounds.slice(i + 1))
+				expect(apart(one, other), `${one} ${other}`).toBeGreaterThan(0.085);
+	});
 });

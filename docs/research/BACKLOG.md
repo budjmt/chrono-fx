@@ -3601,8 +3601,10 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   Pittsburgh Waste Book of 1759–60, the Fort Wayne trading house's records, and Braund on the Creek trade.
   2026-12-29: `X-USS` (Carolina's trade deerskins) and `X-USM` (Chumash beads) added, `X-USK` valued from 1759, and 42 American
   currencies given map colours of their own (§38 there). The axe-money study was read in full and gives no rate. Leads: Woodward
-  1934 for Hill's bead rate, Salomon 2011 (pp. 176–178) for Quito's axes, and deerskin prices of 1719–40. The pounds of the
-  thirteen colonies are still nearly alike in colour.
+  1934 for Hill's bead rate, Salomon 2011 (pp. 176–178) for Quito's axes.
+  2026-12-29: `X-USS` valued yearly from 1732 from _The South-Carolina Gazette_, `X-USB` to 1897 and `X-BRK` to 1750; the
+  goods' areas on the map cut to where they were used, and the thirteen colonies' pounds recoloured (§39 there). Leads: a
+  price of deerskins for 1719–31, and Gallica's yearly reports on the colonial banks for `X-GPF`, 1862–82 (E).
   <a id="r-044"></a>
 
 **Closed 2026-12-24 by Claude Code** (commit `R-037, …: …`). A verdict for each chain the question names:

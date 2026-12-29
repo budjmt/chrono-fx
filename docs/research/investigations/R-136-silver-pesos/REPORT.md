@@ -1415,14 +1415,14 @@ It gives no rate for Ecuador or Peru. The 3,588 pieces fall into two sizes, with
 - **Carolina, 1716–18:** the colony's commissioners set 5s. a pound for buying skins. Goods bought from merchants were priced in skins at 2s. 6d., or money "at double the Rate", which is the same 5s. By December 1717 a piece of cloth cost 76 pounds of skins "or the same Sum of current Money". So 1717 has the middle of the year, at D.
 - **1741–48:** a list of "the Price of Leather" that the governor found in a book of entries in 1753. It does not say "a pound"; a letter of 1757 does.
 - **1762–65:** the public's auctions in Charleston, divided by the weight of each load carried down. Matching a load to the next sale is an inference. The store at Keowee took paper at only 10s. a pound in 1762 and called it a loss, so that is the end of the range.
-- **The years between** are joined up to 9 years apart (E). 1719–40 stays empty.
+- **The years between** are joined up to 9 years apart (E). 1719–40 stayed empty until §39.
 - **Bucks, 1759–60:** the [Pittsburgh Waste Book](https://digital.library.pitt.edu/islandora/object/pitt%3A31735061278424), the ledger of Pennsylvania's agent, takes fall deerskins at 1s. 6d. a pound. 319 skins on five of its pages averaged 6s. 6d., and a five-pound skin came to the 7s. 6d. of a dollar. The ledger does not say which were bucks, so D.
 - **Chumash beads:** Fauvelle (2024, 2025) reports, from Woodward 1934 (p. 119), Daniel Hill's two and a half hand-widths to the real. Hill reached the coast in 1823. The report may be as late as about 1840, and whether he meant the breadth of a hand or a turn round it is not known.
 - **No price of a person is used.** The Carolina papers have them, as the trade also bought enslaved Indigenous people; the note says so.
 
 ### The map's colours
 
-A currency that follows no other takes the hue of its code. The hues of codes that differ only in the last letter are 1° apart, so cacao, axe-money and cotton cloaks were all one violet, and six kinds of American skins, beads and paper one blue. 42 currencies of the Americas added in R-136 now have a first colour set by hand (`FIRST` in `src/lib/domain/lineage-colours.ts`). Each was chosen by a search for the greatest distance, in both themes, from whatever was in use in the same place, beside it, or there within 30 years. Currencies there before R-136 keep their colours, and so do lines of descent that run into them. The pounds of the thirteen colonies, which are older entries, are still alike: Massachusetts, Pennsylvania and Virginia are within 9° of each other.
+A currency that follows no other takes the hue of its code. The hues of codes that differ only in the last letter are 1° apart, so cacao, axe-money and cotton cloaks were all one violet, and six kinds of American skins, beads and paper one blue. 42 currencies of the Americas added in R-136 now have a first colour set by hand (`FIRST` in `src/lib/domain/lineage-colours.ts`). Each was chosen by a search for the greatest distance, in both themes, from whatever was in use in the same place, beside it, or there within 30 years. Currencies there before R-136 keep their colours, and so do lines of descent that run into them. The pounds of the thirteen colonies, which are older entries, were still alike; they were recoloured in §39.
 
 ### Looked for and not added
 
@@ -1431,3 +1431,42 @@ A currency that follows no other takes the hue of its code. The hues of codes th
 - **Leads:** Woodward 1934 (_Masterkey_ 8(4), pp. 118–123) for Hill's own words; more pages of the Waste Book; deerskin prices of 1719–40.
 
 **Audit and review:** an independent audit found the prices of 1718, 1741–57 and the auctions of 1762–65, which replaced a store's rate of 10s. for 1762, and corrected the page and date of the beads. Its figures were checked on the page images. A sensitivity review led to the notes on enslaved Indigenous people and on the missions, and to the place lines.
+
+## 39. Yearly deerskin prices from 1732, the areas on the map, and the colonies' colours (2026-12-29)
+
+The user asked for the colonies' pounds to be recoloured and for the missing and order-of-magnitude rates to be taken further, and then reported that Massachusetts's corn covered all the United States on the map, with Alaska and Hawaii.
+
+### Carolina's deerskins (`X-USS`)
+
+_The South-Carolina Gazette_ printed a list of prices in Charles Town, at first nearly every week, with skins by the pound. 1,325 issues of 1732–66 are on archive.org. The OCR of about 430 was searched, and 56 prices, up to three or so a year, were read on the page images. They are in [deerskins-carolina-1716-65.csv](data/deerskins-carolina-1716-65.csv), with the page on archive.org.
+
+- **Years:** every one from 1732 to 1757 but 1738, whose lists leave skins out, and 1748, of which archive.org has no issue. 1748 keeps the governor's entry (§38). C.
+- **The year's value** is the mean of the issues read, and the range is their lowest and highest. The prices of 1741–45 that the governor found, which are for Indian country, widen the range.
+- **1719–31** are joined between 20s. in 1718 and 14s. 9d. in 1732 (E). No price was found: Crane's _Southern Frontier_ and the Commons House journals of 1724–27 have amounts and duties, but no price by the pound.
+- **1764:** the newspaper's 12s. 6d. to 13s. in March is now the low end of the range.
+- **A misfiled scan:** the item dated 25 August 1735 is an issue of August 1733. It was not used.
+
+### Other rates
+
+| Currency | Years | Now | Was |
+| --- | --- | --- | --- |
+| California clam-shell bead (`X-USB`) | 1897 | 120 to the silver dollar among the Pomo ([Hudson 1897](https://archive.org/details/sim_overland-monthly-and-out-west-magazine_1897-08_30_176)), D; 1878–96 joined, E. It is what a neighbour gave for beads, at a profit | ended in 1877 |
+| Pará cacao (`X-BRK`) | 1744 | about 1,250 réis an arroba, D | 1,875, E |
+| Pará cacao | 1750 | 1,000 réis, from the governor's ten tostões in 1752, D | none |
+
+Pará's price comes from [Matos (2019)](https://pphist.propesp.ufpa.br/ARQUIVOS/teses/2019/Frederik%20-%20Tese%20completa%20-%20Vers%C3%A3o%20final.pdf), pp. 145 and 230. He follows Alden for 960 to 1,200 réis in the later 1750s, "much as in the decade before"; that puts 1744 at the low end of what the cloth gave.
+
+### The map
+
+- **The fault:** 17 goods added in §§35–38 had their own region in `ALSO`, which adds to a currency's country and does not replace it, and two more (`X-PYH`, `X-VER`) had none. Each of the 19 was drawn over the whole of today's country as well: corn over the United States, sugar over Brazil, cloaks over Mexico. They are now in `REGIONS`, which stands in for the country. A test in `map.test.ts` fails if any currency is drawn on a part and on the whole at once.
+- **Smaller areas:** the clam-shell beads, the dentalium and the Chumash beads were drawn over all California. Each now has the north, the Klamath River or the Santa Barbara Channel. The State of Franklin has east Tennessee, the _peso hueco_ Corrientes in place of all Argentina, and Caracas's pearls the capital's coast and Margarita. The straight lines are the app's own, so the areas are drawn as approximate.
+- **The colonies' pounds** have first colours of their own, chosen as in §38, with the added rule that colonies that share a border differ in hue. A test keeps any two of them apart.
+
+### Looked for and not found
+
+- **Quito's axes and _chaquira_:** the _Relaciones geográficas_ (vols. 1, 3 and 4), with the report on Quito of 1573, say that merchants paid tribute in gold, cloths and beads of white or red bone, and give no value. The leads of §38 stand.
+- **Guadeloupe, 1862–82:** six books on the colonial banks (1899–1912) give no rate for the exchange on Paris. The yearly reports of the banks' supervisors are on Gallica, which refuses scripts: a lead.
+- **Dentalium (`X-USY`), 1850–51,** stays E. Kroeber's "early ratings" (p. 24) back Powers's $40 to $50 only for strings of the longest, rarest shells, and run down to $2.50, now the end of the range.
+
+**Audit:** an independent audit read 21 of the prices again on the images and found none wrong. It found earlier lists that lowered 1733 from 18s. 1½d. to 16s. 8½d. and 1753 from 12s. 6d. to 12s. 1d., the 11s. of May 1751, and Hudson's page. It also asked for the note that the skins are taken as dressed. Its new readings were checked on the images. It judged C right for the lists and E right for the beads of 1877.
+

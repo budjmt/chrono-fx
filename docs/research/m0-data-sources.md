@@ -5512,6 +5512,14 @@ The evidence and what was left out are in [R-136 §38](investigations/R-136-silv
 - **CC BY 4.0:** Fauvelle 2025. Its figure for the beads comes from Woodward 1934, which was not read.
 - **Public domain:** the Pittsburgh Waste Book, a manuscript of 1759–60. The University of Pittsburgh marks its copyright "undetermined". The site checks for browsers, so its pages were read in one.
 
+## Charles Town's prices of skins, 1732–57, and two others (2026-12-29, R-136)
+
+- **_The South-Carolina Gazette_** (archive.org, 1,325 issues of 1732–66), in the public domain: a weekly list of prices in South Carolina's money, with skins by the pound. Used for `X-USS`, C. The OCR misreads many figures, so each one used was read on the page image.
+- **Hudson (1897)**, _Overland Monthly_, in the public domain: 120 Pomo beads to the silver dollar. Used for `X-USB`, D.
+- **Matos (2019)**, UFPA thesis, in copyright, figures cited as facts: cacao's price in Pará in the 1750s. Used for `X-BRK`, 1744 and 1750, D.
+
+[R-136, §39](investigations/R-136-silver-pesos/REPORT.md).
+
 ## Buckskins, the Creek chalk, Franklin's money and Pará's cacao (2026-12-29, R-136)
 
 Four rates for goods and units of account in the Americas. The evidence is in [R-136 §37](investigations/R-136-silver-pesos/REPORT.md).

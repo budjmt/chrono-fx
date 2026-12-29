@@ -12,6 +12,7 @@ import {
 	FAUVELLE_PONCO,
 	SKIN_SLAVES,
 	SKIN_TABLE,
+	SKINS_DRESSED,
 	DENTALIUM_MONEY,
 	FRANKLIN_MONEY,
 	PARA_COIN_ARRIVES,
@@ -401,8 +402,8 @@ export const NOTES: Note[] = [
 	},
 	{
 		id: 'X-USS',
-		text: 'South Carolina ran the trade with its Indigenous neighbours itself in 1716–18, and with the Cherokee in 1762–65. In 1718 its price list for trade within the settlements put a gun at 16 pounds of heavy dressed deerskin. The colony’s commissioners also had enslaved Indigenous people bought, and sold them at auction in Charleston. No price in money was found between 1718 and 1741.',
-		cites: [SKIN_TABLE, SKIN_SLAVES]
+		text: 'South Carolina ran the trade with its Indigenous neighbours itself in 1716–18, and with the Cherokee in 1762–65. In 1718 its price list for trade within the settlements put a gun at 16 pounds of heavy dressed deerskin. The colony’s commissioners also had enslaved Indigenous people bought, and sold them at auction in Charleston. From 1732 the prices are those of the weekly lists in The South-Carolina Gazette. The lists say “Skins” until 1746 and “Deer-Skins” after. They are taken as dressed: in 1764 the list prices those “in the Hair” apart, at 7s 6d to 10s. No price was found for 1719–31, nor for 1758–61, the years of war with the Cherokee.',
+		cites: [SKIN_TABLE, SKINS_DRESSED, SKIN_SLAVES]
 	},
 	{
 		id: 'X-USM',

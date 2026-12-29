@@ -4556,6 +4556,34 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.redalyc.org/pdf/3803/380370401002.pdf'
 		}
 	},
+	'hudson-1897': {
+		id: 'hudson-1897',
+		name: 'Hudson, Pomo Wampum Makers (1897): clam-shell beads to the dollar',
+		url: 'https://archive.org/details/sim_overland-monthly-and-out-west-magazine_1897-08_30_176',
+		license: 'Public domain',
+		ref: {
+			type: 'article',
+			author: 'Hudson, J. W.',
+			date: '1897',
+			title: 'Pomo Wampum Makers: An Aboriginal Double Standard',
+			detail: 'Overland Monthly 30 (176), pp. 101–108',
+			url: 'https://archive.org/details/sim_overland-monthly-and-out-west-magazine_1897-08_30_176'
+		}
+	},
+	'sc-gazette-1757': {
+		id: 'sc-gazette-1757',
+		name: 'The South-Carolina Gazette, price lists: deerskins, 1732–57',
+		url: 'https://archive.org/details/per_south-carolina-state-gazette-and-timothys-dail_the-south-carolina-gaze_march-15-22-1735_60',
+		license: 'Public domain',
+		ref: {
+			type: 'article',
+			author: 'The South-Carolina Gazette',
+			date: '1757',
+			title: 'Prices of the following Goods; Price Current at Charles-Town',
+			detail: 'Charles Town, weekly lists of 1732–57, read in 54 issues',
+			url: 'https://archive.org/details/per_south-carolina-state-gazette-and-timothys-dail_the-south-carolina-gaze_march-15-22-1735_60'
+		}
+	},
 	'powers-1877': {
 		id: 'powers-1877',
 		name: 'Powers, Tribes of California (1877): clam-shell beads in dollars',

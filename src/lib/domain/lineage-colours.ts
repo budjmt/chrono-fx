@@ -18,7 +18,7 @@ const SHADES = [0, -0.07, 0.035, -0.035, -0.1];
 /**
  * First colours set by hand, for currencies of the Americas added in R-136: the hue of a code is
  * almost that of the next code in the alphabet, so cacao, axe-money and cotton cloaks were all one
- * violet on the map (the user, 2026-12-29). Each was chosen to stand apart, in both themes, from
+ * violet on the map, and the pounds of the thirteen colonies nearly alike (the user, 2026-12-29). Each was chosen to stand apart, in both themes, from
  * whatever else was in use where it was, beside it, or there in the 30 years before or after. A line
  * of descent goes on from it.
  */
@@ -64,7 +64,21 @@ const FIRST: Record<CurrencyId, CurrencyColour> = {
 	'X-USY': { hue: 36, shade: -0.1 }, // Klamath River dentalium string
 	'X-VAT': { hue: 330, shade: -0.1, chroma: 0.55 }, // Virginia tobacco (pound)
 	'X-VER': { hue: 24, shade: 0.07 }, // Caracas pearl (rostrillo)
-	'X-XWA': { hue: 270, shade: -0.1, chroma: 0.55 } // West Indian dollar of account (1838–1951)
+	'X-XWA': { hue: 270, shade: -0.1, chroma: 0.55 }, // West Indian dollar of account (1838–1951)
+	// The pounds of the thirteen colonies, in different hues where they border: they were nearly alike
+	'X-NHC': { hue: 310, shade: -0.1 }, // New Hampshire
+	'X-MAC': { hue: 350, shade: 0.07 }, // Massachusetts
+	'X-RIC': { hue: 30, shade: -0.1, chroma: 0.55 }, // Rhode Island
+	'X-CTC': { hue: 80, shade: 0.07 }, // Connecticut
+	'X-NYC': { hue: 210, shade: 0.07, chroma: 0.55 }, // New York
+	'X-NJC': { hue: 350, shade: -0.1 }, // New Jersey
+	'X-PAC': { hue: 80, shade: -0.1 }, // Pennsylvania
+	'X-DEC': { hue: 300, shade: 0.07 }, // Delaware
+	'X-MDC': { hue: 190, shade: -0.05 }, // Maryland
+	'X-VAC': { hue: 20, shade: -0.05 }, // Virginia
+	'X-NCC': { hue: 320, shade: 0 }, // North Carolina
+	'X-SCC': { hue: 180, shade: 0.07 }, // South Carolina
+	'X-GAC': { hue: 30, shade: 0.07, chroma: 0.55 } // Georgia
 };
 
 /**

@@ -1572,6 +1572,16 @@ export const CONTEXT: Record<
 		context:
 			'What cotton cloth was worth in coin in Maranhão and Piauí, 1653–1741, and cacao in Pará, 1723–44.'
 	},
+	'hudson-1897': {
+		group: 'fx',
+		tier: 'D',
+		context: 'How many clam-shell beads the Pomo gave for a silver dollar in 1897.'
+	},
+	'sc-gazette-1757': {
+		group: 'fx',
+		tier: 'C',
+		context: 'What a pound of deerskin sold for in Charles Town, year by year, 1732–57.'
+	},
 	'powers-1877': {
 		group: 'fx',
 		tier: 'E',

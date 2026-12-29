@@ -99,7 +99,7 @@ export const AMERICAN_GOODS: Currency[] = [
 		'California clam-shell bead',
 		['shell money', 'hawok', 'clam disk', 'Pomo', 'Nisenan', 'Nishinam', 'Patwin', 'California'],
 		1871,
-		1877,
+		1897,
 		{ wiki: 'Shell money' }
 	)
 ];
@@ -558,6 +558,11 @@ const KROEBER = read(
 	'https://archive.org/details/handbookofindian00kroe_0',
 	'The thinnest disks were rated 80 to an American dollar, good beads 80 to 4 dollars, exceptionally thick ones 5 to a dollar.'
 );
+const KROEBER_POMO = read(
+	'Kroeber, A. L. (1925). Handbook of the Indians of California. Washington: Bureau of American Ethnology, Bulletin 78, p. 256',
+	'https://archive.org/details/handbookofindian00kroe_0',
+	'the unit of exchange was 400 clam-shell beads for $2.50'
+);
 export const BEAD_MONEY = read(
 	'Kroeber, A. L. (1925). Handbook of the Indians of California. Washington: Bureau of American Ethnology, Bulletin 78, p. 248',
 	'https://archive.org/details/handbookofindian00kroe_0',
@@ -585,17 +590,35 @@ export const CLAM_BEADS: Point[] = [
 		years: [1877, 1877],
 		value: 80,
 		low: 5,
-		high: 80,
+		high: 400,
 		tier: 'E',
 		source: 'powers-1877',
-		how: '80 to the dollar in Lake County, by an account printed in 1877. The Patwin rated only their thinnest beads so low; good ones were 20 to the dollar.',
+		how: '80 to the dollar in Lake County, by an account printed in 1877. The Patwin rated only their thinnest beads so low; good ones were 20 to the dollar. For the Pomo, Kroeber has 400 for $2.50 at first, and 400 for $1 once the pump drill came in, without years: the end of the range.',
 		cites: [
 			read(
 				'Yates, L. G. (1877). Notes on the Aboriginal Money of California. American Naturalist 11 (1), p. 30',
 				'https://www.jstor.org/stable/2448260',
 				'eighty of these disks are valued at one dollar'
 			),
-			KROEBER
+			KROEBER,
+			KROEBER_POMO
+		]
+	},
+	{
+		years: [1897, 1897],
+		value: 120,
+		low: 80,
+		high: 400,
+		tier: 'D',
+		source: 'hudson-1897',
+		how: '120 to the silver dollar among the Pomo, by an article of August 1897. It is what someone short of cash got from a neighbour, who made a profit on it. Beads had no standard size, and were worth more farther away. The range runs from the 80 of 1877 to Kroeber’s undated 400.',
+		cites: [
+			read(
+				'Hudson, J. W. (1897). Pomo Wampum Makers. Overland Monthly 30 (176), p. 107',
+				'https://archive.org/details/sim_overland-monthly-and-out-west-magazine_1897-08_30_176/page/n14',
+				'exchanges one hundred and twenty pieces for a silver dollar'
+			),
+			KROEBER_POMO
 		]
 	}
 ];

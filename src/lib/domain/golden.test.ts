@@ -4850,8 +4850,12 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		for (const y of [1759, 1762, 1770, 1788, 1806]) near(value('X-USK', 'X-XSD', y), 1, 1e-5); // 7s 6d in 1762
 		near(value('X-USS', 'X-SCC', 1716), 5 / 20, 1e-5); // five shillings a pound
 		near(value('X-USS', 'X-SCC', 1718), 1, 1e-5); // a pound of skins, a pound of money
-		near(value('X-USS', 'X-SCC', 1741), 17.25 / 20, 1e-5);
-		near(value('X-USS', 'X-SCC', 1757), 15 / 20, 1e-5);
+		near(value('X-USS', 'X-SCC', 1732), 14.75 / 20, 1e-5); // the Gazette's lists
+		near(value('X-USS', 'X-SCC', 1736), 1, 1e-5);
+		near(value('X-USS', 'X-SCC', 1741), 16.5 / 20, 1e-5);
+		near(value('X-USS', 'X-SCC', 1733), 16.708333 / 20, 1e-5);
+		near(value('X-USS', 'X-SCC', 1751), 11.875 / 20, 1e-5);
+		near(value('X-USS', 'X-SCC', 1757), 15.375 / 20, 1e-5);
 		near(value('X-USS', 'X-SCC', 1762), 1527.4375 / 1834, 1e-5); // the auction, not the store's 10s
 		near(value('X-USM', 'X-XSD', 1823), 1 / 20, 1e-5); // 2½ hand-widths to the real
 		near(value('X-USH', 'X-XSD', 1791), 1 / 2, 1e-5); // 100 chalks, or $50
@@ -4860,7 +4864,8 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(value('X-BRK', 'X-PTR', 1724), 1550, 1e-5);
 		near(value('X-BRK', 'X-PTR', 1730), 2400, 1e-5);
 		near(value('X-BRK', 'X-PTR', 1733), 4800, 1e-5);
-		near(value('X-BRK', 'X-PTR', 1744), 1875, 1e-5);
+		near(value('X-BRK', 'X-PTR', 1744), 1250, 1e-5);
+		near(value('X-BRK', 'X-PTR', 1750), 1000, 1e-5);
 		near(value('X-USL', 'X-XSD', 1799), 0.4, 1e-5);
 		near(value('X-USL', 'X-XSD', 1805), 1 / 3, 1e-5);
 		near(value('X-USY', 'USD', 1850), 45, 1e-5);
@@ -4892,6 +4897,7 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(value('X-BBS', 'X-BBC', 1668), 200 / 240, 1e-5); // twopence a pound
 		near(value('X-AGS', 'X-XSD', 1690), 12.5 / 6, 1e-5);
 		near(value('X-USB', 'USD', 1877), 1 / 80, 1e-5);
+		near(value('X-USB', 'USD', 1897), 1 / 120, 1e-5);
 	});
 
 	it('counts days of work in the wages of Mexico, 1486–1815 (R-136)', () => {

@@ -4,7 +4,7 @@
  * cotton cloth in Brazil; and, added later that day, the Creek trade's chalk, the State of Franklin's
  * money and Pará's cacao; and South Carolina's trade deerskins and the Chumash shell beads. Each point is a rate that its source states, or simple arithmetic on one
  * (derived). The evidence, with what was left out, is in
- * docs/research/investigations/R-136-silver-pesos/REPORT.md, sections 36 to 38.
+ * docs/research/investigations/R-136-silver-pesos/REPORT.md, sections 36 to 39.
  */
 import type { Currency, Tier, Year } from '../../../src/lib/domain/types.js';
 import { book, read, type Citation } from '../cite.js';
@@ -662,6 +662,11 @@ export const SKIN_TABLE = SC_TRADE(
 	'218%20thru%20321',
 	'Quantity and Quality of Goods for Pounds of heavy drest Deer Skins'
 );
+export const SKINS_DRESSED = read(
+	'The South-Carolina Gazette, issue starting 1764-03-10',
+	'https://archive.org/details/per_south-carolina-state-gazette-and-timothys-dail_the-south-carolina-ga_march-10-17-1764_1547/page/n2',
+	'Ditto in the Hair, 7 s. 6 to 10 s.'
+);
 export const SKIN_SLAVES = SC_TRADE(
 	162,
 	'132%20thru%20217',
@@ -706,6 +711,37 @@ const auction = (
 	source: 'sc-cherokee-trade-1765',
 	how: `${said} (derived: what the skins fetched, over the weight carried down from Keowee). The loads held some light skins and a few beaver.`,
 	cites
+});
+/**
+ * The price of skins in the lists that The South-Carolina Gazette printed each week, 1732–57, read on the page
+ * images: up to three issues a year. Black letter from 1749 defeats the OCR, so prices between them may be missing.
+ */
+const gazette = (
+	year: Year,
+	mid: number,
+	least: number,
+	most: number,
+	said: string,
+	more: string,
+	issues: [date: string, item: string, page: number, quote: string][],
+	others: Citation[] = []
+): Point => ({
+	years: [year, year],
+	value: perPound(mid),
+	...(least < most ? { low: perPound(most), high: perPound(least) } : {}),
+	tier: 'C',
+	source: 'sc-gazette-1757',
+	how: `A pound’s price in Charles Town’s newspaper: ${said}. Here it is pounds of deerskin to the pound of South Carolina’s money (derived).${more}`,
+	cites: [
+		...issues.map(([date, item, page, quote]) =>
+			read(
+				`The South-Carolina Gazette, issue starting ${date}`,
+				`https://archive.org/details/per_south-carolina-state-gazette-and-timothys-dail_${item}/page/n${page}`,
+				quote
+			)
+		),
+		...others
+	]
 });
 export const TRADE_SKINS: Point[] = [
 	{
@@ -770,26 +806,314 @@ export const TRADE_SKINS: Point[] = [
 			)
 		]
 	},
-	leather(1741, 17.25, 17, 17.5, '17s to 17s 6d in the Creek country in February 1741'),
-	leather(1742, 17.25, 17, 17.5, '17s to 17s 6d in the Creek country in February and August 1742'),
-	leather(1743, 15.125, 14, 16.25, '16s 3d in January 1743 and 14s in May, in the Creek country'),
-	leather(
-		1744,
-		15.25,
-		14,
+	gazette(
+		1732,
+		14.75,
+		13,
 		16,
-		'15s 6d in the Cherokee country in March 1744, and 14s to 16s in the Creek country in June'
+		'13s to 13s 6d in April; 16s in December; 15s in December; the value is their mean (derived)',
+		'',
+		[
+			[
+				'1732-04-01',
+				'the-south-carolina-gaze_april-01-08-1732_14',
+				2,
+				'Skins 13 s. to 13 s. 6 d. per Pound'
+			],
+			['1732-12-02', 'the-south-carolina-g_december-02-09-1732_47', 3, 'Skins 16 s.'],
+			['1732-12-23', 'the-south-carolina-g_december-23-30-1732_50', 2, 'Skins 15 s.']
+		]
 	),
-	leather(1745, 16.125, 16, 16.5, '16s to 16s 6d in the Cherokee country in 1745'),
+	gazette(
+		1733,
+		16.708333,
+		15,
+		18.75,
+		'15s in January; 17s in March; 17s 6d to 18s 9d in July; the value is their mean (derived)',
+		'',
+		[
+			['1733-01-13', 'the-south-carolina-ga_january-13-20-1733_53', 2, 'Skins 15 s.'],
+			['1733-03-10', 'the-south-carolina-gaze_march-10-17-1733_61', 2, 'Skins 17 s.'],
+			[
+				'1733-07-21',
+				'the-south-carolina-gazet_july-21-28-1733_80',
+				2,
+				'Skins 17 s. 6 d. to 18 s. 9 d. per'
+			]
+		]
+	),
+	gazette(
+		1734,
+		18.416667,
+		17.5,
+		20,
+		'19s 6d to 20s in March; 17s 6d in May; 18s in November; the value is their mean (derived)',
+		'',
+		[
+			['1734-03-23', 'the-south-carolina-gazet_march-23-30-1734_9', 4, 'Skins 19 s. 6 d. to 20 s.'],
+			['1734-05-25', 'the-south-carolina-g_may-25-june-01-1734_18', 1, 'Skins 17 s. 6 d.'],
+			['1734-11-30', 'the-south-c_november-30-december-07-1734_45', 1, 'Skins per Pound 18 s.']
+		]
+	),
+	gazette(
+		1735,
+		19.375,
+		19,
+		19.75,
+		'19s in March; 19s 9d in November; the value is their mean (derived)',
+		'',
+		[
+			['1735-03-15', 'the-south-carolina-gaze_march-15-22-1735_60', 2, 'Skins per Pound 19 s.'],
+			['1735-11-15', 'the-south-carolina-g_november-15-22-1735_95', 2, 'Skins per Pound 19 s. 9 d.']
+		]
+	),
+	gazette(1736, 20, 20, 20, '20s in March and October', '', [
+		['1736-03-20', 'the-south-carolina-gaz_march-20-27-1736_113', 4, 'Skins per Pound 20 s.'],
+		['1736-10-16', 'the-south-carolina-g_october-16-23-1736_143', 2, 'Skins 20 s.']
+	]),
+	gazette(
+		1737,
+		18.5,
+		17.5,
+		20,
+		'20s in February; 17s 6d in June; 18s in July; the value is their mean (derived)',
+		'',
+		[
+			['1737-02-19', 'the-south-carolina-_february-19-26-1737_161', 2, 'Skins 20 s.'],
+			['1737-06-04', 'the-south-carolina-gaze_june-04-11-1737_176', 2, 'Skins 17 s. 6 d.'],
+			['1737-07-16', 'the-south-carolina-gaze_july-16-23-1737_182', 2, 'Skins 18 s']
+		]
+	),
+	gazette(
+		1739,
+		17.75,
+		17.5,
+		18.5,
+		'17s 6d in January; 17s 6d to 18s 6d in November; the value is their mean (derived)',
+		'',
+		[
+			['1739-01-25', 'the-south-carolina-gazette_1739-01-25_260', 1, 'Skins 17 s. 6 d.'],
+			[
+				'1739-11-24',
+				'the-south-_november-24-december-01-1739_301',
+				2,
+				'Skins 17 6 d. to 18 s. 6 d.'
+			]
+		]
+	),
+	gazette(
+		1740,
+		18.166667,
+		17,
+		19.5,
+		'17s 6d to 18s 6d in January; 17s to 18s in May; 18s 6d to 19s 6d in September; the value is their mean (derived)',
+		'',
+		[
+			[
+				'1740-01-26',
+				'the-south-c_january-26-february-02-1740_310',
+				1,
+				'Skins 17 6 d. to 18 s. 6 d.'
+			],
+			['1740-05-10', 'the-south-carolina-gazet_may-10-17-1740_325', 2, 'Skins 17 to 18 s.'],
+			[
+				'1740-09-13',
+				'the-south-carolina_september-13-20-1740_343',
+				1,
+				'Skins 18 6 d. to 19 s. 6 d.'
+			]
+		]
+	),
+	gazette(
+		1741,
+		16.5,
+		16.5,
+		17.5,
+		'16s 6d in July and September',
+		' The governor of South Carolina later found 17s to 17s 6d in the Creek country for that year, which is in the range.',
+		[
+			['1741-07-23', 'the-south-carolina-gaze_july-23-30-1741_388', 2, 'Skins 16 s. 6 d. per lb.'],
+			['1741-09-05', 'the-south-carolina_september-05-12-1741_394', 1, 'Skins 16 s. 6 d. per lb.']
+		],
+		[LEATHER_1753]
+	),
+	gazette(
+		1742,
+		16,
+		15,
+		17.5,
+		'17s in March; 16s in November; 15s in December; the value is their mean (derived)',
+		' The governor of South Carolina later found 17s to 17s 6d in the Creek country for that year, which is in the range.',
+		[
+			['1742-03-20', 'the-south-carolina-gaz_march-20-27-1742_418', 1, 'Skins 17 s. per lb.'],
+			['1742-11-15', 'the-south-carolina-gazette_1742-11-15_451', 2, 'Skins per lb. 16 sh.'],
+			['1742-12-27', 'the-south-carolina-gazette_1742-12-27_457', 1, 'Skins per lb. 15 sh.']
+		],
+		[LEATHER_1753]
+	),
+	gazette(
+		1743,
+		15.75,
+		14,
+		16.5,
+		'15s in February; 16s 6d in September; the value is their mean (derived)',
+		' The governor of South Carolina later found 16s 3d, then 14s, in the Creek country for that year, which is in the range.',
+		[
+			['1743-02-07', 'the-south-carolina-gazette_1743-02-07_463', 2, 'Skins per lb. 15 sh.'],
+			['1743-09-26', 'the-south-carolina-gazette_1743-09-26_496', 1, 'Skins per lb. 16 sh. 6']
+		],
+		[LEATHER_1753]
+	),
+	gazette(
+		1744,
+		16.25,
+		14,
+		16.5,
+		'16s 6d in January; 16s in September; the value is their mean (derived)',
+		' The governor of South Carolina later found 14s to 16s in the Creek and Cherokee country for that year, which is in the range.',
+		[
+			['1744-01-30', 'the-south-carolina-gazette_1744-01-30_514', 1, 'Skins per lb. 16 sh. 6'],
+			['1744-09-17', 'the-south-carolina-gazette_1744-09-17_547', 2, 'Skins per lb. 16 sh. 0']
+		],
+		[LEATHER_1753]
+	),
+	gazette(
+		1745,
+		16.5,
+		16,
+		16.5,
+		'16s 6d in March and June',
+		' The governor of South Carolina later found 16s to 16s 6d in the Cherokee country for that year, which is in the range.',
+		[
+			['1745-03-04', 'the-south-carolina-gazette_1745-03-04_571', 1, 'Skins, 16 sh 6 d. per Pound'],
+			['1745-06-17', 'the-south-carolina-gazette_1745-06-17_586', 2, 'Skins, 16 sh. 6 d. per Pound']
+		],
+		[LEATHER_1753]
+	),
+	gazette(
+		1746,
+		16.25,
+		16,
+		16.5,
+		'16s in March; 16s 6d in October; the value is their mean (derived)',
+		'',
+		[
+			['1746-03-17', 'the-south-carolina-gazette_1746-03-17_625', 1, 'Skins, 16 sh 0 d. per Pound'],
+			['1746-10-13', 'the-south-carolina-gazette_1746-10-13_652', 2, 'Deer Skins, 16 s 6 d per lb.']
+		]
+	),
+	gazette(1747, 16, 16, 16, '16s in February', '', [
+		['1747-02-16', 'the-south-carolina-gazette_1747-02-16_670', 1, 'Deer Skins, 16 s. 0 d per lb.']
+	]),
 	leather(1748, 15.75, 15, 16.5, '15s to 16s 6d in the Cherokee country in August 1748'),
-	{
-		years: [1757, 1757],
-		value: perPound(15),
-		tier: 'C',
-		source: 'sc-cherokee-trade-1765',
-		how: '15 shillings a pound, from the £37 10s that a messenger’s pay of 50 pounds of leather came to at Fort Prince George, Keowee, in June 1757 (derived).',
-		cites: [LEATHER_1757]
-	},
+	gazette(
+		1749,
+		14.5,
+		12,
+		16,
+		'15s to 16s in March; 12s to 15s in August; 14s to 15s in December; the value is their mean (derived)',
+		'',
+		[
+			['1749-03-06', 'the-south-carolina-gaz_march-06-13-1749_775', 1, 'Deer-Skins, 15 to 16 s.'],
+			['1749-08-14', 'the-south-carolina-ga_august-14-21-1749_797', 1, 'Deer-Skins, 12 to 15 s.'],
+			[
+				'1749-12-18',
+				'the-south-carolina-_december-18-25-1749_815',
+				1,
+				'Deer-Skins, per lb. 14 to 15 s.'
+			]
+		]
+	),
+	gazette(1750, 14, 14, 14, '14s in September', '', [
+		['1750-09-17', 'the-south-carolina_september-17-24-1750_854', 1, 'Deer-Skins, per lb. 14 s.']
+	]),
+	gazette(
+		1751,
+		11.875,
+		11,
+		12.5,
+		'12s in January; 11s to 12s 6d in May; 11s 3d to 12s 6d in September; the value is their mean (derived)',
+		'',
+		[
+			['1751-01-21', 'the-south-carolina-g_january-21-28-1751_872', 1, 'Deer-Skins, per lb. 12 s.'],
+			[
+				'1751-05-06',
+				'the-south-carolina-gazet_may-06-13-1751_887',
+				2,
+				'Deer-Skins, per lb. 11 to 12 s. 6'
+			],
+			[
+				'1751-09-02',
+				'the-south-carolina_september-02-13-1751_904',
+				1,
+				'Deer-Skins, per lb. 11 s. 3 d. to 12 s. & 6 d.'
+			]
+		]
+	),
+	gazette(1752, 11.875, 11.25, 12.5, '11s 3d to 12s 6d in August', '', [
+		[
+			'1752-08-10',
+			'the-south-carolina-gazette_1752-08-10_949',
+			3,
+			'Deer-Skins, per lb. 11 s. 3 d. to 12 s. & 6 d.'
+		]
+	]),
+	gazette(
+		1753,
+		12.083333,
+		11.25,
+		12.5,
+		'11s 3d to 12s 6d in March and April; 12s 6d in November; the value is their mean (derived)',
+		'',
+		[
+			[
+				'1753-03-19',
+				'the-south-carolina-gazette_1753-03-19_979',
+				0,
+				'Deer-Skins, per lb. 11 s. 3 d. to 12 s. & 6 d.'
+			],
+			[
+				'1753-04-30',
+				'the-south-carolina-gazette_1753-04-30_985',
+				1,
+				'Deer-Skins, per lb. 11 3 d. to 12 s. & 6 d.'
+			],
+			['1753-11-26', 'the-south-carolina-gazette_1753-11-26_1015', 0, 'Skins, per lb. 12 s. 6']
+		]
+	),
+	gazette(1754, 13, 13, 13, '13s in May', '', [
+		['1754-05-28', 'the-south-carolina_may-28-june-04-1754_1042', 3, 'Deer-Skins, 13 s.']
+	]),
+	gazette(1755, 13, 13, 13, '13s in February and August', '', [
+		['1755-02-13', 'the-south-carolina_february-13-20-1755_1078', 1, 'Deer-Skins, 13 s.'],
+		['1755-08-07', 'the-south-carolina-g_august-07-14-1755_1103', 1, 'Deer-Skins, 13 s.']
+	]),
+	gazette(
+		1756,
+		14.833333,
+		14.5,
+		15,
+		'14s 6d in January; 15s in June and December; the value is their mean (derived)',
+		'',
+		[
+			['1756-01-29', 'the-south-carolina-gazette_1756-01-29_1127', 1, 'Deer-Skins, 14 s. 6'],
+			['1756-06-24', 'the-south-carolina-gazette_1756-06-24_1148', 2, 'Deer-Skins, 15 s.'],
+			['1756-12-09', 'the-south-carolina-gazette_1756-12-09_1173', 0, 'Deer-Skins, 15 s.']
+		]
+	),
+	gazette(
+		1757,
+		15.375,
+		15,
+		16,
+		'15s 6d to 16s in January; 15s in June; the value is their mean (derived)',
+		' At Fort Prince George, Keowee, a messenger’s 50 pounds of leather was put at 15s a pound that June.',
+		[
+			['1757-01-20', 'the-south-carolina-gazette_1757-01-20_1179', 2, 'Deer-Skins, 15 s. 6 to 16'],
+			['1757-06-09', 'the-south-carolina-gazette_1757-06-09_1194', 8, 'Deer-Skins, 15 s.']
+		],
+		[LEATHER_1757]
+	),
 	{
 		years: [1762, 1762],
 		value: 1834 / 1527.4375,
@@ -834,10 +1158,15 @@ export const TRADE_SKINS: Point[] = [
 	auction(
 		1764,
 		13.936,
-		13.488,
+		12.5,
 		15.246,
-		'About 14 shillings a pound at two auctions in Charleston, 13s 6d in April 1764 and 15s 3d in November',
+		'About 14 shillings a pound at two auctions in Charleston, 13s 6d in April 1764 and 15s 3d in November. The newspaper’s list had 12s 6d to 13s that March, the end of the range',
 		[
+			read(
+				'The South-Carolina Gazette, issue starting 1764-03-10',
+				'https://archive.org/details/per_south-carolina-state-gazette-and-timothys-dail_the-south-carolina-ga_march-10-17-1764_1547/page/n2',
+				'Deer-Skins, 12 s. 6 to 13 s.'
+			),
 			CHEROKEE_TRADE(538, 'three thousand three hundred and eighty-five Pounds Weight'),
 			CHEROKEE_TRADE(
 				540,
@@ -1043,16 +1372,21 @@ export const DENTALIUM: Point[] = [
 		years: [1850, 1851],
 		value: 1 / 45,
 		low: 1 / 50,
-		high: 1 / 40,
+		high: 1 / 2.5,
 		tier: 'E',
 		source: 'powers-1877',
-		how: '$40 or $50 in gold for a string when American settlers first arrived, about 1850; $45 is the middle (derived). Powers wrote it down some twenty years later. By then a greater supply had brought the value down: he gives $10 for a string of five of the longest shells usually seen. Strings and shells differed in length, and longer shells were worth far more.',
+		how: '$40 or $50 in gold for a string when American settlers first arrived, about 1850; $45 is the middle (derived). Powers wrote it down some twenty years later. By then a greater supply had brought the value down: he gives $10 for a string of five of the longest shells usually seen. The value is for a string of the longest and rarest shells. Kroeber’s “early ratings” run from $50 for one of eleven shells down to $2.50 for one of fifteen, the end of the range.',
 		cites: [
 			DENTALIUM_MONEY,
 			read(
 				'Powers, S. (1877). Tribes of California. Washington: Government Printing Office, p. 76',
 				'https://archive.org/details/tribescaliforni00powegoog',
 				'The longest ones usually seen are worth about $2; that is, $10 to the string'
+			),
+			read(
+				'Kroeber, A. L. (1925). Handbook of the Indians of California. Washington: Bureau of American Ethnology, Bulletin 78, p. 24',
+				'https://archive.org/details/handbookofindian00kroe_0',
+				'the following appear to have been the approximate early ratings, which in recent years have become reduced about one-half'
 			)
 		]
 	}
@@ -1187,6 +1521,12 @@ export const LIMA_CLOTH = (page: number | string, quote: string | string[]) =>
 	read(
 		`Lima, A. J. da S. (2006). Do “dinheiro da terra” ao “bom dinheiro”: moeda natural e moeda metálica na Amazônia colonial (1706–1750). Dissertation, UFPA, p. ${page}`,
 		'https://www.repositorio.ufpa.br/bitstream/2011/4221/1/Dissertacao_DinheiroTerraBom.pdf',
+		quote
+	);
+const MATOS = (page: number, quote: string) =>
+	read(
+		`Matos, F. L. A. de (2019). O comércio das “drogas do sertão” sob o monopólio da Companhia Geral do Grão-Pará e Maranhão (1755–1778). Doctoral thesis, UFPA, p. ${page}`,
+		'https://pphist.propesp.ufpa.br/ARQUIVOS/teses/2019/Frederik%20-%20Tese%20completa%20-%20Vers%C3%A3o%20final.pdf',
 		quote
 	);
 export const MARANHAO_MONEY = LIMA_CLOTH(106, 'única moeda instituída no Estado');
@@ -1330,14 +1670,29 @@ export const PARA_CACAO: Point[] = [
 	),
 	cloth(
 		[1744, 1744],
-		1 / 1875,
-		'E',
-		'About 1,875 réis an arroba. A roll of cotton cloth was bought in Pará for four arrobas in 1744, and a roll had been worth between 5,000 and 10,000 réis in coin in 1740–41: 1,250 to 2,500 an arroba (derived).',
+		1 / 1250,
+		'D',
+		'About 1,250 réis an arroba. A roll of cotton cloth was bought in Pará for four arrobas in 1744, and a roll had been worth between 5,000 and 10,000 réis in coin in 1740–41: 1,250 to 2,500 an arroba (derived). The low end is taken, as a historian puts cacao at 960 to 1,200 in the later 1750s, much as in the 1740s.',
 		[
 			LIMA_CLOTH(39, 'comprados por sua vez a quatro arrobas de cacau por cada rolo'),
 			LIMA_CLOTH(105, 'somente valiam 10$000 ou 8$000 réis'),
-			LIMA_CLOTH(49, 'correra o rolo de pano por somente 5$000 ou 6$000 réis em ouro')
+			LIMA_CLOTH(49, 'correra o rolo de pano por somente 5$000 ou 6$000 réis em ouro'),
+			MATOS(
+				230,
+				'variava entre 960 e 1.200 réis a arroba de cacau, preço que se assemelhava ao da década anterior'
+			)
 		],
-		{ low: 1 / 2500, high: 1 / 1250 }
+		{ low: 1 / 2500, high: 1 / 960 }
+	),
+	cloth(
+		[1750, 1750],
+		1 / 1000,
+		'D',
+		'1,000 réis an arroba: the ten tostões that the governor put it at in 1752, two years after coin replaced it as money.',
+		[
+			MATOS(145, 'no ano da escrita da carta (1752) valia 10 tostões'),
+			MATOS(230, 'variava entre 960 e 1.200 réis a arroba de cacau')
+		],
+		{ low: 1 / 1200, high: 1 / 960 }
 	)
 ];

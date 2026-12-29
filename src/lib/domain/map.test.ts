@@ -762,6 +762,30 @@ it('gives no island to a neighbour whose outline is not on it', () => {
 	expect(holding([103.82, 1.36])).toEqual(['827']); // Singapore, in the Straits Settlements
 });
 
+describe('goods that were money in a part of a country (R-136)', () => {
+	it('are drawn there, and not over the whole of today’s country', () => {
+		// Massachusetts's corn covered all the United States, with Alaska and Hawaii.
+		expect(refs('X-MAI', 1650)).toEqual(['r:US-MA']);
+		for (const [id, areas] of Object.entries(map.areas)) {
+			if (id === 'XDR' || id === 'UAH') continue; // members; Crimea named apart
+			for (const [whole, from, to] of areas)
+				for (const [part, since, until] of areas)
+					if (
+						whole.startsWith('t:') &&
+						part.startsWith(`r:${whole.slice(2)}-`) &&
+						since <= (to ?? Infinity) &&
+						from <= (until ?? Infinity)
+					)
+						expect.fail(`${id} is drawn on ${part} and on all of ${whole}`);
+		}
+	});
+	it('are cut to the river, the channel or the valley where they were used', () => {
+		expect(refs('X-USY', 1851)).toEqual(['r:X-KLAMATH']);
+		expect(refs('X-USB', 1890)).toEqual(['r:X-CLAM-BEADS']);
+		expect(refs('X-USM', 1823)).toEqual(['r:X-CHUMASH']);
+	});
+});
+
 describe('the thirteen colonies', () => {
 	it('have the money of each all over it, in the borders of the time', () => {
 		expect(refs('X-VAC', 1770)).toEqual(['h:Virginia']);

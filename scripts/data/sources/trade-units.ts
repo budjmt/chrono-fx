@@ -1339,13 +1339,14 @@ export const TRADE_UNIT_SERIES: AncientSeries[] = [
 	{ id: 'X-COT', hub: 'XAU', reach: 21, anchors: points('X-COT', CLOTHS) },
 	{ id: 'X-BBS', hub: 'X-BBC', reach: 12, anchors: points('X-BBS', BARBADOS_SUGAR) },
 	{ id: 'X-AGS', hub: 'X-XSD', reach: 0, anchors: points('X-AGS', LEEWARD_SUGAR) },
-	{ id: 'X-USB', hub: 'USD', reach: 5, anchors: points('X-USB', CLAM_BEADS) },
+	// 80 to the dollar in 1877 and 120 in 1897, both among the Pomo and their neighbours
+	{ id: 'X-USB', hub: 'USD', reach: 20, anchors: points('X-USB', CLAM_BEADS) },
 	// The longest gap between the taxes found is of three years.
 	{ id: 'X-MAI', hub: 'X-MAC', reach: 3, anchors: points('X-MAI', CORN) },
 	// 18 years part the rates of 1788 and 1806, all of about a dollar, though 1788’s may be two.
 	{ id: 'X-USK', hub: 'X-XSD', reach: 18, anchors: points('X-USK', BUCKS) },
-	// A pound was at 15 or 16 shillings on both sides of the longest gap joined, 1748 to 1757.
-	{ id: 'X-USS', hub: 'X-SCC', reach: 9, anchors: points('X-USS', TRADE_SKINS) },
+	// The longest gap joined is from 20 shillings a pound in 1718 to 14¾ in 1732.
+	{ id: 'X-USS', hub: 'X-SCC', reach: 14, anchors: points('X-USS', TRADE_SKINS) },
 	{ id: 'X-USM', hub: 'X-XSD', reach: 0, anchors: points('X-USM', CHUMASH_BEADS) },
 	{ id: 'X-USL', hub: 'X-XSD', reach: 6, anchors: points('X-USL', DEERSKINS) },
 	{ id: 'X-USY', hub: 'USD', reach: 0, anchors: points('X-USY', DENTALIUM) },

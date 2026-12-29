@@ -32,6 +32,11 @@ export const FORT_YUKON = 'X-HBC-YUKON';
 /** The rest of the two provinces: Canada before it had the company's lands. */
 export const SOUTH_ONTARIO = 'X-ONTARIO-S';
 export const SOUTH_QUEBEC = 'X-QUEBEC-S';
+/** Parts of today's states where goods were money (R-136): cut by the app's own straight lines. */
+export const KLAMATH_RIVER = 'X-KLAMATH';
+export const CLAM_BEAD_COUNTRY = 'X-CLAM-BEADS';
+export const CHUMASH_COUNTRY = 'X-CHUMASH';
+export const FRANKLIN = 'X-FRANKLIN';
 
 type Part = [region: string, within?: [west: number, south: number, east: number, north: number]];
 /**
@@ -107,7 +112,12 @@ export const COMPOSED: Record<string, Part[]> = {
 	[NEW_CALEDONIA]: [['CA-BC']],
 	[SOUTH_ONTARIO]: [['CA-ON', [-96, 41, -74, 49.7]]],
 	[SOUTH_QUEBEC]: [['CA-QC', [-80, 44, -57, 50.5]]],
-	[FORT_YUKON]: [['US-AK', [-149, 65, -141, 68]]]
+	[FORT_YUKON]: [['US-AK', [-149, 65, -141, 68]]],
+	[KLAMATH_RIVER]: [['US-CA', [-125, 40.9, -122.8, 42.1]]],
+	// From the Pomo of Clear Lake and the coast to the Nisenan of the Sierra's foot
+	[CLAM_BEAD_COUNTRY]: [['US-CA', [-124.2, 38.2, -120.3, 39.9]]],
+	[CHUMASH_COUNTRY]: [['US-CA', [-121.4, 33.7, -118.7, 35.5]]],
+	[FRANKLIN]: [['US-TN', [-84.4, 34.9, -81.6, 36.7]]]
 };
 
 /** A CShapes number, with the years it stands for the code where not all of its own. */
@@ -408,6 +418,26 @@ export const REGIONS: Record<CurrencyId, string[]> = {
 	'X-CNB': ['CN-YN'],
 	// Manchukuo, with the east of Inner Mongolia, and Mengjiang, its middle: see AREA_CITES.
 	'X-CNM': ['CN-LN', 'CN-JL', 'CN-HL', 'CN-NM'],
+	// R-136: goods that were money in a part of today's country
+	'X-MXQ': ['MX-MEX', 'MX-DIF', 'MX-MOR', 'MX-HID', 'MX-TLA', 'MX-PUE'],
+	'X-MXH': ['MX-OAX', 'MX-GRO'],
+	'X-BOC': ['BO-P'],
+	'X-CLT': ['CL-LL'],
+	'X-PYH': ['AR-W'], // Corrientes, with all Paraguay (ALSO)
+	'X-VER': ['VE-A', 'VE-X', 'VE-M', 'VE-O'], // Caracas and Margarita
+	'X-COT': ['CO-CUN', 'CO-BOY'],
+	'X-BRA': ['BR-RJ', 'BR-BA'],
+	'X-BRP': ['BR-MA', 'BR-PI'],
+	'X-BRK': ['BR-PA'],
+	'X-MAI': ['US-MA'],
+	'X-USK': ['US-OH', 'US-IN'],
+	'X-USL': ['US-MO'],
+	'X-USH': ['US-GA', 'US-AL'],
+	'X-USF': [FRANKLIN],
+	'X-USS': ['US-SC'],
+	'X-USB': [CLAM_BEAD_COUNTRY],
+	'X-USM': [CHUMASH_COUNTRY],
+	'X-USY': [KLAMATH_RIVER],
 	// R-171
 	'X-CNE': ['CN-LN', 'CN-JL', 'CN-HL'],
 	'X-JPB': ['JP-47'],
@@ -479,7 +509,11 @@ export const REGION_NAMES: Record<string, string> = {
 	[NEW_CALEDONIA]: 'British Columbia (Hudson’s Bay Company)',
 	[SOUTH_ONTARIO]: 'Southern Ontario',
 	[SOUTH_QUEBEC]: 'Southern Quebec',
-	[FORT_YUKON]: 'Fort Yukon and around'
+	[FORT_YUKON]: 'Fort Yukon and around',
+	[KLAMATH_RIVER]: 'Klamath River',
+	[CLAM_BEAD_COUNTRY]: 'Northern California',
+	[CHUMASH_COUNTRY]: 'Santa Barbara Channel and around',
+	[FRANKLIN]: 'East Tennessee'
 };
 
 /**
@@ -1166,63 +1200,13 @@ export const ALSO: Record<
 	],
 	// Beside silver, by today's borders
 	'X-CRM': [['t:CR', 1699, 1817, true]],
-	// R-136: goods that were money, beside silver or before it
-	'X-MXQ': (['MEX', 'DIF', 'MOR', 'HID', 'TLA', 'PUE'] as const).map(
-		(c): [ShapeRef, Year, Year, true] => [`r:MX-${c}`, 1486, 1554, true]
-	),
-	'X-MXH': (['OAX', 'GRO'] as const).map((c): [ShapeRef, Year, Year, true] => [
-		`r:MX-${c}`,
-		1200,
-		1548,
-		true
-	]),
-	'X-BOC': [['r:BO-P', 1587, 1649, true]],
+	// R-136: goods that were money, beside silver or before it. Those of a part of a country are in REGIONS.
 	'X-PYH': [['t:PY', 1618, 1799, true]],
-	'X-CLT': [['r:CL-LL', 1740, 1849, true]],
-	'X-COT': (['CUN', 'BOY'] as const).map((c): [ShapeRef, Year, Year, true] => [
-		`r:CO-${c}`,
-		1555,
-		1603,
-		true
-	]),
 	'X-BBS': [['t:BB', 1640, 1715, true]],
 	'X-AGS': (['AG', 'KN', 'MS'] as const).map((c): [ShapeRef, Year, Year, true] => [
 		`t:${c}`,
 		1670,
 		1746,
-		true
-	]),
-	'X-USB': [['r:US-CA', 1871, 1877, true]],
-	'X-MAI': [['r:US-MA', 1631, 1686, true]],
-	'X-USK': (['OH', 'IN'] as const).map((c): [ShapeRef, Year, Year, true] => [
-		`r:US-${c}`,
-		1748,
-		1806,
-		true
-	]),
-	'X-USL': [['r:US-MO', 1764, 1807, true]],
-	'X-USH': (['GA', 'AL'] as const).map((c): [ShapeRef, Year, Year, true] => [
-		`r:US-${c}`,
-		1790,
-		1798,
-		true
-	]),
-	'X-USF': [['r:US-TN', 1785, 1788, true]],
-	'X-BRK': [['r:BR-PA', 1723, 1750, true]],
-	'X-USY': [['r:US-CA', 1850, 1872, true]],
-	'X-USS': [['r:US-SC', 1716, 1765, true]],
-	'X-USM': [['r:US-CA', 1792, 1823, true]],
-	'X-VER': [['t:VE', 1589, 1605, true]],
-	'X-BRA': (['RJ', 'BA'] as const).map((c): [ShapeRef, Year, Year, true] => [
-		`r:BR-${c}`,
-		1614,
-		1698,
-		true
-	]),
-	'X-BRP': (['MA', 'PI'] as const).map((c): [ShapeRef, Year, Year, true] => [
-		`r:BR-${c}`,
-		1653,
-		1749,
 		true
 	]),
 	// The Province of Canada, then Ontario and Quebec, until the prairies and British Columbia joined
