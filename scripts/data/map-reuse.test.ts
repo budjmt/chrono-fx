@@ -33,11 +33,11 @@ describe('kept', () => {
 });
 
 describe('Results', () => {
-	it('has what was saved, but nothing of other code, nor when all is to be fresh', () => {
+	it('has what was saved, but nothing of other code, nor when all is to be fresh', async () => {
 		const first = new Results<number>(store, 'r', ENTRY);
 		expect(first.empty).toBe(true);
 		first.set('a', 0);
-		first.save();
+		await first.save();
 		const again = new Results<number>(store, 'r', ENTRY);
 		expect(again.empty).toBe(false);
 		expect(again.get('a')).toBe(0);
@@ -46,14 +46,14 @@ describe('Results', () => {
 		expect(new Results({ ...store, fresh: true }, 'r', ENTRY).empty).toBe(true);
 	});
 
-	it('drops most of what is no longer asked for', () => {
+	it('drops most of what is no longer asked for', async () => {
 		const first = new Results<number>(store, 'r', ENTRY);
 		for (let i = 0; i < 100; i++) first.set(`${i}`, i);
-		first.save();
+		await first.save();
 		const next = new Results<number>(store, 'r', ENTRY);
 		next.get('0');
 		next.set('new', 1);
-		next.save();
+		await next.save();
 		const last = new Results<number>(store, 'r', ENTRY);
 		expect(['0', 'new'].map((key) => last.get(key))).toEqual([0, 1]);
 		expect(

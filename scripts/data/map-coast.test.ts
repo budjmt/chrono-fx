@@ -1,7 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import type { MultiPolygon, Polygon } from 'geojson';
 import clipper from './clipper.js';
-import { alongLakes, around, overTheShore } from './map-coast';
+import {
+	alongLakes,
+	around,
+	Coasts,
+	outlineOf,
+	overTheShore,
+	shoresOf,
+	type Alone,
+	type Beside
+} from './map-coast';
 
 const box = (x0: number, y0: number, x1: number, y1: number): Polygon => ({
 	type: 'Polygon',
@@ -201,5 +210,60 @@ describe('around', () => {
 		expect(near[0]!.length).toBeLessThan(coast.length / 2);
 		expect(inside([coast]).length).toBeGreaterThan(1);
 		expect(inside(near, heights)).toEqual(inside([coast, island]));
+	});
+});
+
+describe('Coasts.past', () => {
+	const undivided: MultiPolygon = {
+		type: 'MultiPolygon',
+		coordinates: [box(0, 0, 3, 9.9).coordinates]
+	};
+	/** With another part, just as high: the clipping gives the two in turn first and last. */
+	const divided = {
+		...undivided,
+		coordinates: [...undivided.coordinates, box(20, 0, 23, 9.9).coordinates]
+	};
+	/** A state on a shore, small ones in its box but nowhere near it, and one beside it. */
+	const setting = (own: MultiPolygon) => {
+		const far = Array.from({ length: 6 }, (_, i) => box(1, 1 + i, 1.5, 2 + i));
+		const states = [own, ...far, box(3, 0, 5, 9.9)].map((shape) => ({ from: 1, to: 2, shape }));
+		const coasts = new Coasts(states.map(outlineOf));
+		coasts.on(shoresOf([box(0, 0, 30, 10)]));
+		const [alone, ...others] = states.map((_, i) => coasts.alone(i));
+		const squares = [alone!, ...others].map((o) => o.squares);
+		const start = { left: alone!.paths, settled: false, next: 0 };
+		const beside = (over?: number): Beside[] =>
+			others.map((_, i) => ({ at: i + 1, own: true, over: i + 1 === over }));
+		return { coasts, alone: alone!, squares, start, beside };
+	};
+
+	it.each([
+		['one part', undivided, true],
+		['two parts that change places', divided, false]
+	])('comes to the same without those that are far off: %s', (_, own, settles) => {
+		const { coasts, alone, squares, start, beside } = setting(own);
+		const past = (list: Beside[], others: (i: number) => Alone['squares']) =>
+			coasts.past(start, alone, list, () => undefined, others);
+		// None left out, as all are said to be near.
+		const all = past(beside(), () => ({ own: alone.squares.over, over: alone.squares.over }));
+		const some = past(beside(), (i) => squares[i]!);
+		expect(some).toEqual({ ...all, settled: some.settled });
+		expect(some.left).not.toEqual(alone.paths);
+		expect(past(beside().slice(0, 6), (i) => squares[i]!).settled).toBe(settles);
+	});
+
+	it('stops at one whose reach is not known yet, and goes on from there', () => {
+		const { coasts, alone, squares, start, beside } = setting(undivided);
+		const past = (from: typeof start, over: undefined | null) =>
+			coasts.past(
+				from,
+				alone,
+				beside(7),
+				() => over,
+				(i) => squares[i]!
+			);
+		const part = past(start, null);
+		expect(part.next).toBe(6);
+		expect(past(part, undefined)).toEqual(past(start, undefined));
 	});
 });

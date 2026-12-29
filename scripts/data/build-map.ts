@@ -55,7 +55,7 @@ import { timelinePlaces, type Cover } from './map-places.js';
 import type { BorderFile } from '../../src/lib/components/CurrencyMap/borders.js';
 import { borders, type Border } from './map-borders.js';
 import { clipped, type Dated, without } from './map-coast.js';
-import { coastsOf, ENTRY as COASTS, landOf, type Land } from './map-coasts.js';
+import { coastsOf, ENTRY as COASTS, landOf, Team, type Land } from './map-coasts.js';
 import { closed } from './map-edges.js';
 import { colonies, withColonies } from './map-colonies.js';
 import { contested, datesOf, disputedIn } from './map-contested.js';
@@ -622,7 +622,7 @@ async function main() {
 		now,
 		covered
 	);
-	covered.save();
+	await covered.save();
 	const rows = writeDataFile(resolve(OUT, 'places.json'), 'map', { places });
 	console.log(
 		`  places: ${(rows.json.length / 1024).toFixed(0)} KB, ${places.length} places, ${((performance.now() - began) / 1000).toFixed(0)} s`
@@ -693,10 +693,11 @@ async function main() {
 	const waters = lakes.map((l) => l.shape);
 	/** Of all that a source's coasts come from: a neighbour's border can move one. */
 	const ground = sha(...[...land, ...waters].map(shapeHash));
+	const team = new Team();
 	let shared: Promise<Land> | undefined;
 	/** Over today's shore, and along its lakes; read only if a file is to be drawn again. */
 	const coasts = async <T extends Dated>(name: string, list: T[], places: Shape[] = []) =>
-		coastsOf(store, name, list, await (shared ??= landOf(store, land)), places, waters);
+		coastsOf(store, team, name, list, (shared ??= landOf(store, team, land)), places, waters);
 	const drawStates = async (list: Promise<Border[]>, detail: number, steps?: number) =>
 		withDetail(borders({ states: await list }, detail, steps));
 
@@ -749,7 +750,7 @@ async function main() {
 		]);
 	}
 	// All begun before any is awaited: the coasts of both sources are worked out side by side.
-	const drawnFiles = await Promise.all(files.map(([, topo]) => topo));
+	const drawnFiles = await Promise.all(files.map(([, topo]) => topo)).finally(() => team.end());
 	files.forEach(([name], i) => save(name, drawnFiles[i]!));
 
 	for (const { code, from, to } of states)

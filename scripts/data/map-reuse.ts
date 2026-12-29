@@ -16,7 +16,8 @@ import {
 } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { gunzipSync, gzipSync } from 'node:zlib';
+import { promisify } from 'node:util';
+import { gunzipSync, gzip } from 'node:zlib';
 import type { MultiPolygon, Polygon } from 'geojson';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -97,10 +98,12 @@ function read<T>(path: string, { fresh }: Store): T | undefined {
 	return JSON.parse(gunzipSync(readFileSync(path)).toString()) as T;
 }
 
-function write({ dir }: Store, name: string, hash: string, value: unknown): void {
+async function write({ dir }: Store, name: string, hash: string, value: unknown): Promise<void> {
 	mkdirSync(dir, { recursive: true });
 	const path = resolve(dir, `${name}-${hash}.json.gz`);
-	writeFileSync(`${path}.${process.pid}`, gzipSync(JSON.stringify(value), { level: 1 }));
+	// On another thread: this one may have others to keep busy.
+	const packed = await promisify(gzip)(JSON.stringify(value), { level: 1 });
+	writeFileSync(`${path}.${process.pid}`, packed);
 	renameSync(`${path}.${process.pid}`, path);
 	const files = readdirSync(dir)
 		.filter((f) => /^[\da-f]{24}\.json\.gz$/.test(f.slice(name.length + 1)) && f.startsWith(name))
@@ -122,7 +125,7 @@ export async function kept<T>(
 	const before = read<T>(resolve(store.dir, `${name}-${hash}.json.gz`), store);
 	if (before !== undefined) return before;
 	const result = await work();
-	write(store, name, hash, result);
+	await write(store, name, hash, result);
 	return result;
 }
 
@@ -157,11 +160,11 @@ export class Results<T> {
 	}
 
 	/** To the disk, if there are new ones: with some that weren't asked for, which another commit may. */
-	save(): void {
+	async save(): Promise<void> {
 		if (!this.added) return;
 		const used = Object.keys(this.now).length;
 		const others = Object.entries(this.before).filter(([key]) => !(key in this.now));
 		const all = { ...this.now, ...Object.fromEntries(others.slice(0, Math.ceil(used / 2))) };
-		write(this.store, this.name, this.hash, all);
+		await write(this.store, this.name, this.hash, all);
 	}
 }

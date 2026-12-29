@@ -1,6 +1,7 @@
 /**
  * The states' coasts (map-coast.ts), of which only those near a change are worked out again, across
- * worker threads if there are many: all of them take one thread some six minutes.
+ * worker threads if there are many. States of the same years wait for each other only where they are
+ * near: most of an empire's are not.
  */
 import { availableParallelism } from 'node:os';
 import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads';
@@ -9,18 +10,27 @@ import {
 	atLake,
 	besides,
 	besideWater,
+	boxed,
 	Coasts,
+	inlandOf,
+	joined,
+	massOf,
 	outlineOf,
-	shoresOf,
 	waterOf,
+	wholeOf,
 	withLakes,
 	type Alone,
 	type AtLake,
 	type Beside,
+	type Box,
 	type Dated,
+	type Left,
 	type Outline,
 	type Path,
-	type Shores
+	type Reach,
+	type Tile,
+	Recent,
+	countOf
 } from './map-coast.js';
 import { kept, Results, sha, shapeHash, type Store } from './map-reuse.js';
 
@@ -28,7 +38,9 @@ export const ENTRY = 'scripts/data/map-coasts.ts';
 
 type Shape = Dated['shape'];
 
-/** Paths as numbers alone: how many points each has, then those. */
+// ── Paths as numbers alone ───────────────────────────────────────────────
+
+/** How many points each path has, then those. */
 export function pack(paths: Path[]): Int32Array {
 	const out = new Int32Array(paths.reduce((n, path) => n + 1 + 2 * path.length, 0));
 	let at = 0;
@@ -58,147 +70,279 @@ const numbers = (packed: string) => {
 	return new Int32Array(bytes.buffer);
 };
 
-type PackedOutline = Omit<Outline, 'paths'> & { paths: Int32Array };
-const packed = (o: Outline): PackedOutline => ({ ...o, paths: pack(o.paths) });
+/** The same numbers in memory that all threads read, instead of a copy for each. */
+function shared(list: Int32Array[]): Int32Array[] {
+	const size = list.reduce((n, { length }) => n + length, 0);
+	const all = new Int32Array(new SharedArrayBuffer(size * Int32Array.BYTES_PER_ELEMENT));
+	let at = 0;
+	return list.map((packed) => {
+		all.set(packed, at);
+		return all.subarray(at, (at += packed.length));
+	});
+}
+
+/** Something with paths, as numbers. */
+type Packed<T extends { paths: Path[] }> = Omit<T, 'paths'> & { paths: Int32Array };
+const packed = <T extends { paths: Path[] }>(o: T): Packed<T> => ({ ...o, paths: pack(o.paths) });
 /** Unpacked when first asked for: a worker needs some of them only. */
-const lazy = ({ paths, ...o }: PackedOutline): Outline => {
+const lazy = <T extends { paths: Path[] }>({ paths, ...o }: Packed<T>): T => {
 	let own: Path[] | undefined;
 	return {
 		...o,
 		get paths() {
 			return (own ??= unpack(paths));
 		}
-	};
+	} as unknown as T;
 };
+/** Unpacked each time: there are thousands, and few are asked for twice. */
+const passing = ({ paths, ...o }: Packed<Outline>): Outline => ({
+	...o,
+	get paths() {
+		return unpack(paths);
+	}
+});
+function sharedPaths<T extends { paths: Int32Array }>(list: T[]): T[] {
+	const all = shared(list.map(({ paths }) => paths));
+	return list.map((o, i) => ({ ...o, paths: all[i]! }));
+}
 
-type PackedAlone = Omit<Alone, 'paths'> & { paths: Int32Array };
+/** Those beside each state, as numbers: which, and what of it. */
+const packBeside = (list: Beside[]) =>
+	Int32Array.from(list, ({ at, own, over }) => at * 4 + +own + 2 * +over);
+const unpackBeside = (list: Int32Array): Beside[] =>
+	Array.from(list, (n) => ({ at: n >> 2, own: !!(n & 1), over: !!(n & 2) }));
 
-/** What can be worked out on any thread. */
+// ── What is done on any thread ───────────────────────────────────────────
+
+type PackedAlone = Packed<Alone>;
+interface PackedShores {
+	masses: { box: Box; tiles: Packed<Tile>[] }[];
+	inland: Packed<Tile>[];
+	each: Packed<Tile>[];
+}
+
+/** What all threads are told, of one source of states. */
+type Fact = { source: string } & (
+	| { states: Packed<Outline>[] }
+	| { shores: PackedShores; places: number[] }
+	/** Of some states, their rings joined. */
+	| { cleaned: (Int32Array | undefined)[] }
+	| { alones: PackedAlone[]; beside: Int32Array[] }
+	/** What a state reaches over; null for nothing. */
+	| { of: number; over: Int32Array | null }
+	/** The states over the shore, and the lakes. */
+	| { shore: Packed<Outline>[]; waters: Int32Array[] }
+);
 type Task =
-	| { land: Shape[] }
-	| { alone: number }
-	/** What is left of a state's reach by some of those beside it; and if they are the last, its shape. */
-	| { of: number; left: Int32Array; alone: PackedAlone; beside: Beside[]; last: boolean }
-	| { water: Int32Array; states: PackedOutline[] }
-	| { paths: Int32Array; lost: Int32Array; won: Int32Array };
+	| { join: Shape[] }
+	| { whole: Int32Array[] }
+	| { mass: Int32Array; between: [west: number, east: number] }
+	| { inland: Int32Array }
+	| ({ source: string } & (
+			| { clean: number }
+			| { alone: number; wide?: Int32Array }
+			| { awaited: number[] }
+			| { reach: number; left: PackedLeft }
+			| { lake: number }
+			| { along: number; lost: Int32Array; won: Int32Array }
+	  ));
+type PackedLeft = Omit<Left, 'left'> & { left: Int32Array };
+/** What a state reaches over, and its shape with that. */
 interface Reached {
 	over: Int32Array;
 	shape: Position[][][];
 }
-type Done =
-	| Shores
-	| PackedAlone
-	| { left: Int32Array }
-	| Reached
-	| { lost: Int32Array; won: Int32Array }[]
-	| Position[][][]
-	| null;
 
-/** The states, and what they reach over as far as that is known. */
-interface Known {
-	coasts: Coasts;
-	over: Map<number, Path[]>;
-}
+/** One thread's knowledge, and what it does with it. */
+class Desk {
+	private sources = new Map<
+		string,
+		{
+			coasts: Coasts;
+			cleaned: (Int32Array | undefined)[];
+			alones: PackedAlone[];
+			beside: Int32Array[];
+			over: Map<number, Int32Array | null>;
+			reached: Recent<Path[]>;
+			shore: Outline[];
+			waters: Int32Array[];
+		}
+	>();
 
-function perform(task: Task, known: Known | undefined): Done {
-	if ('land' in task) return shoresOf(task.land);
-	if ('of' in task) {
-		const { coasts, over } = known!;
-		const { of, alone, beside, last } = task;
-		const left = coasts.past(unpack(task.left), alone.box!, beside, (i) => over.get(i));
-		if (!last) return { left: pack(left) };
-		const reach = coasts.reach(of, left, alone);
-		return reach ? { over: pack(reach), shape: coasts.with(of, reach).coordinates } : null;
+	tell(fact: Fact): void {
+		if ('states' in fact) {
+			const cleaned: (Int32Array | undefined)[] = [];
+			this.sources.set(fact.source, {
+				coasts: new Coasts(fact.states.map(passing), (i) => {
+					const before = this.sources.get(fact.source)!.cleaned[i];
+					return before && unpack(before);
+				}),
+				cleaned,
+				alones: [],
+				beside: [],
+				over: new Map(),
+				reached: new Recent(countOf),
+				shore: [],
+				waters: []
+			});
+			return;
+		}
+		const source = this.sources.get(fact.source)!;
+		if ('shores' in fact) {
+			const { masses, inland, each } = fact.shores;
+			source.coasts.on(
+				{
+					masses: masses.map(({ box, tiles }) => ({ box, tiles: tiles.map(lazy<Tile>) })),
+					inland: inland.map(lazy<Tile>),
+					each: each.map(lazy<Tile>)
+				},
+				fact.places
+			);
+		} else if ('cleaned' in fact) source.cleaned = fact.cleaned;
+		else if ('alones' in fact) [source.alones, source.beside] = [fact.alones, fact.beside];
+		else if ('over' in fact) source.over.set(fact.of, fact.over);
+		else [source.shore, source.waters] = [fact.shore.map(passing), fact.waters];
 	}
-	if ('alone' in task) {
-		const alone = known!.coasts.alone(task.alone);
-		return { ...alone, paths: pack(alone.paths) };
-	}
-	if ('water' in task)
-		return atLake(unpack(task.water), task.states.map(lazy)).map(({ lost, won }) => ({
-			lost: pack(lost),
-			won: pack(won)
-		}));
-	return withLakes(unpack(task.paths), { lost: unpack(task.lost), won: unpack(task.won) })
-		.coordinates;
-}
 
-type ToWorker =
-	| { states: PackedOutline[]; shores: Shores; places: number[] }
-	| { reached: number; over: Int32Array }
-	| Task;
+	perform(task: Task): unknown {
+		if ('join' in task) return task.join.map((shape) => packed(boxed(joined(shape))));
+		if ('whole' in task) {
+			const { whole, masses } = wholeOf(task.whole.map(unpack));
+			return { whole: pack(whole), masses: masses.map((path) => packed(boxed([path]))) };
+		}
+		if ('mass' in task) return massOf(unpack(task.mass)[0]!, task.between).map(packed);
+		if ('inland' in task) return inlandOf(unpack(task.inland)).map(packed);
+		const source = this.sources.get(task.source)!;
+		const { coasts } = source;
+		if ('clean' in task) {
+			const clean = coasts.clean(task.clean);
+			return { clean: pack(clean), wide: pack(coasts.wide(task.clean)) };
+		}
+		if ('alone' in task) return packed(coasts.alone(task.alone, task.wide && unpack(task.wide)));
+		if ('awaited' in task) {
+			const { alones, beside } = source;
+			return task.awaited.map((k) =>
+				Int32Array.from(
+					coasts.awaited(alones[k]!, unpackBeside(beside[k]!), (i) => alones[i]!.squares)
+				)
+			);
+		}
+		if ('reach' in task) return this.reach(source, task.reach, task.left);
+		if ('lake' in task) {
+			const water = unpack(source.waters[task.lake]!);
+			const here = besideWater(source.shore, water);
+			return atLake(
+				water,
+				here.map((i) => source.shore[i]!)
+			).flatMap(({ lost, won }, i) =>
+				lost.length || won.length ? [{ at: here[i]!, lost: pack(lost), won: pack(won) }] : []
+			);
+		}
+		return withLakes(source.shore[task.along]!.paths, {
+			lost: unpack(task.lost),
+			won: unpack(task.won)
+		}).coordinates;
+	}
+
+	/** A state's reach, or what is left of it by those whose own is known. */
+	private reach(
+		{ coasts, alones, beside, over, reached }: ReturnType<(typeof this.sources)['get']> & object,
+		k: number,
+		start: PackedLeft
+	): PackedLeft | Reached | null {
+		const alone = alones[k]!;
+		const others = unpackBeside(beside[k]!);
+		const { left, ...rest } = coasts.past(
+			{ ...start, left: unpack(start.left) },
+			alone,
+			others,
+			(i) => {
+				const theirs = over.get(i);
+				if (!theirs) return theirs === null ? undefined : null;
+				return reached.get(i, () => unpack(theirs));
+			},
+			(i) => alones[i]!.squares
+		);
+		if (rest.next < others.length) return { left: pack(left), ...rest };
+		const reach: Reach = coasts.reach(k, left, alone);
+		return reach ? { over: pack(reach), shape: coasts.with(k, reach).coordinates } : null;
+	}
+}
 
 /** In a worker of `Team`. Not any worker thread: tests run in them too. */
 if (!isMainThread && (workerData as { coasts?: true } | null)?.coasts) {
-	let known: Known | undefined;
-	parentPort!.on('message', (message: ToWorker) => {
-		if ('shores' in message)
-			known = {
-				coasts: new Coasts(message.states.map(lazy), message.shores, message.places),
-				over: new Map()
-			};
-		else if ('reached' in message) known!.over.set(message.reached, unpack(message.over));
-		else parentPort!.postMessage(perform(message, known));
+	const desk = new Desk();
+	parentPort!.on('message', (message: { fact: Fact } | { task: Task }) => {
+		if ('fact' in message) desk.tell(message.fact);
+		else parentPort!.postMessage(desk.perform(message.task));
 	});
 }
 
+// ── Who does it ──────────────────────────────────────────────────────────
+
 /** On one thread for this long, in ms: starting workers takes about as much. */
 const ALONE = 1500;
+/** More compete with each other. */
+const MOST = 6;
 
-/** A task to do in its turn: the one with the lowest number first, and its parts as they are then. */
+/** A task to do in its turn: the one with the lowest number first, as it is then. */
 interface Turn {
 	at: number;
 	task: () => Task;
-	then: (done: Done) => void;
+	then: (done: never) => void;
 }
 
-/** Does tasks here, and if that takes a while, across workers. */
-class Team {
-	private workers: { worker: Worker; tasks: ((done: Done) => void)[] }[] = [];
+/** Does tasks on this thread, and if that takes a while, across workers: for all sources at once. */
+export class Team {
+	private desk = new Desk();
+	private facts: Fact[] = [];
+	private workers: { worker: Worker; tasks: Turn['then'][]; long: boolean }[] = [];
 	private queue: Turn[] = [];
 	private spent = 0;
-	private ground: { states: Outline[]; shores: Shores; places: number[] } | undefined;
-	private known: Known | undefined;
-	private finish: (() => void) | undefined;
-	private fail: ((error: Error) => void) | undefined;
+	private fail: ((error: Error) => void)[] = [];
 
-	constructor(
-		private alone = ALONE,
-		// Eight compete with each other (build-summary.ts).
-		private most = 4
-	) {}
-
-	/** What the tasks from now on are about. */
-	about(states: Outline[], shores: Shores, places: number[]): void {
-		this.ground = { states, shores, places };
-		this.known = { coasts: new Coasts(states, shores, places), over: new Map() };
-	}
-
-	add(at: number, task: () => Task, then: (done: Done) => void): void {
-		this.queue.push({ at, task, then });
-	}
+	constructor(private alone = ALONE) {}
 
 	/** For the tasks begun from now on. */
-	reached(of: number, over: Int32Array): void {
-		this.known!.over.set(of, unpack(over));
-		for (const { worker } of this.workers)
-			worker.postMessage({ reached: of, over } satisfies ToWorker);
+	tell(fact: Fact): void {
+		this.facts.push(fact);
+		this.desk.tell(fact);
+		for (const { worker } of this.workers) worker.postMessage({ fact });
 	}
 
-	/** Until there are no tasks left, those added meanwhile included. */
-	async run(): Promise<void> {
+	/** Some tasks to wait for together, and those added meanwhile. */
+	group() {
+		let open = 0;
+		let finish: (() => void) | undefined;
+		return {
+			add: <T>(at: number, task: () => Task, then: (done: T) => void): void => {
+				open++;
+				const after = (done: T) => {
+					then(done);
+					if (!--open) finish?.();
+				};
+				this.queue.push({ at, task, then: after });
+			},
+			done: async (): Promise<void> => {
+				if (!open) return;
+				await new Promise<void>((done, fail) => {
+					finish = done;
+					this.fail.push(fail);
+					this.go();
+				});
+			}
+		};
+	}
+
+	private go(): void {
 		while (this.queue.length && this.spent < this.alone) {
 			const { task, then } = this.next();
 			const began = performance.now();
-			then(perform(task(), this.known));
+			then(this.desk.perform(task()) as never);
 			this.spent += performance.now() - began;
 		}
-		if (!this.queue.length) return;
-		if (!this.workers.length) this.start();
-		await new Promise<void>((done, fail) => {
-			[this.finish, this.fail] = [done, fail];
-			this.hand();
-		});
+		if (this.queue.length && !this.workers.length) this.start();
+		this.hand();
 	}
 
 	private next(): Turn {
@@ -213,46 +357,42 @@ class Team {
 	}
 
 	private start(): void {
-		const n = Math.max(1, Math.min(availableParallelism(), this.most));
-		const states = this.ground?.states.map(packed);
+		const n = Math.max(1, Math.min(availableParallelism() - 1, MOST));
+		const fail = (error: Error) => this.fail.forEach((f) => f(error));
 		for (let i = 0; i < n; i++) {
 			const worker = new Worker(new URL(import.meta.url), { workerData: { coasts: true } });
-			const member = { worker, tasks: [] as ((done: Done) => void)[] };
-			worker.on('message', (done: Done) => {
-				member.tasks.shift()!(done);
+			const member = { worker, tasks: [] as Turn['then'][], long: false };
+			worker.on('message', (done: unknown) => {
+				member.tasks.shift()!(done as never);
 				this.hand();
 			});
-			worker.on('error', (error) => this.fail?.(error as Error));
-			worker.on(
-				'exit',
-				(code) => code && this.fail?.(new Error(`coast worker exited with ${code}`))
-			);
-			if (states) {
-				worker.postMessage({ ...this.ground!, states } satisfies ToWorker);
-				for (const [reached, over] of this.known!.over)
-					worker.postMessage({ reached, over: pack(over) } satisfies ToWorker);
-			}
+			worker.on('error', (error) => fail(error as Error));
+			worker.on('exit', (code) => code && fail(new Error(`coast worker exited with ${code}`)));
+			for (const fact of this.facts) worker.postMessage({ fact });
 			this.workers.push(member);
 		}
 	}
 
 	private hand(): void {
-		// One to do and one to go on with.
+		// One to do and one to go on with, but nothing to wait behind a long one.
 		for (const most of [1, 2])
-			for (const { worker, tasks } of this.workers)
-				while (this.queue.length && tasks.length < most) {
-					const { task, then } = this.next();
-					tasks.push(then);
-					worker.postMessage(task() satisfies ToWorker);
+			for (const member of this.workers)
+				while (this.queue.length && member.tasks.length < most) {
+					if (member.tasks.length && member.long) break;
+					const { at, task, then } = this.next();
+					member.tasks.push(then);
+					member.long = at < 0;
+					member.worker.postMessage({ task: task() });
 				}
-		if (this.workers.every(({ tasks }) => !tasks.length)) this.finish?.();
 	}
 
 	async end(): Promise<void> {
-		this.fail = undefined;
+		this.fail = [];
 		await Promise.all(this.workers.map(({ worker }) => worker.terminate()));
 	}
 }
+
+// ── The coasts ───────────────────────────────────────────────────────────
 
 const listHash = (shapes: Shape[]) => sha(...shapes.map(shapeHash));
 
@@ -261,224 +401,329 @@ export interface Land {
 	hash: string;
 	/** Each of its shapes, by hash. */
 	each: Map<string, number>;
-	shores: Shores;
+	shores: PackedShores;
 }
-export async function landOf(store: Store, land: Shape[], alone = 0): Promise<Land> {
+
+/** After so many stops a state goes on only once all, or many, of the next beside it are known. */
+const FEW = 3;
+const AHEAD = 64;
+
+/** States to a task that takes little for each. */
+const BATCH = 100;
+
+/** Degrees of longitude of a landmass to a task. */
+const SPAN = 40;
+
+export async function landOf(store: Store, team: Team, land: Shape[]): Promise<Land> {
 	const hash = listHash(land);
-	const shores = await kept(store, 'shores', [ENTRY], [hash], async () => {
-		// Some 20 s: on a worker, so that the rest of the build goes on.
-		const team = new Team(alone, 1);
-		let found: Shores;
-		try {
-			team.add(
-				0,
-				() => ({ land }),
-				(done) => (found = done as Shores)
+	type KeptTile = Omit<Tile, 'paths'> & { paths: string };
+	type KeptShores = Record<'inland' | 'each', KeptTile[]> & {
+		masses: { box: Box; tiles: KeptTile[] }[];
+	};
+	const asText = (list: Packed<Tile>[]) => list.map((t) => ({ ...t, paths: text(t.paths) }));
+	const asNumbers = (list: KeptTile[]) =>
+		sharedPaths(list.map((t) => ({ ...t, paths: numbers(t.paths) })));
+	const { masses, inland, each } = await kept(
+		store,
+		'shores',
+		[ENTRY],
+		[hash],
+		async (): Promise<KeptShores> => {
+			const work = team.group();
+			// First of all: the rest waits for it.
+			const first = -1;
+			const each: Packed<Tile>[] = [];
+			land.forEach((shape, i) =>
+				work.add<Packed<Tile>[]>(
+					first,
+					() => ({ join: [shape] }),
+					([tile]) => (each[i] = tile!)
+				)
 			);
-			await team.run();
-		} finally {
-			await team.end();
+			await work.done();
+			let inland: Packed<Tile>[] = [];
+			const masses: { box: Box; tiles: Packed<Tile>[][] }[] = [];
+			work.add<{ whole: Int32Array; masses: Packed<Tile>[] }>(
+				first,
+				() => ({ whole: each.map(({ paths }) => paths) }),
+				({ whole, masses: found }) => {
+					work.add<Packed<Tile>[]>(
+						first,
+						() => ({ inland: whole }),
+						(tiles) => (inland = tiles)
+					);
+					for (const { box, paths } of found) {
+						const mass = { box, tiles: [] as Packed<Tile>[][] };
+						masses.push(mass);
+						for (let west = -180, i = 0; west < 180; west += SPAN, i++)
+							work.add<Packed<Tile>[]>(
+								first,
+								() => ({ mass: paths, between: [west, west + SPAN] }),
+								(tiles) => (mass.tiles[i] = tiles)
+							);
+					}
+				}
+			);
+			await work.done();
+			return {
+				masses: masses.map(({ box, tiles }) => ({ box, tiles: asText(tiles.flat()) })),
+				inland: asText(inland),
+				each: asText(each)
+			};
 		}
-		return found!;
-	});
-	return { hash, each: new Map(land.map((shape, i) => [shapeHash(shape), i])), shores };
+	);
+	return {
+		hash,
+		each: new Map(land.map((shape, i) => [shapeHash(shape), i])),
+		shores: {
+			masses: masses.map(({ box, tiles }) => ({ box, tiles: asNumbers(tiles) })),
+			inland: asNumbers(inland),
+			each: asNumbers(each)
+		}
+	};
 }
 
 /**
  * States over today's shore and along its lakes: as `alongLakes(overTheShore(states, land, places),
- * lakes)`. `name` is the source's; `places` are some of the land.
+ * lakes)`. `source` is the name of theirs; `places` are some of the land.
  */
 export async function coastsOf<T extends Dated>(
 	store: Store,
-	name: string,
+	team: Team,
+	source: string,
 	states: T[],
-	{ hash, each, shores }: Land,
+	land: Promise<Land>,
 	places: Shape[],
-	lakes: Shape[],
-	alone?: number
+	lakes: Shape[]
 ): Promise<T[]> {
+	const outlines = states.map(outlineOf);
+	const work = team.group();
+	/** Its turn, among those of every source. */
+	const turn = (k: number) => k / states.length;
+	team.tell({ source, states: sharedPaths(outlines.map(packed)) });
+
+	// ── What each would reach over if there were no others ──
+	type KeptAlone = Omit<Alone, 'paths' | 'squares'> & Record<'paths' | 'own' | 'over', string>;
+	const before = new Results<KeptAlone>(store, `${source}-alone`, ENTRY);
+	const wide: Int32Array[] = [];
+	if (before.empty) {
+		// As much of it as needs no land, until that is ready.
+		const cleaned: Int32Array[] = [];
+		states.forEach((_, k) =>
+			work.add<{ clean: Int32Array; wide: Int32Array }>(
+				turn(k),
+				() => ({ source, clean: k }),
+				(done) => ([cleaned[k], wide[k]] = [done.clean, done.wide])
+			)
+		);
+		await work.done();
+		team.tell({ source, cleaned: shared(cleaned) });
+	}
+	const { hash, each, shores } = await land;
 	const ground = sha(hash, listHash(places));
-	const team = new Team(alone);
-	try {
-		const outlines = states.map(outlineOf);
-		team.about(
-			outlines,
-			shores,
-			places.map((shape) => {
-				const at = each.get(shapeHash(shape));
-				if (at === undefined) throw new Error('a place that is not of the land');
-				return at;
-			})
-		);
-
-		// ── What each would reach over alone ──
-		const before = new Results<[paths: string, box: Alone['box'] | null, barred: number[]]>(
-			store,
-			`${name}-alone`,
-			ENTRY
-		);
-		const alones: PackedAlone[] = [];
-		states.forEach(({ shape }, k) => {
-			const key = sha(ground, shapeHash(shape));
-			const had = before.get(key);
-			if (had) alones[k] = { paths: numbers(had[0]), box: had[1] ?? undefined, barred: had[2] };
-			else
-				team.add(
-					k,
-					() => ({ alone: k }),
-					(done) => {
-						const { paths, box, barred } = (alones[k] = done as PackedAlone);
-						before.set(key, [text(paths), box ?? null, barred]);
-					}
-				);
-		});
-		await team.run();
-		before.save();
-
-		// ── Over the shore: each state after those before it that it may meet ──
-		type Kept = { over: string; shape: Position[][][] } | 0;
-		const results = new Results<Kept>(store, name, ENTRY);
-		const beside = besides(outlines, alones);
-		/** Those that wait for what each reaches over. */
-		const after = states.map((): number[] => []);
-		beside.forEach((list, k) => {
-			for (const { at, over } of list) if (over) after[at]!.push(k);
-		});
-		/** What each reaches over, as a hash. */
-		const over: string[] = [];
-		const shore: T[] = [...states];
-		const known = (b: Beside) => !b.over || over[b.at] !== undefined;
-		const begun = alones.map(({ paths }) => ({ left: paths, next: 0, busy: false }));
-		const advance = (k: number): void => {
-			const list = beside[k]!;
-			const state = begun[k]!;
-			if (state.busy || over[k] !== undefined) return;
-			if (!alones[k]!.box) return done(k, 0);
-			// Those that may have been worked out before wait for all they need, to be looked up.
-			const all = list.every(known);
-			if (!all && (!results.empty || !known(list[state.next]!))) return;
-			const key = () =>
-				sha(
-					ground,
-					shapeHash(states[k]!.shape),
-					...list.map(
-						(b) => `${b.own ? shapeHash(states[b.at]!.shape) : ''} ${b.over ? over[b.at] : ''}`
-					)
-				);
-			const had = all ? results.get(key()) : undefined;
-			if (had !== undefined) return done(k, had);
-			state.busy = true;
-			let last = false;
-			team.add(
-				k,
-				() => {
-					const from = state.next;
-					while (state.next < list.length && known(list[state.next]!)) state.next++;
-					last = state.next === list.length;
-					const some = list.slice(from, state.next);
-					return { of: k, left: state.left, alone: alones[k]!, beside: some, last };
-				},
-				(found) => {
-					state.busy = false;
-					if (!last) {
-						state.left = (found as { left: Int32Array }).left;
-						todo.push(k);
-						return go();
-					}
-					const reached = found as Reached | null;
-					const result = reached ? { over: text(reached.over), shape: reached.shape } : 0;
-					results.set(key(), result);
-					done(k, result);
-					go();
+	const at = places.map((shape) => {
+		const i = each.get(shapeHash(shape));
+		if (i === undefined) throw new Error('a place that is not of the land');
+		return i;
+	});
+	team.tell({ source, shores, places: at });
+	const alones: PackedAlone[] = [];
+	states.forEach(({ shape }, k) => {
+		const key = sha(ground, shapeHash(shape));
+		const had = before.get(key);
+		if (had) {
+			const { paths, own, over, ...rest } = had;
+			const squares = { own: numbers(own), over: numbers(over) };
+			alones[k] = { ...rest, paths: numbers(paths), squares };
+		} else
+			work.add<PackedAlone>(
+				turn(k),
+				() => ({ source, alone: k, wide: wide[k] }),
+				(done) => {
+					delete wide[k];
+					alones[k] = done;
+					const { paths, squares, ...rest } = done;
+					const [own, over] = [text(squares.own), text(squares.over)];
+					before.set(key, { ...rest, paths: text(paths), own, over });
 				}
 			);
-		};
-		const done = (k: number, reached: Kept) => {
-			over[k] = reached ? sha(reached.over) : '';
-			if (reached) {
-				const shape: MultiPolygon = { type: 'MultiPolygon', coordinates: reached.shape };
-				shore[k] = { ...states[k]!, shape };
-				if (after[k]!.length) team.reached(k, numbers(reached.over));
-			}
-			todo.push(...after[k]!);
-		};
-		/** To look at again, one after another: thousands can follow from one. */
-		const todo = states.map((_, k) => k);
-		const go = () => {
-			for (let i = 0; i < todo.length; i++) advance(todo[i]!);
-			todo.length = 0;
-		};
-		go();
-		await team.run();
-		results.save();
+	});
+	await work.done();
+	const saved = [before.save()];
 
-		// ── Along the lakes ──
-		const all = shore.map(outlineOf);
-		const changes = states.map((): AtLake => ({ lost: [], won: [] }));
-		const atLakes = new Results<[at: number, lost: string, won: string][]>(
-			store,
-			`${name}-lakes`,
-			ENTRY
-		);
-		const found: { here: number[]; changed: [at: number, lost: string, won: string][] }[] = [];
-		lakes.forEach((lake, l) => {
-			const water = waterOf(lake);
-			const here = besideWater(all, water);
-			const key = sha(
-				shapeHash(lake),
-				...here.map((i) => `${shapeHash(shore[i]!.shape)} ${shore[i]!.from} ${shore[i]!.to}`)
+	// ── Over the shore: each state after those before it that it may meet ──
+	type Kept = { over: string; shape: Position[][][] } | 0;
+	const results = new Results<Kept>(store, source, ENTRY);
+	const beside = besides(outlines, alones);
+	team.tell({ source, alones: sharedPaths(alones), beside: shared(beside.map(packBeside)) });
+	/** Of those, the ones whose reach each has to wait for: only if it was not worked out before. */
+	const awaited: Int32Array[] = [];
+	if (results.empty)
+		for (let from = 0; from < states.length; from += BATCH) {
+			const some = alones.slice(from, from + BATCH).map((_, i) => from + i);
+			work.add<Int32Array[]>(
+				turn(from),
+				() => ({ source, awaited: some }),
+				(lists) => lists.forEach((list, i) => (awaited[from + i] = list))
 			);
-			const before = atLakes.get(key);
-			if (before) found[l] = { here, changed: before };
-			else
-				team.add(
-					l,
-					() => ({ water: pack(water), states: here.map((i) => packed(all[i]!)) }),
-					(list) => {
-						const changed = (list as { lost: Int32Array; won: Int32Array }[]).flatMap(
-							({ lost, won }, at): [number, string, string][] =>
-								lost.length || won.length ? [[at, text(lost), text(won)]] : []
-						);
-						atLakes.set(key, changed);
-						found[l] = { here, changed };
-					}
-				);
-		});
-		await team.run();
-		atLakes.save();
-		for (const { here, changed } of found)
-			for (const [at, lost, won] of changed) {
-				changes[here[at]!]!.lost.push(...unpack(numbers(lost)));
-				changes[here[at]!]!.won.push(...unpack(numbers(won)));
-			}
-		const final = new Results<Position[][][]>(store, `${name}-along`, ENTRY);
-		const out = [...shore];
-		changes.forEach((change, i) => {
-			if (!change.lost.length && !change.won.length) return;
-			const [lost, won] = [pack(change.lost), pack(change.won)];
-			const key = sha(shapeHash(shore[i]!.shape), lost, won);
-			const put = (coordinates: Position[][][]) => {
-				out[i] = {
-					...shore[i]!,
-					shape: { type: 'MultiPolygon', coordinates } satisfies MultiPolygon
-				};
-			};
-			const before = final.get(key);
-			if (before) put(before);
-			else
-				team.add(
-					i,
-					() => ({ paths: pack(all[i]!.paths), lost, won }),
-					(shape) => {
-						final.set(key, shape as Position[][][]);
-						put(shape as Position[][][]);
-					}
-				);
-		});
-		await team.run();
-		final.save();
-		return out;
-	} finally {
-		await team.end();
+		}
+	await work.done();
+	// First those that the longest row of others waits for, one after another.
+	const behind = new Float64Array(states.length);
+	for (let k = states.length - 1; k >= 0; k--) {
+		behind[k]! += alones[k]!.paths.length * beside[k]!.length;
+		for (const at of awaited[k] ?? []) behind[at] = Math.max(behind[at]!, behind[k]!);
 	}
+	const most = behind.reduce((a, b) => Math.max(a, b), 1);
+
+	/** Those that look at what each reaches over. */
+	const after = states.map((): number[] => []);
+	beside.forEach((list, k) => {
+		for (const b of list) if (b.over) after[b.at]!.push(k);
+	});
+	/** What each reaches over, as a hash. */
+	const over: string[] = [];
+	const found: Kept[] = [];
+	const shore: T[] = [...states];
+	const known = (b: Beside) => !b.over || over[b.at] !== undefined;
+	const keyOf = (k: number) =>
+		sha(
+			ground,
+			shapeHash(states[k]!.shape),
+			...beside[k]!.map(
+				(b) => `${b.own ? shapeHash(states[b.at]!.shape) : ''} ${b.over ? over[b.at] : ''}`
+			)
+		);
+	const begun = alones.map(({ paths }) => ({
+		left: { left: paths, settled: false, next: 0 } as PackedLeft,
+		busy: false,
+		/** How often it has come to one not known yet. */
+		stops: 0
+	}));
+	const done = (k: number, reached: Reached | null) => {
+		over[k] = reached ? sha(reached.over) : '';
+		if (reached) {
+			const shape: MultiPolygon = { type: 'MultiPolygon', coordinates: reached.shape };
+			shore[k] = { ...states[k]!, shape };
+		}
+		if (after[k]!.length) team.tell({ source, of: k, over: reached && reached.over });
+		todo.push(...after[k]!);
+	};
+	const advance = (k: number): void => {
+		const state = begun[k]!;
+		if (state.busy || over[k] !== undefined) return;
+		if (!alones[k]!.box) return done(k, null);
+		if (!results.empty) {
+			// Those that may have been worked out before wait for all they need, to be looked up.
+			if (!beside[k]!.every(known)) return;
+			const had = results.get(keyOf(k));
+			if (had !== undefined)
+				return done(k, had ? { over: numbers(had.over), shape: had.shape } : null);
+		}
+		if (awaited[k]?.some((at) => over[at] === undefined)) return;
+		if (state.stops) {
+			// Now one that is far off, but might change the order of its paths. Such can follow another.
+			const list = beside[k]!.slice(state.left.next);
+			const unknown = list.findIndex((b) => !known(b));
+			if (unknown >= 0 && unknown < (state.stops > FEW ? AHEAD : 1)) return;
+		}
+		state.busy = true;
+		work.add<PackedLeft | Reached | null>(
+			1 - behind[k]! / most,
+			() => ({ source, reach: k, left: state.left }),
+			(result) => {
+				state.busy = false;
+				if (result && 'left' in result) {
+					state.left = result;
+					state.stops++;
+					todo.push(k);
+				} else {
+					found[k] = result ? { over: text(result.over), shape: result.shape } : 0;
+					done(k, result);
+				}
+				go();
+			}
+		);
+	};
+	/** To look at again, one after another: thousands can follow from one. */
+	const todo = states.map((_, k) => k);
+	const go = () => {
+		for (let i = 0; i < todo.length; i++) advance(todo[i]!);
+		todo.length = 0;
+	};
+	go();
+	await work.done();
+	// Only now is all known that each was made from: some were done before what is far from them.
+	found.forEach((result, k) => result !== undefined && results.set(keyOf(k), result));
+	saved.push(results.save());
+
+	// ── Along the lakes ──
+	const all = shore.map(outlineOf);
+	const waters = lakes.map(waterOf);
+	team.tell({
+		source,
+		shore: sharedPaths(all.map(packed)),
+		waters: shared(waters.map(pack))
+	});
+	type Change = [at: number, lost: string, won: string];
+	const atLakes = new Results<Change[]>(store, `${source}-lakes`, ENTRY);
+	const changed: { here: number[]; changes: Change[] }[] = [];
+	lakes.forEach((lake, l) => {
+		const here = besideWater(all, waters[l]!);
+		const key = sha(
+			shapeHash(lake),
+			...here.map((i) => `${shapeHash(shore[i]!.shape)} ${shore[i]!.from} ${shore[i]!.to}`)
+		);
+		const had = atLakes.get(key);
+		if (had) changed[l] = { here, changes: had };
+		else
+			work.add<{ at: number; lost: Int32Array; won: Int32Array }[]>(
+				turn(0),
+				() => ({ source, lake: l }),
+				(list) => {
+					const changes = list.map(({ at, lost, won }): Change => [
+						here.indexOf(at),
+						text(lost),
+						text(won)
+					]);
+					atLakes.set(key, changes);
+					changed[l] = { here, changes };
+				}
+			);
+	});
+	await work.done();
+	saved.push(atLakes.save());
+	const changes = new Map<number, AtLake>();
+	for (const { here, changes: list } of changed)
+		for (const [i, lost, won] of list) {
+			const at = here[i]!;
+			let change = changes.get(at);
+			if (!change) changes.set(at, (change = { lost: [], won: [] }));
+			change.lost.push(...unpack(numbers(lost)));
+			change.won.push(...unpack(numbers(won)));
+		}
+	const final = new Results<Position[][][]>(store, `${source}-along`, ENTRY);
+	const out = [...shore];
+	for (const [k, change] of changes) {
+		const [lost, won] = [pack(change.lost), pack(change.won)];
+		const key = sha(shapeHash(shore[k]!.shape), lost, won);
+		const put = (coordinates: Position[][][]) => {
+			const shape: MultiPolygon = { type: 'MultiPolygon', coordinates };
+			out[k] = { ...shore[k]!, shape };
+		};
+		const had = final.get(key);
+		if (had) put(had);
+		else
+			work.add<Position[][][]>(
+				turn(k),
+				() => ({ source, along: k, lost, won }),
+				(shape) => {
+					final.set(key, shape);
+					put(shape);
+				}
+			);
+	}
+	await work.done();
+	await Promise.all([...saved, final.save()]);
+	return out;
 }

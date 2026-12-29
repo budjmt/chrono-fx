@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import type { MultiPolygon, Polygon } from 'geojson';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import { alongLakes, overTheShore, type Dated } from './map-coast.js';
-import { coastsOf, landOf, pack, unpack } from './map-coasts.js';
+import { coastsOf, landOf, pack, Team, unpack } from './map-coasts.js';
 import type { Store } from './map-reuse.js';
 
 const box = (w: number, s: number, e: number, n: number): Polygon => ({
@@ -44,9 +44,9 @@ afterEach(() => rmSync(store.dir, { recursive: true }));
 
 const plain = (list: Dated[]) => alongLakes(overTheShore(list, land, [1]), lakes);
 /** On this thread only. */
-const HERE = Infinity;
-const built = async (list: Dated[], at = store) =>
-	coastsOf(at, 'test', list, await landOf(at, land, HERE), [land[1]!], lakes, HERE);
+const team = () => new Team(Infinity);
+const built = async (list: Dated[], at = store, by = team()) =>
+	coastsOf(at, by, 'test', list, landOf(at, by, land), [land[1]!], lakes);
 
 it('packs paths as numbers and back', () => {
 	const paths = [
