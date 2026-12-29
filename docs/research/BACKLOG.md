@@ -211,7 +211,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-167](#r-167) | Did Italian Somaliland's 5 and 10 lire of 1925 circulate?                        | P3  | done       | Claude Code |                                              |
 | [R-171](#r-171) | Currencies on collectors' sites that the catalogue lacks                         | P3  | done       | Claude Code |                                              |
 | [R-172](#r-172) | Indonesia's rupiah in 1963–64: the rate that applied                             | P3  | done       | Claude Code |                                              |
-| [R-173](#r-173) | Governments’ holdings of the eight digital assets, by date                       | P3  | claimed    | Claude Code |                                              |
+| [R-173](#r-173) | Governments’ holdings of the eight digital assets, by date                       | P3  | blocked    | Claude Code |                                              |
 
 Next free ID: **R-174**.
 
@@ -7907,9 +7907,12 @@ On these two, a dated list of seizures and sales is sound and a map of holdings 
 
 **Second part reported 2026-12-28 by Claude Code:** the United Kingdom, Germany (Saxony) and El Salvador (same report).
 El Salvador's published wallets give a balance for any day since March 2024. Saxony's coins have a dated receipt and sale. The United Kingdom gives only "more than 61,000".
-All three add amounts for Bitcoin only. Still a dated list and not a map. Open: Bhutan, Kazakhstan, Finland, Bulgaria, Venezuela, Taiwan and the United Arab Emirates.
+All three add amounts for Bitcoin only. Still a dated list and not a map.
 
-**Claimed 2026-12-28 by Claude Code**, for the last part: those seven governments.
+**Last part reported 2026-12-28 by Claude Code:** those seven governments, and the IMF's report on El Salvador ([handoff](investigations/R-173-government-digital-assets/HANDOFF.md)).
+Taiwan has an official inventory by asset, and Finland a dated sale. The other five give no official amount. El Salvador's published wallets include about 1,400 BTC that the IMF doesn't count as the state's.
+
+**Blocked on the user's decision:** show a dated list for BTC, ETH and USDT, or leave this as research. No map is recommended.
 
 - **Question:** how much BTC, ETH, DOGE, LTC, XRP, SOL, USDC and USDT has each government held, and on what dates, by official records? Is there enough to show on a map over time?
 - **Why governments:** no public source places holders in general. Addresses carry no country, and the country figures found are surveys or models of crypto as a whole (the brief lists what was looked at).
