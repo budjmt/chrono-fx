@@ -161,8 +161,9 @@ export function createLines(gl: WebGLRenderingContext, drawLand: () => void) {
 	}
 	gl.linkProgram(program);
 	if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return undefined;
-	const rim = createRim(gl);
-	if (!rim) return undefined;
+	const made = createRim(gl);
+	if (!made) return undefined;
+	const rim = made;
 	const [one, two, corner] = ['one', 'two', 'corner'].map((n) => gl.getAttribLocation(program, n));
 	const uniform = Object.fromEntries(
 		'globe fan turn size origin pivot scale wide ratio colour dash plain'
