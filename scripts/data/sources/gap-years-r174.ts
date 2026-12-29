@@ -923,6 +923,68 @@ const REICHSMARK: CrossRate[] = Object.entries(MARKS).map(([y, tens]) => ({
 	note: `The black market’s rate, the average of monthly figures${y === '1948' ? ', January to May' : ''}. The workbook counts in tens of Reichsmarks (derived: its official rate is 1, where the Allies’ was 10 marks, a rate for soldiers’ pay). A US survey found an average of 242 marks across 66 Bavarian districts on 1 July 1947, from 40 to 600. ${cited(BAVARIA)}`
 }));
 
+// ── Japan 1943–45: an estimate from black-market food prices ──────────────────
+// The user's decision of 2026-12-28, at tier E. Table 4 of the study (1934 = 1): rice, sweet potatoes,
+// potatoes, eggs and sugar. Months are counted from January 1943, each period at its middle.
+const YEN_FOODS: [month: number, index: (number | null)[]][] = [
+	[10.5, [13.994, 4.725, 9.341, 10.001, 32.953]],
+	[13.5, [14.919, 5.743, 11.341, 16.098, 58.445]],
+	[19.5, [36.915, 10.527, 25.931, 31.617, 191.348]],
+	[29.5, [123.053, null, 64.292, 88.385, 744.784]], // June 1945 only; no sweet potatoes
+	[32.5, [163.394, 56.871, 68.874, 96.727, 1297.489]],
+	[37.5, [221.132, 136.124, 282.195, 200.682, 1221.883]]
+];
+/** Yen to the dollar on the black market in March 1946, the workbook's first figure; it has none for February. */
+const YEN_MARCH_1946 = 160;
+/** A value at `month` on the straight line of logs between the known ones. */
+const logLine = (known: [number, number][], month: number) => {
+	const i = Math.max(
+		1,
+		known.findIndex(([m]) => m >= month)
+	);
+	const [[a, x], [b, y]] = [known[i - 1]!, known[i]!];
+	return Math.exp(Math.log(x) + ((month - a) / (b - a)) * Math.log(y / x));
+};
+const YEN_FOOD_LINES = [0, 1, 2, 3, 4].map((food) =>
+	YEN_FOODS.flatMap(([m, v]): [number, number][] => (v[food] === null ? [] : [[m, v[food]!]]))
+);
+/** The five foods' prices over February 1946's, their geometric mean, times the dollar of March 1946. */
+const yenAt = (month: number) =>
+	YEN_MARCH_1946 *
+	Math.exp(mean(YEN_FOOD_LINES.map((line) => Math.log(logLine(line, month) / line.at(-1)![1]))));
+const yenYear = (first: number) =>
+	mean(Array.from({ length: 12 }, (_, i) => yenAt(first + i + 0.5)));
+const YEN_PRICES = read(
+	'Shizume, M. (2018). Black Market Prices during World War II in Japan: An Estimate Using the Hedonic Approach. IMES Discussion Paper 2018-E-17, Bank of Japan, table 4, p. 18, and pp. 9–11',
+	'https://www.imes.boj.or.jp/research/papers/english/18-E-17.pdf',
+	'Rice was traded in the black market in the fourth quarter of 1943 at a price 14.0 times that in 1934'
+);
+const YEN_875 = read(
+	'Reinhart, C. M. (2002). A Modern History of Exchange Rate Arrangements: The Country Histories, 1946–2001, p. 70',
+	'https://mpra.ub.uni-muenchen.de/13191/1/MPRA_paper_13191.pdf',
+	'875 to the dollar on February 1946'
+);
+/** Applied after the pegs, so that money tied to the yen by decree doesn't take them. */
+export const R174_YEN: CrossRate[] = (
+	[
+		[1943, yenAt(10.5), 'It stands for the end of the year: the prices begin in October.'],
+		[1944, yenYear(12), 'The average of the year’s months.'],
+		[
+			1945,
+			yenYear(24),
+			'The average of the year’s months, from about 35 yen in January to 123 in December.'
+		]
+	] as const
+).map(([year, ratio, how]) => ({
+	id: 'JPY',
+	to: 'USD',
+	year,
+	ratio,
+	tier: 'E',
+	source: 'imes-2018-e-17',
+	note: `An estimate from prices, not a rate anyone dealt at: practically nobody could change yen into dollars. It takes the black market’s 160 yen to the dollar in March 1946 back by the black-market prices of rice, sweet potatoes, potatoes, eggs and sugar (derived). ${how} It could be several times too low: one source has 875 yen in February 1946. ${cited(YEN_PRICES, YEN_875)}`
+}));
+
 // ── Greece under occupation: drachmas to the gold sovereign in Athens ─────────
 const SOVEREIGNS = read(
 	'South-Eastern European monetary and economic statistics from the nineteenth century to World War II (2014), Greece, tables GR7_A and GR7_M, series GR7C, and p. 140',
@@ -1696,5 +1758,7 @@ export const R174_CITES: { label: string; cite: Citation }[] = [
 	...[ATHENS_MAY_1945, ATHENS_JUNE_1945].map((cite) => ({ label: 'X-GRC 1945', cite })),
 	...[CRB_1943, CRB_FRANC, CRB_1944, CRB_1945].map((cite) => ({ label: 'X-CNN 1942–45', cite })),
 	{ label: 'X-DER 1946–48', cite: BAVARIA },
+	{ label: 'JPY 1943–45', cite: YEN_PRICES },
+	{ label: 'JPY 1943–45', cite: YEN_875 },
 	{ label: 'THB 1946–47', cite: BAHT_1947 }
 ];

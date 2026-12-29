@@ -4168,6 +4168,12 @@ export const CONTEXT: Record<
 		context:
 			'A thesis that gives the open market’s yearly average for 1947 and its first and last rates, for a time when the official rate was under half as many baht to the dollar.'
 	},
+	'imes-2018-e-17': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'Black-market prices of five foods in Japan from October 1943 to February 1946, estimated from records of single purchases. The app uses them to take the dollar’s black-market price of March 1946 back to 1943–45: an order of magnitude only.'
+	},
 	'cutch-administration-1909': {
 		group: 'fx',
 		tier: 'D',

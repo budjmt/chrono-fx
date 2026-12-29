@@ -2520,6 +2520,23 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://ruor.uottawa.ca/bitstreams/c8c5e780-acb9-4a8e-8d32-a3d96d1bd1c4/download'
 		}
 	},
+	'imes-2018-e-17': {
+		id: 'imes-2018-e-17',
+		name: 'Black-market prices in wartime Japan (Bank of Japan, 2018): five foods, 1943–46',
+		url: 'https://www.imes.boj.or.jp/research/papers/english/18-E-17.pdf',
+		license:
+			'In copyright, free to read on the Bank of Japan’s site; figures cited as facts, with short quotes',
+		ref: {
+			type: 'report',
+			author: 'Shizume, M.',
+			date: '2018',
+			title:
+				'Black Market Prices during World War II in Japan: An Estimate Using the Hedonic Approach',
+			container: 'Bank of Japan, IMES Discussion Paper 2018-E-17',
+			detail: 'table 4, p. 18',
+			url: 'https://www.imes.boj.or.jp/research/papers/english/18-E-17.pdf'
+		}
+	},
 	'cutch-administration-1909': {
 		id: 'cutch-administration-1909',
 		name: 'Cutch State, administration reports (1909–18): koris for bills on Bombay',

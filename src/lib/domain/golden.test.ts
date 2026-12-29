@@ -3040,13 +3040,29 @@ describe('golden: data backlog (2026-11-30)', () => {
 		// No market rate for these has been found, or two rates are too far apart to go between.
 		for (const [id, y] of [
 			['THB', 1944],
-			['JPY', 1944],
+			['JPY', 1942],
 			['X-ICP', 1943],
 			['HKD', 1943],
 			['X-DER', 1945],
 			['X-HNP', 1864]
 		] as const)
 			expect(run(1, id, y, 'USD', y, 'cti').ok, `${id} ${y}`).toBe(false);
+	});
+
+	it('estimates the yen of 1943–45 by black-market food prices, for the yen alone (R-174)', () => {
+		const jpy = history.fx.JPY!;
+		// Late 1943: 160 yen in March 1946, over what five foods cost then against February 1946.
+		const then = [13.994, 4.725, 9.341, 10.001, 32.953];
+		const later = [221.132, 136.124, 282.195, 200.682, 1221.883];
+		const fall = then.reduce((p, x, i) => p * (x / later[i]!), 1) ** (1 / 5);
+		near(at(jpy, 1943)!, 160 * fall, 1e-5);
+		near(at(jpy, 1944)!, 17.457, 1e-4);
+		near(at(jpy, 1945)!, 70.413, 1e-4);
+		for (const y of [1943, 1944, 1945])
+			expect(run(1, 'JPY', y, 'USD', y, 'cti')).toMatchObject({ ok: true, tier: 'E' });
+		for (const id of ['X-TWY', 'X-KRY', 'X-CNM', 'X-CNJ', 'X-CNF', 'THB', 'X-ICP'])
+			for (const y of [1942, 1943, 1944])
+				expect(run(1, id, y, 'USD', y, 'cti').ok, `${id} ${y}`).toBe(false);
 	});
 
 	it('values the Danzig gulden by the League’s rates, with its own prices (R-120)', () => {

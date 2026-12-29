@@ -39,7 +39,7 @@ import type {
 } from '../../src/lib/domain/types.js';
 
 /** Yearly rates that are an order of magnitude only: Mongolia 1930–42, Greece 1944, China 1948 (R-174). */
-const FX_TIER_E = new Set(['MNT', 'X-GRR', 'X-CNU', 'X-CNN']);
+const FX_TIER_E = new Set(['MNT', 'X-GRR', 'X-CNU', 'X-CNN', 'JPY']);
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 

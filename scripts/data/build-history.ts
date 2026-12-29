@@ -243,7 +243,7 @@ import { URUGUAY_FX } from './sources/uruguay-fx.js';
 import { GAP_YEARS_CROSS, GAP_YEARS_FX } from './sources/gap-years-fx.js';
 import { R014_CROSS } from './sources/gap-years-r014.js';
 import { R024_CROSS, R024_FX } from './sources/gap-years-r024.js';
-import { R174_CROSS } from './sources/gap-years-r174.js';
+import { R174_CROSS, R174_YEN } from './sources/gap-years-r174.js';
 import { HAITI_FX } from './sources/haiti-fx.js';
 import { MD_SN, TRANSNISTRIA_FX, TRANSNISTRIA_PRICES } from './sources/transnistria.js';
 import { SO_SL, SOMALILAND_FX, SOMALILAND_PRICES } from './sources/somaliland.js';
@@ -334,6 +334,7 @@ const SHORT: Record<string, string> = {
 	'spalding-1924': 'Spalding (1924)',
 	'bertsch-1996': 'Bertsch (1996)',
 	'sakharet-1957': 'Sakharet (1957)',
+	'imes-2018-e-17': 'a Bank of Japan study (2018)',
 	'gosbank-usd': 'the State Bank of the USSR',
 	'frus-china-1944': 'US diplomatic papers',
 	'syb-1896': 'The Statesman’s Year-Book (1896)',
@@ -2648,6 +2649,12 @@ async function main() {
 	}
 	// Again, for currencies fixed to one the gaps were just filled in.
 	fillPegs();
+	// After the pegs: an estimate for the yen alone, not for the money tied to it by decree.
+	for (const p of R174_YEN) {
+		const pts = fxPoints.get(p.id)!;
+		if (pts.has(p.year)) throw new Error(`${p.id} ${p.year} has a rate already`);
+		pts.set(p.year, { value: p.ratio, source: p.source, tier: p.tier!, note: p.note });
+	}
 
 	// CPI per economy.
 	const economies = new Set(

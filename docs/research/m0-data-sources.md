@@ -5197,7 +5197,7 @@ And these for other reasons:
 
 **Searched in the fifth pass, and still empty:**
 
-- **The yen 1942–45, and money at par with it:** Takagi (2026) says Shanghai's parallel yen market "disappeared in December 1939". The Bern telegrams' 98.05 yen to 100 Swiss francs, and 18 yen to 100 Nanking yuan, were decreed. Web searches found no price for yen notes in Macau, nor for gold on Tokyo's black market. Lead: Gunn, _Wartime Macau_.
+- **The yen 1942–45, and money at par with it** (1943–45 were estimated from prices later, below): Takagi (2026) says Shanghai's parallel yen market "disappeared in December 1939". The Bern telegrams' 98.05 yen to 100 Swiss francs, and 18 yen to 100 Nanking yuan, were decreed. Web searches found no price for yen notes in Macau, nor for gold on Tokyo's black market. Lead: Gunn, _Wartime Macau_.
 - **`X-CNF`:** the Bank of Japan's index for Beijing in 1945 follows gold in Tianjin (Table 56, note 1), but its base is unclear: Shanghai's, made the same way, doesn't match the gold prices on its stated base. Not used.
 - **Hong Kong's old notes** sold in Shanghai at about 11 to the US dollar on 8 September 1945 (93,000 / 8,500, derived). One city's price after the surrender, so `HKD` 1945 keeps its official rate.
 - **`X-DER` 1945:** the workbook starts in January 1946, at 330 marks. No dated market rate for 1945 with a source was found; Wikipedia's "200 per dollar" at V-E Day has none we have read.
@@ -5206,6 +5206,15 @@ And these for other reasons:
 - **Banknotes in Switzerland:** the BIS annual reports for 1941–48 chart them as a percentage of the official rate, without a table. The Swiss National Bank's bulletin of March 1948 has only official and clearing rates; its annual report of 1945 returned 404. Jerchow (1982) on the mark's external rate has no black-market series.
 - **Jumps from an official to a market rate that remain:** `ITL` 1945–46, `BGO` 1945–46, `X-ROE` 1944–45, `X-FRR` 1947–48 and `X-IDP` 1951–52. No market rate for the official year was found in this pass.
 - **The yen of 1946–48 takes the black market's rate** (the user's decision, 2026-12-28): 180.5, 215.25 and 282.5 to the dollar (D), the averages of Reinhart and Rogoff's monthly figures, 1946's from March. The official averages were 15, 44.17 and 160, and practically nobody could convert at them. 1948 is included because 215 followed by 160 would show a rise in the yen that didn't happen. 1949 stays official at 337.5: the single rate of 360 began that April, and the market's average, 478, was about 40% higher.
+
+**The yen, 1943–45: an estimate from black-market prices (the user's decision, 2026-12-28; tier E).** 6.3 yen to the dollar for 1943, 17.5 for 1944 and 70 for 1945, all derived.
+
+- **Prices:** [Shizume (2018)](https://www.imes.boj.or.jp/research/papers/english/18-E-17.pdf), table 4, p. 18, read on the page image: rice, sweet potatoes, potatoes, eggs and sugar on city black markets, 1934 = 1.
+- **Method:** each food's price over its price in February 1946; the geometric mean of the five; times 160 yen, the workbook's first black-market rate, March 1946 (it has none for January or February). Between the dated figures each food follows a straight line of logs, and a year is the mean of its twelve months. 1943 is October to December only, so it stands for the end of the year. 1942 has no prices and stays empty.
+- **Sweet potatoes** have no figure for June 1945: the line from July–September 1944 to September 1945 gives it.
+- **By single foods:** 1943 comes to 4.3–10 yen, 1944 to 12–23 and 1945 to 42–113.
+- **The starting rate matters more.** Reinhart's country histories (2002) give "black market 875 to the dollar on February 1946" ([MPRA 13191](https://mpra.ub.uni-muenchen.de/13191/1/MPRA_paper_13191.pdf), p. 70), which would make every figure 5½ times as large. Working forward from 1934 at 3.4 yen to the dollar gives about 39 for late 1943, six times as many. The workbook's 160 is used because it is the start of a monthly series (160, 180, 160, 180) and because 1946–48 use the same series; 875 is a single remark. So the figures could be several times too low, and the note says so.
+- **Only the yen:** the estimate is added after the pegs (`R174_YEN`), so the money tied to the yen by decree (`X-TWY`, `X-KRY`, `X-CNM`, `X-CNJ`, `X-CNF`, `THB`, `X-ICP`) has no rate for 1942–44 from it.
 
 ## New England's paper pounds (2026-12-28, R-136)
 
