@@ -917,7 +917,7 @@ the source's words. `pnpm data:catalog` adds "The back is blank." to their capti
 - Not settled, so left out. Close: X-NCC 10 shillings 1754 (Notre Dame says it of the 30 and 40 shillings of the
   issue), X-GBP-NZ proof 1889 (said of the Melbourne proof), X-GBP-AU £1 1886 (said of the 1893 note). Types vary:
   X-JPM's small silver pieces, X-ZAR rix-dollars, and the Kaiyuan Tongbao and Han Wu Zhu, shown only from the front.
-  No description found: X-TNR 50 rials 1847, X-DZR 20 francs 1884 (KENOM did not answer), X-DOR 1 peso 1849, X-DOT
+  No description found: X-DZR 20 francs 1884 (KENOM did not answer), X-DOR 1 peso 1849, X-DOT
   2 pesos 1867, X-LRL 2 dollars 1880, X-MUD 50 dollars 1840, X-PEP 100 pesos 1867, X-STR 5,000 réis 1868, X-UZV 500
   tenga 1918 and the X-LBN labour note.
 - A third pass looked up the likelier of the notes not checked before, on Numista. Two more are blank: X-TZZ 1 rupee
@@ -934,7 +934,14 @@ the source's words. `pnpm data:catalog` adds "The back is blank." to their capti
   1 yen 1904 and X-SOR 1 rupia 1920. Numista and irishpapermoney.com then showed bot checks that do not clear, so they were left.
 - GBP £2 1866 is not a banknote: it reads "Belfast Banking Company, pay to the order of", signed Montgomery Brothers,
   New York. Its caption now calls it a draft.
-- The other notes, mostly after 1900, were taken to be printed on both sides and not looked up.
+- A fifth pass, on 2026-12-28, used Numista's API (its data is not kept, only the answers) for 293 pictured notes of
+  1897–1949. Matched by country, value and year, 222 have a described back and none of ours is called blank. For 24 the
+  search found no match, and for the rest it found several notes or a record without a description. The matches were
+  made by script and not read one by one.
+- The same pass asked about the unsettled ones. X-TNR 50 rials 1847 is not blank: Numista describes printing on the back
+  ([N# 288237](https://en.numista.com/288237)). Of the Cape's 1 rix-dollar it says that some backs are blank and others
+  have a pattern ([N# 361279](https://en.numista.com/361279)). The others have no record there, or one without a back.
+- Notes from 1950 on were taken to be printed on both sides and not looked up.
 
 ## Older gaps filled on 2026-12-25
 
