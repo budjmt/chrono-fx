@@ -2605,7 +2605,6 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(of('X-TZZ', 1920), of('INR', 1920), 1e-5);
 		near(of('X-KER', 1913), of('INR', 1913), 1e-5);
 		near(of('X-XTB', 1906) / of('INR', 1906), 3, 1e-4);
-		expect(at(history.fx['X-XTB']!, 1925) ?? null).toBeNull(); // 3⅓ to 7: no one rate
 		// Menelik's dollar by its silver: “about 2s.” in 1913, within 6%.
 		const grams = amount(run(1, 'X-ETM', 1913, 'XAG', 1913, 'cti')) * 31.1034768;
 		near(grams, 23.442625, 1e-4);
@@ -2614,7 +2613,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 
 	it('values the srang by the tangka, and by the rate it was called in at (R-166)', () => {
 		const of = (id: string, y: number) => at(history.fx[id]!, y)!;
-		near(of('X-XTS', 1910) / of('INR', 1910), 0.45, 1e-4); // 3 tangkas to the rupee, 6⅔ to the srang
+		near(of('X-XTS', 1910) / of('INR', 1910), 0.525, 1e-4); // 3½ tangkas to the rupee, 6⅔ to the srang
 		near(of('X-XTS', 1959) / of('CNY', 1959), 50, 1e-4);
 		expect(at(history.fx['X-XTS']!, 1940) ?? null).toBeNull();
 		expect(run(1, 'X-XTS', 1910, 'INR', 1910, 'cti')).toMatchObject({ tier: 'C' });
@@ -2879,7 +2878,6 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-OTL', 'GBP', 1919, 3.65, 'C'],
 			['X-OTL', 'GBP', 1920, 4.333, 'C'],
 			['X-BCF', 'GBP', 1916, 25.5, 'B'],
-			['MNT', 'USD', 1929, 1.9305, 'D'],
 			['X-INO', 'INR', 1955, 7 / 6, 'C'],
 			['X-INL', 'INR', 1947, 28.5 / 28, 'B'],
 			['X-INL', 'INR', 1949, 28.5 / 28, 'C'],
@@ -2898,17 +2896,47 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-REF', 'X-FRR', 1865, 1.052, 'D'],
 			['X-REF', 'X-FRR', 1940, 1.005, 'D'],
 			['NPR', 'INR', 1935, 1.37346, 'D'],
-			['THB', 'USD', 1946, 27, 'D'],
-			['THB', 'USD', 1947, 24, 'C']
+			// The third pass. Kabuli rupees by the Indian: 8 annas, then 7 annas 9 pies.
+			['X-AFR', 'INR', 1899, 2, 'C'],
+			['X-AFR', 'INR', 1908, 2, 'C'],
+			['X-AFR', 'INR', 1911, 16 / 7.75, 'C'],
+			['X-AFR', 'INR', 1916, 16 / 7.75, 'D'],
+			['X-XTB', 'INR', 1900, 3, 'D'],
+			['X-XTB', 'INR', 1909, 3.5, 'C'],
+			['X-XTB', 'INR', 1919, 3, 'C'],
+			['X-XTB', 'INR', 1923, 5, 'C'],
+			['X-XTB', 'INR', 1932, 24, 'C'],
+			['X-XTB', 'INR', 1937, 25, 'C'],
+			['X-XTS', 'INR', 1937, 3.75, 'C'], // 25 ÷ 6⅔
+			['X-XTS', 'XAG', 1947, 50 / 3.33 / (24.44 / 31.1034768), 'D'],
+			['X-VNO', 'USD', 1956, 2940, 'D'],
+			['X-VNH', 'USD', 1970, 2.94118, 'D'],
+			['X-VNH', 'USD', 1976, 2.79, 'C'],
+			['X-VNH', 'USD', 1977, 2.54, 'C'],
+			['X-VNH', 'USD', 1978, 2.17, 'D'],
+			['X-VNL', 'USD', 1978, 1.736, 'D'],
+			// Koris to the rupee, the middle of 416–450, 259–315 and 234½–265 to 100.
+			['X-INB', 'INR', 1890, 3.79, 'D'],
+			['X-INB', 'INR', 1908, 4.33, 'D'],
+			['X-INB', 'INR', 1914, 2.87, 'D'],
+			['X-INB', 'INR', 1917, 2.4975, 'D']
 		];
 		for (const [id, to, y, units, tier] of table) {
 			const r = run(1, id, y, to, y, 'cti');
 			expect(r, `${id} ${y}`).toMatchObject({ ok: true, tier });
 			expect(1 / amount(r) / units, `${id} ${y}`).toBeCloseTo(1, 3);
 		}
-		// No source was found for these.
+		// No source was found for these, or the user decided to leave them out (THB 1946–47 and MNT 1929, R-013).
 		for (const [id, y] of [
 			['THB', 1944],
+			['THB', 1946],
+			['THB', 1947],
+			['MNT', 1929],
+			['X-VNL', 1977],
+			['X-VNO', 1955],
+			['X-INB', 1895],
+			['X-INB', 1930],
+			['X-XTS', 1940],
 			['MNT', 1935],
 			['X-OTL', 1858], // the paper crisis
 			['X-INO', 1860],
@@ -3374,8 +3402,8 @@ describe('golden: data backlog (2026-11-30)', () => {
 		}
 		// Years without a figure stay empty.
 		for (const [id, y, to] of [
-			['X-INB', 1890, 'INR'],
-			['X-INB', 1908, 'INR'],
+			['X-INB', 1895, 'INR'],
+			['X-INB', 1918, 'INR'],
 			['X-ITJ', 1920, 'ITL'],
 			['X-ITJ', 1923, 'ITL']
 		] as const)
@@ -7999,7 +8027,7 @@ describe('golden: South Vietnam’s piastre and the royal Lao kip (R-024, 2026-1
 		] as const)
 			expect(rate(id, y)).toMatchObject({ ok: true, tier: 'C' });
 		expect(rate('X-VNO', 1955).ok).toBe(false);
-		expect(rate('X-VNH', 1972).ok).toBe(false);
+		expect(rate('X-VNH', 1972)).toMatchObject({ ok: true, tier: 'D' }); // R-174
 		// Not on the South's prices.
 		expect(run(1, 'X-VNH', 1960, 'X-VNH', 1965).ok).toBe(false);
 		const vn = (from: string, to: string) =>

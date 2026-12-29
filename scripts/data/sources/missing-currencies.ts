@@ -1295,6 +1295,55 @@ const HUNDI: [year: Year, low: number, high: number, quote: string][] = [
 	[1906, 400, 470, 'The Exchange or Hoondi rates varied from Koris 400 to Koris 470 per Rs. 100'],
 	[1907, 413, 460, 'The Exchange or Hoondi rates varied from Koris 413 to Koris 460 per Rs. 100']
 ];
+/** The same from the next two volumes (R-174): 108971 has the reports to 1914–15, 108972 those after. */
+const HUNDI_LATER: [year: Year, low: number, high: number, report: string, quote: string][] = [
+	[
+		1908,
+		416,
+		450,
+		'1909–10, p. 15',
+		'against Koris 416 to Koris 450 per Rs 100 in the previous year'
+	],
+	[
+		1909,
+		370,
+		440,
+		'1909–10, p. 15',
+		'The exchange or Hoondi rates varied from Koris 370 to Koris 440'
+	],
+	[
+		1910,
+		340,
+		440,
+		'1910–11, p. 11',
+		'The exchange of Hoondi rates fluctuated between 340 and 440 Korees per Rs. 100'
+	],
+	[
+		1911,
+		330,
+		450,
+		'1911–12, p. 12',
+		'The exchange of Hundi rates fluctuated between Koris 330-450 per 100 Rs'
+	],
+	[1912, 310, 370, '1912–13, p. 10', 'fluctuated between 310 and 370 Korees per 100 Rupees'],
+	[1913, 270, 325, '1913–14, p. 12', 'between 270 and 325 Koris per 100 rupees'],
+	[1914, 259, 315, '1914–15, p. 13', 'between 259 and 315 Korees per 100 Rupees'],
+	[1915, 266, 299, '1915–16, p. 11', 'fluctuated between 266-299'],
+	[
+		1916,
+		243.75,
+		271.75,
+		'1916–17, p. 11',
+		'The exchange rates for Hundis fluctuated between 243¾ & 271¾ Koris per 100 Rupees'
+	],
+	[
+		1917,
+		234.5,
+		265,
+		'1917–18, p. 12',
+		'The exchange rates for Hundis fluctuated between 234½ and 265 Koris per 100 Rupees'
+	]
+];
 const KORI: Point[] = [
 	{
 		years: [1879, 1880],
@@ -1310,6 +1359,36 @@ const KORI: Point[] = [
 			)
 		]
 	},
+	{
+		years: [1881, 1892],
+		value: 3.79,
+		tier: 'D',
+		source: 'gazetteer-cutch-1880',
+		how: '379 koris to 100 rupees, the rate of about 1879, carried on. Both coins were silver and freely struck until India closed its mints in 1893, so the rate should have held; none was found for these years.',
+		cites: [
+			read(
+				'Gazetteer of the Bombay Presidency, vol. V: Cutch, Pálanpur, and Mahi Kántha (1880). Bombay: Government Central Press, p. 111, note 1',
+				ia('in.ernet.dli.2015.546999'),
+				'379 koris are equal to 100 Imperial rupees.'
+			)
+		]
+	},
+	...HUNDI_LATER.map(([year, low, high, report, quote]): Point => ({
+		years: [year, year],
+		value: (low + high) / 200,
+		low: low / 100,
+		high: high / 100,
+		tier: 'D',
+		source: 'cutch-administration-1909',
+		how: `Bills of exchange on Bombay cost ${low} to ${high} koris per 100 rupees in the official year from April ${year}: ${round((low + high) / 200)} to the rupee at the middle of the range (derived), which is not an average.`,
+		cites: [
+			read(
+				`Report on the Administration of the Cutch State for ${report}. Bhuj: Cutch Darbari Press`,
+				ia(`india.history.resource.${year < 1915 ? 108971 : 108972}`),
+				quote
+			)
+		]
+	})),
 	...HUNDI.map(([year, low, high, quote]): Point => ({
 		years: [year, year],
 		value: (low + high) / 200,

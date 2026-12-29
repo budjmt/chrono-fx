@@ -16265,11 +16265,16 @@ const ANGOLAN_REAL: Standard[] = [
 /** The Afghan rupee's last coins (R-024, 2026-12-17), from the afghani's rate to it. */
 const AFGHAN_RUPEE_SILVER: Standard[] = [
 	{
-		years: [1919, 1922],
+		years: [1917, 1922],
 		grams: 9 / 1.1,
 		tier: 'D',
-		how: 'The last rupee coins, of Amanullah Khan’s reign: the afghani of 9 g of silver is quoted at 1 rupee 6 paisas (1.1 rupees, 60 paisas to the rupee) “based on the silver contents of the last rupee coins”, so the rupee held about 8.18 g (derived). The rupees of 1899–1918 have no figure.',
+		how: 'The last rupee coins, of Amanullah Khan’s reign: the afghani of 9 g of silver is quoted at 1 rupee 6 paisas (1.1 rupees, 60 paisas to the rupee) “based on the silver contents of the last rupee coins”, so the rupee held about 8.18 g (derived). The rupee followed its silver: an engineer in Kabul wrote in 1917–18 that it had almost doubled from 16 US cents, “because of the rise in silver”.',
 		cites: [
+			read(
+				'Jewett, A. C. (1948). An American Engineer in Afghanistan. Minneapolis: University of Minnesota Press, p. 305',
+				'https://archive.org/details/an-american-engineer-in-afghanistan',
+				'has almost doubled in value because of the rise in silver'
+			),
 			wiki('Afghan afghani', [
 				'The rate of conversion from the rupee is sometimes quoted as 1 afghani = 1 rupee 6 paisas, based on the silver contents of the last rupee coins and the first afghani coins.',
 				'The afghani initially contained 9 grams of silver.'

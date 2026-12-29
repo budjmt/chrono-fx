@@ -7958,9 +7958,12 @@ Showing any of it later needs a new decision, a check of reuse terms and an inde
 P2 · Suited to: Claude Code · Origin: the audit of thin pages (2026-12-28)
 
 **Done 2026-12-28 by Claude Code.** Filled: `THB` 1903–07, `SAR` 1929–51, `X-IRQ` 1913 and 1915–20, `X-OTL` 1915–20,
-`X-BCF` 1915–18, `X-INO` 1951–59, `X-INL` 1945–49 and `MNT` 1929; `HTG` 1903 came from R-136. The riyal of 1933 was
-corrected. A second pass filled `X-IRQ` before 1900, `X-INO` 1868–1903, `X-RSN` 1868–72, `X-REF`, `NPR`, `THB` 1946–47 and most of
-`X-OTL` before 1873, many of them estimates at tier D. Still open, with what was searched: `MNT` 1930–42, `X-LRL`, `X-HNP`,
+`X-BCF` 1915–18, `X-INO` 1951–59 and `X-INL` 1945–49; `HTG` 1903 came from R-136. The riyal of 1933 was
+corrected. A second pass filled `X-IRQ` before 1900, `X-INO` 1868–1903, `X-RSN` 1868–72, `X-REF`, `NPR` and most of
+`X-OTL` before 1873, many of them estimates at tier D. A third filled `X-INB` 1881–92 and 1908–17, `X-AFR` 1899–1918,
+`X-XTB` 1881–1905 and 1920–37, `X-XTS` 1920–37 and 1947, `X-VNO` 1956–57, `X-VNH` 1970–78 and `X-VNL` 1978. It took out `THB` 1946–47 and
+`MNT` 1929, filled against the user's decisions (R-013). **For the user:** the baht of 1946–47 at its open-market rate, and the Soviet rouble of
+1930–49 at its official one. Still open, with what was searched: `MNT` 1930–42, `X-LRL`, `X-HNP`,
 `X-INO` to 1867, `X-OTL` 1856–61 and `THB` 1942–45; `X-RUV` stays E. See
 [m0-data-sources.md](m0-data-sources.md#exchange-rates-for-years-that-lacked-one-2026-12-28-r-174).
 

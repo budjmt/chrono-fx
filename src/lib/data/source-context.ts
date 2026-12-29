@@ -4091,6 +4091,18 @@ export const CONTEXT: Record<
 		context:
 			'How many koris went to 100 rupees, in a footnote of the official gazetteer, about 1879.'
 	},
+	'cutch-administration-1909': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The lowest and highest price in koris of bills on Bombay in each year from April 1908 to March 1918, by the state’s own reports. The app takes the middle of each range.'
+	},
+	'bertsch-1996': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'One quotation, for 1947 at Sakya, from a study of that principality. It is in silver dollars, so silver’s price turns it into other money.'
+	},
 	'cutch-administration-1903': {
 		group: 'fx',
 		tier: 'D',
@@ -4355,12 +4367,6 @@ export const CONTEXT: Record<
 		context:
 			'British consuls’ remarks on the exchange in 1895: a few dated rates, not a series. Kerman dealt in sterling through Yezd.'
 	},
-	'sakharet-1957': {
-		group: 'fx',
-		tier: 'C',
-		context:
-			'A thesis that gives the open market’s yearly average for 1947 and its first and last rates, for a time when the official rate was under half as many baht to the dollar.'
-	},
 	'spalding-1924': {
 		group: 'fx',
 		tier: 'C',
@@ -4384,12 +4390,6 @@ export const CONTEXT: Record<
 		tier: 'B',
 		context:
 			'The Belgian Congo’s franc in the First World War: fixed at 25.50 to the pound, and kept there.'
-	},
-	'mongolbank-2019': {
-		group: 'fx',
-		tier: 'D',
-		context:
-			'The tögrög’s official gold value in August 1928, 51.8 US cents, used for 1929. The rate fell from 1930, by how much it doesn’t say.'
 	},
 	'cia-north-korea-1957': {
 		group: 'fx',

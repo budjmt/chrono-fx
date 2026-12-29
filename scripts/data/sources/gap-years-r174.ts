@@ -1,12 +1,16 @@
 /**
  * Years that had no rate, 1903–51 (R-174, 2026-12-28; docs/research/m0-data-sources.md): Siam's tical
  * 1903–07, the Saudi riyal 1929–51, Persia's kran 1913–20, the Ottoman paper lira 1915–20, the Belgian
- * Congo's franc 1915–18 and the tögrög in 1929. Read on the page images unless a note says otherwise.
+ * Congo's franc 1915–18. Read on the page images unless a note says otherwise.
  *
- * A second pass the same day: Persia's kran 1827–96, the Ottoman lira 1845–72, the baht 1946–47, and, as fixed
+ * A second pass the same day: Persia's kran 1827–96, the Ottoman lira 1845–72, and, as fixed
  * ratios (R174_PEGS), Hyderabad's rupee 1868–1903, Serbia's dinar 1868–72 and Nepal's rupee.
+ *
+ * A third: the Afghan rupee 1899–1916, Tibet's tangka 1881–1937 and srang 1909–37 and 1947, and North
+ * Vietnam's đồng 1956–57 and 1970–78. The baht of 1946–47 and the tögrög of 1929 are left out by the user's
+ * decisions of 2026-12-10 and 2026-12-17 (R-013).
  */
-import { book, citeText, read, type Citation } from '../cite.js';
+import { book, citeText, read, wiki, type Citation } from '../cite.js';
 import type { CurrencyId, Tier } from '../../../src/lib/domain/types.js';
 
 interface CrossRate {
@@ -528,16 +532,11 @@ const OTTOMAN: CrossRate[] = [
 	}
 ];
 
-// ── The Belgian Congo and Mongolia ────────────────────────────────────────────
+// ── The Belgian Congo ─────────────────────────────────────────────────────────
 const CONGO = read(
 	'Banque Nationale de Belgique, Bulletin d’Information et de Documentation, June 1952, p. 317',
 	'https://www.nbb.be/doc/ts/publications/economicreview/1952/1952.06.01-bull.pdf',
 	'Le cours de change établi par rapport à la livre fut fixé à fr. 25,50; il put être maintenu uniformément à ce taux'
-);
-const TOGROG = read(
-	'Монголбанк (2019). Мөнгө, санхүү, баялаг, no. 12, p. 10',
-	'https://www.mongolbank.mn/file/files/documents/MB_sanhuu12.pdf',
-	'1928 оны 8 дугаар сарын 1-ний өдөр гэхэд төгрөг нь албан ёсны алтан баталгаанд орж, 51.8 америк центтэй тэнцэх болжээ'
 );
 
 // ── Persia before 1900 ────────────────────────────────────────────────────────
@@ -633,36 +632,6 @@ const ESTIMATES: CrossRate[] = BETWEEN.flatMap(([id, unit, from, to, a, b]) =>
 	}))
 );
 
-// ── Thailand after the war ────────────────────────────────────────────────────
-const BAHT_1947 = read(
-	'Sakharet, C. (1957). Thailand’s Balance of Payments and its Effect on the External Value of her Money. University of Ottawa, thesis, p. 77',
-	'https://ruor.uottawa.ca/bitstreams/c8c5e780-acb9-4a8e-8d32-a3d96d1bd1c4/download',
-	[
-		'dropped from 27 bahts to one dollar at the beginning of 1947 to 19 bahts at the end of the year',
-		'was from 24 bahts in 1947 to 22.23 bahts in 1950'
-	]
-);
-const BAHT: CrossRate[] = [
-	{
-		id: 'THB',
-		to: 'USD',
-		year: 1946,
-		ratio: 27,
-		tier: 'D',
-		source: 'sakharet-1957',
-		note: `The black market’s 27 at the start of 1947, carried back to 1946. The official rate from May 1946 was about 10. ${citeText(BAHT_1947)}`
-	},
-	{
-		id: 'THB',
-		to: 'USD',
-		year: 1947,
-		ratio: 24,
-		tier: 'C',
-		source: 'sakharet-1957',
-		note: `The open market’s average; it fell from 27 to 19 in the year. The official rate was 9.95. ${citeText(BAHT_1947)}`
-	}
-];
-
 // ── Fixed ratios ──────────────────────────────────────────────────────────────
 interface Peg {
 	id: CurrencyId;
@@ -722,7 +691,288 @@ const hyderabad = (
 	note: string,
 	cite: Citation
 ): Peg => ({ id: 'X-INO', to: 'INR', ratio, years, tier, note, cite });
+
+// ── The Afghan rupee: Kabuli rupees to the Indian ─────────────────────────────
+const KAKAR = read(
+	'Kakar, H. K. (1979). Government and Society in Afghanistan: The Reign of Amir ʿAbd al-Rahman Khan. Austin: University of Texas Press, p. 236',
+	ia('governmentsociet0000kaka'),
+	'1 Kabuli rupee = ½ Indian rupee (actual market rate)'
+);
+const GAZETTEER_AF = read(
+	'Imperial Gazetteer of India, Provincial Series: Afghanistan and Nepal (1908). Calcutta: Superintendent of Government Printing, p. 41',
+	ia('in.ernet.dli.2015.206984'),
+	'The exchange value of the Kābuli rupee has fallen in late years from 13½ to 8 annas of Indian money'
+);
+const TRANS_FRONTIER = read(
+	'Report on the External (Trans-Frontier) Land Trade of Sind and British Baluchistan for 1910–11, p. 31',
+	ia('india.history.resource.108032'),
+	'the actual exchange, however, being a Kabuli rupee=0-7-9'
+);
+const ANNAS_7_9 = 16 / 7.75;
+const afghan = (
+	years: [number, number],
+	ratio: number,
+	tier: Tier,
+	note: string,
+	cite: Citation
+): Peg => ({
+	id: 'X-AFR',
+	to: 'INR',
+	ratio,
+	years,
+	tier,
+	note,
+	cite
+});
+const AFGHAN: Peg[] = [
+	afghan(
+		[1899, 1899],
+		2,
+		'C',
+		'The market rate, half an Indian rupee. The Amir’s own book, of 1900, has twelve pence, three quarters of one.',
+		KAKAR
+	),
+	afghan(
+		[1900, 1907],
+		2,
+		'D',
+		'Half an Indian rupee, the rate of 1899 and of 1908. No rate was found for the years between.',
+		GAZETTEER_AF
+	),
+	afghan([1908, 1908], 2, 'C', 'Eight annas, half an Indian rupee.', GAZETTEER_AF),
+	afghan(
+		[1909, 1909],
+		2,
+		'D',
+		'Half an Indian rupee, the rate of 1908. The next one found, for 1910–11, is 3% lower.',
+		GAZETTEER_AF
+	),
+	afghan(
+		[1910, 1911],
+		ANNAS_7_9,
+		'C',
+		'7 annas 9 pies of Indian money, the “actual exchange”: 2.06 to the Indian rupee (derived). An American engineer in Kabul in November 1911 has about 16 US cents, the same within 2%.',
+		TRANS_FRONTIER
+	),
+	afghan(
+		[1912, 1916],
+		ANNAS_7_9,
+		'D',
+		'7 annas 9 pies of Indian money, 2.06 to the Indian rupee (derived). The yearly reports repeat the figure of 1910–11 unchanged, so it may be out of date.',
+		TRANS_FRONTIER
+	)
+];
+
+// ── Tibet: tangkas to the Indian rupee, and the srang of 6⅔ tangkas ───────────
+const RHODES_1979 = read(
+	'Rhodes, N. G. (1979). “The Development of Currency in Tibet”, in Aris, M. and Aung San Suu Kyi (eds.), Tibetan Studies in Honour of Hugh Richardson. Warminster: Aris & Phillips, p. 267',
+	ia('tibetan-studies-in-honour-of-hugh-richardson'),
+	[
+		'at the same value which was now standardised at 3 Tangkas to the rupee',
+		'gradually depreciated from 3 Tangkas to the rupee in 1904 to 3½ in 1909, to 4 in 1920, and then to 5 Tangkas to the rupee in 1923',
+		'to 24 Tangkas to the rupee by 1932'
+	]
+);
+const RHODES_TABLE = read(
+	'Bertsch, W. (2009). “The use of tea bricks as currency among the Tibetans”, The Tibet Journal 34(2), pp. 35 ff., the table of sizes, weights and prices, after Rhodes (1983)',
+	'https://go.gale.com/ps/i.do?id=GALE%7CA242017328',
+	[
+		'1 rupee = 3.5 tangkas from 1909 to 1918 and in part of 1920',
+		'1 rupee = 3 tangkas in 1919',
+		'1 rupee = 4.5 tangkas 1921',
+		'1 rupee = 8 tangkas in 1927',
+		'1 rupee = 9 tangkas in 1928 and early 1929',
+		'1 rupee = 26 tangkas in 1933',
+		'1 rupee = 25 tangkas in 1937'
+	]
+);
+const between = (a: number, b: number) => Math.sqrt(a * b);
+const TANGKA: [
+	from: number,
+	to: number,
+	perRupee: number,
+	tier: Tier,
+	how: string,
+	cite: Citation
+][] = [
+	[
+		1881,
+		1903,
+		3,
+		'D',
+		'The government’s rate of 1881 for all its silver coins, still the rate in 1904.',
+		RHODES_1979
+	],
+	[1904, 1905, 3, 'C', 'The rate in 1904, and in 1906.', RHODES_1979],
+	[1909, 1918, 3.5, 'C', 'The rate from 1909 to 1918.', RHODES_TABLE],
+	[1919, 1919, 3, 'C', 'The rate in 1919, when silver was dear.', RHODES_TABLE],
+	[
+		1920,
+		1920,
+		3.75,
+		'D',
+		'The middle of 3½ in part of the year and 4 in August (derived).',
+		RHODES_TABLE
+	],
+	[1921, 1921, 4.5, 'C', 'The rate in 1921.', RHODES_TABLE],
+	[
+		1922,
+		1922,
+		between(4.5, 5),
+		'D',
+		'An estimate, the middle (geometric mean) of 4½ in 1921 and 5 in 1923.',
+		RHODES_TABLE
+	],
+	[1923, 1923, 5, 'C', 'The rate in 1923.', RHODES_1979],
+	[
+		1924,
+		1925,
+		between(5, 6),
+		'D',
+		'An estimate, the middle (geometric mean) of 5 in 1923 and 6 early in 1926. Bell gives 3⅓ to 7 for the decade.',
+		RHODES_TABLE
+	],
+	[
+		1926,
+		1926,
+		6.5,
+		'D',
+		'The middle of 6 in part of the year and 7 from June (derived).',
+		RHODES_TABLE
+	],
+	[1927, 1927, 8, 'C', 'The rate in 1927.', RHODES_TABLE],
+	[1928, 1928, 9, 'C', 'The rate in 1928.', RHODES_TABLE],
+	[1929, 1929, 9, 'D', 'The rate early in 1929. It fell soon after, to 24 by 1932.', RHODES_TABLE],
+	[
+		1930,
+		1931,
+		between(9, 24),
+		'D',
+		'An estimate, the middle (geometric mean) of 9 in early 1929 and 24 in 1932. The true rate may be a third more or less.',
+		RHODES_1979
+	],
+	[1932, 1932, 24, 'C', 'The rate by 1932.', RHODES_1979],
+	[1933, 1933, 26, 'C', 'The rate in 1933.', RHODES_TABLE],
+	[
+		1934,
+		1936,
+		between(26, 25),
+		'D',
+		'An estimate, the middle (geometric mean) of 26 in 1933 and 25 in 1937.',
+		RHODES_TABLE
+	],
+	[1937, 1937, 25, 'C', 'The rate in 1937.', RHODES_TABLE]
+];
+const fig = (x: number) => Number(x.toPrecision(3)).toString();
+const TIBET: Peg[] = TANGKA.flatMap(([from, to, perRupee, tier, how, cite]): Peg[] => {
+	const tangka: Peg = {
+		id: 'X-XTB',
+		to: 'INR',
+		ratio: perRupee,
+		years: [from, to],
+		tier,
+		note: `${fig(perRupee)} tangkas to the Indian rupee. ${how}`,
+		cite
+	};
+	if (from < 1909) return [tangka];
+	return [
+		tangka,
+		{
+			...tangka,
+			id: 'X-XTS',
+			ratio: perRupee / (20 / 3),
+			note: `${fig(perRupee)} tangkas to the Indian rupee, and 6⅔ tangkas to the srang: ${fig(perRupee / (20 / 3))} srang (derived). ${how}`
+		}
+	];
+});
+const BERTSCH = read(
+	'Bertsch, W. (1996). “A Survey of Tibetan Paper Currency (1912–1959)”, Bulletin of Tibetology, 1996, no. 3, p. 12, after Cassinelli and Ekvall (1969), p. 376',
+	'https://d1i1jdw69xsqx0.cloudfront.net/digitalhimalaya/collections/journals/bot/pdf/bot_1996_03_01.pdf',
+	'(in 1947) 50 Srang were worth 3.33 Mexican silver dollars in Sakya'
+);
+/** Fine silver in a Mexican dollar, in troy ounces. */
+const MEXICAN_DOLLAR = 24.44 / 31.1034768;
+
+// ── North Vietnam ─────────────────────────────────────────────────────────────
+const DONG_1956 = wiki(
+	'North Vietnamese đồng',
+	'In 1956, the đồng was pegged to the Chinese renminbi yuan at a rate of 1.47 đồng = 1 yuan'
+);
+const DONG_1976 = read(
+	'World Bank (1980). Viet Nam: A Socialist Economy in Transition, report 2503a-VN, PDF p. 44, note 1',
+	'https://documents1.worldbank.org/curated/en/528371476731163921/pdf/2503-WP-A2I-request-PUBLIC-green.pdf',
+	[
+		'averaged D 2.79 in 1976 and D 2.54 in 1977',
+		'the Dong was pegged to the SDR at a rate of D 2.66358 per SDR'
+	]
+);
+const DONG_1978 = read(
+	'World Bank (1980). Viet Nam: A Socialist Economy in Transition, report 2503a-VN, PDF p. 75',
+	'https://documents1.worldbank.org/curated/en/528371476731163921/pdf/2503-WP-A2I-request-PUBLIC-green.pdf',
+	'at par in the north and at an exchange rate of 0.8 Old Southern Dong to l New Dong in the south'
+);
+const DONG_ROUBLE = wiki('North Vietnamese đồng', '3.27 đồng = 1 rouble');
+const VIETNAM: Peg[] = [
+	{
+		id: 'X-VNO',
+		to: 'USD',
+		ratio: 735 * 4,
+		years: [1956, 1957],
+		tier: 'D',
+		note: 'The official rate: 1,470 of these đồng to the Chinese yuan (the source counts in thousands), so 735 to the Soviet rouble at 2 roubles to the yuan, and 2,940 to the dollar at the official 4 roubles (derived). An East German yearbook has the same from September 1957. Nobody could freely buy dollars at it.',
+		cite: DONG_1956
+	},
+	{
+		id: 'X-VNH',
+		to: 'SUR',
+		ratio: 100 / 30.6,
+		years: [1970, 1975],
+		tier: 'D',
+		note: 'The official rate, 3.27 to the Soviet rouble, taken as unchanged since 1961, and the rouble’s own official rate to the dollar (derived). The World Bank’s average for 1976 is 12% higher than this method gives. Nobody could freely buy dollars at it.',
+		cite: DONG_ROUBLE
+	},
+	{
+		id: 'X-VNH',
+		to: 'USD',
+		ratio: 2.79,
+		years: [1976, 1976],
+		tier: 'C',
+		note: 'The year’s average of the official rate.',
+		cite: DONG_1976
+	},
+	{
+		id: 'X-VNH',
+		to: 'USD',
+		ratio: 2.54,
+		years: [1977, 1977],
+		tier: 'C',
+		note: 'The year’s average of the official rate.',
+		cite: DONG_1976
+	},
+	{
+		id: 'X-VNH',
+		to: 'USD',
+		ratio: 2.17,
+		years: [1978, 1978],
+		tier: 'D',
+		note: 'The unified đồng’s official rate from May 1978, which replaced this one at par.',
+		cite: DONG_1978
+	},
+	{
+		id: 'X-VNL',
+		to: 'USD',
+		ratio: 2.17 * 0.8,
+		years: [1978, 1978],
+		tier: 'D',
+		note: 'The unified đồng’s official 2.17 to the dollar from May 1978, at 0.8 of these to one of it: 1.74 (derived).',
+		cite: DONG_1978
+	}
+];
+
 export const R174_PEGS: Peg[] = [
+	...AFGHAN,
+	...TIBET,
+	...VIETNAM,
 	hyderabad(
 		[1868, 1873],
 		ASSAY,
@@ -824,7 +1074,15 @@ export const R174_CROSS: CrossRate[] = [
 	...OTTOMAN,
 	...PERSIA_OLD,
 	...ESTIMATES,
-	...BAHT,
+	{
+		id: 'X-XTS',
+		to: 'XAG',
+		year: 1947,
+		ratio: 50 / 3.33 / MEXICAN_DOLLAR,
+		tier: 'D',
+		source: 'bertsch-1996',
+		note: `50 srang of paper to 3.33 Mexican silver dollars at Sakya: 15 to the dollar, taken at its 24.44 g of silver and silver’s price (derived). ${citeText(BERTSCH)}`
+	},
 	...[1915, 1916, 1917, 1918].map((year): CrossRate => ({
 		id: 'X-BCF',
 		to: 'GBP',
@@ -833,16 +1091,7 @@ export const R174_CROSS: CrossRate[] = [
 		tier: 'B',
 		source: 'bnb-1952',
 		note: `Fixed in the war at 25.50 to the pound, apart from the franc of occupied Belgium, and the pound’s rate to the dollar. ${citeText(CONGO)}`
-	})),
-	{
-		id: 'MNT',
-		to: 'USD',
-		year: 1929,
-		ratio: 1 / 0.518,
-		tier: 'D',
-		source: 'mongolbank-2019',
-		note: `The official gold value of August 1928, 51.8 US cents, carried to 1929 (derived). The same history has the tögrög falling from 1930. ${citeText(TOGROG)}`
-	}
+	}))
 ];
 
 export const R174_CITES: { label: string; cite: Citation }[] = [
@@ -874,9 +1123,8 @@ export const R174_CITES: { label: string; cite: Citation }[] = [
 		cite
 	})),
 	{ label: 'X-BCF 1915–18', cite: CONGO },
-	{ label: 'MNT 1929', cite: TOGROG },
 	{ label: 'X-IRQ 1886–93', cite: PERSIA_TABLE },
 	{ label: 'X-IRQ 1895–96', cite: KERMAN_1895 },
 	{ label: 'X-IRQ 1895', cite: ISFAHAN_1895 },
-	{ label: 'THB 1946–47', cite: BAHT_1947 }
+	{ label: 'X-XTS 1947', cite: BERTSCH }
 ];

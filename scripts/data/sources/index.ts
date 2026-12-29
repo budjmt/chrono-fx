@@ -2476,6 +2476,35 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/in.ernet.dli.2015.546999'
 		}
 	},
+	'cutch-administration-1909': {
+		id: 'cutch-administration-1909',
+		name: 'Cutch State, administration reports (1909–18): koris for bills on Bombay',
+		url: 'https://archive.org/details/india.history.resource.108971',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Cutch State',
+			date: '1910',
+			title: 'Report on the Administration of the Cutch State, 1909–1910 to 1917–1918',
+			detail: 'the paragraph on the exchange or hundi rates in each report',
+			url: 'https://archive.org/details/india.history.resource.108971'
+		}
+	},
+	'bertsch-1996': {
+		id: 'bertsch-1996',
+		name: 'Bertsch, A Survey of Tibetan Paper Currency (1996): srang to the Mexican silver dollar in 1947',
+		url: 'https://d1i1jdw69xsqx0.cloudfront.net/digitalhimalaya/collections/journals/bot/pdf/bot_1996_03_01.pdf',
+		license: 'No terms found; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Bertsch, W.',
+			date: '1996',
+			title: 'A Survey of Tibetan Paper Currency (1912–1959)',
+			container: 'Bulletin of Tibetology',
+			detail: '1996, no. 3, p. 12',
+			url: 'https://d1i1jdw69xsqx0.cloudfront.net/digitalhimalaya/collections/journals/bot/pdf/bot_1996_03_01.pdf'
+		}
+	},
 	'cutch-administration-1903': {
 		id: 'cutch-administration-1903',
 		name: 'Cutch State, administration reports (1903–08): koris for bills on Bombay',
@@ -2911,21 +2940,6 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/diplomaticconsul1657grea'
 		}
 	},
-	'sakharet-1957': {
-		id: 'sakharet-1957',
-		name: 'Sakharet, Thailand’s Balance of Payments (1957): baht to the dollar on the open market',
-		url: 'https://ruor.uottawa.ca/bitstreams/c8c5e780-acb9-4a8e-8d32-a3d96d1bd1c4/download',
-		license: 'In copyright; figures cited as facts, with short quotes',
-		ref: {
-			type: 'report',
-			author: 'Sakharet, C.',
-			date: '1957',
-			title: 'Thailand’s Balance of Payments and its Effect on the External Value of her Money',
-			container: 'University of Ottawa, thesis',
-			detail: 'p. 77',
-			url: 'https://ruor.uottawa.ca/bitstreams/c8c5e780-acb9-4a8e-8d32-a3d96d1bd1c4/download'
-		}
-	},
 	'spalding-1924': {
 		id: 'spalding-1924',
 		name: 'Spalding, Eastern Exchange, Currency and Finance (1924): krans to the pound',
@@ -2983,20 +2997,6 @@ export const SOURCES: Record<string, Source> = {
 			title: 'Bulletin d’Information et de Documentation',
 			detail: 'June 1952, p. 317',
 			url: 'https://www.nbb.be/doc/ts/publications/economicreview/1952/1952.06.01-bull.pdf'
-		}
-	},
-	'mongolbank-2019': {
-		id: 'mongolbank-2019',
-		name: 'Bank of Mongolia, Мөнгө, санхүү, баялаг no. 12 (2019): the tögrög’s gold value',
-		url: 'https://www.mongolbank.mn/file/files/documents/MB_sanhuu12.pdf',
-		license: 'No terms found; figures cited as facts, with short quotes',
-		ref: {
-			type: 'article',
-			author: 'Монголбанк',
-			date: '2019',
-			title: 'Мөнгө, санхүү, баялаг',
-			detail: 'no. 12, p. 10',
-			url: 'https://www.mongolbank.mn/file/files/documents/MB_sanhuu12.pdf'
 		}
 	},
 	'cia-north-korea-1957': {
