@@ -37,7 +37,8 @@ export function checkMap(
 		today.has(ref) ? false : !drawn.get(ref)?.some(([a, b]) => a <= year && year <= b);
 
 	for (const c of catalog.currencies) {
-		if (!c.issuers.length && !map.notes[c.id]) continue;
+		// A good, unlike a unit that countries share, need not be money anywhere, with a note or without
+		if (!c.issuers.length && (c.kind === 'other' || !map.notes[c.id])) continue;
 		if (!map.areas[c.id]) problems.push(`map ${c.id}: no area`);
 		for (let y = c.validFrom ?? now; y <= (c.validTo ?? now); y++) {
 			if (!areasAt(map, c.id, y).length) {

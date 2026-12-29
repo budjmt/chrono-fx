@@ -3546,6 +3546,18 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.jianshu.com/p/2dffb3a89d20'
 		}
 	},
+	'juyan-sheep': {
+		id: 'juyan-sheep',
+		name: 'Han slips from Juyan: the price of a sheep',
+		url: 'https://www.jianshu.com/p/650e7b9fa3be',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Jianshu',
+			title: '对于汉代的肉价你有多少了解？',
+			url: 'https://www.jianshu.com/p/650e7b9fa3be'
+		}
+	},
 	'ding-horses': {
 		id: 'ding-horses',
 		name: 'Ding Juntao: the price of a horse under the Tang',

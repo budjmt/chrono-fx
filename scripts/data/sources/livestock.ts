@@ -89,6 +89,11 @@ const JUYAN = read(
 	'https://www.jianshu.com/p/2dffb3a89d20',
 	['其中马匹价值4000钱', '一匹驿马赔了7000钱']
 );
+const HAN_SHEEP = read(
+	'An essay on the price of meat under the Han, with the frontier’s slips (Jianshu)',
+	'https://www.jianshu.com/p/650e7b9fa3be',
+	'羊，有卖250钱的，也有卖900、975、1000钱的，但不是肉价'
+);
 const DING = read(
 	'Ding Juntao, on the silk and horse trade of the Tang and the Uyghurs (Sohu)',
 	'https://www.sohu.com/a/618783254_121124715',
@@ -265,6 +270,17 @@ const SHEEP: Price[] = [
 				'In the valuations of sacrificial offerings, at any rate, a sheep and a bushel of grain are reckoned at a drachma'
 			)
 		]
+	},
+	{
+		years: [-79, -1],
+		each: 250,
+		low: 250,
+		high: 1000,
+		hub: 'X-CNW',
+		tier: 'E',
+		source: 'juyan-sheep',
+		how: 'A sheep on China’s north-western frontier in the 1st century BCE: 250 coins, the lowest of the prices on its wooden slips, whose years aren’t known. Others are 900, 975 and 1,000, taken here as the dear years of Wang Mang after it (inference).',
+		cites: [HAN_SHEEP]
 	},
 	{
 		years: [301, 301],

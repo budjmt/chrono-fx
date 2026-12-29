@@ -6143,6 +6143,13 @@ describe('golden: in sheep, cattle and horses (R-166)', () => {
 		// 20 pence bought one in England in the 1330s.
 		near(amount(run(20 / 240, 'GBP', 1335, 'USD', 2025, 'sheep')), 250, 1e-3);
 	});
+	it('has a sheep at 250 coins on the Han frontier, sixteen to a horse (E)', () => {
+		expect(run(250, 'X-CNW', -40, 'X-XOV', -40, 'cti')).toMatchObject({ ok: true, tier: 'E' });
+		near(amount(run(4000, 'X-CNW', -40, 'X-XOV', -40, 'cti')), 16, 1e-3);
+		near(amount(run(250, 'X-CNW', -40, 'USD', 2025, 'sheep')), 250, 1e-3);
+		// No price among the Xianbei or the Türks: drawn on the map, without a value
+		expect(run(1, 'X-XOV', 150, 'X-CNW', 150, 'cti').ok).toBe(false);
+	});
 	it('reads each money’s own price where two places have one', () => {
 		// Russia's of 1882, beside America's; Delhi's, beside England's; the Balkans' of 1555, likewise
 		near(amount(run(35, 'X-RUE', 1882, 'USD', 2025, 'sheep')), 2500, 1e-3);

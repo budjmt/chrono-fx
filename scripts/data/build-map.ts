@@ -23,6 +23,7 @@ import {
 	ADMINISTERED,
 	ALSO,
 	ANTILLES,
+	AREA_NOTES,
 	CODES_FOR,
 	COMPOSED,
 	CSHAPES,
@@ -790,7 +791,10 @@ async function main() {
 			{ file: '1886', from: 1886, to: LAST_SHAPES, source: 'cshapes' },
 			{ file: 'today', from: LAST_SHAPES + 1, to: null, source: 'natural-earth' }
 		],
-		notes: Object.fromEntries(Object.entries(MEMBERS).map(([id, m]) => [id, m.note])),
+		notes: {
+			...Object.fromEntries(Object.entries(MEMBERS).map(([id, m]) => [id, m.note])),
+			...AREA_NOTES
+		},
 		stateNotes: STATE_NOTES,
 		sources: sources()
 	};

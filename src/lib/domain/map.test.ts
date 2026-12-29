@@ -77,7 +77,6 @@ describe('where currencies were used', () => {
 		expect(refs('X-INK', 300)).not.toContain('h:Kushan Empire');
 		expect(stateNoteAt(map, 'h:Tibetans', 999)).toBeDefined();
 		for (const [ref, year] of [
-			['h:Xiongnu', -100],
 			['h:First Bulgarian Empire', 800],
 			['h:Kimek-Kipchak confederation', 1100],
 			['h:Ethiopian Empire', 1400],
@@ -514,7 +513,7 @@ it('draws a unit of account over the countries that shared it', () => {
 	expect(names('X-TRR', 1973)).not.toContain('Cuba');
 	expect(names('X-TRR', 1974)).toContain('Cuba');
 	expect(names('X-TRR', 1977)).toHaveLength(10);
-	expect(Object.keys(map.notes).sort()).toEqual(['X-EUA', 'X-TRR', 'XDR', 'XEU']);
+	expect(Object.keys(map.notes).sort()).toEqual(['X-EUA', 'X-TRR', 'X-XHO', 'X-XOV', 'XDR', 'XEU']);
 });
 
 it('draws the SDR over the IMF’s members in the scheme', () => {
@@ -632,6 +631,16 @@ it('has rice and silk where coins were missing', () => {
 	for (const id of ['X-XRI', 'X-XSK'])
 		expect(areasAt(map, id, 800)).toContainEqual(['h:Balhae (Bohai)', 705, 925, 1]);
 	expect(refs('X-CNW', 800)).not.toContain('h:Balhae (Bohai)');
+});
+
+it('has herds where the peoples of the steppe paid in them', () => {
+	expect(refs('X-XOV', -100)).toEqual(['h:Xiongnu']);
+	expect(refs('X-XOV', 100).toSorted()).toEqual(['h:Xianbei', 'h:Xiongnu']);
+	expect(refs('X-XHO', -50)).toEqual(['h:Wusun']);
+	expect(refs('X-XHO', 570)).toEqual(['h:Göktürk Khaganate']);
+	expect(refs('X-XHO', 600)).toEqual(['h:Eastern Göktürks']);
+	expect(rough('X-XOV', -100)).toBe(true);
+	expect(stateNoteAt(map, 'h:Xiongnu', -100)).toBeUndefined();
 });
 
 it('gives no island to a neighbour whose outline is not on it', () => {

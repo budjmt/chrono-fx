@@ -4698,6 +4698,12 @@ export const CONTEXT: Record<
 		context:
 			'Prices of horses on wooden slips from a Han frontier post, gathered in a popular essay. The slip used here has no year.'
 	},
+	'juyan-sheep': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'Prices of sheep on wooden slips from a Han frontier post, gathered in a popular essay. It gives neither their years nor the slips’ numbers.'
+	},
 	'ding-horses': {
 		group: 'fx',
 		tier: 'D',

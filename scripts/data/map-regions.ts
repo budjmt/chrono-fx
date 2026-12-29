@@ -914,6 +914,19 @@ export const ALSO: Record<
 		['h:Khalkha Mongols', 1636, 1695, true]
 	],
 	'X-XKS': [['h:Kazakh Khanate', 1700, 1847, true]],
+	// Herds as payment, not known as a measure of price ("The steppe in antiquity" there): sheep for all
+	// livestock where the texts name them, and horses where they name only those.
+	'X-XOV': [
+		['h:Xiongnu', -207, 153, true],
+		['h:Xianbei', 60, 237, true]
+	],
+	'X-XHO': [
+		// To the end of the Western Han and Wang Mang, whose history tells of it (no borders for 144–67 BCE)
+		['h:Wusun', -169, 22, true],
+		// Until Sasanian silver at Turfan (X-XSN)
+		['h:Göktürk Khaganate', 555, 583, true],
+		['h:Eastern Göktürks', 587, 632, true]
+	],
 	'X-XYP': [
 		// The Tarim's towns, under the khans of Yarkand and then the Dzungars
 		['h:Eastern Moghulistan', 1635, 1686, true],
@@ -1571,6 +1584,20 @@ export const MEMBERS: Record<
 	}
 };
 
+/** What an area stands for, said beside the map, for a currency that isn't shared as those are. */
+export const AREA_NOTES: Record<CurrencyId, MapNote> = {
+	'X-XOV': {
+		text: 'Shown over peoples of the steppe who paid tribute or bride-prices in horses, cattle and sheep. It isn’t known that they reckoned prices in them.',
+		source: 'Hou Han shu, ch. 90 (in Chinese)',
+		url: 'https://zh.wikisource.org/wiki/後漢書_(維基文庫點校本)/卷90'
+	},
+	'X-XHO': {
+		text: 'Shown over peoples of the steppe who paid bride-prices, taxes or damages in horses. It isn’t known that they reckoned prices in them.',
+		source: 'Sui shu, ch. 84 (in Chinese)',
+		url: 'https://zh.wikisource.org/wiki/隋書_(維基文庫點校本)/卷84'
+	}
+};
+
 /**
  * Land that a source's borders give to a state that had none there: Cliopatria has specks of Ireland,
  * about the Norse towns, with Denmark from 1395 to 1546, and the English had taken those by 1171
@@ -1680,15 +1707,6 @@ export const STATE_NOTES: Record<ShapeRef, StateNote[]> = {
 			text: 'Wampum recorded councils and agreements here. Its use as money was the colonists’.',
 			source: 'EBSCO, Wampum',
 			url: 'https://www.ebsco.com/research-starters/social-sciences-and-humanities/wampum'
-		}
-	],
-	'h:Xiongnu': [
-		{
-			from: -207,
-			to: 153,
-			text: 'No money of its own is known. Chinese coins are found in graves, worn on belts as ornaments.',
-			source: 'The Silk Road 16 (2018), on graves in Tuva',
-			url: 'https://edspace.american.edu/silkroadjournal/v16_2018_kulinovskaya_leus/'
 		}
 	],
 	'h:First Bulgarian Empire': [
