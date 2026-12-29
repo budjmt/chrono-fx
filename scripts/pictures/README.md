@@ -1135,7 +1135,7 @@ Eleven gained an icon; Darfur's cloth has a picture in its gallery only.
 - **Chinese Northeast yuan (X-CNE):** the 100 yuan of 1945, both sides (National Museum of History, Taipei, 33671, CC BY 3.0 TW), from the Taiwan Cultural Memory Bank. The app's copies are cropped to the note.
 - **Masud Beg's dirham (X-XMD):** two dirhams of the American Numismatic Society (1917.216.1326, dated 1272–91, and 1959.165.193, of 677 AH), images under the Public Domain Mark. Its records say
   "temp. Tuqa Timur" and do not name Masud Beg.
-- **Ganza (X-XGZ):** two tin coins of Tenasserim (British Museum CH.319 and CH.320, CC BY-NC-SA 4.0, read on the "Use this image" page of CH.319). They are not ganza, and the captions say so.
+- **Ganza (X-XGZ):** two tin coins of Tenasserim (British Museum CH.319 and CH.320, CC BY-NC-SA 4.0, read on the "Use this image" page of CH.319). They are tin, where ganza was copper and lead, and the first caption says so.
 - **Aksum's brass (X-XBR):** the page of the _Periplus_ that describes it (Heidelberg, Cod. Pal. graec. 398, f. 41v, Public Domain Mark; dated by the library to the end of the 9th century).
   Its first two lines read "ὠρόχαλκος, ᾧ χρῶνται πρὸς κόσμον καὶ εἰς συγκοπὴν ἀντὶ νομίσματος".
 - **Uganda's cowries (X-UGC):** figures 81 and 38 of John Roscoe's _The Baganda_ (1911), Buganda's own cowries.
@@ -1149,6 +1149,19 @@ Eleven gained an icon; Darfur's cloth has a picture in its gallery only.
   - The Isles' piastre Decaen of 1810 is added from Zay's engraving.
   - Searched without a find: Aksum's brass in the reports on Adulis by Peacock and Blue (2007) and by Zazzaro and Manzo; the British Museum's records for "ganza", "dammur" and Darfur
     cloth; and photographs of the 10 livres of 1810 and the Rwanda and Burundi franc of 1961 there (1857,1221.20 and 1993,1101.94 have none). The Fitzwilliam and the Centre's own site couldn't be read.
+- **A third search, 2026-12-28, for the goods themselves:**
+  - **Darfur's cloth: found, but not free.** The Musée du quai Branly has two plain-woven cotton skirt cloths called _farda_ from Wadai, early 1900s: 71.1930.42.100 ("En général importé de Darfour") and
+    71.1930.42.101 ("Tissage généralement importé de Darfour"); and a man's belt and cap "Provenant du Darfour" (71.1930.42.8 and 9). Nachtigal, in Wadai in the 1870s, calls the Ferda "Hälfte der Toqqija", half
+    the cloth used as money there (Saharâ und Sûdân III, p. 269). The photographs are marked "© Musée du quai Branly - Jacques Chirac", are not among its "Images libres de droit", and need the
+    museum's permission (OUTREACH 35). The Wereldmuseum's photograph of a man with a roll of woven cotton at Golol, Darfur, 1962 (TM-20017425) is marked "COPYRIGHT" and not shown.
+  - **Ganza: no surviving piece is known to the specialists read.** Bob Reis writes that it "traded as ingots and hacked up bits, but we don't see any examples of either anywhere"
+    ([Coinage survey for Myanmar](https://anythinganywhere.com/info/a2z/azmyanmar.htm)). The author of _The Large Tin and Lead Coins of Lower Burma_ (2023) applies Caesar Frederick's words on ganza to octagonal
+    pieces with Chinese characters: "It is not the money of the King, but every man may stampe it that will"
+    ([Journal of East Asian Numismatics](https://jeandigital.asia/article-data-en?id=403)). Spink (18005, lot 655) and Noble (135, lot 2861) sell such cast pieces as "ganza". Robinson's book of 1986 was not read.
+  - **Aksum's brass:** still only the _Periplus_; no find of cut brass was met with in the reports searched.
+  - **Sichuan's notes (X-CNQ):** no surviving note was found, only printing plates.
+  - Searched for Darfur's cloth without a find: Berlin's Ethnological Museum (Nachtigal's cottons there are from Bornu and Hausaland), the Pitt Rivers, and the 1,462 photographs of the Dutch
+    expedition of 1961–62 on Commons. Harvard's Peabody Museum asks for a browser check. The Horniman's and the Weltmuseum's searches were not reached.
 - **Not used:** a photograph of yaks in Tibet (Library of Congress), as Tibet is outside the bodo's area here; Cleveland's Egyptian cattle relief and _Three Horses and Four Grooms_ (CC0) and Hokusai's
   _Rats and rice bales_ (Freer F1904.132, CC0), as those units had pictures by then.
 

@@ -7892,13 +7892,13 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Tin coin of Tenasserim (British Museum CH.320)',
 			shape: 'coin',
 			round: false,
-			alt: 'Tin coin of Tavoy in Tenasserim, 1600s–1700s, with a bird (British Museum). It is not ganza itself'
+			alt: 'Tin coin of Tavoy in Tenasserim, 1600s–1700s, with a bird (British Museum). A study of these coins links the octagonal ones to Caesar Frederick’s account of ganza, which “every man may stampe”; but they are tin, and ganza was copper and lead'
 		},
 		{
 			file: 'Tin coin of Tenasserim (British Museum CH.319, front)',
 			shape: 'coin',
 			round: false,
-			alt: 'Another tin coin of Tenasserim, 1600s–1700s (British Museum). It is not ganza itself'
+			alt: 'Another octagonal tin coin of Tenasserim, 1600s–1700s (British Museum)'
 		},
 		{
 			file: 'Tin coin of Tenasserim (British Museum CH.319, back)',
