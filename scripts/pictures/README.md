@@ -991,12 +991,17 @@ Asked for by the user: pictures other than logos. The logos stay the icons. USDC
   The black bar over the address is the photographer's. Also a café board in Delft (2013, "Betalen met bitcoins mogelijk") and a mining hall in Quebec (2018).
 - **ETH:** a plaque at 61 Rivington Street, London. Its date, 30 July 2015, is the one the app gives. Who put it up wasn't found. Also a home mining computer (2017); ether hasn't been mined since 2022.
 - **DOGE:** the no. 98 car at Sonoma, 2014.
-- **LTC:** the wallet program (2012), and two home computers mining (2013, [Flickr](https://www.flickr.com/photos/84292292@N00/14186328028)).
+- **LTC:** the wallet program (2012), and two home computers mining (2013, [Flickr](https://www.flickr.com/photos/84292292@N00/14186328028)). Also a machine in Los Angeles (2022) marked "Litecoin Bitcoin Ether ATM".
 - **XRP:** page 1 of a US district court's order of 13 July 2023, in the public domain as a work of the US government. It granted each side's request in part. The caption says what the question was, not who won.
-  The drink in Osaka carries Ripple's company logo, not the XRP symbol, and the caption says so.
+  Also our own screenshot of ledger 32570 (1 January 2013) in the XRPL Explorer, whose code is under the MIT license. It is the oldest ledger left: [the network's documentation](https://github.com/XRPLF/xrpl-dev-portal/blob/master/docs/infrastructure/configuration/data-retention/configure-full-history.md)
+  says the first two weeks were lost to a server bug. Its own server gives the same date and hash. It replaced a drink in Osaka with Ripple's company logo.
 - **SOL:** no free photograph was found on Commons, Openverse or by web search. The picture is our own screenshot of the first block in Solana Explorer, whose code is under the MIT license, cut to
   the block's details. Solana's own network gives the same date and hash (`getBlock 0`, 2026-12-28).
+  Also the head of a notice in the Federal Register of 19 March 2025 (p. 12824). It says a plan was filed, not that it was approved.
 - **USDC, USDT:** one photograph of a shop in Hong Kong. The address is on the plate between its shutters (皇后大道中85號). The two logos are part of its sign.
+- **USDT:** a board in Yerevan (24 November 2021): "bitcoin, tether, WebMoney: buy, sell, exchange".
+- **USDC:** the part of a letter from the US bank regulator (OCC) that says what USDC is and who issues it. The letter gave conditional approval to a trust bank; the lines naming the person it was sent to are cut off.
+- **Searched again on 2026-12-28** for these four: Flickr's tag pages, Commons' categories and search, and the web. No free photograph of Solana or XRP in use was found. Commons refused two searches ("Ripple XRP", "Token2049"), so they are worth another try. Flickr's `robots.txt` bars scripts it doesn't name, so don't fetch its pages with ours.
 - **Not used:** souvenir coins, stock pictures, price charts, portraits, the US regulator's order against Tether of 2021 (settled, and the shop shows USDT in use), and files marked "Copyrighted free use" (not a license D13 names).
 
 ## Older gaps filled on 2026-12-25

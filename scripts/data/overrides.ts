@@ -2251,6 +2251,29 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'US District Court, Southern District of New York',
 		via: 'its website'
 	},
+	'XRP Ledger, ledger 32570, in the XRPL Explorer': {
+		image: 'scripts/pictures/originals/xrp-ledger-32570-xrpl-explorer-2026-12-28.png',
+		page: 'https://livenet.xrpl.org/ledgers/32570',
+		license: 'MIT',
+		licenseUrl:
+			'https://github.com/ripple/explorer/blob/09e4bfe716db8bdefc31c79b3547871e79c9e057/LICENSE',
+		author: 'Ripple',
+		via: 'the XRPL Explorer'
+	},
+	'Federal Register, 19 March 2025, notice on a Solana fund': {
+		image: 'scripts/pictures/originals/federal-register-solana-fund-notice-2025-03-19.png',
+		page: 'https://www.govinfo.gov/content/pkg/FR-2025-03-19/pdf/2025-04505.pdf',
+		license: 'Public domain',
+		author: 'US Securities and Exchange Commission',
+		via: 'the Federal Register'
+	},
+	'OCC letter on Circle’s trust bank, 12 December 2025, page 2': {
+		image: 'scripts/pictures/originals/occ-letter-circle-trust-bank-2025-12-12-page-2.png',
+		page: 'https://www.occ.treas.gov/news-issuances/news-releases/2025/nr-occ-2025-125a.pdf',
+		license: 'Public domain',
+		author: 'US Office of the Comptroller of the Currency',
+		via: 'its website'
+	},
 	'Solana’s first block in Solana Explorer': {
 		image: 'scripts/pictures/originals/solana-first-block-solana-explorer-2026-12-28.png',
 		page: 'https://explorer.solana.com/block/0',
@@ -7817,6 +7840,12 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			shape: 'object',
 			icon: false,
 			alt: 'Litecoin wallet program, October 2012'
+		},
+		{
+			file: 'CoinFlip Cryptocurrency ATM in a shop (Los Angeles) July 2022.JPG',
+			shape: 'object',
+			icon: false,
+			alt: 'Machine selling litecoin, bitcoin and ether in a Los Angeles shop, July 2022'
 		}
 	],
 	XRP: [
@@ -7827,13 +7856,19 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'US court order on whether sales of XRP were sales of securities, 13 July 2023, first page'
 		},
 		{
-			file: 'Bitcoin (BTC) and Ripple (XRP) drinks.jpg',
+			file: 'XRP Ledger, ledger 32570, in the XRPL Explorer',
 			shape: 'object',
 			icon: false,
-			alt: 'Drink with Bitcoin’s and Ripple’s logos at a cryptocurrency bar in Osaka, 2018'
+			alt: 'The oldest record left of the XRP Ledger, 1 January 2013, in the XRPL Explorer'
 		}
 	],
 	SOL: [
+		{
+			file: 'Federal Register, 19 March 2025, notice on a Solana fund',
+			shape: 'object',
+			icon: false,
+			alt: 'US notice of a plan to trade shares in a fund holding SOL, March 2025 (part)'
+		},
 		{
 			file: 'Solana’s first block in Solana Explorer',
 			shape: 'object',
@@ -7847,6 +7882,12 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			shape: 'object',
 			icon: false,
 			alt: 'Shop dealing in USDT and USDC, 85 Queen’s Road Central, Hong Kong'
+		},
+		{
+			file: 'OCC letter on Circle’s trust bank, 12 December 2025, page 2',
+			shape: 'object',
+			icon: false,
+			alt: 'US bank regulator’s letter describing USDC and its issuer, 12 December 2025 (part)'
 		}
 	],
 	USDT: [
@@ -7855,6 +7896,12 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			shape: 'object',
 			icon: false,
 			alt: 'Shop dealing in USDT and USDC, 85 Queen’s Road Central, Hong Kong'
+		},
+		{
+			file: 'Reklamo de ĉifromono ĉe bazaro de brokantaj libroj ĉe strato Moskovjan en Erevano 02.jpg',
+			shape: 'object',
+			icon: false,
+			alt: 'Board at a bookstall in Yerevan, Armenia, offering to buy and sell Bitcoin and Tether, 2021'
 		}
 	],
 	// R-086, 2026-12-28: currencies catalogued since with no picture
