@@ -130,7 +130,8 @@
 		height: min(46rem, calc(100dvh - 2rem));
 	}
 	dialog.fill {
-		width: min(80rem, calc(100vw - 2rem));
+		width: calc(100vw - 2rem);
+		max-width: none;
 		height: calc(100dvh - 2rem);
 		max-height: calc(100dvh - 2rem);
 	}
@@ -138,7 +139,6 @@
 	@media (max-width: 80rem) {
 		dialog.fill {
 			width: calc(100vw - 1rem);
-			max-width: none;
 			height: calc(100dvh - 1rem);
 			max-height: none;
 		}

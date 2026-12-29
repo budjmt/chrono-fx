@@ -58,6 +58,33 @@ async function setYear(dialog: Locator, year: string) {
 	await field.press('Enter');
 }
 
+test('on a wide monitor the map has most of the width, sharp, and the pointer stays an arrow', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 2200, height: 1000 });
+	const { map } = await openMap(page);
+	const box = (await map.boundingBox())!;
+	expect(box.width).toBeGreaterThan(0.75 * 2200);
+	// As many pixels as the screen shows it with: one more or fewer, and the browser stretches it.
+	const [drawn, shown] = await map.evaluate((c: HTMLCanvasElement) => {
+		const { left, right, top, bottom } = c.getBoundingClientRect();
+		const { round } = Math;
+		return [
+			[c.width, c.height],
+			[round(right) - round(left), round(bottom) - round(top)]
+		];
+	});
+	expect(drawn).toEqual(shown);
+
+	const cursor = () => map.evaluate((c) => getComputedStyle(c).cursor);
+	await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+	expect(await cursor()).toBe('default');
+	await page.mouse.down();
+	await page.mouse.move(box.x + box.width / 2 + 60, box.y + box.height / 2, { steps: 4 });
+	expect(await cursor()).toBe('default');
+	await page.mouse.up();
+});
+
 test('the map shows a currency where and when it was used', async ({ page }) => {
 	const { dialog, map } = await openMap(page);
 	await expect(dialog.getByRole('heading', { name: /^\d+ currencies in 20\d\d$/ })).toBeVisible();

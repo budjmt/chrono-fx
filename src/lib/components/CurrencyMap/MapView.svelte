@@ -426,13 +426,20 @@
 			}
 		};
 		const measure = () => {
-			const { width, height } = element.getBoundingClientRect();
-			if (!width || !height) return;
-			const ratio = sharpest(width, height, devicePixelRatio || 1);
+			const box = element.getBoundingClientRect();
+			if (!box.width || !box.height) return;
+			const has = devicePixelRatio || 1;
+			const ratio = sharpest(box.width, box.height, has);
+			// The screen's own pixels that it covers, a whole number of them. Of a size between two, the
+			// browser stretched the drawing by a part of a pixel, which blurred all of it.
+			const pixels = (from: number, to: number) =>
+				Math.round(((Math.round(to * has) - Math.round(from * has)) * ratio) / has);
+			const [across, down] = [pixels(box.left, box.right), pixels(box.top, box.bottom)];
+			const [width, height] = [across / ratio, down / ratio];
 			// The observer's first call, as the map opens: setting the same size would clear the drawing.
 			if (width === size.width && height === size.height && ratio === size.ratio) return;
-			element.width = Math.round(width * ratio);
-			element.height = Math.round(height * ratio);
+			element.width = across;
+			element.height = down;
 			const [from, at] = [size, base];
 			size = { width, height, ratio };
 			if (!from.width) asLeft();
@@ -532,11 +539,9 @@
 		display: block;
 		width: 100%;
 		height: 100%;
-		cursor: grab;
+		/* An arrow whatever it does: a hand that opened and closed at every click drew the eye off the map. */
+		cursor: default;
 		touch-action: none;
-	}
-	canvas:active {
-		cursor: grabbing;
 	}
 	canvas:focus-visible {
 		outline: 3px solid var(--focus);
