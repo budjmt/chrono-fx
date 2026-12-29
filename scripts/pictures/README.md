@@ -1083,14 +1083,29 @@ Eleven gained an icon; Darfur's cloth has a picture in its gallery only.
   - Pegu's ganza (X-XGZ): pieces of tin and lead from Tenasserim, plate IV of Phayre's book of 1882. He quotes San Germano: "In Tavai and
     Merghi pieces of tin with the impression of a cock are used for money", and refers this to the piece with a bird, no. 3 (p. 38). He also
     thinks that some were weights or offerings. Ganza was an alloy of copper and lead. The gallery has a Burmese bronze weight of 1500–1600, which its record calls
-    "not an official Burmese weight".
+    "not an official Burmese weight". It also has two tin coins of Tenasserim (below).
   - Darfur's cloth (X-XDF): a Sudanese jibba of 1885, a draper's shop in Darfur in 2005, and William Browne before the sultan, from a book by Jules Verne.
-  - Aksum's brass (X-XBR): ingots of orichalcum from Gela, about 550–500 BCE.
+  - Aksum's brass (X-XBR): ingots of orichalcum from Gela, about 550–500 BCE. The gallery also has the page of the _Periplus_ that describes the brass (below).
 - **Not used:** Commons's `Kauri chain.jpg` (a photograph of a plate in a printed book) and `Oricalco.jpg` (its page gives a wreck and a
   museum that don't match).
-- **Searched without a find, 2026-12-28:** the Met, the V&A, Europeana, Openverse and Commons's categories for ganza, Aksum's brass and Darfur's cloth;
+- **Searched without a find, 2026-12-28** (the British Museum's tin coins of Tenasserim were found later that day, below)**:** the Met, the V&A, Europeana, Openverse and Commons's categories for ganza, Aksum's brass and Darfur's cloth;
   the plates of El-Tounsy's Voyage au Darfour (1845), which show huts, a plan and instruments. The Met has a Mahdist jibba (1993.370, public domain),
   not used because the Met refused further requests that day. The Smithsonian now asks for a browser check. Commons's text search was too busy to finish.
+
+## The last currencies without a picture, 2026-12-28
+
+- **Livre of the Isles of France and Bourbon (X-MUL):** three notes and a 3 sols coin of the Musée Carnavalet, from Commons (CC0). The museum dates the coin to Louis XV (1715–1774);
+  the caption gives no date, as none can be read on it.
+- **Chinese Northeast yuan (X-CNE):** the 100 yuan of 1945, both sides (National Museum of History, Taipei, 33671, CC BY 3.0 TW), from the Taiwan Cultural Memory Bank. The app's copies are cropped to the note.
+- **Masud Beg's dirham (X-XMD):** two dirhams of the American Numismatic Society (1917.216.1326, dated 1272–91, and 1959.165.193, of 677 AH), images under the Public Domain Mark. Its records say
+  "temp. Tuqa Timur" and do not name Masud Beg.
+- **Ganza (X-XGZ):** two tin coins of Tenasserim (British Museum CH.319 and CH.320, CC BY-NC-SA 4.0, read on the "Use this image" page of CH.319). They are not ganza, and the captions say so.
+- **Aksum's brass (X-XBR):** the page of the _Periplus_ that describes it (Heidelberg, Cod. Pal. graec. 398, f. 41v, Public Domain Mark; dated by the library to the end of the 9th century).
+  Its first two lines read "ὠρόχαλκος, ᾧ χρῶνται πρὸς κόσμον καὶ εἰς συγκοπὴν ἀντὶ νομίσματος".
+- **Uganda's cowries (X-UGC):** figures 81 and 38 of John Roscoe's _The Baganda_ (1911), Buganda's own cowries.
+- **Kazakh sheep (X-XKS):** Prokudin-Gorskii's photograph of fat-tailed sheep in the Golodnaya Steppe, 1905–15 (Library of Congress, "No known restrictions on publication").
+- **Not used:** a photograph of yaks in Tibet (Library of Congress), as Tibet is outside the bodo's area here; Cleveland's Egyptian cattle relief and _Three Horses and Four Grooms_ (CC0) and Hokusai's
+  _Rats and rice bales_ (Freer F1904.132, CC0), as those units had pictures by then.
 
 ## Three captions checked on 2026-12-25
 

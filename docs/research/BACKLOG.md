@@ -5768,9 +5768,15 @@ own money, as has `X-INJ` since a second search that day; `X-ITC` has a stand-in
   - **Numista:** its API gives each photograph's licence. For the notes above, none has an open one. The north-eastern yuan's [100 yuan](https://en.numista.com/214349) is CC BY-SA.
 - **Free photographs found the same day and added** (commit `R-086: …`; details in [scripts/pictures/README.md](../../scripts/pictures/README.md)), for currencies catalogued since with no picture: `X-XNB`, `X-XSH`, `X-XKH`,
   `X-XCO`, `X-XYP`, `X-KPL`, `X-XMK`, `X-NVD`, `X-XYU` and `X-YEM`.
-  - Nothing free yet: `X-MUL`, `X-XMD`, and `X-CNE` outside Numista. Commons refused further searches that day, so it was searched only through Openverse.
+  - **Found later that day:** `X-MUL` (Musée Carnavalet, CC0), `X-XMD` (American Numismatic Society) and `X-CNE` (National Museum of History, Taipei, CC BY 3.0 TW): see
+    [the pictures README](../../scripts/pictures/README.md#the-last-currencies-without-a-picture-2026-12-28).
+  - **Only the Ruanda-Urundi franc (`X-XRU`) has no picture.** Searched on 2026-12-28: the American Numismatic Society, the Smithsonian, the British Museum (in a browser), Openverse, French Wikipedia, and Numista's API, whose
+    pictures are dealers' or carry no licence. The National Bank of Rwanda's site refuses scripts and the Bank of the Republic of Burundi's was not reachable. One candidate: Commons's 100 francs of 15 September 1960
+    (`RwandaBurundiP5-100Francs-600915-donatedth f.jpg`), a collector's site's scan of an image donated to it. Using it as fair use is an exception for the user to decide.
   - **The goods and livestock** (`X-UGC`, `X-SNG`, `X-XBD`, `X-XGZ`, `X-XDF`, `X-XBR`, `X-XKS`, `X-XSK`, cattle, horses, sheep and rice) have pictures since 2026-12-28, some of them stand-ins:
-    see [the pictures README](../../scripts/pictures/README.md#goods-and-livestock-2026-12-28). Still wanted: a ganza, Darfur's cloth and Aksum's brass themselves.
+    see [the pictures README](../../scripts/pictures/README.md#goods-and-livestock-2026-12-28). Still wanted: a ganza, Darfur's cloth and Aksum's brass themselves. Searched later that day without finding
+    them: the museums above, the V&A, Cleveland, Wellcome, the Library of Congress, _The Indian Antiquary_ for 1897, El-Tounsy's _Voyage au Darfour_ (1845), Masaki's article on guinée cloth (2021, CC BY; its figures are charts and
+    maps) and _Archaeology at Aksum, 1993–7_ (its text describes copper strips, but no pieces of brass money were found in it).
   - **A lead not followed:** the same letter says _Two Centuries of American Banking_ (Clain-Stefanelli, 1975), p. 14, pictures a Virginia receipt of 1743 for 561 pounds of
     tobacco. The scans on the Internet Archive couldn't be read (errors 500 and 403).
   - **Williamsburg's terms:** its [terms of use](https://www.colonialwilliamsburg.org/terms/) let a personal website show its pictures if the site has no advertisements, sponsors,

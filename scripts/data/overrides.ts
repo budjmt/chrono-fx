@@ -2162,6 +2162,105 @@ export const COMMONS_AUTHORS: Record<string, string> = {
 };
 
 export const OUTSIDE_FILES: Record<string, OutsideFile> = {
+	// R-086, 2026-12-28: money of the last currencies without a picture, and nearer pictures for four of the goods.
+	'Dirham of the Chagatai Khanate, 1278–79, front (ANS 1959.165.193)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1959/1959.165.193.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1959.165.193',
+		license: 'Public domain',
+		author: 'ANS 1959.165.193. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Dirham of the Chagatai Khanate, 1278–79, back (ANS 1959.165.193)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1959/1959.165.193.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1959.165.193',
+		license: 'Public domain',
+		author: 'ANS 1959.165.193. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Dirham of the Chagatai Khanate, 1272–91, front (ANS 1917.216.1326)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1917/1917.216.1326.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1917.216.1326',
+		license: 'Public domain',
+		author: 'ANS 1917.216.1326. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Dirham of the Chagatai Khanate, 1272–91, back (ANS 1917.216.1326)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1917/1917.216.1326.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1917.216.1326',
+		license: 'Public domain',
+		author: 'ANS 1917.216.1326. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	// The server signs its addresses, so the images are kept here, cropped to the note. The faint red seal is the Memory Bank's.
+	'Northeast China 100 yuan, 1945, front (National Museum of History, Taipei, 33671)': {
+		image: 'scripts/pictures/originals/northeast-china-100-yuan-1945-nmh-33671-front.jpg',
+		page: 'https://tcmb.culture.tw/zh-tw/detail?indexCode=MOCCOLLECTIONS&id=14000131962',
+		license: 'CC BY 3.0 TW',
+		licenseUrl: 'https://creativecommons.org/licenses/by/3.0/tw/',
+		author: 'National Museum of History, Taipei (國立歷史博物館); cropped',
+		via: 'the Taiwan Cultural Memory Bank'
+	},
+	'Northeast China 100 yuan, 1945, back (National Museum of History, Taipei, 33671)': {
+		image: 'scripts/pictures/originals/northeast-china-100-yuan-1945-nmh-33671-back.jpg',
+		page: 'https://tcmb.culture.tw/zh-tw/detail?indexCode=MOCCOLLECTIONS&id=14000131962',
+		license: 'CC BY 3.0 TW',
+		licenseUrl: 'https://creativecommons.org/licenses/by/3.0/tw/',
+		author: 'National Museum of History, Taipei (國立歷史博物館); cropped',
+		via: 'the Taiwan Cultural Memory Bank'
+	},
+	'Tin coin of Tenasserim (British Museum CH.319, front)': {
+		image: 'scripts/pictures/originals/tenasserim-tin-coin-british-museum-ch319-front.jpg',
+		page: 'https://www.britishmuseum.org/collection/object/C_CH-319',
+		license: 'CC BY-NC-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+		author: 'The Trustees of the British Museum',
+		via: 'the British Museum'
+	},
+	'Tin coin of Tenasserim (British Museum CH.319, back)': {
+		image: 'scripts/pictures/originals/tenasserim-tin-coin-british-museum-ch319-back.jpg',
+		page: 'https://www.britishmuseum.org/collection/object/C_CH-319',
+		license: 'CC BY-NC-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+		author: 'The Trustees of the British Museum',
+		via: 'the British Museum'
+	},
+	'Tin coin of Tenasserim (British Museum CH.320)': {
+		image: 'scripts/pictures/originals/tenasserim-tin-coin-british-museum-ch320.jpg',
+		page: 'https://www.britishmuseum.org/collection/object/C_CH-320',
+		license: 'CC BY-NC-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+		author: 'The Trustees of the British Museum',
+		via: 'the British Museum'
+	},
+	'Periplus of the Erythraean Sea, brass at Adulis (Cod. Pal. graec. 398, f. 41v)': {
+		image: 'scripts/pictures/originals/periplus-brass-cod-pal-graec-398-f41v.jpg',
+		page: 'https://digi.ub.uni-heidelberg.de/diglit/cpgraec398/0086',
+		license: 'Public Domain Mark 1.0',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'Heidelberg University Library, Cod. Pal. graec. 398, f. 41v; cropped',
+		via: 'Heidelberg University Library'
+	},
+	'Cowries, ivory discs and beads of Buganda (Roscoe 1911, fig. 81)': {
+		image: 'scripts/pictures/originals/cowries-buganda-roscoe-1911-fig-81.jpg',
+		page: 'https://archive.org/details/bagandaaccountof00roscuoft/page/n480/mode/1up',
+		license: 'Public domain',
+		author: 'John Roscoe, The Baganda, 1911',
+		via: 'the University of Toronto and the Internet Archive'
+	},
+	'Carrying cowries for the king’s tax, Buganda (Roscoe 1911, fig. 38)': {
+		image: 'scripts/pictures/originals/cowries-kings-tax-buganda-roscoe-1911-fig-38.jpg',
+		page: 'https://archive.org/details/bagandaaccountof00roscuoft/page/n270/mode/1up',
+		license: 'Public domain',
+		author: 'John Roscoe, The Baganda, 1911',
+		via: 'the University of Toronto and the Internet Archive'
+	},
+	'Fat-tailed sheep, Golodnaya Steppe, 1905–15 (Library of Congress, ppem.02152)': {
+		image: 'https://tile.loc.gov/storage-services/service/pnp/ppem/02100/02152v.jpg',
+		page: 'https://www.loc.gov/item/2018680309/',
+		license: 'Public domain',
+		author: 'Sergei Prokudin-Gorskii',
+		via: 'the Library of Congress, Prokudin-Gorskii Collection'
+	},
 	// Both are on Commons as "No restrictions". Taken by 1914; Robert French, the Lawrence firm's photographer, died in 1917.
 	'Fair day at Cahirciveen, County Kerry (National Library of Ireland, L_CAB_03872)': {
 		image: 'https://live.staticflickr.com/5128/5263125171_820c6f712b_b.jpg',
@@ -7647,8 +7746,103 @@ export const PICTURE_YEARS: Record<string, number> = {
  * like the rest.
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
+	// R-086, 2026-12-28: the last currencies without a picture, and four of the goods
+	'X-MUL': [
+		{
+			file: 'Billet de 100 livres tournois, Isles de France et de Bourbon, n° 3715, édit du 10 juin 1788, GB242.jpg',
+			shape: 'note',
+			alt: '100 livres note of the Isles of France and Bourbon, under the edict of 10 June 1788 (Musée Carnavalet, Paris)'
+		},
+		{
+			file: 'Bon pour 6 livres tournois, Isles de France et de Bourbon, édit du mois de (.) 1768, GB239.jpg',
+			shape: 'note',
+			alt: '6 livres note of the Isles of France and Bourbon, under the edict of July 1768, crossed out (Musée Carnavalet, Paris)'
+		},
+		{
+			file: 'Bon pour 100 livres tournois, Isles de France et de Bourbon, n° 1736, GB249.jpg',
+			shape: 'note',
+			alt: '100 livres note of the Isles of France and Bourbon, crossed out (Musée Carnavalet, Paris)'
+		},
+		{
+			file: 'Pièce de 3 sols, Ile de France et Bourbon de Louis XV, 1715-1774, NM1001 (2 of 2).jpg',
+			shape: 'coin',
+			alt: '3 sols coin inscribed “Isles de Fr. et de Bourbon” (Musée Carnavalet, Paris)'
+		},
+		{
+			file: 'Pièce de 3 sols, Ile de France et Bourbon de Louis XV, 1715-1774, NM1001 (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'The other side of the 3 sols, with the king’s name (Musée Carnavalet, Paris)'
+		}
+	],
+	'X-CNE': [
+		{
+			file: 'Northeast China 100 yuan, 1945, front (National Museum of History, Taipei, 33671)',
+			shape: 'note',
+			alt: '100 yuan note of the Central Bank of China for circulation in the nine north-eastern provinces, 1945: the gate at Shanhaiguan (National Museum of History, Taipei)'
+		},
+		{
+			file: 'Northeast China 100 yuan, 1945, back (National Museum of History, Taipei, 33671)',
+			shape: 'note',
+			alt: 'The back of the 100 yuan note of 1945 (National Museum of History, Taipei)'
+		}
+	],
+	'X-XMD': [
+		{
+			file: 'Dirham of the Chagatai Khanate, 1272–91, front (ANS 1917.216.1326)',
+			shape: 'coin',
+			alt: 'Silver dirham of the Chagatai Khanate from Samarkand, 1272–91 (American Numismatic Society)'
+		},
+		{
+			file: 'Dirham of the Chagatai Khanate, 1272–91, back (ANS 1917.216.1326)',
+			shape: 'coin',
+			alt: 'The other side of the dirham of 1272–91 (American Numismatic Society)'
+		},
+		{
+			file: 'Dirham of the Chagatai Khanate, 1278–79, front (ANS 1959.165.193)',
+			shape: 'coin',
+			alt: 'Silver dirham of the Chagatai Khanate from Farghana, 677 AH (1278–79), broken at the edge (American Numismatic Society)'
+		},
+		{
+			file: 'Dirham of the Chagatai Khanate, 1278–79, back (ANS 1959.165.193)',
+			shape: 'coin',
+			alt: 'The other side of the dirham of 677 AH (1278–79) (American Numismatic Society)'
+		}
+	],
+	'X-XBR': [
+		{
+			file: 'Periplus of the Erythraean Sea, brass at Adulis (Cod. Pal. graec. 398, f. 41v)',
+			shape: 'object',
+			icon: false,
+			alt: 'The Periplus of the Erythraean Sea, copied in Constantinople in the late 800s: the first two lines here say that brass was used at Adulis “for ornament and in cut pieces instead of coin” (Heidelberg University Library)'
+		}
+	],
+	'X-XKS': [
+		{
+			file: 'Fat-tailed sheep, Golodnaya Steppe, 1905–15 (Library of Congress, ppem.02152)',
+			shape: 'object',
+			alt: 'Fat-tailed sheep in the Golodnaya (Hungry) Steppe, photographed by Sergei Prokudin-Gorskii, 1905–15 (Library of Congress)'
+		}
+	],
 	// Goods and livestock: the trade in them (the user, 2026-12-28)
 	'X-XGZ': [
+		{
+			file: 'Tin coin of Tenasserim (British Museum CH.320)',
+			shape: 'coin',
+			round: false,
+			alt: 'Tin coin of Tavoy in Tenasserim, 1600s–1700s, with a bird (British Museum). It is not ganza itself'
+		},
+		{
+			file: 'Tin coin of Tenasserim (British Museum CH.319, front)',
+			shape: 'coin',
+			round: false,
+			alt: 'Another tin coin of Tenasserim, 1600s–1700s (British Museum). It is not ganza itself'
+		},
+		{
+			file: 'Tin coin of Tenasserim (British Museum CH.319, back)',
+			shape: 'coin',
+			round: false,
+			alt: 'The other side of the tin coin of Tenasserim (British Museum)'
+		},
 		{
 			file: 'Burmese bronze weight with a snake, 1500–1600 (ANS 1957.187.923)',
 			shape: 'object',
@@ -7728,6 +7922,16 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		}
 	],
 	'X-UGC': [
+		{
+			file: 'Cowries, ivory discs and beads of Buganda (Roscoe 1911, fig. 81)',
+			shape: 'object',
+			alt: 'Money of Buganda: a string of cowries, with the beads and ivory discs used before them, from Roscoe’s The Baganda, 1911'
+		},
+		{
+			file: 'Carrying cowries for the king’s tax, Buganda (Roscoe 1911, fig. 38)',
+			shape: 'object',
+			alt: 'Carrying loads of cowries for the king’s tax in Buganda, from Roscoe’s The Baganda, 1911'
+		},
 		{
 			file: 'Ensimbi at Igongo cultural center.jpg',
 			shape: 'object',
