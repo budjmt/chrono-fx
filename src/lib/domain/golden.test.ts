@@ -673,7 +673,7 @@ describe('golden: historical exchange rates', () => {
 		}
 	});
 
-	it('eight states’ paper pounds in the Revolutionary War, by their own scales (R-136)', () => {
+	it('twelve states’ paper pounds in the Revolutionary War, by their own scales (R-136)', () => {
 		const grams = (id: string, y: number) => amount(run(1, id, y, 'XAG', y, 'cti')) * 31.1034768;
 		const hard = (dollar: number) => (111.3581 * 4.5) / dollar;
 		for (const [id, year, dollar, paper, tier] of [
@@ -692,6 +692,19 @@ describe('golden: historical exchange rates', () => {
 			['X-SCC', 1778, 32.5, 43.445 / 12, 'C'], // the ordinance of 1783
 			['X-SCC', 1780, 32.5, 230.005 / 5, 'D'],
 			['X-GAC', 1779, 5, 412.134 / 12, 'C'], // the act of 1783, Georgia’s own bills
+			['X-MAC', 1777, 6, 20.03 / 12, 'C'], // the state's law (Felt, p. 196)
+			['X-MAC', 1780, 6, 685.92 / 12, 'C'],
+			['X-NHC', 1777, 6, 19.89 / 12, 'C'], // Belknap, p. 169
+			['X-NHC', 1780, 6, 642.92 / 12, 'C'],
+			['X-RIC', 1777, 6, 20.03 / 12, 'D'],
+			['X-RIC', 1785, 6, 1, 'C'],
+			// The paper of 1786 (Potter and Rider, p. 130), by months: 9, 12, 15, 18, 20, 22 for 6s.
+			['X-RIC', 1786, 6, 96 / 36, 'D'],
+			['X-RIC', 1789, 6, 525 / 42, 'D'],
+			['X-RIC', 1790, 6, 1, 'C'],
+			['X-CTC', 1780, 6, 459.99 / 12, 'D'], // Congress's table (Bronson, p. 135)
+			['X-MAC', 1776, 6, 1, 'C'],
+			['X-MAC', 1781, 6, 1, 'C'],
 			['X-NJC', 1776, 7.5, 1, 'D'],
 			['X-GAC', 1783, 5, 1, 'D'],
 			['X-SCC', 1783, 14 / 3, 1, 'D']
@@ -851,11 +864,7 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'X-MDC', 1680, 'XAG', 1680, 'cti')).toMatchObject({ tier: 'D' });
 	});
 
-	it('New Hampshire’s bills by the price of silver; Grenada and the Virgin Islands by the 8s 3d dollar', () => {
-		const g = (id: string, y: number) => amount(run(1, id, y, 'XAG', y, 'cti')) * 31.1034768;
-		near(g('X-NHC', 1734), (31.1034768 * 20) / 27, 1e-3);
-		near(g('X-NHC', 1739), (31.1034768 * 20) / 29.5, 1e-3);
-		expect(run(1, 'X-NHC', 1718, 'XAG', 1718, 'cti')).toMatchObject({ tier: 'C' });
+	it('Grenada and the Virgin Islands by the 8s 3d dollar', () => {
 		near(amount(run(1, 'GBP', 1765, 'X-GDC', 1765)), 8.25 / 4.5, 1e-4);
 		near(amount(run(1, 'GBP', 1820, 'X-VGC', 1820)), 132 / 64, 1e-4);
 		expect(run(1, 'GBP', 1820, 'X-VGC', 1820)).toMatchObject({ tier: 'D' });
@@ -4813,17 +4822,45 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(silver('X-ITG', 1746)).toMatchObject({ tier: 'C' });
 	});
 
-	it('values New England’s pounds by their exchange on London (R-024)', () => {
+	it('values New England’s pounds by the price of silver in their bills (R-024, R-136)', () => {
 		const OZ = 31.1034768;
 		const S = 111.3581;
 		const silver = (id: string, y: number) => run(1, id, y, 'XAG', y, 'cti');
 		near(amount(silver('X-MAC', 1690)) * OZ, (S * 3) / 4, 1e-3);
-		near(amount(silver('X-MAC', 1740)) * OZ, S / 5.5, 1e-3);
 		near(amount(silver('X-MAC', 1760)) * OZ, (S * 3) / 4, 1e-3);
-		expect(silver('X-MAC', 1725)).toMatchObject({ tier: 'E' });
-		near(amount(silver('X-RIC', 1762)) * OZ, ((S * 3) / 4) * (3 / 80), 1e-3);
-		expect(silver('X-RIC', 1762)).toMatchObject({ tier: 'D' });
-		near(amount(silver('X-NHC', 1763)) * OZ, S / 25, 1e-3);
+		// Shillings an ounce of coined silver, 925 fine.
+		for (const [id, year, shillings, tier] of [
+			['X-MAC', 1703, 7, 'C'], // Winslow's book (Davis, p. 368)
+			['X-MAC', 1725, 15.5, 'C'],
+			['X-MAC', 1734, 25.7, 'C'],
+			['X-MAC', 1740, 28.5, 'C'], // Felt, p. 135
+			['X-MAC', 1747, 55, 'C'], // Hutchinson (Davis, p. 370)
+			['X-MAC', 1748, 56, 'D'],
+			['X-MAC', 1749, 60, 'C'],
+			['X-CTC', 1725, 15.5, 'D'],
+			['X-CTC', 1754, 58 + 8 / 12, 'D'],
+			['X-RIC', 1710, 8, 'D'],
+			['X-NHC', 1718, 11, 'C'], // Belknap, p. 168
+			['X-NHC', 1727, 16, 'D'],
+			['X-NHC', 1734, 25.5, 'C'],
+			['X-NHC', 1746, 43, 'C'],
+			['X-NHC', 1750, 155.5 / 3, 'C']
+		] as const) {
+			near(amount(silver(id, year)), (0.925 * 20) / shillings, 1e-3);
+			expect(silver(id, year), `${id} ${year}`).toMatchObject({ tier });
+		}
+		// Shillings to the Spanish dollar.
+		for (const [id, year, shillings, tier] of [
+			['X-RIC', 1751, 56, 'C'], // the table of June 1763 (Potter and Rider, p. 100)
+			['X-RIC', 1762, 140, 'C'],
+			['X-NHC', 1751, 51.5, 'C'],
+			['X-NHC', 1756, 90, 'C'],
+			['X-NHC', 1763, 130, 'D'],
+			['X-NHC', 1765, 6, 'C']
+		] as const) {
+			near(amount(silver(id, year)) * OZ, (S * 4.5) / shillings, 1e-3);
+			expect(silver(id, year), `${id} ${year}`).toMatchObject({ tier });
+		}
 		near(amount(silver('X-DEC', 1750)) * OZ, amount(silver('X-PAC', 1750)) * OZ, 1e-6);
 		expect(silver('X-DEC', 1750)).toMatchObject({ tier: 'D' });
 	});

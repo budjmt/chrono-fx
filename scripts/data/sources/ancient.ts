@@ -114,6 +114,17 @@ import {
 } from './phillips.js';
 import { ASSIGNAT_SERIES, MANDAT_SERIES, PAPER_LIVRES, SEINE_CITES } from './seine.js';
 import { pinkSheetYearly, SOETBEER_CITE, TROY_OUNCE, type BullionRatio } from './bullion.js';
+import {
+	BELKNAP,
+	BRONSON,
+	CONNECTICUT_PAPER,
+	MASSACHUSETTS_PAPER,
+	NEW_HAMPSHIRE_PAPER,
+	RHODE_ISLAND_1786,
+	RHODE_ISLAND_PAPER,
+	RHODE_ISLAND_TABLE
+} from './new-england.js';
+import { BELKNAP_SCALE, wartimeAnchors } from './state-scales.js';
 import { LIRA_GRAMS, VENICE_LIRA } from './venice-prices.js';
 import { clioPoundFx } from './index.js';
 import { LAST, livreAnchors, WAILLY_CITES } from './wailly.js';
@@ -12058,14 +12069,11 @@ const CEYLON_RIXDOLLAR: AncientAnchor[] = [
 	)
 ];
 /**
- * New England's pounds (R-024, 2026-12-14), by their exchange on London in grams of sterling’s
- * silver (111.358 g to the pound from 1601 to 1816, Allen–Unger; derived: 111.358 × 100 ÷ the
- * rate). Bullock's New England rates for 1702–1750 (p. 39) and the lawful money that followed,
- * rated at 6 shillings to the Spanish dollar like Virginia's (Chalmers p. 9, quoting Robert Morris)
- * — 133⅓ to £100 sterling, as Bullock says of 1702. The other New England colonies are taken to
- * have followed Bullock's New England rates to 1740 (D); New Hampshire has only Bullock's dated
- * rates of 1760 and 1763 and Morris's rating, so its series joins points no more than 10 years
- * apart, leaving 1764–1774 blank.
+ * New England's pounds (R-024, 2026-12-14; R-136, 2026-12-28). In coin they are the lawful money rated at
+ * 6 shillings to the Spanish dollar (Chalmers p. 9, quoting Robert Morris): 133⅓ to £100 sterling, as
+ * Bullock says of 1702 (p. 39), so 111.358 × 100 ÷ 133⅓ g of silver (derived). In paper, 1703–1764, they
+ * follow the price of silver in their bills (new-england.ts), and in 1777–80 the states' scales of
+ * depreciation (state-scales.ts).
  */
 const STERLING_SILVER = 111.3581;
 const NE_RATE = (rate: number) => (STERLING_SILVER * 100) / rate;
@@ -12074,44 +12082,38 @@ const BULLOCK_NE = BULLOCK(39, [
 	'In New England sterling exchange was 133 in 1702, a rate corresponding exactly to the rating of the dollar at 6s.',
 	'it rose to 150, and had reached 550 by the year 1740.'
 ]);
-const BULLOCK_1749 = BULLOCK(
-	39,
-	'The climax was reached in Massachusetts and Connecticut in 1749 and 1750, when exchange was quoted at 1100'
-);
 const SIX_SHILLINGS = CHALMERS(
 	9,
 	'In Virginia and the four Eastern States this 6s. rating persisted until the coinage of the United States began'
 );
-const DOLLAR_STERLING = doc(
-	'enwiki-connecticut-pound',
-	'This rated the Spanish dollar at 6 Connecticut shillings (compared to 4 shillings 6 pence sterling).'
-);
-const NE_EARLY = (tier: 'C' | 'D', colony: string): Standard[] => [
-	{
-		years: [1713, 1713],
-		grams: NE_RATE(150),
-		tier,
-		how: `New England’s exchange on London at 150 (Bullock), 74.2 g of silver to the pound (derived)${tier === 'D' ? `, taken for ${colony}’s` : ''}.`,
-		cites: [BULLOCK_NE],
-		source: 'bullock-1900'
-	},
-	{
-		years: [1740, 1740],
-		grams: NE_RATE(550),
-		tier,
-		how: `New England’s exchange on London at 550 (Bullock), 20.2 g of silver to the pound (derived)${tier === 'D' ? `, taken for ${colony}’s` : ''}.`,
-		cites: [BULLOCK_NE],
-		source: 'bullock-1900'
-	}
-];
+/** Lawful money in coin. */
+const LAWFUL_HOW =
+	'Lawful money at 6 shillings to the Spanish dollar, 133⅓ to £100 sterling: 83.5 g of silver to the pound (derived).';
+/** Before the war's paper. */
 const lawful = (from: number, how: string, cites: Citation[], source: string): Standard => ({
-	years: [from, 1793],
+	years: [from, 1776],
 	grams: LAWFUL,
 	tier: 'C',
-	how: `Lawful money at 6 shillings to the Spanish dollar, 133⅓ to £100 sterling: 83.5 g of silver to the pound (derived). ${how}`,
+	how: `${LAWFUL_HOW} ${how}`,
 	cites: [...cites, SIX_SHILLINGS],
 	source
 });
+/** After a paper money. */
+const lawfulAgain = (
+	years: [number, number] = [1781, 1793],
+	cites: Citation[] = [],
+	how = 'The scales for the war’s paper run on into 1781, but coin is taken from that year (an inference).'
+): Standard => ({
+	years,
+	grams: LAWFUL,
+	tier: 'C',
+	how: `${LAWFUL_HOW} ${how} The jump from the year before is a change of money, from paper to coin, not a recovery.`,
+	cites: [...cites, SIX_SHILLINGS],
+	source: 'chalmers-1893'
+});
+/** A colony's standards with its state's paper of 1777–80 between them. */
+const newEngland = (id: string, standards: Standard[]): AncientAnchor[] =>
+	[...anchorsOf(standards), ...wartimeAnchors(id)].sort((a, b) => a.year - b.year);
 const MASSACHUSETTS_STANDARDS: Standard[] = [
 	{
 		years: [1652, 1671],
@@ -12131,131 +12133,58 @@ const MASSACHUSETTS_STANDARDS: Standard[] = [
 		cites: [CHALMERS(12, 'In 1672 the rating was 6s. in New England and New York'), BULLOCK_NE],
 		source: 'chalmers-1893'
 	},
-	...NE_EARLY('C', 'Massachusetts'),
-	{
-		years: [1749, 1749],
-		grams: NE_RATE(1100),
-		tier: 'C',
-		how: 'Old tenor at its worst, 1100 to £100 sterling: 10.1 g of silver to the pound (derived).',
-		cites: [BULLOCK_1749],
-		source: 'bullock-1900'
-	},
+	...MASSACHUSETTS_PAPER,
 	lawful(
 		1750,
 		'Massachusetts redeemed its paper in 1749 at 7½ shillings to one of silver (Bullock p. 41).',
 		[BULLOCK(41, 'shillings of paper for one shilling of specie.')],
 		'bullock-1900'
-	)
+	),
+	lawfulAgain()
 ];
 const CONNECTICUT_STANDARDS: Standard[] = [
-	{
-		years: [1709, 1712],
-		grams: LAWFUL,
-		tier: 'D',
-		how: 'Connecticut’s first bills of 1709, before New England’s exchange rose from the 133 of 1702 (the 6s dollar) to 150: 83.5 g of silver to the pound (derived), taken for these years.',
-		cites: [BULLOCK_NE],
-		source: 'bullock-1900'
-	},
-	...NE_EARLY('D', 'Connecticut'),
-	{
-		years: [1749, 1750],
-		grams: NE_RATE(1100),
-		tier: 'C',
-		how: 'Old tenor at its worst, 1100 to £100 sterling: 10.1 g of silver to the pound (derived).',
-		cites: [BULLOCK_1749],
-		source: 'bullock-1900'
-	},
+	...CONNECTICUT_PAPER,
 	lawful(
 		1755,
-		'Connecticut’s lawful money of 1755 replaced old tenor at 7.33 to 1 (Wikipedia).',
+		'Accounts began to be kept in it about 1755, and the colony ordered it for all of them from November 1756. The act of March 1755 took old tenor at 51s for 6s, or 8½ to 1.',
 		[
-			doc('enwiki-connecticut-pound', [
-				'A further issue of 1755, known as "Lawful Money", replaced the Old and New Tenor issues'
-			])
+			BRONSON(
+				74,
+				'In the beginning of 1755, or a little earlier, accounts began to be kept in “lawful money.”'
+			),
+			BRONSON(
+				73,
+				'old tenor at fifty-one shillings, for six shillings [a Spanish dollar] lawful money'
+			)
 		],
-		'wiki-colonial-pounds'
-	)
+		'bronson-1865'
+	),
+	lawfulAgain()
 ];
 const RHODE_ISLAND_STANDARDS: Standard[] = [
-	...NE_EARLY('D', 'Rhode Island'),
-	{
-		years: [1762, 1762],
-		grams: LAWFUL / (80 / 3),
-		tier: 'D',
-		how: 'Old tenor just before it was replaced, at 26⅔ old shillings to one of lawful money (Wikipedia): 3.13 g of silver to the pound (derived). Bullock (p. 39) says the old tenor bills “finally sank to 23 for 1”.',
-		cites: [doc('enwiki-rhode-island-pound', '26+2⁄3 old Tenor shillings')],
-		source: 'wiki-colonial-pounds'
-	},
+	...RHODE_ISLAND_PAPER,
 	lawful(
 		1763,
-		'Rhode Island’s lawful money replaced old and new tenor in 1763 (Wikipedia).',
-		[doc('enwiki-rhode-island-pound', 'Both Old and New Tenor notes were replaced in 1763 by')],
+		'Rhode Island’s lawful money replaced old and new tenor in 1763 (Wikipedia). The colony’s table for its courts still has the old bills that year, at £7 to the dollar.',
+		[
+			doc('enwiki-rhode-island-pound', 'Both Old and New Tenor notes were replaced in 1763 by'),
+			RHODE_ISLAND_TABLE
+		],
 		'wiki-colonial-pounds'
-	)
+	),
+	lawfulAgain([1781, 1785]),
+	...RHODE_ISLAND_1786,
+	lawfulAgain([1790, 1793], [], 'The paper of 1786 was no longer legal tender from September 1789.')
 ];
 const NEW_HAMPSHIRE_STANDARDS: Standard[] = [
-	// R-024 (2026-12-17): the price of an ounce of silver in New Hampshire's paper (Bullock, from
-	// Belknap; the figures read from the page images): 20 shillings of the pound buy 31.1035 × 20 ÷
-	// the price in grams (derived).
-	...(
-		[
-			[
-				1709,
-				8,
-				230,
-				'The bills of credit had depreciated so that the price of silver had risen from',
-				'D',
-				'when the first bills were issued (the start of the rise to 29s 6d by 1739)'
-			],
-			[1718, 11, 212, 'As a result, the price of an ounce of silver rose to', 'C', ''],
-			[1719, 12, 212, 'As a result, the price of an ounce of silver rose to', 'C', ''],
-			[1734, 27, 222, 'had discredited the paper, so that silver was now selling', 'C', ''],
-			[
-				1739,
-				29.5,
-				230,
-				'The bills of credit had depreciated so that the price of silver had risen from',
-				'C',
-				''
-			],
-			[1745, 35, 238, 'At the opening of 1745, the price of silver was', 'C', '']
-		] as const
-	).map(([year, shillings, page, quote, tier, when]): Standard => ({
-		years: [year, year],
-		grams: (31.1034768 * 20) / shillings,
-		tier,
-		how: `Silver at ${shillings === 29.5 ? '29s 6d' : `${shillings}s`} an ounce in New Hampshire’s bills${when ? `, ${when}` : ''}: ${((31.1034768 * 20) / shillings).toFixed(2)} g of silver to the pound (derived). The four New England colonies’ bills circulated together, “a single currency, subject to a uniform rate of depreciation”, until 1749 (Bullock p. 209).`,
-		cites: [BULLOCK(page, quote)],
-		source: 'bullock-1900'
-	})),
-	{
-		years: [1760, 1760],
-		grams: STERLING_SILVER * (4.5 / 120),
-		tier: 'C',
-		how: 'Old tenor at £6 to the Spanish dollar (Governor Wentworth, in Bullock), the dollar being 4s 6d sterling: 4.18 g of silver to the pound (derived).',
-		cites: [
-			BULLOCK(
-				254,
-				'Governor Wentworth stated that a silver dollar exchanged for six pounds of the old tenor money'
-			),
-			DOLLAR_STERLING
-		],
-		source: 'bullock-1900'
-	},
-	{
-		years: [1763, 1763],
-		grams: STERLING_SILVER / 25,
-		tier: 'C',
-		how: 'Old tenor at £25 to £1 sterling (Bullock, from the assembly’s grant of 1763): 4.45 g of silver to the pound (derived).',
-		cites: [BULLOCK(254, 'new tenor money, which was declared to be equivalent to')],
-		source: 'bullock-1900'
-	},
+	...NEW_HAMPSHIRE_PAPER,
 	lawful(
-		1775,
-		'New Hampshire is one of Morris’s “four Eastern States” rating the dollar at 6s in 1782.',
-		[],
-		'chalmers-1893'
-	)
+		1765,
+		'Belknap’s table has the dollar back at 6s from 1765 to 1776.',
+		[BELKNAP],
+		'belknap-1813'
+	),
+	lawfulAgain([1781, 1793], [BELKNAP_SCALE], 'Belknap has the dollar at 6s from 1781 to 1791.')
 ];
 
 /**
@@ -16733,10 +16662,10 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-IRT', hub: 'XAU', reach: REACH, anchors: anchorsOf(TUMAN_STANDARDS) },
 	{ id: 'X-EGA', hub: 'XAU', reach: REACH, anchors: anchorsOf(MAMLUK_STANDARDS) },
 	{ id: 'X-EGM', hub: 'XAU', reach: REACH, anchors: anchorsOf(MITHQAL_STANDARDS) },
-	{ id: 'X-MAC', hub: 'XAG', reach: 30, anchors: anchorsOf(MASSACHUSETTS_STANDARDS) },
-	{ id: 'X-CTC', hub: 'XAG', reach: 30, anchors: anchorsOf(CONNECTICUT_STANDARDS) },
-	{ id: 'X-RIC', hub: 'XAG', reach: 30, anchors: anchorsOf(RHODE_ISLAND_STANDARDS) },
-	{ id: 'X-NHC', hub: 'XAG', reach: 10, anchors: anchorsOf(NEW_HAMPSHIRE_STANDARDS) },
+	{ id: 'X-MAC', hub: 'XAG', reach: 30, anchors: newEngland('X-MAC', MASSACHUSETTS_STANDARDS) },
+	{ id: 'X-CTC', hub: 'XAG', reach: 30, anchors: newEngland('X-CTC', CONNECTICUT_STANDARDS) },
+	{ id: 'X-RIC', hub: 'XAG', reach: 30, anchors: newEngland('X-RIC', RHODE_ISLAND_STANDARDS) },
+	{ id: 'X-NHC', hub: 'XAG', reach: 30, anchors: newEngland('X-NHC', NEW_HAMPSHIRE_STANDARDS) },
 	{ id: 'X-TNC', hub: 'XAU', reach: REACH, anchors: anchorsOf(CARTHAGE_STANDARDS) },
 	{ id: 'X-MXC', hub: 'XAG', reach: REACH, anchors: anchorsOf(CACAO_STANDARDS) },
 	{ id: 'X-USW', hub: 'XAG', reach: REACH, anchors: anchorsOf(WAMPUM_STANDARDS) },

@@ -652,7 +652,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'bullock-1900': {
 		id: 'bullock-1900',
-		name: 'Bullock, Essays on the Monetary History of the United States (New England’s exchange on London, 1702–1763)',
+		name: 'Bullock, Essays on the Monetary History of the United States (New England’s exchange on London)',
 		url: 'https://archive.org/details/essaysonmonetary00bulluoft',
 		license: 'Public domain (1900)',
 		ref: {
@@ -661,7 +661,7 @@ export const SOURCES: Record<string, Source> = {
 			date: '1900',
 			title: 'Essays on the Monetary History of the United States',
 			publisher: 'Macmillan',
-			detail: 'pp. 39, 41 and 254',
+			detail: 'pp. 39, 41, 209 and 254',
 			url: 'https://archive.org/details/essaysonmonetary00bulluoft',
 			retrieved: '2026-12-14'
 		}
@@ -840,6 +840,75 @@ export const SOURCES: Record<string, Source> = {
 				'Documents Relating to the Revolutionary History of the State of New Jersey, 2nd ser., vol. 5',
 			detail: 'P. 251',
 			url: 'https://archive.org/details/ser2newjerseyrev05newjuoft',
+			retrieved: '2026-12-28'
+		}
+	},
+	'davis-1901': {
+		id: 'davis-1901',
+		name: 'Davis, Currency and Banking in the Province of the Massachusetts-Bay (1901)',
+		url: 'https://archive.org/details/currencybankingi01davi',
+		license: 'Public domain (published 1901)',
+		ref: {
+			type: 'book',
+			author: 'Davis, A. McF.',
+			date: '1901',
+			title: 'Currency and banking in the province of the Massachusetts-Bay, part I: Currency',
+			detail: 'Prices of silver, pp. 368–370',
+			publisher: 'Macmillan for the American Economic Association',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/currencybankingi01davi',
+			retrieved: '2026-12-28'
+		}
+	},
+	'belknap-1813': {
+		id: 'belknap-1813',
+		name: 'Belknap, The History of New-Hampshire (1813)',
+		url: 'https://archive.org/details/historyofnewhamp03belkuoft',
+		license: 'Public domain (published 1813)',
+		ref: {
+			type: 'book',
+			author: 'Belknap, J.',
+			date: '1813',
+			title: 'The history of New-Hampshire, vol. 3',
+			detail: 'Prices of silver and scale of depreciation, pp. 168–169',
+			publisher: 'Bradford and Read',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/historyofnewhamp03belkuoft',
+			retrieved: '2026-12-28'
+		}
+	},
+	'potter-rider-1880': {
+		id: 'potter-rider-1880',
+		name: 'Potter and Rider, Paper Money of Rhode Island (1880)',
+		url: 'https://archive.org/details/PaperMoneyOfRhodeIslandPotter1880',
+		license: 'Public domain (published 1880)',
+		ref: {
+			type: 'book',
+			author: 'Potter, E. R., & Rider, S. S.',
+			date: '1880',
+			title: 'Some account of the bills of credit or paper money of Rhode Island',
+			detail: 'Old tenor bills, p. 100; scales of depreciation, pp. 114–115 and 130',
+			publisher: 'Sidney S. Rider',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/PaperMoneyOfRhodeIslandPotter1880',
+			retrieved: '2026-12-28'
+		}
+	},
+	'bronson-1865': {
+		id: 'bronson-1865',
+		name: 'Bronson, A Historical Account of Connecticut Currency (1865)',
+		url: 'https://archive.org/details/historicalaccoun00bron',
+		license: 'Public domain (published 1865)',
+		ref: {
+			type: 'book',
+			author: 'Bronson, H.',
+			date: '1865',
+			title:
+				'A historical account of Connecticut currency, continental money, and the finances of the Revolution',
+			detail: 'Pp. 73–74, 128 and 135',
+			publisher: 'New Haven Colony Historical Society',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/historicalaccoun00bron',
 			retrieved: '2026-12-28'
 		}
 	},
@@ -6589,7 +6658,7 @@ export const SOURCES: Record<string, Source> = {
 			author: 'Felt, J. B.',
 			date: '1839',
 			title: 'An historical account of Massachusetts currency',
-			detail: 'Massachusetts scale of depreciation for the new emission, p. 196',
+			detail: 'Prices of silver, p. 135; Massachusetts’s scales of depreciation, p. 196',
 			publisher: 'Perkins & Marvin',
 			container: 'Internet Archive',
 			url: 'https://archive.org/details/historicalaccoun00feltuoft'

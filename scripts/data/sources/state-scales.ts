@@ -1,5 +1,5 @@
 /**
- * Eight American states' pounds in the Revolutionary War, 1775–1783 (R-136, 2026-12-28), where
+ * Twelve American states' pounds in the Revolutionary War, 1775–1783 (R-136, 2026-12-28), where
  * McCusker's exchange on London has no rate, or, in Virginia, one in coin. The states paid their way in paper, their own and the
  * Continental Congress's, and it collapsed. Each state then set by law what the paper had been worth
  * in coin, month by month.
@@ -15,6 +15,10 @@
  * - New Jersey and Maryland in 1781: the state's own new bills, by a letter in the New Jersey Gazette and by
  *   Maryland's law for the taxes of 1782. They were worth far more than Continental money, which stood at
  *   280 for one in Maryland in May 1781.
+ * - New England, 1777–80, in place of the coin shown before: Massachusetts's law of 1780 (Felt, p. 196),
+ *   Belknap's scale for New Hampshire (p. 169), Rhode Island's law of November 1780 (Potter and Rider,
+ *   pp. 114–115), and Connecticut's law of October 1780, which took Congress's table (Bronson, pp. 128
+ *   and 135). From 1781 the four are in coin again (ancient.ts).
  *
  * Phillips reprints South Carolina's table with errors (832 for May 1779, where the law has 950). The
  * law starts in April 1777, but McCusker's rate is kept for that year.
@@ -117,11 +121,158 @@ interface Scale {
 	};
 }
 
+const MASSACHUSETTS_ACT = read(
+	'Felt, J. B. (1839). An Historical Account of Massachusetts Currency. Boston: Perkins & Marvin, p. 196',
+	'https://archive.org/details/historicalaccoun00feltuoft',
+	'Agreeably to a Law of the State for the settling of Contracts, both public and private, made on and since the first Day of January, 1777'
+);
+export const BELKNAP_SCALE = read(
+	'Belknap, J. (1813). The History of New-Hampshire, vol. 3. Boston: Bradford and Read, p. 169',
+	'https://archive.org/details/historyofnewhamp03belkuoft',
+	'Scale of depreciation of one hundred dollars'
+);
+const RHODE_ISLAND_ACT = read(
+	'Potter, E. R., and Rider, S. S. (1880). Some Account of the Bills of Credit or Paper Money of Rhode Island. Providence: S. S. Rider, pp. 114–115',
+	'https://archive.org/details/PaperMoneyOfRhodeIslandPotter1880',
+	'100 Spanish milled dollars = 4,000 paper dollars'
+);
+const CONNECTICUT_ACT = read(
+	'Bronson, H. (1865). A Historical Account of Connecticut Currency, in Papers of the New Haven Colony Historical Society, vol. 1, pp. 128 and 135',
+	'https://archive.org/details/historicalaccoun00bron',
+	'for the common currency of the United States or of this State, shall be rated in Spanish milled dollars'
+);
+
 const perCent = (xs: number[]) => xs.map((x) => x / 100);
 /** Pennsylvania's and Delaware's scales for 1779 differ only in December. */
 const PENNSYLVANIA_1779 = [8, 10, 10.5, 17, 24, 20, 19, 20, 24, 30, 38.5];
 
+/**
+ * Massachusetts's scale to 1779, in paper for 100 in coin on the first of the month, but for the months in
+ * which Felt and Belknap differ. Each keeps his own figure, though Felt's 1125 for May 1779 and Belknap's 2393
+ * for that December look like misprints of the other's.
+ */
+const EASTERN = (
+	november1778: number,
+	may1779: number,
+	december1779: number
+): Record<Year, number[]> => ({
+	1777: perCent([105, 107, 109, 112, 115, 120, 125, 150, 175, 275, 300, 310]),
+	1778: perCent([325, 350, 375, 400, 400, 400, 425, 450, 475, 500, november1778, 634]),
+	1779: perCent([742, 868, 1000, 1104, may1779, 1342, 1477, 1630, 1800, 2030, 2308, december1779])
+});
+/** From April 1780 the law goes by the day: the value at mid-month is taken. */
+const EASTERN_1780 = [29.34, 33.22, 37.36, 40, 49, 68, 69, 70, 71, 72, 73, 74];
+/**
+ * Congress's table: 100 paper dollars in coin, as dollars, ninetieths and eighths of a ninetieth. Bronson's
+ * "6 12 9" for August 1779 can't be right, as there are only eight eighths: 0 is taken.
+ */
+const congress = (rows: [number, number, number][]) =>
+	rows.map(([dollars, ninetieths, eighths]) => 100 / (dollars + (ninetieths + eighths / 8) / 90));
+const EASTERN_STATES = 'Virgina and the four Eastern States';
+
 export const STATE_SCALES: Record<string, Scale> = {
+	'X-MAC': {
+		colony: 'Massachusetts',
+		rating: 6,
+		ratingText: '6s',
+		months: { ...EASTERN(543, 1125, 2593), 1780: EASTERN_1780 },
+		cite: MASSACHUSETTS_ACT,
+		law: 'the state’s scale of depreciation',
+		morris: EASTERN_STATES,
+		inferred: true
+	},
+	'X-NHC': {
+		colony: 'New Hampshire',
+		rating: 6,
+		ratingText: '6s',
+		months: {
+			1777: perCent([100, 104, 106, 110, 114, 120, 125, 150, 175, 275, 300, 310]),
+			1778: EASTERN(545, 1215, 2393)[1778]!,
+			1779: EASTERN(545, 1215, 2393)[1779]!,
+			1780: perCent([2934, 3322, 3736, 4000, 4800, 5700, 6000, 6300, 6500, 6700, 7000, 7300])
+		},
+		cite: BELKNAP_SCALE,
+		law: 'the scale of depreciation Belknap prints for the state',
+		morris: EASTERN_STATES,
+		inferred: true
+	},
+	'X-RIC': {
+		colony: 'Rhode Island',
+		rating: 6,
+		ratingText: '6s',
+		months: { ...EASTERN(543, 1125, 2593), 1780: EASTERN_1780 },
+		cite: RHODE_ISLAND_ACT,
+		law: 'Massachusetts’s scale of depreciation',
+		morris: EASTERN_STATES,
+		inferred: true,
+		tiers: { 1777: 'D', 1778: 'D', 1779: 'D', 1780: 'D' },
+		notes: Object.fromEntries(
+			[1777, 1778, 1779, 1780].map((y) => [
+				y,
+				'Rhode Island’s own law of November 1780 is known here only for some months, and nearly matches it in each.'
+			])
+		)
+	},
+	'X-CTC': {
+		colony: 'Connecticut',
+		rating: 6,
+		ratingText: '6s',
+		months: {
+			1777: [
+				...Array.from({ length: 8 }, () => 1),
+				...congress([
+					[100, 0, 0],
+					[91, 12, 6],
+					[82, 73, 0],
+					[75, 42, 6]
+				])
+			],
+			1778: congress([
+				[68, 52, 0],
+				[62, 27, 7],
+				[57, 12, 6],
+				[49, 64, 2],
+				[43, 40, 0],
+				[37, 71, 5],
+				[33, 2, 5],
+				[28, 66, 1],
+				[25, 0, 0],
+				[21, 43, 0],
+				[18, 32, 1],
+				[15, 69, 3]
+			]),
+			1779: congress([
+				[13, 43, 2],
+				[11, 47, 0],
+				[10, 0, 0],
+				[9, 5, 0],
+				[8, 20, 5],
+				[7, 40, 6],
+				[6, 69, 4],
+				[6, 12, 0],
+				[5, 50, 0],
+				[4, 83, 2],
+				[4, 31, 4],
+				[3, 77, 0]
+			]),
+			1780: congress([
+				[3, 36, 3],
+				[3, 0, 5],
+				[2, 60, 7],
+				...Array.from({ length: 9 }, (): [number, number, number] => [2, 45, 0])
+			])
+		},
+		cite: CONNECTICUT_ACT,
+		law: 'the state’s scale of depreciation, which was Congress’s',
+		morris: EASTERN_STATES,
+		tiers: { 1777: 'D', 1778: 'D', 1779: 'D', 1780: 'D' },
+		notes: {
+			1777: 'The table starts in September 1777; the months before it are taken at par. The paper was probably worth less: “The depreciation was usually much greater than is stated” (Bronson).',
+			1778: 'The paper was probably worth less: “The depreciation was usually much greater than is stated” (Bronson).',
+			1779: 'The paper was probably worth less: “The depreciation was usually much greater than is stated” (Bronson).',
+			1780: 'The table stops at 40 for one from March; Massachusetts’s goes on to 74 by the end of the year.'
+		}
+	},
 	'X-NJC': {
 		colony: 'New Jersey',
 		rating: 7.5,
@@ -321,6 +472,10 @@ export const STATE_SCALES: Record<string, Scale> = {
 };
 
 const SCALE_SOURCES: Record<string, string> = {
+	'X-MAC': 'felt-1839',
+	'X-NHC': 'belknap-1813',
+	'X-RIC': 'potter-rider-1880',
+	'X-CTC': 'bronson-1865',
 	'X-NJC': 'nj-acts-1784',
 	'X-VAC': 'hening-10-1822',
 	'X-NCC': 'nc-records-24',

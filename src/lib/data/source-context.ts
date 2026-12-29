@@ -560,9 +560,11 @@ export const CONTEXT: Record<
 	},
 	'felt-1839': {
 		group: 'fx',
-		tier: 'D',
+		tier: 'C',
+		tierNote:
+			'D for the new emission, and for Connecticut and Rhode Island, whose money Felt’s prices are taken for.',
 		context:
-			'The new emission of 1780, the bills the states issued under Congress’s guarantee in place of the old Continental bills: at par as issued in 1780, and in 1781 Massachusetts’s legal scale of their value in specie, which Felt says was kinder than the market.'
+			'Massachusetts’s paper money. The price of silver in old tenor bills in 1740–42 and 1749, and the state’s legal scale of what its war paper was worth in coin, 1777–80. Also the new emission of 1780, the bills the states issued under Congress’s guarantee in place of the old Continental bills: at par as issued in 1780, and in 1781 by a legal scale that Felt says was kinder than the market.'
 	},
 	'seine-1797': {
 		group: 'fx',
@@ -640,7 +642,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'New England’s exchange on London: 133 in 1702, 150 in 1713, 550 in 1740 and 1100 in 1749–50 per £100 sterling, as the old-tenor paper fell; Massachusetts’s redemption of 1749; and New Hampshire’s old tenor in 1760 and 1763.'
+			'New England’s exchange on London at 133 to £100 sterling in 1702, and Massachusetts’s redemption of its old bills in 1749.'
 	},
 	'love-1913': {
 		group: 'fx',
@@ -812,7 +814,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'The pine-tree shilling, 22.5% lighter than sterling; Connecticut’s lawful money of 1755 and Rhode Island’s of 1763, which replaced old tenor.'
+			'The pine-tree shilling, 22.5% lighter than sterling, and Rhode Island’s lawful money of 1763, which replaced old tenor.'
 	},
 	'allen-unger': {
 		group: 'fx',
@@ -4244,6 +4246,36 @@ export const CONTEXT: Record<
 		tier: 'D',
 		context:
 			'A letter to New Jersey’s newspaper in May 1781, on what the state’s new paper money passed for in coin.'
+	},
+	'davis-1901': {
+		group: 'fx',
+		tier: 'C',
+		tierNote:
+			'D for Connecticut and Rhode Island, whose money Boston’s prices are taken for, and for two years of New Hampshire’s.',
+		context:
+			'What an ounce of silver cost in Massachusetts’s paper money, 1703–39 and 1744–47: from a book kept by the sheriff of Suffolk county, and from Thomas Hutchinson’s own notes, made in 1770. The price rose from 7 shillings to 50 or 60.'
+	},
+	'belknap-1813': {
+		group: 'fx',
+		tier: 'C',
+		tierNote: 'D for 1761–63, given together, and where Massachusetts borrows a price.',
+		context:
+			'New Hampshire’s paper money, by the price of silver each year to 1750 and of the Spanish dollar to 1764, and a scale of what the war’s paper was worth in coin, 1777–80.'
+	},
+	'potter-rider-1880': {
+		group: 'fx',
+		tier: 'C',
+		tierNote:
+			'D for 1777–80, where the months the book leaves out are Massachusetts’s, and for 1786–89, in straight lines between eight dates.',
+		context:
+			'Rhode Island’s old tenor bills to the Spanish dollar, 1751–62, by the table the colony made for its courts in 1763, and the state’s scales for the war’s paper and for its last paper money, of 1786.'
+	},
+	'bronson-1865': {
+		group: 'fx',
+		tier: 'C',
+		tierNote: 'D for the old bills in 1753–54, and for the war’s paper.',
+		context:
+			'Connecticut’s change to lawful money in 1755, its old tenor bills at the value of its act of that year, and the scale it took from Congress for the war’s paper, 1777–80, which Bronson says flattered it.'
 	},
 	'behrens-1923': {
 		group: 'fx',

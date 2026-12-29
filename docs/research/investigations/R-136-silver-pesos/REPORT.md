@@ -997,3 +997,76 @@ All D, and every note says that no rate for the year was found.
 ### Checks
 
 **Checked by the financial-history auditor** before integration, and its points checked again here on the pages. It confirmed the quotations, the arithmetic and 19 of the first 48 readings for 1903. It found the five extra readings, the French review behind 1901's average, Phillips's 7 for one, and the April decree. The first draft had North Carolina at 194 for 1716–20, from the law's rate of 1715.
+
+## 30. New England's paper pounds, 1703–64 and 1777–80 (2026-12-28)
+
+The pounds of Massachusetts (`X-MAC`), Connecticut (`X-CTC`), Rhode Island (`X-RIC`) and New Hampshire (`X-NHC`) rested on three or four rates for the whole of the paper money's fall, joined by estimates. They now have a value for each year. The war years are in paper, like the other states', and so are Rhode Island's last paper years, 1786–89.
+
+### 1703–64, by the price of silver
+
+The sources give what an ounce of silver cost in the bills. The ounce is taken as coined silver "of sterling alloy", as the bill of 1737 puts it (Felt, p. 93), so 28.77 g fine. London exchange agrees: 550 in 1741 beside silver at 28s (Davis, p. 369). A pound held 28.77 × 20 ÷ the price in shillings (derived). Where a year has several prices, the plain mean is taken (derived). All the readings: [new-england-silver-1703-64.csv](data/new-england-silver-1703-64.csv).
+
+| Pound | Years | Tier | Source |
+| --- | --- | --- | --- |
+| Massachusetts | 1703–38 | C | the book of Edward Winslow, sheriff of Suffolk county, in [Davis](https://archive.org/details/currencybankingi01davi) (1901), p. 368 |
+| | 1739, 1744–47 | C | Thomas Hutchinson's notes, in Davis, p. 370 |
+| | 1740–42, 1749 | C | [Felt](https://archive.org/details/historicalaccoun00feltuoft) (1839), p. 135 |
+| | 1743, 1748 | D | New Hampshire's prices |
+| New Hampshire | 1710–50 | C | [Belknap](https://archive.org/details/historyofnewhamp03belkuoft) (1813), vol. 3, p. 168, by the ounce |
+| | 1751–64 | C, D for 1761–63 | the same, by the Spanish dollar |
+| | 1709, 1727 | D | Massachusetts's price |
+| Rhode Island | 1710–50 | D | Massachusetts's prices |
+| | 1751–62 | C | the colony's own table of June 1763 for its courts, in [Potter and Rider](https://archive.org/details/PaperMoneyOfRhodeIslandPotter1880) (1880), p. 100, by the Spanish dollar |
+| Connecticut | 1709–52 | D | Massachusetts's prices |
+| | 1753–54 | D | 58s 8d an ounce, the act of March 1755, in [Bronson](https://archive.org/details/historicalaccoun00bron) (1865), p. 73 |
+
+**Choices made**
+
+- **Felt is set aside for 1747–48.** He has 37s to 40s for 1746–48. Hutchinson has 50s, 55s and 60s in 1747, and Belknap 55s to 60s. For 1748 only Belknap is against him.
+- **1743 is New Hampshire's 31s, D.** Felt has 28s for 1741–44, but Hutchinson has 30s in 1744. Hutchinson's figures are later notes, in his almanac for 1770.
+- **Connecticut and Rhode Island follow Massachusetts, D.** Bullock (p. 209) calls the four colonies' bills to 1749 "a single currency, subject to a uniform rate of depreciation".
+- **Governor Ward's prices are in the notes, not the values.** His letter of January 1740 (Potter and Rider, p. 55) gives Rhode Island 8s in 1710, 12s in 1715, 16s in 1721, 18s in 1728, 22s in 1731, 25s in 1733 and 27s in 1738 and 1740. In 1715 that is a third above Winslow. They are round and looking back, and Winslow's book was kept year by year.
+- **Connecticut's 58s 8d is probably too strong for 1753–54.** In 1755 accounts took eleven of old tenor for one of lawful money (Bronson, p. 74). Bronson makes that 88s an ounce, but by reckoning lawful silver at 8s, not its 6s 8d.
+- **New Hampshire in 1763 follows Belknap** (120s to 140s a dollar for 1761–63), the price paid, over the £25 to £1 sterling of an assembly grant (Bullock, p. 254).
+- **Rhode Island in 1762 is 140s a dollar**, or 23⅓ old pounds to one lawful. This replaces Wikipedia's 26⅔ and agrees with Bullock's "finally sank to 23 for 1" (p. 39).
+- **Connecticut's old tenor went at 8½ to 1 lawful**, 51s for 6s in the act of March 1755 (Bronson, p. 73). This replaces Wikipedia's 7.33.
+
+**A correction:** New Hampshire's rows had taken the ounce as pure silver. They were 8% too high.
+
+### 1777–80, by the scales of depreciation
+
+These years were shown in coin, at 6s to the dollar. The other states' pounds are in paper, and the user chose paper for Virginia's (§26), so New England's now follow the same rule. In 1781 they return to coin.
+
+| Pound | 1777 | 1778 | 1779 | 1780 | Tier | Source |
+| --- | --- | --- | --- | --- | --- | --- |
+| Massachusetts | 1.67 | 4.40 | 15.0 | 57.2 | C | the state's law, in Felt, p. 196 |
+| New Hampshire | 1.66 | 4.40 | 14.9 | 53.6 | C | Belknap, p. 169 |
+| Rhode Island | 1.67 | 4.40 | 15.0 | 57.2 | D | Massachusetts's months; the state's own law, in Potter and Rider, pp. 114–115, nearly matches in those it gives |
+| Connecticut | 1.05 | 3.23 | 15.1 | 38.3 | D | the state's law of October 1780, which took Congress's table: Bronson, pp. 128 and 135 |
+
+- The figures are paper pounds for one in coin, the mean of the months (derived). The months are in [state-scales-1777-82.csv](data/state-scales-1777-82.csv).
+- **Connecticut's is too kind to the paper.** Bronson (p. 128): "The depreciation was usually much greater than is stated."
+- Felt and Belknap differ in three months: November 1778 (543 and 545), May 1779 (1,125 and 1,215) and December 1779 (2,593 and 2,393). The 1,125 and the 2,393 look like misprints. Each state keeps its own source's figure.
+- **The first of the month.** Rhode Island's law gives values for the first day of each month, moving evenly to the next. Averaging those, as is done here and in §26, understates the fall. Taken at mid-month, 1777–79 would be about 1.76, 4.57 and 15.9 for one, not 1.67, 4.40 and 15.0.
+- **1781 in coin** is an inference for Massachusetts, Connecticut and Rhode Island, whose scales run on into that year. Belknap (p. 169) has New Hampshire's dollar at 6s from 1781.
+
+### Rhode Island's paper of 1786
+
+The state's last paper money was legal tender until September 1789. It fell from 9s to 90s for 6s in coin, by the Assembly's scale (Potter and Rider, p. 130). The pound was shown at its full value in coin.
+
+| Year | Paper for one in coin | Silver | Tier |
+| --- | --- | --- | --- |
+| 1786 | 2.67 | 31.32 g | D |
+| 1787 | 5.56 | 15.03 g | D |
+| 1788 | 7.51 | 11.13 g | D |
+| 1789 | 12.50 | 6.68 g | D |
+
+Straight lines are drawn between the scale's eight dates, and the months averaged (derived). 1786 is July to December, and 1789 January to July. From 1790 the pound is in coin again. New York's and North Carolina's paper of these years stays in their notes, as no such scale was found for it.
+
+### Not used
+
+- **The new bills of 1780–81** ("new emission") have their own currency in the app.
+
+### Checks
+
+The financial-history auditor read every page used here on the images and compared all the figures. It found one misread (Felt's 543), the two wrong Connecticut figures now corrected above, Ward's letter and the scale of 1786. It did not see Bullock, Chalmers or the Wikipedia copies.

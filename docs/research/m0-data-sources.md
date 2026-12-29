@@ -5075,3 +5075,11 @@ The rates are in `sources/gap-years-r174.ts`, with a verbatim quotation for each
 - **`X-IRQ` before 1893, 1895–96, and `X-OTL` 1845–72:** scattered years. Issawi's _Economic History of Iran_ isn't open. Pamuk (2000, p. 211) has the kaime at 200–220 to the gold lira in the Crimean War and 400 in 1861, but the app's rates for the years around are for coin, so it wasn't used.
 - **`THB` 1942–47:** outside the task. A lead: Shenoy in the IMF's _Staff Papers_ (1950), unread.
 - **Refused automated reading, and left alone:** the Johns Hopkins paper on Siam, Qatar Digital Library, core.ac.uk, Hong Kong's newspaper texts (histsyn), De Gruyter and Global Financial Data.
+
+## New England's paper pounds (2026-12-28, R-136)
+
+Five books on archive.org, all in the public domain, give the paper money of Massachusetts, Connecticut, Rhode Island and New Hampshire
+year by year: Davis (1901), Felt (1839), Belknap (1813), Potter and Rider (1880) and Bronson (1865). They print the
+price in shillings of an ounce of coined silver, or of a Spanish dollar, for 1703–64, and scales of depreciation for 1777–80. The figures were read on
+the page images, as the scanned text garbles the tables. Choices between them, and the readings:
+[R-136, §30](investigations/R-136-silver-pesos/REPORT.md#30-new-englands-paper-pounds-170364-and-177780-2026-12-28).
