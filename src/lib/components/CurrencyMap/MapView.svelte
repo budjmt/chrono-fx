@@ -209,7 +209,7 @@
 			(e: MouseEvent | TouchEvent) =>
 				!('touches' in e && magnified) &&
 				!(e.type === 'dblclick' && e.isTrusted && e.timeStamp - tapped < 700) &&
-				(!e.ctrlKey || e.type === 'wheel') &&
+				(!e.ctrlKey || (e.type === 'wheel' && !stepped(e as WheelEvent))) &&
 				!('button' in e && e.button)
 		)
 		.on('zoom', (e: { transform: ZoomTransform }) => {
@@ -230,8 +230,63 @@
 		});
 	const target = () => select(canvas!);
 
+	/** Whether the Ctrl key itself is down: a touchpad's pinch says that it is, too. */
+	let ctrl = false;
+	/** Ctrl and the wheel, not a pinch, which has many small steps, and follows the fingers. */
+	const stepped = (e: WheelEvent) =>
+		e.ctrlKey && (ctrl || e.deltaMode !== 0 || Math.abs(e.deltaY) >= 40);
+	/**
+	 * What is left of a zoom by Ctrl and the wheel, as a logarithm, and where. D3 takes ten times the
+	 * wheel's own step for it, meant for a pinch: four times closer at one notch, and all at once.
+	 */
+	let gliding: { left: number; at: [number, number]; last: number; frame: number } | undefined;
+	/** The most of it at one event: a third closer. */
+	const NOTCH = 0.3;
+	/** How soon it is there: in so many milliseconds, about two thirds of the way. */
+	const GLIDE = 70;
+	function glide(e: WheelEvent) {
+		if (!stepped(e)) return;
+		// Or the browser magnifies the page.
+		e.preventDefault();
+		const pixels = e.deltaY * [1, 33, 100][e.deltaMode]!;
+		const by = clamp(-pixels * (NOTCH / 100), -NOTCH, NOTCH);
+		const at: [number, number] = [e.offsetX, e.offsetY];
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			target().call(behaviour.scaleBy, Math.exp(by), at);
+			return;
+		}
+		const now = performance.now();
+		gliding ??= { left: 0, at, last: now, frame: requestAnimationFrame(glided) };
+		// Not beyond the closest or the farthest: turned back from there, it would wait.
+		const k = Math.log(transform.k);
+		gliding.left = clamp(gliding.left + by, -k, Math.log(MOST) - k);
+		gliding.at = at;
+	}
+	function glided() {
+		const g = gliding;
+		if (!g) return;
+		const now = performance.now();
+		// After a long frame no more than after a short one, or it would be there at once.
+		const rest = g.left * Math.exp(-Math.min(34, now - g.last) / GLIDE);
+		const done = Math.abs(rest) < 0.002;
+		const step = done ? g.left : g.left - rest;
+		g.last = now;
+		g.left = rest;
+		if (done) gliding = undefined;
+		else g.frame = requestAnimationFrame(glided);
+		target().call(behaviour.scaleBy, Math.exp(step), g.at);
+	}
+	/** Anything else that moves the map takes over. */
+	function halt() {
+		if (gliding) cancelAnimationFrame(gliding.frame);
+		gliding = undefined;
+	}
+
 	/** To another view at once, with nothing between. */
-	const jump = () => tilesNow()?.jump();
+	const jump = () => {
+		halt();
+		tilesNow()?.jump();
+	};
 	const zoomBy = (k: number) => {
 		jump();
 		target().call(behaviour.scaleBy, k);
@@ -246,8 +301,10 @@
 		placing = false;
 	}
 	export const reset = () => turnTo(HOME, 1);
-	const pan = (x: number, y: number) =>
+	const pan = (x: number, y: number) => {
+		halt();
 		target().call(behaviour.translateBy, x / transform.k, y / transform.k);
+	};
 
 	/** After a change of size, the place that was in the middle is again, at the same scale. */
 	function keepMiddle(from: typeof size, was: typeof base) {
@@ -329,6 +386,7 @@
 	const TWICE = { within: 400, near: 40, tremble: 24 };
 	let once: { x: number; y: number; at: number } | undefined;
 	function pressed(e: PointerEvent) {
+		halt();
 		// A second finger makes it a pinch.
 		if (!e.isPrimary) once = undefined;
 		press =
@@ -451,6 +509,7 @@
 		calm();
 		still.addEventListener('change', calm);
 		target().call(behaviour);
+		element.addEventListener('wheel', glide, { passive: false });
 		const observer = new ResizeObserver(measure);
 		observer.observe(element);
 		measure();
@@ -466,6 +525,8 @@
 			page?.removeEventListener('resize', magnify);
 			dark.removeEventListener('change', changed);
 			still.removeEventListener('change', calm);
+			element.removeEventListener('wheel', glide);
+			halt();
 			cancelAnimationFrame(asked);
 			cancelAnimationFrame(frame);
 			kept?.flat.clear();
@@ -512,6 +573,11 @@
 	});
 </script>
 
+<svelte:window
+	onkeydown={(e) => e.key === 'Control' && (ctrl = true)}
+	onkeyup={(e) => e.key === 'Control' && (ctrl = false)}
+	onblur={() => (ctrl = false)}
+/>
 <!-- A drawing to move around in; the lists beside it say the same in words. -->
 <!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role -->
 <canvas

@@ -85,6 +85,38 @@ test('on a wide monitor the map has most of the width, sharp, and the pointer st
 	await page.mouse.up();
 });
 
+test('Ctrl and the wheel zoom by a small step that glides', async ({ page }) => {
+	const { map } = await openMap(page);
+	/** How close the map is after one notch, in every frame until it rests. D3 keeps it on the element. */
+	const steps = await map.evaluate(
+		(c) =>
+			new Promise<number[]>((done) => {
+				const now = () => (c as unknown as { __zoom: { k: number } }).__zoom.k;
+				const { left, top, width, height } = c.getBoundingClientRect();
+				const [clientX, clientY] = [left + width / 2, top + height / 2];
+				const notch = { deltaY: -100, ctrlKey: true, clientX, clientY, cancelable: true };
+				c.dispatchEvent(new WheelEvent('wheel', notch));
+				const seen = [now()];
+				let same = 0;
+				const look = () => {
+					if (now() === seen.at(-1)) same++;
+					else {
+						same = 0;
+						seen.push(now());
+					}
+					if (same > 10) done(seen);
+					else requestAnimationFrame(look);
+				};
+				requestAnimationFrame(look);
+			})
+	);
+	// Not all at once, and never back.
+	expect(steps[0]).toBe(1);
+	expect(steps.at(-1)).toBeCloseTo(1.35, 2);
+	expect(steps.length).toBeGreaterThan(4);
+	expect(steps).toEqual(steps.toSorted((a, b) => a - b));
+});
+
 test('the map shows a currency where and when it was used', async ({ page }) => {
 	const { dialog, map } = await openMap(page);
 	await expect(dialog.getByRole('heading', { name: /^\d+ currencies in 20\d\d$/ })).toBeVisible();
