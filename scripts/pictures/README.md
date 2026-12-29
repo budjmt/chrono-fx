@@ -834,6 +834,7 @@ was read, since a collection's own site may refuse automated requests.
 | Azorean real | 20 réis and 10 réis of Maria I, 1795, both sides (ANS 1983.156.8, 1977.135.648) | Public domain | The records' XML and pages (MANTIS): Public Domain Mark for the images. |
 | Milch cow, cattle, sheep | Fair days at Cahirciveen and Glenties, about 1900 (National Library of Ireland, L_CAB_03872 and L_ROY_09763) | No known copyright restrictions | The photographs' pages on Flickr. |
 | Horse | Rosa Bonheur, The Horse Fair, 1852–55 (Met 87.25) | CC0 | The Met's API: public domain. |
+| Ganza of Pegu | Plate IV of Phayre, Coins of Arakan, of Pegu, and of Burma, 1882 (Internet Archive, `internationalnu01marsgoog`) | Public domain | Printed in 1882. The Archive marks it "not in copyright". |
 | Ganza of Pegu | Burmese bronze weight, 1500–1600 (ANS 1957.187.923) | Public domain | The record's XML (MANTIS): Public Domain Mark for the images. |
 | Moroccan mithqal | Silver mithqals of Rabat, AH 1191 (the photograph at ANS 1917.216.2713), and Marrakesh, AH 1190 (ANS 1917.215.2632), both sides | Public domain | The records' XML (MANTIS): Public Domain Mark for the images. |
 | Chinese silver tael (Qing) | Silver ingot of Nanhai county, 1798 (National Museum of History, Taipei, 83-02755) | CC BY 3.0 TW | Each image's line on the Taiwan Cultural Memory Bank's page: "CC BY 3.0 TW +". |
@@ -1059,13 +1060,21 @@ Eleven gained an icon; Darfur's cloth has a picture in its gallery only.
   picture was found.
 - **Bodo (X-XBD):** horses and sheep in today's Mongolia. **Kazakh sheep (X-XKS):** fat-tailed sheep at a market in Uzbekistan.
 - **Uganda's cowries (X-UGC):** shells shown as money at the Igongo Cultural Centre. It is in Ankole, not Buganda, whose rates the app uses.
-- **Stand-ins, and their captions say so:** Aksum's brass (X-XBR) has ingots of orichalcum from Gela, about 550–500 BCE; Pegu's ganza
-  (X-XGZ) a Burmese bronze weight of 1500–1600, which its record calls "not an official Burmese weight"; Darfur's cloth (X-XDF) William Browne before the
-  sultan, from a book by Jules Verne. Guinée cloth (X-SNG) has the gum trade at Bakel, not the cloth.
+- **Guinée cloth (X-SNG):** the cloth itself, as worn. The abbé Boilat says of plates 11 to 16 of his Esquisses sénégalaises (1853) that all but the
+  prince of plate 11 are in blue: "les Maures ne connaissent point d'autres vêtements que la guinée bleue de l'Inde qu'ils achètent à nos escales
+  pour de la gomme" (Explication des planches, p. 24). Plates 12 and 16 are used, with the gum trade at Bakel.
+- **Stand-ins, and their captions say so:**
+  - Pegu's ganza (X-XGZ): pieces of tin and lead from Tenasserim, plate IV of Phayre's book of 1882. He quotes San Germano: "In Tavai and
+    Merghi pieces of tin with the impression of a cock are used for money", and refers this to the piece with a bird, no. 3 (p. 38). He also
+    thinks that some were weights or offerings. Ganza was an alloy of copper and lead. The gallery has a Burmese bronze weight of 1500–1600, which its record calls
+    "not an official Burmese weight".
+  - Darfur's cloth (X-XDF): a Sudanese jibba of 1885, a draper's shop in Darfur in 2005, and William Browne before the sultan, from a book by Jules Verne.
+  - Aksum's brass (X-XBR): ingots of orichalcum from Gela, about 550–500 BCE.
 - **Not used:** Commons's `Kauri chain.jpg` (a photograph of a plate in a printed book) and `Oricalco.jpg` (its page gives a wreck and a
   museum that don't match).
-- **Not searched to the end:** Commons limited requests, and its search often failed. The searches for ganza and Burmese weights gave
-  nothing; those for a tin coin of Tenasserim, cloth from Sudan and Pondicherry's guinée were not finished.
+- **Searched without a find, 2026-12-28:** the Met, the V&A, Europeana, Openverse and Commons's categories for ganza, Aksum's brass and Darfur's cloth;
+  the plates of El-Tounsy's Voyage au Darfour (1845), which show huts, a plan and instruments. The Met has a Mahdist jibba (1993.370, public domain),
+  not used because the Met refused further requests that day. The Smithsonian now asks for a browser check. Commons's text search was too busy to finish.
 
 ## Three captions checked on 2026-12-25
 

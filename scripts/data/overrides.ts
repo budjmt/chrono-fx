@@ -2194,6 +2194,16 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'ANS 1957.187.923. American Numismatic Society',
 		via: 'MANTIS, the ANS collection database'
 	},
+	// From the Internet Archive's PDF: its page images leave out the plate's photographs.
+	'Tin and lead pieces of Tenasserim, plate IV of Phayre’s Coins of Arakan, of Pegu, and of Burma, 1882':
+		{
+			image: 'scripts/pictures/originals/tenasserim-tin-and-lead-pieces-phayre-1882-plate-iv.jpg',
+			page: 'https://archive.org/details/internationalnu01marsgoog',
+			license: 'Public domain',
+			author:
+				'Arthur P. Phayre, The International Numismata Orientalia III, part 1 (Trübner, 1882)',
+			via: 'the Internet Archive'
+		},
 	// The digital assets' logos (R-148), from their projects' own software, under its licence. 2026-12-28.
 	'Litecoin logo (Litecoin Core)': {
 		image:
@@ -7357,18 +7367,18 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		alt: 'Ingots of orichalcum, an ancient brass, about 550–500 BCE (Museo archeologico, Gela); no picture of the brass used at Aksum was found'
 	},
 	'X-XGZ': {
-		file: 'Burmese bronze weight with a snake, 1500–1600 (ANS 1957.187.923)',
+		file: 'Tin and lead pieces of Tenasserim, plate IV of Phayre’s Coins of Arakan, of Pegu, and of Burma, 1882',
 		shape: 'object',
-		crop: { x: 0.2, y: 0.08, width: 0.62, height: 0.84 },
+		crop: { x: 0.335, y: 0.447, width: 0.308, height: 0.232 },
 		trim: false,
-		alt: 'A Burmese bronze weight of 106 g with a snake, 1500–1600 (American Numismatic Society); ganza was paid by weight, and no free picture of it was found'
+		alt: 'Cast pieces of tin and lead from Tenasserim, drawn for Arthur Phayre’s book of 1882; some may have passed as money. Ganza was copper and lead, and no picture of it was found'
 	},
 	'X-SNG': {
-		file: 'GommeBakel.jpg',
+		file: 'Boilat-12-Princesse mauresse, Trarzas.jpg',
 		shape: 'object',
-		crop: { x: 0.08, y: 0.3, width: 0.6, height: 0.62 },
+		crop: { x: 0.2, y: 0.47, width: 0.66, height: 0.4 },
 		trim: false,
-		alt: 'Moors trading gum at Bakel on the Senegal, where guinée cloth was the main good given for it, from Frey’s Côte occidentale d’Afrique, 1890'
+		alt: 'A Moorish princess of the Trarza dressed in blue guinée cloth, which the Moors bought with gum on the Senegal, drawn by the abbé David Boilat, 1853'
 	},
 	'X-UGC': {
 		file: 'Ensiimbi, cowrie shells at Igongo cultural center.jpg',
@@ -7615,6 +7625,25 @@ export const PICTURE_YEARS: Record<string, number> = {
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	// Goods and livestock: the trade in them (the user, 2026-12-28)
+	'X-XGZ': [
+		{
+			file: 'Burmese bronze weight with a snake, 1500–1600 (ANS 1957.187.923)',
+			shape: 'object',
+			alt: 'A Burmese bronze weight of 106 g with a snake, 1500–1600 (American Numismatic Society); ganza was paid by weight'
+		}
+	],
+	'X-SNG': [
+		{
+			file: 'Boilat-16-Mauresse, Dowiche.jpg',
+			shape: 'object',
+			alt: 'A Moorish woman of the Dowiches in blue guinée cloth, by the French fort of Sénoudébou, drawn by the abbé David Boilat, 1853'
+		},
+		{
+			file: 'GommeBakel.jpg',
+			shape: 'object',
+			alt: 'Moors trading gum at Bakel on the Senegal, where guinée cloth was the main good given for it, from Frey’s Côte occidentale d’Afrique, 1890'
+		}
+	],
 	'X-XCT': [
 		{
 			file: 'Otto Piltz - Die Preisverhandlung.jpg',
@@ -7696,10 +7725,22 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-XDF': [
 		{
+			file: 'Jibbah Essex Regiment Museum.JPG',
+			shape: 'object',
+			crop: { x: 0.12, y: 0.08, width: 0.76, height: 0.56 },
+			trim: false,
+			alt: 'A Sudanese jibba, a patched tunic, of 1885 (Essex Regiment Museum); no picture of Darfur’s own cloth was found'
+		},
+		{
+			file: "COSV - Darfur 2005 - Draper's shop.jpg",
+			shape: 'object',
+			alt: 'A draper’s shop in Darfur, 2005'
+		},
+		{
 			file: 'William Browne Darfur audience.jpg',
 			shape: 'object',
 			icon: false,
-			alt: 'William Browne before the sultan of Darfur in the 1790s, an illustration of 1880; no picture of the cloth was found'
+			alt: 'William Browne before the sultan of Darfur in the 1790s, an illustration of 1880'
 		}
 	],
 	'X-XBL': [
