@@ -1028,8 +1028,8 @@
 								is known of theirs.
 							</p>
 							<p>
-								Coasts are today’s in every year. In early years some were different, above all at
-								the head of the Persian Gulf.
+								Coasts are today’s in every year. In early years some were different, above all in
+								southern Iraq.
 							</p>
 						</div>
 						<!-- eslint-enable svelte/no-navigation-without-resolve -->
