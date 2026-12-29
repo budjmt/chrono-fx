@@ -211,7 +211,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-167](#r-167) | Did Italian Somaliland's 5 and 10 lire of 1925 circulate?                        | P3  | done       | Claude Code |                                              |
 | [R-171](#r-171) | Currencies on collectors' sites that the catalogue lacks                         | P3  | done       | Claude Code |                                              |
 | [R-172](#r-172) | Indonesia's rupiah in 1963–64: the rate that applied                             | P3  | done       | Claude Code |                                              |
-| [R-173](#r-173) | Governments’ holdings of the eight digital assets, by date                       | P3  | open       |             |                                              |
+| [R-173](#r-173) | Governments’ holdings of the eight digital assets, by date                       | P3  | claimed    | Claude Code |                                              |
 
 Next free ID: **R-174**.
 
@@ -7898,6 +7898,8 @@ P3 · Suited to: Codex or Claude Code · Origin: R-171 (2026-12-25)
 ### R-173 · Governments’ holdings of the eight digital assets, by date
 
 P3 · Suited to: Deep Research then Codex · Origin: user request of 2026-12-28 · [Brief](investigations/R-173-government-digital-assets/TASK.md)
+
+**Claimed 2026-12-28 by Claude Code**, for the first part: the PlusToken judgment and the United States.
 
 - **Question:** how much BTC, ETH, DOGE, LTC, XRP, SOL, USDC and USDT has each government held, and on what dates, by official records? Is there enough to show on a map over time?
 - **Why governments:** no public source places holders in general. Addresses carry no country, and the country figures found are surveys or models of crypto as a whole (the brief lists what was looked at).
