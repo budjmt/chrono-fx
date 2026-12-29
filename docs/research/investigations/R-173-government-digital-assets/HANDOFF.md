@@ -28,6 +28,8 @@ None yet. The [spec](../../../spec.md) limits digital assets to prices, so showi
 
 ## Decisions needed
 
+Decided by the user on 2026-12-28: keep as research.
+
 1. **Show a dated list, or stop here?** Recommended: stop here, and keep the findings as research. A list would have 30 or so entries, most of them court cases, and does not help anyone convert money.
    The alternative is a short list on the pages for BTC, ETH and USDT, which would need a change to the spec.
 
@@ -40,3 +42,7 @@ None yet. The [spec](../../../spec.md) limits digital assets to prices, so showi
 ## Follow-up tasks
 
 None proposed unless a list is wanted.
+
+## Review
+
+2026-12-28: closed with no change to the app. The user chose to keep the findings as research. The figures have not been audited independently.

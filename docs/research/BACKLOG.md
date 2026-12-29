@@ -211,7 +211,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-167](#r-167) | Did Italian Somaliland's 5 and 10 lire of 1925 circulate?                        | P3  | done       | Claude Code |                                              |
 | [R-171](#r-171) | Currencies on collectors' sites that the catalogue lacks                         | P3  | done       | Claude Code |                                              |
 | [R-172](#r-172) | Indonesia's rupiah in 1963–64: the rate that applied                             | P3  | done       | Claude Code |                                              |
-| [R-173](#r-173) | Governments’ holdings of the eight digital assets, by date                       | P3  | blocked    | Claude Code |                                              |
+| [R-173](#r-173) | Governments’ holdings of the eight digital assets, by date                       | P3  | done       | Claude Code |                                              |
 
 Next free ID: **R-174**.
 
@@ -7912,7 +7912,8 @@ All three add amounts for Bitcoin only. Still a dated list and not a map.
 **Last part reported 2026-12-28 by Claude Code:** those seven governments, and the IMF's report on El Salvador ([handoff](investigations/R-173-government-digital-assets/HANDOFF.md)).
 Taiwan has an official inventory by asset, and Finland a dated sale. The other five give no official amount. El Salvador's published wallets include about 1,400 BTC that the IMF doesn't count as the state's.
 
-**Blocked on the user's decision:** show a dated list for BTC, ETH and USDT, or leave this as research. No map is recommended.
+**Done 2026-12-28** (`49085263`). The user decided to keep this as research: no map and no list in the app. Digital assets stay limited to prices.
+Showing any of it later needs a new decision, a check of reuse terms and an independent audit of the figures.
 
 - **Question:** how much BTC, ETH, DOGE, LTC, XRP, SOL, USDC and USDT has each government held, and on what dates, by official records? Is there enough to show on a map over time?
 - **Why governments:** no public source places holders in general. Addresses carry no country, and the country figures found are surveys or models of crypto as a whole (the brief lists what was looked at).
