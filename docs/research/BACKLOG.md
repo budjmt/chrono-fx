@@ -7906,3 +7906,19 @@ P3 · Suited to: Deep Research then Codex · Origin: user request of 2026-12-28 
 - **First part:** the PlusToken judgment (China, 2020), which is reported to list six of the eight assets, and the United States.
 - **Gate:** research only. Spec §2 and D8 limit digital assets to prices, so showing holdings needs the user's decision after the handoff.
 - **Acceptance:** S1, S2, S4 and S5; a tier for each figure (S3); a table of dated holdings and events by government and asset; “no record found” kept apart from zero; and a recommendation for each asset: map, list or leave out.
+
+<a id="r-174"></a>
+
+### R-174 · Exchange rates for the years that lack one
+
+P2 · Suited to: Claude Code · Origin: the audit of thin pages (2026-12-28)
+
+**Claimed 2026-12-28 by Claude Code.**
+
+- **Question:** which of these years can be given a rate? Each currency's missing years, from `history.json` against `catalog.json`:
+  - `THB` 1903–07 (and 1942–47); `SAR` 1929–32, 1934–42 and 1944–51; `MNT` 1929–42; `HTG` 1903; `NPR` 1935–36 and 1940;
+  - `X-IRQ` 1827–33, 1835–41, 1843, 1849–50, 1855, 1865, 1886–89, 1891, 1893, 1895–96, 1913 and 1915–20;
+  - `X-OTL` 1845–48, 1851–52, 1854, 1856–61, 1865–67, 1872 and 1915–20; `X-BCF` 1915–18; `X-RSN` 1868–72; `X-HNP` 1863–69;
+  - `X-REF` 1853, 1856–73, 1876–77 and 1938–43; `X-INO` 1854–1903 and 1951–59; `X-INL` 1945–49; `X-LRL` 1863–74, 1880–92, 1894–1902, 1904 and 1907.
+  - `X-RUV` has both its years, at tier E: a dated market series would improve them.
+- **Acceptance:** S1–S4; each gap is filled with a cited, tiered rate, or stays open with what was searched.
