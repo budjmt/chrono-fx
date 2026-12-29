@@ -141,6 +141,7 @@ import { OLDER_CITES, OLDER_MONEY, OLDER_SERIES } from './older-money.js';
 import { TRANSNISTRIAN_CURRENCIES } from './transnistria.js';
 import { SOMALILAND_CURRENCY } from './somaliland.js';
 import { DANISH_COURANT_NOTES, SWEDISH_RIKSGALDS } from './gap-years-r024.js';
+import { AMERICAN_WAGES, AMERICAN_WAGE_CITES, BORAH_CACAO } from './american-goods.js';
 import { TRADE_UNITS, TRADE_UNIT_CITES, TRADE_UNIT_SERIES } from './trade-units.js';
 import { cachedSheets } from './xlsx.js';
 
@@ -3909,6 +3910,8 @@ export interface AncientAnchor {
 	region?: string;
 	/** Read only against its own hub (SeriesAnchor.ownHub). */
 	ownHub?: true;
+	/** The currencies it serves instead (SeriesAnchor.ownFor). */
+	ownFor?: string[];
 }
 
 export interface AncientSeries {
@@ -3931,7 +3934,9 @@ export interface AncientSeries {
 		| 'X-YUA'
 		| 'X-XSD'
 		| 'X-SUB'
-		| 'X-ICP';
+		| 'X-ICP'
+		| 'X-MXC'
+		| 'X-BBC';
 	reach: number;
 	anchors: AncientAnchor[];
 }
@@ -5509,6 +5514,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				eshnunnaWage(),
 				hammurabiWage(),
 				egyptNewKingdomWage(),
+				...AMERICAN_WAGES,
 				assurWage(),
 				...jursaWages(),
 				conventionWage(),
@@ -11178,8 +11184,47 @@ const cacaoAtVeracruz = (
 		source: 'ruiz-abreu-1994'
 	};
 };
+/**
+ * Cacao by the carga of 24,000 beans in the first years of Spanish rule (R-136, 2026-12-29): Borah and
+ * Cook's table of prices, in pesos of common gold of 8 reales. Wholesale prices, so more beans to the
+ * real than a buyer of a few got: retail was about 1.5 times wholesale in the 1550s, the top of the range.
+ */
+const cacaoWholesale = (
+	year: number,
+	pesos: number,
+	how: string,
+	page: number,
+	quote: string,
+	/** The lowest price, where several are averaged. */
+	least = pesos
+): Standard => ({
+	years: [year, year],
+	grams: (REAL_SILVER * pesos * 8) / 24_000,
+	low: (REAL_SILVER * least * 8) / 24_000,
+	high: (REAL_SILVER * pesos * 8 * 1.5) / 24_000,
+	tier: 'D',
+	how: `${how} At 24,000 beans to the carga and 8 reales to the peso, about ${(24_000 / (pesos * 8)).toFixed(0)} beans to the real (derived). It is a wholesale price, not a count of beans in change. In the 1550s shops got 30 pesos where tribute was commuted at 20, so the range goes 1.5 times higher. From 1544 the values are counts of beans, about 190 to the real, which is why they jump.`,
+	cites: [BORAH_CACAO(page, quote)],
+	source: 'borah-cook-1958'
+});
 const CACAO_STANDARDS: Standard[] = [
-	cacaoRange([1540, 1554], 200, 180, 'the middle sixteenth century'),
+	cacaoWholesale(
+		1528,
+		6,
+		'Cacao in Mexico City was 6 pesos a carga in 1528.',
+		77,
+		'1528 México wholesale 6/0/0'
+	),
+	cacaoWholesale(
+		1536,
+		6.6,
+		'Ten lots of the Crown’s cacao were auctioned in 1536 at 5⅝ to 8⅜ pesos a carga, 6.6 on average.',
+		36,
+		'give a mean of 6.6 pesos a carga',
+		5.625
+	),
+	cacaoWholesale(1540, 6, 'Cacao in Mexico City was 6 pesos a carga in 1540.', 77, '1540 México'),
+	cacaoRange([1544, 1554], 200, 180, 'the middle sixteenth century'),
 	{
 		years: [1555, 1559],
 		grams: REAL_SILVER / 140,
@@ -17555,6 +17600,7 @@ export const ANCIENT_CITES = [
 	...ATHENS_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT c. 404 BCE (Athens)', cite })),
 	...ATHENS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 440 BCE (Athens)', cite })),
 	...ROME_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 27 BCE (Rome)', cite })),
+	...AMERICAN_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1486–1815 (Mexico)', cite })),
 	...EGYPT_NK_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1550–1070 BCE (Egypt)', cite })),
 	...ASSUR_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 620 BCE (Assur)', cite })),
 	...BARLEY_NORM_CITES.map((cite) => ({ label: 'ANCIENT X-XBL 2600–583 BCE (Ur III norm)', cite })),

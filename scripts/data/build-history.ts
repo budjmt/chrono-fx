@@ -600,6 +600,15 @@ const periods = new Map<string, Period[]>();
 		'X-COB', // Colombia's paper peso, beside the coin
 		'X-PEI', // and the inca of 1880–82
 		'X-CRM', // Costa Rica's cacao, beside silver
+		'X-MXQ',
+		'X-MXH',
+		'X-BOC',
+		'X-PYH',
+		'X-CLT',
+		'X-COT',
+		'X-BBS',
+		'X-AGS',
+		'X-USB',
 		'X-PTI',
 		'X-INO',
 		'X-INB', // Kutch and Travancore, beside India's rupee (R-024)

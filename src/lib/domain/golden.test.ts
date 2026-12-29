@@ -4834,6 +4834,51 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(silver(1803)).toMatchObject({ tier: 'C' });
 	});
 
+	it('values the goods that were money in the Americas (R-136)', () => {
+		const value = (id: string, hub: string, y: number) => amount(run(1, id, y, hub, y, 'cti'));
+		// Beans to the real, from pesos a load of 24,000 (Borah and Cook 1958)
+		const beans = (y: number) => 25.561 / 8 / (value('X-MXC', 'XAG', y) * 31.1034768);
+		near(beans(1528), 500, 1e-4);
+		near(beans(1536), 24_000 / (6.6 * 8), 1e-4);
+		near(beans(1540), 500, 1e-4);
+		near(value('X-MXQ', 'X-MXC', 1500), 100, 1e-5); // the Florentine Codex's best small cloak
+		near(value('X-MXQ', 'X-MXC', 1554), 240, 1e-5);
+		near(value('X-MXH', 'X-XSD', 1548), 5 / 4 / 8, 1e-5); // four axes for 5 reales
+		near(value('X-BOC', 'X-XSD', 1589), 10.86, 1e-5);
+		near(value('X-BOC', 'X-XSD', 1636), 4.77, 1e-5);
+		near(value('X-PYH', 'X-XSD', 1618), 6 / 8, 1e-5);
+		near(value('X-PYH', 'X-XSD', 1789), 2 / 8, 1e-5);
+		near(value('X-CLT', 'X-XSD', 1783), 1.25 / 8, 1e-5);
+		near(value('X-CLT', 'X-CLS', 1842), 1 / 32, 1e-5);
+		// Gold pesos of 4.6 g and 22 carats, by the dozen
+		near(value('X-COT', 'XAU', 1587) * 31.1034768, ((11.828 / 12) * 4.6 * 22) / 24, 1e-5);
+		near(value('X-BBS', 'X-BBC', 1668), 200 / 240, 1e-5); // twopence a pound
+		near(value('X-AGS', 'X-XSD', 1690), 12.5 / 6, 1e-5);
+		near(value('X-USB', 'USD', 1877), 1 / 80, 1e-5);
+	});
+
+	it('counts days of work in the wages of Mexico, 1486–1815 (R-136)', () => {
+		const days = (n: number, id: string, y: number) => amount(run(n, id, y, 'X-XWG', y, 'cti'));
+		near(days(100, 'X-MXC', 1500), 5, 1e-5); // 20 beans a day
+		near(days(1, 'X-MXQ', 1500), 5, 1e-5);
+		near(days(1, 'X-XSD', 1580), (8 * 34) / 25.5, 1e-5);
+		near(days(1, 'X-XSD', 1610), (8 * 34) / 51, 1e-5);
+		near(days(3, 'X-XSD', 1790), 8, 1e-5); // 3 reales a day
+		near(days(1, 'X-MXQ', 1554), 240 / 40, 1e-5);
+		near(days(1, 'X-BOC', 1589), (10.86 * 8) / 3.5, 1e-5); // Potosí's own pay
+		// Goods priced in silver come to the same days as the silver.
+		for (const [id, y] of [
+			['X-MXH', 1548],
+			['X-PYH', 1789],
+			['X-CLT', 1790],
+			['X-CRM', 1750]
+		] as const)
+			near(days(1, id, y), amount(run(1, id, y, 'X-XSD', y, 'cti')) * days(1, 'X-XSD', y), 1e-5);
+		// Before any price in silver, work is the one way to today's money.
+		expect(run(1, 'X-MXQ', 1500, 'USD', 2020, 'labour')).toMatchObject({ ok: true, tier: 'E' });
+		expect(run(1, 'X-MXC', 1500, 'XAG', 1500, 'cti').ok).toBe(false);
+	});
+
 	it('values cacao in the eighteenth century by its price, then by the count (R-136)', () => {
 		const OZ = 31.1034768;
 		const silver = (y: number) => run(1, 'X-MXC', y, 'XAG', y, 'cti');

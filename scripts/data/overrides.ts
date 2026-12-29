@@ -959,6 +959,15 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-TNC': ['TN', 'LY', 'DZ', 'ES', 'IT'], // Carthage, with its Spanish, Sicilian and Sardinian mints
 	'X-MXC': ['MX', 'GT', 'BZ', 'SV', 'HN', 'NI'], // Mesoamerica
 	'X-CRM': ['CR'], // R-136: the Spanish province
+	'X-MXQ': ['MX'], // R-136: goods that were money
+	'X-MXH': ['MX'],
+	'X-BOC': ['BO'],
+	'X-PYH': ['PY', 'AR'],
+	'X-CLT': ['CL'],
+	'X-COT': ['CO'],
+	'X-BBS': ['BB'],
+	'X-AGS': ['AG', 'KN', 'MS'],
+	'X-USB': ['US'],
 	'X-USW': ['US'], // New England, New Netherland and New York
 	'X-XCD': ['US'], // R-092: the Confederate States
 	'X-XCA': ['GT', 'SV', 'HN', 'NI', 'CR'], // R-136: the Federal Republic of Central America
@@ -1088,6 +1097,13 @@ export const PLACES: Record<string, string[]> = {
 	'X-AUC': ['New South Wales', 'Sydney', 'Port Jackson'],
 	'X-XCA': ['Central America', 'Centro de América', 'New Guatemala'], // R-136
 	'X-CRM': ['Cartago'],
+	'X-MXQ': ['Aztec Empire'],
+	'X-MXH': ['Oaxaca', 'Guerrero'],
+	'X-BOC': ['Potosí'],
+	'X-CLT': ['Chiloé', 'Calbuco'],
+	'X-COT': ['Tunja', 'Santafé'],
+	'X-AGS': ['Leeward Islands'],
+	'X-USB': ['California'],
 	'X-CWP': ['Curaçao', 'Curaçou'],
 	'X-CAL': ['New France', 'Nouvelle-France', 'Quebec', 'Québec', 'Montreal', 'Lower Canada'],
 	'X-ARC': ['Buenos Aires', 'Buenos Ayres'],
@@ -7576,6 +7592,39 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		crop: { x: 0.2, y: 0.47, width: 0.66, height: 0.4 },
 		trim: false,
 		alt: 'A Moorish princess of the Trarza dressed in blue guinée cloth, which the Moors bought with gum on the Senegal, drawn by the abbé David Boilat, 1853'
+	},
+	'X-MXQ': {
+		file: 'Bodl Arch.Selden.A.1 roll113D frame40.jpg',
+		shape: 'object',
+		crop: { x: 0.18, y: 0.08, width: 0.27, height: 0.18 },
+		trim: false,
+		alt: 'Cotton cloaks in the tribute of Tepequacuilco, each with the feather sign for 400, Codex Mendoza, folio 37r, about 1541 (Bodleian Library)'
+	},
+	'X-MXH': {
+		// Another copy of the cloaks' page, as two crops of one file would share an icon.
+		file: 'Codex Mendoza folio 37r.jpg',
+		shape: 'object',
+		crop: { x: 0.765, y: 0.165, width: 0.18, height: 0.122 },
+		trim: false,
+		alt: 'Small copper axes in the tribute of Tepequacuilco, in today’s Guerrero, Codex Mendoza, folio 37r, about 1541 (Bodleian Library)'
+	},
+	'X-BOC': {
+		file: 'Coca (Erythroxylum coca) hojas en Takiwasi, Perú, 2014 01.jpg',
+		shape: 'object',
+		trim: false,
+		alt: 'Leaves of the coca plant in a garden at Tarapoto, Peru, 2014'
+	},
+	'X-PYH': {
+		file: 'Ilex paraguariensis - Yerba mate - desc-leaves.jpg',
+		shape: 'object',
+		trim: false,
+		alt: 'Leaves of yerba mate, one of the goods the peso hueco was paid in'
+	},
+	'X-CLT': {
+		file: 'Pared de tejuelas en Achao.jpg',
+		shape: 'object',
+		trim: false,
+		alt: 'Wooden shingles on a wall at Achao, Chiloé: no picture of the boards that served as money was found'
 	},
 	'X-UGC': {
 		file: 'Ensiimbi, cowrie shells at Igongo cultural center.jpg',
@@ -14995,6 +15044,11 @@ export const NO_FLAG: Record<string, string> = {
 	'X-INS': 'Baroda State, not the Republic of India',
 	'X-INJ': 'the State of Jammu and Kashmir, not the Republic of India',
 	'X-CRM': 'the Spanish province of Costa Rica, not the Republic', // R-136
+	'X-MXQ': 'the Aztec Empire and its lands under Spain, not today’s Mexico',
+	'X-MXH': 'Oaxaca and Guerrero before and just after the conquest, not today’s Mexico',
+	'X-BOC': 'Spanish Potosí, not the Republic of Bolivia',
+	'X-PYH': 'the Spanish province of Paraguay, with Corrientes, not the Republic',
+	'X-COT': 'the Muisca country under Spain, not the Republic of Colombia',
 	'X-YUL': 'the Yugoslav zone of Trieste and Istria, not all of Yugoslavia',
 	'X-XRP': 'the Republic of Ragusa, not Croatia',
 	'X-ITA': 'the Duchy of Parma, not Italy',

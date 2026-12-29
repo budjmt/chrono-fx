@@ -4,6 +4,7 @@
  */
 import type { CurrencyId, CurrencyNote } from '../../../src/lib/domain/types.js';
 import { book, doc, read, wiki, type Citation } from '../cite.js';
+import { AFRICAN_COMPANY } from './american-goods.js';
 import { CHITA_HALF, CHITA_LAW } from './far-east-roubles.js';
 
 const ia = (item: string, leaf?: string) =>
@@ -337,6 +338,38 @@ export const NOTES: Note[] = [
 					'traders in town and in the market were refusing to accept cowries',
 					'Shells were still circulating well into the 1910s'
 				]
+			)
+		]
+	},
+	{
+		id: 'X-BBS',
+		text: 'Much of the sugar was grown and made by enslaved Africans. By 1673 they outnumbered the white settlers of Barbados, 33,184 to 21,309.',
+		cites: [
+			wiki(
+				'History of Barbados',
+				'By 1673, black slaves (33,184) outnumbered white settlers (21,309).'
+			)
+		]
+	},
+	{
+		id: 'X-AGS',
+		text: 'Much of the sugar was grown and made by enslaved Africans. They were also bought with it: the Royal African Company wrote in 1687 that it had always sold them in these islands for sugar.',
+		cites: [
+			wiki(
+				'Sugar plantations in the Caribbean',
+				'The main source of labor, until the abolition of chattel slavery, was enslaved Africans.'
+			),
+			AFRICAN_COMPANY
+		]
+	},
+	{
+		id: 'X-USB',
+		text: 'The dates are those of the dollar values, not of the beads. They were money long before: Stephen Powers wrote in 1877 that immense quantities had formerly been in circulation.',
+		cites: [
+			read(
+				'Powers, S. (1877). Tribes of California. Washington: Government Printing Office, p. 335',
+				'https://archive.org/details/tribescaliforni00powegoog',
+				'Immense quantities of it were formerly in circulation among the California Indians'
 			)
 		]
 	},

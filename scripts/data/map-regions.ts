@@ -1057,6 +1057,33 @@ export const ALSO: Record<
 	],
 	// Beside silver, by today's borders
 	'X-CRM': [['t:CR', 1699, 1817, true]],
+	// R-136: goods that were money, beside silver or before it
+	'X-MXQ': (['MEX', 'DIF', 'MOR', 'HID', 'TLA', 'PUE'] as const).map(
+		(c): [ShapeRef, Year, Year, true] => [`r:MX-${c}`, 1486, 1554, true]
+	),
+	'X-MXH': (['OAX', 'GRO'] as const).map((c): [ShapeRef, Year, Year, true] => [
+		`r:MX-${c}`,
+		1200,
+		1548,
+		true
+	]),
+	'X-BOC': [['r:BO-P', 1587, 1649, true]],
+	'X-PYH': [['t:PY', 1618, 1799, true]],
+	'X-CLT': [['r:CL-LL', 1740, 1849, true]],
+	'X-COT': (['CUN', 'BOY'] as const).map((c): [ShapeRef, Year, Year, true] => [
+		`r:CO-${c}`,
+		1555,
+		1603,
+		true
+	]),
+	'X-BBS': [['t:BB', 1640, 1715, true]],
+	'X-AGS': (['AG', 'KN', 'MS'] as const).map((c): [ShapeRef, Year, Year, true] => [
+		`t:${c}`,
+		1670,
+		1746,
+		true
+	]),
+	'X-USB': [['r:US-CA', 1871, 1877, true]],
 	// The Province of Canada, then Ontario and Quebec, until the prairies and British Columbia joined
 	CAD: [
 		[`r:${SOUTH_ONTARIO}`, 1858, 1870, true],
@@ -1881,6 +1908,15 @@ export const SOMEWHERE_IN: Record<CurrencyId, true | string[]> = {
 	'X-SNG': true, // cloth, beside coin and millet
 	'X-UGC': true, // cowries, by today's borders
 	'X-USW': true, // wampum, beside other money
+	'X-MXQ': true,
+	'X-MXH': true,
+	'X-BOC': true,
+	'X-PYH': true,
+	'X-CLT': true,
+	'X-COT': true,
+	'X-BBS': true,
+	'X-AGS': true,
+	'X-USB': true, // R-136: goods, beside other money
 	'X-XSD': true, // the Spanish dollar, beside local money
 	'X-XOP': true
 };

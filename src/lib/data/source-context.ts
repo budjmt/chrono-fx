@@ -1437,6 +1437,74 @@ export const CONTEXT: Record<
 		context:
 			'What a piece of guinée cloth cost Eugène Mage in 1863, and was worth beyond the upper Senegal in 1864.'
 	},
+	'rojas-1987': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What an Aztec cotton cloak was worth in cacao beans, from the Florentine Codex and an inquiry of 1554.'
+	},
+	'hosler-2003': {
+		group: 'fx',
+		tier: 'D',
+		context: 'The copper axe-money of Oaxaca in Spanish reales, from one letter of about 1548.'
+	},
+	'harlow-1926': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The going price of muscovado sugar in Barbados in 1652 and 1663–64, when sugar served as money.'
+	},
+	'bakewell-1989': {
+		group: 'fx',
+		tier: 'C',
+		tierNote: 'D for years with fewer than five sales.',
+		context:
+			'Coca at Potosí in ten years from 1587 to 1649: average prices in sales before notaries.'
+	},
+	'saguier-peso-hueco': {
+		group: 'fx',
+		tier: 'D',
+		tierNote: 'C for the legal rate of 1618.',
+		context:
+			'What Paraguay’s peso hueco, paid in goods, was worth in silver: by law in 1618, and in use in 1621 and at the end of the eighteenth century.'
+	},
+	'urbina-2011': {
+		group: 'fx',
+		tier: 'C',
+		tierNote: 'D for about 1750 and 1788.',
+		context: 'What a board of alerce wood was worth on Chiloé, from about 1750 to 1842.'
+	},
+	'vanegas-2018': {
+		group: 'fx',
+		tier: 'C',
+		tierNote: 'D outside the auctions of 1587–95.',
+		context:
+			'Muisca cotton cloths in gold pesos: Crown auctions of tribute in 1587–95, and single prices before and after.'
+	},
+	'powers-1877': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'What clam-shell beads were worth in dollars in California in the 1870s. Values ran from about 1 to 25 cents a bead with size and place.'
+	},
+	'spanoghe-1997': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A labourer’s daily pay in the Valley of Mexico, 1530–1633. The government set it for labour that Indigenous towns were forced to supply, so it probably understates what the work was worth.'
+	},
+	'arroyo-abad-2012': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'An unskilled building worker’s daily pay in Mexico City, 1634–1815, mostly from Gibson and Quiroz, and what drafted miners were paid at Potosí, 1574–1649.'
+	},
+	'borah-cook-1958': {
+		group: 'fx',
+		tier: 'D',
+		tierNote: 'E for wages before 1575, which are carried over whole periods.',
+		context: 'Cacao by the load in Mexico in 1528, 1536 and 1540, and a day’s work in cacao beans.'
+	},
 	'masaki-2025': {
 		group: 'fx',
 		tier: 'D',

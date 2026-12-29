@@ -490,6 +490,11 @@ export interface SeriesAnchor {
 	 * its deben, in years whose wages for all other money are Mesopotamia's (R-087). Never joined.
 	 */
 	ownHub?: true;
+	/**
+	 * With `ownHub`, the currencies the point serves instead of its hub alone, all quoted in the hub:
+	 * Mexico's wage in Spanish dollars also serves goods priced in them, and Potosí's only its coca (R-136).
+	 */
+	ownFor?: CurrencyId[];
 }
 
 /** Annual values starting at `start`; `null` marks a gap. */

@@ -76,13 +76,18 @@ const coveringAnchor = remembered((s, year) => {
 	return best && pointOf(best);
 });
 
-/** The anchor kept for conversions to or from `hub` alone (SeriesAnchor.ownHub), if one covers `year`. */
+/** The anchor kept for conversions to or from `other` (SeriesAnchor.ownHub, ownFor), if one covers `year`. */
 export function ownAnchorAt(
 	s: AnnualSeries | undefined,
 	year: Year,
-	hub: CurrencyId
+	other: CurrencyId
 ): SeriesPoint | undefined {
-	const a = s?.anchors?.find((a) => a.ownHub && a.hub === hub && Math.abs(year - a.year) <= a.span);
+	const a = s?.anchors?.find(
+		(a) =>
+			a.ownHub &&
+			(a.ownFor ? a.ownFor.includes(other) : a.hub === other) &&
+			Math.abs(year - a.year) <= a.span
+	);
 	return a && pointOf(a);
 }
 

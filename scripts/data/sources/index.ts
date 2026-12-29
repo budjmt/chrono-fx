@@ -4268,6 +4268,165 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.gutenberg.org/ebooks/76506'
 		}
 	},
+	'rojas-1987': {
+		id: 'rojas-1987',
+		name: 'Rojas, La moneda indígena en México (1987): cotton cloaks in cacao beans',
+		url: 'https://revistas.ucm.es/index.php/REAA/article/download/REAA8787110075A/24801/0',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Rojas, J. L. de',
+			date: '1987',
+			title: 'La moneda indígena en México',
+			detail: 'Revista Española de Antropología Americana XVII, pp. 75–88',
+			url: 'https://revistas.ucm.es/index.php/REAA/article/download/REAA8787110075A/24801/0'
+		}
+	},
+	'hosler-2003': {
+		id: 'hosler-2003',
+		name: 'Hosler, Metal Production (2003): copper axe-money in reales, 1548',
+		url: 'https://bhroberts.org/records/dMTmWh-0Lgse7/dorothy_hosler_discusses_metal_production_in_postclassic_mesoamerica',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Hosler, D.',
+			date: '2003',
+			title: 'Metal Production',
+			detail: 'In The Postclassic Mesoamerican World, University of Utah Press, pp. 167–169',
+			url: 'https://bhroberts.org/records/dMTmWh-0Lgse7/dorothy_hosler_discusses_metal_production_in_postclassic_mesoamerica'
+		}
+	},
+	'harlow-1926': {
+		id: 'harlow-1926',
+		name: 'Harlow, A History of Barbados (1926): sugar by the hundredweight, 1652 and 1663–64',
+		url: 'https://archive.org/details/historyofbarbado0000unse',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Harlow, V. T.',
+			date: '1926',
+			title: 'A History of Barbados, 1625–1685',
+			detail: 'Oxford: Clarendon Press, pp. 260, 312–313',
+			url: 'https://archive.org/details/historyofbarbado0000unse'
+		}
+	},
+	'bakewell-1989': {
+		id: 'bakewell-1989',
+		name: 'Bakewell, Mineros de la Montaña Roja (1989): coca by the basket, 1587–1649',
+		url: 'https://estadisticas.bcrp.gob.pe/estadisticas/series/documentos/Anexo-CHE-Tomo-II-630.pdf',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Bakewell, P.',
+			date: '1989',
+			title: 'Mineros de la Montaña Roja: El trabajo de los indios en Potosí, 1545–1650',
+			detail:
+				'Madrid: Alianza, p. 199; as tabulated in Compendio de historia económica del Perú II, BCRP, VI.1.3',
+			url: 'https://estadisticas.bcrp.gob.pe/estadisticas/series/documentos/Anexo-CHE-Tomo-II-630.pdf'
+		}
+	},
+	'saguier-peso-hueco': {
+		id: 'saguier-peso-hueco',
+		name: 'Saguier, Un debate inconcluso en América Latina: the peso hueco in silver',
+		url: 'https://www.er-saguier.org/obras/udhielal/pdfs/Tomo_13/0-AG-04.pdf',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Saguier, E. R.',
+			date: '2004',
+			title: 'Un debate inconcluso en América Latina (1600–2000)',
+			detail: 'Vol. XIII, ch. 4, pp. 3–4',
+			url: 'https://www.er-saguier.org/obras/udhielal/pdfs/Tomo_13/0-AG-04.pdf'
+		}
+	},
+	'urbina-2011': {
+		id: 'urbina-2011',
+		name: 'Urbina, the alerce in Chiloé (2011): boards in reales, 1740–1842',
+		url: 'https://www.redalyc.org/pdf/506/50621641005.pdf',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Urbina, M. X.',
+			date: '2011',
+			title:
+				'Análisis histórico-cultural del alerce en la Patagonia septentrional occidental, Chiloé, siglos XVI al XIX',
+			detail: 'Magallania 39 (2), pp. 57–73',
+			url: 'https://www.redalyc.org/pdf/506/50621641005.pdf'
+		}
+	},
+	'vanegas-2018': {
+		id: 'vanegas-2018',
+		name: 'Vanegas Durán, Los textiles indígenas en la época colonial (2018): Muisca cloths in gold, 1555–1603',
+		url: 'https://www.redalyc.org/pdf/3803/380370401002.pdf',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Vanegas Durán, C. M.',
+			date: '2018',
+			title: 'Los textiles indígenas en la época colonial',
+			detail:
+				'Historia y Sociedad 35, pp. 33–60; the peso’s weight and the values of 1599–1603 from the author’s thesis (UNAM, 2016)',
+			url: 'https://www.redalyc.org/pdf/3803/380370401002.pdf'
+		}
+	},
+	'powers-1877': {
+		id: 'powers-1877',
+		name: 'Powers, Tribes of California (1877): clam-shell beads in dollars',
+		url: 'https://archive.org/details/tribescaliforni00powegoog',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Powers, S.',
+			date: '1877',
+			title: 'Tribes of California',
+			detail: 'Washington: Government Printing Office, p. 336; with Yates 1877 and Kroeber 1925',
+			url: 'https://archive.org/details/tribescaliforni00powegoog'
+		}
+	},
+	'spanoghe-1997': {
+		id: 'spanoghe-1997',
+		name: 'Spanoghe, forced-labour wages in the Valley of Mexico (1997): 1530–1633',
+		url: 'https://estudiosamericanos.revistas.csic.es/index.php/estudiosamericanos/article/download/398/404/404',
+		license: 'CC BY-NC 3.0 ES; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Spanoghe, S.',
+			date: '1997',
+			title:
+				'Los salarios dentro del sistema del repartimiento forzoso en el Valle de México, 1549–1632',
+			detail: 'Anuario de Estudios Americanos LIV (1), pp. 43–64',
+			url: 'https://estudiosamericanos.revistas.csic.es/index.php/estudiosamericanos/article/download/398/404/404'
+		}
+	},
+	'arroyo-abad-2012': {
+		id: 'arroyo-abad-2012',
+		name: 'Arroyo Abad, Davies and van Zanden, Between conquest and independence (2012): wages in Mexico City',
+		url: 'https://gpih.ucdavis.edu/files/prices-wages-argentina-bolivia_20-05-2012.xls',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Arroyo Abad, L., Davies, E. and van Zanden, J. L.',
+			date: '2012',
+			title:
+				'Between conquest and independence: Real wages and demographic change in Spanish America, 1530–1820',
+			detail: 'Explorations in Economic History 49, pp. 149–166, and its data file',
+			url: 'https://gpih.ucdavis.edu/files/prices-wages-argentina-bolivia_20-05-2012.xls'
+		}
+	},
+	'borah-cook-1958': {
+		id: 'borah-cook-1958',
+		name: 'Borah and Cook, Price Trends in Central Mexico (1958): cacao, 1528–40, and wages in it',
+		url: 'https://archive.org/details/pricetrendsofsom0000bora',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Borah, W. and Cook, S. F.',
+			date: '1958',
+			title: 'Price Trends of Some Basic Commodities in Central Mexico, 1531–1570',
+			detail: 'Ibero-Americana 40, University of California Press, pp. 36, 45, 77',
+			url: 'https://archive.org/details/pricetrendsofsom0000bora'
+		}
+	},
 	'masaki-2025': {
 		id: 'masaki-2025',
 		name: 'Masaki, The French Invasion of the Upper Senegal River (2025): guinée cloth in francs, 1881–95',

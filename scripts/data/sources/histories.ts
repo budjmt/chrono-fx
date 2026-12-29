@@ -18,6 +18,16 @@ import { CHITA_APRIL, CHITA_BARRED, CHITA_LAW, FER_END, FER_EXCHANGE } from './f
 import { BROCK, HARIGAMI } from './crop-units.js';
 import { WORLD_TODAY } from './missing-currencies.js';
 import { MASAKI, PALLAVER_2015, PASQUIER } from './africa-money.js';
+import {
+	AXES,
+	BEAD_MONEY,
+	BOARD_MONEY,
+	CLOAK_MONEY,
+	CLOTH_MONEY,
+	COCA_MONEY,
+	SAGUIER,
+	SUGAR_EXCERPTS
+} from './american-goods.js';
 import { HANSEN_WANG } from './rice-silk.js';
 import { LIVESTOCK_HISTORIES } from './livestock.js';
 import { OLDER_HISTORIES, OLDER_LANGUAGES } from './older-money.js';
@@ -2493,6 +2503,42 @@ export const HISTORIES: History[] = [
 			en(PALLAVER_2015(498, 'traders in town and in the market were refusing to accept cowries')),
 			en(PALLAVER_2015(498, 'Shells were still circulating well into the 1910s'))
 		]
+	},
+	{
+		id: 'X-MXQ',
+		excerpts: [es(CLOAK_MONEY[0]!), en(CLOAK_MONEY[1]!)]
+	},
+	{
+		id: 'X-MXH',
+		excerpts: [en(AXES[0]!.cites[0]!)]
+	},
+	{
+		id: 'X-BOC',
+		excerpts: [es(COCA_MONEY)]
+	},
+	{
+		id: 'X-PYH',
+		excerpts: [es(SAGUIER(3, 'equivalentes a seis reales de plata'))]
+	},
+	{
+		id: 'X-CLT',
+		excerpts: [es(BOARD_MONEY)]
+	},
+	{
+		id: 'X-COT',
+		excerpts: [es(CLOTH_MONEY)]
+	},
+	{
+		id: 'X-BBS',
+		excerpts: [en(SUGAR_EXCERPTS[0]!)]
+	},
+	{
+		id: 'X-AGS',
+		excerpts: [en(SUGAR_EXCERPTS[1]!)]
+	},
+	{
+		id: 'X-USB',
+		excerpts: [en(BEAD_MONEY)]
 	},
 	{
 		id: 'X-SNG',

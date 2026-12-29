@@ -5266,6 +5266,14 @@ The Archivos Nacionales' _Índice de los protocolos de Cartago_, vols. 1–5 (19
 
 [R-136, §33](investigations/R-136-silver-pesos/REPORT.md).
 
+## American goods as money, and Mexico's wages (2026-12-29, R-136)
+
+Nine goods with a recorded rate, and day wages for "In days of work". The evidence and what was left out are in [R-136 §35](investigations/R-136-silver-pesos/REPORT.md).
+
+- **In copyright, figures cited as facts:** Rojas 1987, Hosler 2003, Bakewell 1989 (as tabulated by Peru's central bank), Saguier, Urbina 2011, Vanegas Durán 2016 and 2018, Harlow 1926, Borah and Cook 1958 (read as page previews on archive.org), and Arroyo Abad and others 2012 with its data file.
+- **CC BY-NC 3.0 ES:** Spanoghe 1997; figures cited as facts.
+- **Public domain:** Chalmers 1893, Powers 1877, Yates 1877.
+
 ## Tabasco's cacao at Veracruz, 1701–1818 (2026-12-28, R-136)
 
 - **Ruiz Abreu (1994)**, in _Historia general de Tabasco_, II, p. 13; the same table is in his thesis (UNAM, 1993, Cuadro 2, p. 20), free to read online, all rights reserved; figures cited as facts. Prices in pesos by the carga (to 1761) and the fanega (from 1784), mostly from Mexico's national archive. Used for `X-MXC`, 39 years, D and E, with 1741 from Miño Grijalva (2013, p. 127), E.

@@ -10,12 +10,25 @@ import { book, citeText, doc, read, wiki, type Citation } from '../cite.js';
 import type { AncientAnchor, AncientSeries } from './ancient.js';
 import { TROY_OUNCE } from './bullion.js';
 import { AFRICA_UNITS, GUINEE, UGANDA_COWRIES } from './africa-money.js';
+import {
+	AMERICAN_GOODS,
+	AXES,
+	BARBADOS_SUGAR,
+	BOARDS,
+	CLAM_BEADS,
+	CLOAKS,
+	CLOTHS,
+	COCA,
+	LEEWARD_SUGAR,
+	PESO_HUECO
+} from './american-goods.js';
 import { RICE_AND_SILK, SILK } from './rice-silk.js';
 import { CROP_UNITS, MARYLAND_TOBACCO, STIPEND_RICE, VIRGINIA_TOBACCO } from './crop-units.js';
 
 export const TRADE_UNITS: Currency[] = [
 	...CROP_UNITS,
 	...AFRICA_UNITS,
+	...AMERICAN_GOODS,
 	...RICE_AND_SILK,
 	{
 		id: 'X-ISV',
@@ -1299,6 +1312,17 @@ export const TRADE_UNIT_SERIES: AncientSeries[] = [
 	{ id: 'X-JPS', hub: 'X-JPR', reach: 5, anchors: points('X-JPS', STIPEND_RICE) },
 	{ id: 'X-UGC', hub: 'INR', reach: 0, anchors: points('X-UGC', UGANDA_COWRIES) },
 	{ id: 'X-SNG', hub: 'X-FRR', reach: 0, anchors: points('X-SNG', GUINEE) },
-	{ id: 'X-XSK', hub: 'X-CNW', reach: 0, anchors: points('X-XSK', SILK) }
+	{ id: 'X-XSK', hub: 'X-CNW', reach: 0, anchors: points('X-XSK', SILK) },
+	// R-136
+	{ id: 'X-MXQ', hub: 'X-MXC', reach: 0, anchors: points('X-MXQ', CLOAKS) },
+	{ id: 'X-MXH', hub: 'X-XSD', reach: 0, anchors: points('X-MXH', AXES) },
+	// 15 years part the sales of 1589 and 1604.
+	{ id: 'X-BOC', hub: 'X-XSD', reach: 15, anchors: points('X-BOC', COCA) },
+	{ id: 'X-PYH', hub: 'X-XSD', reach: 0, anchors: points('X-PYH', PESO_HUECO) },
+	{ id: 'X-CLT', hub: 'X-XSD', reach: 20, anchors: points('X-CLT', BOARDS) },
+	{ id: 'X-COT', hub: 'XAU', reach: 21, anchors: points('X-COT', CLOTHS) },
+	{ id: 'X-BBS', hub: 'X-BBC', reach: 12, anchors: points('X-BBS', BARBADOS_SUGAR) },
+	{ id: 'X-AGS', hub: 'X-XSD', reach: 0, anchors: points('X-AGS', LEEWARD_SUGAR) },
+	{ id: 'X-USB', hub: 'USD', reach: 5, anchors: points('X-USB', CLAM_BEADS) }
 ];
 export const TRADE_UNIT_CITES = CITES;

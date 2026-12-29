@@ -1265,3 +1265,60 @@ No dated rate was found, again. The years now carry an estimate, under the rule 
 - **Searched this time:** the full text of Zepeda Ordóñez (2024); Rodríguez; the Coin Collector's Journal (1888); a [study of the provisional coins](https://archive.org/details/lorenzohonduras8reales) (2026), whose rates are Wells's of the 1850s; a thesis on Honduran money; archive.org's full text for the coquimba and the _moneda provisional_; and Google Books. Stickney's _Monetary History of Central America_ (2017) and Castillo Flores (1974) weren't found online, and are the best leads.
 
 **Audit:** an independent audit confirmed all 39 readings on both printings, the silver and the arithmetic. It corrected the beans to the fanega (35,200 to 44,400), lowered 1748–61 and 1812 to E, found the comparison of 1779 and the valuation of 1741, asked for the notes on changes of evidence, and took Honduras's estimate off the copper's last rate, which was its upper bound.
+
+## 35. Goods that were money in the Americas, and day wages in Mexico (2026-12-29)
+
+The user asked for the five goods found, for Spanish American wages, for more work on the weaker candidates, and whether prices of enslaved people or indentured servants would help to close the gaps before silver prices. Every figure is in [american-goods.csv](data/american-goods.csv), and the cloth auctions are in [mantas-1587-95.csv](data/mantas-1587-95.csv).
+
+### Goods added
+
+| Good | Code | Years valued | Quoted in | Tier |
+| --- | --- | --- | --- | --- |
+| Aztec cotton cloak (_quachtli_) | `X-MXQ` | 1486–1529, 1554 | cacao beans | D, E |
+| Mesoamerican copper axe-money | `X-MXH` | 1548 | Spanish dollars | D |
+| Coca at Potosí, the basket | `X-BOC` | 1587–1649 | Spanish dollars | C, D |
+| Paraguay's _peso hueco_ | `X-PYH` | 1618–21, 1789–99 | Spanish dollars | C, D |
+| Chiloé's alerce board | `X-CLT` | 1740–90, 1842 | Spanish dollars, Chilean pesos | C, D |
+| Muisca cotton cloth | `X-COT` | 1555–1603 | fine gold | C, D, E |
+| Barbados sugar, 100 lb | `X-BBS` | 1652–1700 | Barbados pounds | C, D |
+| Leeward Islands sugar, 100 lb | `X-AGS` | 1670–1700, 1717, 1746 | Spanish dollars, local pounds | D |
+| California clam-shell bead | `X-USB` | 1871–77 | US dollars | E |
+
+- **Cloaks:** the inquiry of 1554 was into tribute once paid to Moctezuma, so its 240 beans may be a value from before the conquest (an inference). It is E, and nothing is joined to it. Its edition (Scholes and Adams, 1957) would settle this.
+- **Coca:** ten dated prices. An earlier message said 14: the other four in the table are llamas and wine.
+- **Peso hueco:** the two reales come from court papers of about 1789–99, so nothing is given for 1622–1788. A bishop's 200 pesos of 1761 for cloth not worth 30 in silver was a debt charged to yerba workers, not a rate.
+- **Cloths:** valued by the gold in the peso, about 4.6 g at the carats stated. For 1555 no carats are given, so E.
+- **Sugar:** two units, as the same 12s. 6d. was different silver: a piece of eight passed at 5s. in Barbados and 6s. in the Leewards. These are legal ratings. An act dated 1688 on Chalmers's page isn't used, as its order there suggests 1668.
+- **Beads:** worth from about 1 to 25 cents with size and place. A pony bought for $15 in gold sold for $40 in shell money, so a "dollar" of beads may not be a gold one.
+
+### Cacao, 1528, 1536 and 1540, D
+
+[Borah and Cook](https://archive.org/details/pricetrendsofsom0000bora) (1958, p. 77) have wholesale prices of 6, 6.6 and 6 pesos of 8 reales a load of 24,000 beans: 500, 455 and 500 beans to the real (derived). Cacao now has a silver value 12 years earlier. The counts of small change begin in 1544, at about 190, and the notes say why the value jumps.
+
+### Day wages, used by "In days of work"
+
+- **In cacao:** 20 beans a day, "the traditional rate … prevailing in the first years of Spanish domination" (Borah and Cook, p. 45), carried back to 1486 at E; 40 in 1543; 25 and food in 1575–81 (Spanoghe). So cacao and cloaks of the late Aztec period convert to today's money by work, with no silver price needed.
+- **In Spanish dollars:** Mexico City's pay, 1530–1815, from [Spanoghe](https://estudiosamericanos.revistas.csic.es/index.php/estudiosamericanos/article/download/398/404/404) (1530–1633) and [Arroyo Abad and others](https://gpih.ucdavis.edu/files/ArroyoAbad_et_al.pdf) (1634–1815), D; 1530–49 E. Until 1633 it is pay the government set for forced labour, and the notes say so.
+- **At Potosí:** 3½ reales from 1574 and 4 from 1595, for its coca only.
+- **In the code:** a wage can now name the currencies it serves (`SeriesAnchor.ownFor`), so a good and its own silver price give the same days of work. Other money keeps England's wage, Mauritius's livres and the Leewards' sugar included.
+- **Not used:** the wages of Lima, Bogotá, northern Chile and Buenos Aires. Each would need a money of its own place to serve.
+
+### Prices of people: not used, and no help
+
+They don't close the gap. No price of a person was found that ties a good to silver before the conquest, because nothing was priced in silver then.
+
+- **Before the conquest:** Rojas (1987, p. 83) has enslaved people at 30 to 40 cloaks in the capital and 8 to 20 in Morelos. That is a price in the same goods, not a link out of them.
+- **Afterwards:** where a record has both sides, the good's own rate is known more directly (Barbados 1652 and 1663–64), or the record uses the official rate (Costa Rica's cacao).
+- **The nearest case:** in 1674 the Royal African Company offered to take 2,400 lb of sugar as £17 (Higham, 1921, p. 192), 14s. 2d. a hundred pounds (derived). It agrees with the ratings of 12s. 6d. and 15s. and adds no year.
+- **Indentured servants:** a Nevis act of 1701 gave 400 lb of sugar or 50 shillings at the end of service, 12s. 6d. a hundred pounds again: the legal rate, restated.
+- **As a measure of value** across time a person's price would also mislead: it moved with age, sex, health, law and the trade itself. `X-CRM`, reviewed on 2026-12-28, is unchanged.
+
+### Looked for and not added
+
+- **Buckskins:** "5 Bucks" for a cask of whiskey in 1748 ([Weiser](https://www.gutenberg.org/ebooks/73714)), but the one money value found for a buck, 5 shillings, is of 1712 (Hanna, 1911, II, p. 315). No dated source was found for "a buck is a dollar". Lead: James Kenny's ledger, Fort Pitt.
+- **Dentalium in northern California:** Kroeber's values ($50 for the best string) are "early" and undated.
+- **Chumash and Gabrielino beads in reales:** undated; Kroeber says to take them with caution (p. 566).
+- **Sugar in Jamaica and the French islands:** Jamaica had coin (Chalmers, p. 97), and no French rating was found.
+- **Axe-money in Ecuador and Peru:** no rate found. A museum's 8,000 beans an axe disagrees with López Tenorio and couldn't be opened.
+
+**Audit and review:** an independent audit confirmed the coca, cloth, board and sugar figures. It found that goods and their silver price gave different days of work, and corrected the peso hueco's span, the Barbados and Leeward ranges, a wrong link and several notes. Borah and Cook was read as page previews and couldn't be rechecked. A sensitivity review led to the notes on slavery, tribute and forced labour.
