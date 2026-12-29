@@ -61,7 +61,31 @@ with outside evidence:
   in a unit 6,441 times the dinar; Rhodesia in the 2006 Zimbabwe dollar). A ratio between two
   sources equal to a lineage factor is a unit problem, not a disagreement.
 
+- **Look for months that don't move.** A database can carry one month's rate back over the months before it.
+  The BIS has 137 rupiah for every month from January to July 1967. The central bank had 94 in January, so
+  the World Bank's yearly 149.58, the mean of those months, was wrong too.
+- **Don't trust one matching average.** That 149.58 also equals the mean of the free market's rates, by chance.
+  Compare the months before saying which rate a yearly figure is.
+
 Write the reasoning into the entry's comment and the research notes, with the numbers.
+
+### When a country had several exchange rates
+
+Common from the 1940s to the 1970s. The example is Indonesia, 1962–67
+([R-172](m0-data-sources.md#indonesias-rupiah-in-196366-2026-12-28-r-172)).
+
+1. **List the rates by date and by what each applied to:** exports, imports by class, visitors, the
+   government's own payments. The official rate can be one that almost nobody paid.
+2. **Add up what an exporter received.** It can have four parts: the surrender rate, certificates that
+   could be sold, dollars that could be kept, and taxes. Leaving one out can halve the answer: Indonesia's
+   certificates alone gave about 1,600 for 1965, and with the kept dollars about 2,740.
+3. **Don't let one dated rate stand for the year.** Certificate prices moved monthly. Taking April 1964's
+   520 to hold to December gave 460 for the year, where the published average is 788.
+4. **Look for a published "effective exchange rate"** before building your own. Economists worked them out by
+   year for many countries. One series on one definition beats a figure pieced together for each year.
+5. **Test that series by rebuilding a part of it** from dated rates, in a year that has them.
+6. **Say where the measure changes.** If the series has to switch from one rate to another, put the switch
+   where the system changed, and write it in the note and the research notes.
 
 ### Honest labelling
 
@@ -123,6 +147,35 @@ and Monetary Statistics_, ESCWA abstracts, IMF country reports.
    - `separate: [from, to]`: a run before the main series. It's chained at the latest common year, or
      kept apart if you add a break year to `CPI_BREAKS`. Across a hyperinflation, chain only on an
      official comparison of the two sides (Germany 1913 and 1924, Hungary 1938 and 1946).
+
+### Where to look for exchange rates of about 1945–1975
+
+Sources that gave dated rates no database has, or explained them:
+
+| Source                                                                                                         | Good for                                                                                                                            | How to get it                                                                                                                  |
+| -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| World Bank country reports of the time (`documents1.worldbank.org`)                                            | Monthly rates from the central bank, and what exporters kept after tax. Look in the statistical appendix, often a volume of its own | Direct download. Try later reports too: their tables repeat and extend the earlier ones                                        |
+| GATT balance-of-payments consultations, series `BOP/` (`wto.org/gatt_docs`)                                    | How a multiple-rate system worked, with the dates it changed                                                                        | Direct download. The text layer is rough: check quotes on the page image                                                       |
+| NBER books on trade regimes and employment (`nber.org/chapters`)                                               | Yearly effective exchange rates for exports and imports, with the method                                                            | Free to read. The PDF refuses scripts and direct links (403): open it in a browser from the chapter's page                     |
+| US Commerce Department, _International Commerce_, weekly (`archive.org`, items `sim_international-commerce_…`) | Certificate prices, visitors' rates and rule changes, within weeks of the event                                                     | Search each issue's `_djvu.txt`. `_djvu.xml` gives the scan's leaf; read the printed page number off the image, as they differ |
+| US Treasury, _Treasury Reporting Rates of Exchange_, quarterly (`govinfo.gov`, `GOVPUB-T63_100-…`)             | One rate for every country each quarter, as a check                                                                                 | Direct download, one file a year. They are for the government's own accounts, and can lag for months                           |
+| The country's own decrees                                                                                      | The rate, what it applied to, and the day it took effect                                                                            | Indonesia's are at `peraturan.bpk.go.id`, which refuses scripts: use a browser. "In force" can be later than "signed"          |
+| Theses in university repositories                                                                              | Tables and references to the local sources                                                                                          | Read the data appendix first: it says which rate was used and why                                                              |
+
+Two that need care: figures from the IMF's yearbooks can be in the old unit after a currency reform (Indonesia's
+235 for 1965–67), and a newspaper article can repeat Wikipedia's figures without saying so.
+
+### Collectors' sites
+
+Use them to find what is missing (a currency, an issuer, a date), then cite something else.
+[R-171](investigations/R-171-collector-sites/REPORT.md) compared the catalogue with several:
+
+- **Compare both ways:** what they have that we lack, and what we have that they lack. Most apparent gaps
+  are another name for something we have, or a choice already recorded, so check the backlog first.
+- **ABanknote** and the **Atlas of Money** can be read by a script. uCoin, Colnect and onlinecoin.club refuse them.
+- **Numista** has an API that needs a free key (2,000 requests a month). Look up named items only: its terms
+  forbid extracting the catalogue, even in small steps, and its data is not kept in the repository.
+- **Their pictures** are not free to reuse unless the site gives an open licence for that picture.
 
 ### Wikipedia and other quotable texts
 
@@ -226,6 +279,9 @@ Pick the tier from spec §6.3, then:
 - **No getting round access controls.** Don't bypass bot checks (AWS WAF challenges, captchas), spoof
   browsers, or use mirrors to dodge rate limits. When a site needs a person (a registration form, a
   script-driven download), ask for the file instead.
+- **A site that refuses a script may still open in a person's browser.** The NBER and Indonesia's law database
+  do. Reading a few named pages that way is fine, unless the site's terms or `robots.txt` forbid it. It is not for
+  collecting pages in bulk. If a human test appears, stop and record it.
 - **Manual downloads go inline in the backlog.** Put a `**Download (manual step):**` line under the
   item that needs it, with the exact URL and the file name to save in `.cache/sources/`. Remove it
   once the file is in and the item is done.
