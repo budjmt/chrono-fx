@@ -4983,6 +4983,26 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(value('X-USB', 'USD', 1897), 1 / 120, 1e-5);
 	});
 
+	it('values the Quijos’ strings of bone beads in silver and in work (R-136)', () => {
+		const at = (y: number) => run(1, 'X-ECQ', y, 'X-XSD', y, 'cti');
+		near(amount(at(1595)), 1 / 8, 1e-5); // one tomín, a real
+		expect(at(1595)).toMatchObject({ ok: true, tier: 'D' });
+		near(amount(at(1580)), 1 / 8, 1e-5); // carried back
+		expect(at(1580)).toMatchObject({ ok: true, tier: 'E' });
+		// What a tomín could be at Quito: good gold, or the low gold of its markets.
+		const point = history.fx['X-ECQ']!.anchors!.find((a) => a.year === 1595)!;
+		near(point.low!, (8 * 34 * 8) / 450, 1e-5);
+		near(point.high!, 80 / 9, 1e-5);
+		// A day's work each, by Ortegón's report of 1577 and not by Mexico's or Potosí's pay.
+		const work = (y: number) => run(3, 'X-ECQ', y, 'X-XWG', y, 'cti');
+		for (const y of [1577, 1595]) near(amount(work(y)), 3, 1e-5);
+		expect(work(1577)).toMatchObject({ ok: true, tier: 'D' });
+		expect(work(1595)).toMatchObject({ ok: true, tier: 'E' }); // carried on
+		// Neither report speaks of earlier or later years.
+		expect(run(1, 'X-ECQ', 1560, 'X-XSD', 1560, 'cti').ok).toBe(false);
+		expect(run(1, 'X-ECQ', 1620, 'X-XSD', 1620, 'cti').ok).toBe(false);
+	});
+
 	it('counts days of work in the wages of Mexico, 1486–1815 (R-136)', () => {
 		const days = (n: number, id: string, y: number) => amount(run(n, id, y, 'X-XWG', y, 'cti'));
 		near(days(100, 'X-MXC', 1500), 5, 1e-5); // 20 beans a day

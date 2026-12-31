@@ -4644,6 +4644,20 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://bhroberts.org/records/dMTmWh-0Lgse7/dorothy_hosler_discusses_metal_production_in_postclassic_mesoamerica'
 		}
 	},
+	'oberem-1974': {
+		id: 'oberem-1974',
+		name: 'Oberem, Trade in the Ecuadorian Montaña (1974): the Quijos’ bone beads, 1577–95',
+		url: 'https://books.google.com/books?id=KTr7DwAAQBAJ&pg=PA348',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Oberem, U.',
+			date: '1974',
+			title: 'Trade and Trade Goods in the Ecuadorian Montaña',
+			detail: 'In P. J. Lyon (ed.), Native South Americans, pp. 348 and 356–57',
+			url: 'https://books.google.com/books?id=KTr7DwAAQBAJ&pg=PA348'
+		}
+	},
 	'harlow-1926': {
 		id: 'harlow-1926',
 		name: 'Harlow, A History of Barbados (1926): sugar by the hundredweight, 1652 and 1663–64',

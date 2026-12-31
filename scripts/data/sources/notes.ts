@@ -4,7 +4,16 @@
  */
 import type { CurrencyId, CurrencyNote } from '../../../src/lib/domain/types.js';
 import { book, doc, read, wiki, type Citation } from '../cite.js';
-import { AFRICAN_COMPANY } from './american-goods.js';
+import {
+	AFRICAN_COMPANY,
+	AXES,
+	AXES_IXTLILXOCHITL,
+	AXES_TETIQUIPA,
+	CARATO_END,
+	CARATO_MARKET,
+	CARATO_MITAYOS,
+	QUIJOS_LAND
+} from './american-goods.js';
 import {
 	CHALK_SKINS,
 	CHALK_TROUBLE,
@@ -416,6 +425,35 @@ export const NOTES: Note[] = [
 				'Powers, S. (1877). Tribes of California. Washington: Government Printing Office, p. 335',
 				'https://archive.org/details/tribescaliforni00powegoog',
 				'Immense quantities of it were formerly in circulation among the California Indians'
+			)
+		]
+	},
+	{
+		id: 'X-MXH',
+		text: 'The dates begin when the axes were first made in the region, and end with the one value found. When their use as money began is not known. A report of about 1580 on Tetiquipa, in Oaxaca, speaks of it as past, and in the early seventeenth century the historian Fernando de Alva Ixtlilxochitl wrote that a town by the Pacific had given it up not long before. Most finds whose place is known come from Oaxaca, and few from Guerrero.',
+		cites: [
+			AXES[0]!.cites[0]!,
+			AXES_TETIQUIPA,
+			AXES_IXTLILXOCHITL,
+			read(
+				'Cobb, K. C. and others (2022). The Craft, Use, and Distribution of Axe-Monies in Mesoamerica. In Waves of Influence. Washington: Dumbarton Oaks, p. 371',
+				'https://www.researchgate.net/publication/360932120_Cobb_et_al_2020_The_Craft_Use_and_Distribution_of_Axe-Monies_in_Mesoamerica',
+				'Most specific provenience information for axe-monies comes from Oaxaca, and while distinctive forms are attributed to Guerrero and Michoacán, very few possess additional context.'
+			)
+		]
+	},
+	{
+		id: 'X-ECQ',
+		text: 'The Quijos, between the rivers Coca and Napo, held weekly markets. By about 1595 the strings also paid mitayos, Indigenous people forced to work for Spaniards. The Quijos rose against Spanish rule in 1578, between the two reports that value the strings. The dates are those of the reports, not of the beads. The old forms of trade there are not found after the seventeenth century. The Quijos are one of the Indigenous nationalities of Ecuador’s Amazon today.',
+		cites: [
+			QUIJOS_LAND,
+			CARATO_MARKET,
+			CARATO_MITAYOS,
+			CARATO_END,
+			read(
+				'En la Amazonía ecuatoriana habitan 11 nacionalidades indígenas. El Oriente, 7 August 2023',
+				'https://www.eloriente.com/articulo/en-la-amazonia-ecuatoriana-habitan-11-nacionalidades-indigenas/41062',
+				'Los Quijos son un pueblo ancestral que se encuentra en Napo.'
 			)
 		]
 	},

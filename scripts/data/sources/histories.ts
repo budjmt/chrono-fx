@@ -12,7 +12,19 @@ import { pogrebetsky } from './far-east-roubles.js';
 import { BROCK, HARIGAMI } from './crop-units.js';
 import { CHACON, WORLD_TODAY } from './missing-currencies.js';
 import { MASAKI, PALLAVER_2015, PASQUIER } from './africa-money.js';
-import { AXES, BEAD_MONEY, SAGUIER } from './american-goods.js';
+import {
+	AXES,
+	AXES_1528,
+	AXES_IXTLILXOCHITL,
+	AXES_MOTOLINIA,
+	AXES_TETIQUIPA,
+	BEAD_MONEY,
+	CARATO_END,
+	CARATO_MARKET,
+	CARATO_UNIT,
+	CARATO_WORTH,
+	SAGUIER
+} from './american-goods.js';
 import { DENTALIUM_MONEY, CHUMASH_MONEY } from './american-goods-more.js';
 import { HANSEN_WANG, TAN_HORSES } from './rice-silk.js';
 import { GOODS_HISTORIES } from './goods-histories.js';
@@ -2594,7 +2606,18 @@ export const HISTORIES: History[] = [
 	},
 	{
 		id: 'X-MXH',
-		excerpts: [en(AXES[0]!.cites[0]!)]
+		excerpts: [
+			es(AXES_1528),
+			es(AXES_MOTOLINIA),
+			en(AXES[0]!.cites[0]!),
+			es(AXES_TETIQUIPA),
+			es(AXES_IXTLILXOCHITL)
+		]
+	},
+	{
+		// Ortegón's words of 1577 on the market first; then the unit and its worth.
+		id: 'X-ECQ',
+		excerpts: [es(CARATO_MARKET), en(CARATO_UNIT), es(CARATO_WORTH), en(CARATO_END)]
 	},
 	{
 		id: 'X-PYH',

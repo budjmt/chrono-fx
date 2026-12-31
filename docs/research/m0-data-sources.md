@@ -5666,6 +5666,13 @@ Nine goods with a recorded rate, and day wages for "In days of work". The eviden
 - **CC BY-NC 3.0 ES:** Spanoghe 1997; figures cited as facts.
 - **Public domain:** Chalmers 1893, Powers 1877, Yates 1877.
 
+## The Quijos' bone beads, and Mexico's axe-money (2026-12-31, R-136)
+
+The evidence and what was left out are in [axe-money.md](investigations/R-136-silver-pesos/axe-money.md).
+
+- **In copyright, figures cited as facts, with short quotes:** Oberem 1974 and Hartmann 1971 (read as page previews on Google Books), for `X-ECQ`, 1577–95, D and E; Ospina 1992 (_Procesos_ 3), for its note; Cobb and others 2022 (on ResearchGate) and Márquez Lorenzo 2021 (_Desacatos_), for the text on `X-MXH`.
+- **Public domain:** Motolinía's _Memoriales_ (1903 edition) and Ixtlilxochitl's _Obras históricas_ (1891 edition), for the text on `X-MXH`, whose rate is unchanged; and the _Relaciones geográficas de Indias: Perú_, vol. III (1897), for what a tomín was worth at Quito, the range on `X-ECQ`.
+
 ## Tabasco's cacao at Veracruz, 1701–1818 (2026-12-28, R-136)
 
 - **Ruiz Abreu (1994)**, in _Historia general de Tabasco_, II, p. 13; the same table is in his thesis (UNAM, 1993, Cuadro 2, p. 20), free to read online, all rights reserved; figures cited as facts. Prices in pesos by the carga (to 1761) and the fanega (from 1784), mostly from Mexico's national archive. Used for `X-MXC`, 39 years, D and E, with 1741 from Miño Grijalva (2013, p. 127), E.

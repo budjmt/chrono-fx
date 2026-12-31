@@ -40,6 +40,7 @@ const FIRST: Record<CurrencyId, CurrencyColour> = {
 	'X-CRR': { hue: 60, shade: -0.1, chroma: 0.55 }, // Costa Rican real
 	'X-CWP': { hue: 0, shade: -0.1, chroma: 0.55 }, // Curaçao peso
 	'X-DOR': { hue: 132, shade: -0.1 }, // Dominican peso (1844–1861)
+	'X-ECQ': { hue: 210, shade: 0.07 }, // Quijos bone-bead string (carato)
 	'X-HNR': { hue: 330, shade: -0.1, chroma: 0.55 }, // Honduran real
 	'X-MAI': { hue: 144, shade: -0.1 }, // Massachusetts Indian corn (bushel)
 	'X-MBV': { hue: 60, shade: 0.07, chroma: 0.55 }, // Made Beaver

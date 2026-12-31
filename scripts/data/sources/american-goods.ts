@@ -1,7 +1,8 @@
 /**
  * Goods that were money in the Americas, and day wages of Spanish America (R-136, 2026-12-29): Aztec
  * cotton cloaks, Oaxaca's copper axe-money, Potosí's coca, Paraguay's peso hueco, Chiloé's boards, the
- * Muisca's cotton cloths, sugar in the English West Indies and California's clam-shell beads. Each point
+ * Muisca's cotton cloths, sugar in the English West Indies and California's clam-shell beads; and, added
+ * 2026-12-31, the Quijos' strings of bone beads (R-136's axe-money.md). Each point
  * is a rate that its source states, or simple arithmetic on one (derived). Years without one have no
  * value. The evidence, with what was left out, is in docs/research/investigations/R-136-silver-pesos/
  * REPORT.md, section 35.
@@ -101,6 +102,24 @@ export const AMERICAN_GOODS: Currency[] = [
 		1871,
 		1897,
 		{ wiki: 'Shell money' }
+	),
+	// The years of the two reports that value it: Ortegón's of 1577 and Lobato de Sosa's of about 1595.
+	good(
+		'X-ECQ',
+		'Quijos bone-bead string (carato)',
+		[
+			'carato',
+			'chaquira',
+			'bone beads',
+			'bead money',
+			'Quijos',
+			'Baeza',
+			'Napo',
+			'Quito',
+			'Ecuador'
+		],
+		1577,
+		1595
 	)
 ];
 
@@ -173,6 +192,122 @@ export const AXES: Point[] = [
 				]
 			)
 		]
+	}
+];
+
+/** Dated witnesses to the axes as money, in order of time, for their page (R-136, axe-money.md). */
+export const AXES_1528 = read(
+	'Inventory of the arsenal of Mexico City, 1528, in Cobb, K. C. and others (2022). The Craft, Use, and Distribution of Axe-Monies in Mesoamerica. In Waves of Influence. Washington: Dumbarton Oaks, pp. 349 and 373',
+	'https://www.researchgate.net/publication/360932120_Cobb_et_al_2020_The_Craft_Use_and_Distribution_of_Axe-Monies_in_Mesoamerica',
+	'Hachuelas de cobre ques moneda de Guaxaca'
+);
+export const AXES_MOTOLINIA = read(
+	'Motolinía, T. de (about 1541). Memoriales. Mexico City, 1903, p. 330',
+	'https://archive.org/details/memorialesdefra00sngoog/page/n347',
+	'En otras partes usan mucho de unas monedas de cobre cuasi de hechura de tau, de anchor de tres ó cuatro dedos, delgadas, unas más y otras menos.'
+);
+export const AXES_TETIQUIPA = read(
+	'Relación de Tetiquipa (about 1580), in Márquez Lorenzo, E. (2021). La moneda de cobre en las sociedades mesoamericanas. Desacatos 66, p. 98',
+	'https://desacatos.ciesas.edu.mx/index.php/Desacatos/article/download/2084/1582/4769',
+	'las hachas de cobre que solían tributar, era moneda que corría y se vendía en los tianguis y mercados que se hacían en todos los dichos pueblos'
+);
+export const AXES_IXTLILXOCHITL = read(
+	'Alva Ixtlilxochitl, F. de (early 17th century). Obras históricas, vol. I. Mexico City, 1891, p. 56',
+	'https://archive.org/details/obras-historicas-i-fernando-de-alva-ixtlilxochitl/page/n44',
+	'Esta moneda no ha mucho tiempo que la han dejado los de Tultepec del mar del Sur'
+);
+
+// ── The Quijos' bone beads ────────────────────────────────────────────────────
+// Oberem and Hartmann report two manuscripts, which weren't seen: Diego de Ortegón's report of 1577 and
+// Diego Lobato de Sosa's memorial of about 1595 (f. 1v). Hartmann follows Oberem in part.
+const OBEREM = (page: number, quote: string | string[]) =>
+	read(
+		`Oberem, U. (1974). Trade and Trade Goods in the Ecuadorian Montaña. In P. J. Lyon (ed.), Native South Americans, p. ${page}`,
+		`https://books.google.com/books?id=KTr7DwAAQBAJ&pg=PA${page}`,
+		quote
+	);
+const HARTMANN = (quote: string | string[], report = '') =>
+	read(
+		`${report}Hartmann, R. (1971), in Archiv für Völkerkunde 25, p. 44`,
+		'https://books.google.com/books?id=DncLAAAAIAAJ&q=mitayos',
+		quote
+	);
+export const CARATO_MARKET = HARTMANN(
+	[
+		'de ocho a ocho días en ciertas partes tienen señaladas donde se juntan a un mercado que llaman ellos gato',
+		'allí venden lo que tienen así rropa como joyas de oro comyda e otras cosas'
+	],
+	'Ortegón, D. de (1577), report on the province of Quijos, in '
+);
+const TOMIN = 'una de estas chaquiras correspondía al valor de un tomín (= un real)';
+const MITAYOS = 'Servían para pagar a los mitayos';
+const CARATO_TOMIN = HARTMANN(TOMIN);
+export const CARATO_MITAYOS = HARTMANN(MITAYOS);
+export const CARATO_WORTH = HARTMANN([TOMIN, MITAYOS]);
+export const CARATO_UNIT = OBEREM(348, 'strings of twenty-four small bone beads');
+export const CARATO_END = OBEREM(
+	356,
+	'The old forms of trade reported to us, especially from Hatunquijos, are not found after the 17th century.'
+);
+/** Where the Quijos lived, and their rising. */
+export const QUIJOS_LAND = read(
+	'Ospina, P. (1992). La región de los Quijos: una tierra despojada de poderes (1578–1608). Procesos 3, pp. 4–5',
+	'https://dialnet.unirioja.es/descarga/articulo/8825557.pdf',
+	[
+		'El territorio propiamente Quijo estaba ubicado entre los ríos Coca y Napo',
+		'La rebelión de 1578 fue el inicio de un nuevo período para la región.'
+	]
+);
+const QUITO_1576 = 'Relaciones geográficas de Indias: Perú, vol. III. Madrid, 1897';
+const QUITO_TOMIN = [
+	read(
+		`Report of the treasury officers of Quito, 1576, in ${QUITO_1576}, p. 2`,
+		'https://archive.org/details/b24871771_0003/page/n49',
+		'vale un peso de plata marcada un peso y dos tomines deste oro'
+	),
+	read(
+		`Report on the offices of the Audiencia of Quito (undated), in ${QUITO_1576}, p. 25`,
+		'https://archive.org/details/b24871771_0003/page/n72',
+		[
+			'en oro á razón de 450 maravedís cada un peso de 22 quilates y medio',
+			'un peso de la dicha plata, que vale nueve reales'
+		]
+	)
+];
+/**
+ * What a tomín could be in the Audiencia of Quito then, in reales (derived). Low gold of the markets:
+ * 10 tomines to a silver peso of 9 reales. Good gold: an eighth of a peso of 450 maravedís, at 34 to the real.
+ */
+const LOW_GOLD_TOMIN = 9 / 10;
+const GOOD_GOLD_TOMIN = 450 / 8 / 34;
+const TOMIN_RANGE =
+	'At Quito then a tomín could be worth from nine tenths of a real, in the low gold of its markets, to about one and two thirds, in good gold: 8.9 to 4.8 strings to the dollar (derived).';
+const CARATO_RATE = [
+	OBEREM(348, 'one of these strings was worth one tomín'),
+	OBEREM(357, 'The tomín is an old silver coin (= 1 real = 1/8 peso)'),
+	CARATO_TOMIN,
+	...QUITO_TOMIN
+];
+export const CARATOS: Point[] = [
+	{
+		years: [1577, 1594],
+		value: 8,
+		low: 8 / GOOD_GOLD_TOMIN,
+		high: 8 / LOW_GOLD_TOMIN,
+		tier: 'E',
+		source: 'oberem-1974',
+		how: `An estimate: the rate reported about 1595, one silver real a string, carried back to 1577, across the Quijos’ rising of 1578. ${TOMIN_RANGE}`,
+		cites: CARATO_RATE
+	},
+	{
+		years: [1595, 1595],
+		value: 8,
+		low: 8 / GOOD_GOLD_TOMIN,
+		high: 8 / LOW_GOLD_TOMIN,
+		tier: 'D',
+		source: 'oberem-1974',
+		how: `One tomín a string between Spaniards and Indigenous people, by Diego Lobato de Sosa’s report of about 1595, as two historians give it, one partly after the other. Both take the tomín as a silver real, an eighth of the Spanish dollar. ${TOMIN_RANGE}`,
+		cites: CARATO_RATE
 	}
 ];
 
@@ -809,7 +944,25 @@ export const AMERICAN_WAGES: AncientAnchor[] = [
 	free(1704, 1731, 2.75),
 	free(1732, 1815, 3, [1.5, 4.8]),
 	potosi(1574, 1594, 3.5),
-	potosi(1595, 1649, 4)
+	potosi(1595, 1649, 4),
+	wage(
+		'X-ECQ',
+		[1577, 1577],
+		1,
+		'D',
+		'oberem-1974',
+		'A day’s work among the Quijos, east of Quito: one string of 24 bone beads, by Diego de Ortegón’s report of 1577, as a historian gives it.',
+		[OBEREM(348, 'worth a day’s work')]
+	),
+	wage(
+		'X-ECQ',
+		[1578, 1595],
+		1,
+		'E',
+		'oberem-1974',
+		'A day’s work among the Quijos: the string of beads reported in 1577, carried on as an estimate. By a report of about 1595, strings also paid mitayos, Indigenous people forced to work for Spaniards. It isn’t said how many a day.',
+		[OBEREM(348, 'worth a day’s work'), CARATO_MITAYOS]
+	)
 ];
 export const AMERICAN_WAGE_CITES = WAGE_CITES;
 /** Cacao by the load of 24,000 beans, for ancient.ts. */

@@ -624,6 +624,7 @@ const periods = new Map<string, Period[]>();
 		'X-BBS',
 		'X-AGS',
 		'X-USB',
+		'X-ECQ',
 		'X-MAI',
 		'X-USK',
 		'X-USL',

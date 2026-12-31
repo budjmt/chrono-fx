@@ -1448,6 +1448,13 @@ export const CONTEXT: Record<
 		tier: 'D',
 		context: 'The copper axe-money of Oaxaca in Spanish reales, from one letter of about 1548.'
 	},
+	'oberem-1974': {
+		group: 'fx',
+		tier: 'D',
+		tierNote: 'E for 1577–94 in silver, and for a day’s work after 1577.',
+		context:
+			'What a string of the Quijos’ bone beads was worth in Spanish silver and in days of work, from two colonial reports, as a historian gives them.'
+	},
 	'harlow-1926': {
 		group: 'fx',
 		tier: 'D',

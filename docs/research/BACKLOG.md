@@ -3610,6 +3610,10 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   price of deerskins for 1719–31, and Gallica's yearly reports on the colonial banks for `X-GPF`, 1862–82 (E).
   2026-12-31: `X-USK` valued in 1809 from the Fort Wayne trading house's account book (§40 there). Leads: the rest of that book
   (Griswold 1927, lent by archive.org) for 1802–11, and Alden 1976, p. 121, for Pará's cacao.
+  2026-12-31: axe-money searched again ([axe-money.md](investigations/R-136-silver-pesos/axe-money.md)). `X-ECQ` added: the Quijos'
+  strings of bone beads, east of Quito, 1577–95 (D, E). Still no rate for axe-money in Ecuador and Peru, and no estimate made, as it
+  would mislead. Leads: the two reports behind `X-ECQ`, Ortegón's (Oberem, _Zeitschrift für Ethnologie_ 83, 1958, pp. 230–51) and Lobato
+  de Sosa's (Landázuri, 1989, to p. 388).
   <a id="r-044"></a>
 
 **Closed 2026-12-24 by Claude Code** (commit `R-037, …: …`). A verdict for each chain the question names:

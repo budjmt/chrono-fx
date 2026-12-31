@@ -15,6 +15,7 @@ import {
 	AXES,
 	BARBADOS_SUGAR,
 	BOARDS,
+	CARATOS,
 	CLAM_BEADS,
 	CLOAKS,
 	CLOTHS,
@@ -1341,6 +1342,7 @@ export const TRADE_UNIT_SERIES: AncientSeries[] = [
 	{ id: 'X-AGS', hub: 'X-XSD', reach: 0, anchors: points('X-AGS', LEEWARD_SUGAR) },
 	// 80 to the dollar in 1877 and 120 in 1897, both among the Pomo and their neighbours
 	{ id: 'X-USB', hub: 'USD', reach: 20, anchors: points('X-USB', CLAM_BEADS) },
+	{ id: 'X-ECQ', hub: 'X-XSD', reach: 0, anchors: points('X-ECQ', CARATOS) },
 	// The longest gap between the taxes found is of three years.
 	{ id: 'X-MAI', hub: 'X-MAC', reach: 3, anchors: points('X-MAI', CORN) },
 	// 18 years part the rates of 1788 and 1806, all of about a dollar, though 1788’s may be two.
