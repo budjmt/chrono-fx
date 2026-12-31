@@ -5799,3 +5799,7 @@ Each now has its own icon. The files, licences and photographers are in [scripts
 - **The Creek chalk (`X-USH`):** a deer. The painting of Benjamin Hawkins with Creek people (about 1805, public domain) shows farming, not the deerskin trade, and was not used.
 
 **Not used:** Commons's photographs of the "Trilha do Cacau" at Belém, which show the river and no cacao; shell money at the Smithsonian marked "usage conditions apply"; and the kernels on p. 167 of Weatherwax's _Story of the Maize Plant_ (1923), too small for an icon.
+
+**Six more, the same day:** `X-XAL`, `X-MMA`, `X-JPK`, `X-YER` and `X-THC` have pictures of the coins or the shell itself ([list](../../scripts/pictures/README.md#six-more-currencies-without-a-picture-2026-12-31)).
+`X-ECQ` has a stand-in, a necklace from the Napo river. For the Quijos' bone beads, these were searched without a find: Berlin's Ethnological Museum (Ecuador, Napo, Quijos, chaquira and bone beads) and Commons's categories for bone beads, Quijos and
+the older art of Ecuador. The American Numismatic Society has four Rasulid dirhams, none with a photograph.

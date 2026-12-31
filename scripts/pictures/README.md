@@ -1231,6 +1231,17 @@ Asked for under R-128. Most are goods, so most pictures are of the good itself, 
   emancipated ([Race and Regency](https://www.raceandregency.org/clarksviews)). They were drawn as enslaved, and the caption says so.
 - **Icons without faces:** X-AGS is cut to one hogshead, and X-NGK and X-TDT to the loom and the strip. The gallery shows all three whole.
 
+## Six more currencies without a picture, 2026-12-31
+
+Currencies catalogued since the last pass (R-128).
+
+- **American Numismatic Society**, Public Domain Mark: Alexander's drachm (X-XAL, 1944.100.80994, struck at Babylon, dated 325–323 BCE), two silver coins of Arakan (X-MMA, 1925.11.7 and 1920.146.27, which it calls tikals), and three of Japan's
+  imperial coins (X-JPK, 2004.7.2, 2004.7.4 and 2004.7.13). It says that the backs of the first two Japanese coins are blank.
+- **Commons:** both sides of the Khalili Collections' Rasulid dirham (X-YER, arc.mx 0061, CC BY-SA 3.0 IGO). Its page says "It has been suggested" that the coin was struck at Mina for al-Mansur Umar, and the caption keeps the doubt.
+- **iNaturalist:** a money cowrie from Thailand, both sides (X-THC, observation 379658619, CC0, Al Kordesch).
+- **Ethnologisches Museum, Berlin:** a necklace of glass beads and monkeys' teeth from the Napo, given by Wilh. Schroeter in 1907 (X-ECQ, V A 61299, CC BY-NC-SA 4.0). **A stand-in, and its caption says so:** the money was strings of small bone beads.
+- **Not used:** Commons's `Bia value cowry shell.png`, a spotted shell that isn't the money cowrie.
+
 ## Three captions checked on 2026-12-25
 
 - **Genbun koban (X-JPR):** Commons's `Genbun Inari Koban Kin.jpg` was taken out. It shows two foxes facing a jewel,

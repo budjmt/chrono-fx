@@ -2241,6 +2241,101 @@ export const COMMONS_AUTHORS: Record<string, string> = {
 };
 
 export const OUTSIDE_FILES: Record<string, OutsideFile> = {
+	// R-128, 2026-12-31: six more currencies that had no picture.
+	'Drachm of Alexander, Babylon, front (ANS 1944.100.80994)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1944/1944.100.80994.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1944.100.80994',
+		license: 'Public domain',
+		author: 'ANS 1944.100.80994. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Drachm of Alexander, Babylon, back (ANS 1944.100.80994)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1944/1944.100.80994.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1944.100.80994',
+		license: 'Public domain',
+		author: 'ANS 1944.100.80994. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Arakan tanka of 1742–43, front (ANS 1925.11.7)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1925/1925.11.7.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1925.11.7',
+		license: 'Public domain',
+		author: 'ANS 1925.11.7. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Arakan tanka of 1742–43, back (ANS 1925.11.7)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1925/1925.11.7.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1925.11.7',
+		license: 'Public domain',
+		author: 'ANS 1925.11.7. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Arakan tanka of 1612–13, front (ANS 1920.146.27)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1920/1920.146.27.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1920.146.27',
+		license: 'Public domain',
+		author: 'ANS 1920.146.27. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Arakan tanka of 1612–13, back (ANS 1920.146.27)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1920/1920.146.27.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1920.146.27',
+		license: 'Public domain',
+		author: 'ANS 1920.146.27. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Wadō Kaichin copper coin, front (ANS 2004.7.2)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2004/2004.7.2.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/2004.7.2',
+		license: 'Public domain',
+		author: 'ANS 2004.7.2. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Jingū Kaihō copper coin, front (ANS 2004.7.4)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2004/2004.7.4.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/2004.7.4',
+		license: 'Public domain',
+		author: 'ANS 2004.7.4. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Kengen Taihō coin of 958, front (ANS 2004.7.13)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2004/2004.7.13.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/2004.7.13',
+		license: 'Public domain',
+		author: 'ANS 2004.7.13. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Kengen Taihō coin of 958, back (ANS 2004.7.13)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2004/2004.7.13.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/2004.7.13',
+		license: 'Public domain',
+		author: 'ANS 2004.7.13. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Money cowrie from Thailand, underside (iNaturalist 379658619)': {
+		image: 'https://inaturalist-open-data.s3.amazonaws.com/photos/694497892/original.jpg',
+		page: 'https://www.inaturalist.org/observations/379658619',
+		license: 'CC0',
+		licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+		author: 'Al Kordesch',
+		via: 'iNaturalist'
+	},
+	'Money cowrie from Thailand, back (iNaturalist 379658619)': {
+		image: 'https://inaturalist-open-data.s3.amazonaws.com/photos/694497923/original.jpg',
+		page: 'https://www.inaturalist.org/observations/379658619',
+		license: 'CC0',
+		licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+		author: 'Al Kordesch',
+		via: 'iNaturalist'
+	},
+	'Necklace from the Napo river, Ecuador (Berlin V A 61299)': {
+		image: 'https://search.smb.museum/media/images/originals/207/001/1207460.V%20A%2061299.jpg',
+		page: 'https://search.smb.museum/object/obj-171248',
+		license: 'CC BY-NC-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+		author: 'Staatliche Museen zu Berlin, Ethnologisches Museum / Silke Karg',
+		via: 'the Staatliche Museen zu Berlin’s online collection'
+	},
 	// R-128, 2026-12-31: pictures for currencies that had none.
 	'South Arabian silver unit, imitation of Athens, front (ANS 1944.100.69451)': {
 		image: 'https://numismatics.org/collectionimages/19001949/1944/1944.100.69451.obv.noscale.jpg',
@@ -5917,6 +6012,38 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
  */
 export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 	// R-128, 2026-12-31: currencies that had no picture.
+	'X-XAL': {
+		file: 'Drachm of Alexander, Babylon, front (ANS 1944.100.80994)',
+		shape: 'coin',
+		alt: 'Drachm struck at Babylon, about 325–323 BCE: Heracles in a lion’s skin, and Zeus on a throne with Alexander’s name (American Numismatic Society)'
+	},
+	'X-MMA': {
+		file: 'Arakan tanka of 1742–43, front (ANS 1925.11.7)',
+		shape: 'coin',
+		alt: 'Silver tanka of Arakan, 1742–43, with writing in Rakhine on both sides (American Numismatic Society)'
+	},
+	'X-JPK': {
+		file: 'Wadō Kaichin copper coin, front (ANS 2004.7.2)',
+		shape: 'coin',
+		alt: 'Wadō Kaichin, the first of the imperial coins, of copper, 708–760 (American Numismatic Society)'
+	},
+	'X-YER': {
+		file: 'Khalili Collection Hajj and Arts of Pilgrimage arc.mx 0061.1.jpg',
+		shape: 'coin',
+		alt: 'Silver dirham of 636 AH (1238–39), thought to have been struck at Mina, near Mecca, for the first Rasulid sultan, al-Mansur Umar (Khalili Collections)'
+	},
+	'X-THC': {
+		file: 'Money cowrie from Thailand, underside (iNaturalist 379658619)',
+		shape: 'object',
+		alt: 'A money cowrie found in Thailand, 2026, from below and above. This is the kind of shell that was money there'
+	},
+	'X-ECQ': {
+		file: 'Necklace from the Napo river, Ecuador (Berlin V A 61299)',
+		shape: 'object',
+		crop: { x: 0.02, y: 0.12, width: 0.94, height: 0.8 },
+		trim: false,
+		alt: 'A necklace from the Napo river in Ecuador, collected by 1907: glass beads and monkeys’ teeth. No picture was found of the Quijos’ own strings, of 24 small bone beads'
+	},
 	'X-AGS': {
 		file: 'Shipping Sugar, Antigua.jpg',
 		shape: 'object',
@@ -8229,6 +8356,25 @@ export const PICTURE_YEARS: Record<string, number> = {
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	// R-128, 2026-12-31: how shell money was made
+	'X-MMA': [
+		{
+			file: 'Arakan tanka of 1612–13, front (ANS 1920.146.27)',
+			shape: 'coin',
+			alt: 'Silver tanka of Arakan, 1612–13, with Rakhine on one side and Persian and Nagari on the other (American Numismatic Society)'
+		}
+	],
+	'X-JPK': [
+		{
+			file: 'Jingū Kaihō copper coin, front (ANS 2004.7.4)',
+			shape: 'coin',
+			alt: 'Jingū Kaihō, copper, 765–796 (American Numismatic Society)'
+		},
+		{
+			file: 'Kengen Taihō coin of 958, front (ANS 2004.7.13)',
+			shape: 'coin',
+			alt: 'Kengen Taihō of 958, the last of the twelve issues: small, and its writing hardly legible (American Numismatic Society)'
+		}
+	],
 	'X-USB': [
 		{
 			file: 'Pomo Indian drilling shell money with primitive hand drill.jpg',
