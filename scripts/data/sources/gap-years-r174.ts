@@ -1381,7 +1381,120 @@ const LEGAL: CrossRate[] = (
 }));
 
 /** These replace an official rate that another source gives; the year's note says what that was. */
-export const R174_REPLACE: CrossRate[] = [...REPLACED, ...AFRICA, ...LEGAL];
+// ── Bolivia 1950–56 and Korea 1946–55 (the user's request of 2026-12-31) ───────
+/** Shares of imports paid at 60, 100, 130 and 190 bolivianos to the dollar. */
+const BOLIVIA_IMPORTS = book('bcb-historia-monetaria-t2', 153, [
+	'ASIGNACIÓN DE TIPOS DE CAMBIO DIFERENCIADOS PARA LAS IMPORTACIONES, 1950-1952'
+]);
+const BOLIVIA_FREE = read(
+	'Martner, G. (1962). “Un análisis estructural de la inflación en Bolivia”, El Trimestre Económico 29 (116), p. 611, quoting CEPAL (1958)',
+	'https://www.eltrimestreeconomico.com.mx/index.php/te/article/view/2920',
+	'El mercado libre se proveía de las divisas provenientes del turismo, de las importaciones de capitales y de una parte del producto de las exportaciones, y servía para atender las necesidades de los importadores de artículos no esenciales, de viajeros'
+);
+/** The free market by the month: Martner (1962), table 9, p. 612, from the Banco Central de Bolivia. */
+export const BOLIVIANO_MONTHS: Record<number, number[]> = {
+	1953: [400, 375, 410, 520, 650, 550, 575, 625, 600, 650, 675, 950],
+	1954: [1120, 1450, 1400, 1450, 1525, 1500, 1450, 1500, 1475, 1465, 1810, 1820],
+	1955: [2054, 2109, 2500, 2688, 2554, 2764, 2898, 3083, 3470, 3876, 4000, 4018],
+	1956: [4513, 4781, 5670, 5707, 6330, 6765, 8310, 8703, 10633, 11604, 12100, 7760]
+};
+const KOREA_OFFICIAL = book(
+	'yoo-2008',
+	7,
+	'The exchange rate applied mostly to settlements of military government liabilities against the private sector and other minor transactions.'
+);
+const KOREA_WAR = book(
+	'yoo-2008',
+	8,
+	'the exchange rate was kept low and devaluation was delayed as long as possible'
+);
+const KOREA_BIDS = doc(
+	'irwin-korea-2025',
+	'The bidding rate in 1954 was 460-690 won per dollar when the official rate was 180'
+);
+const BOLIVIA_KOREA: CrossRate[] = (
+	[
+		...(
+			[
+				[1950, [49, 51, 0, 0]],
+				[1951, [58, 42, 0, 0]],
+				[1952, [45, 48, 5, 2]]
+			] as const
+		).map(([year, [a, b, c, d]]) => [
+			'BOL',
+			year,
+			(a * 60 + b * 100 + c * 130 + d * 190) / 100,
+			'C',
+			'bcb-historia-monetaria',
+			`What importers paid on average: ${a}% of imports at 60 bolivianos, ${b}% at 100${c ? `, ${c}% at 130 and ${d}% at 190` : ''} (derived). On the free market a dollar cost about ${{ 1950: 131, 1951: 190, 1952: 227 }[year]}. ${cited(BOLIVIA_IMPORTS)}`
+		]),
+		...Object.entries(BOLIVIANO_MONTHS).map(([y, months]) => [
+			'BOL',
+			Number(y),
+			mean(months),
+			'C',
+			'martner-1962',
+			`The legal free market’s rate, the average of the central bank’s monthly figures (derived). The official rate was ${{ 1953: '60, then 190 from 14 May', 1954: '190', 1955: '190', 1956: '190 until December' }[Number(y)]}, for minerals sold by the state’s mines and for essential imports. ${cited(BOLIVIA_FREE)}`
+		]),
+		...(
+			[
+				[1946, 120, '15', KOREA_OFFICIAL],
+				[1947, 380, '15, then 50 from July', KOREA_OFFICIAL],
+				[1948, 1100, '50, then 440 to 450 from October', KOREA_OFFICIAL],
+				[1949, 3250, '450, then 900 from June', KOREA_OFFICIAL],
+				[1950, 5100, '900 to 2,500', KOREA_WAR],
+				[1951, 7500, '2,500, then 6,000 from November', KOREA_WAR],
+				[1952, 10500, '6,000', KOREA_WAR],
+				[1953, 27500, '6,000, then 18,000 from December', KOREA_WAR]
+			] as const
+		).map(([year, rate, official, cite]) => [
+			'KRO',
+			year,
+			rate,
+			'D',
+			'reinhart-parallel',
+			`The black market’s rate, one figure for the whole year. The official rate was ${official}, ${year < 1950 ? 'hardly used in private trade' : 'used during the war above all to repay won lent to the UN’s forces'}. ${cited(cite)}`
+		]),
+		[
+			'KRH',
+			1953,
+			275,
+			'D',
+			'reinhart-parallel',
+			`The black market’s rate, one figure for the whole year; dollar notes fetched 264 in August and 387 in December. The official rate was 60, then 180 from December, used above all to repay won lent to the UN’s forces. ${cited(KOREA_WAR)}`
+		],
+		[
+			'KRH',
+			1954,
+			mean([460, 690]),
+			'D',
+			'irwin-korea-2025',
+			`The middle of what importers bid for dollars, 460 to 690 hwan (derived). Dollar notes fetched 387 in December 1953 and 711 a year later. The official rate was 180. ${cited(KOREA_BIDS)}`
+		],
+		[
+			'KRH',
+			1955,
+			mean([780, 800, 770, 740, 725, 780, 740, 790, 770, 735, 820, 910]),
+			'D',
+			'reinhart-parallel',
+			`The black market’s rate, the average of monthly figures; dollar notes fetched 748 to 802 from January to August (Yoo 2008, p. 9). The official rate was 180, then 500 from 15 August. ${cited(KOREA_WAR)}`
+		]
+	] as [CurrencyId, number, number, Tier, string, string][]
+).map(([id, year, ratio, tier, source, note]) => ({
+	id,
+	to: 'USD',
+	year,
+	ratio,
+	source,
+	tier,
+	note
+}));
+
+/** The won of 1946–49 has no database rate to replace. */
+const isEarlyWon = (p: CrossRate) => p.id === 'KRO' && p.year < 1950;
+const BOLIVIA_KOREA_KNOWN = BOLIVIA_KOREA.filter((p) => !isEarlyWon(p));
+
+export const R174_REPLACE: CrossRate[] = [...REPLACED, ...AFRICA, ...LEGAL, ...BOLIVIA_KOREA_KNOWN];
 
 const DINAR: CrossRate[] = (
 	[
@@ -2116,6 +2229,7 @@ export const R174_PEGS: Peg[] = [
 ];
 
 export const R174_CROSS: CrossRate[] = [
+	...BOLIVIA_KOREA.filter(isEarlyWon),
 	...SIAM,
 	...SAUDI,
 	...PERSIA,
@@ -2302,6 +2416,10 @@ export const R174_LINKS: Record<CurrencyId, CurrencyId> = {
 };
 
 export const R174_CITES: { label: string; cite: Citation }[] = [
+	{ label: 'BOL 1950–52', cite: BOLIVIA_IMPORTS },
+	{ label: 'BOL 1953–56', cite: BOLIVIA_FREE },
+	...[KOREA_OFFICIAL, KOREA_WAR].map((cite) => ({ label: 'KRO 1946–52 and KRH 1953–55', cite })),
+	{ label: 'KRH 1954', cite: KOREA_BIDS },
 	...[CIA_EGYPT, EGYPT_1985, EGYPT_1986, EGYPT_1988, EGYPT_1989].map((cite) => ({
 		label: 'EGP 1985–90',
 		cite

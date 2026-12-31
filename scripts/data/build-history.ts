@@ -353,6 +353,8 @@ const SHORT: Record<string, string> = {
 	'cbn-afem': 'the Central Bank of Nigeria',
 	'us-treasury-rates': 'the US Treasury',
 	'banguat-tc': 'the Bank of Guatemala',
+	'martner-1962': 'Martner (1962)',
+	'irwin-korea-2025': 'Irwin (2025)',
 	'bsi-dinar-history': 'the Bank of Slovenia',
 	'gosbank-usd': 'the State Bank of the USSR',
 	'frus-china-1944': 'US diplomatic papers',

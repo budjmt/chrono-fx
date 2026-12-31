@@ -93,9 +93,9 @@ The IMF's reports read here start in 1981, so the earlier cases need other sourc
 
 | Currency, years                                   | What is known                                                                                                                    | What would settle it                                                    |
 | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| Bolivia, 1951–56                                  | Likely to switch: "Official rate is inoperative by mid 1950s" (Reinhart 2002, country histories)                                 | Eder (1968); IMF reports on exchange restrictions, 1950s                |
-| Austria, 1946–48                                  | The military rate was adopted "for commercial transactions"; premium of 1,150% in November 1947 (same)                           | The WIFO's monthly reports (links dead); a Swiss price for schilling notes |
-| Korea, 1946–54                                    | A search summary of an NBER chapter (c4064) says the official rate covered "a very narrow range of transactions". **Unverified** | That chapter: the site refused the download                             |
+| Bolivia, 1951–56 | **Settled 2026-12-31:** import rates for 1950–52 and the legal free market for 1953–56; see the last section | — |
+| Austria, 1946–48 | **Kept at 10**; see the last section | — |
+| Korea, 1946–54 | **Settled 2026-12-31:** the black market for 1946–55; see the last section | — |
 | Turkey, 1955–58                                   | Several rates; premium in three digits (Reinhart 2002)                                                                          | Krueger (1974), ch. IV and VIII                                         |
 | Chile, 1952–53 and 1971–73                        | Six rates by 1973, the highest 52 times the lowest (Universidad Católica, doc. 160, p. 4 of the PDF)                              | Imports by rate; perhaps a weighted average, not the black market       |
 | Indonesia, 1947–48, 1955 and 1959–61              | Several rates; the user kept the guilder's                                                                                       | Effective import rates, 1955 and 1959–61                                |
@@ -113,8 +113,42 @@ The IMF's reports read here start in 1981, so the earlier cases need other sourc
 1. **Switch to the black-market rate, D:** Guinea 1981–85, Ghana 1977–82 and Uganda 1975–80: 17 currency-years. **Done.** Ghana 1979 averages the six months the workbook has.
 2. **Use the legal market rate, C:** Egypt 1987–89 and Nigeria 1995–98 once their yearly averages are found; Guatemala and El Salvador 1985, Haiti
    1989–90 and Syria 1985–86 if more than a year-end figure is found. **Done the same day** where averages were found: see the next section.
-3. **Keep the rest**, with the market's rate in the note, until there is better evidence. Bolivia, Austria and Korea come first.
+3. **Keep the rest**, with the market's rate in the note, until there is better evidence. Bolivia, Austria and Korea came first: see the last section.
 4. **Don't use RR** for El Salvador, Haiti or Guatemala.
+
+## Bolivia, Austria and Korea (2026-12-31)
+
+| Currency | Years | Rate now | Before | Tier |
+| --- | --- | --- | --- | --- |
+| `BOL` | 1950–52 | 80.4, 76.8, 85.3 | 55.5, 60, 60 | C |
+| `BOL` | 1953–56 | 581.7, 1,497, 3,001, 7,740 | 146.6, 189.9, 189.9, 840.5 | C; D where prices more than doubled |
+| `KRO` | 1946–53 | 120, 380, 1,100, 3,250, 5,100, 7,500, 10,500, 27,500 | 15, 31.3, 150.5, 698, 1,617, 3,083, 6,000, 7,000 | D |
+| `KRH` | 1953–55 | 275, 575, 780 | 70, 180, 313.3 | D |
+| `ATS` | 1946–48 | 10 (kept) | 10 | C, D, C |
+
+**Bolivia: a second, legal rate.**
+
+- **For:** a legal free market ran beside the official one. It served importers of non-essentials, travellers and people moving savings, and was fed by tourism, capital and part of export earnings (CEPAL 1958, in Martner 1962, p. 611, page image). The central bank's months (Martner, tables 6 and 9) and RR's agree: 1953 averages 581.7 in both, 1954 1,497.1 in both, 1955 3,001 against 3,078, 1956 7,740 against 7,883.
+- **Against:** the state's mines were paid 190 for their dollars and essential imports were charged it (Banco Central de Bolivia, Historia monetaria, vol. 2, p. 154). No source read gives the share of trade at each rate after 1952.
+- **1950–52 differ:** that history (p. 153, table 3.4) gives the shares of imports at 60, 100, 130 and 190, so the app shows their weighted average (derived), not the free market's 131, 190 and 227.
+- **Months:** 1953–56 have the central bank's.
+
+**Korea: an official rate closed to trade.**
+
+- **For:** it "applied mostly to settlements of military government liabilities against the private sector and other minor transactions" (Yoo 2008, p. 7). In the war it was held low because the UN's forces repaid won advances in dollars at it (p. 8).
+- **Against:** those repayments were 62% of foreign-exchange receipts in 1952 and 70% in 1953 (Yoo, note 12), so much of the state's own dealing was at the official rate.
+- **Weak years:** RR repeats one figure all year until 1954. Nothing read here confirms 1946–52. A US paper of early 1953 calls 18,000 won "or more" realistic (FRUS 1952–54, vol. XV, doc. 385), so 10,500 for 1952 may be low by its end.
+- **Confirmed years:** dollar notes fetched 264 hwan in August 1953 and 387 in December (RR: 275), and 748–802 from January to August 1955 (RR: 780). For 1954 RR's 760 is above every dated note price that year (656 in November, 711 in December), so the app takes the middle of importers' bids, 460–690 (Irwin 2025).
+
+**Austria: kept.**
+
+- **For switching:** the black market's 65, 75 and 60 are supported from outside. Schilling notes fetched 15 Swiss francs per 100 in April 1949, about 29 to the dollar at the official 4.30 (derived), against RR's 28.5. December 1947's 1.50 francs gives about 287, but the notes were then being exchanged three old for one new; a third of that is 96, against RR's 95 (an inference). Source: BIS, 19th Annual Report, p. 42.
+- **Against, and why it stays:** foreign-trade figures were reckoned at 10 until late 1949, and Marshall Plan fats still at 10 in early 1950 (WIFO, Monatsberichte 3/1950, pp. 110 and 123). The BIS calls the notes sold abroad smuggled.
+- **The better answer:** retention quotas and clearing gave almost every type of goods its own rate (Breuss 2018, p. 15 of the paper). An average of those would beat both, but no figures were found. The WIFO's reports for 1947–48 would be the place; the addresses tried were dead.
+
+**Jumps:** Bolivia now rises from 42 to 80 in 1949–50 and from 85 to 582 in 1952–53, and joins 1957 smoothly (7,740 to 8,169). Korea rises from 15 to 120 in 1945–46 and falls from 780 to 500 in 1955–56, when the official rate was about half the market's.
+
+**Not opened:** the NBER chapter on Korea and vobolex.org (403).
 
 ## Limits
 

@@ -31,6 +31,7 @@ import {
 	run
 } from './older-inflations.js';
 import { AT_1919_RATES, EE_1919_RATES, HU_1919_RATES } from './gap-years-fx.js';
+import { BOLIVIANO_MONTHS } from './gap-years-r174.js';
 import { RU_MONTHLY_PRICES, RU_MONTHLY_RATES } from './soviet.js';
 import { PRIMORYE_MONTHLY } from './civil-war-roubles.js';
 import { CHITA_MONTHLY, FER_MONTHLY } from './far-east-roubles.js';
@@ -408,6 +409,23 @@ const CEDI_MONTHS: Months = new Map([
 ]);
 
 export const HYPERINFLATIONS: Hyperinflation[] = [
+	{
+		// Bolivia's legal free market; the yearly rates average these months (R-174).
+		economy: 'BO',
+		years: [1953, 1956],
+		rates: [
+			{
+				currency: 'BOL',
+				source: 'martner-1962',
+				values: new Map(
+					Object.entries(BOLIVIANO_MONTHS).flatMap(([y, months]) => [...run(Number(y), 1, months)])
+				),
+				tier: 'C',
+				market: true,
+				note: 'The legal free market’s rate. The official one was 60, then 190 from 14 May 1953 until December 1956.'
+			}
+		]
+	},
 	{
 		// Two spells of high inflation, whose prices the databases have.
 		economy: 'GH',

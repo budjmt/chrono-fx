@@ -48,6 +48,13 @@ export const DOCS: Record<
 	{ citation: string; url: string; text: string; html?: true; workbook?: string }
 > = {
 	// The digital assets' own documents, for their pages (sources/asset-facts.ts).
+	'irwin-korea-2025': {
+		citation:
+			'Irwin, D. (2025). “From Hermit Kingdom to Miracle on the Han: Sources of Policy Change in Korea’s Trade Transformation”, KDI Journal of Economic Policy 47 (2)',
+		url: 'https://kdijep.org/v.47/2/1/From+Hermit+Kingdom+to+Miracle+on+the+Han:+Sources+of+Policy+Change+in+Korea%E2%80%99s+Trade+Transformation',
+		text: 'https://kdijep.org/v.47/2/1/From+Hermit+Kingdom+to+Miracle+on+the+Han:+Sources+of+Policy+Change+in+Korea%E2%80%99s+Trade+Transformation',
+		html: true
+	},
 	'bitcoin-faq': {
 		citation: 'Bitcoin.org, “Frequently Asked Questions”',
 		url: 'https://bitcoin.org/en/faq',
@@ -6985,6 +6992,12 @@ export const BOOKS = {
 		url: 'https://deriv.nls.uk/dcn23/1903/1716/190317167.23.pdf',
 		file: '.cache/books/lon-course-1946.pdf',
 		offset: 8
+	},
+	'yoo-2008': {
+		citation: 'Yoo, J. (2008). Korea’s Rapid Export Expansion: When and How It Started. KDI School',
+		url: 'https://mes.re.kr/aFiles/2017/monthly_1493707686.pdf',
+		file: '.cache/books/yoo-2008.pdf',
+		offset: 1
 	},
 	'bcb-historia-monetaria-t2': {
 		citation:

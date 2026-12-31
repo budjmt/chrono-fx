@@ -595,3 +595,13 @@ describe('Ghana’s black market by the month (R-174)', () => {
 		}
 	});
 });
+
+describe('Bolivia’s free market by the month (R-174)', () => {
+	it('has the central bank’s months of 1953–56', () => {
+		const month = (y: number, m: number) =>
+			monthPointAt(monthly.fx.BOL, monthAt(monthNumber(y, m)))!;
+		expect(month(1953, 1)).toMatchObject({ value: 400, tier: 'C' });
+		expect(month(1956, 11)).toMatchObject({ value: 12100, tier: 'C' });
+		expect(month(1956, 12)).toMatchObject({ value: 7760, tier: 'C' });
+	});
+});

@@ -9375,45 +9375,9 @@ export const FX_PEGS: Peg[] = [
 		id: 'KRO',
 		to: 'USD',
 		ratio: 15,
-		years: [1945, 1946],
+		years: [1945, 1945],
 		tier: 'C',
 		note: 'Derived from the official rates listed in the article: 15 won to the dollar.',
-		cite: wiki(
-			'South Korean won',
-			'The South Korean won initially had a fixed exchange rate to the U.S. dollar at a rate of 15 won to 1 dollar.'
-		)
-	},
-	{
-		id: 'KRO',
-		to: 'USD',
-		ratio: 31.3,
-		years: [1947, 1947],
-		tier: 'C',
-		note: 'Derived from the official rates listed in the article: 15 won to the dollar until 14 July 1947, then 50: the average by days.',
-		cite: wiki(
-			'South Korean won',
-			'The South Korean won initially had a fixed exchange rate to the U.S. dollar at a rate of 15 won to 1 dollar.'
-		)
-	},
-	{
-		id: 'KRO',
-		to: 'USD',
-		ratio: 150.5,
-		years: [1948, 1948],
-		tier: 'C',
-		note: 'Derived from the official rates listed in the article: 50 won to the dollar until September 1948, then 450: the average by days.',
-		cite: wiki(
-			'South Korean won',
-			'The South Korean won initially had a fixed exchange rate to the U.S. dollar at a rate of 15 won to 1 dollar.'
-		)
-	},
-	{
-		id: 'KRO',
-		to: 'USD',
-		ratio: 698,
-		years: [1949, 1949],
-		tier: 'C',
-		note: 'Derived from the official rates listed in the article: 450 won to the dollar until 13 June 1949, then 900 for most uses: the average by days.',
 		cite: wiki(
 			'South Korean won',
 			'The South Korean won initially had a fixed exchange rate to the U.S. dollar at a rate of 15 won to 1 dollar.'

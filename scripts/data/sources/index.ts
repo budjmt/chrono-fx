@@ -2633,6 +2633,36 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.govinfo.gov/app/details/GOVPUB-T63_100-7eddaf4273a66e80b5be6d4909795a8e'
 		}
 	},
+	'martner-1962': {
+		id: 'martner-1962',
+		name: 'Martner (1962): Bolivia’s free-market dollar by the month, 1953–1956',
+		url: 'https://www.eltrimestreeconomico.com.mx/index.php/te/article/view/2920',
+		license: 'In copyright (El Trimestre Económico); figures cited as facts',
+		ref: {
+			type: 'article',
+			author: 'Martner, G.',
+			date: '1962',
+			title: 'Un análisis estructural de la inflación en Bolivia',
+			container: 'El Trimestre Económico 29 (116)',
+			detail: 'table 9, p. 612, from the Banco Central de Bolivia',
+			url: 'https://www.eltrimestreeconomico.com.mx/index.php/te/article/view/2920'
+		}
+	},
+	'irwin-korea-2025': {
+		id: 'irwin-korea-2025',
+		name: 'Irwin (2025): bids for dollars in South Korea, 1954',
+		url: 'https://kdijep.org/v.47/2/1/From+Hermit+Kingdom+to+Miracle+on+the+Han:+Sources+of+Policy+Change+in+Korea%E2%80%99s+Trade+Transformation',
+		license: 'CC BY 4.0',
+		ref: {
+			type: 'article',
+			author: 'Irwin, D.',
+			date: '2025',
+			title:
+				'From Hermit Kingdom to Miracle on the Han: Sources of Policy Change in Korea’s Trade Transformation',
+			container: 'KDI Journal of Economic Policy 47 (2)',
+			url: 'https://kdijep.org/v.47/2/1/From+Hermit+Kingdom+to+Miracle+on+the+Han:+Sources+of+Policy+Change+in+Korea%E2%80%99s+Trade+Transformation'
+		}
+	},
 	'banguat-tc': {
 		id: 'banguat-tc',
 		name: 'Banco de Guatemala: the quetzal’s yearly exchange rates',
@@ -9733,14 +9763,14 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'bcb-historia-monetaria': {
 		id: 'bcb-historia-monetaria',
-		name: 'Banco Central de Bolivia, Historia monetaria de Bolivia, vol. 2: bolivianos to the pound, 1911–1929',
+		name: 'Banco Central de Bolivia, Historia monetaria de Bolivia, vol. 2: bolivianos to the pound, 1911–1929, and import rates, 1950–1952',
 		url: 'https://archive.org/details/historia-monetaria-de-bolivia-t-2',
-		license: 'Banco Central de Bolivia; figures measured on a chart, cited with attribution',
+		license: 'Banco Central de Bolivia; figures cited with attribution',
 		ref: {
 			type: 'book',
 			author: 'Banco Central de Bolivia',
 			title: 'Historia monetaria de Bolivia, vol. 2',
-			detail: 'chart 2.1, p. 82, from Pacheco (2005)',
+			detail: 'chart 2.1, p. 82, from Pacheco (2005); table 3.4, p. 153',
 			publisher: 'Banco Central de Bolivia',
 			url: 'https://archive.org/details/historia-monetaria-de-bolivia-t-2'
 		}

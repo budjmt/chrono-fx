@@ -2898,7 +2898,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'Bolivia’s boliviano to the pound, 1914–1916, 1918 and 1919, measured on a chart in the central bank’s history, which prints no figures.'
+			'Bolivia’s boliviano to the pound, 1914–1916, 1918 and 1919, measured on a chart in the central bank’s history, which prints no figures; and to the dollar, 1950–52, from the shares of imports it gives for each official rate.'
 	},
 	'djoulizibaritch-1925': {
 		group: 'fx',
@@ -4425,6 +4425,18 @@ export const CONTEXT: Record<
 		tier: 'D',
 		context:
 			'What US agencies paid for local money: the quetzal and the colón in 1985, and the gourde in 1990–91, while each country also had a lower official rate. The app averages a few dated rates a year.'
+	},
+	'martner-1962': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The boliviano on Bolivia’s legal free market, month by month in 1953–56, from the central bank. The state’s mines and essential imports used a much lower official rate.'
+	},
+	'irwin-korea-2025': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What importers bid for dollars in South Korea in 1954, 460 to 690 hwan, when the official rate was 180. The app takes the middle.'
 	},
 	'banguat-tc': {
 		group: 'fx',

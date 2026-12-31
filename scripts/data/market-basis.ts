@@ -31,6 +31,8 @@ const MARKET_SOURCES = new Set([
 	'cbn-afem',
 	'us-treasury-rates',
 	'banguat-tc',
+	'martner-1962',
+	'irwin-korea-2025',
 	'frus-china-1944',
 	'sl-fews-fx',
 	...MARKET_YEAR_SOURCES

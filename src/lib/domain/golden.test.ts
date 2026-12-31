@@ -1932,9 +1932,6 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(perDollar('CAD', 1945), 1.1, 1e-3); // the BIS has 0.91, US dollars per Canadian
 		near(perDollar('CAD', 1950), 1.089, 1e-3);
 		near(perDollar('MXP', 1954), 100 / 9.0515, 1e-3); // 8.65 until April, then 12.50
-		near(perDollar('KRH', 1953), 70, 1e-3); // 60, and 180 from December
-		near(perDollar('BOL', 1956), 840.48, 1e-3); // 190 until December
-		near(perDollar('BOL', 1953), (133 * 60 + 232 * 190) / 365, 0.03);
 		near(perDollar('TRL', 1955), 2.8, 1e-3); // the BIS rounds to 3
 		near(perDollar('TRL', 1959), 9.015, 1e-3);
 		near(perDollar('VEB', 1954), 3.35, 1e-3);
@@ -3147,6 +3144,21 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(at(history.fx.GHC!, 1976)!, 1.149, 0.001);
 		near(at(history.fx.GNS!, 1980)!, 18.97, 0.001);
 		near(at(history.fx.UGS!, 1974)!, 7.136, 0.001);
+	});
+
+	it('has the rates trade was done at in Bolivia and Korea, 1946–56 (R-174)', () => {
+		for (const [id, from, tier, values] of [
+			['BOL', 1950, 'C', [80.4, 76.8, 85.3]],
+			['BOL', 1953, null, [581.667, 1497.083, 3001.167, 7739.667]],
+			['KRO', 1946, 'D', [120, 380, 1100, 3250, 5100, 7500, 10500, 27500]],
+			['KRH', 1953, 'D', [275, 575, 780]]
+		] as const)
+			values.forEach((v, i) => {
+				near(at(history.fx[id]!, from + i)!, v, 1e-5);
+				if (tier) expect(tierAt(history.fx[id]!, from + i), `${id} ${from + i}`).toBe(tier);
+			});
+		// Austria's trade and aid were still reckoned at 10.
+		near(at(history.fx.ATS!, 1947)!, 10, 1e-9);
 	});
 
 	it('has the second legal rate where most private dealings used it (R-174)', () => {
