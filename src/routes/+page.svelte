@@ -620,7 +620,7 @@
 	);
 
 	/** Amounts in shillings or annas: how they add up, and changes of code. */
-	const unitNotes = $derived(
+	const unitNotes = $derived<{ text: string; citation: string; url?: string; drawn?: string }[]>(
 		[
 			conv.multiple &&
 				(conv.edited === 'from' ? fromEra : toEra) &&
@@ -1316,10 +1316,10 @@
 							<CurrencyText text={note} {near} />
 						</p>{/each}
 					{#each unitNotes as note (note.text)}<p class="substitution">
-							{#each 'drawn' in note && note.drawn ? note.text.split(note.drawn) : [note.text] as part, i (i)}{#if i}<span
+							{#each note.drawn ? note.text.split(note.drawn) : [note.text] as part, i (i)}{#if i}<span
 										class="drawn-sign"
 									>
-										{'drawn' in note ? note.drawn : ''}
+										{note.drawn}
 									</span>{/if}<CurrencyText text={part} {near} />{/each}
 							{#if note.url}
 								<!-- External source, not an app route. -->
