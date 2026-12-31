@@ -1060,18 +1060,13 @@ export const ALSO: Record<
 		['h:Nogai Horde', 1500, 1634, true]
 	],
 	'X-XHO': [
-		// To the end of the Western Han and Wang Mang, whose history tells of it (no borders for 144–67 BCE)
-		['h:Wusun', -169, 22, true],
 		// Until Sasanian silver at Turfan (X-XSN)
 		['h:Göktürk Khaganate', 555, 583, true],
 		['h:Eastern Göktürks', 587, 632, true],
 		// Ibn Fadlan was there in 922
-		['h:Oghuz Turks', 900, 1055, true],
-		// From a khan's offer of 1103, by a captive's ransom in a tale of about then, to gifts of the 1220s.
-		// All to outsiders
-		['h:Kimek-Kipchak confederation', 1103, 1235, true],
-		// Yearly tribute from 1408, and a bride-gift in 1449
-		['h:Four Oirats', 1402, 1474, true]
+		['h:Oghuz Turks', 900, 1055, true]
+		// Not the Wusun, the Kipchaks or the Four Oirats, whose known payments in horses all went to
+		// outsiders ("Payment among themselves" there)
 	],
 	'X-XYP': [
 		// The Tarim's towns, under the khans of Yarkand and then the Dzungars
@@ -1750,7 +1745,7 @@ export const AREA_NOTES: Record<CurrencyId, MapNote> = {
 		url: 'https://zh.wikisource.org/wiki/後漢書_(維基文庫點校本)/卷90'
 	},
 	'X-XHO': {
-		text: 'Shown over peoples of the steppe who paid, or offered, bride-prices, taxes, damages or ransoms in horses. It isn’t known that they reckoned prices in them.',
+		text: 'Shown over peoples of the steppe who paid damages or bride-prices in horses, among other animals. It isn’t known that they reckoned prices in them.',
 		source: 'Sui shu, ch. 84 (in Chinese)',
 		url: 'https://zh.wikisource.org/wiki/隋書_(維基文庫點校本)/卷84'
 	},
@@ -1960,6 +1955,31 @@ export const STATE_NOTES: Record<ShapeRef, StateNote[]> = {
 			text: 'Hardly any money seems to have been used on the steppe. Very few graves there hold coins.',
 			source: 'Fedorov-Davydov, Кочевники Восточной Европы',
 			url: 'https://historylib.org/historybooks/German-Alekseevich-Fedorov-Davydov_Kochevniki-Vostochnoy-Evropy-pod-vlastyu-zolotoordynskikh-khanov/18'
+		},
+		{
+			from: 1103,
+			to: 1235,
+			text: 'Very few graves of the steppe hold coins. In 1103 a captured khan offered Rus gold, silver, horses and livestock as ransom. What the Kipchaks paid each other with isn’t known.',
+			source: 'Fedorov-Davydov, Кочевники Восточной Европы; Primary Chronicle, 1103',
+			url: 'https://historylib.org/historybooks/German-Alekseevich-Fedorov-Davydov_Kochevniki-Vostochnoy-Evropy-pod-vlastyu-zolotoordynskikh-khanov/18'
+		}
+	],
+	'h:Wusun': [
+		{
+			from: -169,
+			to: 22,
+			text: 'The rich here owned thousands of horses, and the king sent a thousand to the Han court as a bride-gift. What people paid each other with isn’t known.',
+			source: 'Han shu, ch. 96B (in Chinese)',
+			url: 'https://zh.wikisource.org/wiki/漢書_(維基文庫點校本)/卷096下'
+		}
+	],
+	'h:Four Oirats': [
+		{
+			from: 1402,
+			to: 1474,
+			text: 'The Oirats sent horses to the Ming court as tribute. What they paid each other with isn’t known.',
+			source: 'Ming shi, ch. 328 (in Chinese)',
+			url: 'https://zh.wikisource.org/wiki/明史_(維基文庫點校本)/卷328'
 		}
 	],
 	'h:Ethiopian Empire': [

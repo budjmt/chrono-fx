@@ -4599,7 +4599,7 @@ The unit is the piece, about 15 metres of blue cotton. Treaties, tolls, tribute 
 
 ## The steppe in antiquity: sheep and horses (2026-12-29, R-175)
 
-Asked for by the user: keep trying to fill the blank places, also those that a note explains, and see whether sheep can go to the steppe peoples of antiquity. They can, for four states. No new currency: a sheep (`X-XOV`) and a horse (`X-XHO`), as rice and silk are drawn elsewhere. All dotted. The histories were read in Chinese Wikisource's punctuated texts.
+Asked for by the user: keep trying to fill the blank places, also those that a note explains, and see whether sheep can go to the steppe peoples of antiquity. They can, for four states (three since 2026-12-31, when the Wusun's horses were [taken off](#payment-among-themselves-2026-12-31-r-175)). No new currency: a sheep (`X-XOV`) and a horse (`X-XHO`), as rice and silk are drawn elsewhere. All dotted. The histories were read in Chinese Wikisource's punctuated texts.
 
 | Good          | Drawn                                                | Evidence                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | ------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -4622,7 +4622,7 @@ Asked for by the user: keep trying to fill the blank places, also those that a n
 
 ## The steppe after antiquity: sheep and horses (2026-12-29, R-175)
 
-The second round, on the medieval steppe. The same two goods, all dotted, and no new price. Texts on Wikisource were read there; the others at the pages linked.
+The second round, on the medieval steppe. The horses of the Kipchaks and the Four Oirats were [taken off](#payment-among-themselves-2026-12-31-r-175) on 2026-12-31. The same two goods, all dotted, and no new price. Texts on Wikisource were read there; the others at the pages linked.
 
 **Sheep (`X-XOV`):**
 
@@ -4730,7 +4730,7 @@ The fifth round. The user asked whether sable was used inside Sibir as money or 
 
 ## What rests on inference (2026-12-29, R-175)
 
-The sixth round. The user's rule: an inference may stay where specific evidence supports it, and one from general knowledge may not. Every good drawn in the five rounds above was gone through.
+The sixth round. The user's rule: an inference may stay where specific evidence supports it, and one from general knowledge may not. Every good drawn in the five rounds above was gone through. The horses of the Kipchaks, the Four Oirats and the Wusun, kept here, were [taken off](#payment-among-themselves-2026-12-31-r-175) on 2026-12-31.
 
 **Taken off:**
 
@@ -4762,6 +4762,26 @@ The Xiongnu, the Wusun, the Türks and the Yenisei Kyrgyz are drawn for the year
 - **Money:** still no account of furs paid between the khanate's people.
 
 **Blank states** rose from 26.4% to 26.9% of the map's area times years to 1885 (derived; those with a note count as blank).
+
+## Payment among themselves (2026-12-31, R-175)
+
+The eleventh round. The user asked for the case for the Kipchaks' horses, and then to take off all that fail the same test: is there a source for people paying each other in the good, or paying it to their own rulers? Ransoms, gifts and tribute to foreigners don't count.
+
+**Taken off, with a note in place:**
+
+- **The Kipchaks, 1103–1235.** Their four known payments went to outsiders: a captive's herds to a man of Kiev and a church, about 1100; Belduz's offer to the princes of Rus in 1103, which named gold and silver first; furs and slaves for clothes at Sudak; and Kotyan's gifts of 1223 (the sections below).
+  - [Fedorov-Davydov](https://historylib.org/historybooks/German-Alekseevich-Fedorov-Davydov_Kochevniki-Vostochnoy-Evropy-pod-vlastyu-zolotoordynskikh-khanov/18) has coins in 4% of the steppe's graves from before the Golden Horde, and very few coins in circulation there from the 11th century.
+  - Petachia of Regensburg, who crossed their land in the 12th century, tells of food, oaths and mourning, and of no payment ([Benisch's translation, 1856](https://archive.org/details/travels-of-rabbi-petachia-of-ratisbon)).
+  - Berend, _At the Gate of Christendom_ (Cambridge, 2001), read from a copy in the user's cache, has no fine, bride-price, tax or price in animals among the Cumans. Their economy "was based on tending animal herds and raiding" (p. 70). In Hungary they "bought and sold land, sometimes paying in money instead of goods" (p. 139); which goods isn't said.
+  - What is known to have passed between them is gold and silver. In Joinville's story of a burial, told to Louis IX, the lords each gave some to the man who was to die with his master, to be given back "when I come into the other world" ([text](https://sourcebooks.web.fordham.edu/basis/joinville.asp); Berend, p. 245). It is one story at second hand, of a funeral, so silver isn't drawn either.
+- **The Wusun, 170–145 BCE and 66 BCE – 22 CE.** Both bride-gifts of horses went to the Han court, which had asked for the first: "there must first be betrothal gifts, and then we send the lady" (必先內聘，然後遣女). The same chapter has them share the Xiongnu's customs (與匈奴同俗), but the Xiongnu's own evidence is of tribute from a subject people and of a count of herds, so it doesn't settle this.
+- **The Four Oirats, 1402–74.** Tribute and one bride-gift, all to the Ming court.
+
+**Kept:** the Göktürks (damages and taxes), the Yenisei Kyrgyz and the Oghuz (bride-prices), the Xianbei (bride-prices and blood-money, by customs that the source says they shared with the Wuhuan), the Nogais (sums in livestock), and the Northern Yuan and the Tümed (between the accounts of the 1230s and the 1590s). The Xiongnu stay too, but are the thinnest: livestock every year from the Wuhuan, their subjects, and people and herds counted each autumn.
+
+**A dead end:** the "second Cuman law" of 1279 is a forgery of the 18th century; only the first text is genuine (Berend, pp. 89–92). By her account that one is about conversion, settlement and how their courts were to inquire, and she mentions no fines (pp. 92, 100).
+
+**Blank states** rose from 24.3% to 24.9% of the map's area times years to 1885 (derived; those with a note count as blank).
 
 ## The weak ones reviewed (2026-12-31, R-175)
 

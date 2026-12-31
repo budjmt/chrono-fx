@@ -644,7 +644,9 @@ it('has rice and silk where coins were missing', () => {
 it('has herds where the peoples of the steppe paid in them', () => {
 	expect(refs('X-XOV', -100)).toEqual(['h:Xiongnu']);
 	expect(refs('X-XOV', 100).toSorted()).toEqual(['h:Xianbei', 'h:Xiongnu']);
-	expect(refs('X-XHO', -50)).toEqual(['h:Wusun']);
+	// The Wusun's horses are known only as gifts to the Han court
+	expect(refs('X-XHO', -50)).toEqual([]);
+	expect(stateNoteAt(map, 'h:Wusun', -50)).toBeDefined();
 	expect(refs('X-XHO', 570)).toEqual(['h:Göktürk Khaganate']);
 	expect(refs('X-XHO', 600)).toEqual(['h:Eastern Göktürks']);
 	expect(rough('X-XOV', -100)).toBe(true);
@@ -654,14 +656,15 @@ it('has herds where the peoples of the steppe paid in them', () => {
 it('has herds on the steppe after antiquity, up to the bodo', () => {
 	expect(refs('X-XOV', 850)).toEqual(['h:Yenisei Kyrgyz']);
 	expect(refs('X-XHO', 922)).toEqual(['h:Oghuz Turks']);
-	expect(refs('X-XHO', 1103)).toEqual(['h:Kimek-Kipchak confederation']);
-	expect(refs('X-XHO', 1449)).toEqual(['h:Four Oirats']);
+	// The Kipchaks' and the Oirats' are known only as payments to outsiders
+	for (const year of [1103, 1449]) expect(refs('X-XHO', year)).toEqual([]);
 	expect(refs('X-XOV', 1558).toSorted()).toEqual(['h:Nogai Horde', 'h:Northern Yuan', 'h:Tümed']);
 	expect(refs('X-XOV', 1571)).toEqual(['h:Nogai Horde']);
 	expect(refs('X-XBD', 1571).toSorted()).toEqual(['h:Northern Yuan', 'h:Tümed']);
-	expect(rough('X-XHO', 1103)).toBe(true);
-	expect(stateNoteAt(map, 'h:Kimek-Kipchak confederation', 1102)).toBeDefined();
-	expect(stateNoteAt(map, 'h:Kimek-Kipchak confederation', 1103)).toBeUndefined();
+	expect(rough('X-XHO', 922)).toBe(true);
+	for (const year of [1102, 1103, 1235])
+		expect(stateNoteAt(map, 'h:Kimek-Kipchak confederation', year)).toBeDefined();
+	expect(stateNoteAt(map, 'h:Four Oirats', 1449)).toBeDefined();
 	expect(stateNoteAt(map, 'h:Nogai Horde', 1558)).toBeUndefined();
 	expect(stateNoteAt(map, 'h:Nogai Horde', 1700)).toBeDefined();
 });
