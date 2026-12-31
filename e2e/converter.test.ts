@@ -911,7 +911,8 @@ test.describe('year sliders', () => {
 	);
 
 	test('a short track stays linear, without labels', async ({ page }) => {
-		await page.goto('/?from=USD&fromYear=1950&to=EUR&amount=1');
+		// The Swiss franc starts in 1799. The dollar's track is long: it reaches 1500 (R-179).
+		await page.goto('/?from=CHF&fromYear=1950&to=USD&amount=1');
 		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
 		const slider = sourceSlider(page);
 		const pin = page.locator('.pin').first();

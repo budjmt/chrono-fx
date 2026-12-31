@@ -129,6 +129,15 @@ describe('through British prices, for money older than its prices (R-179)', () =
 		expect(s.result.ok && s.past!.tiersByYear('from', 1600, 1600)[0] === s.result.tier).toBe(true);
 	});
 
+	it('rates a dollar of 1650 on the slider as in the result, whatever year is pinned', () => {
+		const s = make('from=USD&fromYear=1650&to=EUR');
+		expect(s.effectiveMethod).toBe('gb');
+		const tier = s.result.ok ? s.result.tier : null;
+		expect(tier).not.toBeNull();
+		for (const t of [s, make('from=USD&fromYear=1950&to=EUR')])
+			expect(t.past!.tiersByYear('from', 1650, 1650)).toEqual([tier]);
+	});
+
 	it('can’t be asked for in a link', () => {
 		expect(make('from=XRD&fromYear=40&to=USD&method=gb').method).toBe('accurate');
 	});
