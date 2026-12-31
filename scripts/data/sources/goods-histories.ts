@@ -119,10 +119,10 @@ export const GOODS_HISTORIES: Record<CurrencyId, Passage[]> = {
 			])
 		),
 		en(
-			wiki(
-				'Goryeo coinage',
-				'Following the prohibition, rice and cloth were the medium of exchange.'
-			)
+			wiki('Goryeo coinage', [
+				"Taejo's prohibition in 942 indicates that, to some degree, coins had been circulating in Goryeo. Following the prohibition, rice and cloth were the medium of exchange.",
+				'The ban on coins lasted until 996, three years after Goryeo had resumed diplomatic relations with the Liao dynasty.'
+			])
 		),
 		// The Maldives, 1343–44.
 		en(
@@ -152,7 +152,12 @@ export const GOODS_HISTORIES: Record<CurrencyId, Passage[]> = {
 		)
 	],
 	'X-XBL': [
-		en(doc('enwiki-barley', 'In ancient Mesopotamia, barley was used as a form of money')),
+		en(
+			doc(
+				'enwiki-barley',
+				'In ancient Mesopotamia, barley was used as a form of money, the standard unit of weight for barley, and hence of value, being the shekel.'
+			)
+		),
 		en(
 			book('englund-2011', 45, [
 				'pictographic representation of the bevelled',
@@ -235,13 +240,13 @@ export const GOODS_HISTORIES: Record<CurrencyId, Passage[]> = {
 		),
 		en(
 			PLUTARCH([
-				'the use of money was then infrequent amongst the Romans, but their wealth in cattle great; even now pieces of property are called peculia, from pecus, cattle'
+				'the use of money was then infrequent amongst the Romans, but their wealth in cattle great; even now pieces of property are called peculia, from pecus, cattle; and they had stamped upon their most ancient money an ox, a sheep, or a hog; and surnamed their sons Suillii, Bubulci, Caprarii, and Porcii, from caprae, goats, and porci, hogs.'
 			])
 		),
 		en(
 			wiki(
 				'Cattle',
-				'Cattle originally meant movable personal property, especially livestock of any kind, as opposed to real property'
+				"The term cattle was borrowed from Anglo-Norman catel (replacing native Old English terms like kine, now considered archaic, poetic, or dialectal), itself from Medieval Latin capitāle 'principal sum of money, capital', itself derived in turn from Latin caput 'head'. Cattle originally meant movable personal property, especially livestock of any kind, as opposed to real property"
 			)
 		),
 		en(

@@ -240,6 +240,8 @@ const ON_PAGE: Record<CurrencyId, Record<string, CurrencyId>> = {
 	'X-NIP': { 'peso moneda corriente': 'X-NIP' },
 	// In February 1859 the lira of the Italian standard was Sardinia's; Tuscany's came that spring.
 	'X-ITC': { 'italian lire': 'X-ITS' },
+	// "Since 1860": the kingdom's lira, not Tuscany's provisional one.
+	'X-ITA': { 'italian lira': 'ITL' },
 	// In a book of 1809, before Mexico was independent: a Spanish dollar struck at Mexico City.
 	'X-MAM': { 'mexico dollar': 'X-XSD', 'mexico dollars': 'X-XSD' },
 	// Medieval Hungary's own, not North Macedonia's.
@@ -268,10 +270,11 @@ const ON_PAGE: Record<CurrencyId, Record<string, CurrencyId>> = {
 };
 
 /**
- * Codes that also stand for something else: the Philippines' central bank, the British Museum
- * Catalogue, "standard" in a wage table. Taken only with an amount or in a text about them.
+ * Codes that also stand for something else: the Philippines' and the Maldives' central banks, the
+ * British Museum Catalogue, Babylonian Boundary-Stones, "standard" in a wage table, the digital asset
+ * XRP. Taken only with an amount or in a text about them.
  */
-const DOUBTFUL_CODES = new Set(['BSP', 'BMC', 'STD']);
+const DOUBTFUL_CODES = new Set(['BSP', 'MMA', 'BMC', 'BBS', 'STD', 'XRP']);
 
 const WORD = /(?:\p{Lu}\.){2,}|\bSt\.|[\p{L}\p{M}\p{N}_]+(?:[.'’ʻ][\p{L}\p{M}\p{N}_]+)*/gu;
 

@@ -5803,3 +5803,18 @@ Each now has its own icon. The files, licences and photographers are in [scripts
 **Six more, the same day:** `X-XAL`, `X-MMA`, `X-JPK`, `X-YER` and `X-THC` have pictures of the coins or the shell itself ([list](../../scripts/pictures/README.md#six-more-currencies-without-a-picture-2026-12-31)).
 `X-ECQ` has a stand-in, a necklace from the Napo river. For the Quijos' bone beads, these were searched without a find: Berlin's Ethnological Museum (Ecuador, Napo, Quijos, chaquira and bone beads) and Commons's categories for bone beads, Quijos and
 the older art of Ecuador. The American Numismatic Society has four Rasulid dirhams, none with a photograph.
+
+### 2026-12-31: One sentence alone is a weak passage (R-128)
+
+The user's rule for quotations and Wikipedia extracts alike; it is in the [sourcing guide](sourcing-guide.md), and
+`thin-passages.test.ts` holds the count.
+
+- **Quotations:** 105 sources gave their page one short sentence; 59 still do. The others run on into the sentences beside it. The
+  test lists the rest, which need their source read again: the Mesoamerican axes, New France, the Buenos Aires peso and
+  others.
+- **Articles:** 44 pages had an article that opens with one sentence. Another 18 now show the section on their own
+  period (`SECTION_FOR`). Passages that such a section contains are shown there, not twice.
+- **Sections cut short:** a last line that led to a list or a heading ("at the following rates:", "Older Coins") is dropped.
+- **Wrong links found on the way:** "BBS" (Babylonian Boundary-Stones) opened Barbados sugar on 32 mentions, "MMA" (the
+  Maldives Monetary Authority) the Arakan tanka, "XRP" the Ragusan perpera, and Parma's "Italian lira" of 1860 Tuscany's
+  provisional lira.

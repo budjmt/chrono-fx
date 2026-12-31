@@ -171,11 +171,10 @@ export const HISTORIES: History[] = [
 				])
 			),
 			en(
-				book(
-					'kelly-cambist-1821',
-					316,
-					'The most general mode of keeping accounts in Spain is in Reals of 34 Maravedis'
-				)
+				book('kelly-cambist-1821', 316, [
+					'The most general mode of keeping accounts in Spain is in Reals of 34 Maravedis',
+					'there are nine different Reals, four of which are of general application, and five of local use.'
+				])
 			)
 		]
 	},
@@ -322,7 +321,12 @@ export const HISTORIES: History[] = [
 					'The need for high quality silver coinage was thus based on a religious rather than an economic reason.'
 				])
 			),
-			en(wiki('Tyrian shekel', 'They were replaced by the First Jewish Revolt coinage in 66 AD.'))
+			en(
+				wiki('Tyrian shekel', [
+					'In ancient Tyre, the weekly wage of a skilled laborer was about 1 shekel.',
+					'They were replaced by the First Jewish Revolt coinage in 66 AD.'
+				])
+			)
 		]
 	},
 	{
@@ -576,7 +580,7 @@ export const HISTORIES: History[] = [
 				book(
 					'love-1913-early',
 					193,
-					'It is inferred that the new pagoda, which was worth considerably less than the old, was coined at Madras almost from the outset.'
+					'the charges framed by the Company against Andrew Cogan, in which the Agent is alleged to have expended on the Fort, between the 1st March, 1640, and the 30th June, 1643, ‘the some of pagodas new 9250.’ It is inferred that the new pagoda, which was worth considerably less than the old, was coined at Madras almost from the outset.'
 				)
 			),
 			en(
@@ -772,7 +776,7 @@ export const HISTORIES: History[] = [
 			en(NORTH_OLD),
 			en(
 				doc('hansard-1919-11-19', [
-					'Arrangements were made for roubles issued as pay to be exchanged locally before the troops left North Russia.'
+					'Arrangements were made for roubles issued as pay to be exchanged locally before the troops left North Russia. I am not aware that the troops were informed that the roubles could be exchanged on ship or at home. If in any cases soldiers had no opportunity of exchanging their roubles before embarkation, the exchange can be carried out at the War Office.'
 				])
 			)
 		]
@@ -903,7 +907,7 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'History of Chinese currency',
-					'The Bank of Mengjiang issued Mengjiang yuan from 1937 which was pegged to the Japanese military yen and Japanese yen at par.'
+					'With the formation of Mengjiang puppet state, the authorities established the Bank of Mengjiang which amalgamated the Channan Commercial Bank with three other smaller regional banks. The Bank of Mengjiang issued Mengjiang yuan from 1937 which was pegged to the Japanese military yen and Japanese yen at par.'
 				)
 			),
 			en(
@@ -1820,7 +1824,7 @@ export const HISTORIES: History[] = [
 			ca(
 				doc(
 					'cawiki-sistema-monetari-mallorqui',
-					'Finalment, el 1247, el rei va crear el ral de València, moneda de billó de llei ternal que va assignar expressament als regnes de València i de Mallorca.'
+					"Finalment, el 1247, el rei va crear el ral de València, moneda de billó de llei ternal que va assignar expressament als regnes de València i de Mallorca. Així que el diner i l'òbol del ral de València varen ser les primeres monedes cristianes de curs obligatori a les Illes Balears."
 				)
 			)
 		]
@@ -1878,7 +1882,7 @@ export const HISTORIES: History[] = [
 			ro(
 				doc(
 					'rowiki-leu',
-					'Chiar și după ieșirea din uz a talerilor, numele de „leu” a fost păstrat ca termen generic pentru monede.'
+					'În secolul al XVII-lea în statele românești circulau printre alte monede, taleri-leu olandezi (în neerlandeză Leeuwendaalder, iar în germană Löwentaler și, până în 1901, Löwenthaler), denumiți astfel deoarece aveau gravat pe revers un leu rampant. Chiar și după ieșirea din uz a talerilor, numele de „leu” a fost păstrat ca termen generic pentru monede.'
 				)
 			),
 			ro(
@@ -2416,7 +2420,7 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Ancient Egypt',
-					'Prices were fixed across the country and recorded in lists to facilitate trading; for example a shirt cost five copper deben, while a cow cost 140 deben.'
+					'Workers were paid in grain: A simple laborer might earn 5+1⁄2 sacks or ca. 200 kg (440 lb) of grain per month, while a foreman might earn 7+1⁄2 sacks or roughly 250 kg (550 lb). Prices were fixed across the country and recorded in lists to facilitate trading; for example a shirt cost five copper deben, while a cow cost 140 deben. Grain could be traded for other goods, according to the fixed price list.'
 				)
 			),
 			en(
@@ -3030,10 +3034,10 @@ export const HISTORIES: History[] = [
 		id: 'X-IRT',
 		excerpts: [
 			en(
-				wiki(
-					'Iranian toman',
-					'Iranian gold coins were denominated in toman, with copper and silver coins denominated in dinar, rial or qiran.'
-				)
+				wiki('Iranian toman', [
+					'Iranian gold coins were denominated in toman, with copper and silver coins denominated in dinar, rial or qiran.',
+					'The last gold toman were issued in 1965, well after the toman had ceased to be an official Iranian currency.'
+				])
 			),
 			en(
 				FRAGNER(
@@ -6232,10 +6236,10 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
-				wiki(
-					'Nova Scotian dollar',
-					'A half-cent coin was required because British six-pence coins in circulation were valued at 12½ Nova Scotian cents.'
-				)
+				wiki('Nova Scotian dollar', [
+					'Between 1861 and 1864, bronze ½ and 1 cent coins were issued. These were the only coins issued for the Nova Scotian dollar. A half-cent coin was required because British six-pence coins in circulation were valued at 12½ Nova Scotian cents.',
+					'three chartered banks issued paper money in Nova Scotia, the Bank of Nova Scotia, the Halifax Banking Company and the Merchants Bank of Halifax. The private banks all issued notes in a single denomination, 20 dollars.'
+				])
 			)
 		]
 	},
@@ -6347,7 +6351,7 @@ export const HISTORIES: History[] = [
 			),
 			en(
 				wiki('Peruvian inca', [
-					'The inca appeared on two series of banknotes, one consisting of overprints on earlier notes, the other a regular issue.'
+					'The inca appeared on two series of banknotes, one consisting of overprints on earlier notes, the other a regular issue. The overprinted denominations were 1 real de inca, surcharged on old 1 sol notes, 5 reales de inca, stamped on old 5 soles notes, and 100 centavos de inca (i.e., 1 inca), surcharged on old 100 soles notes.'
 				])
 			)
 		]
@@ -6457,14 +6461,14 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Currency lads and lasses',
-					'Owing to a shortage of sterling, "currency" circulated freely, but was not always accepted'
+					'In the early years of the Colony of New South Wales, the term "currency" was used to refer to any money other than pound sterling, which was the only legal tender. Owing to a shortage of sterling, "currency" circulated freely, but was not always accepted – the term carried implications of illegality, inferior quality, and subordination. By analogy, the children of convicts came to be known as "currency", in contrast to those born from exclusives, the "sterling".'
 				)
 			),
 			en(
 				book(
 					'chalmers-1893',
 					244,
-					'a currency, consisting principally of personal promissory notes, was established in the colony'
+					'a currency, consisting principally of personal promissory notes, was established in the colony. The numerous issues, however, of these notes caused great inconvenience from frequent failures and forgeries'
 				)
 			),
 			en(
@@ -6592,7 +6596,12 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-INO',
 		excerpts: [
-			en(doc('igi-hyderabad-1909', 'Free coinage was allowed in the mint up to 1893')),
+			en(
+				doc('igi-hyderabad-1909', [
+					'Free coinage was allowed in the mint up to 1893, but after that date comparatively little silver was coined.',
+					'In 1904 an improved coin of a new design was minted, known as the Mahbubia rupee, representing on one side the famous Char Minar building, which stands in the centre of Hyderabad city'
+				])
+			),
 			en(
 				wiki(
 					'Hyderabadi rupee',
@@ -6636,7 +6645,7 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Korean Empire won',
-					'As a part of the reforms of Korea during the colonial period Korean coinage was suspended'
+					'As a part of the reforms of Korea during the colonial period Korean coinage was suspended; Japanese coinage was then introduced to the peninsula to replace it, although the Japanese created no "crash" program of recall, nine years later in 1919 as much as 25% of all Korean won coins remained in circulation'
 				)
 			)
 		]
@@ -6748,7 +6757,12 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-ITO',
 		excerpts: [
-			en(book('kelly-cambist-1821', 313, 'Accounts are kept in Onzie, of 30 Tari')),
+			en(
+				book('kelly-cambist-1821', 313, [
+					'Accounts are kept in Onzie, of 30 Tari, each Taro being subdivided into 20 Monies of Grani.',
+					'The Scudo or Sicilian Dollar is reckoned at 12 Tari'
+				])
+			),
 			en(
 				wiki(
 					'Sicilian piastra',
@@ -6776,7 +6790,7 @@ export const HISTORIES: History[] = [
 			),
 			en(
 				wiki('Free City of Danzig', [
-					"In 1935, Poland protested when Danzig's Senate reduced the value of the Gulden so that it would be the same as the Polish złoty."
+					"The Gold reserves of the Bank of Danzig declined from 30 million Gulden in 1933 to 13 million in 1935 and the foreign asset reserve from 10 million to 250,000 Gulden. In 1935, Poland protested when Danzig's Senate reduced the value of the Gulden so that it would be the same as the Polish złoty."
 				])
 			),
 			en(
@@ -7391,16 +7405,17 @@ export const HISTORIES: History[] = [
 				)
 			},
 			en(
-				doc(
-					'enwiki-karshapana',
-					'The punch-marked coins were called "Kārṣāpaṇa" because they weighed one kārsha each.'
-				)
+				doc('enwiki-karshapana', [
+					'The punch-marked coins were called "Kārṣāpaṇa" because they weighed one kārsha each.',
+					'Coins bearing this name were in circulation during the Sutra and the Brāhmana period',
+					'"Not by a shower of coins can sensual desires be satiated'
+				])
 			),
 			en(
-				doc(
-					'enwiki-coinage-of-india',
-					'Sometime around 600BC in the lower Ganges valley in eastern India a coin called a punchmarked Karshapana was created.'
-				)
+				doc('enwiki-coinage-of-india', [
+					'Sometime around 600BC in the lower Ganges valley in eastern India a coin called a punchmarked Karshapana was created.',
+					'proposals for its origins range from 1000 BCE to 500 BCE.'
+				])
 			)
 		]
 	},
@@ -7720,10 +7735,10 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
-				doc(
-					'enwiki-croeseid',
-					'Croesus is credited with issuing the first true gold coins with a standardised purity for general circulation'
-				)
+				doc('enwiki-croeseid', [
+					'Croesus is credited with issuing the first true gold coins with a standardised purity for general circulation',
+					"and the world's first bimetallic monetary system."
+				])
 			),
 			en(
 				doc(
@@ -7933,7 +7948,7 @@ export const HISTORIES: History[] = [
 			en(
 				doc(
 					'enwiki-swazi-lilangeni',
-					'It was introduced in 1974 at par with the South African rand through the Common Monetary Area, to which it remains tied at a one-to-one exchange rate.'
+					"It was introduced in 1974 at par with the South African rand through the Common Monetary Area, to which it remains tied at a one-to-one exchange rate. The currency's name derives from emaLangeni, a term used to describe the ancestors of the Swazi people who migrated to Swaziland in the 18th–19th centuries."
 				)
 			)
 		]
@@ -8962,7 +8977,7 @@ export const HISTORIES: History[] = [
 				book(
 					'imf-ar-1953',
 					71,
-					'In Greece the inflation which continued after the devaluation of September 1949 left the drachma once more considerably overvalued.'
+					'In Greece the inflation which continued after the devaluation of September 1949 left the drachma once more considerably overvalued. Effective anti-inflationary measures were, however, adopted in 1952'
 				)
 			),
 			en(
@@ -9760,7 +9775,7 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'East African shilling',
-					"It was replaced by local currencies (Kenyan shilling, Ugandan shilling, and Tanzanian shilling) following the territories' independence."
+					"It was replaced by local currencies (Kenyan shilling, Ugandan shilling, and Tanzanian shilling) following the territories' independence. In 1951, the East African shilling replaced the Indian rupee in the Aden colony and protectorate, which became the South Arabian Federation in 1963."
 				)
 			)
 		]
@@ -10179,10 +10194,10 @@ export const HISTORIES: History[] = [
 		id: 'HRK',
 		excerpts: [
 			hr(
-				doc(
-					'hr-nn-37-1994-685',
-					'Zamjena novčanica hrvatskog dinara za novčanice i kovani novac kune i lipe obavljat će se u omjeru 1000 hrvatskih dinara za jednu kunu.'
-				)
+				doc('hr-nn-37-1994-685', [
+					'Zamjena novčanica hrvatskog dinara za novčanice i kovani novac kune i lipe obavljat će se u omjeru 1000 hrvatskih dinara za jednu kunu.',
+					'obavljat će se u razdoblju od 30. svibnja 1994. godine do 31. prosinca 1994. godine.'
+				])
 			),
 			en(
 				wiki(
@@ -10301,7 +10316,7 @@ export const HISTORIES: History[] = [
 			),
 			en(
 				doc('schuler-australia-2005', [
-					"East Timor's currency was renamed the escudo as part of a Portuguese undertaking to establish a more uniform colonial monetary policy."
+					"East Timor's currency was renamed the escudo as part of a Portuguese undertaking to establish a more uniform colonial monetary policy. Although the law establishing the change of name was passed in 1953, it did not start being implemented in East Timor until 1960."
 				])
 			),
 			en(
@@ -10382,7 +10397,7 @@ export const HISTORIES: History[] = [
 			),
 			en(
 				book('conant-1915', 320, [
-					'The Bank of Portugal has been from the beginning little more than a gigantic paper-money machine for meeting the necessities of the state.'
+					'The Bank of Portugal has been from the beginning little more than a gigantic paper-money machine for meeting the necessities of the state. This was the case with the Bank of Lisbon, which issued 20,000,000 milreis ($21,600,000) to take up the government notes.'
 				])
 			),
 			pt(
@@ -10783,7 +10798,7 @@ export const HISTORIES: History[] = [
 		excerpts: [
 			en(
 				doc('schuler-asia-2005', [
-					'The Ottoman pound (lira) was renamed the Turkish lira when the Republic of Turkey was proclaimed.'
+					'The Ottoman pound (lira) was renamed the Turkish lira when the Republic of Turkey was proclaimed. The first notes to say "lira" in Roman letters were not issued until 1937.'
 				])
 			),
 			en(
@@ -11579,7 +11594,7 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Konbaung dynasty',
-					"In 1857, the crown inaugurated a full-fledged system of cash taxes and salaries, assisted by the country's first standardised silver coinage."
+					"The money economy continued to gain ground. In 1857, the crown inaugurated a full-fledged system of cash taxes and salaries, assisted by the country's first standardised silver coinage."
 				)
 			)
 		]
@@ -11647,11 +11662,10 @@ export const HISTORIES: History[] = [
 		id: 'X-XTA',
 		excerpts: [
 			en(
-				book(
-					'grierson-doc5-1999',
-					37,
-					'The aspri comnenati are the coins of Trebizond, a city in a position to exploit important silver mines lying on the route to Erzurum'
-				)
+				book('grierson-doc5-1999', 37, [
+					'The aspri comnenati are the coins of Trebizond, a city in a position to exploit important silver mines lying on the route to Erzurum, first struck under Manuel I (1238-63) and not under John I as Wroth believed.',
+					'Ten aspri comnenati were normally taken as equivalents of 16 aspri baricati'
+				])
 			)
 		]
 	},
@@ -11725,7 +11739,7 @@ export const HISTORIES: History[] = [
 			en(
 				doc(
 					'schuler-asia-2005',
-					'The Yemeni imadi, also known as the Yemen dollar, was minted only in small amounts.'
+					'The Yemeni imadi, also known as the Yemen dollar, was minted only in small amounts. It and the silver Maria Theresa thaler were the only legal tender, but the silver Indian rupee and later the Indian-issued Gulf rupee notes were also used.'
 				)
 			)
 		]
@@ -11920,7 +11934,7 @@ export const HISTORIES: History[] = [
 			),
 			en(
 				wiki('Swiss franc', [
-					'The cantons of Zurich, Schwyz and Glarus, however, maintained a stronger gulden worth 1⁄22 a Cologne mark of fine silver.'
+					'The cantons of Zurich, Schwyz and Glarus, however, maintained a stronger gulden worth 1⁄22 a Cologne mark of fine silver. The French écu was valued at 2+1⁄2 gulden, while the kronenthaler was valued at 2+18⁄40 gulden'
 				])
 			)
 		]
@@ -11943,7 +11957,7 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Golden Horde',
-					"some of Toqta's coins carried 'Phags-pa script in addition to Mongolian script and Persian characters."
+					"Toqta immediately accepted the supremacy of Yuan emperor Temür Öljeytü, and all yams (postal relays) and commercial networks across the Mongol khanates reopened. The Yuan influence seemed to have increased in the Golden Horde as some of Toqta's coins carried 'Phags-pa script in addition to Mongolian script and Persian characters."
 				)
 			)
 		]
@@ -11969,7 +11983,7 @@ export const HISTORIES: History[] = [
 			),
 			en(
 				DIRHAM(3, [
-					'the dinar, formerly a gold coin of 4.25 grams, was defined as six silver dirhams.'
+					'In the new system, the weight of the dirham was set at that of the meṯqāl, about 4.30 grams, and the dinar, formerly a gold coin of 4.25 grams, was defined as six silver dirhams.'
 				])
 			),
 			en(
@@ -12057,7 +12071,7 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'British West Indies dollar',
-					'In the Eastern Caribbean territories the private sector preferred to use dollar accounts whereas the government preferred to use sterling accounts.'
+					'In the Eastern Caribbean territories the private sector preferred to use dollar accounts whereas the government preferred to use sterling accounts. In some of the Eastern Caribbean territories, notes were issued by various private banks, denominated in dollars equivalent to 4 shillings 2 pence.'
 				)
 			)
 		]
@@ -12560,7 +12574,7 @@ export const HISTORIES: History[] = [
 			),
 			en(
 				doc('cij-1934-1', [
-					'It was never minted nor was it used in any field apart from the Customs. In 1930 the Customs gold unit was adopted for the payment of duties'
+					'the China Maritime Customs employed the Haikwan tael, which was a silver unit of account. It was never minted nor was it used in any field apart from the Customs. In 1930 the Customs gold unit was adopted for the payment of duties'
 				])
 			)
 		]

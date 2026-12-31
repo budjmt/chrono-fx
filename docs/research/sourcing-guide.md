@@ -206,6 +206,12 @@ cite: wiki('Kyrgyz som', 'replacing the Russian ruble … at a rate of 1 som = R
   all: seven clipped phrases can pass a length test. A currency without a Wikipedia article needs more, as the
   passages are all its text. `histories.test.ts` holds the goods in `goods-histories.ts` to 400 characters and an average
   piece of 90, which is a floor and not the aim.
+- **One sentence alone is a weak passage, from a book or from Wikipedia.** (User's rule, 2026-12-31.) The exception is a
+  sentence that carries a lot: several figures, or a scene or a reason told in full. Otherwise take in the sentences
+  beside it, if they are about the currency, or find another passage. Start where the reader can tell who or what is
+  meant, never at "They" or "At that time". The same goes for an article whose opening is one sentence: name the section
+  to add in `SECTION_FOR` (`build-details.ts`). `thin-passages.test.ts` counts the sources that give a page only one
+  thin sentence, and the count may only go down.
 - **Check the quote says what you claim.** A sentence giving the wrong year (the Rhodesia and
   Nyasaland federation "in 1956") is not a source for the right one. Leave the entry out instead.
 - **Public-domain books** go in `DOCS` in [cite.ts](../../scripts/data/cite.ts), such as the CIA World

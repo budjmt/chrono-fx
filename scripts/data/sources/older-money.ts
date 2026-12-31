@@ -1087,7 +1087,7 @@ export const LISTED = {
 		'金賈（價）兩三百一十五錢'
 	),
 	AFB: wiki('Euthydemus I', [
-		"Euthydemus' gold and silver issues are all minted on the Attic weight standard with a tetradrachm of ca. 16.13 g"
+		"He produced significantly more coins than any of his successors and was the last Greco-Bactrian coinage to include gold denominations until the time of Eucratides I (ca. 170-145 BC). Euthydemus' gold and silver issues are all minted on the Attic weight standard with a tetradrachm of ca. 16.13 g and all have the same basic design. On the obverse, his face is depicted in profile, clean-shaven, with unruly hair, and a diadem"
 	]),
 	PKJ: read(
 		'Ancient Indian coin collection, “Bull & Horseman Jitals” (2018)',
@@ -2033,7 +2033,7 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		]),
 		wiki(
 			'Attic weight',
-			"The Macedonian Empire's adoption of the Attic weight reinforced its status as the standard weight for trade throughout the eastern Mediterranean."
+			"Alexander the Great also minted on the Attic standard during his reign. The Macedonian Empire's adoption of the Attic weight reinforced its status as the standard weight for trade throughout the eastern Mediterranean. In the Hellenistic period, most kingdoms minted on the standard and the majority of the local weight standards that had existed in earlier times went out of use."
 		)
 	],
 	[
@@ -2197,7 +2197,7 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		]),
 		wiki(
 			'Kahavanu',
-			'The obverse is a standing figure, head to the right, crowned in a dhoti (garment)'
+			'The obverse is a standing figure, head to the right, crowned in a dhoti (garment), indicated by the curved line on either side of, and sometimes by one or more between the legs, and standing on a lotus plant stalk with varying finials. The left arm is bent and holds a flower or other object before the face'
 		)
 	],
 	[
@@ -2272,7 +2272,7 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			'switched to a square format coin reflecting the shape of the Mauryan karshapanas and a new weight standard of about 2.45 gm.'
 		),
 		wiki('Indo-Greek Kingdom', [
-			'all Indo-Greek kings after Apollodotus I mainly issued bilingual (Greek and Kharoshti) coins for circulation in their own territories'
+			'all Indo-Greek kings after Apollodotus I mainly issued bilingual (Greek and Kharoshti) coins for circulation in their own territories, several of them also struck rare Greek coins which have been found in Bactria. The later kings probably struck these coins as some kind of payment to the Scythian or Yuezhi tribes who now ruled there, though if as tribute or payment for mercenaries remains unknown.'
 		]),
 		wiki('Strato II', [
 			'The coins deteriorated continuously, the Strato coins being the most debased and crude in style, a striking contrast to earlier kings who struck some of the most beautiful coins of antiquity.'
@@ -2321,7 +2321,7 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	[
 		'X-XYU',
 		wiki('Yuezhi', [
-			'the Yuezhi copied the coinage of Hermeaus on a vast scale, up to around 40 AD, when the design blends into the coinage of the Kushan king Kujula Kadphises.'
+			'As they had done in Bactria with their copying of Greco-Bactrian coinage, the Yuezhi copied the coinage of Hermeaus on a vast scale, up to around 40 AD, when the design blends into the coinage of the Kushan king Kujula Kadphises. Such coins may provide the earliest known names of Yuezhi yabgu (a minor royal title, similar to prince), namely Sapadbizes and/or Agesiles, who both lived in or about 20 BC.'
 		]),
 		wiki('Heraios', [
 			'The coins bearing the name Heraios were silver and made in the Hellenistic style, using the Greek script.',
@@ -2369,7 +2369,10 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	],
 	[
 		'X-XYP',
-		wiki('Xinjiang coins', 'The Dzungars minted pūl (a red copper coin).'),
+		wiki(
+			'Xinjiang coins',
+			'In the Tarim Basin, (in present-day Xinjiang), Islamic, Arabic-language coins were struck under the Kara-Khanid Khanate, Chagatai Khanate, Sayyidiya (Yarkand or Moghul Khanate), and even by the Buddhist Dzungar Khanate. The Dzungars minted pūl (a red copper coin).'
+		),
 		LISTED.XYP,
 		read(
 			'O. Klimeš, on the Xinjiang cast cash in the Náprstek Museum, Annals of the Náprstek Museum (2004), pp. 111, 112 and 121',
@@ -2454,7 +2457,7 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		'X-NVD',
 		wiki(
 			'Denga',
-			'The early dengi were made in the Russian principalities; the city-states of Novgorod and Pskov also began to mint their own denga coins in the 15th century.'
+			'The early dengi were made in the Russian principalities; the city-states of Novgorod and Pskov also began to mint their own denga coins in the 15th century. In the Pskov Judicial Charter, the general court fee (podsudnichye) is set to 10 dengi. 220 dengi were equivalent to one ruble and 30 grivny in Pskov.'
 		),
 		read(
 			'Encyclopedia.com (Encyclopedia of Russian History), “Denga”',
@@ -2466,7 +2469,7 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		),
 		wiki(
 			'Russian ruble',
-			'As the Novgorod denga bore the image of a rider with a spear (Russian: копьё, kop’yo), it later has become known as the kopeck.'
+			'by 1535, following the monetary reform of Elena Glinskaya, one Novgorod denga weighed 0.68 g (0.022 ozt), the Moscow denga being a half that of the Novgorod denga. Thus, one accounting ruble consisted of 100 Novgorod or 200 Moscow dengi (68 g (2.2 ozt) of silver). As the Novgorod denga bore the image of a rider with a spear (Russian: копьё, kop’yo), it later has become known as the kopeck.'
 		)
 	],
 	[

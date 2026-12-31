@@ -34,7 +34,10 @@ export function leadParagraphs(extract: string, max = 1400): string[] {
 	// The API's plain text breaks lines where templates were (pronunciations), even mid-sentence;
 	// a line that doesn't end a sentence continues on the next.
 	const paras: string[] = [];
-	for (const line of extract.split(/\n+/).map((l) => l.trim())) {
+	for (const line of extract
+		.replace(/\[\d+\] Archived \d{4}-\d\d-\d\d at the Wayback Machine\.?\s*/g, '')
+		.split(/\n+/)
+		.map((l) => l.trim())) {
 		if (!line || /^==/.test(line)) continue;
 		const prev = paras.at(-1);
 		if (prev !== undefined && !/[.!?:;)"”’]$/.test(prev))
@@ -48,6 +51,8 @@ export function leadParagraphs(extract: string, max = 1400): string[] {
 		out.push(p);
 		n += p.length;
 	}
+	// A last line that ends no sentence led to a list or a heading, which the text doesn't have.
+	while (out.length > 1 && !/[.!?;)"”’]$/.test(out.at(-1)!)) out.pop();
 	return out;
 }
 
@@ -177,7 +182,37 @@ export const SECTION_FOR: Partial<Record<string, string>> = {
 	'X-THS': 'Photduang coinage',
 	// Kept whatever the length of the passages: sycee behind the customs tael, and how Burma came to the note.
 	'X-CNK': 'Imperial China',
-	'X-MMJ': 'History'
+	'X-MMJ': 'History',
+	// Articles whose lead is one sentence, which says little alone.
+	BAD: 'History',
+	GRD: 'Third modern drachma',
+	'X-GRC': 'Second modern drachma',
+	'X-GRR': 'First modern drachma',
+	KGS: 'Coins',
+	KRO: 'History',
+	LVR: 'Second Latvian ruble (LVR)',
+	'X-LVU': 'First Latvian ruble (no currency code)',
+	'X-AFR': 'Afghan rupee',
+	'X-CNZ': 'Yuan dynasty',
+	'X-ECP': 'History',
+	'X-EGB': 'Protocurrency',
+	'X-EGG': 'Old and Middle Kingdom',
+	'X-ESE': 'Silver escudo',
+	'X-FRA': 'France',
+	'X-GTP': 'History',
+	'X-HNP': 'History',
+	'X-ITA': 'Second lira',
+	'X-ITD': 'History',
+	'X-ITS': 'History',
+	'X-LTA': 'Second auksinas (1919–22)',
+	'X-MMR': 'History',
+	'X-NGB': 'Context',
+	'X-PLD': 'History',
+	'X-SVO': 'History',
+	'X-TZR': 'History',
+	'X-VID': 'History',
+	'X-XAK': 'Description',
+	'X-XBT': 'History'
 };
 
 /** Characters of text below which a page gets a section whatever its grade: a lead of one sentence says little. */
