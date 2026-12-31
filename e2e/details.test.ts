@@ -595,3 +595,21 @@ test(
 		await expect(gallery.locator('figcaption')).toContainText('Its other side:');
 	}
 );
+
+test(
+	'a currency’s only picture shows on its page, with its caption',
+	{ tag: '@mobile' },
+	async ({ page }) => {
+		// A stand-in, which only its caption says. The copy is stored, so nothing comes from Commons.
+		const dialog = await details(page, 'X-ECQ', /^Details of Quijos/);
+		const picture = dialog.getByRole('region', { name: 'Picture', exact: true });
+		await expect(picture).toContainText('No picture was found of the Quijos’ own strings');
+		const large = picture.locator('.large img');
+		await expect
+			.poll(() => large.evaluate((e: HTMLImageElement) => e.naturalWidth))
+			.toBeGreaterThan(0);
+		await expect(picture.locator('.thumbs')).toHaveCount(0);
+		await picture.locator('.large').click();
+		await expect(page.getByRole('dialog', { name: 'Pictures' })).toBeVisible();
+	}
+);

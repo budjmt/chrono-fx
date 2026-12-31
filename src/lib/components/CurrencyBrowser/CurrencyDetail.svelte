@@ -135,10 +135,10 @@
 	};
 	const pictures = $derived(c.images ?? []);
 	/**
-	 * Pictures shown inline: several, or one that isn't the icon (a flag of the time shared with
-	 * another currency is pictured, but not used as the icon).
+	 * Any picture is shown inline, a single one that is the icon too (the user, 2026-12-31): its
+	 * caption says what it is, and whether it stands in for something not pictured.
 	 */
-	const inlinePictures = $derived(pictures.length > 1 || (pictures.length === 1 && !c.icon));
+	const inlinePictures = $derived(pictures.length > 0);
 	const SOURCE_SEPARATOR = '; ';
 	const older = $derived(subdivisionNotes(c));
 	const subunits = $derived(details?.subunits?.[c.id]);
@@ -181,7 +181,7 @@
 		c.wiki ? `https://en.wikipedia.org/wiki/${encodeURIComponent(c.wiki.replaceAll(' ', '_'))}` : ''
 	);
 	const ratio = (n: number) => n.toLocaleString(locale, { maximumSignificantDigits: 12 });
-	/** The picture shown large inline, when there are several. */
+	/** The picture shown large inline. */
 	let inlineIndex = $state(0);
 	// Another currency's details start at its primary picture.
 	$effect.pre(() => {
@@ -305,7 +305,7 @@
 	<div class="cols" class:with-pictures={inlinePictures}>
 		{#if inlinePictures}
 			<section class="pictures" aria-labelledby="detail-pictures">
-				<h4 id="detail-pictures">Pictures</h4>
+				<h4 id="detail-pictures">{pictures.length === 1 ? 'Picture' : 'Pictures'}</h4>
 				<PictureViewer
 					currency={c}
 					credits={imageCredits}
