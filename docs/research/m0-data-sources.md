@@ -5826,7 +5826,7 @@ The user's rule for quotations and Wikipedia extracts alike; it is in the [sourc
   provisional lira.
 
 **A currency's only picture is from its own region** (the user, the same day). Of the 155 with one picture, twelve were from elsewhere or from a place not known, and were replaced
-([list](../../scripts/pictures/README.md#pictures-from-the-wrong-region-replaced-2026-12-31)). Two of the new ones are still not the money itself: Bornu's strips and Wadai's, shown by a shirt and by a sultan's home from those places.
+([list](../../scripts/pictures/README.md#pictures-from-the-wrong-region-replaced-2026-12-31)). Bornu's strips, first shown by a shirt, have had a British Museum cloth of three such strips since later that day; Wadai's are still shown by a sultan's home ([list](../../scripts/pictures/README.md#the-goods-themselves-and-sichuans-notes-2026-12-31)).
 
 ### 2026-12-31: Morocco's copper falus (R-177)
 

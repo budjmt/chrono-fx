@@ -1201,7 +1201,7 @@ Eleven gained an icon; Darfur's cloth has a picture in its gallery only.
     pieces with Chinese characters: "It is not the money of the King, but every man may stampe it that will"
     ([Journal of East Asian Numismatics](https://jeandigital.asia/article-data-en?id=403)). Spink (18005, lot 655) and Noble (135, lot 2861) sell such cast pieces as "ganza". Robinson's book of 1986 was not read.
   - **Aksum's brass:** still only the _Periplus_; no find of cut brass was met with in the reports searched.
-  - **Sichuan's notes (X-CNQ):** no surviving note was found, only printing plates. An iron coin of Sichuan has been shown since 2026-12-31, below.
+  - **Sichuan's notes (X-CNQ):** no surviving note was found, only printing plates. An iron coin of Sichuan has been shown since 2026-12-31, below, with a list of the notes' designs.
   - Searched for Darfur's cloth without a find: Berlin's Ethnological Museum (Nachtigal's cottons there are from Bornu and Hausaland), the Pitt Rivers, and the 1,462 photographs of the Dutch
     expedition of 1961–62 on Commons. Harvard's Peabody Museum asks for a browser check. The Horniman's and the Weltmuseum's searches were not reached.
 - **Not used:** a photograph of yaks in Tibet (Library of Congress), as Tibet is outside the bodo's area here; Cleveland's Egyptian cattle relief and _Three Horses and Four Grooms_ (CC0) and Hokusai's
@@ -1270,6 +1270,32 @@ All 155 currencies with one picture were checked. Twelve pictures came from some
 - **X-TDT:** Sabun sent El-Tounsy a load of the strips as money. Not used: cotton at Abtouyour, Chad (iNaturalist 341373827), as the Guéra may have been Wadai's neighbour and not part of it; and the Dutch expedition's market scenes at Abéché, 1962 (Commons), which show no cloth.
 - **X-NGK:** the shirt shows Bornu's cotton, but most of it is embroidered. Berlin gives Gustav Nachtigal, 1876, as its collector.
 - **X-CNQ:** the museum's record places the coin in Sichuan and reads "Szechuan - characters" on its back.
+
+## The goods themselves, and Sichuan's notes, 2026-12-31
+
+The user asked for a further search for the cloth and for Sichuan's notes, and for pictures of the goods as they passed as money.
+
+| Currency | Added | Place in the gallery | Source | Licence |
+| --- | --- | --- | --- | --- |
+| X-NGK | three narrow cotton strips sewn side by side, Bornu Province, about 1926 | first; the shirt is second | British Museum Af1926,0705.6 | CC BY-NC-SA 4.0 (its "Use this image" page, asset 724391001) |
+| X-XSB | raw skins of Barguzin sable, 2008 | second, as Barguzin is by Lake Baikal, far from the khanate | Commons, `Zobel Bargusinski roh.jpg` | Public domain |
+| X-BOC | a sack of coca leaves, Bolivia, 2004 | first; the harvest of about 1867 is second | Commons, `Boliviancocaleaves.jpg` | CC BY 2.0 |
+| X-CNQ | a list of the designs on Sichuan's notes, 1167–1179 | second | _Quan Shu yiwen zhi_, ch. 57, printing of 1889, National Library of China, Internet Archive `nlc-892-312002086817-386283`, leaf n33 | Public domain |
+| X-USS | an English copy of a map painted on a deerskin, about 1721–1724 | second | Library of Congress 2005625337 | Public domain |
+| X-PYH | cut yerba mate leaves, Paraguay, 2003 | first; the growing plant is second | Commons, `Harvesting rainforest grown yerba mate in Paraguay.jpg`, cut to the leaves: the rest shows a worker's face | CC BY-SA 2.5 |
+| X-VER | Black divers fishing for pearls off Margarita, about 1586 | second | Commons, `Pearl Fishing, Margarita Island, Venezuela, 1560s-1570s.jpg` (Morgan Library MA 3900, fol. 57) | Public domain |
+
+- **X-NGK:** the museum gives 165.5 × 15.5 cm for three strips, so about 5 cm each (derived). Nachtigal gives Bornu's money as strips of "fünf bis sechs" centimetres by three to four metres (_Saharâ und Sûdân_ I, pp. 690–691).
+  The two outer strips are plain white; the middle one is indigo and embroidered. The museum's register says "Bura tribe, Bornu province".
+  The Bura lived beside the state of Bornu, and it isn't settled how far it ruled them. The Pitt Rivers rolls (1932.73) were passed over earlier for being Bura-Pabir; this cloth is used because it is from the same region, shows the
+  width of the money, and has a free licence, and the caption names its makers.
+- **X-USS:** the map's maker is disputed. The [Library of Congress](https://blogs.loc.gov/maps/2016/11/celebrating-native-american-cartography-the-catawba-deerskin-map/) says Catawba; Ian Chambers (_Imago Mundi_, 2013) says Cherokee (from summaries; the article itself was not read).
+- **Wadai's cloth (X-TDT): found, not free.** All at the Musée du quai Branly, "© Musée du quai Branly - Jacques Chirac" (OUTREACH 36): 71.1930.42.98.2, a girl's garment of the strip cloth itself ("Tissu 'gabag' fabriqué dans tout le
+  Ouaddaï"); and 71.1893.56.49, a blue cloth of 292 × 64.5 cm catalogued as "Monnaie", from Wadai, given by Jean Dybowski. The second is as wide as the imported cotton Nachtigal describes (about 65 cm), not the local _toqqija_ (4 m by a third of a metre, III, p. 473).
+- **Sichuan's notes (X-CNQ):** no note of the Song is known to survive ([Wu Gou](https://www.rujiazg.com/article/25143)), so no picture under any licence was found. The well-known print from a plate says 除四川外, "except in Sichuan". A piece found at Chengdu in 2006 is a _huizi_, not Sichuan's note, and is unproven.
+  Fei Zhu's _Chubi pu_ describes the notes, printed from six blocks in black, blue and red; its table is what is shown.
+- **Modena (X-ITC):** nothing new; both captions now say plainly why a stamp and another state's coin are shown.
+- **Not used:** a painted deer hide of the Illinois (Commons, from Quai Branly 71.1878.32.133), a work of art and not a trade skin; loose sable skins at a fair in Milan; and `Coca leaves.jpg`, bought in Peru.
 
 ## Three captions checked on 2026-12-25
 

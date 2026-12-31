@@ -2381,6 +2381,37 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'Unknown engraver',
 		via: 'Wellcome Collection'
 	},
+	'Cotton strips sewn together, Bornu Province, about 1926 (British Museum Af1926,0705.6)': {
+		image:
+			'scripts/pictures/originals/cotton-strips-bornu-province-british-museum-af1926-0705-6.jpg',
+		page: 'https://www.britishmuseum.org/collection/object/E_Af1926-0705-6',
+		license: 'CC BY-NC-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+		author: 'The Trustees of the British Museum',
+		via: 'the British Museum'
+	},
+	'Designs of Sichuan’s notes, 1167–1179 (Quan Shu yiwen zhi, 1889, ch. 57)': {
+		image: 'scripts/pictures/originals/sichuan-note-designs-quan-shu-yiwen-zhi-1889-ch-57.jpg',
+		page: 'https://archive.org/details/nlc-892-312002086817-386283/page/n33',
+		license: 'Public domain',
+		author: 'Fei Zhu (Yuan dynasty), printed in 1889',
+		via: 'the National Library of China’s copy on the Internet Archive'
+	},
+	'Map copied from a painted deerskin, South Carolina, about 1721 (Library of Congress)': {
+		image: 'scripts/pictures/originals/deerskin-map-south-carolina-1721-loc-2005625337.jpg',
+		page: 'https://www.loc.gov/item/2005625337/',
+		license: 'Public domain',
+		author: 'An Indigenous leader whose name was not recorded; copied for Francis Nicholson',
+		via: 'the Library of Congress'
+	},
+	'Cut yerba mate leaves, Paraguay, 2003 (cut from a Commons photograph)': {
+		image: 'scripts/pictures/originals/yerba-mate-cut-leaves-paraguay-2003.jpg',
+		page: 'https://commons.wikimedia.org/wiki/File:Harvesting_rainforest_grown_yerba_mate_in_Paraguay.jpg',
+		license: 'CC BY-SA 2.5',
+		licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.5/',
+		author: 'ShapeShifter; cut down to the leaves',
+		via: 'Wikimedia Commons'
+	},
 	'Cotton shirt from Bornu (Berlin III C 15330)': {
 		image:
 			'https://search.smb.museum/media/images/originals/201/004/4201975.III%20C%2015330%20-A.jpg',
@@ -6206,10 +6237,11 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		alt: 'Cotton at Villanueva, Santander, Colombia, 2024: what the Muisca’s mantas were woven from. Most surviving mantas come from burials, so none is shown'
 	},
 	'X-NGK': {
-		file: 'Cotton shirt from Bornu (Berlin III C 15330)',
+		file: 'Cotton strips sewn together, Bornu Province, about 1926 (British Museum Af1926,0705.6)',
 		shape: 'object',
+		crop: { x: 0.46, y: 0.17, width: 0.2, height: 0.52 },
 		trim: false,
-		alt: 'A woman’s shirt of cotton from Bornu, embroidered with silk, collected by Gustav Nachtigal by 1876. No free picture was found of the plain strips that were money'
+		alt: 'Three cotton strips sewn together, the middle one dyed and embroidered, made by Bura people in British-ruled Bornu Province, Nigeria, about 1926. Loose strips about this wide had been Bornu’s money'
 	},
 	'X-TDT': {
 		file: 'Home of Sabun, Wadai (El-Tounsy, 1851, plate III)',
@@ -6447,7 +6479,7 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 	'X-ITC': {
 		file: 'StampModena1852Michel1.jpg',
 		shape: 'object',
-		alt: 'Stamp of the duchy of Modena, 1852, for 5 centesimi: a twentieth of its lira, which it never struck as a coin'
+		alt: 'Modena counted in lire but struck no lira coin. This is its own postage stamp of 1852, for 5 centesimi: a twentieth of a lira'
 	},
 	'X-YUL': {
 		file: 'Jugolira.jpg',
@@ -6694,7 +6726,7 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		file: 'Iron coin of Sichuan, 1234–1237, front (ANS 1937.179.8979)',
 		shape: 'coin',
 		crop: { x: 0.065, y: 0.177, width: 0.825, height: 0.625 },
-		alt: 'Iron coin cast in Sichuan, 1234–1237 (American Numismatic Society). No picture of Sichuan’s own notes was found'
+		alt: 'Iron coin cast in Sichuan, 1234–1237 (American Numismatic Society). No note of Sichuan’s is known to survive'
 	},
 	'X-ISV': {
 		file: 'Icelandic vaðmál from Laufásbær, its weave (National Museum of Iceland, 2000-32-13)',
@@ -8165,7 +8197,7 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'object',
 		crop: { x: 0.08, y: 0.3, width: 0.6, height: 0.52 },
 		trim: false,
-		alt: 'A sable near Khanty-Mansiysk in western Siberia, 2010: the animal whose skins were counted as money'
+		alt: 'A sable near Khanty-Mansiysk in western Siberia, 2010. In 1555 the khanate’s envoys offered Moscow a sable a year for each common man'
 	},
 	'X-XKS': {
 		file: 'Fettschwanzschafe Usbekistan.JPG',
@@ -8210,18 +8242,17 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		alt: 'Small copper axes in the tribute of Tepequacuilco, in today’s Guerrero, Codex Mendoza, folio 37r, about 1541 (Bodleian Library)'
 	},
 	'X-BOC': {
-		file: 'Gathering coca in Bolivia, about 1867 (Wellcome Collection V0043210)',
+		file: 'Boliviancocaleaves.jpg',
 		shape: 'object',
-		crop: { x: 0.78, y: 0.76, width: 0.18, height: 0.14 },
+		crop: { x: 0.3, y: 0.38, width: 0.32, height: 0.36 },
 		trim: false,
-		alt: 'Women gathering coca leaves in Bolivia: a wood engraving of about 1867, long after coca was money at Potosí (Wellcome Collection)'
+		alt: 'A sack of dried coca leaves in Bolivia, 2004. At Potosí the leaf was also money'
 	},
 	'X-PYH': {
-		file: 'Yerba mate, Itapúa, Paraguay (iNaturalist 187723254)',
+		file: 'Cut yerba mate leaves, Paraguay, 2003 (cut from a Commons photograph)',
 		shape: 'object',
-		crop: { x: 0.15, y: 0.3, width: 0.75, height: 0.45 },
 		trim: false,
-		alt: 'Yerba mate growing in Itapúa, Paraguay, 2023: one of the goods the peso hueco was paid in'
+		alt: 'Freshly cut yerba mate leaves in Paraguay, 2003: one of the goods the peso hueco was paid in, once dried'
 	},
 	'X-CLT': {
 		file: 'Pared de tejuelas en Achao.jpg',
@@ -8487,7 +8518,59 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: '1 lira napoleonica.jpg',
 			shape: 'coin',
 			crop: 'left',
-			alt: 'Not struck by Modena, which made no lira: a silver 1 lira of Napoleon’s Kingdom of Italy, 1812, whose money system the duchy kept'
+			alt: 'Silver 1 lira of Napoleon’s Kingdom of Italy, 1812, which then ruled Modena. The duchy, restored in 1814, kept counting in this lira but struck none'
+		}
+	],
+	'X-NGK': [
+		{
+			file: 'Cotton shirt from Bornu (Berlin III C 15330)',
+			shape: 'object',
+			trim: false,
+			alt: 'A woman’s shirt of cotton from Bornu, embroidered with silk, collected by Gustav Nachtigal by 1876'
+		}
+	],
+	'X-CNQ': [
+		{
+			file: 'Designs of Sichuan’s notes, 1167–1179 (Quan Shu yiwen zhi, 1889, ch. 57)',
+			shape: 'object',
+			alt: 'A list of the designs on Sichuan’s notes, issue by issue, 1167–1179, with the sums issued: Fei Zhu’s account, in a printing of 1889'
+		}
+	],
+	'X-USS': [
+		{
+			file: 'Map copied from a painted deerskin, South Carolina, about 1721 (Library of Congress)',
+			shape: 'object',
+			alt: 'An English copy, about 1721–1724, of a map that an Indigenous leader painted on a deerskin for South Carolina’s governor. The circles are Indigenous nations and towns; Charleston is at the left. The maker is usually thought to be Catawba; one historian argues for Cherokee'
+		}
+	],
+	'X-XSB': [
+		{
+			file: 'Zobel Bargusinski roh.jpg',
+			shape: 'object',
+			trim: false,
+			alt: 'Raw skins of Barguzin sable, 2008. They are from near Lake Baikal, far to the east of the khanate'
+		}
+	],
+	'X-BOC': [
+		{
+			file: 'Gathering coca in Bolivia, about 1867 (Wellcome Collection V0043210)',
+			shape: 'object',
+			alt: 'Women gathering coca leaves in Bolivia: a wood engraving of about 1867, long after coca was money at Potosí (Wellcome Collection)'
+		}
+	],
+	'X-PYH': [
+		{
+			file: 'Yerba mate, Itapúa, Paraguay (iNaturalist 187723254)',
+			shape: 'object',
+			trim: false,
+			alt: 'Yerba mate growing in Itapúa, Paraguay, 2023'
+		}
+	],
+	'X-VER': [
+		{
+			file: 'Pearl Fishing, Margarita Island, Venezuela, 1560s-1570s.jpg',
+			shape: 'object',
+			alt: 'Black divers fishing for pearl oysters off Margarita, in a French manuscript of about 1586 (Morgan Library). Many of the divers there were enslaved'
 		}
 	],
 	// R-128, 2026-12-31: how shell money was made
