@@ -14,7 +14,7 @@
  * drachma 1942–44, the baht 1946–47, the tögrög 1929–42, and estimates between known years.
  */
 import { SOVEREIGN_GOLD } from './older-inflations.js';
-import { book, citeText, doc, read, wiki, type Citation } from '../cite.js';
+import { book, citeText, doc, factbook, read, wiki, type Citation } from '../cite.js';
 import type { CurrencyId, Tier } from '../../../src/lib/domain/types.js';
 
 interface CrossRate {
@@ -1217,8 +1217,171 @@ const REPLACED: CrossRate[] = (
 	source,
 	note
 }));
+// ── A second legal rate, used for most private dealings ───────────────────────
+// Five countries (R-174, the user's request of 2026-12-31), again with the evidence in OFFICIAL-RATES.md.
+const CIA_EGYPT = factbook(
+	1991,
+	'Egypt',
+	'1991), 2.7072 (1990), 2.5171 (1989), 2.2233 (1988), 1.5183 (1987), 1.3503 (1986), 1.3010 (1985)'
+);
+const EGYPT_1985 = book(
+	'imf-areaer-1986',
+	208,
+	'A premium exchange rate is used for all other transactions through the commercial banks'
+);
+const EGYPT_1986 = book(
+	'imf-areaer-1987',
+	193,
+	'A bank exchange rate is used for transactions that take place through the commercial banks.'
+);
+const EGYPT_1988 = book(
+	'imf-areaer-1989',
+	144,
+	'On May 11, 1987, about 40 percent of the transactions that were effected through this pool were transferred to the new bank market'
+);
+const EGYPT_1989 = book(
+	'imf-areaer-1990',
+	140,
+	'the Government began a process of unifying the central bank pool rate with the commercial bank rate'
+);
+const AFEM = read(
+	'Central Bank of Nigeria (2010). Statistical Bulletin 2009, table D.3.2, Monthly Average (AFEM/DAS) Exchange Rates of the Naira',
+	'https://www.cbn.gov.ng/out/2010/publications/statisticalbulletins/2009/PartD/TableD.3.2.xls',
+	'Autonomous Foreign Exchange Market (AFEM) commenced in 1995'
+);
+const NIGERIA_1996 = book(
+	'imf-areaer-1997',
+	633,
+	'a market-determined exchange rate in the Autonomous Foreign Exchange Market (AFEM), at which all other transactions take place.'
+);
+const NIGERIA_1995 = book(
+	'imf-areaer-1996',
+	358,
+	'it is applied to official government transactions. All other transactions take place at market-determined exchange rates'
+);
+const TREASURY_BASIS = book(
+	'us-treasury-rates-1985',
+	3,
+	'This quarterly report reflects exchange rates at which the U.S. Government can acquire foreign currencies for official expenditures'
+);
+const GUATEMALA_1985 = book(
+	'imf-areaer-1986',
+	255,
+	'All other transactions take place in the banking market at a fluctuating rate.'
+);
+const SALVADOR_1985 = book(
+	'imf-areaer-1986',
+	214,
+	'100 percent of imports of most intermediate goods must be settled at the parallel rate.'
+);
+const BANGUAT = read(
+	'Banco de Guatemala. Tipo de cambio, años 1980–2025, quetzales por US dólares',
+	'https://banguat.gob.gt/sites/default/files/banguat/pim/pim02.htm',
+	'1986 2.84728 2.87254'
+);
+const HAITI_1990 = book('imf-areaer-1991', 208, [
+	'A different rate, established freely in a parallel market',
+	'is used for all other transactions. In December 1990, the average selling rate in this market was G 7.7 per US$1.'
+]);
+const HAITI_1991 = book(
+	'imf-areaer-1992',
+	204,
+	'all transactions began to be conducted at exchange rates determined by demand and supply conditions in the exchange market.'
+);
+const EGYPT_FOR =
+	'for oil, cotton, rice, Suez Canal dues, basic food and other listed dealings of the state';
+/** The Treasury's rates for January to December 1985; the September list lacks the page with October's. */
+const QUETZAL_1985 = [
+	...[1.57, 1.57, 1.57, 1.87, 2.67, 2.67, 2.67, 3.01, 3.32],
+	...[3.32 - 0.92 / 3, 3.32 - (0.92 * 2) / 3, 2.4]
+];
+const LEGAL: CrossRate[] = (
+	[
+		...(
+			[
+				[1985, 1.301, '0.70', EGYPT_1985],
+				[1986, 1.3503, '0.70', EGYPT_1986],
+				[1987, 1.5183, '0.70', EGYPT_1988],
+				[1988, 2.2233, '0.70', EGYPT_1988],
+				[1989, 2.5171, '0.70, then 1.10 from 15 August', EGYPT_1989],
+				[1990, 2.7072, '1.10, then 2.00 from July', EGYPT_1989]
+			] as const
+		).map(([year, rate, official, cite]) => [
+			'EGP',
+			year,
+			rate,
+			'C',
+			'cia-factbook-1991',
+			`The commercial banks’ rate, for tourists, money sent home and most private trade. The central bank’s was ${official}, ${EGYPT_FOR}. ${cited(CIA_EGYPT, cite)}`
+		]),
+		...(
+			[
+				[1995, 81.0228, NIGERIA_1995],
+				[1996, 81.2528, NIGERIA_1996],
+				[1997, 81.6494, NIGERIA_1996],
+				[1998, 83.8072, NIGERIA_1996]
+			] as const
+		).map(([year, rate, cite]) => [
+			'NGN',
+			year,
+			rate,
+			'C',
+			'cbn-afem',
+			`The average on the Autonomous Foreign Exchange Market, where all but the government’s dealings took place. The official rate was 21.89. ${cited(AFEM, cite)}`
+		]),
+		[
+			'GTQ',
+			1985,
+			mean(QUETZAL_1985),
+			'D',
+			'us-treasury-rates',
+			`About what banks charged, from the rates US agencies paid: 1.57 quetzales in February, 3.32 in September and 2.40 in December, averaged with October and November estimated (derived). The official rate was 1, for most exports, essential imports and public debt. ${cited(TREASURY_BASIS, GUATEMALA_1985)}`
+		],
+		[
+			'GTQ',
+			1986,
+			mean([2.84728, 2.87254]),
+			'C',
+			'banguat-tc',
+			`The banking market’s rate, the middle of the year’s buying and selling averages (derived). The official rate was 1, joined in June by one of 2.50 for most trade. ${cited(BANGUAT)}`
+		],
+		[
+			'SVC',
+			1985,
+			mean([4, 4.05, 4.5, 4.85]),
+			'D',
+			'us-treasury-rates',
+			`The parallel market run by the banks, from the rates US agencies paid: 4.00 colones in March, 4.05 in June, 4.50 in July and 4.85 in December, averaged (derived). The official rate was 2.50, for goods put first. ${cited(TREASURY_BASIS, SALVADOR_1985)}`
+		],
+		[
+			'HTG',
+			1990,
+			mean([7.26, 7.41, 7.54, 8.26]),
+			'D',
+			'us-treasury-rates',
+			`The legal parallel market’s rate, from the four quarterly rates US agencies paid, 7.26 to 8.26 gourdes, averaged (derived). The official rate was 5, for state dealings, fuel and 40% of most export earnings. ${cited(HAITI_1990)}`
+		],
+		[
+			'HTG',
+			1991,
+			mean([7.83, 7.79, 7.44, 8.58]),
+			'D',
+			'us-treasury-rates',
+			`The market’s rate, from the four quarterly rates US agencies paid, 7.44 to 8.58 gourdes, averaged (derived). The official rate of 5 was given up on 16 September. ${cited(HAITI_1991)}`
+		]
+	] as [CurrencyId, number, number, Tier, string, string][]
+).map(([id, year, ratio, tier, source, note]) => ({
+	id,
+	to: 'USD',
+	year,
+	ratio,
+	tier,
+	source,
+	note
+}));
+
 /** These replace an official rate that another source gives; the year's note says what that was. */
-export const R174_REPLACE: CrossRate[] = [...REPLACED, ...AFRICA];
+export const R174_REPLACE: CrossRate[] = [...REPLACED, ...AFRICA, ...LEGAL];
 
 const DINAR: CrossRate[] = (
 	[
@@ -2139,6 +2302,14 @@ export const R174_LINKS: Record<CurrencyId, CurrencyId> = {
 };
 
 export const R174_CITES: { label: string; cite: Citation }[] = [
+	...[CIA_EGYPT, EGYPT_1985, EGYPT_1986, EGYPT_1988, EGYPT_1989].map((cite) => ({
+		label: 'EGP 1985–90',
+		cite
+	})),
+	...[AFEM, NIGERIA_1995, NIGERIA_1996].map((cite) => ({ label: 'NGN 1995–98', cite })),
+	...[TREASURY_BASIS, GUATEMALA_1985, BANGUAT].map((cite) => ({ label: 'GTQ 1985–86', cite })),
+	{ label: 'SVC 1985', cite: SALVADOR_1985 },
+	...[HAITI_1990, HAITI_1991].map((cite) => ({ label: 'HTG 1990–91', cite })),
 	...[GHANA_LICENCES, GHANA_COCOA].map((cite) => ({ label: 'GHC 1977–82', cite })),
 	...[GUINEA_1983, GUINEA_1984, GUINEA_1985].map((cite) => ({ label: 'GNS 1981–85', cite })),
 	{ label: 'UGS 1975–80', cite: UGANDA_1979 },

@@ -2591,6 +2591,62 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://history.state.gov/historicaldocuments/frus1947v04/d568'
 		}
 	},
+	'cia-factbook-1991': {
+		id: 'cia-factbook-1991',
+		name: 'CIA World Factbook 1991 (Egypt’s exchange rates)',
+		url: 'https://www.gutenberg.org/ebooks/25',
+		license: 'Public domain (US Government work)',
+		ref: {
+			type: 'book',
+			author: 'Central Intelligence Agency',
+			date: '1991',
+			title: 'The World Factbook 1991',
+			detail: '“Egypt”, exchange rates',
+			url: 'https://www.gutenberg.org/ebooks/25'
+		}
+	},
+	'cbn-afem': {
+		id: 'cbn-afem',
+		name: 'Central Bank of Nigeria: the naira on the Autonomous Foreign Exchange Market',
+		url: 'https://www.cbn.gov.ng/out/2010/publications/statisticalbulletins/2009/PartD/PartD.html',
+		license: 'No terms stated; figures cited as facts',
+		ref: {
+			type: 'report',
+			author: 'Central Bank of Nigeria',
+			date: '2010',
+			title: 'Statistical Bulletin 2009',
+			detail: 'table D.3.2',
+			url: 'https://www.cbn.gov.ng/out/2010/publications/statisticalbulletins/2009/PartD/TableD.3.2.xls'
+		}
+	},
+	'us-treasury-rates': {
+		id: 'us-treasury-rates',
+		name: 'US Treasury Reporting Rates of Exchange, 1985, 1990 and 1991',
+		url: 'https://www.govinfo.gov/app/details/GOVPUB-T63_100-7eddaf4273a66e80b5be6d4909795a8e',
+		license: 'Public domain (US Government work)',
+		ref: {
+			type: 'report',
+			author: 'US Department of the Treasury, Financial Management Service',
+			date: '1991',
+			title: 'Treasury Reporting Rates of Exchange',
+			detail: 'quarterly lists and amendments of 1985, 1990 and 1991',
+			url: 'https://www.govinfo.gov/app/details/GOVPUB-T63_100-7eddaf4273a66e80b5be6d4909795a8e'
+		}
+	},
+	'banguat-tc': {
+		id: 'banguat-tc',
+		name: 'Banco de Guatemala: the quetzal’s yearly exchange rates',
+		url: 'https://banguat.gob.gt/sites/default/files/banguat/pim/pim02.htm',
+		license: 'No terms stated; figures cited as facts',
+		ref: {
+			type: 'webpage',
+			author: 'Banco de Guatemala',
+			date: '2026',
+			title: 'Tipo de cambio, años 1980–2025',
+			retrieved: '2026-12-31',
+			url: 'https://banguat.gob.gt/sites/default/files/banguat/pim/pim02.htm'
+		}
+	},
 	'oenb-ws13-2007': {
 		id: 'oenb-ws13-2007',
 		name: 'The dinar’s exchange rates 1945–1990 (Stojanović, 2008)',

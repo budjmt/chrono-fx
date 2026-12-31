@@ -3115,6 +3115,21 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(at(history.fx.UGS!, 1974)!, 7.136, 0.001);
 	});
 
+	it('has the second legal rate where most private dealings used it (R-174)', () => {
+		for (const [id, from, tier, values] of [
+			['EGP', 1985, 'C', [1.301, 1.3503, 1.5183, 2.2233, 2.5171, 2.7072]],
+			['NGN', 1995, 'C', [81.0228, 81.2528, 81.6494, 83.8072]],
+			['GTQ', 1985, 'D', [2.42]],
+			['GTQ', 1986, 'C', [2.85991]],
+			['SVC', 1985, 'D', [4.35]],
+			['HTG', 1990, 'D', [7.6175, 7.91]]
+		] as const)
+			values.forEach((v, i) => {
+				near(at(history.fx[id]!, from + i)!, v, 1e-6);
+				expect(tierAt(history.fx[id]!, from + i), `${id} ${from + i}`).toBe(tier);
+			});
+	});
+
 	it('has the price of notes in Switzerland for six currencies, 1941–44 (R-174)', () => {
 		// Read off the BIS's graph: a point either way moves the smallest of them by a quarter or so.
 		for (const [id, values] of [

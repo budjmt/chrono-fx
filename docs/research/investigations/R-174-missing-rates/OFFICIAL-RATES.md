@@ -112,7 +112,7 @@ The IMF's reports read here start in 1981, so the earlier cases need other sourc
 
 1. **Switch to the black-market rate, D:** Guinea 1981–85, Ghana 1977–82 and Uganda 1975–80: 17 currency-years. **Done.** Ghana 1979 averages the six months the workbook has.
 2. **Use the legal market rate, C:** Egypt 1987–89 and Nigeria 1995–98 once their yearly averages are found; Guatemala and El Salvador 1985, Haiti
-   1989–90 and Syria 1985–86 if more than a year-end figure is found.
+   1989–90 and Syria 1985–86 if more than a year-end figure is found. **Done the same day** where averages were found: see the next section.
 3. **Keep the rest**, with the market's rate in the note, until there is better evidence. Bolivia, Austria and Korea come first.
 4. **Don't use RR** for El Salvador, Haiti or Guatemala.
 
@@ -130,3 +130,22 @@ The IMF's reports read here start in 1981, so the earlier cases need other sourc
 - Kiguel and O'Connell (1995), ["Parallel Exchange Rates in Developing Countries"](https://documents1.worldbank.org/curated/en/690401468766186922/pdf/multi0page.pdf).
 - Kaufmann and O'Connell (1996), [Tanzania](https://ageconsearch.umn.edu/record/294377/files/harvard022.pdf), Harvard Institute for International Development, paper 560.
 - Pontificia Universidad Católica de Chile, [documento de trabajo 160](https://www.economia.uc.cl/docs/doctra/dt-160.pdf).
+
+## Yearly averages of the second legal rates (2026-12-31)
+
+| Currency | Years | Rate | Source and method | Tier |
+| --- | --- | --- | --- | --- |
+| `EGP` | 1985–90 | 1.301, 1.3503, 1.5183, 2.2233, 2.5171, 2.7072 | CIA World Factbook 1991, "Egypt". It doesn't name the rate. 1988 fits the bank pool's 1.88 until March and the new bank market's 2.19–2.35 after it (AREAER 1989, p. 144) | C |
+| `NGN` | 1995–98 | 81.02, 81.25, 81.65, 83.81 | Central Bank of Nigeria, Statistical Bulletin 2009, table D.3.2: averages of twelve months | C |
+| `GTQ` | 1985 | 2.42 | Treasury Reporting Rates of Exchange, 1985: 1.57 (end of February), 1.87 (April), 2.67 (May to July), 3.01 (August), 3.32 (September), 2.40 (December). January to March take 1.57; October and November are on a straight line, as the scan lacks that page of September's list | D |
+| `GTQ` | 1986 | 2.860 | Banco de Guatemala: the middle of 2.84728 and 2.87254 | C |
+| `SVC` | 1985 | 4.35 | The same Treasury lists: 4.00, 4.05, 4.50, 4.85 | D |
+| `HTG` | 1990–91 | 7.62, 7.91 | The Treasury's four lists of each year | D |
+
+- **Wider than planned:** Egypt 1985–86 and 1990, Guatemala 1986 and Haiti 1991 have the same second market and the same or a better source, so they changed too.
+- **Haiti 1989 keeps the official rate.** The Treasury still used 5.00 all year, and only December's market rate (7.45–7.60) is known.
+- **Syria 1985–86 keeps the official rate.** The state's trade stayed at it until September 1987 (AREAER 1988). The private parallel rate, 5.45, was fixed and only 39% dearer; the other rates (8.25 to 22.5) each covered a few uses.
+- **Nigeria 1994 keeps the official rate:** the autonomous market opened in 1995, so the rate jumps from 22 to 81.
+- **Not opened:** ECLAC's repository (403) and the older Banco de Guatemala table, which leaves 1981–85 blank.
+
+**Ghana's months:** prices more than doubled in 1977 and 1981–83, so the app shows months there. Those of 1977 and 1981–82 now have the workbook's black-market figures (D), which average to the yearly rates. 1983 keeps the official rate, so the months fall from 120 to 2.75 at the new year.

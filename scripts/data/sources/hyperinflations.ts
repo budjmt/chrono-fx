@@ -400,7 +400,29 @@ const ZW_SHARES =
 const ZW_CASH =
 	'It follows the rate for bank transfers. Prices in cash rose far less: a boiled egg cost 2,000 times as much on 21 October as on 1 August, while the dollar’s parallel price rose 3.3 million times.';
 
+/** Ghana's black market by the month, in Reinhart and Rogoff's workbook; the yearly rates average them (R-174). */
+const CEDI_MONTHS: Months = new Map([
+	...run(1977, 1, [6.67, 7.14, 10, 11.11, 12.5, 12.5, 9.09, 10, 8.33, 7.69, 7.69, 7.69]),
+	...run(1981, 1, [25, 25, 25, 25, 33.33, 16.67, 20, 20, 25, 25, 25, 50]),
+	...run(1982, 1, [50, 45, 40, 42, 44, 47, 47, 46, 59, 80, 120, 120])
+]);
+
 export const HYPERINFLATIONS: Hyperinflation[] = [
+	{
+		// Two spells of high inflation, whose prices the databases have.
+		economy: 'GH',
+		years: [1977, 1977],
+		rates: [
+			{
+				currency: 'GHC',
+				source: 'reinhart-parallel',
+				values: CEDI_MONTHS,
+				tier: 'D',
+				market: true,
+				note: 'The black market’s rate. The official one was 1.15 in 1977, and 2.75 in 1981–82.'
+			}
+		]
+	},
 	{
 		// The BIS's months hold July's 137 from January (R-172).
 		economy: 'ID',

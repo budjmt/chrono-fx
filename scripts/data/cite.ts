@@ -1400,6 +1400,11 @@ export const DOCS: Record<
 		url: 'https://www.gutenberg.org/ebooks/14',
 		text: 'https://mirrors.xmission.com/gutenberg/1/14/14-0.txt'
 	},
+	'cia-factbook-1991': {
+		citation: 'Central Intelligence Agency, The World Factbook 1991',
+		url: 'https://www.gutenberg.org/ebooks/25',
+		text: 'https://www.gutenberg.org/cache/epub/25/pg25.txt'
+	},
 	'cia-factbook-1995': {
 		citation: 'Central Intelligence Agency, The World Factbook 1995',
 		url: 'https://www.gutenberg.org/ebooks/571',
@@ -3945,7 +3950,7 @@ export function pageText(html: string): string {
 
 /** The CIA World Factbook of `year` (US Government work, public domain), by country. */
 export const factbook = (
-	year: 1990 | 1995 | 1999,
+	year: 1990 | 1991 | 1995 | 1999,
 	country: string,
 	quote: string | string[]
 ): Citation => {
@@ -5173,6 +5178,27 @@ export const BOOKS = {
 		url: 'https://www.nrb.org.np/contents/uploads/2019/12/NRB_Working_Paper-NRB-WP-03-Aug_2007_A_Study_of_the_Trends_in_the_Nepalese-Indian_Currency_Exchange_Rate_during_the_Period_of_1932-1960-Nephil_Matangi_Maskay.pdf',
 		file: '.cache/books/nrb-wp-3.pdf',
 		offset: 3
+	},
+	'us-treasury-rates-1985': {
+		citation:
+			'US Department of the Treasury, Financial Management Service (1985). Treasury Reporting Rates of Exchange, lists and amendments of 1985 (pages of the PDF)',
+		url: 'https://www.govinfo.gov/content/pkg/GOVPUB-T63_100-7eddaf4273a66e80b5be6d4909795a8e/pdf/GOVPUB-T63_100-7eddaf4273a66e80b5be6d4909795a8e.pdf',
+		file: '.cache/books/us-treasury-rates-1985.pdf',
+		offset: 0
+	},
+	'us-treasury-rates-1990': {
+		citation:
+			'US Department of the Treasury, Financial Management Service (1990). Treasury Reporting Rates of Exchange, lists and amendments of 1990 (pages of the PDF)',
+		url: 'https://www.govinfo.gov/content/pkg/GOVPUB-T63_100-719640076e85ad2dbc3ce995fcb42b5f/pdf/GOVPUB-T63_100-719640076e85ad2dbc3ce995fcb42b5f.pdf',
+		file: '.cache/books/us-treasury-rates-1990.pdf',
+		offset: 0
+	},
+	'us-treasury-rates-1991': {
+		citation:
+			'US Department of the Treasury, Financial Management Service (1991). Treasury Reporting Rates of Exchange, lists and amendments of 1991 (pages of the PDF)',
+		url: 'https://www.govinfo.gov/content/pkg/GOVPUB-T63_100-03122c2d85476df04b6b1b7d442bd942/pdf/GOVPUB-T63_100-03122c2d85476df04b6b1b7d442bd942.pdf',
+		file: '.cache/books/us-treasury-rates-1991.pdf',
+		offset: 0
 	},
 	// The riel after the BIS's series stops in August 1974 (R-107). No printed page numbers: the PDF's.
 	'us-treasury-rates-1974': {

@@ -576,3 +576,22 @@ describe('properties: months', () => {
 		}
 	});
 });
+
+describe('Ghana’s black market by the month (R-174)', () => {
+	it('has the workbook’s months, which average to the yearly rates', () => {
+		for (const [year, january, december] of [
+			[1977, 6.67, 7.69],
+			[1981, 25, 50],
+			[1982, 50, 120]
+		] as const) {
+			const months = Array.from({ length: 12 }, (_, i) =>
+				monthPointAt(monthly.fx.GHC, monthAt(monthNumber(year, i + 1)))!
+			);
+			expect(months[0]!.value).toBe(january);
+			expect(months[11]!.value).toBe(december);
+			expect(months.every((m) => m.tier === 'D')).toBe(true);
+			const { values, start } = history.fx.GHC!;
+			near(months.reduce((a, m) => a + m.value, 0) / 12, values[year - start]!, 1e-4);
+		}
+	});
+});

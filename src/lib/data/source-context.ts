@@ -4402,6 +4402,29 @@ export const CONTEXT: Record<
 		tier: 'D',
 		context: 'The US embassy in Belgrade on what dinars cost outside the country in July 1947.'
 	},
+	'cia-factbook-1991': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Egyptian pound at the commercial banks’ rate, 1985–90, while the central bank kept a lower one for oil, cotton, the Suez Canal and basic food. The Factbook doesn’t name the rate; its figures fit those the IMF reports for the banks.'
+	},
+	'cbn-afem': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The naira on the market where all but the government’s dealings took place, 1995–98, averaged by the central bank. The official rate stayed at 21.89.'
+	},
+	'us-treasury-rates': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What US agencies paid for local money: the quetzal and the colón in 1985, and the gourde in 1990–91, while each country also had a lower official rate. The app averages a few dated rates a year.'
+	},
+	'banguat-tc': {
+		group: 'fx',
+		tier: 'C',
+		context: 'The quetzal in the banks’ own market in 1986, beside two official rates.'
+	},
 	'oenb-ws13-2007': {
 		group: 'fx',
 		tier: 'D',
