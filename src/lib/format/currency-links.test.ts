@@ -223,6 +223,9 @@ describe('currencies named in text', () => {
 		]);
 		expect(found('a Mexican peso in 1894')).toEqual(['Mexican peso=MXP']);
 		expect(found('the Mexican peso today')).toEqual(['Mexican peso=MXN']);
+		// A book of 1809: a Spanish dollar struck at Mexico City, as Mexico had no money of its own yet.
+		expect(found('eighth-tenths of a Mexico dollar', [], 'X-MAM')).toEqual(['Mexico dollar=X-XSD']);
+		expect(found('payable in Mexican dollars in 1880')).toEqual(['Mexican dollars=MXP']);
 		expect(found('Russian rubles circulated', [], 'X-EEM')).toEqual(['Russian rubles=X-RUE']);
 		expect(found('The Mexican peso is the currency of Mexico', [], 'MXP')).toEqual([
 			'Mexican peso=MXN'

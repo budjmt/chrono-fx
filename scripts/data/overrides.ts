@@ -257,6 +257,9 @@ export const OVERRIDES: Record<string, Override> = {
 	FKP: { aliases: ['Malvinas', 'Islas Malvinas'] },
 	// CLDR names the years the code was valid, not the unit (lineage.ts, VALIDITY_FIXES).
 	ZWD: { name: 'Zimbabwean Dollar (1980–2006)' },
+	// CLDR's 1861 is not when the coin began: the app's peso starts with independent Mexico's own
+	// pieces of eight, which English speakers called Mexican dollars (notes.ts).
+	MXP: { name: 'Mexican Silver Peso (1822–1992)', aliases: ['Mexican dollar', 'Mexico dollar'] },
 	ZWR: { name: 'Zimbabwean Dollar (2008–2009)' },
 	ZWL: { name: 'Zimbabwean Dollar (2019–2024)' },
 	// Not “Bs.S”, the bolívar of 2018: “the Central Bank has used the abbreviation "Bs."” (Wikipedia,

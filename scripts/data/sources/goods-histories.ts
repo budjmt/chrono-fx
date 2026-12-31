@@ -92,11 +92,20 @@ export const GOODS_HISTORIES: Record<CurrencyId, Passage[]> = {
 				'liasses de fil ou de coton dont on se sert comme de monnaie), un cheval gris tout sellé et bridé'
 			)
 		),
+		// Sultan Sabun had to give up coins of his own (from the preface).
+		fr(
+			doc('el-tounsy-1851', [
+				'Notre auteur cite des exemples de ce qui est arrivé à Säboûn lui-même, ce sultan exceptionnel. Il voulut une fois changer la mesure des grains, et plus tard battre monnaie; ces mesures étaient utiles toutes deux, cependant',
+				"fut forcé d'y renoncer.",
+				'il y avait pour lui du danger à résister.'
+			])
+		),
 		// 1873: swimmers hired to carry baggage over a river, then the market at Abéché, whose sellers wanted beads.
 		de(
 			doc('nachtigal-1889-3', [
 				'Endlich wurde ein Vertrag mit sechs Leuten abgeschlossen, die für ihre Mühe 4 Teqäqi oder den Werth derselben, 20 Pfund Salz und 6 Bogen Papier, erhalten sollten.',
-				'Man konnte verhältnissmässig noch so viel für einen Gegenstand in Teqäqi bieten, man erlangte denselben nicht, wenn die Eigenthümerin oder der Eigenthümer gerade Kawadem'
+				'Man konnte verhältnissmässig noch so viel für einen Gegenstand in Teqäqi bieten, man erlangte denselben nicht, wenn die Eigenthümerin oder der Eigenthümer gerade Kawadem',
+				'Für eine Ferda kaufte man ein Bündel Stroh, das für meine Pferde etwa zwei Tage genügte, für eine Toqqija vier Hühner und für eine Ferda eine Hammelkeule.'
 			])
 		)
 	],

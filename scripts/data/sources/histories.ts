@@ -7027,6 +7027,14 @@ export const HISTORIES: History[] = [
 					'Mexican peso',
 					'15 or 16 silver reales were worth a gold escudo, and eight-real coins of 24.44 g fine silver were widely called pesos in Spanish America and dollars in Britain and its American colonies. These pesos, or dollars, were minted from the rich silver mine outputs of modern-day Mexico and Bolivia and exported in large quantities to Europe and Asia. These pesos served as a global silver standard reserve currency until the start of the 20th century and became the model for the various pesos of Spanish America as well as (among others) the United States dollar, Chinese yuan and Japanese yen. Mexican silver pesos of original cap-and-ray design were legal tender in the United States until 1857 and in China until 1935.'
 				)
+			),
+			// On the reform of 1905, which took Mexico off silver.
+			en(
+				book(
+					'kemmerer-1916-text',
+					469,
+					'the strong popular prejudice in Mexico in favor of the old peso, the reluctance to discontinue its coinage or change its design, and the alleged difficulty of prohibiting the reimportation of these pesos'
+				)
 			)
 		]
 	},
@@ -8725,7 +8733,7 @@ export const HISTORIES: History[] = [
 				doc('yurovsky-1925', [
 					'ordering the issue of new notes of the so-called 1922 pattern',
 					'which was made equal to 10,000 roubles of all previous issues.',
-					'not in the sense of its having been productive of any damaging results, but because it fixed a ratio between the old and the new denominations which required most complicated reckoning.'
+					'it fixed a ratio between the old and the new denominations which required most complicated reckoning.'
 				])
 			),
 			en(
@@ -8733,6 +8741,12 @@ export const HISTORIES: History[] = [
 					'yurovsky-1925',
 					'man in the street never grew accustomed to call the 100 roubles note of the 1922 issue anything but a “ million ”'
 				)
+			),
+			en(
+				doc('yurovsky-1925', [
+					'on October 24th, 1922, another decree',
+					'providing for the issue of 1923 rouble notes, each one rouble of which was made equal to a hundred roubles of the 1922 pattern, or to one million roubles of all previous issues.'
+				])
 			)
 		]
 	},

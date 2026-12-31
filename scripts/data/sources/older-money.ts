@@ -1920,6 +1920,12 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		),
 		wiki('Banliang', [
 			'As the general populace found inconvenience in using the heavy Ban Liang coins the Han government allowed for the private production of smaller Ban Liang coins known as "elm seed" (榆莢) Ban Liang coins.'
+		]),
+		// 182 BCE and 175 BCE: the coin cut to a fifth of its weight, prices up, and the reply.
+		book('von-glahn-1996', 35, [
+			'In 182 B.C., the Han radically debased its coin (still known as Banliang), reducing its weight by 80 percent while retaining the nominal value of the Qin Banliang coin. The resulting depreciation of coin unleashed a spurt of inflation that forced the Han to raise the metallic content of coin soon afterward',
+			'This policy of free coinage directly contradicted the principles enunciated in the Guanzi, and elicited a sharply worded rejoinder from the palace counselor Jia Yi',
+			'He warned that free coinage created opportunities for making great profits and thus encouraged the people to abandon agriculture in favor of commerce and mining.'
 		])
 	],
 	[

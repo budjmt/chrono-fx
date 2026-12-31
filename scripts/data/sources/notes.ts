@@ -160,7 +160,37 @@ const SERB_NOTES: Note[] = [
 		]
 	}
 ];
+/** Twelve years before Mexico's independence. */
+const MEXICO_DOLLAR_1809 = read(
+	'Jackson, J. G. (1809). An Account of the Empire of Marocco. London, p. 247',
+	'https://archive.org/details/accountofempireo00jack',
+	'The mitkal, called by Europeans ducat, is worth eighth-tenths of a Mexico dollar'
+);
+
 export const NOTES: Note[] = [
+	{
+		id: 'MXP',
+		text: '“Mexican dollar” is an English name for this peso, not for a separate currency before it. Until independence in 1821, the dollars struck at Mexico City were Spanish dollars, though English books sometimes called them Mexico dollars: one of 1809 does. Independent Mexico went on striking the same coin of eight reales, at practically the same weight and fineness. It divided the peso into 100 centavos from 1863.',
+		cites: [
+			book('kemmerer-1916-text', 467, 'its successor, under Mexican independence, the Mexican'),
+			book('kemmerer-1916-text', 468, 'still retains practically the legal weight and fineness'),
+			MEXICO_DOLLAR_1809,
+			wiki('Mexican peso', 'post-independence Mexico retained the peso of eight reales until 1863')
+		]
+	},
+	{
+		id: 'X-XSD',
+		text: 'Many of these dollars were struck at Mexico City, so English books from before 1821 sometimes call them Mexico or Mexican dollars. From independence on, “Mexican dollar” means Mexico’s own coin of the same size and silver, the peso.',
+		cites: [
+			MEXICO_DOLLAR_1809,
+			book(
+				'kelly-cambist-1821',
+				102,
+				'All the Mexican and Pillar Dollars imported are run into bar silver'
+			),
+			book('kemmerer-1916-text', 467, 'its successor, under Mexican independence, the Mexican')
+		]
+	},
 	{
 		// R-039 (2026-12-13): the user chose to keep the tael's start in 1843, with this note.
 		id: 'X-CNT',
