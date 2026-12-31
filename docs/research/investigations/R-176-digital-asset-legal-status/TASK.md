@@ -51,7 +51,7 @@ For the handoff's proposal. The map's present rules are W1–W10 in [the spec](.
 8. **A change within a year** shows the status on 1 July, as borders do, with the date of the change in words.
 
 9. **Colour coding** (the user, 2026-12-31): one colour a status, the same for every asset. The blues are what is legal, the reds are bans, and amber is a restriction. The values are in the [sample](preview.html).
-10. **A second layer, of coins taken by governments** (the user, 2026-12-31), with what was sold or returned. The user, the same day: not one circle a country, but a group of symbols in different colours. So each recorded event is a symbol of its own. Shape and colour say what happened (taken, made state property, held, sold, sale or return ordered), and size says how many coins. A star marks a regulator that names the coin. No symbol is a total or a present balance.
+10. **A second layer, of coins taken by governments** (the user, 2026-12-31), with what was sold or returned. The user, the same day: not one circle a country, but a group of symbols in different colours. Shape and colour say what happened (taken, made state property, held, sold, sale or return ordered). No size: every symbol is alike and stands for a set number of coins, which is fixed for each asset and written above the map. A pale symbol is less than half that number. A star marks a regulator that names the coin. No symbol is a total or a present balance.
 
 ## Scope
 
