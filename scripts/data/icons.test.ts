@@ -14,7 +14,8 @@ import {
 	infoboxImages,
 	jpegInPdf,
 	mayShow,
-	objectBox
+	objectBox,
+	OTHER_SIDES
 } from './icons.js';
 import type { Currency } from '../../src/lib/domain/types.js';
 import type { FlagStatement } from './sources/wikimedia.js';
@@ -52,6 +53,14 @@ describe('drawingAt', () => {
 });
 
 describe('captionOf', () => {
+	it('gives a picture one other side, which is no picture’s own front', () => {
+		const others = Object.values(OTHER_SIDES).map((o) => o.file);
+		expect(new Set(others).size).toBe(others.length);
+		for (const [front, { file }] of Object.entries(OTHER_SIDES)) {
+			expect(file).not.toBe(front);
+			expect(OTHER_SIDES[file]).toBeUndefined();
+		}
+	});
 	it('says that a back is blank only where a source does', () => {
 		const file = 'LIB-10A-Republic of Liberia-25 cents (1880).jpg';
 		expect(captionOf('25 cents, 1880', file)).toBe('25 cents, 1880. The back is blank.');

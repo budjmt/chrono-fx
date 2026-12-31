@@ -912,6 +912,23 @@ Searched on 2026-12-12, outside Commons, for the currencies still without a pict
 - **Not used**: the Rijksmuseum (almost nothing in these years); Auckland Museum, Museums Victoria's
   own site and Finna (bot checks, not got round).
 
+## Other sides
+
+A note or coin is one picture in the gallery, its two sides side by side (the user, 2026-12-31).
+`scripts/data/other-sides.json` names the other side by the picture's file name: `file`, and `alt`, a sentence added to the caption
+where there is something to say about it. The key is the side that can be the icon. To add one, put it there, not in
+`GALLERY_IMAGES`; a file listed there as an other side is never a picture of its own. Files from outside Commons need their entry in
+`OUTSIDE_FILES` as before. A blank back is not added; its caption says so (next section).
+
+- 2026-12-31: 244 pairs. 48 were in the galleries as two pictures. 13 backs are new, for the notes whose captions they settled (the
+  colonies' bills, the Continental 20 dollars, Khiva's 500 tenga and the Ming note). 183 were matched by file name on Commons
+  ("obverse" and "reverse", "01" and "02"), and each was looked at beside its front.
+- Matched by name but not a back: `10 Centavos - Banco Nacional Ultramarine (1914) Bisco5 02.jpg` (CVE; the front again, larger) and
+  `10.000 Yuan - Central Bank of China (1947) 02.jpg` (X-CNU; the front of another note).
+- Not used: the back of X-LVT 10 lati, 1933. Its Commons licence is "Latvian banknote", which the build doesn't take.
+- The back of KHR 2,000 riel is dated 2007, so its caption's year is 2007, not the 2001 of its Commons category.
+- The Cape notes' backs (X-ZAR) need the Cory Library's licence. Commons has no back of X-MAC 8 pence 1778.
+
 ## Blank backs
 
 `scripts/data/blank-backs.json` lists the pictured notes and coins whose back is blank, by file name, each with

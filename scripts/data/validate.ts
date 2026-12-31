@@ -263,6 +263,9 @@ export function validateData(files: DataFiles): string[] {
 			!credits[c.icon.credit ?? -1]
 		)
 			problems.push(`${c.id}: image without a credit`);
+		for (const i of c.images ?? [])
+			if (i.other && (!credits[i.other.credit] || i.other.credit === i.credit))
+				problems.push(`${c.id}: "${i.alt}" has another side without a credit of its own`);
 		if (ids.has(c.id) && summary && !summary.currencies[c.id])
 			problems.push(`${c.id}: no summary (pnpm data:summary)`);
 	}

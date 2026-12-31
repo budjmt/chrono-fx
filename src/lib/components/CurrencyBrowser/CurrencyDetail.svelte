@@ -664,6 +664,7 @@
 		<ul class="credits">
 			{#each pictures as img, i (i)}
 				{@const credit = img.credit !== undefined ? imageCredits[img.credit] : undefined}
+				{@const back = img.other && imageCredits[img.other.credit]}
 				{#if credit}
 					<li>
 						{img.alt}:
@@ -686,6 +687,19 @@
 								: img.kind === 'era-flag'
 									? '; dated by Wikidata'
 									: ''}{/if}.
+						{#if back}
+							Its other side:
+							<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+							<a href={back.url} target="_blank" rel="noopener noreferrer">
+								{back.file}
+							</a>,
+							{#if back.author}<bdi>{back.author}</bdi>,{/if}
+							{#if back.licenseUrl}
+								<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+								<a href={back.licenseUrl} target="_blank" rel="noopener noreferrer">
+									{back.license}
+								</a>{:else}{back.license}{/if}, via {back.via ?? 'Wikimedia Commons'}.
+						{/if}
 					</li>
 				{:else}
 					<li>{img.alt}: flag-icons (MIT).</li>

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { stubLiveRates } from './helpers.js';
 
 test.beforeEach(async ({ page }) => stubLiveRates(page));
@@ -565,3 +565,33 @@ test('a currency’s context notes and issuer show in its details', async ({ pag
 	await expect(dialog).toContainText('State Bank, Chita branch, for Ataman Semenov’s government');
 	await expect(dialog).toContainText('the order “remained only on paper”');
 });
+
+test(
+	'a coin shows both its sides, side by side, as one picture',
+	{ tag: '@mobile' },
+	async ({ page }) => {
+		// Both are stored copies (static/pictures), so the test needs nothing from Commons.
+		const dialog = await details(page, 'Azorean', /^Details of Azorean real/);
+		const thumb = dialog
+			.locator('.viewer .thumbs')
+			.getByRole('button', { name: /20 réis of Maria/ });
+		await expect(thumb).toHaveCount(1);
+		await thumb.click();
+		/** Whole and beside each other, neither over the other. */
+		const beside = async (sides: Locator) => {
+			await expect(sides).toHaveCount(2);
+			for (const i of [0, 1])
+				await expect
+					.poll(() => sides.nth(i).evaluate((e: HTMLImageElement) => e.naturalWidth))
+					.toBeGreaterThan(0);
+			const [a, b] = [(await sides.first().boundingBox())!, (await sides.last().boundingBox())!];
+			expect(b.x).toBeGreaterThanOrEqual(a.x + a.width);
+			expect(Math.abs(a.y - b.y)).toBeLessThan(2);
+		};
+		await beside(dialog.locator('.viewer .large img'));
+		await dialog.locator('.viewer .large').click();
+		const gallery = page.getByRole('dialog', { name: 'Pictures' });
+		await beside(gallery.locator('.stage .current img'));
+		await expect(gallery.locator('figcaption')).toContainText('Its other side:');
+	}
+);

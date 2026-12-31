@@ -2,7 +2,15 @@
 	import type { Currency, ImageCredit } from '#lib/domain/types.js';
 	import { cellBackground } from '#lib/components/primitives/icons.svelte.js';
 	import PictureThumbs from './PictureThumbs.svelte';
-	import { isIcon, loadFlags, PICTURE_KIND, pictureSrc, picturesOf } from './pictures.svelte.js';
+	import {
+		captionOf,
+		isIcon,
+		loadFlags,
+		otherSide,
+		PICTURE_KIND,
+		pictureSrc,
+		picturesOf
+	} from './pictures.svelte.js';
 
 	/**
 	 * A currency's pictures inline in its details: the chosen one large, thumbnails beneath.
@@ -24,11 +32,19 @@
 	const shown = $derived(images[Math.min(index, images.length - 1)]);
 	const src = $derived(shown && pictureSrc(shown, credits, 640));
 	let failed = $state(false);
+	/** Its other side, beside it. */
+	const other = $derived(otherSide(shown));
+	const otherSrc = $derived(other && pictureSrc(other, credits, 640));
+	let otherFailed = $state(false);
 
 	$effect(() => loadFlags(images));
 	$effect(() => {
 		void src;
 		failed = false;
+	});
+	$effect(() => {
+		void otherSrc;
+		otherFailed = false;
 	});
 </script>
 
@@ -38,12 +54,19 @@
 			type="button"
 			class="large"
 			class:flag={shown.kind === 'flag' || shown.kind === 'era-flag'}
-			aria-label="View larger: {PICTURE_KIND[shown.kind]}, {shown.alt}"
+			aria-label="View larger: {PICTURE_KIND[shown.kind]}, {captionOf(shown)}"
 			title="View larger"
 			onclick={onopen}
 		>
 			{#if src && !failed}
-				<img {src} alt="" onerror={() => (failed = true)} />
+				{#if otherSrc && !otherFailed}
+					<span class="sides">
+						<img {src} alt="" onerror={() => (failed = true)} />
+						<img src={otherSrc} alt="" onerror={() => (otherFailed = true)} />
+					</span>
+				{:else}
+					<img {src} alt="" onerror={() => (failed = true)} />
+				{/if}
 			{:else if c.icon && isIcon(c, shown)}
 				<!-- Offline, or the single-file build (no flag files): the sprite's copy, enlarged. -->
 				<span
@@ -61,7 +84,7 @@
 		{#if images.length > 1}
 			<div class="side"><PictureThumbs {images} {credits} bind:index layout="column" /></div>
 		{/if}
-		<p class="caption">{shown.alt}</p>
+		<p class="caption">{captionOf(shown)}</p>
 	</div>
 {/if}
 
@@ -115,6 +138,21 @@
 		height: 100%;
 		min-height: 0;
 		object-fit: contain;
+	}
+	/* A note's or coin's two sides, each half the width, meeting at the middle. */
+	.sides {
+		display: grid;
+		grid-template: minmax(0, 1fr) / repeat(2, minmax(0, 1fr));
+		gap: 0.5rem;
+		width: 100%;
+		height: 100%;
+		min-height: 0;
+	}
+	.sides img:first-child {
+		object-position: right center;
+	}
+	.sides img:last-child {
+		object-position: left center;
 	}
 	.flag img {
 		box-shadow: 0 0 0 1px rgb(0 0 0 / 0.14);

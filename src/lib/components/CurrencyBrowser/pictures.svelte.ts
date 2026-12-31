@@ -1,7 +1,7 @@
 import { asset } from '$app/paths';
 import type { CurrencyImage, ImageCredit } from '#lib/domain/types.js';
 
-export { isIcon, picturesOf } from './picture-list.js';
+export { captionOf, isIcon, otherSide, picturesOf } from './picture-list.js';
 
 /**
  * Where a currency's pictures (I4) come from at full size: current flags are flag-icons SVGs,

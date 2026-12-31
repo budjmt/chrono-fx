@@ -11,6 +11,14 @@ export const isIcon = (c: Currency, i: CurrencyImage | undefined): boolean =>
 	i.kind === c.icon.kind &&
 	(i.credit !== undefined ? i.credit === c.icon.credit : i.flag === c.icon.flag);
 
+/** The picture's other side as a picture itself, if it has one. */
+export const otherSide = (i: CurrencyImage | undefined): CurrencyImage | undefined =>
+	i?.other && { kind: i.kind, alt: i.other.alt ?? 'The other side', credit: i.other.credit };
+
+/** The picture's caption, with what its other side shows. */
+export const captionOf = (i: CurrencyImage): string =>
+	i.other?.alt ? `${i.alt.replace(/\.$/, '')}. ${i.other.alt}` : i.alt;
+
 /** Every picture of the currency, newest first (the build sorts them). */
 export const picturesOf = (c: Currency): CurrencyImage[] =>
 	c.images ??

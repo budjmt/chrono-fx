@@ -5,7 +5,15 @@
 	import Dialog from '#lib/components/primitives/Dialog.svelte';
 	import { cellBackground } from '#lib/components/primitives/icons.svelte.js';
 	import PictureThumbs from './PictureThumbs.svelte';
-	import { isIcon, loadFlags, pictureCredit, pictureSrc, picturesOf } from './pictures.svelte.js';
+	import {
+		captionOf,
+		isIcon,
+		loadFlags,
+		otherSide,
+		pictureCredit,
+		pictureSrc,
+		picturesOf
+	} from './pictures.svelte.js';
 
 	/** Every picture of the currency, large: flags, banknotes and coins, each credited (I4). */
 	let {
@@ -18,6 +26,7 @@
 	const images = $derived(picturesOf(c));
 	const shown = $derived(images[Math.min(index, images.length - 1)]);
 	const credit = $derived(pictureCredit(shown, credits));
+	const otherCredit = $derived(pictureCredit(otherSide(shown), credits));
 	/** The sprite holds a small copy of the primary icon. */
 	const inSprite = $derived(isIcon(c, shown));
 	/** The pictures' addresses that couldn't be loaded. */
@@ -118,15 +127,22 @@
 		slide = 0;
 	}
 
-	/** The picture's size unzoomed, fitted in the stage. */
+	/** The picture's size unzoomed, fitted in the stage; two sides' is that of both, which meet at the middle. */
 	function fitted() {
-		const pic = stage?.querySelector<HTMLImageElement>('.current img');
-		const w = pic?.clientWidth ?? 0;
-		const h = pic?.clientHeight ?? 0;
-		const nw = pic?.naturalWidth || w;
-		const nh = pic?.naturalHeight || h;
-		const r = nw && nh ? Math.min(w / nw, h / nh) : 1;
-		return { w: nw * r, h: nh * r };
+		const sizes = [...(stage?.querySelectorAll<HTMLImageElement>('.current img') ?? [])].map(
+			(pic) => {
+				const w = pic.clientWidth;
+				const h = pic.clientHeight;
+				const nw = pic.naturalWidth || w;
+				const nh = pic.naturalHeight || h;
+				const r = nw && nh ? Math.min(w / nw, h / nh) : 1;
+				return { w: nw * r, h: nh * r };
+			}
+		);
+		return {
+			w: Math.max(0, ...sizes.map((s) => s.w)) * sizes.length,
+			h: Math.max(0, ...sizes.map((s) => s.h))
+		};
 	}
 	/** Never zoomed out past whole, nor moved further than the picture's edges reach. */
 	function clamp() {
@@ -319,7 +335,42 @@
 	});
 </script>
 
+<!-- A credit: the file, who made it, its licence and where it is from. -->
+{#snippet source(credit: ImageCredit)}
+	<!-- eslint-disable svelte/no-navigation-without-resolve -->
+	<a href={credit.url} target="_blank" rel="noopener noreferrer">
+		{credit.file}
+	</a>.
+	{#if credit.author}<bdi>{credit.author}</bdi>,{/if}
+	{#if credit.licenseUrl}<a href={credit.licenseUrl} target="_blank" rel="noopener noreferrer">
+			{credit.license}
+		</a>{:else}{credit.license}{/if}, via {credit.via ?? 'Wikimedia Commons'}
+	<!-- eslint-enable svelte/no-navigation-without-resolve -->
+{/snippet}
+
+<!-- A note or coin with both its sides: the two side by side, while the other one can be shown. -->
 {#snippet picture(p: CurrencyImage, current: boolean)}
+	{@const other = otherSide(p)}
+	{@const own = other && pictureSrc(other, credits, 900)}
+	{@const larger = other && current && sharp ? pictureSrc(other, credits, 2000) : undefined}
+	{@const url = larger && !broken.has(larger) ? larger : own}
+	{#if other && own && !broken.has(own)}
+		<div class="sides">
+			{@render side(p, current)}
+			<img
+				src={url}
+				alt={other.alt}
+				draggable="false"
+				onload={() => current && clamp()}
+				onerror={() => url && broken.add(url)}
+			/>
+		</div>
+	{:else}
+		{@render side(p, current)}
+	{/if}
+{/snippet}
+
+{#snippet side(p: CurrencyImage, current: boolean)}
 	{@const own = pictureSrc(p, credits, 900)}
 	{#if own && !broken.has(own)}
 		{@const url = current ? shownSrc : own}
@@ -425,21 +476,10 @@
 				</div>
 			{/if}
 			<figcaption>
-				<span class="what">{shown.alt}</span>
+				<span class="what">{captionOf(shown)}</span>
 				{#if credit}
-					<!-- eslint-disable svelte/no-navigation-without-resolve -->
-					<a href={credit.url} target="_blank" rel="noopener noreferrer">
-						{credit.file}
-					</a>.
-					{#if credit.author}<bdi>{credit.author}</bdi>,{/if}
-					{#if credit.licenseUrl}<a
-							href={credit.licenseUrl}
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							{credit.license}
-						</a>{:else}{credit.license}{/if}, via {credit.via ??
-						'Wikimedia Commons'}{#if shown.dated}; dated by
+					{@render source(credit)}{#if shown.dated}; dated by
+						<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 						<a href={shown.dated.url} target="_blank" rel="noopener noreferrer">
 							{shown.dated.citation}
 						</a>{:else}{shown.infobox
@@ -449,7 +489,9 @@
 								: shown.kind === 'flag'
 									? '; the current flag on Wikidata'
 									: ''}{/if}.
-					<!-- eslint-enable svelte/no-navigation-without-resolve -->
+					{#if otherCredit}
+						Its other side: {@render source(otherCredit)}.
+					{/if}
 				{:else}
 					Flag from flag-icons (MIT license).
 				{/if}
@@ -565,6 +607,22 @@
 		height: 100%;
 		min-height: 0;
 		object-fit: contain;
+	}
+	/* The two sides of a note or coin, each half the width, meeting at the middle. */
+	.sides {
+		display: grid;
+		grid-template: minmax(0, 1fr) / repeat(2, minmax(0, 1fr));
+		place-items: center;
+		gap: 0.75rem;
+		width: 100%;
+		height: 100%;
+		min-height: 0;
+	}
+	.sides img:first-child {
+		object-position: right center;
+	}
+	.sides img:last-child {
+		object-position: left center;
 	}
 	.flag img {
 		box-shadow: none;

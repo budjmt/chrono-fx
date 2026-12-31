@@ -8006,11 +8006,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: '3 sols coin inscribed “Isles de Fr. et de Bourbon” (Musée Carnavalet, Paris)'
 		},
 		{
-			file: 'Pièce de 3 sols, Ile de France et Bourbon de Louis XV, 1715-1774, NM1001 (1 of 2).jpg',
-			shape: 'coin',
-			alt: 'The other side of the 3 sols, with the king’s name (Musée Carnavalet, Paris)'
-		},
-		{
 			file: 'Isles of France and Bonaparte 10 livres, 1810 (Zay, 1892, p. 261)',
 			shape: 'object',
 			icon: false,
@@ -8029,11 +8024,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Northeast China 100 yuan, 1945, front (National Museum of History, Taipei, 33671)',
 			shape: 'note',
 			alt: '100 yuan note of the Central Bank of China for circulation in the nine north-eastern provinces, 1945: the gate at Shanhaiguan (National Museum of History, Taipei)'
-		},
-		{
-			file: 'Northeast China 100 yuan, 1945, back (National Museum of History, Taipei, 33671)',
-			shape: 'note',
-			alt: 'The back of the 100 yuan note of 1945 (National Museum of History, Taipei)'
 		}
 	],
 	'X-XMD': [
@@ -8043,19 +8033,9 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'Silver dirham of the Chagatai Khanate from Samarkand, 1272–91 (American Numismatic Society)'
 		},
 		{
-			file: 'Dirham of the Chagatai Khanate, 1272–91, back (ANS 1917.216.1326)',
-			shape: 'coin',
-			alt: 'The other side of the dirham of 1272–91 (American Numismatic Society)'
-		},
-		{
 			file: 'Dirham of the Chagatai Khanate, 1278–79, front (ANS 1959.165.193)',
 			shape: 'coin',
 			alt: 'Silver dirham of the Chagatai Khanate from Farghana, 677 AH (1278–79), broken at the edge (American Numismatic Society)'
-		},
-		{
-			file: 'Dirham of the Chagatai Khanate, 1278–79, back (ANS 1959.165.193)',
-			shape: 'coin',
-			alt: 'The other side of the dirham of 677 AH (1278–79) (American Numismatic Society)'
 		}
 	],
 	'X-XBR': [
@@ -8094,12 +8074,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			shape: 'coin',
 			round: false,
 			alt: 'Another octagonal tin coin of Tenasserim, 1600s–1700s (British Museum)'
-		},
-		{
-			file: 'Tin coin of Tenasserim (British Museum CH.319, back)',
-			shape: 'coin',
-			round: false,
-			alt: 'The other side of that tin coin of Tenasserim, 1600s–1700s (British Museum)'
 		},
 		{
 			file: 'Burmese bronze weight with a snake, 1500–1600 (ANS 1957.187.923)',
@@ -8388,11 +8362,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Nabataean drachm of Aretas IV, front (ANS 2017.38.172)',
 			shape: 'coin',
 			alt: 'Silver drachm of Aretas IV of the Nabataeans, 9 BCE – 40 CE: the king (American Numismatic Society)'
-		},
-		{
-			file: 'Nabataean drachm of Aretas IV, back (ANS 2017.38.172)',
-			shape: 'coin',
-			alt: 'The other side of the drachm of Aretas IV, 9 BCE – 40 CE (American Numismatic Society)'
 		}
 	],
 	'X-XSH': [
@@ -8402,19 +8371,9 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'Silver tanga of the Shaybanid khan Abdullah II, 993 AH (1585) (American Numismatic Society)'
 		},
 		{
-			file: 'Shaybanid tanga, Bukhara, 1585, back (ANS 2000.7.266)',
-			shape: 'coin',
-			alt: 'The other side of the tanga of Abdullah II, 993 AH (1585) (American Numismatic Society)'
-		},
-		{
 			file: 'Janid tanga, Bukhara, 1603–04, front (ANS 2000.7.290)',
 			shape: 'coin',
 			alt: 'Silver tanga of the Janid khan Baqi Muhammad, Bukhara, 1012 AH (1603–04) (American Numismatic Society)'
-		},
-		{
-			file: 'Janid tanga, Bukhara, 1603–04, back (ANS 2000.7.290)',
-			shape: 'coin',
-			alt: 'The other side of the tanga of Baqi Muhammad, 1012 AH (1603–04) (American Numismatic Society)'
 		}
 	],
 	'X-XCO': [
@@ -8424,19 +8383,9 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'Silver dirham of the emir Abd al-Rahman I of Córdoba, 167 AH (783–84), pierced later (American Numismatic Society)'
 		},
 		{
-			file: 'Dirham of Abd al-Rahman I, 783–84, back (ANS 1971.316.258)',
-			shape: 'coin',
-			alt: 'The other side of the dirham of Abd al-Rahman I, 167 AH (783–84) (American Numismatic Society)'
-		},
-		{
 			file: 'Dirham of Abd al-Rahman III, 950–51, front (ANS 1917.215.1604)',
 			shape: 'coin',
 			alt: 'Silver dirham of the caliph Abd al-Rahman III, Madinat al-Zahra, 339 AH (950–51) (American Numismatic Society)'
-		},
-		{
-			file: 'Dirham of Abd al-Rahman III, 950–51, back (ANS 1917.215.1604)',
-			shape: 'coin',
-			alt: 'The other side of the dirham of Abd al-Rahman III, 339 AH (950–51) (American Numismatic Society)'
 		}
 	],
 	'X-XYP': [
@@ -8444,11 +8393,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Yarkand pul, 1727–45, front (ANS 1920.153.98)',
 			shape: 'coin',
 			alt: 'Copper pul of Yarkand, 1727–45, struck under Dzungar rule (American Numismatic Society)'
-		},
-		{
-			file: 'Yarkand pul, 1727–45, back (ANS 1920.153.98)',
-			shape: 'coin',
-			alt: 'The other side of the copper pul of Yarkand, 1727–45 (American Numismatic Society)'
 		}
 	],
 	'X-XMK': [
@@ -8456,11 +8400,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Didrachm of Perdiccas III, front (ANS 1963.268.54)',
 			shape: 'coin',
 			alt: 'Silver stater (didrachm) of Perdiccas III of Macedon, 365–359 BCE: Heracles (American Numismatic Society)'
-		},
-		{
-			file: 'Didrachm of Perdiccas III, back (ANS 1963.268.54)',
-			shape: 'coin',
-			alt: 'The other side of the stater of Perdiccas III, 365–359 BCE: a horse (American Numismatic Society)'
 		},
 		{
 			file: 'Archelaos, Stater, 413-399 BC, HGC 3-I-794.jpg',
@@ -8489,16 +8428,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: '10 chon coin of North Korea, 1959: the value (American Numismatic Society)'
 		},
 		{
-			file: 'North Korean 10 chon, 1959, front (ANS 2001.23.3)',
-			shape: 'coin',
-			alt: '10 chon coin of North Korea, 1959: the state emblem (American Numismatic Society)'
-		},
-		{
-			file: 'North Korean 5 chon, 1959, back (ANS 1974.118.5)',
-			shape: 'coin',
-			alt: '5 chon coin of North Korea, 1959: the value (American Numismatic Society)'
-		},
-		{
 			file: 'North Korean 5 chon, 1959, front (ANS 1974.118.5)',
 			shape: 'coin',
 			alt: '5 chon coin of North Korea, 1959: the state emblem (American Numismatic Society)'
@@ -8509,11 +8438,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Yemeni imadi riyal, 1344 AH, front (Flickr, bmebay)',
 			shape: 'coin',
 			alt: 'Silver imadi riyal of Imam Yahya of Yemen, 1344 AH (1925–26)'
-		},
-		{
-			file: 'Yemeni imadi riyal, 1344 AH, back (Flickr, bmebay)',
-			shape: 'coin',
-			alt: 'The other side of the imadi riyal of 1344 AH (1925–26)'
 		}
 	],
 	'X-XYU': [
@@ -8579,13 +8503,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: '1 franc coin of Katanga, 1961: a bunch of bananas'
 		}
 	],
-	'X-MDK': [
-		{
-			file: '50 Kupon Ruble Reverse.jpg',
-			shape: 'note',
-			alt: '50 roubles coupon note of the Transnistrian bank, dated 1993, the back: a government building in Tiraspol'
-		}
-	],
 	'X-MDR': [
 		{
 			file: '100-Rbl Transnistr obv 2007 6000px-1200dpi.jpg',
@@ -8612,27 +8529,12 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'Silver rupee of Sayajirao III of Baroda, 1892: “one rupee”, and a sword'
 		}
 	],
-	'X-INJ': [
-		{
-			file: 'Kashmir chilki rupee, 1862, back (ANS 1980.99.103)',
-			shape: 'coin',
-			alt: 'The other side of the chilki rupee of 1862'
-		}
-	],
 	// R-086, 2026-12-25
 	'X-XWA': [
 		{
 			file: '5 dollar note, Colonial Bank, Barbados, 1902. On display at the British Museum in London.jpg',
 			shape: 'note',
 			alt: '5 dollars note of the Colonial Bank, Bridgetown, Barbados, 1902'
-		}
-	],
-	// R-086, 2026-12-25
-	'X-RUN': [
-		{
-			file: 'Northern Russia 10 roubles, 1918, back (British Museum CIB.17566)',
-			shape: 'note',
-			alt: '10 roubles note of Northern Russia, 1918: the back'
 		}
 	],
 	'X-SVR': [
@@ -8643,11 +8545,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		}
 	],
 	'X-COB': [
-		{
-			file: 'Banco Nacional de la República de Colombia 1 peso, 1895, back (British Museum PM.371)',
-			shape: 'note',
-			alt: '1 peso note of the Banco Nacional de la República de Colombia, 1895: the back'
-		},
 		{
 			file: 'Banco Nacional de la República de Colombia 50 centavos, 1886, proof (British Museum 1984,0605.1266)',
 			shape: 'note',
@@ -8776,11 +8673,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-ITB': [
 		{
-			file: 'Monnaie - Italie, République de Lucques, Bolognino, 1790, Lucques - btv1b113129936 (1 of 2).jpg',
-			shape: 'coin',
-			alt: 'Copper bolognino of the Republic of Lucca, 1790, the arms side'
-		},
-		{
 			file: 'Monnaie - Italie, République de Lucques, Duetto, 1789, Lucques - btv1b113129953 (2 of 2).jpg',
 			shape: 'coin',
 			alt: 'Copper duetto of the Republic of Lucca, 1789'
@@ -8897,22 +8789,12 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-RUF': [
 		{
-			file: '1000 roubles Far Eastern Republic back.png',
-			shape: 'note',
-			alt: '1,000 roubles note of the Far Eastern Republic, 1920, the back'
-		},
-		{
 			file: '3 roubles Far Eastern Republic front.png',
 			shape: 'note',
 			alt: '3 roubles note of the Far Eastern Republic, 1920, with its arms: a sheaf, an anchor and a pick'
 		}
 	],
 	'X-RUP': [
-		{
-			file: 'Russia-Far East Provisional Government-1920-Banknote-1-Reverse.png',
-			shape: 'note',
-			alt: '1 rouble note of the Provisional Government of the Far East, 1920, the back'
-		},
 		{
 			file: '100 rubles bill of the Far East provisional government,1920,Japan.jpg',
 			shape: 'note',
@@ -8997,19 +8879,9 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: '1 dollar of Mongolia, 1921, a “Danzan dollar”: printed in Soviet Russia for the People’s Government but never issued'
 		},
 		{
-			file: 'Danzan dollar, 1 dollar, 1921, back (Bank of Mongolia)',
-			shape: 'note',
-			alt: 'The back of the 1 dollar of 1921, with a khas (swastika), a sign of good luck, at the centre'
-		},
-		{
 			file: 'Danzan dollar, 3 dollars, 1921, front (Bank of Mongolia)',
 			shape: 'note',
 			alt: '3 dollars of Mongolia, 1921, printed in Soviet Russia but never issued'
-		},
-		{
-			file: 'Danzan dollar, 3 dollars, 1921, back (Bank of Mongolia)',
-			shape: 'note',
-			alt: 'The back of the 3 dollars of 1921'
 		},
 		{
 			file: 'Danzan dollar, 5 dollars, 1921, front (Bank of Mongolia)',
@@ -9017,19 +8889,9 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: '5 dollars of Mongolia, 1921, printed in Soviet Russia but never issued'
 		},
 		{
-			file: 'Danzan dollar, 5 dollars, 1921, back (Bank of Mongolia)',
-			shape: 'note',
-			alt: 'The back of the 5 dollars of 1921, with a khas (swastika), a sign of good luck, at the centre'
-		},
-		{
 			file: 'Danzan dollar, 10 dollars, 1921, front (Bank of Mongolia)',
 			shape: 'note',
 			alt: '10 dollars of Mongolia, 1921, printed in Soviet Russia but never issued'
-		},
-		{
-			file: 'Danzan dollar, 10 dollars, 1921, back (Bank of Mongolia)',
-			shape: 'note',
-			alt: 'The back of the 10 dollars of 1921, with a khas (swastika), a sign of good luck, at the centre'
 		},
 		{
 			file: 'Danzan dollar, 25 dollars, 1921, front (Bank of Mongolia)',
@@ -9037,36 +8899,16 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: '25 dollars of Mongolia, 1921, printed in Soviet Russia but never issued'
 		},
 		{
-			file: 'Danzan dollar, 25 dollars, 1921, back (Bank of Mongolia)',
-			shape: 'note',
-			alt: 'The back of the 25 dollars of 1921, with a small khas (swastika), a sign of good luck, at the centre'
-		},
-		{
 			file: 'Danzan dollar, 50 cents, 1921, front (Bank of Mongolia)',
 			shape: 'note',
 			alt: '50 cents of Mongolia, 1921, printed in Soviet Russia but never issued'
-		},
-		{
-			file: 'Danzan dollar, 50 cents, 1921, back (Bank of Mongolia)',
-			shape: 'note',
-			alt: 'The back of the 50 cents of 1921'
 		}
 	],
 	'X-MAM': [
 		{
-			file: 'Moroccan silver mithqal, Rabat, AH 1191, back (photographed as ANS 1917.216.2713)',
-			shape: 'coin',
-			alt: 'The back of the silver mithqal struck at Rabat, AH 1191 (1777–78) (American Numismatic Society)'
-		},
-		{
 			file: 'Moroccan silver mithqal, Marrakesh, AH 1190, front (ANS 1917.215.2632)',
 			shape: 'coin',
 			alt: 'Silver mithqal of Morocco, 27.9 g, struck at Marrakesh, AH 1190 (1776–77) (American Numismatic Society)'
-		},
-		{
-			file: 'Moroccan silver mithqal, Marrakesh, AH 1190, back (ANS 1917.215.2632)',
-			shape: 'coin',
-			alt: 'The back of the silver mithqal struck at Marrakesh, AH 1190 (1776–77) (American Numismatic Society)'
 		},
 		{
 			file: 'Coins of Sidi Mohammed ben Abdallah 1760 1767 minted in Essaouira.jpg',
@@ -9181,11 +9023,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		}
 	],
 	'X-AUC': [
-		{
-			file: 'Holey dollar coinage NSW 1813 a128577 02.jpg',
-			shape: 'coin',
-			alt: 'The other side of the holey dollar, 1813'
-		},
 		{
 			file: 'Holey dollar coinage NSW 1813 a128577 03.jpg',
 			shape: 'coin',
@@ -9850,12 +9687,7 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		{
 			file: 'Specimen florin, British East Africa, 1920, reverse (Museums Victoria 77295)',
 			shape: 'coin',
-			alt: 'Specimen 1 florin coin, 1920, reverse'
-		},
-		{
-			file: 'Specimen florin, British East Africa, 1920, obverse (Museums Victoria 77295)',
-			shape: 'coin',
-			alt: 'Specimen 1 florin coin, 1920, obverse'
+			alt: 'Specimen 1 florin coin, 1920'
 		}
 	],
 	'X-MAR': [
@@ -9971,11 +9803,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Half ackey of the Gold Coast, 1818, obverse (KENOM 11725)',
 			shape: 'coin',
 			alt: 'Silver half ackey of George III, 1818'
-		},
-		{
-			file: 'Half ackey of the Gold Coast, 1818, reverse (KENOM 11725)',
-			shape: 'coin',
-			alt: 'Back of the half ackey of 1818, with the arms of the African Company'
 		}
 	],
 	'X-VIR': [
@@ -9983,11 +9810,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Danish West Indies 24 skilling, 1766, reverse (KENOM 421990)',
 			shape: 'coin',
 			alt: 'Silver 24 skilling, with a ship, 1766'
-		},
-		{
-			file: 'Danish West Indies 24 skilling, 1766, obverse (KENOM 421990)',
-			shape: 'coin',
-			alt: 'Front of the 24 skilling of 1766, with the monogram of Christian VII'
 		},
 		{
 			file: 'Danish West Indies 2 skilling, 1816 (KENOM 422046)',
@@ -10017,11 +9839,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Demerary and Essequibo 3 guilder, 1816, reverse (ANS 1969.111.58)',
 			shape: 'coin',
 			alt: 'Silver 3 guilder of Demerary and Essequibo, 1816'
-		},
-		{
-			file: 'Demerary and Essequibo 3 guilder, 1816, obverse (ANS 1969.111.58)',
-			shape: 'coin',
-			alt: 'Front of the 3 guilder of 1816, with George III'
 		},
 		{
 			file: 'Essequibo and Demerary 1 guilder, 1809, reverse (ANS 1969.111.56)',
@@ -10420,11 +10237,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-MWP': [
 		{
-			file: 'Malawi florin, 1964, reverse (Internet Archive, Valley of Coins)',
-			shape: 'coin',
-			alt: 'Florin coin of Malawi, 1964 (elephants)'
-		},
-		{
 			file: 'Malawi florin, 1964, obverse (Internet Archive, Valley of Coins)',
 			shape: 'coin',
 			alt: 'Florin coin of Malawi, 1964 (Hastings Banda)'
@@ -10678,13 +10490,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Banco Central de la República Argentina 500 pesos argentinos, 1984 (ANS 1992.117.260)',
 			shape: 'note',
 			alt: '500 pesos argentinos note, 1984 (José de San Martín)'
-		}
-	],
-	'X-QDR': [
-		{
-			file: 'Qatar and Dubai 50 dirhems, 1966, obverse (Flickr, Icarus Kuwait)',
-			shape: 'coin',
-			alt: '50 dirhems coin of Qatar and Dubai, 1966 (gazelle side)'
 		}
 	],
 	// Babylon weighed its silver; coins came only with the Persians, and stayed rare there. The
@@ -11010,19 +10815,9 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'Copper 20 réis of Maria I for the Azores, 1795 (American Numismatic Society)'
 		},
 		{
-			file: 'Azores 20 réis, 1795, back (ANS 1983.156.8)',
-			shape: 'coin',
-			alt: 'The back of the copper 20 réis for the Azores, 1795 (American Numismatic Society)'
-		},
-		{
 			file: 'Azores 10 réis, 1795, front (ANS 1977.135.648)',
 			shape: 'coin',
 			alt: 'Copper 10 réis of Maria I for the Azores, 1795 (American Numismatic Society)'
-		},
-		{
-			file: 'Azores 10 réis, 1795, back (ANS 1977.135.648)',
-			shape: 'coin',
-			alt: 'The back of the copper 10 réis for the Azores, 1795 (American Numismatic Society)'
 		},
 		{
 			file: 'Terceira 80 réis, 1829 (British Museum C.181)',
@@ -11063,12 +10858,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			shape: 'coin',
 			round: false,
 			alt: 'Genbun koban, a gold piece of 1 ryō, from 1736 (American Numismatic Society)'
-		},
-		{
-			file: 'Genbun koban, 1736–1740, back (ANS 1937.179.5417)',
-			shape: 'coin',
-			round: false,
-			alt: 'The back of the Genbun koban, with the character 文 (bun) at the upper right (American Numismatic Society)'
 		},
 		{
 			file: 'Keicho koban 1601 1695 vs Manen koban 1860 1867.jpg',
@@ -12266,13 +12055,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'Silver 2 rigsdaler with Christian IX, 1868'
 		}
 	],
-	'X-FJP': [
-		{
-			file: 'FIJI 10 Shillings 1940 B.jpg',
-			shape: 'note',
-			alt: '10 shillings note of the Government of Fiji, 1940 (back)'
-		}
-	],
 	'X-GTP': [
 		{
 			file: '1 peso Rafael Carrera - 1864 R.png',
@@ -12699,11 +12481,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'Gold ashrafi struck in Egypt, 1450–1500 (Los Angeles County Museum of Art)'
 		},
 		{
-			file: 'Gold ashrafi LACMA M.2002.1.438 (1 of 2).jpg',
-			shape: 'coin',
-			alt: 'Gold ashrafi struck in Egypt, 1450–1500, other side (Los Angeles County Museum of Art)'
-		},
-		{
 			file: 'Barsbay gold ashrafi 1422 1438.jpg',
 			shape: 'coin',
 			alt: 'Gold ashrafi of al-Ashraf Barsbay, 1422–1438 (British Museum)'
@@ -13101,11 +12878,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: '1 pound note of the Gambia Currency Board, about 1965, with a sailing boat'
 		},
 		{
-			file: 'Gambian 1 pound note, about 1965, back (NMAH NU.79.112)',
-			shape: 'note',
-			alt: '1 pound note of the Gambia Currency Board, about 1965: the back, with sacks being loaded at a wharf'
-		},
-		{
 			file: 'Gambian 4 shillings coin, 1966 (NMAH 1941423)',
 			shape: 'coin',
 			round: false,
@@ -13388,11 +13160,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Caisse Centrale de la France d’Outre-Mer 5 francs for Saint-Pierre-et-Miquelon, 1950–1960, front (British Museum 2005,1212.1)',
 			shape: 'note',
 			alt: '5 francs note of the Caisse Centrale de la France d’Outre-Mer for Saint-Pierre-et-Miquelon, with Bougainville, 1950s'
-		},
-		{
-			file: 'Caisse Centrale de la France d’Outre-Mer 5 francs for Saint-Pierre-et-Miquelon, 1950–1960, back (British Museum 2005,1212.1)',
-			shape: 'note',
-			alt: '5 francs note of the Caisse Centrale de la France d’Outre-Mer for Saint-Pierre-et-Miquelon: the back, a woman with a basket of fruit'
 		},
 		{
 			file: 'Caisse Centrale de la France d’Outre-Mer 10 francs for Saint-Pierre-et-Miquelon, 1950–1960, front (British Museum 2005,1212.2)',
@@ -14020,11 +13787,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'Copper penny of the Bahamas, 1806: a ship, and “Expulsis piratis restituta commercia” (pirates expelled, commerce restored)'
 		},
 		{
-			file: 'Bahamas penny, 1806, obverse (Museums Victoria 82759)',
-			shape: 'coin',
-			alt: 'Copper penny of the Bahamas, 1806: George III'
-		},
-		{
 			file: '8 Reales Carlos III 1763 MM.png',
 			shape: 'coin',
 			crop: 'left',
@@ -14384,11 +14146,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Cassa per la Circolazione Monetaria della Somalia 10 somali, 1950, front (British Museum 1984,0605.1699)',
 			shape: 'note',
 			alt: '10 somali note of the Cassa per la Circolazione Monetaria della Somalia, 1950'
-		},
-		{
-			file: 'Cassa per la Circolazione Monetaria della Somalia 10 somali, 1950, back (British Museum 1984,0605.1699)',
-			shape: 'note',
-			alt: '10 somali note of the Cassa per la Circolazione Monetaria della Somalia: the back, dated “1950 Roma”'
 		},
 		{
 			file: 'Somalia 100 somali note, 1950 (La Cassa 1966, plate 13)',
@@ -15060,11 +14817,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Piece deux dong avers.jpg',
 			shape: 'coin',
 			alt: '2 đồng coin of the Democratic Republic of Vietnam, 1946: Hồ Chí Minh'
-		},
-		{
-			file: 'Piece deux dong revers.jpg',
-			shape: 'coin',
-			alt: '2 đồng coin of the Democratic Republic of Vietnam, 1946, the back: a star in a wreath'
 		}
 	],
 	'X-CNC': [

@@ -12,7 +12,8 @@
  *    (CURRENCY_IMAGES) for a unit that was never a coin or a note (a shekel weight, a gold bar);
  * 5. otherwise none: the glyph badge alone.
  *
- * The gallery holds all of them that apply, newest first (picture-year.ts). Commons files must carry a
+ * The gallery holds all of them that apply, newest first (picture-year.ts). A note's or coin's two sides are
+ * one picture (other-sides.json). Commons files must carry a
  * free license. All primary icons go in one WebP sprite (src/lib/assets/icons.webp), so the page
  * loads one small file instead of one request per flag, and each records its dominant colour to
  * show meanwhile.
@@ -293,6 +294,15 @@ export const BLANK_BACKS: Record<string, BlankBack> = JSON.parse(
 	readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), 'blank-backs.json'), 'utf8')
 );
 
+/**
+ * The other side of a pictured note or coin, by the picture's file name (scripts/data/other-sides.json):
+ * the two are one picture in the gallery, side by side. The side named first is the one that can be the icon.
+ */
+export const OTHER_SIDES: Record<string, { file: string; alt?: string }> = JSON.parse(
+	readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), 'other-sides.json'), 'utf8')
+);
+const otherSideOf = (p: Plan) => ('file' in p ? OTHER_SIDES[p.file] : undefined);
+
 /** A gallery picture's caption, saying that the back is blank where a source does. */
 export function captionOf(alt: string, file?: string): string {
 	const blank = file === undefined ? undefined : BLANK_BACKS[file];
@@ -507,7 +517,7 @@ export function choosePictures(
 			found: true,
 			alt: `${f.label} ${kind === 'coin' ? 'coin' : 'banknote'}${f.year ? `, ${f.year}` : ''}${f.file.startsWith('AMC austria') ? ', issued by the Allied Military' : ''}`
 		});
-		const objects: Plan[] = [
+		const listed: Plan[] = [
 			...(curated
 				? [
 						{
@@ -534,6 +544,9 @@ export function choosePictures(
 			...found.notes.map((f) => foundPlan('note', f)),
 			...found.coins.map((f) => foundPlan('coin', f))
 		];
+		// A picture shown beside another of the same note or coin isn't one of its own.
+		const others = new Set(listed.map((p) => otherSideOf(p)?.file));
+		const objects = listed.filter((p) => !('file' in p && others.has(p.file)));
 		// Denominations in ascending order; the curated picture, chosen for this app, leads.
 		const byValue = (list: Plan[]) =>
 			list.toSorted(
@@ -859,9 +872,14 @@ export async function buildIcons(
 			.filter((f) => !OUTSIDE_FILES[f]);
 	// Commons is asked in groups of files, each answer cached: the digital assets' in groups of their
 	// own, so that the currencies' stay as they were.
+	// The other sides are a group of their own, for the same reason.
+	const otherFiles = currencies
+		.flatMap((c) => pictures.get(c.id)!.all.flatMap((p) => otherSideOf(p)?.file ?? []))
+		.filter((f) => !OUTSIDE_FILES[f]);
 	const info = new Map([
 		...(await commonsFiles(filesOf(false))),
-		...(await commonsFiles(filesOf(true)))
+		...(await commonsFiles(filesOf(true))),
+		...(await commonsFiles([...new Set(otherFiles)]))
 	]);
 	for (const [file, o] of Object.entries(OUTSIDE_FILES))
 		info.set(file, { file, url: o.page, license: o.license, licenseUrl: o.licenseUrl });
@@ -895,6 +913,15 @@ export async function buildIcons(
 			});
 		}
 		return true;
+	};
+	/** The other side's part of the picture's entry; an error if it may not be shown (`usable`). */
+	const otherSide = (id: string, p: Plan): Pick<CurrencyImage, 'other'> => {
+		const other = otherSideOf(p);
+		if (!other || p.kind === 'flag' || p.kind === 'era-flag') return {};
+		usable(id, { kind: p.kind, file: other.file, alt: other.alt ?? '' });
+		return {
+			other: { credit: creditOf.get(other.file)!, ...(other.alt ? { alt: other.alt } : {}) }
+		};
 	};
 	const image = (p: Plan): CurrencyImage => ({
 		kind: p.kind,
@@ -931,7 +958,11 @@ export async function buildIcons(
 		const sorted = newestFirst(ordered, span, (x) =>
 			'file' in x ? PICTURE_YEARS[x.file] : undefined
 		);
-		if (sorted.length) images.set(id, sorted.map(image));
+		if (sorted.length)
+			images.set(
+				id,
+				sorted.map((p) => ({ ...image(p), ...otherSide(id, p) }))
+			);
 	}
 
 	// One cell per distinct picture (EUR and XEU's flags, or two currencies' shared coin).

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { CurrencyImage, ImageCredit } from '#lib/domain/types.js';
-	import { loadFlags, PICTURE_KIND, pictureSrc } from './pictures.svelte.js';
+	import { captionOf, loadFlags, PICTURE_KIND, pictureSrc } from './pictures.svelte.js';
 
 	/** Thumbnails to choose which of a currency's pictures is shown. */
 	let {
@@ -97,8 +97,8 @@
 			type="button"
 			class="thumb"
 			aria-pressed={i === index}
-			aria-label="{PICTURE_KIND[img.kind]}: {img.alt}"
-			title={img.alt}
+			aria-label="{PICTURE_KIND[img.kind]}: {captionOf(img)}"
+			title={captionOf(img)}
 			onclick={() => {
 				tapped = i !== index;
 				index = i;

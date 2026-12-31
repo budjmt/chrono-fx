@@ -343,6 +343,13 @@ export interface CurrencyImage {
 	infobox?: boolean;
 	/** An era flag's years, when a cited source (not Wikidata) dates them. */
 	dated?: { citation: string; url: string };
+	/** The same note's or coin's other side, shown beside this one rather than as a picture of its own. */
+	other?: {
+		/** Index into `Catalog.imageCredits`. */
+		credit: number;
+		/** What it shows, where there is more to say than that it is the other side. */
+		alt?: string;
+	};
 }
 
 /** Author and license of a Wikimedia Commons file shown as an icon (I4). */
