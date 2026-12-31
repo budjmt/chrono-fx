@@ -1244,8 +1244,14 @@ Currencies catalogued since the last pass (R-128).
 - **Ethnologisches Museum, Berlin:** a necklace of glass beads and monkeys' teeth from the Napo, given by Wilh. Schroeter in 1907 (X-ECQ, V A 61299, CC BY-NC-SA 4.0). **A stand-in, and its caption says so:** the money was strings of small bone beads.
 - **Not used:** Commons's `Bia value cowry shell.png`, a spotted shell that isn't the money cowrie.
 
-**The Pastos' bone beads (`X-COQ`), added the same day (R-136): no picture.** Searched without a find: Commons's categories for the Nariño and Tuza cultures and for the Nariño and Carchi artefacts in the Museo de América, and the Metropolitan Museum's collection for a
-necklace from Nariño. The Metropolitan's eight other results for "Nariño" weren't opened. Commons has painted bowls of the Tuza culture from the Los Angeles County Museum of Art, in the public domain. They come from the same country but aren't money, so none is used.
+**The Pastos' beads (`X-COQ`), added the same day (R-136): no picture yet.**
+
+- **Found, and waiting for the user:** Verneau and Rivet, _Ethnographie ancienne de l'Équateur_ (1912), public domain, on the Internet Archive. Plate XVI, fig. 11 (`n440`), is a bone bead, and plate XVII, fig. 30 (`n444`), a string of shell beads.
+  Both were dug up at El Ángel, Carchi, in Pasto country. They are very likely from graves (p. 260), and no cloth from Muisca graves is shown for that reason (`X-COT`).
+- **Searched without a find:** Commons's categories for the Nariño and Tuza cultures and for the Nariño and Carchi artefacts in the Museo de América, and ten text searches there; the Metropolitan Museum's seven open pictures from Nariño;
+  Berlin's museums (Carchi); the British Museum (beads from Carchi, Nariño and Ecuador); and the National Museum of the American Indian (Pasto beads).
+- **Baltimore Museum of Art:** necklaces from Carchi of carnelian (1984.361) and rock crystal (1984.360), and clay beads (1984.353). It shows no photographs of them.
+- **Not used:** painted bowls of the Tuza culture on Commons, from the Los Angeles County Museum of Art. They come from the same country but aren't money.
 
 ## Pictures from the wrong region replaced, 2026-12-31
 

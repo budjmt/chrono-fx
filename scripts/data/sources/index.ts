@@ -4864,6 +4864,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://openlibrary.org/books/OL31294730M'
 		}
 	},
+	'calero-1997': {
+		id: 'calero-1997',
+		name: 'Calero, Chiefdoms under Siege (1997): a day’s forced work about Pasto, 1570',
+		url: 'https://openlibrary.org/books/OL987283M',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Calero, L. F.',
+			date: '1997',
+			title:
+				'Chiefdoms under Siege: Spain’s Rule and Native Adaptation in the Southern Colombian Andes, 1535–1700',
+			detail: 'Albuquerque: University of New Mexico Press, pp. 33, 70, 74–76, 140 and 199',
+			url: 'https://openlibrary.org/books/OL987283M'
+		}
+	},
 	'harlow-1926': {
 		id: 'harlow-1926',
 		name: 'Harlow, A History of Barbados (1926): sugar by the hundredweight, 1652 and 1663–64',

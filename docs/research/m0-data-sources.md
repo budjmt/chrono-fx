@@ -5671,7 +5671,7 @@ Nine goods with a recorded rate, and day wages for "In days of work". The eviden
 
 The evidence and what was left out are in [axe-money.md](investigations/R-136-silver-pesos/axe-money.md).
 
-- **In copyright, figures cited as facts, with short quotes:** Oberem 1974 and Hartmann 1971 (read as page previews on Google Books), for `X-ECQ`, about 1595, D, and E for 1577–94 and 1596–1604; Oberem 1958 (_Zeitschrift für Ethnologie_ 83, read on EVIFA's page images), for Ortegón's report of 1577 and the day's work in beads; Salomon 2011, read from a copy in the user's cache, for `X-COQ`, 1558–71, D and E; Ospina 1992 (_Procesos_ 3), for its note; Cobb and others 2022 (on ResearchGate) and Márquez Lorenzo 2021 (_Desacatos_), for the text on `X-MXH`.
+- **In copyright, figures cited as facts, with short quotes:** Oberem 1974 and Hartmann 1971 (read as page previews on Google Books), for `X-ECQ`, about 1595, D, and E for 1577–94 and 1596–1604; Oberem 1958 (_Zeitschrift für Ethnologie_ 83, read on EVIFA's page images), for Ortegón's report of 1577 and the day's work in beads; Salomon 2011, read from a copy in the user's cache, for `X-COQ`, 1558–1616, D and E; Calero 1997, read the same way, for the end of `X-COQ` and a day's work in it, E; Salomon 1980 (one sentence on Google Books), for a week's pay in `X-ECQ`; Ospina 1992 (_Procesos_ 3), for its note; Cobb and others 2022 (on ResearchGate) and Márquez Lorenzo 2021 (_Desacatos_), for the text on `X-MXH`.
 - **Public domain:** Motolinía's _Memoriales_ (1903 edition) and Ixtlilxochitl's _Obras históricas_ (1891 edition), for the text on `X-MXH`, whose rate is unchanged; and the _Relaciones geográficas de Indias: Perú_, vol. III (1897), for what a tomín was worth at Quito, the range on `X-ECQ`, and the fineness of tribute gold, for `X-COQ`.
 
 ## Tabasco's cacao at Veracruz, 1701–1818 (2026-12-28, R-136)
@@ -5803,7 +5803,7 @@ Each now has its own icon. The files, licences and photographers are in [scripts
 **Six more, the same day:** `X-XAL`, `X-MMA`, `X-JPK`, `X-YER` and `X-THC` have pictures of the coins or the shell itself ([list](../../scripts/pictures/README.md#six-more-currencies-without-a-picture-2026-12-31)).
 `X-ECQ` has a stand-in, a necklace from the Napo river. For the Quijos' bone beads, these were searched without a find: Berlin's Ethnological Museum (Ecuador, Napo, Quijos, chaquira and bone beads) and Commons's categories for bone beads, Quijos and
 the older art of Ecuador. The American Numismatic Society has four Rasulid dirhams, none with a photograph.
-`X-COQ`, the Pastos' bone beads, has no picture ([what was searched](../../scripts/pictures/README.md#six-more-currencies-without-a-picture-2026-12-31)).
+`X-COQ`, the Pastos' beads, has no picture. Two plates of 1912 show beads from graves in their country, and the user is to decide on them ([what was searched](../../scripts/pictures/README.md#six-more-currencies-without-a-picture-2026-12-31)).
 
 ### 2026-12-31: One sentence alone is a weak passage (R-128)
 

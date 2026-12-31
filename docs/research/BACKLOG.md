@@ -3617,7 +3617,9 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   would mislead.
   2026-12-31: Ortegón's report on the Quijos read in print (Oberem 1958), and `X-ECQ` carried on to 1604 (E). `X-COQ` added: the Pastos'
   fathoms of bone beads, two gold tomines in 1570 (D), 1558–71 (Salomon 2011). Leads: Lobato de Sosa's memorial of about 1595 (Landázuri,
-  1989, to p. 388), and the price list of 1570 itself (AGI, Quito 60:2, f. 217v; Calero 1997).
+  1989, to p. 388), and the price list of 1570 itself (AGI, Quito 60:2, f. 217v).
+  2026-12-31: Calero 1997 read. `X-COQ` carried on to 1616, when payment in beads was ended (E), with a day's work in it (E). `X-ECQ`: a
+  string was a week's pay for forced work about 1595, now in the range of its day's work. Leads: Oberem's _Los Quijos_ (1980), free from its publisher, for the memorial.
   <a id="r-044"></a>
 
 **Closed 2026-12-24 by Claude Code** (commit `R-037, …: …`). A verdict for each chain the question names:

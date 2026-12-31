@@ -122,7 +122,7 @@ export const AMERICAN_GOODS: Currency[] = [
 		1577,
 		1604
 	),
-	// Owed as tribute by the lists of 1558 and of 1570–71; priced in the second.
+	// Owed as tribute from the lists of 1558 to 1616, when an inspector ended it; priced in 1570.
 	good(
 		'X-COQ',
 		'Pasto bone-bead fathom (chaquira)',
@@ -137,7 +137,7 @@ export const AMERICAN_GOODS: Currency[] = [
 			'Colombia'
 		],
 		1558,
-		1571
+		1616
 	)
 ];
 
@@ -279,6 +279,12 @@ export const CARATO_1604 = SALOMON(174, [
 	'Hacia 1595, Diego Lobato de Sosa informó sobre su equivalencia en moneda, avaluando la sarta en un tomín',
 	'en 1604 algunos quijos pagaron su tributo en carato'
 ]);
+/** Oberem's account of the memorial, as Salomon's first edition quotes it: a string was a week's pay. */
+export const CARATO_WEEK = read(
+	'Oberem, U. (1971), quoted in Salomon, F. (1980). Los señores étnicos de Quito en la época de los Incas. Otavalo: Instituto Otavaleño de Antropología, p. 148',
+	'https://books.google.com/books?id=HvIKAQAAIAAJ&q=%22pagaban+un+impuesto+especial%22',
+	'Un collar por valor de un Tomín . . . era remuneración semanal'
+);
 export const CARATO_END = OBEREM(
 	356,
 	'The old forms of trade reported to us, especially from Hatunquijos, are not found after the 17th century.'
@@ -618,7 +624,39 @@ export const CLOTHS: Point[] = [
 
 // ── The Pastos' bone beads ────────────────────────────────────────────────────
 // Salomon reports the book of the tribute assessment of San Juan de Pasto and Almaguer, 1570–71 (AGI, Quito
-// 60:2), which wasn't seen. He gives its price for a fathom, and the uses of the beads.
+// 60:2), which wasn't seen. He gives its price for a fathom, and the uses of the beads. Calero, who read the
+// same book, gives the tribute of one town, the pay of forced workers and the end of payment in beads.
+const CALERO = (page: number | string, quote: string | string[]) =>
+	read(
+		`Calero, L. F. (1997). Chiefdoms under Siege: Spain’s Rule and Native Adaptation in the Southern Colombian Andes, 1535–1700. Albuquerque: University of New Mexico Press, ${/–/.test(String(page)) ? 'pp.' : 'p.'} ${page}`,
+		'https://openlibrary.org/books/OL987283M',
+		quote
+	);
+export const CHAQUIRA_SEEDS = CALERO(
+	74,
+	'Chaquira consisted of seeds and seashells used for beads, an article that the Indians seemingly had long used for exchange and commerce.'
+);
+export const CHAQUIRA_QUASI = CALERO(
+	33,
+	'The conspicuous use of ropes of beads (cháquira) as an item of tribute to the Spaniards and as a item of wealth in burial places suggests that these beads had a quasi-monetary value.'
+);
+export const CHAQUIRA_ENDED = CALERO(140, [
+	'In 1616, Oidor Luis de Quiñones paid the first comprehensive seventeenth-century visit to the district of Pasto.',
+	'He abolished payment in cháquira, a change that suggests that cash had taken over as the means of exchange.'
+]);
+/** The evidence that the price list seems to come from: its leaf, 217v, is within these. */
+const CHAQUIRA_INFORMANTS = CALERO(
+	'199, n. 17',
+	'local senior encomenderos and clery members regarding the economic conditions of the Indians and their resource base. This informants’ report is found in AGI Quito 60, ff. 206–218.'
+);
+/**
+ * Gualmatán's tribute, 21 tomines a head. At Salomon's prices: the peso 8, the cloth 12 (six fathoms) and the
+ * half fathom 1, which leaves nothing for the chicken (derived).
+ */
+const GUALMATAN = CALERO('74–76', [
+	'one gold peso, one cotton cloth, one chicken, and half a braza of cháquira',
+	'Tribute per tributary amounted to a total of 2 pesos 5 reales.'
+]);
 export const CHAQUIRA_PRICE = SALOMON(
 	362,
 	'De acuerdo con una lista de precios de 1570 (AGI/S Aud. Quito 60: 2:f.217v), cada braza valía dos tomines de oro o, en otras palabras, la sexta parte del valor de una manta de algodón, dos tercios del de una libra de algodón hilado o un cuarto del de una carga de ají.'
@@ -673,12 +711,14 @@ export const FATHOMS: Point[] = [
 	fathom(
 		[1570, 1570],
 		'D',
-		'Two tomines, eighths of a gold peso, for a fathom of beads, by a price list of 1570 in the book of a Spanish tribute assessment, as a historian gives it. It may be the assessors’ valuation, not a market price.'
+		'Two tomines, eighths of a gold peso, for a fathom of beads, by a price list of 1570 in the book of a Spanish tribute assessment, as a historian gives it. The list seems to come from the evidence of senior settlers and clergy. Its prices for a cloth and for beads, with a gold peso, make up the whole tribute of a man at Gualmatán as another historian gives it, though he also owed a chicken (derived).',
+		[CHAQUIRA_INFORMANTS, GUALMATAN]
 	),
 	fathom(
-		[1571, 1571],
+		[1571, 1616],
 		'E',
-		'An estimate: the price of 1570, two gold tomines a fathom of beads, carried on to 1571, the last year of the assessment.'
+		'An estimate: the price of 1570, two gold tomines a fathom of beads, carried on to 1616, when an inspector of the Pasto towns ended the payment of tribute in beads. No later price was found, so the later years are the least sure.',
+		[CHAQUIRA_ENDED]
 	)
 ];
 
@@ -1084,12 +1124,40 @@ export const AMERICAN_WAGES: AncientAnchor[] = [
 	),
 	wage(
 		'X-ECQ',
-		[1578, 1604],
+		[1578, 1594],
 		1,
 		'E',
 		'oberem-1958',
-		'A day’s work among the Quijos: the string of beads reported in 1577, carried on as an estimate. By a report of about 1595, strings also paid mitayos, Indigenous people forced to work for Spaniards. It isn’t said how many a day.',
-		[CARATO_UNIT, OBEREM(348, 'worth a day’s work'), CARATO_MITAYOS]
+		'A day’s work among the Quijos: the string of beads reported in 1577, carried on as an estimate.',
+		[CARATO_UNIT, OBEREM(348, 'worth a day’s work')]
+	),
+	wage(
+		'X-ECQ',
+		[1595, 1604],
+		1,
+		'E',
+		'oberem-1958',
+		'A day’s work among the Quijos: the string of beads reported in 1577, carried on as an estimate. Forced work paid far less. By a report of about 1595, a string was a week’s pay, and strings paid mitayos, Indigenous people forced to work for Spaniards. So the range goes down to a sixth of a string, for a week of six days (derived).',
+		[CARATO_UNIT, OBEREM(348, 'worth a day’s work'), CARATO_WEEK, CARATO_MITAYOS],
+		[1 / 6, 1]
+	),
+	// Six to eight gold pesos a year, at two tomines a fathom, over 250 to 360 days: the middle of the range.
+	wage(
+		'X-COQ',
+		[1558, 1616],
+		Math.sqrt(((6 * 4) / 360) * ((8 * 4) / 250)),
+		'E',
+		'calero-1997',
+		'A day’s work in the towns about Pasto, by the pay set in 1570 for mitayos, Indigenous people forced to work for Spaniards: six to eight gold pesos a year, for farm work and herding. At two tomines a fathom that is 24 to 32 fathoms of beads a year, a fathom for 8 to 15 days’ work, if a year had 250 to 360 working days (derived). It is an estimate for the other years. It isn’t said that they were paid in beads.',
+		[
+			CALERO(
+				70,
+				'they earned a very modest salary that ranged anywhere from six to eight gold pesos per year. Valverde also extended mita labor to nonencomenderos'
+			),
+			CALERO(75, 'to whom he was to pay a salary of eight gold pesos per year'),
+			CHAQUIRA_PRICE
+		],
+		[(6 * 4) / 360, (8 * 4) / 250]
 	)
 ];
 export const AMERICAN_WAGE_CITES = WAGE_CITES;

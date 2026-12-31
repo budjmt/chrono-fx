@@ -24,6 +24,7 @@ import {
 	CARATO_MARKET,
 	CARATO_UNIT,
 	CARATO_WORTH,
+	CHAQUIRA_ENDED,
 	CHAQUIRA_FIRST,
 	CHAQUIRA_MARKET,
 	CHAQUIRA_PRICE,
@@ -2644,7 +2645,13 @@ export const HISTORIES: History[] = [
 	},
 	{
 		id: 'X-COQ',
-		excerpts: [es(CHAQUIRA_FIRST), es(CHAQUIRA_MARKET), es(CHAQUIRA_TRIBUTE), es(CHAQUIRA_PRICE)]
+		excerpts: [
+			es(CHAQUIRA_FIRST),
+			es(CHAQUIRA_MARKET),
+			es(CHAQUIRA_TRIBUTE),
+			es(CHAQUIRA_PRICE),
+			en(CHAQUIRA_ENDED)
+		]
 	},
 	{
 		id: 'X-PYH',

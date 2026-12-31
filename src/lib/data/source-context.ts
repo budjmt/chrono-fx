@@ -1465,9 +1465,15 @@ export const CONTEXT: Record<
 	'salomon-2011': {
 		group: 'fx',
 		tier: 'D',
-		tierNote: 'E for 1558–69 and 1571.',
+		tierNote: 'E for 1558–69 and 1571–1616.',
 		context:
 			'What a fathom of the Pastos’ bone beads was worth in gold, from a Spanish assessment of their tribute in 1570–71, as a historian gives it.'
+	},
+	'calero-1997': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'What forced workers about Pasto were paid for a day, in fathoms of bone beads, from the yearly pay in gold set in 1570.'
 	},
 	'harlow-1926': {
 		group: 'fx',
