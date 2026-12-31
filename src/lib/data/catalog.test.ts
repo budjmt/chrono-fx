@@ -967,11 +967,14 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-CNQ': '5貫',
 			'X-XBA': '5錠',
 			'X-JPK': '5文',
-			'X-THC': '5貝'
+			'X-THC': '5貝',
+			// In front, as every money with units other than hundredths is written (moneyParts).
+			'X-DEL': '₻5'
 		})) {
 			expect(shown(id), id).toBe(amount);
 			expect(index.get(id)?.symbolSource, id).toBe('document');
 		}
+		expect(index.get('X-DEL')?.drawn).toContain('Lübeck');
 		expect(index.get('X-ISV')).toMatchObject({ symbol: '🧵', symbolSource: 'emoji' });
 		expect(index.get('X-ECQ')).toMatchObject({ symbol: '📿', symbolSource: 'emoji' });
 	});

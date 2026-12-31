@@ -16289,6 +16289,18 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		)
 	},
 	// R-057
+	'X-DEL': {
+		position: 'after',
+		space: true,
+		drawn:
+			'Lübeck’s own joined sign for its mark, as the city’s printers set it: a slanted stroke curled at the head and looped at the foot, a thin one rising beside it, and a bar along the line; drawn for this app after a Lübeck book of 1859, as Unicode has no character for it (the text is ₻, the Nordic mark sign)',
+		cite: read(
+			'Geschichte der lübeckischen Gesellschaft zur Beförderung gemeinnütziger Thätigkeit (Lübeck: v. Rohden, 1859), pp. 80–81',
+			'https://archive.org/details/geschichtederlbe00hell/page/n51',
+			'die Summe von 19,240 ₻ 13 ß'
+		)
+	},
+	// R-057
 	'X-CNQ': {
 		position: 'after',
 		space: false,
@@ -18697,6 +18709,21 @@ export const CITED_SYMBOLS: Record<
 	string,
 	{ symbol: string; cite: Citation; also?: Citation | Citation[]; note?: string }
 > = {
+	// R-057
+	'X-DEL': {
+		symbol: '₻',
+		cite: read(
+			'Geschichte der lübeckischen Gesellschaft zur Beförderung gemeinnütziger Thätigkeit (Lübeck: v. Rohden, 1859), pp. 80–81',
+			'https://archive.org/details/geschichtederlbe00hell/page/n51',
+			'die Summe von 19,240 ₻ 13 ß'
+		),
+		also: read(
+			'Neue Lübeckische Blätter (Lübeck), 1852, p. 28',
+			'https://archive.org/details/bub_gb_yRstAAAAYAAJ/page/n38',
+			'529,063 ₻ 1 ß'
+		),
+		note: 'The sign Lübeck’s printers used, before “ß” for the schilling. It has no character in Unicode, so the app draws it, and the text underneath is the closest there is, the Nordic mark sign.'
+	},
 	// R-057
 	'X-CNQ': {
 		symbol: '貫',

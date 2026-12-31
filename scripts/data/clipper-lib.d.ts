@@ -26,8 +26,8 @@ declare module 'clipper-lib' {
 		ClipType: { ctIntersection: number; ctUnion: number; ctDifference: number };
 		PolyFillType: { pftEvenOdd: number; pftNonZero: number };
 		PolyType: { ptSubject: number; ptClip: number };
-		JoinType: { jtMiter: number };
-		EndType: { etClosedPolygon: number };
+		JoinType: { jtMiter: number; jtRound: number };
+		EndType: { etClosedPolygon: number; etOpenRound: number };
 	};
 	export default clipper;
 }

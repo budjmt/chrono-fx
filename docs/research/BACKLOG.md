@@ -4620,12 +4620,18 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
     almanacs of 1824 and 1858 have no sums in their text layers. For X-ITC, Modena's money tables (`tavolediragguagl00cava`)
     write "lire" in full, and "L. 80" only for Piedmont's coins. X-ITU's coin of 1838 says "LIRA". X-CRR: Molina's _Bosquejo_ (1851)
     has "reales" as a word. X-HNR: its real of 1832 names no unit.
-  - **Leads:** X-DEL's joined mark sign (see the third pass) is not `₻` (U+20BB), which was compared with it; it would have to be
-    drawn. X-MMS: Mindon's coin (1852) may read `ကျပ်`; not read with confidence. X-IDG: the Batavia Society's _Verhandelingen_
+  - **Lübeck's mark**, X-DEL (the user, 2026-12-31): its joined sign is drawn in the app's derived font (`lubeckMark`), after a
+    Lübeck book of 1859 whose scan is large enough to show the strokes (`geschichtederlbe00hell` n51). Unicode has no character
+    for it: `₻` (U+20BB) looks different, but is the nearest in meaning, so it is the text under the drawing. 120 codes are left
+    without a sign.
+  - **Leads:** X-MMS: Mindon's coin (1852) may read `ကျပ်`; not read with confidence. X-IDG: the Batavia Society's _Verhandelingen_
     print "Rds." for the rixdollar; no guilder sum was found in four volumes. X-RUF: a Chita paper of 1922
     (`dalnie-vostochnyj-put---dvr----nnn`) prints "руб.", but for silver money, after the paper rouble.
   - **A mistake:** about ten requests were made to numismatics.org, which disallows this agent (see the third pass), before that
     note was read again. Nothing from it is used. Do not request it.
+    Its collection has an API, but robots.txt closes the whole site to this agent, the API too. Nomisma's query service
+    (nomisma.org/query, no robots.txt) holds 97,501 of its objects, under the ODbL. A search there for Honduras, Costa Rica or San José
+    found none, so it does not help with the reales. To use the API itself, the society's permission is needed (OUTREACH.md).
 
 <a id="r-058"></a>
 

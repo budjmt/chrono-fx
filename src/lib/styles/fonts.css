@@ -277,7 +277,8 @@
  * Signs drawn to match IBM Plex Sans, made from its letters (scripts/data/derived-glyphs.ts).
  * The cedi's is used everywhere, over the Noto subset's slanted one (a later face wins where
  * ranges overlap). The others stand for ordinary characters ($ as the cifrão, "IS" as the old
- * shekel's sign, 🫘 as the Matrícula's load of cacao, 𓄲 + joiner + 𓈖 as the deben's stacked group), so only a currency that says so uses them (Currency.drawn, `.drawn-sign`).
+ * shekel's sign, 🫘 as the Matrícula's load of cacao, 𓄲 + joiner + 𓈖 as the deben's stacked group, ₻ as Lübeck's
+ * mark), so only a currency that says so uses them (Currency.drawn, `.drawn-sign`).
  */
 @font-face {
 	font-family: 'Currency Signs';
@@ -295,5 +296,5 @@
 	font-display: swap;
 	font-weight: 100 900;
 	src: url('../assets/fonts/derived.woff2') format('woff2');
-	unicode-range: U+0024, U+0049, U+0053, U+27E0, U+1FAD8, U+13132, U+13216, U+13430;
+	unicode-range: U+0024, U+0049, U+0053, U+20BB, U+27E0, U+1FAD8, U+13132, U+13216, U+13430;
 }

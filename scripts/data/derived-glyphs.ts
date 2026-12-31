@@ -12,6 +12,8 @@
  * - a load of cacao with the bean on it, after the Aztec tribute lists (Matrícula de Tributos), for
  *   🫘 (U+1FAD8, beans), as Unicode has no Aztec glyphs (cacaoLoad);
  * - a sable skin, for 🐾 (U+1F43E, paw prints), as Unicode has no sable (sableSkin);
+ * - Lübeck's mark, for ₻ (U+20BB, the Nordic mark sign), as Unicode has no character for the city's
+ *   own joined sign (lubeckMark);
  * - Ether's sign, for ⟠ (U+27E0), as Unicode has no character for it (etherSign);
  * - the deben's 𓄲𓈖 stacked as one group, for 𓄲 + VERTICAL JOINER + 𓈖 (debenGroup).
  *
@@ -21,6 +23,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import clipper from 'clipper-lib';
 import opentype, { type Path } from 'opentype.js';
 import subsetFont from 'subset-font';
 import { commonsOriginal } from './sources/wikimedia.js';
@@ -503,6 +506,110 @@ function etherSign(): Path {
 	return path;
 }
 
+/** A smooth curve through `pts` (Catmull-Rom), as short straight steps. */
+function through(pts: Pt[]): Pt[] {
+	const p = (i: number) => pts[Math.min(Math.max(i, 0), pts.length - 1)]!;
+	const out: Pt[] = [pts[0]!];
+	for (let i = 0; i < pts.length - 1; i++) {
+		const [a, b, c, d] = [p(i - 1), p(i), p(i + 1), p(i + 2)];
+		const curve: Curve = [
+			b,
+			[b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6],
+			[c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6],
+			c
+		];
+		for (let k = 1; k <= 10; k++) out.push(pointAt(curve, k / 10));
+	}
+	return out;
+}
+
+/**
+ * Lübeck's sign for its mark, as the city's printers set it before "ß" for the schilling: a heavy slanted
+ * stroke, curled at the head and looped at the foot, back up in a thin one, with a short stroke down from the
+ * heavy one's middle to the end of a bar along the baseline. Drawn after the three on pp. 80–81 of
+ * Geschichte der lübeckischen Gesellschaft (1859), not traced; the thin strokes are heavier here, to show in small
+ * text. Its strokes cross, so they are joined into one outline, as overlapping ones leave holes (withBar).
+ */
+function lubeckMark(): Path {
+	const [HEAVY, THIN, SCALE] = [100, 46, 1000];
+	const strokes: [Pt[], number][] = [
+		// Down the heavy stroke, from the head to the foot.
+		[
+			[
+				[306, 632],
+				[192, -44]
+			],
+			HEAVY
+		],
+		// The head's curl, open in the middle.
+		[
+			through([
+				[300, 652],
+				[248, 690],
+				[180, 676],
+				[156, 618],
+				[196, 570],
+				[262, 574]
+			]),
+			THIN
+		],
+		// Round the foot and back up.
+		[
+			through([
+				[168, -44],
+				[180, -132],
+				[242, -166],
+				[308, -120],
+				[352, -10],
+				[452, 340],
+				[540, 688]
+			]),
+			THIN
+		],
+		// From the heavy stroke's middle to the baseline.
+		[
+			[
+				[284, 460],
+				[566, 23]
+			],
+			THIN
+		],
+		// The bar.
+		[
+			[
+				[4, 23],
+				[566, 23]
+			],
+			THIN
+		]
+	];
+	const { Clipper, ClipperOffset, PolyFillType, PolyType, ClipType } = clipper;
+	const all = new Clipper();
+	for (const [pts, width] of strokes) {
+		const pen = new ClipperOffset(2, SCALE);
+		pen.AddPaths(
+			[pts.map(([x, y]) => ({ X: Math.round(x * SCALE), Y: Math.round(y * SCALE) }))],
+			clipper.JoinType.jtRound,
+			clipper.EndType.etOpenRound
+		);
+		const outline: { X: number; Y: number }[][] = [];
+		pen.Execute(outline, (width / 2) * SCALE);
+		all.AddPaths(outline, PolyType.ptSubject, true);
+	}
+	const joined: { X: number; Y: number }[][] = [];
+	all.Execute(ClipType.ctUnion, joined, PolyFillType.pftNonZero, PolyFillType.pftNonZero);
+	const path = new opentype.Path();
+	for (const ring of Clipper.CleanPolygons(joined, 0.5 * SCALE)) {
+		ring.forEach(({ X, Y }, i) => {
+			const [x, y] = [X / SCALE + 40, Y / SCALE];
+			if (i) path.lineTo(x, y);
+			else path.moveTo(x, y);
+		});
+		path.closePath();
+	}
+	return path;
+}
+
 export async function buildDerivedFont(oldSheqelSvg: string): Promise<Buffer> {
 	const src = await subsetFont(readFileSync(PLEX), 'SCI$', {
 		targetFormat: 'truetype',
@@ -632,7 +739,8 @@ export async function buildDerivedFont(oldSheqelSvg: string): Promise<Buffer> {
 		}),
 		new opentype.Glyph({ name: 'dbn', advanceWidth: deben.advance, path: deben.path }),
 		new opentype.Glyph({ name: 'uni27E0', unicode: 0x27e0, advanceWidth: 584, path: etherSign() }),
-		new opentype.Glyph({ name: 'u1F43E', unicode: 0x1f43e, advanceWidth: 620, path: sableSkin() })
+		new opentype.Glyph({ name: 'u1F43E', unicode: 0x1f43e, advanceWidth: 620, path: sableSkin() }),
+		new opentype.Glyph({ name: 'uni20BB', unicode: 0x20bb, advanceWidth: 650, path: lubeckMark() })
 	];
 	const font = new opentype.Font({
 		familyName: 'Chrono Derived Signs',
@@ -648,7 +756,7 @@ export async function buildDerivedFont(oldSheqelSvg: string): Promise<Buffer> {
 	// 𓄲, the vertical joiner and 𓈖 → the stacked group.
 	font.substitution.add('liga', { sub: [8, 9, 10], by: 11 });
 	const otf = Buffer.from(font.toArrayBuffer());
-	return subsetFont(otf, '$₵IS🫘⟠🐾\u{13132}\u{13430}\u{13216}', {
+	return subsetFont(otf, '$₵IS🫘⟠🐾₻\u{13132}\u{13430}\u{13216}', {
 		targetFormat: 'woff2',
 		keepFeatures: ['liga', 'ss01']
 	});
