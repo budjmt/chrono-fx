@@ -8036,7 +8036,7 @@ corrected. A second pass filled `X-IRQ` before 1900, `X-INO` 1868–1903, `X-RSN
 the user's rule of 2026-12-28 (below), filled `X-SUB` and `X-SUL` 1930–49, `X-CNU` 1942–46, `X-GRR` 1942–44, `THB` 1946–47, `MNT` 1929–42, and estimates
 for `X-LRL`, `X-INO`, `X-OTL`, `X-INB`, `X-ETS`, `X-XTS`, `X-XTB` and others. A fifth, by neutral currencies, gold and free markets,
 filled `X-CNN` 1942–45 and `X-DER` 1946–48, and put market rates in place of the official ones in `X-GRR` 1941, `X-GRC` 1945 and `JPY` 1946–48. `JPY` 1943–45 are estimates from black-market prices (E). A sixth pass (2026-12-31): `X-FRR` 1945–47 and `ITL` 1945 at the black market's rate (D), `X-IDP` 1950–52 at what importers paid (C), `X-YUF` 1947 and 1952–54 (C–E). A seventh, the user's decision of the same day: `X-DER`, `X-FRR`, `BEF`, `NLG`, `ITL` and `X-HUP` 1941–44 at the price of their notes in Switzerland (D). Still empty: `X-DER` 1945, `THB` 1942–45 and the other wartime money nobody
-could change into dollars; `X-RUV` stays E. **The rule:** a year is left empty only until there are better data, or where practically no real conversions
+could change into dollars; `X-RUV` stays E. **For the user to decide:** official rates at least three times too strong, about 150 currency-years ([evidence, 2026-12-31](investigations/R-174-missing-rates/OFFICIAL-RATES.md)). **The rule:** a year is left empty only until there are better data, or where practically no real conversions
 could be made at the stated rate ([sourcing guide](sourcing-guide.md#when-to-leave-a-year-empty)). See
 [m0-data-sources.md](m0-data-sources.md#exchange-rates-for-years-that-lacked-one-2026-12-28-r-174).
 
