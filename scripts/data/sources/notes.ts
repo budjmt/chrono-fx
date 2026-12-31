@@ -519,6 +519,17 @@ export const NOTES: Note[] = [
 		]
 	},
 	{
+		id: 'X-BOC',
+		text: 'Indigenous people grew and picked the coca in hot, wet valleys. The Jesuit José de Acosta wrote in 1590 that it cost them much labour, and that many who came down from the cold highlands to do it died.',
+		cites: [
+			read(
+				'Acosta, J. de (1590). The Natural and Moral History of the Indies, trans. E. Grimston (1604), ed. C. R. Markham (1880), vol. I. London: Hakluyt Society, p. 246',
+				'https://archive.org/details/naturalmoralhist01acos',
+				'wherein the Indians endure much labour and paine to entertaine it, and often many die, for that they go from the Sierra and colde places to till and gather them in the valleys.'
+			)
+		]
+	},
+	{
 		id: 'X-BRA',
 		text: 'Much of the sugar was grown and made by enslaved people: at first mostly Indigenous, later mostly African.',
 		cites: [

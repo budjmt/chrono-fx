@@ -2312,6 +2312,107 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'ANS 2004.7.13. American Numismatic Society',
 		via: 'MANTIS, the ANS collection database'
 	},
+	// 2026-12-31: a currency's only picture is from its own region (the user).
+	'White-tailed deer, Horry County, South Carolina (iNaturalist 64387866)': {
+		image: 'https://inaturalist-open-data.s3.amazonaws.com/photos/103505353/original.jpeg',
+		page: 'https://www.inaturalist.org/observations/64387866',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'whatiseebydawne',
+		via: 'iNaturalist'
+	},
+	'White-tailed deer, St Louis County, Missouri (iNaturalist 171871490)': {
+		image: 'https://inaturalist-open-data.s3.amazonaws.com/photos/298285329/original.jpeg',
+		page: 'https://www.inaturalist.org/observations/171871490',
+		license: 'CC0',
+		licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+		author: 'Luka S.',
+		via: 'iNaturalist'
+	},
+	'Sable near Khanty-Mansiysk, Siberia (iNaturalist 37848592)': {
+		image: 'https://inaturalist-open-data.s3.amazonaws.com/photos/60081405/original.jpg',
+		page: 'https://www.inaturalist.org/observations/37848592',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Nina Filippova',
+		via: 'iNaturalist'
+	},
+	'Atlantic pearl oyster, Margarita, Venezuela (iNaturalist 49806116)': {
+		image: 'https://inaturalist-open-data.s3.amazonaws.com/photos/79075406/original.jpg',
+		page: 'https://www.inaturalist.org/observations/49806116',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'Pedro D. Vernet P.',
+		via: 'iNaturalist'
+	},
+	'Home of Sabun, Wadai (El-Tounsy, 1851, plate III)': {
+		image: 'scripts/pictures/originals/wadai-home-of-sabun-el-tounsy-1851-pl-3.jpg',
+		page: 'https://archive.org/details/rcin.org.pl.WA51_86975_PAN35790-r1851_Voyage_an_Ouaday_67433/page/n854',
+		license: 'Public domain',
+		author: 'Machereau, in M. El-Tounsy, Voyage au Ouadây (1851)',
+		via: 'the Internet Archive'
+	},
+	'Sugar cane, Barbados (iNaturalist 37630515)': {
+		image: 'https://inaturalist-open-data.s3.amazonaws.com/photos/59690308/original.jpg',
+		page: 'https://www.inaturalist.org/observations/37630515',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'wintehr17',
+		via: 'iNaturalist'
+	},
+	'Yerba mate, Itapúa, Paraguay (iNaturalist 187723254)': {
+		image: 'https://inaturalist-open-data.s3.amazonaws.com/photos/328359431/original.jpeg',
+		page: 'https://www.inaturalist.org/observations/187723254',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'E. Goossen',
+		via: 'iNaturalist'
+	},
+	'Gathering coca in Bolivia, about 1867 (Wellcome Collection V0043210)': {
+		image: 'https://iiif.wellcomecollection.org/image/V0043210/full/1600,/0/default.jpg',
+		page: 'https://wellcomecollection.org/works/t59rv6pq',
+		license: 'Public domain',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'Unknown engraver',
+		via: 'Wellcome Collection'
+	},
+	'Cotton shirt from Bornu (Berlin III C 15330)': {
+		image:
+			'https://search.smb.museum/media/images/originals/201/004/4201975.III%20C%2015330%20-A.jpg',
+		page: 'https://search.smb.museum/object/obj-221921',
+		license: 'CC BY-NC-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+		author: 'Staatliche Museen zu Berlin, Ethnologisches Museum / Martin Franken',
+		via: 'the Staatliche Museen zu Berlin’s online collection'
+	},
+	'Sugar house in Brazil, 1648 (Piso, p. 51)': {
+		image: 'scripts/pictures/originals/brazil-sugar-house-piso-1648-p-51.jpg',
+		page: 'https://archive.org/details/historianaturali00piso/page/n66',
+		license: 'Public domain',
+		author: 'Willem Piso, De medicina Brasiliensi, in Historia naturalis Brasiliae (1648)',
+		via: 'the Internet Archive'
+	},
+	'Plan of a sugar works, Barbados, 1657 (Ligon)': {
+		image: 'scripts/pictures/originals/barbados-sugar-works-plan-ligon-1657.jpg',
+		page: 'https://archive.org/details/trueexacthistory00ligo/page/n123',
+		license: 'Public domain',
+		author: 'Richard Ligon, A True & Exact History of the Island of Barbados',
+		via: 'the Internet Archive'
+	},
+	'Iron coin of Sichuan, 1234–1237, front (ANS 1937.179.8979)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1937/1937.179.8979.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1937.179.8979',
+		license: 'Public domain',
+		author: 'ANS 1937.179.8979. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Iron coin of Sichuan, 1234–1237, back (ANS 1937.179.8979)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1937/1937.179.8979.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1937.179.8979',
+		license: 'Public domain',
+		author: 'ANS 1937.179.8979. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
 	'Money cowrie from Thailand, underside (iNaturalist 379658619)': {
 		image: 'https://inaturalist-open-data.s3.amazonaws.com/photos/694497892/original.jpg',
 		page: 'https://www.inaturalist.org/observations/379658619',
@@ -6094,18 +6195,17 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		alt: 'Cotton at Villanueva, Santander, Colombia, 2024: what the Muisca’s mantas were woven from. Most surviving mantas come from burials, so none is shown'
 	},
 	'X-NGK': {
-		file: 'Kapsiki spinners.jpg',
+		file: 'Cotton shirt from Bornu (Berlin III C 15330)',
 		shape: 'object',
-		crop: { x: 0.27, y: 0.42, width: 0.26, height: 0.28 },
 		trim: false,
-		alt: 'Kapsiki men weaving narrow strips of cotton at Rhumsiki, Cameroon, south of Bornu, 2004. They stand in for Bornu’s own strips, of which no free picture was found'
+		alt: 'A woman’s shirt of cotton from Bornu, embroidered with silk, collected by Gustav Nachtigal by 1876. No free picture was found of the plain strips that were money'
 	},
 	'X-TDT': {
-		file: 'Les tisserands.jpg',
+		file: 'Home of Sabun, Wadai (El-Tounsy, 1851, plate III)',
 		shape: 'object',
-		crop: { x: 0.4, y: 0.3, width: 0.6, height: 0.65 },
+		crop: { x: 0.35, y: 0.25, width: 0.35, height: 0.29 },
 		trim: false,
-		alt: 'A man weaving narrow strips of cloth in Cameroon, 2022. They stand in for Wadai’s own strips, of which no picture was found; a wider cloth from Wadai is on the page of Darfur’s cloth'
+		alt: 'The home in Wadai of Sabun before he was sultan, in El-Tounsy’s book of 1851. Sabun sent El-Tounsy a load of the cotton strips used as money. No free picture of the strips was found'
 	},
 	'X-YES': {
 		file: 'South Arabian silver unit, imitation of Athens, front (ANS 1944.100.69451)',
@@ -6119,25 +6219,25 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		alt: 'Elk-horn box for shell money, and a string of dentalium shells wrapped as money, of the Hupa people on the Trinity River, which joins the Klamath; published in 1903'
 	},
 	'X-BRA': {
-		file: 'Cukrová homole 001.jpg',
+		file: 'Sugar house in Brazil, 1648 (Piso, p. 51)',
 		shape: 'object',
-		crop: { x: 0, y: 0.08, width: 1, height: 0.9 },
+		crop: { x: 0.185, y: 0.67, width: 0.125, height: 0.18 },
 		trim: false,
-		alt: 'A loaf of white sugar, set in a cone-shaped mould. This one is not from Brazil: it was made in Iran, and photographed in 2010'
+		alt: 'A sugar house in Brazil, in a book of 1648: enslaved workers boil the cane juice and fill the moulds, while a man with a stick looks on. Finished loaves stand in rows'
 	},
 	'X-BBS': {
-		file: 'Muscovado 04.jpg',
+		file: 'Sugar cane, Barbados (iNaturalist 37630515)',
 		shape: 'object',
-		crop: { x: 0.12, y: 0.05, width: 0.75, height: 0.88 },
+		crop: { x: 0, y: 0.33, width: 1, height: 0.42 },
 		trim: false,
-		alt: 'Muscovado, the raw brown sugar that Barbados reckoned in; photographed in 2025'
+		alt: 'Sugar cane in Barbados, 2020. Its raw brown sugar was the money'
 	},
 	'X-USL': {
-		file: 'Dressed skin bundles.JPG',
+		file: 'White-tailed deer, St Louis County, Missouri (iNaturalist 171871490)',
 		shape: 'object',
-		crop: { x: 0.05, y: 0.08, width: 0.42, height: 0.48 },
+		crop: { x: 0.36, y: 0.33, width: 0.32, height: 0.58 },
 		trim: false,
-		alt: 'A fur-trade store rebuilt at Fort William, Ontario: bales of pelts packed in dressed skins of moose, deer and buffalo, photographed in 2004'
+		alt: 'A white-tailed deer in St Louis County, Missouri, 2023. The skins of such deer were money in Upper Louisiana, by weight'
 	},
 	'X-USF': {
 		file: 'Capitol-replica-greeneville-tn1.jpg',
@@ -6147,11 +6247,11 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		alt: 'Replica of the State of Franklin’s log capitol at Greeneville, Tennessee, 2008. The state paid its officers in goods, or in its own money'
 	},
 	'X-USS': {
-		file: 'FUR BUYER WITH A LOAD OF DEER HIDES IN LEAKEY, NEAR SAN ANTONIO - NARA - 554952.jpg',
+		file: 'White-tailed deer, Horry County, South Carolina (iNaturalist 64387866)',
 		shape: 'object',
-		crop: { x: 0.05, y: 0.4, width: 0.9, height: 0.55 },
+		crop: { x: 0.2, y: 0.05, width: 0.76, height: 0.85 },
 		trim: false,
-		alt: 'A fur buyer’s load of deer hides, Leakey, Texas, 1973. South Carolina’s traders took their deerskins dressed, by weight'
+		alt: 'A white-tailed deer in Horry County, South Carolina, 2020. The colony’s traders took the dressed skins of such deer, by weight'
 	},
 	'X-MMP': {
 		file: 'Pyu coins.jpg',
@@ -6180,9 +6280,11 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		alt: 'Shell of the purple olive snail, San Diego, 2024. The Chumash cut their bead money from shells of this kind'
 	},
 	'X-VER': {
-		file: 'Atlantic pearl oyster shell, inside (iNaturalist 139791010)',
+		file: 'Atlantic pearl oyster, Margarita, Venezuela (iNaturalist 49806116)',
 		shape: 'object',
-		alt: 'Inside of a shell of the Atlantic pearl oyster, the kind fished for pearls around Margarita; this one is from Bermuda, 2022'
+		crop: { x: 0.1, y: 0.12, width: 0.7, height: 0.8 },
+		trim: false,
+		alt: 'An Atlantic pearl oyster at Punta de Piedras, Margarita, 2015: the kind that captive Indigenous people, and later enslaved Africans, were made to dive for'
 	},
 	// The digital assets (R-148): no coin or note exists, so each is shown by its logo.
 	BTC: { file: 'Bitcoin.svg', shape: 'object', drawing: true, alt: 'Bitcoin logo' },
@@ -6332,10 +6434,9 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		alt: 'Silver chilki rupee of Jammu and Kashmir, Srinagar, dated 1919 of the Vikrama era (1862) (American Numismatic Society)'
 	},
 	'X-ITC': {
-		file: '1 lira napoleonica.jpg',
-		shape: 'coin',
-		crop: 'left',
-		alt: 'Not struck by Modena, which made no lira: a silver 1 lira of Napoleon’s Kingdom of Italy, 1812, whose money system the duchy kept'
+		file: 'StampModena1852Michel1.jpg',
+		shape: 'object',
+		alt: 'Stamp of the duchy of Modena, 1852, for 5 centesimi: a twentieth of its lira, which it never struck as a coin'
 	},
 	'X-YUL': {
 		file: 'Jugolira.jpg',
@@ -6574,9 +6675,10 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		alt: '10 dollars note of the Mongolian government, 1921, both sides, from a reprint'
 	},
 	'X-CNQ': {
-		file: 'Jiao zi.jpg',
-		shape: 'note',
-		alt: 'Print of a Song dynasty note plate, whose text lets it pass “except in Sichuan”: no picture of Sichuan’s own notes was found'
+		file: 'Iron coin of Sichuan, 1234–1237, front (ANS 1937.179.8979)',
+		shape: 'coin',
+		crop: { x: 0.065, y: 0.177, width: 0.825, height: 0.625 },
+		alt: 'Iron coin cast in Sichuan, 1234–1237 (American Numismatic Society). No picture of Sichuan’s own notes was found'
 	},
 	'X-ISV': {
 		file: 'Icelandic vaðmál from Laufásbær, its weave (National Museum of Iceland, 2000-32-13)',
@@ -8043,11 +8145,11 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		alt: 'Gold coin of Someshvara I of the Western Chalukyas, 1043–1068: a temple'
 	},
 	'X-XSB': {
-		file: 'Martes zibellina (sable) fur skins.jpg',
+		file: 'Sable near Khanty-Mansiysk, Siberia (iNaturalist 37848592)',
 		shape: 'object',
-		crop: { x: 0.12, y: 0.05, width: 0.86, height: 0.68 },
+		crop: { x: 0.08, y: 0.3, width: 0.6, height: 0.52 },
 		trim: false,
-		alt: 'Two sable skins, from the collection of a furriers’ school in Frankfurt, about 1978'
+		alt: 'A sable near Khanty-Mansiysk in western Siberia, 2010: the animal whose skins were counted as money'
 	},
 	'X-XKS': {
 		file: 'Fettschwanzschafe Usbekistan.JPG',
@@ -8092,16 +8194,18 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		alt: 'Small copper axes in the tribute of Tepequacuilco, in today’s Guerrero, Codex Mendoza, folio 37r, about 1541 (Bodleian Library)'
 	},
 	'X-BOC': {
-		file: 'Coca (Erythroxylum coca) hojas en Takiwasi, Perú, 2014 01.jpg',
+		file: 'Gathering coca in Bolivia, about 1867 (Wellcome Collection V0043210)',
 		shape: 'object',
+		crop: { x: 0.78, y: 0.76, width: 0.18, height: 0.14 },
 		trim: false,
-		alt: 'Leaves of the coca plant in a garden at Tarapoto, Peru, 2014'
+		alt: 'Women gathering coca leaves in Bolivia: a wood engraving of about 1867, long after coca was money at Potosí (Wellcome Collection)'
 	},
 	'X-PYH': {
-		file: 'Ilex paraguariensis - Yerba mate - desc-leaves.jpg',
+		file: 'Yerba mate, Itapúa, Paraguay (iNaturalist 187723254)',
 		shape: 'object',
+		crop: { x: 0.15, y: 0.3, width: 0.75, height: 0.45 },
 		trim: false,
-		alt: 'Leaves of yerba mate, one of the goods the peso hueco was paid in'
+		alt: 'Yerba mate growing in Itapúa, Paraguay, 2023: one of the goods the peso hueco was paid in'
 	},
 	'X-CLT': {
 		file: 'Pared de tejuelas en Achao.jpg',
@@ -8355,6 +8459,21 @@ export const PICTURE_YEARS: Record<string, number> = {
  * like the rest.
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
+	'X-BBS': [
+		{
+			file: 'Plan of a sugar works, Barbados, 1657 (Ligon)',
+			shape: 'object',
+			alt: 'Plan of a sugar works in Barbados, 1657: the cane mill, which enslaved workers fed, and above it the coppers where the juice was boiled'
+		}
+	],
+	'X-ITC': [
+		{
+			file: '1 lira napoleonica.jpg',
+			shape: 'coin',
+			crop: 'left',
+			alt: 'Not struck by Modena, which made no lira: a silver 1 lira of Napoleon’s Kingdom of Italy, 1812, whose money system the duchy kept'
+		}
+	],
 	// R-128, 2026-12-31: how shell money was made
 	'X-MMA': [
 		{

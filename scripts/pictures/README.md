@@ -26,6 +26,9 @@ response cache live in `.cache/pictures/` (gitignored).
 
 ## Curated pictures
 
+**A currency's only picture comes from its own region** (the user, 2026-12-31). A picture from elsewhere is not used as a stand-in, whatever its caption says.
+Where no free picture of the money itself is found, show the good, what it was made of, or people making it, from the same place. If that fails too, leave the currency without a picture and record the search.
+
 `CURRENCY_IMAGES` and `GALLERY_IMAGES` in `scripts/data/overrides.ts` hold pictures chosen by hand,
 mostly for retired currencies that the harvest found nothing for.
 
@@ -658,8 +661,8 @@ Russian and Primorye roubles, the Argentine real, the Ukrainian karbovanets of 1
 nzimbu shells, the North German thaler and vaðmál. Units that were goods show the good: the salt bar, the manilla, the
 beaver token and skin, rice bales, and hogsheads of tobacco in two later book illustrations (one since replaced; see 2026-12-25 below).
 
-Four of these are stand-ins, and their captions say so: X-CNQ has the print of a Song note plate whose own text reads
-除四川外, "except in Sichuan"; X-ISV had Swedish vadmal and X-MDT Virginia's tobacco (both replaced on 2026-12-25, below); and X-MNZ has a scan of a reprint of the 1921 loan note as its icon (original notes are in its gallery since 2026-12-25, below).
+Four of these were stand-ins: X-CNQ had the print of a Song note plate whose own text reads
+除四川外, "except in Sichuan" (replaced on 2026-12-31, below); X-ISV had Swedish vadmal and X-MDT Virginia's tobacco (both replaced on 2026-12-25, below); and X-MNZ has a scan of a reprint of the 1921 loan note as its icon (original notes are in its gallery since 2026-12-25, below).
 Not used: Commons's Moroccan dirhams of 1777 and 1858 (copied from Numiscorner, a dealer), its "Marocco, fels" (a Persian
 coin), the Mongolian 10 dollars of 1924 (looks like a frame of a video), the Mongolian bond of 1921 (from a collectors'
 site), a Zurich schilling of 1640 (from eBay), the Ilkhanid 6 dirhams "own work" (looks like a dealer's photograph), and
@@ -728,7 +731,7 @@ On 2026-12-25 the circulating currencies that still had no picture were searched
 - **Kashmir chilki rupee:** the rupee of VS 1919 (1862), 10.93 g, both sides (American Numismatic Society 1980.99.103, catalogued as KM Y.13). Rhodes and
   Wiggins ([ONS Information Sheet 11](https://archive.orientalnumismaticsociety.org/IS_011.pdf), 1975, p. 3) say that the type with the sword above the leaf, new in VS 1907 (1850),
   was "known as the 'Chilki' rupee", worth 8 to 10 annas. It replaced two stand-ins the same day: a copper half paisa of 1882 (Museums Victoria 61705) and a rupee of 1849 (CNG).
-- **Modenese lira, stand-in:** a 1 lira of the Napoleonic Kingdom of Italy, 1812 (CNG, CC BY-SA 2.5). The duchy struck none: Crespellani
+- **Modenese lira** (second in its gallery since 2026-12-31, below): a 1 lira of the Napoleonic Kingdom of Italy, 1812 (CNG, CC BY-SA 2.5). The duchy struck none: Crespellani
   ([_La zecca di Modena_](https://archive.org/details/lazeccadimodena0cres), 1884, p. 175) says that Francesco IV did not open the mint but left in force "il sistema monetario introdotto
   nel regno italico", and prints (pp. 176–177) Francesco V's decree of 19 February 1859 for a _lira estense_, which the war stopped before any was struck. It replaced a French 5 francs of 1826 the same day.
 - **Transvaal pound:** the front of a £1 of 1872, a collector's photograph of his own note ([tokencoins.com](http://www.tokencoins.com/zar01.htm)). His
@@ -1147,7 +1150,7 @@ Eleven gained an icon; Darfur's cloth has a picture in its gallery only.
   drachm was a quarter of it) and a gold coin of Someshvara I, all CC BY-SA 3.0, and a jital of Khusrau Malik, CC0. No free picture was found of a Crimean akçe (X-UAC).
 - **Coins of the Deccan, the Indo-Greeks and late Rome (X-INZ, X-XIG, X-XRN):** all from Commons: Krishnaraja's rupaka (CC BY-SA 3.0), a drachm of Menander I
   (CC BY-SA 4.0), and a small bronze of Theodosius II (public domain).
-- **Sable (X-XSB):** two skins, photographed about 1978 in Germany; the photographer put the picture in the public domain.
+- **Sable (X-XSB):** replaced on 2026-12-31, below.
 - **Bodo (X-XBD):** horses and sheep in today's Mongolia. **Kazakh sheep (X-XKS):** fat-tailed sheep at a market in Uzbekistan.
 - **Uganda's cowries (X-UGC):** shells shown as money at the Igongo Cultural Centre. It is in Ankole, not Buganda, whose rates the app uses.
 - **Guinée cloth (X-SNG):** the cloth itself, as worn. The abbé Boilat says of plates 11 to 16 of his Esquisses sénégalaises (1853) that all but the
@@ -1198,7 +1201,7 @@ Eleven gained an icon; Darfur's cloth has a picture in its gallery only.
     pieces with Chinese characters: "It is not the money of the King, but every man may stampe it that will"
     ([Journal of East Asian Numismatics](https://jeandigital.asia/article-data-en?id=403)). Spink (18005, lot 655) and Noble (135, lot 2861) sell such cast pieces as "ganza". Robinson's book of 1986 was not read.
   - **Aksum's brass:** still only the _Periplus_; no find of cut brass was met with in the reports searched.
-  - **Sichuan's notes (X-CNQ):** no surviving note was found, only printing plates.
+  - **Sichuan's notes (X-CNQ):** no surviving note was found, only printing plates. An iron coin of Sichuan has been shown since 2026-12-31, below.
   - Searched for Darfur's cloth without a find: Berlin's Ethnological Museum (Nachtigal's cottons there are from Bornu and Hausaland), the Pitt Rivers, and the 1,462 photographs of the Dutch
     expedition of 1961–62 on Commons. Harvard's Peabody Museum asks for a browser check. The Horniman's and the Weltmuseum's searches were not reached.
 - **Not used:** a photograph of yaks in Tibet (Library of Congress), as Tibet is outside the bodo's area here; Cleveland's Egyptian cattle relief and _Three Horses and Four Grooms_ (CC0) and Hokusai's
@@ -1216,7 +1219,6 @@ Asked for under R-128. Most are goods, so most pictures are of the good itself, 
 | Currency | Picture                                  | Observation | Licence      | Photographer            |
 | -------- | ---------------------------------------- | ----------- | ------------ | ----------------------- |
 | X-USM    | purple olive shell, San Diego            | 217779191   | CC BY 4.0    | Roberto Daniel Avila    |
-| X-VER    | Atlantic pearl oyster, Bermuda           | 139791010   | CC BY 4.0    | Thomas Irvine           |
 | X-BRK    | cacao beans drying, Medicilândia, Pará   | 35833214    | CC BY-NC 4.0 | Eric Fischer Rempe      |
 | X-MAI    | ear of maize, Plympton, Massachusetts    | 315633082   | CC BY-NC 4.0 | Melissa Greenstein      |
 | X-USK    | white-tailed buck, Ohio                  | 416213179   | CC BY-SA 4.0 | ewransky                |
@@ -1224,12 +1226,12 @@ Asked for under R-128. Most are goods, so most pictures are of the good itself, 
 | X-BRP    | cotton, São Vicente Ferrer, Maranhão     | 297962674   | CC BY-NC 4.0 | Ana Luiza Santos Castro |
 | X-COT    | cotton, Villanueva, Santander            | 254984546   | CC BY-NC 4.0 | DanielRomero            |
 
-- **Commons:** two Pyu coins (X-MMP), Korean hemp cloth (X-KRC), a sugar loaf (X-BRA), muscovado (X-BBS), William Clark's _Shipping Sugar_ (X-AGS), bales packed in dressed skins at Fort William (X-USL),
-  Franklin's rebuilt capitol (X-USF), deer hides in Texas (X-USS), strip weavers in Cameroon (X-NGK and X-TDT, two pictures), and Chesnut's photograph of two Pomo men with a bead drill (X-USB, gallery only).
-- **Stand-ins, and their captions say so:** the cotton for Maranhão's cloth and the Muisca manta, the Cameroon weavers for Bornu's and Wadai's strips, and an Iranian sugar loaf for Brazil's. The Creek chalk was a unit of account, so it shows the animal whose skin it counted.
+- **Commons:** two Pyu coins (X-MMP), Korean hemp cloth (X-KRC), William Clark's _Shipping Sugar_ (X-AGS),
+  Franklin's rebuilt capitol (X-USF), and Chesnut's photograph of two Pomo men with a bead drill (X-USB, gallery only).
+- **Stand-ins, and their captions say so:** the cotton for Maranhão's cloth and the Muisca manta. The Creek chalk was a unit of account, so it shows the animal whose skin it counted.
 - **X-AGS:** Commons dates the print to 1823, when Clark's _Ten Views_ came out. Its imprint is the "Infant School Society Depository, 19 Cheapside", so it is from the reissue of about 1833, whose text calls the same people
   emancipated ([Race and Regency](https://www.raceandregency.org/clarksviews)). They were drawn as enslaved, and the caption says so.
-- **Icons without faces:** X-AGS is cut to one hogshead, and X-NGK and X-TDT to the loom and the strip. The gallery shows all three whole.
+- **Icons without faces:** X-AGS is cut to one hogshead. The gallery shows it whole.
 
 ## Six more currencies without a picture, 2026-12-31
 
@@ -1241,6 +1243,30 @@ Currencies catalogued since the last pass (R-128).
 - **iNaturalist:** a money cowrie from Thailand, both sides (X-THC, observation 379658619, CC0, Al Kordesch).
 - **Ethnologisches Museum, Berlin:** a necklace of glass beads and monkeys' teeth from the Napo, given by Wilh. Schroeter in 1907 (X-ECQ, V A 61299, CC BY-NC-SA 4.0). **A stand-in, and its caption says so:** the money was strings of small bone beads.
 - **Not used:** Commons's `Bia value cowry shell.png`, a spotted shell that isn't the money cowrie.
+
+## Pictures from the wrong region replaced, 2026-12-31
+
+All 155 currencies with one picture were checked. Twelve pictures came from somewhere else, or from a place not known, and were replaced.
+
+| Currency | Was                           | Now                                                       | Source                                                                       | Licence         |
+| -------- | ----------------------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------- | --------------- |
+| X-BBS    | muscovado, place not given    | sugar cane, Barbados; and Ligon's plan of a works, 1657   | iNaturalist 37630515, wintehr17; John Carter Brown copy, Internet Archive    | CC BY-NC 4.0; public domain |
+| X-BOC    | coca, Peru                    | gathering coca in Bolivia, about 1867                     | Wellcome Collection V0043210                                                 | Public domain   |
+| X-BRA    | sugar loaf, Iran              | a sugar house in Brazil, 1648                             | Piso, _De medicina Brasiliensi_, p. 51, Internet Archive                     | Public domain   |
+| X-CNQ    | a note barred from Sichuan    | iron coin of Sichuan, 1234–1237, both sides               | ANS 1937.179.8979                                                            | Public domain   |
+| X-ITC    | a coin of the Kingdom of Italy | Modena's 5 centesimi stamp, 1852; the coin comes second  | Commons, `StampModena1852Michel1.jpg`                                        | Public domain   |
+| X-NGK    | weavers, Cameroon             | a cotton shirt from Bornu, 19th century                   | Ethnologisches Museum, Berlin, III C 15330, Martin Franken                   | CC BY-NC-SA 4.0 |
+| X-PYH    | yerba mate, place not given   | yerba mate, Itapúa, Paraguay                              | iNaturalist 187723254, E. Goossen                                            | CC BY 4.0       |
+| X-TDT | weaver, Cameroon | the home of Sabun, later sultan of Wadai, 1851 | El-Tounsy, _Voyage au Ouadây_, plate III, Internet Archive | Public domain |
+| X-USL    | fur store, Ontario            | white-tailed deer, St Louis County, Missouri              | iNaturalist 171871490, Luka S.                                               | CC0             |
+| X-USS    | deer hides, Texas             | white-tailed deer, Horry County, South Carolina           | iNaturalist 64387866, whatiseebydawne                                        | CC BY 4.0       |
+| X-VER    | oyster shell, Bermuda         | Atlantic pearl oyster, Punta de Piedras, Margarita        | iNaturalist 49806116, Pedro D. Vernet P.                                     | CC BY-NC 4.0    |
+| X-XSB    | skins from a school, Germany  | sable, near Khanty-Mansiysk                               | iNaturalist 37848592, Nina Filippova                                         | CC BY 4.0       |
+
+- **X-BRA:** the woodcut is cut from the scan. The same page calls the workers _mancipia_, slaves ("Hæ fæces mancipiis victum sufficiunt"). The icon is cut to three sugar loaves, without faces.
+- **X-TDT:** Sabun sent El-Tounsy a load of the strips as money. Not used: cotton at Abtouyour, Chad (iNaturalist 341373827), as the Guéra may have been Wadai's neighbour and not part of it; and the Dutch expedition's market scenes at Abéché, 1962 (Commons), which show no cloth.
+- **X-NGK:** the shirt shows Bornu's cotton, but most of it is embroidered. Berlin gives Gustav Nachtigal, 1876, as its collector.
+- **X-CNQ:** the museum's record places the coin in Sichuan and reads "Szechuan - characters" on its back.
 
 ## Three captions checked on 2026-12-25
 

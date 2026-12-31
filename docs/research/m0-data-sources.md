@@ -5792,9 +5792,9 @@ Each now has its own icon. The files, licences and photographers are in [scripts
 
 **Shown by a stand-in, as the thing itself was not found:**
 
-- **Wadai's strips (`X-TDT`):** a loom in Cameroon, 2022. Nothing in Commons's categories for Chad's weaving, Abéché and Wadai. Leiden's photographs of Abéché in 1962 show markets, not weaving.
-- **Bornu's strips (`X-NGK`):** Kapsiki weavers in Cameroon, 2004. The Pitt Rivers rolls 1932.73 are Bura-Pabir, not Bornu, and its terms page can't be read (403). Vienna's currency cloth (Weltmuseum 627514) is for private use only. The British Museum's
-  Af1926,0705.5 couldn't be read. Berlin has three shirts from Bornu given by Nachtigal in 1876 (III C 15328–15330, CC BY-NC-SA 4.0). They are embroidered all over, so the plain cloth hardly shows; not used.
+- **Wadai's strips (`X-TDT`):** the home of Sabun, who sent El-Tounsy a load of them (first a loom in Cameroon, replaced the same day). Nothing in Commons's categories for Chad's weaving, Abéché and Wadai. Leiden's photographs of Abéché in 1962 show markets, not weaving.
+- **Bornu's strips (`X-NGK`):** a cotton shirt from Bornu (first weavers in Cameroon, replaced the same day). The Pitt Rivers rolls 1932.73 are Bura-Pabir, not Bornu, and its terms page can't be read (403). Vienna's currency cloth (Weltmuseum 627514) is for private use only. The British Museum's
+  Af1926,0705.5 couldn't be read. Berlin has three shirts from Bornu given by Nachtigal in 1876 (III C 15328–15330, CC BY-NC-SA 4.0). They are embroidered all over, so the plain cloth hardly shows; one is used all the same, being from Bornu.
 - **Maranhão's cloth (`X-BRP`) and the Muisca manta (`X-COT`):** cotton from each place. Surviving mantas are mostly from burials, so none was sought there. Commons's text search was too busy on the day to be relied on, so its empty answers prove little.
 - **The Creek chalk (`X-USH`):** a deer. The painting of Benjamin Hawkins with Creek people (about 1805, public domain) shows farming, not the deerskin trade, and was not used.
 
@@ -5818,3 +5818,6 @@ The user's rule for quotations and Wikipedia extracts alike; it is in the [sourc
 - **Wrong links found on the way:** "BBS" (Babylonian Boundary-Stones) opened Barbados sugar on 32 mentions, "MMA" (the
   Maldives Monetary Authority) the Arakan tanka, "XRP" the Ragusan perpera, and Parma's "Italian lira" of 1860 Tuscany's
   provisional lira.
+
+**A currency's only picture is from its own region** (the user, the same day). Of the 155 with one picture, twelve were from elsewhere or from a place not known, and were replaced
+([list](../../scripts/pictures/README.md#pictures-from-the-wrong-region-replaced-2026-12-31)). Two of the new ones are still not the money itself: Bornu's strips and Wadai's, shown by a shirt and by a sultan's home from those places.
