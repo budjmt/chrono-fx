@@ -737,6 +737,9 @@ export const ALSO: Record<
 		['h:Tibetan Empire', 640, 799, true],
 		['h:Tibetans', 1000, 1259, true],
 		['h:Tibet', 1363, 1649, true],
+		// Its king taxed each load of salt, copper and goods in gold, and left the gold dust to the people
+		// (al-Bakri, writing in 1068)
+		['h:Ghana Empire', 1000, 1100, true],
 		['h:Scandinavian minor kingdoms', 500, 550, true]
 	],
 	'X-XIS': [['h:Indo-Scythians', -57, 20, true]],
@@ -872,8 +875,9 @@ export const ALSO: Record<
 		// "Tiger tongues", ingots of the 16th to the 18th century
 		['h:Lan Xang', 1501, 1708, true],
 		// Weighed to the smallest units, by the History of the Song; and by the tael from China
-		// From 1280 to Ma Huan’s account of 1433: “pale gold of seven parts in ten, or silver”
-		['h:Chámpa', 960, 1433, true],
+		// From 1280 to Ma Huan’s account of 1433: “pale gold of seven parts in ten, or silver”; and still in
+		// trade to Pires, about 1515, beside China’s cash for small sums
+		['h:Chámpa', 960, 1515, true],
 		// Fields sold, let and pledged for silver at Susa, under the Sukkalmahs
 		['h:Elam', -1899, -1599, true],
 		// Cut silver hoarded at Nush-i Jan, about 600 BCE: “silver currency” to the British Museum
@@ -998,6 +1002,29 @@ export const ALSO: Record<
 		['h:Qataban', -324, -66, true]
 	],
 	'X-TDT': [['h:Wadai Empire', 1811, 1885, true]],
+	// "Payment in coins, a twelfth round" there
+	'X-XAL': [['h:Macedonian Empire', -334, -291, true]],
+	// Little used beyond the home provinces
+	'X-JPK': [
+		['h:Asuka Japan', 708, 709, true],
+		['h:Nara Japan', 710, 792, true],
+		['h:Heian Japan', 793, 1000, true]
+	],
+	'X-YER': [
+		['h:Rasulid Dynasty', 1236, 1426],
+		// Then beside many Mamluk dirhams from Syria
+		['h:Rasulid Dynasty', 1427, 1458, true]
+	],
+	'X-THC': [
+		['h:Sukhothai Kingdom', 1300, 1449, true],
+		['h:Sukhothai Kingdom', 1453, 1458, true],
+		['h:Lan Na Kingdom', 1300, 1563, true],
+		// “Used as money” there (Ma Huan, about 1416)
+		['h:Ayutthaya Kingdom', 1400, 1768, true],
+		// Without borders of its own then, under Pegu
+		['t:TH', 1572, 1587, true]
+	],
+	'X-MMA': [['h:Kingdom of Mrauk U', 1500, 1784]],
 	'X-NGK': [
 		['h:Empire of Kanem', 1337, 1384, true],
 		// Taxes were taken in it in the 17th century; cowries came in about 1849
@@ -1126,7 +1153,9 @@ export const ALSO: Record<
 		['h:Khwarezmid Empire', 1202, 1220, true],
 		['h:Kara-Khitans', 1126, 1219, true],
 		// The amiri dinar of Mosul, from 1145 at the latest
-		['h:Zengid Dynasty', 1139, 1259, true]
+		['h:Zengid Dynasty', 1139, 1259, true],
+		// “They likewise use dinars”, beside dirhams of its own: Ibn Hawqal on Mansura, in the 10th century
+		['h:Sind-Habbari Dynasty', 900, 1010, true]
 	],
 
 	'X-CNW': [
@@ -1175,7 +1204,15 @@ export const ALSO: Record<
 		['h:Western Xia', 1053, 1226, true],
 		['h:Great Jin', 1126, 1235],
 		['h:Đại Việt', 1010, 1637, true],
-		['h:Majapahit', 1300, 1518, true]
+		['h:Majapahit', 1300, 1518, true],
+		// "Payment in coins, a twelfth round" there. “For small money, cash from China” in Sunda, and all of
+		// Java’s trade in it (Pires, about 1515), until the lead coins of about 1590
+		['h:Sunda Kingdom', 1500, 1578, true],
+		['h:Demak Sultanate', 1475, 1551, true],
+		['h:Sultanate of Cirebon', 1482, 1589, true],
+		['h:Sultanate of Banten', 1529, 1589, true],
+		// In its markets, beside cloth (Ma Huan, about 1416), until its own tin coins of about 1600
+		['h:Sultanate of Palembang', 1459, 1599, true]
 	],
 	// The whole island, which today's Ireland isn't
 	'X-IEB': [[`r:${NORTHERN_IRELAND}`, 600, 1500, true]],
@@ -1812,6 +1849,25 @@ const NOGAI: Omit<StateNote, 'from' | 'to'> = {
 	url: 'https://www.reenactor.ru/ARH/PDF/Trepavlov.pdf'
 };
 export const STATE_NOTES: Record<ShapeRef, StateNote[]> = {
+	// "Payment in coins, a twelfth round" there
+	'h:Sultanate of Malacca': [
+		{
+			from: 1402,
+			to: 1510,
+			text: 'Small blocks of tin, each of a set weight, were its money when a Chinese traveller described it in the early 15th century.',
+			source: 'Ma Huan, Yingya Shenglan (in Chinese)',
+			url: 'https://zh.wikisource.org/wiki/瀛涯勝覽'
+		}
+	],
+	'h:Tahirid Sultanate': [
+		{
+			from: 1459,
+			to: 1515,
+			text: 'Silver dirhams from Mamluk Syria came here in great numbers, and were probably the usual money. Only its last ruler is known to have struck coins.',
+			source: 'Album, Checklist of Islamic Coins, 3rd edition',
+			url: 'https://www.stevealbum.com/pdfs/ChecklistOfIslamicCoins3rdEdition2011Free.pdf'
+		}
+	],
 	// "The largest blanks" there
 	'h:Kingdom of Dali': [
 		{
@@ -2081,6 +2137,11 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 	'X-MMP': [['t:MM', 500, null]],
 	'X-YEH': [['t:YE', 1, null]],
 	'X-YES': [['t:YE', -324, null]],
+	'X-YER': [['t:YE', 1236, null]],
+	'X-MMA': [['t:MM', 1500, null]],
+	'X-THC': [['t:TH', 1300, null]],
+	'X-JPK': [['t:JP', 708, null]],
+	'X-XAL': (['GR', 'TR', 'SY', 'IQ', 'IR', 'EG'] as const).map((c) => [`t:${c}`, -334, null]),
 	'X-TDT': [['t:TD', 1811, null]],
 	'X-NGK': (['NG', 'TD'] as const).map((c) => [`t:${c}`, 1337, null]),
 	'X-INU': [['t:IN', 1015, null]],

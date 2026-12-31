@@ -11,6 +11,88 @@ import { TROY_OUNCE } from './bullion.js';
 
 export const OLDER_MONEY: Currency[] = [
 	{
+		id: 'X-XAL',
+		name: 'Alexander’s drachma',
+		aliases: ['drachm', 'drachma', 'tetradrachm', 'Alexander the Great', 'Macedon', 'Babylon'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'international',
+		// His conquests, to the years in which his successors' own kingdoms are on the map.
+		validFrom: -334,
+		validTo: -291,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
+		id: 'X-JPK',
+		name: 'Japanese imperial coin (kōchōsen)',
+		aliases: [
+			'kōchōsen',
+			'kocho junisen',
+			'wadō kaichin',
+			'mon',
+			'皇朝十二銭',
+			'和同開珎',
+			'Nara',
+			'Heian'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// First struck in 708; out of use by about 1000.
+		validFrom: 708,
+		validTo: 1000,
+		kind: 'national'
+	},
+	{
+		id: 'X-YER',
+		name: 'Rasulid dirham',
+		aliases: ['dirham', 'Rasulid', 'Yemen', 'Aden', 'Zabid', 'Taizz'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// The state's years on the map.
+		validFrom: 1236,
+		validTo: 1458,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
+		id: 'X-THC',
+		name: 'Cowrie (Siam)',
+		aliases: [
+			'cowrie',
+			'cowries',
+			'cowry',
+			'shell money',
+			'bia',
+			'เบี้ย',
+			'Sukhothai',
+			'Ayutthaya',
+			'Lan Na'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// In inscriptions of the 14th century, to the fall of Ayutthaya.
+		validFrom: 1300,
+		validTo: 1768,
+		kind: 'national'
+	},
+	{
+		id: 'X-MMA',
+		name: 'Arakan tanka',
+		aliases: ['tanka', 'tankah', 'Arakan', 'Mrauk U', 'Mrohaung', 'Rakhine'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// “From the late fifteenth or early sixteenth century right up to the Burmese conquest of 1784”.
+		validFrom: 1500,
+		validTo: 1784,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
 		id: 'X-YES',
 		name: 'South Arabian silver unit (Saba and Qataban)',
 		aliases: ['Saba', 'Sheba', 'Sabaean', 'Qataban', 'drachm', 'owl', 'Marib', 'Timna', 'Yemen'],
@@ -899,6 +981,57 @@ export const LISTED = {
 			'16 New Style Athenian Imitations with 99.7% silver'
 		]
 	),
+	XAL: wiki('Attic weight', [
+		'The Attic weight was based on a drachma of 4.31 grams',
+		'Alexander the Great also minted on the Attic standard during his reign.'
+	]),
+	JPK: read(
+		'Shoku Nihongi, book 5, 5th month of 711 (in Chinese)',
+		'https://zh.wikisource.org/wiki/續日本紀/卷第五',
+		'以穀六升當錢一文。令百姓交關各得其利'
+	),
+	JPKl: read(
+		'Peng Xinwei (1994). A Monetary History of China (E. H. Kaplan, Trans.), Historical Table of Weights and Measures, p. xl',
+		'https://mabel.wwu.edu/do/ce6ce747-4d23-49a1-9107-247e9cb0d703',
+		'1 liang (ounce) = 37.3 grams (Tang, Song, Yuan Dynasties)'
+	),
+	JPKs: read(
+		'Shoku Nihongi, book 8, 1st month of 721 (in Chinese)',
+		'https://zh.wikisource.org/wiki/續日本紀/卷第八',
+		'以銀一兩當一百錢'
+	),
+	JPKt: read(
+		'Shoku Nihongi, book 9, 2nd month of 722 (in Chinese)',
+		'https://zh.wikisource.org/wiki/續日本紀/卷第九',
+		'其用二百錢。當一兩銀'
+	),
+	JPKr: wiki(
+		'Kocho Junisen',
+		'By the middle of the 9th century, the value of a coin in rice had fallen to 1/150th of its value of the early 8th century.'
+	),
+	YER: read(
+		'Album, S. (2011). Checklist of Islamic Coins, 3rd edition, p. 123',
+		'https://www.stevealbum.com/pdfs/ChecklistOfIslamicCoins3rdEdition2011Free.pdf',
+		'Rasulid coinage consists principally of silver dirhams to a standard of about 1.85g'
+	),
+	THC: read(
+		'Kaempfer in 1690, in History of Ayutthaya, “Ayutthayan Currency”',
+		'https://www.ayutthaya-history.com/Misc_Currency1.html',
+		[
+			'The Fueang was worth 1/8 of a Baht',
+			'The Cowers differ very much in value; One may buy for a Phuang from 500 to 800.'
+		]
+	),
+	MMAw: read(
+		'Robinson, M., “Four new coins of the Mrohaung Dynasty of Arakan”, Oriental Numismatic Society Newsletter 77 (1982)',
+		'https://orientalnumismaticsociety.org/archive/ONS_077.pdf',
+		'silver coins of around 10 gm. weight from the late fifteenth or early sixteenth century right up to the Burmese conquest of 1784'
+	),
+	MMAf: read(
+		'Robinson, M., “The coinage of the Mrohaung dynasty of Arakan”, part 1, Oriental Numismatic Society Newsletter 81',
+		'https://orientalnumismaticsociety.org/archive/ONS_081.pdf',
+		'X-ray fluorescence analysis on the 8.52 gm. coin gave a reading of 94% silver'
+	),
 	TDT: doc('nachtigal-1889-3', ['auf dem Markte ausgeboten wurde, kaum mehr als 6 Teqäqi']),
 	MMPf: read(
 		'Harris and others, “Rising Sun/Srivatsa coins”, Antiquity (2025)',
@@ -1152,6 +1285,99 @@ const TEKAKI: AncientAnchor[] = [
 		year: 1873,
 		span: 1,
 		note: `Fifty strips, a gift of the king’s, were worth about eight Maria Theresa thalers at Abéché in 1873: 6.25 to the thaler (derived; Nachtigal, p. 67). On the market it fetched hardly more than 6, and he also counts half a strip as a twentieth of a thaler, or 10. ${citeText(LISTED.TDT)}`
+	}
+];
+const XAL_POINTS: Point[] = [
+	{
+		years: [-334, -291],
+		grams: 4.31,
+		tier: 'D',
+		source: 'wiki-attic',
+		how: 'The drachm of the Attic standard, on which Alexander struck: 4.31 g of silver, as the Athenian drachma. Each mint’s own weights are not given.',
+		cites: [LISTED.XAL]
+	}
+];
+/** The liang of the Tang, 37.3 g ("Tang, Song, Yuan Dynasties"), after which Japan's was made. */
+const NARA_LIANG = 37.3;
+const JPK_POINTS: Point[] = [
+	{
+		years: [721, 721],
+		grams: NARA_LIANG / 100,
+		tier: 'E',
+		source: 'shoku-nihongi',
+		how: 'One coin at a hundred to the liang of silver, set by the court in 721: 0.373 g (derived; the liang is taken as the Tang’s 37.3 g).',
+		cites: [LISTED.JPKs, LISTED.JPKl]
+	},
+	{
+		years: [722, 722],
+		grams: NARA_LIANG / 200,
+		tier: 'E',
+		source: 'shoku-nihongi',
+		how: 'One coin at two hundred to the liang of silver, for buying and selling, set by the court in 722: 0.187 g (derived; the liang is taken as the Tang’s 37.3 g).',
+		cites: [LISTED.JPKt, LISTED.JPKl]
+	}
+];
+const YER_POINTS: Point[] = [
+	{
+		years: [1236, 1458],
+		grams: 1.85,
+		tier: 'E',
+		source: 'album-checklist',
+		how: 'One dirham of about 1.85 g, taken as fine silver. No test of its silver was found, so the value is a ceiling.',
+		cites: [LISTED.YER]
+	}
+];
+const MMA_POINTS: Point[] = [
+	{
+		years: [1500, 1784],
+		grams: 10 * 0.94,
+		tier: 'D',
+		source: 'robinson-arakan',
+		how: 'One coin of about 10 g, with the 94% silver found in the one early coin tested that isn’t of base metal: 9.4 g (derived). Another early coin held only 13%.',
+		cites: [LISTED.MMAw, LISTED.MMAf]
+	}
+];
+/** 2 kg of rice, from six shō of grain in the husk: three of rice, at about 0.7 to 0.8 litres a shō. */
+const NARA_RICE = 2 / 83.15;
+for (const [label, cite] of [
+	['X-JPK 711', LISTED.JPK],
+	['X-JPK 850', LISTED.JPKr],
+	['X-THC 1690', LISTED.THC]
+] as const)
+	CITES.push({ label: `OLDER ${label}`, cite });
+const KOCHOSEN: AncientAnchor[] = [
+	{
+		alone: true,
+		hub: 'X-XRI',
+		value: 1 / NARA_RICE,
+		tier: 'E',
+		source: 'shoku-nihongi',
+		year: 711,
+		span: 0,
+		note: `Six shō of grain to the coin, set by the court in 711. In the husk, that is about three shō of rice, or 2 kg: about 42 coins to the hectolitre (derived). The size of the shō then is uncertain. ${citeText(LISTED.JPK)}`
+	},
+	{
+		alone: true,
+		hub: 'X-XRI',
+		value: 150 / NARA_RICE,
+		tier: 'E',
+		source: 'shoku-nihongi',
+		year: 850,
+		span: 5,
+		note: `A coin bought about 1/150 of the rice it had in the early 8th century, here reckoned from the court’s rate of 711: about 6,200 coins to the hectolitre (derived). ${citeText(LISTED.JPKr)} ${citeText(LISTED.JPK)}`
+	}
+];
+const BIA: AncientAnchor[] = [
+	{
+		alone: true,
+		value: 5200,
+		low: 4000,
+		high: 6400,
+		tier: 'D',
+		source: 'kaempfer-siam',
+		year: 1690,
+		span: 0,
+		note: `500 to 800 cowries to the fuang, an eighth of a tical, in 1690: 4,000 to 6,400 to the tical, taken as 5,200 (derived). ${citeText(LISTED.THC)}`
 	}
 ];
 const YEH_POINTS: Point[] = [
@@ -1728,6 +1954,16 @@ const JAVA: Point[] = [
 ];
 
 export const OLDER_SERIES: AncientSeries[] = [
+	{ id: 'X-XAL', hub: 'XAG', reach: 0, anchors: points('X-XAL', XAL_POINTS) },
+	{
+		id: 'X-JPK',
+		hub: 'XAG',
+		reach: 0,
+		anchors: [...points('X-JPK', JPK_POINTS), ...KOCHOSEN]
+	},
+	{ id: 'X-YER', hub: 'XAG', reach: 0, anchors: points('X-YER', YER_POINTS) },
+	{ id: 'X-THC', hub: 'X-THS', reach: 0, anchors: BIA },
+	{ id: 'X-MMA', hub: 'XAG', reach: 0, anchors: points('X-MMA', MMA_POINTS) },
 	{ id: 'X-YES', hub: 'XAG', reach: 0, anchors: points('X-YES', YES_POINTS) },
 	{ id: 'X-TDT', hub: 'X-ATT', reach: 0, anchors: TEKAKI },
 	{ id: 'X-KRC', hub: 'XAG', reach: 0, anchors: points('X-KRC', KRC_POINTS) },
@@ -1788,6 +2024,69 @@ const RAPSON = (page: string, leaf: string, quote: string[]) =>
 	);
 
 export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
+	[
+		'X-XAL',
+		wiki('Tetradrachm', [
+			'The conquests of Alexander the Great also marked a profound shift in ancient financial markets. The vast treasures captured from the Achaemenid Empire allowed the minting of enough tetradrachms to pay the massive Macedonian army.',
+			'The obverse depicted the head of the young Heracles in a lion skin, from whom the Argead dynasty claimed descent'
+		]),
+		wiki(
+			'Attic weight',
+			"The Macedonian Empire's adoption of the Attic weight reinforced its status as the standard weight for trade throughout the eastern Mediterranean."
+		)
+	],
+	[
+		'X-JPK',
+		wiki('Kocho Junisen', [
+			"It was first minted in 708 CE on order of Empress Genmei, Japan's 43rd Imperial ruler.",
+			'The Kōchōsen Japanese system of coinage became strongly debased, with its metallic content and value decreasing.',
+			'By the end of the 10th century, compounded with weaknesses in the political system, this led to the abandonment of the national currency, with the return to rice as a currency medium.'
+		])
+	],
+	[
+		'X-YER',
+		read(
+			'Album, S. (2011). Checklist of Islamic Coins, 3rd edition, p. 123',
+			'https://www.stevealbum.com/pdfs/ChecklistOfIslamicCoins3rdEdition2011Free.pdf',
+			[
+				'The Rasulids normally operated 4 or 5 mints simultaneously.',
+				'Silver coins are usually reasonably well struck, though because they were very thin, the designs are often mushy.',
+				'All Rasulid dirhams can be classified into types based on the geometric frame surrounding the central fields on both obverse and reverse.'
+			]
+		),
+		wiki(
+			'Rasulid dynasty',
+			"The Rasulid state nurtured Yemen's commercial links with India and the Far East. They profited greatly by the Red Sea transit trade via Aden and Zabid."
+		)
+	],
+	[
+		'X-THC',
+		read(
+			'Vickery, M. (1995). Piltdown 3: Further Discussion of the Ram Khamhaeng Inscription. Journal of the Siam Society 83, p. 117',
+			'https://thesiamsociety.org/wp-content/uploads/1995/03/JSS_083_0j_Vickery_Piltdown3RamKhamhaengInscription.pdf',
+			'contain many references to cowries, from which it is certain that cowries were not just ornamental, but were a currency used for purchase and sale, as well as serving as a store of wealth'
+		),
+		read(
+			'History of Ayutthaya, “Ayutthayan Currency”',
+			'https://www.ayutthaya-history.com/Misc_Currency1.html',
+			[
+				'Next to coins which were merely used by the traders, common people widely used cowry shells as currency to buy daily commodities.',
+				'With 5 to 20 of these shells, or even with less, the people may buy on the market sufficient supplies for one day'
+			]
+		)
+	],
+	[
+		'X-MMA',
+		read(
+			'Robinson, M., “Four new coins of the Mrohaung Dynasty of Arakan”, Oriental Numismatic Society Newsletter 77 (1982)',
+			'https://orientalnumismaticsociety.org/archive/ONS_077.pdf',
+			'He reports that after the coronation Thirithudhamma returned to the state apartments and with his queen threw down specially minted coins for the people assembled'
+		),
+		wiki('Kingdom of Mrauk U', [
+			'Inscribed on the coins are the title of the ruling king and his year of coronation; coins before 1638 had Rakhine inscriptions on one side and Persian and Nagari inscriptions on the other.',
+			'The inclusion of the foreign inscriptions was meant for the easy acceptance by the neighbouring countries and the Arab traders.'
+		])
+	],
 	[
 		'X-YES',
 		read(

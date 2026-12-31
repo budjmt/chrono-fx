@@ -717,6 +717,28 @@ it('has money in Korea, the Pyu cities, Himyar and Bornu, and silver and gold fu
 	expect(refs('X-YES', -200)).toEqual(expect.arrayContaining(['h:Sabaeans', 'h:Qataban']));
 	expect(refs('X-YES', -100)).toEqual(['h:Qataban']);
 	expect(refs('X-TDT', 1873)).toEqual(['h:Wadai Empire']);
+	expect(refs('X-XAL', -320)).toEqual(['h:Macedonian Empire']);
+	expect(refs('X-JPK', 750)).toEqual(['h:Nara Japan']);
+	expect(refs('X-JPK', 900)).toEqual(['h:Heian Japan']);
+	expect(rough('X-YER', 1300)).toBe(false);
+	expect(rough('X-YER', 1450)).toBe(true);
+	expect(refs('X-THC', 1420)).toEqual(
+		expect.arrayContaining(['h:Sukhothai Kingdom', 'h:Lan Na Kingdom', 'h:Ayutthaya Kingdom'])
+	);
+	expect(refs('X-MMA', 1650)).toEqual(['h:Kingdom of Mrauk U']);
+	// Taxes in gold to the king of Ghana (al-Bakri); cash in Sunda and Java (Pires), and in Palembang (Ma Huan)
+	expect(refs('XAU', 1060)).toContain('h:Ghana Empire');
+	expect(refs('X-CNW', 1535)).toEqual(
+		expect.arrayContaining([
+			'h:Sunda Kingdom',
+			'h:Demak Sultanate',
+			'h:Sultanate of Banten',
+			'h:Sultanate of Palembang'
+		])
+	);
+	expect(refs('XAG', 1500)).toContain('h:Chámpa');
+	expect(refs('X-XAD', 950)).toContain('h:Sind-Habbari Dynasty');
+	expect(stateNoteAt(map, 'h:Sultanate of Malacca', 1420)?.text).toContain('tin');
 	expect(refs('X-CNW', 950)).toContain('h:Liao Dynasty');
 	expect(refs('XAG', -1700)).toContain('h:Elam');
 	expect(refs('XAG', -600)).toContain('h:Median Kingdom');

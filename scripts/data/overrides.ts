@@ -905,6 +905,11 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-MMP': ['MM'],
 	'X-YEH': ['YE'],
 	'X-YES': ['YE'],
+	'X-YER': ['YE'],
+	'X-MMA': ['MM'],
+	'X-THC': ['TH'],
+	'X-JPK': ['JP'],
+	'X-XAL': ['GR', 'TR', 'SY', 'IQ', 'IR', 'EG'], // Alexander's empire
 	'X-TDT': ['TD'],
 	'X-NGK': ['NG', 'TD'],
 	'X-XIG': ['AF', 'IN', 'PK'],

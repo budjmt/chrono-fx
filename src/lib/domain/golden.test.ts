@@ -6241,6 +6241,11 @@ describe('golden: old money for the map (R-166)', () => {
 		['X-KRC', 1150, 'XAG', 6.4],
 		['X-KRC', 1356, 'XAG', 5],
 		['X-MMP', 700, 'XAG', 7.65],
+		['X-XAL', -320, 'XAG', 4.31],
+		['X-YER', 1300, 'XAG', 1.85],
+		['X-JPK', 721, 'XAG', 0.373],
+		['X-JPK', 722, 'XAG', 0.1865],
+		['X-MMA', 1650, 'XAG', 9.4],
 		['X-YES', -250, 'XAG', 4.7575],
 		['X-YES', -100, 'XAG', 5.4835],
 		['X-YEH', 110, 'XAG', 2.2],
@@ -6268,12 +6273,26 @@ describe('golden: old money for the map (R-166)', () => {
 		const r = run(1, id, year, metal, year, 'cti');
 		// These rest on a price that has to be guessed at or was paid elsewhere, or on a fineness that does
 		const guessed =
-			['X-XKS', 'X-XBR', 'X-XSB', 'X-PKJ', 'X-INU', 'X-INZ', 'X-YEH'].includes(id) ||
+			['X-XKS', 'X-XBR', 'X-XSB', 'X-PKJ', 'X-INU', 'X-INZ', 'X-YEH', 'X-YER', 'X-JPK'].includes(
+				id
+			) ||
 			(id === 'X-KRC' && year < 1331);
 		// Devagiri's coins of the 13th century were assayed (Pheru)
 		const tier = guessed && !(id === 'X-INU' && year === 1250) ? 'E' : 'D';
 		expect(r).toMatchObject({ ok: true, tier });
 		near(amount(r) * 31.1034768, grams, 1e-4);
+	});
+	it('has Japan’s coin at 2 kg of rice in 711, and 1/150 of that by about 850', () => {
+		const coins = (year: number) => run(1, 'X-XRI', year, 'X-JPK', year, 'cti');
+		near(amount(coins(711)), 41.575, 1e-4);
+		near(amount(coins(850)), 6236.25, 1e-4);
+		expect(coins(711)).toMatchObject({ ok: true, tier: 'E' });
+		expect(coins(780).ok).toBe(false);
+	});
+	it('has 5,200 of Siam’s cowries to the tical in 1690', () => {
+		const r = run(1, 'X-THS', 1690, 'X-THC', 1690, 'cti');
+		near(amount(r), 5200, 1e-4);
+		expect(r).toMatchObject({ ok: true, tier: 'D' });
 	});
 	it('has 6¼ of Wadai’s cotton strips to the thaler in 1873', () => {
 		const r = run(1, 'X-ATT', 1873, 'X-TDT', 1873, 'cti');

@@ -3663,6 +3663,54 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://d-nb.info/1231947721/34'
 		}
 	},
+	'album-checklist': {
+		id: 'album-checklist',
+		name: 'Album, Checklist of Islamic Coins: Yemen',
+		url: 'https://www.stevealbum.com/pdfs/ChecklistOfIslamicCoins3rdEdition2011Free.pdf',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			title: 'Checklist of Islamic Coins, 3rd edition',
+			date: '2011',
+			url: 'https://www.stevealbum.com/pdfs/ChecklistOfIslamicCoins3rdEdition2011Free.pdf'
+		}
+	},
+	'robinson-arakan': {
+		id: 'robinson-arakan',
+		name: 'Robinson: the coins of Arakan',
+		url: 'https://orientalnumismaticsociety.org/archive/ONS_077.pdf',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			title: 'Four new coins of the Mrohaung Dynasty of Arakan',
+			date: '1982',
+			url: 'https://orientalnumismaticsociety.org/archive/ONS_077.pdf'
+		}
+	},
+	'shoku-nihongi': {
+		id: 'shoku-nihongi',
+		name: 'Shoku Nihongi: the coin in rice and silver, 711–722',
+		url: 'https://zh.wikisource.org/wiki/續日本紀/卷第五',
+		license: 'Public domain',
+		ref: {
+			type: 'webpage',
+			title: '續日本紀, 卷第五',
+			date: '0797',
+			url: 'https://zh.wikisource.org/wiki/續日本紀/卷第五'
+		}
+	},
+	'kaempfer-siam': {
+		id: 'kaempfer-siam',
+		name: 'Kaempfer: cowries in Siam in 1690',
+		url: 'https://www.ayutthaya-history.com/Misc_Currency1.html',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			title: 'Ayutthayan Currency',
+			date: '2011',
+			url: 'https://www.ayutthaya-history.com/Misc_Currency1.html'
+		}
+	},
 	'nachtigal-wadai': {
 		id: 'nachtigal-wadai',
 		name: 'Nachtigal, Saharâ und Sûdân, vol. 3: money at Abéché in 1873',

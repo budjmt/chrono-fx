@@ -4920,6 +4920,30 @@ export const CONTEXT: Record<
 		context:
 			'The silver found in a museum’s coins of ancient Yemen, tested without damage. The weight is a typical one from another source, and coins varied a lot.'
 	},
+	'album-checklist': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'The usual weight of the Rasulids’ silver coins, from a coin dealer’s standard catalogue. How much of it was silver isn’t known.'
+	},
+	'robinson-arakan': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A specialist’s weights for Arakan’s silver coins, with his tests of two early ones. One was nearly pure and the other mostly copper.'
+	},
+	'shoku-nihongi': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'The rates that Japan’s court set for its new coin: in grain in 711, and in silver in 721 and 722. They are what the state wished, not market prices, and the measures’ sizes then are uncertain.'
+	},
+	'kaempfer-siam': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What a German doctor noted in Siam in 1690. He says that the shells’ value varied a lot.'
+	},
 	'nachtigal-wadai': {
 		group: 'fx',
 		tier: 'D',
