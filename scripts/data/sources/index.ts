@@ -2534,6 +2534,20 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://content.time.com/time/magazine/article/0,9171,855227,00.html'
 		}
 	},
+	'bis-ar-notes-1944': {
+		id: 'bis-ar-notes-1944',
+		name: 'BIS, Fourteenth Annual Report (1944): bank-notes in Switzerland',
+		url: 'https://www.bis.org/publications/annual-report-1944.pdf',
+		license: 'BIS terms: free reuse with source cited',
+		ref: {
+			type: 'report',
+			author: 'Bank for International Settlements',
+			date: '1944',
+			title: 'Fourteenth Annual Report',
+			detail: 'p. 44, graph',
+			url: 'https://www.bis.org/publications/annual-report-1944.pdf'
+		}
+	},
 	'southard-1946': {
 		id: 'southard-1946',
 		name: 'European currencies 1943–46 (Southard, 1946): Rome’s black market',

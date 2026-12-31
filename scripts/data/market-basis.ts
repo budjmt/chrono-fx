@@ -24,6 +24,7 @@ const MARKET_SOURCES = new Set([
 	'imes-2018-e-17',
 	'time-1945-franc',
 	'southard-1946',
+	'bis-ar-notes-1944',
 	'frus-yugoslavia-1947',
 	'oenb-ws13-2007',
 	'frus-china-1944',

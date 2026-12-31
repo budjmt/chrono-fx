@@ -210,7 +210,7 @@ refuse automated clients):
   (1893), p. 165: in November 1838 the Bahamas legislature enacted "that sterling should thenceforth be
   the local money of account". Before that the islands counted in Bahama currency (8s. currency = $1 =
   4s. 2d. sterling), so an open start had treated pre-1838 pounds as sterling.
-- **Reichsmark 1924 and 1941:** Federal Reserve, _Banking and Monetary Statistics_ (1943), table 173,
+- **Reichsmark 1924 and 1941** (1941 replaced 2026-12-31 by the price of notes, R-174): Federal Reserve, _Banking and Monetary Statistics_ (1943), table 173,
   p. 671 (`fed-bms-1914-1941`). 1924: 0.0230 cents per billion paper marks through Oct. 28 (23.0 cents per
   reichsmark at the legal 10¹²:1) and 23.8008 cents per reichsmark from Oct. 29, weighted by days:
   4.32 per dollar. 1941: 39.9676 cents, from quotations through June 14: 2.50 per dollar. Both B.
@@ -5520,7 +5520,22 @@ And these for other reasons:
 - **Still official before the jump:** `BGO` 1945 and `X-ROE` 1944. The central banks' data volumes (tables BG and RO) have no market rate. Leads: a series of the lev's black-market rate from 1947 (ResearchGate, 375768762, not read), and a US memorandum of January 1945 on Bucharest (CIA reading room, BISHOP, ROBERT_0068; the server gives a web page instead of the document).
 - **Nothing found:** `THB` 1942–45, `X-DER` 1945, and the piastre, Malaya, Burma and the Philippine peso 1942–44. For Hong Kong, Snow's _The Fall of Hong Kong_ (pp. 228–9, as quoted on gwulo.com) has 1 to 2 military yen to the Hong Kong dollar from June 1943, but the military yen has no dollar rate there.
 
-**To decide: wartime notes in Switzerland, 1941–44.** The BIS's _Thirteenth_ (p. 42) and _Fourteenth Annual Report_ (p. 44) chart what bank-notes fetched in Switzerland, as a percentage of the clearing or official rate, for the dollar, pound, Reichsmark, French and Belgian francs, guilder, lira, pengő and peseta. With the clearing rates (Swiss National Bank, _Monatsbericht_, December 1944, table 8: 10 Swiss francs to 100 French francs, 22.68 to 100 lire) and the dollar note's own price, the charts give about 140, 160, 197 and 210 French francs to the dollar for 1941–44 (the app has 50), and about 50, 158 and 354 lire for 1942–44 (the app has 19, 19 and 100). They are read off a chart, to about one point; 1944 is January to September. Paris's black market had 340 in November 1942 and 288 in August 1944, so they are of the right size. Not applied: the app holds the whole bloc at the occupation rates, which agree with each other, so it should be changed for all of them or for none.
+**A seventh pass (2026-12-31): wartime notes in Switzerland, 1941–44.** The user's decision: all six currencies, at tier D. The BIS's _Fourteenth Annual Report_ (p. 44; the _Thirteenth_, p. 42, has the earlier years for five) charts what bank-notes fetched in Switzerland as a percentage of the clearing or official rate.
+
+| Units per dollar | 1941 | 1942 | 1943 | 1944 | Was               |
+| ---------------- | ---- | ---- | ---- | ---- | ----------------- |
+| `X-DER`          | 8.62 | 9.77 | 22.1 | 34.6 | 2.50              |
+| `X-FRR`          | 141  | 161  | 198  | 213  | 50                |
+| `BEF`            | 70.9 | 81.7 | 90.5 | 111  | 31.25             |
+| `NLG`            | 5.22 | 5.77 | 7.87 | 13.3 | 1.88              |
+| `ITL`            | 40.2 | 49.6 | 156  | 346  | 19.7, 19, 19, 100 |
+| `X-HUP`          | 8.06 | 6.78 | 21.4 | 22.2 | 5.06, then 4.13   |
+
+- **How they are worked out** (derived): the year's mean price of the note, over the year's mean price of a dollar note in the same market. The percentages were read at mid-month on the page image, to about one point; the readings are in `gap-years-r174.ts`. They become Swiss francs by the Swiss National Bank's rates (_Monatsbericht_, December 1944, tables 7 and 8, pp. 12 and 14): per 100, 173.01 for the mark, 10 for the French franc, 13.84 for the Belgian (69.20 to 100 belgas), 229.58, 22.68 (22.45 to 4 June 1941) and 104.21 (85.25 to 18 October 1941); 4.29 to 4.31 to the dollar.
+- **How sure:** the mark and lira of 1943–44 stood at 3 to 8 points, so a point is a large part of them. 1944 is January to September. The market was in notes that, as a rule, couldn't be sent home, so it rated them low; and dollar notes were themselves at 52 to 78% of the official rate in 1942. Paris's black market had 340 francs in November 1942 and 288 in August 1944, higher than here but of the same size.
+- **1941 too:** New York quoted the mark and the lira officially until 14 June, but at a rate few could use, and the six should be on one basis.
+- **Money fixed to the mark, the French franc or the lira doesn't follow** (`R174_LINKS`): the koruna, złoty, lev, kroner and others keep their official dollar rates, since these prices are for other notes. Each is still converted to and from the mark, franc or lira at its fixed rate, by a point kept for that pair (`ownHub`). So a koruna by way of marks is worth less in dollars than directly: both were true.
+- **Not used:** the peseta and the pound, on the same graph. Both have rates people traded at.
 
 ## New England's paper pounds (2026-12-28, R-136)
 

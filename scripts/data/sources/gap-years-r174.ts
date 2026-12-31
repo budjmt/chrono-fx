@@ -1881,6 +1881,158 @@ export const R174_CROSS: CrossRate[] = [
 	}))
 ];
 
+// ── Wartime notes in Switzerland, 1941–44 ─────────────────────────────────────
+const SWISS_NOTES = read(
+	'Bank for International Settlements, Fourteenth Annual Report (1944), p. 44, graph, and p. 43',
+	'https://www.bis.org/publications/annual-report-1944.pdf',
+	'bank-notes were quoted at rates reflecting supply and demand in fairly active markets'
+);
+const SWISS_CLEARING = read(
+	'Schweizerische Nationalbank, Monatsbericht, December 1944, tables 7 and 8, pp. 12 and 14',
+	'https://www.snb.ch/public/asset/fr/www-snb-ch/publications/statistical-publications/monthly-statistical-bulletin/1944/monatsbericht_1944_12/publications0_fr/monatsbericht_1944_12.n.pdf',
+	'Die im schweizerischen Auslandclearing angewandten Kurse'
+);
+/**
+ * Notes in Switzerland as a percentage of the clearing or official rate, by month from January 1941 to
+ * September 1944, read off the graph at mid-month, to about one point.
+ */
+const NOTES = {
+	USD: [
+		[98.5, 98.1, 98.5, 97.7, 99.2, 100.9, 98.7, 93, 90.3, 90.5, 86.7, 74.6],
+		[67.6, 67.6, 64.9, 57.3, 52.2, 57.5, 60.7, 61.9, 61.5, 62, 68.5, 78.2],
+		[92.6, 89.2, 87.3, 87.7, 84.6, 79.7, 80.5, 80.1, 78, 78, 74.4, 71],
+		[69.3, 66.6, 62.6, 60.9, 66.6, 69.3, 69.8, 74, 75.9]
+	],
+	'X-FRR': [
+		[33, 29.8, 30.6, 33.5, 34, 31.9, 29.5, 26.5, 26.2, 25, 23.5, 20.9],
+		[19, 19.2, 19.4, 18.2, 16.9, 17.5, 19, 17.6, 17.8, 14.8, 11.8, 12],
+		[13.1, 15.4, 16.7, 19.7, 19.7, 19.7, 22.4, 20.6, 18.4, 16.5, 17, 14.5],
+		[15.6, 14.6, 12.5, 12.7, 12.5, 12.5, 13.3, 15.6, 14.6]
+	],
+	'X-DER': [
+		[35, 28.5, 30.6, 32.3, 32.3, 27.3, 29, 28.8, 23.3, 19.5, 19.4, 19.4],
+		[19, 19.2, 19.4, 22, 18.4, 15.7, 17.8, 14.8, 13.3, 11.4, 11.4, 11],
+		[11, 9.5, 12.1, 14, 11, 8.5, 6.6, 6.3, 7.4, 8.2, 8.3, 7.4],
+		[6.5, 4.6, 4.4, 4.4, 5.1, 4.9, 4.7, 4.2, 5.3]
+	],
+	BEF: [
+		[43, 37, 32.4, 34.5, 43.3, 51.6, 48.4, 38.8, 37.2, 45.2, 43.1, 39.7],
+		[32.4, 28.3, 27.1, 28.1, 27.5, 25.6, 24.9, 22, 17.8, 17.5, 16.7, 21.1],
+		[23, 25.2, 27.3, 31.9, 31.5, 28.5, 26.6, 29.2, 30.9, 31.7, 27.9, 23.5],
+		[20.1, 22.4, 21.1, 14.6, 15, 16.5, 16.5, 20.3, 25.4]
+	],
+	NLG: [
+		[41, 42.7, 42.3, 36.3, 35.5, 34.5, 33.4, 31.5, 29.2, 27.7, 26.2, 24.6],
+		[20.9, 19, 18.6, 19, 19.5, 19.7, 20.3, 23.9, 22.4, 21, 20, 22.2],
+		[25.5, 24.8, 27.7, 28.1, 26.5, 21, 16.1, 15, 15, 13, 11.2, 10],
+		[8, 7.3, 6.6, 6.6, 7.2, 7.6, 10.6, 14.4, 18]
+	],
+	ITL: [
+		[58.2, 54.8, 54.8, 55.7, 55.8, 48.5, 42.5, 36.6, 34.3, 30.5, 32.8, 30.7],
+		[27.7, 26.5, 26, 25.8, 23.7, 22.4, 24.6, 26.9, 26.7, 24.1, 19, 17.3],
+		[14.6, 12.1, 10.4, 10.4, 11, 10.4, 10.6, 9.7, 9.1, 8.3, 7.2, 5.9],
+		[4.9, 3.8, 3.3, 2.9, 2.9, 2.8, 4, 4.6, 4.4]
+	],
+	'X-HUP': [
+		[73.5, 70.2, 71.3, 67.3, 58.5, 52, 54.7, 60.5, 52.8, 43.5, 36.6, 39],
+		[39.2, 38.3, 37.2, 36, 34.9, 36.3, 46.2, 48.2, 40.4, 37.9, 36.2, 31.6],
+		[24.5, 22.1, 17.8, 16.5, 16.5, 15.9, 14.6, 12.5, 12.5, 12.9, 12.2, 11.8],
+		[11.7, 10.7, 8.4, 7.6, 9.1, 18, 18.4, 16.9, 13.3]
+	]
+};
+/** Swiss francs to the dollar, yearly averages (table 7; 1944's months are all 4.29). */
+const SWISS_DOLLAR = [4.307, 4.3, 4.297, 4.29];
+/**
+ * Swiss francs to one unit in the clearing (table 8), with an earlier rate until a month of 1941: the lira's
+ * changed on 4 June and the pengő's on 18 October. The table has 69.20 to 100 belgas, of five francs.
+ */
+const CLEARING: Record<
+	Exclude<keyof typeof NOTES, 'USD'>,
+	{ rate: number; before?: [months: number, rate: number]; was: (year: number) => string }
+> = {
+	'X-FRR': {
+		rate: 0.1,
+		was: () => 'The occupiers’ rate was 20 francs to the Reichsmark, or 50 to the dollar.'
+	},
+	'X-DER': {
+		rate: 1.7301,
+		was: (y) =>
+			y === 1941
+				? 'New York still quoted the official rate, 2.50, until 14 June.'
+				: 'The official rate had been 2.50; nobody traded the two at it after 1941.'
+	},
+	BEF: {
+		rate: 0.1384,
+		was: () => 'The occupiers’ rate was 12.50 francs to the Reichsmark, or 31.25 to the dollar.'
+	},
+	NLG: {
+		rate: 2.2958,
+		was: () =>
+			'The occupiers’ rate was 1.327 Reichsmarks to the guilder, or 1.88 guilders to the dollar.'
+	},
+	ITL: {
+		rate: 0.2268,
+		before: [5, 0.2245],
+		was: (y) =>
+			y === 1944
+				? 'Where the Allies governed, their rate was 100.'
+				: 'The official rate was about 19 to 20.'
+	},
+	'X-HUP': {
+		rate: 1.0421,
+		before: [9, 0.8525],
+		was: (y) =>
+			y === 1941
+				? 'The official rate was about 5.1.'
+				: 'The clearing rate was 1.65 pengő to the Reichsmark, or 4.13 to the dollar.'
+	}
+};
+/** Applied after the pegs: money fixed to one of these keeps its own dollar rate (R174_LINKS). */
+export const R174_NOTES: CrossRate[] = Object.entries(CLEARING).flatMap(([id, c]) =>
+	NOTES[id as keyof typeof CLEARING].map((months, i): CrossRate => {
+		const year = 1941 + i;
+		const francs = mean(
+			months.map(
+				(v, m) => (v / 100) * (i === 0 && c.before && m < c.before[0] ? c.before[1] : c.rate)
+			)
+		);
+		return {
+			id,
+			to: 'USD',
+			year,
+			ratio: Number(((SWISS_DOLLAR[i]! * mean(NOTES.USD[i]!)) / 100 / francs).toPrecision(3)),
+			tier: 'D',
+			source: 'bis-ar-notes-1944',
+			note: `What its notes fetched in Switzerland, against dollar notes there, ${year === 1944 ? 'on average from January to September' : 'on the year’s average'} (derived from a graph, so approximate). Notes couldn’t as a rule be sent home, so they were cheap. ${c.was(year)} ${cited(SWISS_NOTES, SWISS_CLEARING)}`
+		};
+	})
+);
+/**
+ * Money fixed to one of the six in 1941–44, by whose rate the two are still converted: the note prices
+ * are not its own, and it keeps its official dollar rate.
+ */
+export const R174_LINKS: Record<CurrencyId, CurrencyId> = {
+	'X-PLG': 'X-DER',
+	'X-CZB': 'X-DER',
+	'X-SKS': 'X-DER',
+	'X-HRN': 'X-DER',
+	'X-RSO': 'X-DER',
+	'X-UAO': 'X-DER',
+	BGO: 'X-DER',
+	DKK: 'X-DER',
+	NOK: 'X-DER',
+	LUF: 'X-DER',
+	'X-LUR': 'X-DER',
+	'X-MQF': 'X-FRR',
+	'X-GPF': 'X-FRR',
+	'X-REF': 'X-FRR',
+	'X-TNF': 'X-FRR',
+	'X-PMF': 'X-FRR',
+	'X-ICP': 'X-FRR',
+	DJF: 'X-FRR',
+	'X-SOL': 'ITL'
+};
+
 export const R174_CITES: { label: string; cite: Citation }[] = [
 	...[SIAM_MINT, SIAM_1906, SIAM_1908].map((cite) => ({ label: 'THB 1903–07', cite })),
 	...[
@@ -1936,5 +2088,6 @@ export const R174_CITES: { label: string; cite: Citation }[] = [
 	{ label: 'ITL 1945', cite: SOUTHARD },
 	...[GATT_RUPIAH, HANSARD_RUPIAH].map((cite) => ({ label: 'X-IDP 1950–52', cite })),
 	...[DINAR_1947, DINAR_MARKET, DINAR_SETTLEMENT].map((cite) => ({ label: 'X-YUF 1947–54', cite })),
-	{ label: 'THB 1946–47', cite: BAHT_1947 }
+	{ label: 'THB 1946–47', cite: BAHT_1947 },
+	...[SWISS_NOTES, SWISS_CLEARING].map((cite) => ({ label: 'Notes in Switzerland 1941–44', cite }))
 ];

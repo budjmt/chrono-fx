@@ -4357,6 +4357,12 @@ export const CONTEXT: Record<
 		context:
 			'The range on the Paris black market when US soldiers were paid at 50 francs to the dollar, about August 1945.'
 	},
+	'bis-ar-notes-1944': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What bank-notes of Germany, France, Belgium, the Netherlands, Italy and Hungary fetched in Switzerland in 1941–44, against dollar notes there. Read off a graph, to about one point in a hundred, and turned into money by the Swiss National Bank’s clearing rates.'
+	},
 	'southard-1946': {
 		group: 'fx',
 		tier: 'D',

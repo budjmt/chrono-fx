@@ -120,7 +120,9 @@
 		history ? codes.flatMap((id) => sourceRuns(history, history.fx[id])) : []
 	);
 	/** Points quoted in other money (silver, the pound) besides, or instead of, yearly rates. */
-	const anchored = $derived(!!history && codes.some((id) => history.fx[id]?.anchors?.length));
+	const anchored = $derived(
+		!!history && codes.some((id) => history.fx[id]?.anchors?.some((a) => !a.ownHub))
+	);
 	const cpiRuns = $derived(history && c.economy ? sourceRuns(history, history.cpi[c.economy]) : []);
 	const economy = $derived(c.economy && history?.economies[c.economy]?.name);
 	/** The runs of years under the work they come from, each work once, by its first year. */

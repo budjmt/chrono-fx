@@ -243,7 +243,13 @@ import { URUGUAY_FX } from './sources/uruguay-fx.js';
 import { GAP_YEARS_CROSS, GAP_YEARS_FX } from './sources/gap-years-fx.js';
 import { R014_CROSS } from './sources/gap-years-r014.js';
 import { R024_CROSS, R024_FX } from './sources/gap-years-r024.js';
-import { R174_CROSS, R174_REPLACE, R174_YEN } from './sources/gap-years-r174.js';
+import {
+	R174_CROSS,
+	R174_LINKS,
+	R174_NOTES,
+	R174_REPLACE,
+	R174_YEN
+} from './sources/gap-years-r174.js';
 import { HAITI_FX } from './sources/haiti-fx.js';
 import { MD_SN, TRANSNISTRIA_FX, TRANSNISTRIA_PRICES } from './sources/transnistria.js';
 import { SO_SL, SOMALILAND_FX, SOMALILAND_PRICES } from './sources/somaliland.js';
@@ -337,6 +343,7 @@ const SHORT: Record<string, string> = {
 	'imes-2018-e-17': 'a Bank of Japan study (2018)',
 	'time-1945-franc': 'Time (1945)',
 	'southard-1946': 'Southard (1946)',
+	'bis-ar-notes-1944': 'the Bank for International Settlements (1944)',
 	'gatt-w7-16': 'the General Agreement on Tariffs and Trade (1952)',
 	'frus-yugoslavia-1947': 'US diplomatic papers',
 	'oenb-ws13-2007': 'Stojanović (2008)',
@@ -2691,6 +2698,34 @@ async function main() {
 		pts.set(p.year, { value: p.ratio, source: p.source, tier: p.tier!, note: p.note });
 	}
 
+	// Also after them: notes in Switzerland, 1941–44. Money fixed to one of these keeps its dollar rate, and
+	// its fixed rate is kept for converting between the two (SeriesAnchor.ownHub).
+	const links = new Map<CurrencyId, (SeriesAnchor & { hub: CurrencyId })[]>();
+	for (const [id, base] of Object.entries(R174_LINKS))
+		for (let year = 1941; year <= 1944; year++) {
+			const p = fxPoints.get(id)?.get(year);
+			const b = fxPoints.get(base)!.get(year)!;
+			if (!p) continue;
+			links.set(id, [
+				...(links.get(id) ?? []),
+				{
+					year,
+					span: 0,
+					value: sig(p.value / b.value),
+					tier: p.tier,
+					source: srcIdx(p.source),
+					...(p.note ? { note: noteIdx(p.note) } : {}),
+					hub: base,
+					ownHub: true
+				}
+			]);
+		}
+	for (const p of R174_NOTES) {
+		const pts = fxPoints.get(p.id)!;
+		if (!pts.has(p.year)) throw new Error(`${p.id} ${p.year}: no rate to replace`);
+		pts.set(p.year, { value: p.ratio, source: p.source, tier: p.tier, note: p.note });
+	}
+
 	// CPI per economy.
 	const economies = new Set(
 		catalog.currencies.map((c) => c.economy).filter((e): e is EconomyId => !!e)
@@ -3636,6 +3671,12 @@ async function main() {
 			hub: a.hub
 		};
 	}
+
+	for (const [id, own] of links)
+		fx[id] = {
+			...fx[id]!,
+			anchors: [...(fx[id]!.anchors ?? []), ...own].sort((x, y) => x.year - y.year)
+		};
 
 	// Lineage sources are cited too.
 	for (const l of LINEAGE) srcIdx(l.source);

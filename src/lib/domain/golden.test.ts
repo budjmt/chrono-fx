@@ -7,6 +7,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { convert } from './convert.js';
+import { seriesRange } from './history.js';
 import { Lineage } from './lineage.js';
 import type { Catalog, ConversionMethod, History, RateSnapshot } from './types.js';
 
@@ -1675,12 +1676,10 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(tierAt(history.fx.GBP!, 1960)).toBe('A');
 	});
 
-	it('takes the Reichsmark’s 1924 and 1941 rates from the Federal Reserve’s 1943 table', () => {
+	it('takes the Reichsmark’s 1924 rate from the Federal Reserve’s 1943 table', () => {
 		const rm = history.fx['X-DER']!;
 		// Table 173, p. 671: 23.0 cents per trillion paper marks to Oct. 28, 23.8008 after.
 		expect(at(rm, 1924)).toBeCloseTo(4.3215, 3);
-		expect(at(rm, 1941)).toBeCloseTo(100 / 39.9676, 4);
-		expect(tierAt(rm, 1941)).toBe('B');
 		// Clio Infra's 1925–40 survive its two bad years being excluded.
 		expect(at(rm, 1930)).toBeCloseTo(4.19, 2);
 	});
@@ -1795,8 +1794,8 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(perDollar('SVC', 1935), 2.5, 0.003);
 		// 22.15 króna to a pound of US$4.89.
 		near(perDollar('ISJ', 1938), 22.15 / 4.889, 0.003);
-		// Occupation rates: the gulden at 1.327 Reichsmarks, the franc at 0.05.
-		near(amount(run(1, 'NLG', 1942, 'X-FRR', 1942)), 1.327 * 20, 1e-5);
+		// An occupation rate: the Norwegian krone at 0.57 Reichsmarks.
+		near(amount(run(1, 'NOK', 1942, 'X-DER', 1942)), 0.57, 1e-5);
 		expect(tierAt(history.fx.NLG!, 1942)).toBe('D');
 		// The paper peso was 0.44 of the gold one the database has.
 		near(perDollar('ARM', 1928), 2.35, 0.005);
@@ -3081,6 +3080,37 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(amount(run(1, 'X-DZR', 1946, 'X-FRR', 1946, 'cti')), 1, 1e-4);
 		// Syria and Lebanon's pound had its own market.
 		near(perDollar('X-LSP', 1947), 119.107 / 54.35, 1e-4);
+	});
+
+	it('has the price of notes in Switzerland for six currencies, 1941–44 (R-174)', () => {
+		// Read off the BIS's graph: a point either way moves the smallest of them by a quarter or so.
+		for (const [id, values] of [
+			['X-FRR', [141, 161, 198, 213]],
+			['X-DER', [8.62, 9.77, 22.1, 34.6]],
+			['BEF', [70.9, 81.7, 90.5, 111]],
+			['NLG', [5.22, 5.77, 7.87, 13.3]],
+			['ITL', [40.2, 49.6, 156, 346]],
+			['X-HUP', [8.06, 6.78, 21.4, 22.2]]
+		] as const)
+			values.forEach((v, i) => {
+				near(at(history.fx[id]!, 1941 + i)!, v, 1e-6);
+				expect(tierAt(history.fx[id]!, 1941 + i), `${id} ${1941 + i}`).toBe('D');
+			});
+		// Money fixed to one of them keeps its dollar rate, and its fixed rate between the two.
+		for (const [id, base, year, perBase, perDollar] of [
+			['X-CZB', 'X-DER', 1943, 10, 25],
+			['X-PLG', 'X-DER', 1944, 2, 5],
+			['BGO', 'X-DER', 1944, 32.75, 81.875],
+			['DKK', 'X-DER', 1942, 1 / 0.522, 2.5 / 0.522],
+			['X-TNF', 'X-FRR', 1942, 1, 50],
+			['X-ICP', 'X-FRR', 1941, 0.1, 5]
+		] as const) {
+			near(amount(run(1, base, year, id, year, 'cti')), perBase, 1e-4);
+			near(amount(run(1, id, year, base, year, 'cti')), 1 / perBase, 1e-4);
+			near(at(history.fx[id]!, year)!, perDollar, 1e-4);
+		}
+		// Such a link is no year of the series.
+		expect(seriesRange(history.fx['X-CZB'])![0]).toBe(1939);
 	});
 
 	it('estimates the yen of 1943–45 by black-market food prices, for the yen alone (R-174)', () => {
@@ -7805,7 +7835,6 @@ describe('golden: gaps of the 1940s, and Yugoslavia’s prices 1952–55 (R-014,
 	});
 	it('fills single years for Hungary, Ceylon, Uruguay and the British dollars', () => {
 		for (const [id, y, v, tier] of [
-			['X-HUP', 1943, 4.125, 'D'],
 			['LKR', 1948, 3.30907, 'B'],
 			['BZD', 1949, 1, 'B'],
 			['X-XWA', 1949, 1.30179, 'B']
@@ -7833,7 +7862,6 @@ describe('golden: gaps of the 1940s, and Yugoslavia’s prices 1952–55 (R-014,
 			['X-LVU', 1922, 253.441, 'B'],
 			['X-LVT', 1923, 5.145, 'B'],
 			['X-LTS', 1924, 10.0783, 'B'],
-			['ITL', 1944, 100, 'D'],
 			['XAF', 1945, 70.0629, 'C'],
 			['X-GTP', 1925, 60, 'B'],
 			['X-HUK', 1926, 71510, 'C'],

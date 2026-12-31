@@ -192,8 +192,10 @@ export function seriesRange(s: AnnualSeries | undefined): [Year, Year] | undefin
 	while (last >= 0 && s.values[last] == null) last--;
 	let first = 0;
 	while (first <= last && s.values[first] == null) first++;
-	const a = s.anchors?.[0];
-	const z = s.anchors?.at(-1);
+	// A point kept for one other currency isn't a value of the series (SeriesAnchor.ownHub).
+	const own = s.anchors?.filter((p) => !p.ownHub);
+	const a = own?.[0];
+	const z = own?.at(-1);
 	const from = a ? a.year - a.span : last >= 0 ? s.start + first : undefined;
 	const to = last >= 0 ? s.start + last : z ? z.year + z.span : undefined;
 	return from === undefined || to === undefined ? undefined : [from, to];
