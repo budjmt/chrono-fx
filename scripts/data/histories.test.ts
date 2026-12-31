@@ -15,9 +15,10 @@ import {
 
 describe('histories', () => {
 	// docs/research/sourcing-guide.md: a passage may say so only if it gives its reason.
+	// Strings of shells that "make a man well known" (X-USY) claim nothing: they bring fame.
 	it('quotes nothing that is called obvious without its reason', () => {
 		const taken =
-			/(?<![\p{L}])(obviously|obvious|evidently|clearly|undoubtedly|doubtless|no doubt|without doubt|of course|naturally|needless to say|unquestionably|surely|manifestly|well[- ]known|évidemment|sans (?:aucun )?doute|bien (?:entendu|sûr)|naturellement|offenbar|offensichtlich|selbstverständlich|zweifellos|bekanntlich|obviamente|evidentemente|sin duda|desde luego|naturalmente|ovviamente|senza dubbio|sem dúvida|uiteraard|natuurlijk|ongetwijfeld|очевидно|несомненно|конечно|разумеется|oczywiście|niewątpliwie|desigur|òbviament|sens dubte)(?![\p{L}])/iu;
+			/(?<![\p{L}])(obviously|obvious|evidently|clearly|undoubtedly|doubtless|no doubt|without doubt|of course|naturally|needless to say|unquestionably|surely|manifestly|(?<!make a man )well[- ]known|évidemment|sans (?:aucun )?doute|bien (?:entendu|sûr)|naturellement|offenbar|offensichtlich|selbstverständlich|zweifellos|bekanntlich|obviamente|evidentemente|sin duda|desde luego|naturalmente|ovviamente|senza dubbio|sem dúvida|uiteraard|natuurlijk|ongetwijfeld|очевидно|несомненно|конечно|разумеется|oczywiście|niewątpliwie|desigur|òbviament|sens dubte)(?![\p{L}])/iu;
 		// The passage's own next words give the reason.
 		const explained = new Set(['X-CNB', 'X-SDM', 'X-XOX']);
 		const found = HISTORIES.filter((h) => !explained.has(h.id)).flatMap((h) =>

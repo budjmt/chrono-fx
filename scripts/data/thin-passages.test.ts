@@ -18,7 +18,7 @@ const thin = (text: string) => {
 	);
 };
 /** How many were left on 2026-12-31. */
-const LONE = 59;
+const LONE = 43;
 
 const excerpts = (paragraphs: string[]) =>
 	paragraphs.flatMap((p) => p.split('[…]').map((e) => e.trim())).filter(Boolean);

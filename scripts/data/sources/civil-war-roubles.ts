@@ -63,13 +63,13 @@ export const UKRAINE_1919: AncientSeries = {
 };
 
 // ── North Russia ──────────────────────────────────────────────────────────────
-const frus = (volume: string, slug: string, doc: number, page: number, quote: string) =>
+const frus = (volume: string, slug: string, doc: number, page: number, quote: string | string[]) =>
 	read(
 		`Papers Relating to the Foreign Relations of the United States, ${volume}, document ${doc}, p. ${page}`,
 		`https://history.state.gov/historicaldocuments/${slug}/d${doc}`,
 		quote
 	);
-const frus1918 = (d: number, page: number, quote: string) =>
+const frus1918 = (d: number, page: number, quote: string | string[]) =>
 	frus('1918, Russia, vol. III', 'frus1918Russiav03', d, page, quote);
 const frus1920 = (d: number, page: number, quote: string) =>
 	frus('1920, vol. III', 'frus1920v03', d, page, quote);
@@ -78,6 +78,11 @@ export const NORTH_FORTY = frus1918(
 	90,
 	'issues national credit notes of northern Russia secured by foreign exchange at the rate of forty rubles for one pound sterling'
 );
+export const NORTH_NOTES = frus1918(111, 89, [
+	'Kopek denominations of new note will bear on front, “Northern Russia, having equal currency with small change silver money.” On back, “Forgery of this note is punishable by law.”',
+	'The state issue office changes credit notes for pounds sterling without restriction of amount at forty rubles to one pound sterling.',
+	'Notes resemble Imperial issue. Phrase, “Throughout the Empire,” in second paragraph above, is being stamped out locally together with initial surmounted by imperial crown which occurs in design, through inadvertence it is said.'
+]);
 export const NORTH_OLD = frus1918(
 	122,
 	98,

@@ -2289,8 +2289,12 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		]),
 		read(
 			'V. V. Mirashi, Corpus Inscriptionum Indicarum IV (1955), no. 31: the Anjaneri plates of 710–711',
-			'https://whatisindia.com/inscriptions/kalachuri-chedi/kalachuri-chedi-part1/incriptionsofthedynastyoftheharischandra2.html',
-			'The amount of taxes levied in each case is stated in Krishnarājarūpakas which were plainly the silver coins of the Kalachuri Emperor Krishnarāja.'
+			'https://whatisindia.com/inscriptions/kalachuri-chedi/kalachuri-chedi-part1/incriptionsofthedynastyoftheharischandra3.html',
+			[
+				'certain endowments of Tejavarmaraja',
+				'He also deposited a hundred rupakas with the guild of merchants in the town of Jayapura, the interest of which was to be spent in providing guggula (bdellium) for (the worship of) the god Bhogesvara every year.',
+				'these coins of the Kalachuri king remained in circulation for more than a hundred and fifty years after Kŗishņarāja'
+			]
 		)
 	],
 	[
@@ -2479,9 +2483,12 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			'commonly a Byza of a Ganza is worth (after our account) halfe a Ducket, litle more or lesse'
 		]),
 		read(
-			'Alexander Hamilton, 1727, quoted by R. C. Temple in The Indian Antiquary 60',
+			'R. C. Temple in The Indian Antiquary 60, quoting La Loubère (1688), Valentijn and Alexander Hamilton',
 			'https://jainqq.org/pagetext/Indian_Antiquary_Vol_60/032552/90',
-			'plenty of ganse lead, which passeth all over the Pegu Dominions for Money.'
+			[
+				"they make statues and a small money which is not stampt with the king's coin, but which everyone has a right to make",
+				'In 1726 Valentijn called it “Peguan gans, a brass mixed with lead,” and in 1727 Alexander Hamilton talks of “plenty of ganse lead, which passeth all over the Pegu Dominions for Money.”'
+			]
 		)
 	],
 	[

@@ -703,6 +703,17 @@ export const BEAD_MONEY = read(
 	'https://archive.org/details/handbookofindian00kroe_0',
 	'The Pomo were the principal purveyors of money to central California.'
 );
+export const BEAD_MAKING = read(
+	'Kroeber, A. L. (1925). Handbook of the Indians of California. Washington: Bureau of American Ethnology, Bulletin 78, pp. 248–249',
+	'https://archive.org/details/handbookofindian00kroe_0',
+	[
+		'The Pomo were the principal purveyors of money to central California. The chief source of supply was Bodega Bay, in Coast Miwok territory, where a large clam abounded',
+		'The shells were broken up, ground approximately round on sandstone, bored, strung, and then finished by being rolled on a slab.',
+		'Old strings were prized highly. The handling of a lifetime imparted a gloss unattainable in any other way, and was appreciated as fully by the natives as by any ethnographic collector.',
+		'There was, however, another form of money that was prized highly by the Pomo and the stocks as far away as the Sierra Nevada. These are cylindrical beads, from 1 to 3 inches in length, of a variety of magnesite',
+		'These cylinders, which the Indians often call their “gold,” as compared to the more numerous “silver” disks of clamshell, were too valuable to be sold by the string'
+	]
+);
 export const CLAM_BEADS: Point[] = [
 	{
 		years: [1871, 1872],

@@ -5812,6 +5812,11 @@ The user's rule for quotations and Wikipedia extracts alike; it is in the [sourc
 - **Quotations:** 105 sources gave their page one short sentence; 59 still do. The others run on into the sentences beside it. The
   test lists the rest, which need their source read again: the Mesoamerican axes, New France, the Buenos Aires peso and
   others.
+- **Second batch, the same day (43 left):** read again and extended: the Californian beads and dentalia (Kroeber,
+  Fauvelle), the North Russian rouble, the Central American real, the Nepalese mohar, the Buenos Aires peso, Uganda's
+  cowries, the Peruvian inca, Abyssinian salt, the Canadian livre, Maryland's tobacco, the Portuguese libra and Pegu's
+  ganza. The Kalachuri quotation said the coins "were plainly" the king's; the endowment of a hundred rupakas replaces
+  it. Danish Mønt's page (Galster) now answers 404, so X-DKM's quotation could not be read again.
 - **Articles:** 44 pages had an article that opens with one sentence. Another 18 now show the section on their own
   period (`SECTION_FOR`). Passages that such a section contains are shown there, not twice.
 - **Sections cut short:** a last line that led to a list or a heading ("at the following rates:", "Older Coins") is dropped.

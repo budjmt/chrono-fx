@@ -6,7 +6,7 @@
  * where a footnote mark or some words are left out.
  */
 import { cigManchuria, slatin } from './collector-currencies.js';
-import { bechhofer, NORTH_FORTY, NORTH_OLD, NORTH_KOPECKS } from './civil-war-roubles.js';
+import { bechhofer, NORTH_NOTES, NORTH_OLD } from './civil-war-roubles.js';
 import { SYMES_END, SYMES_ISSUE, SYMES_PAR } from './biafra.js';
 import { pogrebetsky } from './far-east-roubles.js';
 import { BROCK, HARIGAMI } from './crop-units.js';
@@ -18,14 +18,14 @@ import {
 	AXES_IXTLILXOCHITL,
 	AXES_MOTOLINIA,
 	AXES_TETIQUIPA,
-	BEAD_MONEY,
+	BEAD_MAKING,
 	CARATO_END,
 	CARATO_MARKET,
 	CARATO_UNIT,
 	CARATO_WORTH,
 	SAGUIER
 } from './american-goods.js';
-import { DENTALIUM_MONEY, CHUMASH_MONEY } from './american-goods-more.js';
+import { CHUMASH_TRADE, DENTALIUM_MONEY, DENTALIUM_STRINGS } from './american-goods-more.js';
 import { HANSEN_WANG, TAN_HORSES } from './rice-silk.js';
 import { GOODS_HISTORIES } from './goods-histories.js';
 import { OLDER_HISTORIES, OLDER_LANGUAGES } from './older-money.js';
@@ -771,8 +771,7 @@ export const HISTORIES: History[] = [
 		// R-096: the money of the governments of 1918–1920 without an article of their own.
 		id: 'X-RUN',
 		excerpts: [
-			en(NORTH_FORTY),
-			en(NORTH_KOPECKS),
+			en(NORTH_NOTES),
 			en(NORTH_OLD),
 			en(
 				doc('hansard-1919-11-19', [
@@ -2605,7 +2604,10 @@ export const HISTORIES: History[] = [
 				read(
 					'Pallaver, K. (2016). Monetary practices and currency transitions in early colonial Uganda. African Economic History Network blog, 18 July 2016',
 					'https://aehnetwork.substack.com/p/monetary-practices-and-currency-transitions-in-early-colonial-uganda',
-					'the Baganda courts continued to levy fines and taxes in both shells and colonial currency'
+					[
+						'Even after the British introduced a ban on cowrie shells in 1901, the Baganda courts continued to levy fines and taxes in both shells and colonial currency through at least the first decade of the twentieth century. Peasants generally paid fines in shells, whereas chiefs paid in rupees.',
+						'when Chief Kamugoro of Buddu in the Buganda Kingdom died in 1902, he left 30 cows, 300,000 shells, five loads of cloth, and 10 goats.'
+					]
 				)
 			),
 			// The district commissioner of Bunyoro, 21 July 1910 (Uganda National Archives, A 46/331), by her footnote 187
@@ -2643,15 +2645,15 @@ export const HISTORIES: History[] = [
 	},
 	{
 		id: 'X-USB',
-		excerpts: [en(BEAD_MONEY)]
+		excerpts: [en(BEAD_MAKING)]
 	},
 	{
 		id: 'X-USY',
-		excerpts: [en(DENTALIUM_MONEY)]
+		excerpts: [en(DENTALIUM_STRINGS), en(DENTALIUM_MONEY)]
 	},
 	{
 		id: 'X-USM',
-		excerpts: [en(CHUMASH_MONEY)]
+		excerpts: [en(CHUMASH_TRADE)]
 	},
 	{
 		id: 'X-USF',
@@ -3309,9 +3311,15 @@ export const HISTORIES: History[] = [
 		excerpts: [
 			en(
 				read(
-					'Walsh, E. H. C. (1908). The Coinage of Nepal. Journal of the Royal Asiatic Society, July 1908, p. 683',
+					'Walsh, E. H. C. (1908). The Coinage of Nepal. Journal of the Royal Asiatic Society, July 1908, pp. 683–684',
 					'https://archive.org/details/coinageofnepal00wals',
-					'The value of the mohar was eight annas, and two of them were equivalent to the Mogul rupee.'
+					[
+						'The value of the mohar was eight annas, and two of them were equivalent to the Mogul rupee.',
+						'The mohar was first coined by Mahendra Malla, King of Kathmandu, who reigned in 1566 A.D.',
+						'“He went to Dihli with a present of a swan and hawks for the Emperor, who, being much pleased therewith, granted him permission to strike coin in his own name, in weight six mashas. He struck this coin, and called it Mohar, and made it current in every part of his country.”',
+						'Professor Lévi thinks that this story of Mahendra Malla’s visit to the Emperor of Delhi is open to suspicion',
+						'what made it possible for Mahendra Malla to strike a silver coinage was the fact that he made a treaty with Tibet, by which he supplied the coinage of that country, and obtained from Tibet the silver for the purpose.'
+					]
 				)
 			),
 			en(
@@ -6302,10 +6310,11 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
-				eckfeldt1852(
-					2,
-					'It is not easy to keep pace with the fluctuations in the coinage of this country, any more than with its political history.'
-				)
+				eckfeldt1852(2, [
+					'It is not easy to keep pace with the fluctuations in the coinage of this country, any more than with its political history.',
+					'The country now seems to be divided (we judge by the coins) into two distinct republics, — Central America and Costa Rica.',
+					'The coins of Costa Rica, the seceding state, are in several respects quite remarkable; and in this particularly, that the gold pieces are among the handsomest that are current in the world, while the silver are beyond comparison the rudest; at least, the samples that we have seen.'
+				])
 			)
 		]
 	},
@@ -6344,10 +6353,10 @@ export const HISTORIES: History[] = [
 		id: 'X-PEI',
 		excerpts: [
 			es(
-				armas2001(
-					81,
-					'le dio el carácter de curso forzoso y estableció su paridad con el oro y la plata'
-				)
+				armas2001(81, [
+					'el inca billete -como se le llamó a esta obligación- creaba muchas dudas en un mercado en el que circulaban billetes de soles, monedas de plata en soles y pesetas del inca de oro',
+					'le dio el carácter de curso forzoso y estableció su paridad con el oro y la plata. Se decidió finiquitar la vida del billete de sol, que ya no podía usarse por razones prácticas. El 13 se estableció su cambio a 8 billetes soles por inca billete'
+				])
 			),
 			en(
 				wiki('Peruvian inca', [
@@ -6522,7 +6531,7 @@ export const HISTORIES: History[] = [
 			en(
 				mccullough1983(
 					86,
-					'Dollars and cents and livres and sols also continued to be used in some accounts into the 1840s'
+					'Dollars and cents and livres and sols also continued to be used in some accounts into the 1840s; in fact dollars and cents gradually became more popular until the Province of Canada officially adopted decimal currency in 1858.'
 				)
 			)
 		]
@@ -6536,7 +6545,13 @@ export const HISTORIES: History[] = [
 					'The emissions of 1837-39 amounted to 24,000,000, and in November of the latter year the currency stood at $300'
 				)
 			),
-			es(casarino1922(78, 'Las oscilaciones del cambio eran notables y escapaban a todo cálculo.')),
+			es(
+				casarino1922(78, [
+					'Las oscilaciones del cambio eran notables y escapaban a todo cálculo.',
+					'la onza de oro valía, término medio',
+					'en 1837 valía 130 pesos; en 1838 valía 180 pesos; en 1840 valía 500 pesos; en 1844 valía 200 pesos'
+				])
+			),
 			en(
 				wiki(
 					'Argentine peso moneda corriente',
@@ -11633,6 +11648,12 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
+				book('henriques-2008', 185, [
+					'By the years 1435 and 1436, Duarte I tried to halt the degradation of the coinage by constructing a wholly new system comprising strong gold and silver coins (escudo and leal, respectively)',
+					'From 1435 onwards, the real (or real branco) replaced the libra as the money of account.'
+				])
+			),
+			en(
 				wiki(
 					'Portuguese dinheiro',
 					'The first Portuguese coins were issued by the first king, Afonso I. Some time after 1179, he ordered the issue of coins in denominations of half a dinheiro (called a mealha) and one dinheiro.'
@@ -12165,7 +12186,11 @@ export const HISTORIES: History[] = [
 				read(
 					'Álvares, F., Narrative of the Portuguese Embassy to Abyssinia during the Years 1520–1527, trans. Lord Stanley (1881), ch. 44',
 					'https://www.gutenberg.org/files/72622/72622-h/72622-h.htm',
-					'the salt, which in all the country is current as money'
+					[
+						'the salt, which in all the country is current as money',
+						'it comes in the shape of bricks. Each stone is a span and a half in length, and four fingers in width and three in thickness, and so it goes loaded on beasts like faggots.',
+						'in other parts one meets men laden with salt, which they carry for themselves, and others in order to make profit from fair to fair. So it is worth and current as money, and whoever carries it finds all that he requires.'
+					]
 				)
 			),
 			en(
@@ -12177,9 +12202,14 @@ export const HISTORIES: History[] = [
 			),
 			en(
 				read(
-					'Pearce, N. (1831). The Life and Adventures of Nathaniel Pearce, vol. II, p. 200',
+					'Pearce, N. (1831). The Life and Adventures of Nathaniel Pearce, vol. II, pp. 199–200',
 					'https://archive.org/details/lifeandadventur00coffgoog',
-					'In Gondar, the salt is more valuable, being sometimes ten pieces only per dollar, and at times as low as six.'
+					[
+						'the head interpreter',
+						'began, as we sat together, to calculate the salt that he imagined the Abuna had received daily, from the time he came into the country till the end of last year',
+						'He said that every day, upon an average, he had received one thousand pieces of salt per day, during two years',
+						'In Gondar, the salt is more valuable, being sometimes ten pieces only per dollar, and at times as low as six.'
+					]
 				)
 			)
 		]
@@ -12306,13 +12336,15 @@ export const HISTORIES: History[] = [
 		id: 'X-MDT',
 		excerpts: [
 			en(
-				BROCK(223, ['Tobacco was the great currency of Maryland until just before the Revolution.'])
-			),
-			en(
 				BROCK(221, [
 					'In 1732 tobacco was made a legal tender in Maryland at 1d. a pound',
 					'As by inspection tobacco is deemed one-fourth better than tobacco before the inspection took place, 12s. 6d. is now the rule and standard for the 100 pounds of tobacco.',
 					'In the following year, in the same province, all “trash tobacco” was ordered to be burned, and the tax upon every hogshead of tobacco was 1s. 3d.'
+				])
+			),
+			en(
+				BROCK(223, [
+					'In 1770 Virginia and Maryland sold 110,000 hogsheads of tobacco to England, the share of Maryland in that to the port of Bristol alone being £300,000. Tobacco was the great currency of Maryland until just before the Revolution.'
 				])
 			)
 		]

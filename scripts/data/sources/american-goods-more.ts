@@ -1222,6 +1222,11 @@ const FAUVELLE = (quote: string | string[]) =>
 	);
 export const CHUMASH_AGE = FAUVELLE('as money for over a thousand years prior to European contact');
 export const CHUMASH_MONEY = FAUVELLE('In their trading they use beads for money');
+export const CHUMASH_TRADE = FAUVELLE([
+	'The scale of production on Santa Cruz Island in particular was so intense that many archaeologists have described the island as the “mint” for the region’s political-economic system',
+	'Writing about the Chumash in 1792, for example, José Longinos Martínez wrote that “these Indians are fond of trafficking and commerce... In their trading they use beads for money. The beads are strung on long threads, arranged according to their value. The unit of exchange is a ponco of beads, which is two turns of the strings about the wrist and the extended third finger”',
+	'In the early nineteenth century, Anglo-American sailor Daniel Hill also reported that shell beads circulated alongside Spanish coinage at the rate of two and a half hand-widths of beads per Spanish real'
+]);
 export const FAUVELLE_PONCO = FAUVELLE([
 	'The unit of exchange is a ponco of beads',
 	'two turns of the strings about the wrist and the extended third finger'
@@ -1384,6 +1389,15 @@ export const DENTALIUM_MONEY = read(
 	'Powers, S. (1877). Tribes of California. Washington: Government Printing Office, p. 21',
 	'https://archive.org/details/tribescaliforni00powegoog',
 	'an Indian would give $40 or $50 gold for a string'
+);
+export const DENTALIUM_STRINGS = read(
+	'Kroeber, A. L. (1925). Handbook of the Indians of California. Washington: Bureau of American Ethnology, Bulletin 78, pp. 24 and 27',
+	'https://archive.org/details/handbookofindian00kroe_0',
+	[
+		'Dentalia of the largest size were exceedingly scarce.',
+		'Possession of a pair of such strings was sufficient to make a man well known. Shells are often but not always incised with fine lines or angles, and frequently slipped into the skin of a minute black and red snake, or wound spirally with strips of this skin. The ends of the cord are usually knotted into a minute tuft of scarlet woodpecker down. All these little devices evince the loving attention with which this money was handled but do not in the least enhance its value',
+		'A house, 3 strings. A well-conditioned house of redwood planks, 5 strings. A fishing place, 1 to 3 strings.'
+	]
 );
 export const DENTALIUM: Point[] = [
 	{
