@@ -214,8 +214,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-173](#r-173) | Governments’ holdings of the eight digital assets, by date                       | P3  | done       | Claude Code |                                              |
 | [R-174](#r-174) | Exchange rates for the years that lack one                                       | P2  | done       | Claude Code |                                              |
 | [R-175](#r-175) | Blank places on the map, also those a note explains                              | P3  | open       | Claude Code |                                              |
+| [R-176](#r-176) | Where digital assets were legal, restricted or banned, by year                   | P3  | open       |             |                                              |
 
-Next free ID: **R-176**.
+Next free ID: **R-177**.
 
 ---
 
@@ -8039,3 +8040,16 @@ P3 · Suited to: Claude Code · Origin: the user (2026-12-29), after R-166
   - The Kimeks before 1055 (438): Gardizi, on sable given for salt.
   - More states with coins: the Chagatai Khanate after 1370 (156), the Eastern Karakhanids (86), the Maitrakas (72), the Indo-Parthians (45), the Kakatiyas (44); and a value for spades and knives.
 - **Acceptance:** S1–S3; each state is drawn with cited evidence, dotted where it shows payment and not price, or stays blank with what was searched.
+
+<a id="r-176"></a>
+
+### R-176 · Where digital assets were legal, restricted or banned, by year
+
+P3 · Suited to: Deep Research then Codex · Origin: user request of 2026-12-31 · [Brief](investigations/R-176-digital-asset-legal-status/TASK.md)
+
+- **Question:** in which countries, and between which dates, was each of the eight digital assets legal tender, legal, restricted or banned? Is that well enough dated for the map?
+- **Why this:** it asks what the map asks of any money, where it could be used and when, and it rests on published law. Holders by country are only surveyed or modelled (R-173).
+- **The user's requirement (2026-12-31):** a ban and what is legal must be very clear on the map. The brief sets six statuses and eight rules for the drawing. “No ban found” is never shown as legal, nor a restriction as a ban.
+- **First part:** the Library of Congress's surveys of 2018 and 2021, and ten countries.
+- **Gate:** research only. Spec §2 and D8 limit digital assets to prices, so showing it needs the user's decision after the handoff.
+- **Acceptance:** S1–S5; every ban and every “legal” rests on the law's own text, or says that it doesn't; the years not known are listed; and a recommendation: map, list or neither.
