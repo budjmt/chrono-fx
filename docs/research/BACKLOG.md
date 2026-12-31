@@ -8130,6 +8130,9 @@ P3 · Suited to: Deep Research then Codex · Origin: user request of 2026-12-31 
 Years before a country's first rule stay "not known". The surveys lead to the laws, but their labels can't be copied. Two questions for the user: whether to go on to the other countries,
 and whether "banned" should be split where holding isn't forbidden (China, Bolivia).
 
+**Claimed 2026-12-31 by Claude Code**, for the second part. The user's answers, 2026-12-31: go on; a ban even on holding is a level of its own; use colour coding; settle Bangladesh;
+read the stablecoin rules; and add government seizures over time, with what was sold or returned, so that each asset's map differs (this reopens R-173's figures for the map).
+
 - **Question:** in which countries, and between which dates, was each of the eight digital assets legal tender, legal, restricted or banned? Is that well enough dated for the map?
 - **Why this:** it asks what the map asks of any money, where it could be used and when, and it rests on published law. Holders by country are only surveyed or modelled (R-173).
 - **The user's requirement (2026-12-31):** a ban and what is legal must be very clear on the map. The brief sets six statuses and eight rules for the drawing. “No ban found” is never shown as legal, nor a restriction as a ban.
