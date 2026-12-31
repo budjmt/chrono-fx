@@ -8133,9 +8133,13 @@ and whether "banned" should be split where holding isn't forbidden (China, Boliv
 **Claimed 2026-12-31 by Claude Code**, for the second part. The user's answers, 2026-12-31: go on; a ban even on holding is a level of its own; use colour coding; settle Bangladesh;
 read the stablecoin rules; and add government seizures over time, with what was sold or returned, so that each asset's map differs (this reopens R-173's figures for the map).
 
+**Second part done, 2026-12-31** ([report](investigations/R-176-digital-asset-legal-status/REPORT.md#second-part-2026-12-31), [sample map](investigations/R-176-digital-asset-legal-status/preview.html)).
+Bangladesh is "unclear" from 2014 and banned to use or trade from 2022. Of the 2021 survey's nine absolute bans, only Algeria's forbids holding. USDC and USDT part ways in the EU and Canada.
+Seizures: 47 rows, with sales where found. Left: the 42 "implicit" bans, the handoff, terms of reuse, and the user's decision on the app.
+
 - **Question:** in which countries, and between which dates, was each of the eight digital assets legal tender, legal, restricted or banned? Is that well enough dated for the map?
 - **Why this:** it asks what the map asks of any money, where it could be used and when, and it rests on published law. Holders by country are only surveyed or modelled (R-173).
-- **The user's requirement (2026-12-31):** a ban and what is legal must be very clear on the map. The brief sets six statuses and eight rules for the drawing. “No ban found” is never shown as legal, nor a restriction as a ban.
+- **The user's requirement (2026-12-31):** a ban and what is legal must be very clear on the map. The brief sets eight statuses and ten rules for the drawing. “No ban found” is never shown as legal, nor a restriction as a ban.
 - **First part:** the Library of Congress's surveys of 2018 and 2021, and ten countries.
 - **Gate:** research only. Spec §2 and D8 limit digital assets to prices, so showing it needs the user's decision after the handoff.
 - **Acceptance:** S1–S5; every ban and every “legal” rests on the law's own text, or says that it doesn't; the years not known are listed; and a recommendation: map, list or neither.

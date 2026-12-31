@@ -1,9 +1,9 @@
 # R-176: Where digital assets were legal, restricted or banned (research report, 2026-12-31)
 
-For ChronoFX, task R-176 from [BACKLOG.md](../../BACKLOG.md#r-176). First part: both Library of Congress surveys and ten countries.
+For ChronoFX, task R-176 from [BACKLOG.md](../../BACKLOG.md#r-176). First part: both Library of Congress surveys and ten countries. The [second part](#second-part-2026-12-31) adds Bangladesh, the surveys' absolute bans, stablecoins and seizures, and replaces the first where they differ.
 Researched by: Claude Code (Claude Opus 5.6).
 
-Conventions: tiers as the app's. **Derived** marks arithmetic of mine. The statuses are the six in the [brief](TASK.md#the-statuses).
+Conventions: tiers as the app's. **Derived** marks arithmetic of mine. The first part uses six statuses; the [brief](TASK.md#the-statuses) now has eight.
 Downloads are kept outside the repository. Quotations from text were checked against the downloaded files by a script.
 The two Nigerian orders are scans, read from the page image. India's reply of 2026 was read in a browser.
 
@@ -53,7 +53,7 @@ published on 30 January 2025, giving 30 April. Algeria's is the first day of the
   I have called them _banned_, as an ordinary person was left with no lawful way to use them or, in China, to trade through any firm. The column on what is forbidden says that holding isn't named.
   The choice is the user's. The other way is to split _banned_ in two: "banned, even to hold" and "banned to use or trade".
 - **Legal with limits.** Nigeria's banks may not trade on their own account, but licensed firms may serve the public. I have called that _legal_, with the limit in words.
-- **Bangladesh, 2017–2022.** The central bank asked people to refrain, told the police in July 2021 that trading wasn't in itself a crime, and then said it was not allowed. The brief's rule gives _not known_.
+- **Bangladesh, 2017–2022.** Settled in the [second part](#bangladesh).
 - **India.** The government says crypto-assets are "unregulated". That isn't a law allowing them, so it is _no ban found_, never _legal_.
 
 ## Problems found in the surveys
@@ -80,15 +80,116 @@ The table holds facts, dates and one short quotation a row. Neither survey print
 - **Germany:** BaFin's article of 19 December 2013 is gone from its address. The EU's regulation on crypto-assets was not read, nor its rules for stablecoins.
 - **Nigeria:** the Investments and Securities Act 2025. Its text was not found, and law firms disagree on its date.
 - **China:** the notice of 2013 on a government site.
-- **Bangladesh:** whether anything has changed since September 2022.
 
 ## Gaps
 
 - The years before each country's first rule. A source that looked for a ban then and found none would turn them into _no ban found_.
-- Rules on stablecoins alone, which would separate USDC and USDT from the rest.
 - None of the ten is a contested place. Those are for the next part.
 
 ## What the next part would take
 
 The surveys of 2018 and 2021 name the places with a ban of either kind: 9 absolute and 42 implicit in 2021. Each needs its own order read, and any change since.
 Start with the absolute bans, as those are the claims that must not be wrong. A place with no rule read stays _not known_.
+
+# Second part, 2026-12-31
+
+The user asked for five things: settle Bangladesh, make a ban on holding a level of its own, use colour coding, read the stablecoin rules, and add government seizures with what was sold or returned.
+
+## Findings
+
+1. **Bangladesh was unclear from 2014 to 2022, and has had a ban on dealing since 15 September 2022.**
+2. **Of the nine "absolute bans" in the 2021 survey, one forbids even holding: Algeria.** Five are bans on using or trading, two are restrictions on banks or payments, and one isn't settled.
+3. **Stablecoin rules separate USDC from USDT.** In the EU and Canada, USDC is legal and USDT is restricted.
+4. **Seizures differ most from one asset to the next,** but only Bitcoin has more than four governments on record.
+5. **No confirmed return of coins to victims was found.** One was ordered (Bitfinex, 94,643 BTC).
+6. **Recommendation:** two layers, the law and the coins taken, once the other countries have been read. The [sample](preview.html) shows both.
+
+The tables now hold 24 changes of status in 17 places (the EU counted as one). A status is known for 132 of 306 place-years.
+
+## Bangladesh
+
+| Date | What was said |
+| --- | --- |
+| 2014-09-15 | Bangladesh Bank warns that trading would break the exchange and money-laundering laws, and asks people to refrain. The world's press called it a ban. |
+| 2017-12-24 | A second notice asks people to refrain. |
+| 2021-05-18 | The bank tells the police by letter that owning or trading them "does not appear to be a crime", though it could become one under three laws. The letter reached the press in July. |
+| 2021-07-28 | The police say that it is illegal. |
+| 2021-07-29 | The bank says in public that it allows neither holding nor trading. |
+| 2022-09-15 | FE Circular No. 24, made under s. 20(3) of the Foreign Exchange Regulation Act 1947, tells everyone to refrain from dealing. A breach is punishable under s. 23(1). |
+| 2026-10-29 | FEPD-2 Circular No. 09: "The restrictions remain in force". It is valid for one year. |
+
+So the surveys of 2018 and 2021 read the same notice two ways because the authorities did too. The status is _unclear_ from 2014-09-15 to 2022-09-14, then _banned to use or trade_.
+The circular of 2022 doesn't name holding. The notices of 2014, 2017 and 2021 were read in press reports; both circulars were read in full.
+
+## The survey's nine absolute bans
+
+| Place | Status here | From | Why |
+| --- | --- | --- | --- |
+| Algeria | Banned, even to hold | 2018-01-01 | The law names holding |
+| Bangladesh | Banned to use or trade | 2022-09-15 | Above |
+| China | Banned to use or trade | 2021-09-15 | All business in them; holding isn't named |
+| Egypt | Banned to use or trade | 2020-09-16 (derived) | Forbidden without a licence. Commentators say that none has been given |
+| Morocco | Banned to use or trade | 2017-11-20 | Transactions break the exchange rules |
+| Nepal | Banned to use or trade | 2017-08-13 | Law firms say that holding is covered. The notices were not read (tier C) |
+| Iraq | Restricted | 2022-03-30 | Cards and electronic wallets. The notice of November 2021 only warns |
+| Qatar | Restricted | 2018-02-08 | An order to banks |
+| Tunisia | Not known | | The notice was not read, and the summaries disagree |
+
+## Stablecoins
+
+[stablecoins.csv](data/stablecoins.csv). A rule for one coin comes before the country's rule for the group.
+
+| Place | USDC | USDT |
+| --- | --- | --- |
+| European Union | Legal, 2024-07-01 | Restricted, 2024-06-30 |
+| Canada | Legal, 2024-12-03 | Restricted, 2024-12-31 |
+| Japan | Legal, 2025-03-04 | Not known |
+| Thailand | Legal, 2025-03-16 | Legal, 2025-03-16 |
+| Hong Kong | Restricted, 2025-08-01 | Restricted, 2025-08-01 |
+| United Arab Emirates | Restricted, 2024-08-21 | Restricted, 2024-08-21 |
+
+- **EU:** no text read names USDT. The link is **derived**: only an authorised issuer may offer such a token, and Tether isn't in the regulator's register. Keeping USDT isn't forbidden.
+- **United States:** the GENIUS Act of 18 July 2025 was not yet in effect, so it gives no row.
+- **Not opened:** Hong Kong's ordinance and the UAE's rulebook. Their rows rest on a register and a law firm.
+
+## Coins taken by governments
+
+[seizures.csv](data/seizures.csv): 47 rows, 33 of them from [R-173](../R-173-government-digital-assets/REPORT.md) and 14 new. El Salvador is left out, as it bought its coins.
+
+| Asset | Governments | Sold, or ordered sold or returned |
+| --- | --- | --- |
+| BTC | 9 | Sold: US, Saxony, Finland, France, South Korea, Lithuania. Return ordered: US |
+| ETH | 4 | Sold: Lithuania |
+| USDT | 4 | Sold: Ukraine. Sale ordered: US |
+| LTC | 2 | Sold: US (150 LTC) |
+| XRP | 2 | None found |
+| USDC | 2 | None found |
+| SOL | 1 | None found |
+| DOGE | 1 | None found |
+
+- **The rows can't be added up.** The same coins can be seized, held and sold in different rows, and many cases are missing.
+- **Most of the new sales rest on press reports** (tier C). "None found" is not "still held".
+- **Iran-linked USDT (474,308,844):** a US court allowed the sale on 23 November 2026, and the issuer destroyed the frozen coins on 17 December. No payment is confirmed.
+- **Lithuania's Bitcoin is a correction of mine** (tier D). LRT prints 36.85. The €6.4 million received fits about 337.
+- **US, June 2025:** $225.3 million is a dollar value, taken as USDT at one dollar each. Most of it was USDT, by one report.
+
+## Other ways to tell the assets apart
+
+- **Coins a regulator names** ([named.csv](data/named.csv)) is in the sample's list. The US named six of the eight as "digital commodities" on 23 March 2026. Thailand lists BTC, ETH, XRP, USDC and USDT.
+- **The first exchange-traded fund for each coin, by country,** would suit BTC, ETH, SOL and XRP. Not researched.
+
+## Colours
+
+The sample was looked at in light, dark, greyscale and a simulation of green-blind sight. Distances are OKLab × 100, **derived**.
+
+- The closest pair in light is _no ban found_ and _legal_: 12.1 in normal sight and 10.2 for a red-blind reader. Neither is a ban.
+- The general check for chart palettes fails an earlier draft of these colours on evenness of lightness. That is on purpose, as the darkest colour is the worst ban.
+- Lines are added to both bans, _restricted_ and _unclear_, as greyscale alone doesn't separate _legal tender_ from a ban well.
+- Small places (Qatar, El Salvador, Hong Kong) are hard to see at world size. The list names them.
+
+## What remains
+
+- **The 42 implicit bans,** and any country in neither survey. Most of the world is _not known_.
+- **Not read:** Nepal's and Tunisia's notices, Egypt's Arabic text, and US and UK rules for the group.
+- **Before anything ships:** terms of reuse, an independent audit, and the user's decision on scope (spec §2 and D8). `HANDOFF.md` waits for the rest of the countries.
+- **Contested places:** the EU's and Morocco's shapes are the app's own. Whose law is shown in Western Sahara, Crimea and Taiwan is still to be listed.

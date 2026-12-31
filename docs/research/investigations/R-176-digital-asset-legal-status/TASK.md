@@ -22,7 +22,7 @@ In which countries, and between which dates, was each of the eight digital asset
 
 ## The statuses
 
-One for each country and period. The words are part of the finding, and are the ones the app would show.
+One for each country and period. _Banned_ was split in two on 2026-12-31, at the user's word; _Unclear_ was added the same day, for Bangladesh. The words are part of the finding, and are the ones the app would show.
 
 | Status | Means | Needs |
 | --- | --- | --- |
@@ -30,7 +30,9 @@ One for each country and period. The words are part of the finding, and are the 
 | Legal | A law or an authority's rule allows people to hold and deal in it, with or without a licence. | The law or rule. |
 | No ban found | A source looked for a ban and found none, and no rule allowing it is known. | The source that looked. **Not the same as legal.** |
 | Restricted | Something narrower is forbidden, and holding it isn't: paying with it, banks dealing in it, exchanges. | The rule, and what it forbids, in words. |
-| Banned | Holding, using or dealing in it is forbidden to everyone. | The law or the authority's order. |
+| Banned to use or trade | Using it or dealing in it is forbidden to everyone. Holding it isn't named. | The law or the authority's order. |
+| Banned, even to hold | Owning it is forbidden too. | The law, with the word it uses for holding. |
+| Unclear | The authorities contradicted each other, and no order settles it. | What each said, with its date. |
 | Not known | No source for that place and year. | What was searched. |
 
 A warning by a central bank isn't a ban. Nor is "not legal tender", which is true of most money almost everywhere. Tax and money-laundering rules show that it is dealt in, but are not by themselves a law that allows it.
@@ -47,6 +49,9 @@ For the handoff's proposal. The map's present rules are W1–W10 in [the spec](.
 6. **"No ban found" and "not known" don't look legal,** nor like each other.
 7. **The title asks the question,** such as "Was Bitcoin allowed here in 2021?". The key says that a ban doesn't mean that nobody used it.
 8. **A change within a year** shows the status on 1 July, as borders do, with the date of the change in words.
+
+9. **Colour coding** (the user, 2026-12-31): one colour a status, the same for every asset. The blues are what is legal, the reds are bans, and amber is a restriction. The values are in the [sample](preview.html).
+10. **A second layer, of coins taken by governments** (the user, 2026-12-31), with what was sold or returned. A circle is one recorded amount, never a total or a present balance.
 
 ## Scope
 
@@ -79,6 +84,7 @@ Only the first was opened, on 2026-12-31. The rest are from search results and a
 
 - `REPORT.md` and `HANDOFF.md`.
 - `data/status.csv`: place, asset or group named, status, what is forbidden or allowed, from, to, source, article or page, quotation, translation, licence, tier, reason.
+- `data/stablecoins.csv`, `data/named.csv` and `data/seizures.csv`: rules for one stablecoin, coins a regulator names, and coins taken, sold or returned.
 - `data/coverage.csv`: for each place, the years with a status and those not known.
 
 ## Acceptance criteria
@@ -87,4 +93,4 @@ Only the first was opened, on 2026-12-31. The rest are from search results and a
 - Every _banned_ and every _legal_ rests on the law or the authority's own text, quoted. On a survey or report alone, it says so and has a lower tier.
 - No survey's "implicit ban" is recorded as _banned_, and no absence of a ban as _legal_.
 - The handoff says, with counts, for which years and how many countries a map would be sound, and recommends a map, a list or neither.
-- The handoff's proposal for the map meets the eight points above, with a sample seen in greyscale and in a colour-blind simulation.
+- The handoff's proposal for the map meets the ten points above, with a sample seen in greyscale and in a colour-blind simulation.
