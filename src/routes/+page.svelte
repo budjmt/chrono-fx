@@ -1316,7 +1316,11 @@
 							<CurrencyText text={note} {near} />
 						</p>{/each}
 					{#each unitNotes as note (note.text)}<p class="substitution">
-							<CurrencyText text={note.text} {near} />
+							{#each 'drawn' in note && note.drawn ? note.text.split(note.drawn) : [note.text] as part, i (i)}{#if i}<span
+										class="drawn-sign"
+									>
+										{'drawn' in note ? note.drawn : ''}
+									</span>{/if}<CurrencyText text={part} {near} />{/each}
 							{#if note.url}
 								<!-- External source, not an app route. -->
 								<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->

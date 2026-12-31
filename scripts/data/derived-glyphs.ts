@@ -509,104 +509,106 @@ function etherSign(): Path {
 	return path;
 }
 
-/** A smooth curve through `pts` (Catmull-Rom), as short straight steps. */
-function through(pts: Pt[]): Pt[] {
-	const p = (i: number) => pts[Math.min(Math.max(i, 0), pts.length - 1)]!;
-	const out: Pt[] = [pts[0]!];
-	for (let i = 0; i < pts.length - 1; i++) {
-		const [a, b, c, d] = [p(i - 1), p(i), p(i + 1), p(i + 2)];
-		const curve: Curve = [
-			b,
-			[b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6],
-			[c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6],
-			c
-		];
-		for (let k = 1; k <= 10; k++) out.push(pointAt(curve, k / 10));
-	}
-	return out;
-}
-
 /**
- * Lübeck's sign for its mark, as the city's printers set it before "ß" for the schilling: a heavy slanted
- * stroke, curled at the head and looped at the foot, back up in a thin one, with a short stroke down from the
- * heavy one's middle to the end of a bar along the baseline. Drawn after the three on pp. 80–81 of
- * Geschichte der lübeckischen Gesellschaft (1859), not traced; the thin strokes are heavier here, to show in small
- * text. Its strokes cross, so they are joined into one outline, as overlapping ones leave holes (withBar).
+ * Lübeck's sign for its mark, as the city's printers set it before "ß" for the schilling: a bar along the
+ * baseline, then in one stroke from its right end up a thin diagonal, round a small loop, down a heavy
+ * slanted stem, round the foot and up a thin line. The character is the "old flourish mark sign" of the
+ * Medieval Unicode Font Initiative (U+F2F1, private use), which Cardo and Junicode have, with wide loops and a light stem.
+ * This is the city's own cut: the strokes were fitted to the three on pp. 80–81 of Geschichte der
+ * lübeckischen Gesellschaft (1859), averaged, with the thin ones
+ * lighter, as the scan's blur swells them. They are joined into one outline, as overlapping ones leave
+ * holes (withBar).
  */
 function lubeckMark(): Path {
-	const [HEAVY, THIN, SCALE] = [100, 46, 1000];
-	const strokes: [Pt[], number][] = [
-		// Down the heavy stroke, from the head to the foot.
-		[
-			[
-				[306, 632],
-				[192, -44]
-			],
-			HEAVY
-		],
-		// The head's curl, open in the middle.
-		[
-			through([
-				[300, 652],
-				[248, 690],
-				[180, 676],
-				[156, 618],
-				[196, 570],
-				[262, 574]
-			]),
-			THIN
-		],
-		// Round the foot and back up.
-		[
-			through([
-				[168, -44],
-				[180, -132],
-				[242, -166],
-				[308, -120],
-				[352, -10],
-				[452, 340],
-				[540, 688]
-			]),
-			THIN
-		],
-		// From the heavy stroke's middle to the baseline.
-		[
-			[
-				[284, 460],
-				[566, 23]
-			],
-			THIN
-		],
-		// The bar.
-		[
-			[
-				[4, 23],
-				[566, 23]
-			],
-			THIN
-		]
+	// In the scan's pixels, y down: a point of the stroke's middle, and its width there.
+	type Pen = [x: number, y: number, width: number];
+	const bar: Pen[] = [
+		[126, 381, 15],
+		[322, 380, 16]
 	];
-	const { Clipper, ClipperOffset, PolyFillType, PolyType, ClipType } = clipper;
-	const all = new Clipper();
-	for (const [pts, width] of strokes) {
-		const pen = new ClipperOffset(2, SCALE);
-		pen.AddPaths(
-			[pts.map(([x, y]) => ({ X: Math.round(x * SCALE), Y: Math.round(y * SCALE) }))],
-			clipper.JoinType.jtRound,
-			clipper.EndType.etOpenRound
+	const flourish: Pen[] = [
+		[324, 376, 16],
+		[285, 304, 15],
+		[245, 234, 16],
+		[226, 208, 18],
+		[211, 186, 17],
+		[229, 174, 17],
+		[250, 189, 31],
+		[236, 248, 40],
+		[212, 349, 45],
+		[197, 424, 37],
+		[224, 455, 25],
+		[256, 425, 18],
+		[283, 322, 17],
+		[319, 184, 16]
+	];
+	/** The loop's opening. */
+	const eye = { at: [229, 191], across: 9.5, down: 10.5 };
+	const [LEFT, BASELINE, K, SIDE, SCALE] = [126, 386, 3.2, 40, 1000];
+	/** Points between, on a smooth curve through them (Catmull–Rom). */
+	const smooth = (pens: Pen[], n = 16): Pen[] => {
+		const at = (i: number) => pens[Math.max(0, Math.min(pens.length - 1, i))]!;
+		const out = pens.slice(1).flatMap((_, i) =>
+			Array.from({ length: n }, (_, step) => {
+				const s = step / n;
+				const [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+				return [0, 1, 2].map(
+					(j) =>
+						0.5 *
+						(2 * b[j]! +
+							(c[j]! - a[j]!) * s +
+							(2 * a[j]! - 5 * b[j]! + 4 * c[j]! - d[j]!) * s * s +
+							(3 * b[j]! - a[j]! - 3 * c[j]! + d[j]!) * s ** 3)
+				) as Pen;
+			})
 		);
-		const outline: { X: number; Y: number }[][] = [];
-		pen.Execute(outline, (width / 2) * SCALE);
-		all.AddPaths(outline, PolyType.ptSubject, true);
-	}
-	const joined: { X: number; Y: number }[][] = [];
-	all.Execute(ClipType.ctUnion, joined, PolyFillType.pftNonZero, PolyFillType.pftNonZero);
+		return [...out, pens.at(-1)!];
+	};
+	const point = (x: number, y: number) => ({
+		X: Math.round(((x - LEFT) * K + SIDE) * SCALE),
+		Y: Math.round((BASELINE - y) * K * SCALE)
+	});
+	const round = (x: number, y: number, across: number, down: number) =>
+		Array.from({ length: 40 }, (_, i) => {
+			const turn = (i / 40) * 2 * Math.PI;
+			return point(x + across * Math.cos(turn), y + down * Math.sin(turn));
+		});
+	const { Clipper, PolyFillType, PolyType, ClipType } = clipper;
+	type Ring = { X: number; Y: number }[];
+	const all = new Clipper();
+	const add = (ring: Ring) =>
+		all.AddPaths([Clipper.Area(ring) >= 0 ? ring : ring.reverse()], PolyType.ptSubject, true);
+	for (const pens of [bar, smooth(flourish)])
+		pens.forEach(([x, y, width], i) => {
+			// Cut straight at both ends of the sign, and rounded where a stroke turns.
+			if (i && i < pens.length - 6) add(round(x, y, width / 2, width / 2));
+			const next = pens[i + 1];
+			if (!next) return;
+			const [dx, dy] = [next[0] - x, next[1] - y];
+			const far = Math.hypot(dx, dy);
+			const [nx, ny] = [-dy / far / 2, dx / far / 2];
+			add([
+				point(x + nx * width, y + ny * width),
+				point(next[0] + nx * next[2], next[1] + ny * next[2]),
+				point(next[0] - nx * next[2], next[1] - ny * next[2]),
+				point(x - nx * width, y - ny * width)
+			]);
+		});
+	// The corner where the bar and the diagonal meet.
+	add(round(323, 379, 9, 9));
+	const strokes: Ring[] = [];
+	all.Execute(ClipType.ctUnion, strokes, PolyFillType.pftNonZero, PolyFillType.pftNonZero);
+	const open = new Clipper();
+	open.AddPaths(strokes, PolyType.ptSubject, true);
+	open.AddPaths([round(eye.at[0]!, eye.at[1]!, eye.across, eye.down)], PolyType.ptClip, true);
+	const joined: Ring[] = [];
+	open.Execute(ClipType.ctDifference, joined, PolyFillType.pftNonZero, PolyFillType.pftNonZero);
 	const path = new opentype.Path();
-	for (const ring of Clipper.CleanPolygons(joined, 0.5 * SCALE)) {
+	for (const ring of Clipper.CleanPolygons(joined, 0.12 * SCALE)) {
+		if (ring.length < 3) continue;
 		ring.forEach(({ X, Y }, i) => {
-			const [x, y] = [X / SCALE + 40, Y / SCALE];
-			if (i) path.lineTo(x, y);
-			else path.moveTo(x, y);
+			if (i) path.lineTo(X / SCALE, Y / SCALE);
+			else path.moveTo(X / SCALE, Y / SCALE);
 		});
 		path.closePath();
 	}
@@ -792,7 +794,7 @@ export async function buildDerivedFont(
 		new opentype.Glyph({ name: 'dbn', advanceWidth: deben.advance, path: deben.path }),
 		new opentype.Glyph({ name: 'uni27E0', unicode: 0x27e0, advanceWidth: 584, path: etherSign() }),
 		new opentype.Glyph({ name: 'u1F43E', unicode: 0x1f43e, advanceWidth: 620, path: sableSkin() }),
-		new opentype.Glyph({ name: 'uni20BB', unicode: 0x20bb, advanceWidth: 650, path: lubeckMark() }),
+		new opentype.Glyph({ name: 'uni20BB', unicode: 0x20bb, advanceWidth: 740, path: lubeckMark() }),
 		new opentype.Glyph({
 			name: 'uni8C9D',
 			unicode: 0x8c9d,

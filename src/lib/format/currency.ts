@@ -190,18 +190,22 @@ export function dividedInto(
 
 /**
  * How an amount of `c` in `year` breaks down into its sub-units, and what they add up to in
- * decimals, with the source; undefined when it had none.
+ * decimals, with the source; undefined when it had none. `drawn`: the sign in it that the app draws.
  */
 export function subunitNote(
 	c: Currency,
 	year: Year | undefined,
 	value: number | undefined,
 	locale?: string
-): { text: string; citation: string; url: string } | undefined {
+): { text: string; citation: string; url: string; drawn?: string } | undefined {
 	const s = subunitsOf(c, year);
 	const p = c.preDecimal?.find((x) => x === s);
 	if (!s || !p) return undefined;
-	const source = { citation: p.citation, url: p.url };
+	const source = {
+		citation: p.citation,
+		url: p.url,
+		...(c.drawn && c.symbol ? { drawn: c.symbol } : {})
+	};
 	const units = `${year === undefined ? 'Then' : `In ${formatYear(year)}`} ${p.subdivision}`;
 	const x = value === undefined ? undefined : split(value, s);
 	if (!x || x.value === x.whole) return { text: `${units}.`, ...source };

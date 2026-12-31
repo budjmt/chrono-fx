@@ -16398,7 +16398,7 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		position: 'after',
 		space: true,
 		drawn:
-			'Lübeck’s own joined sign for its mark, as the city’s printers set it: a slanted stroke curled at the head and looped at the foot, a thin one rising beside it, and a bar along the line; drawn for this app after a Lübeck book of 1859, as Unicode has no character for it (the text is ₻, the Nordic mark sign)',
+			'Lübeck’s own sign for its mark, as the city’s printers set it: a bar along the line, and one stroke that runs up from its end, round a small loop, down a heavy stem and up again; fitted to a Lübeck book of 1859. Unicode has no character for it (the text is ₻, the Nordic mark sign); the Medieval Unicode Font Initiative calls it the “old flourish mark sign”',
 		cite: read(
 			'Geschichte der lübeckischen Gesellschaft zur Beförderung gemeinnütziger Thätigkeit (Lübeck: v. Rohden, 1859), pp. 80–81',
 			'https://archive.org/details/geschichtederlbe00hell/page/n51',

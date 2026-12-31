@@ -77,6 +77,8 @@ describe('old sub-units', () => {
 		expect(note(1971, 2.375)).toBeUndefined();
 		expect(note(undefined, 2.375)).toBeUndefined();
 		expect(subunitNote(c('USD'), 1950, 1)).toBeUndefined();
+		// A sign the app draws is named, so the page can draw it here too (Lübeck's).
+		expect(subunitNote({ ...gbp, drawn: 'its own form' }, 1950, 2.375, 'en-GB')?.drawn).toBe('£');
 		expect(subdivisionNotes(gbp).map((n) => n.text)).toEqual([
 			'Until 1970, £1 = 20 shillings = 240 pence.'
 		]);

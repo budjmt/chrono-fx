@@ -4626,6 +4626,11 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
     Lübeck book of 1859 whose scan is large enough to show the strokes (`geschichtederlbe00hell` n51). Unicode has no character
     for it: `₻` (U+20BB) looks different, but is the nearest in meaning, so it is the text under the drawing. 120 codes are left
     without a sign.
+    **Redrawn the same day**, as the user found the first drawing a poor likeness. The character is the "old flourish mark sign" of the
+    Medieval Unicode Font Initiative, U+F2F1 (private use). Cardo and Junicode (both under the OFL) have it, but with wide loops and a
+    light stem; UnifrakturMaguntia and UnifrakturCook lack it, and Quivira has another sign at that code. So the strokes follow those fonts'
+    construction and were fitted to the average of the three signs on pp. 80–81. A Hamburg book of 1838 (Petersen,
+    _Geschichte der Hamburgischen Stadtbibliothek_) prints the same sign, seen only in a small clipping on numismatikforum.de.
   - **Leads:** X-MMS: Mindon's coin (1852) may read `ကျပ်`; not read with confidence. X-IDG: the Batavia Society's _Verhandelingen_
     print "Rds." for the rixdollar; no guilder sum was found in four volumes. X-RUF: a Chita paper of 1922
     (`dalnie-vostochnyj-put---dvr----nnn`) prints "руб.", but for silver money, after the paper rouble.
