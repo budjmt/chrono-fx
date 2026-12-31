@@ -1449,6 +1449,18 @@ export const DOCS: Record<
 		url: 'https://archive.org/details/traitdenumisma03enge',
 		text: 'https://archive.org/download/traitdenumisma03enge/traitdenumisma03enge_djvu.txt'
 	},
+	// R-175: money in Wadai, from two travellers. Public domain; the quotes keep the text layer's letters.
+	'nachtigal-1889-3': {
+		citation: 'Nachtigal, G. (1889). Saharâ und Sûdân, vol. 3. Leipzig: Brockhaus, pp. 121 and 162',
+		url: 'https://archive.org/details/saharaundsudaner03nach',
+		text: 'https://archive.org/download/saharaundsudaner03nach/saharaundsudaner03nach_djvu.txt'
+	},
+	'el-tounsy-1851': {
+		citation:
+			'El-Tounsy, M. (1851). Voyage au Ouadây, translated by Dr Perron. Paris: B. Duprat, p. 65',
+		url: 'https://archive.org/details/rcin.org.pl.WA51_86975_PAN35790-r1851_Voyage_an_Ouaday_67433',
+		text: 'https://archive.org/download/rcin.org.pl.WA51_86975_PAN35790-r1851_Voyage_an_Ouaday_67433/WA51_86975_PAN35790-r1851_Voyage_an_Ouaday_djvu.txt'
+	},
 	'round-1895': {
 		citation:
 			'Round, J. H. (1895). Feudal England: Historical studies on the XIth and XIIth centuries',

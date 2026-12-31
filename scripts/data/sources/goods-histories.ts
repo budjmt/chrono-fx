@@ -29,6 +29,8 @@ interface Passage {
 const en = (cite: Citation): Passage => ({ cite });
 const es = (cite: Citation): Passage => ({ cite, lang: 'es' });
 const pt = (cite: Citation): Passage => ({ cite, lang: 'pt' });
+const de = (cite: Citation): Passage => ({ cite, lang: 'de' });
+const fr = (cite: Citation): Passage => ({ cite, lang: 'fr' });
 const ru = (cite: Citation): Passage => ({ cite, lang: 'ru' });
 
 const CHALMERS = (page: number, quote: string | string[]) => book('chalmers-1893', page, quote);
@@ -80,6 +82,22 @@ export const GOODS_HISTORIES: Record<CurrencyId, Passage[]> = {
 					'nobody can deny that they are very useful for buying small articles, and infinitely more convenient than cotton strips.'
 				]
 			)
+		)
+	],
+	'X-TDT': [
+		// The sultan's gift to a guest, before 1811.
+		fr(
+			doc(
+				'el-tounsy-1851',
+				'liasses de fil ou de coton dont on se sert comme de monnaie), un cheval gris tout sellé et bridé'
+			)
+		),
+		// 1873: swimmers hired to carry baggage over a river, then the market at Abéché, whose sellers wanted beads.
+		de(
+			doc('nachtigal-1889-3', [
+				'Endlich wurde ein Vertrag mit sechs Leuten abgeschlossen, die für ihre Mühe 4 Teqäqi oder den Werth derselben, 20 Pfund Salz und 6 Bogen Papier, erhalten sollten.',
+				'Man konnte verhältnissmässig noch so viel für einen Gegenstand in Teqäqi bieten, man erlangte denselben nicht, wenn die Eigenthümerin oder der Eigenthümer gerade Kawadem'
+			])
 		)
 	],
 	// ── Grain ────────────────────────────────────────────────────────────────

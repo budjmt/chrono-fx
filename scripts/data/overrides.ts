@@ -901,6 +901,8 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-KRC': ['KP', 'KR'],
 	'X-MMP': ['MM'],
 	'X-YEH': ['YE'],
+	'X-YES': ['YE'],
+	'X-TDT': ['TD'],
 	'X-NGK': ['NG', 'TD'],
 	'X-XIG': ['AF', 'IN', 'PK'],
 	'X-INZ': ['IN'],

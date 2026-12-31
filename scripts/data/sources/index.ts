@@ -3562,6 +3562,18 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://d-nb.info/1231947721/34'
 		}
 	},
+	'nachtigal-wadai': {
+		id: 'nachtigal-wadai',
+		name: 'Nachtigal, Saharâ und Sûdân, vol. 3: money at Abéché in 1873',
+		url: 'https://archive.org/details/saharaundsudaner03nach',
+		license: 'Public domain',
+		ref: {
+			type: 'webpage',
+			title: 'Saharâ und Sûdân, vol. 3',
+			date: '1889',
+			url: 'https://archive.org/details/saharaundsudaner03nach'
+		}
+	},
 	'barth-bornu': {
 		id: 'barth-bornu',
 		name: 'Barth’s Travels, vol. 2: money at Kukawa in 1851',

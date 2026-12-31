@@ -6157,7 +6157,9 @@ describe('golden: old money for the map (R-166)', () => {
 		['X-INU', 1300, 'XAU', 3.0875],
 		['X-KRC', 1150, 'XAG', 6.4],
 		['X-KRC', 1356, 'XAG', 5],
-		['X-MMP', 700, 'XAG', 9],
+		['X-MMP', 700, 'XAG', 7.65],
+		['X-YES', -250, 'XAG', 4.7575],
+		['X-YES', -100, 'XAG', 5.4835],
 		['X-YEH', 110, 'XAG', 2.2],
 		['X-XIG', -100, 'XAG', 2.45],
 		['X-INZ', 650, 'XAG', 1.879168],
@@ -6189,6 +6191,11 @@ describe('golden: old money for the map (R-166)', () => {
 		const tier = guessed && !(id === 'X-INU' && year === 1250) ? 'E' : 'D';
 		expect(r).toMatchObject({ ok: true, tier });
 		near(amount(r) * 31.1034768, grams, 1e-4);
+	});
+	it('has 6¼ of Wadai’s cotton strips to the thaler in 1873', () => {
+		const r = run(1, 'X-ATT', 1873, 'X-TDT', 1873, 'cti');
+		near(amount(r), 6.25, 1e-4);
+		expect(r).toMatchObject({ ok: true, tier: 'D' });
 	});
 	it('has 270 of Bornu’s cotton strips to the thaler in 1851', () => {
 		const r = run(1, 'X-ATT', 1851, 'X-NGK', 1851, 'cti');

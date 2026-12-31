@@ -709,8 +709,11 @@ it('has money in Korea, the Pyu cities, Himyar and Bornu, and silver and gold fu
 	expect(refs('X-NGK', 1350)).toEqual(['h:Empire of Kanem']);
 	expect(refs('X-NGK', 1650)).toEqual(['h:Bornu Empire']);
 	expect(refs('X-MLC', 1340)).toEqual(['h:Mali Empire']);
-	expect(refs('X-XRS', 600)).toContain('h:Avar Khaganate');
-	expect(refs('X-XRS', 627)).not.toContain('h:Avar Khaganate');
+	// Paid to the Avars, and not known as money among them (Bollók)
+	expect(refs('X-XRS', 600)).not.toContain('h:Avar Khaganate');
+	expect(refs('X-YES', -200)).toEqual(expect.arrayContaining(['h:Sabaeans', 'h:Qataban']));
+	expect(refs('X-YES', -100)).toEqual(['h:Qataban']);
+	expect(refs('X-TDT', 1873)).toEqual(['h:Wadai Empire']);
 	expect(refs('X-CNW', 950)).toContain('h:Liao Dynasty');
 	expect(refs('XAG', -1700)).toContain('h:Elam');
 	expect(refs('XAG', -600)).toContain('h:Median Kingdom');

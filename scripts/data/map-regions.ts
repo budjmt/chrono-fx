@@ -636,8 +636,6 @@ export const ALSO: Record<
 		// "The to-do list of the blank states" in docs/research/m0-data-sources.md
 		['h:Ostrogothic Kingdom', 500, 560],
 		['h:Vandal Kingdom', 439, 533, true],
-		// Paid by the empire each year from 574, up to 200,000 a year; found in graves, with copies
-		['h:Avar Khaganate', 574, 626, true],
 		// The only coins there: the state struck none
 		['h:First Bulgarian Empire', 900, 1017, true],
 		['h:Visigothic Kingdom', 426, 583, true],
@@ -878,7 +876,7 @@ export const ALSO: Record<
 		['h:Chámpa', 960, 1433, true],
 		// Fields sold, let and pledged for silver at Susa, under the Sukkalmahs
 		['h:Elam', -1899, -1599, true],
-		// Cut silver hoarded at Nush-i Jan, about 600 BCE
+		// Cut silver hoarded at Nush-i Jan, about 600 BCE: “silver currency” to the British Museum
 		['h:Median Kingdom', -614, -550, true],
 		['h:Cambodia', 1440, 1594, true]
 	],
@@ -979,6 +977,7 @@ export const ALSO: Record<
 		['h:Baekje', 535, 660, true],
 		// Its market price in the capital in 654–661; the bolt’s size was set in 665
 		['h:Silla', 654, 681, true],
+		// Its village registers give each village a hemp field, for the cloth owed to the state
 		['h:Unified Silla', 682, 935, true],
 		// Beside rice; everyday money when coarse cloth was banned, until 1002
 		['h:Goryeo', 936, 1391, true],
@@ -988,10 +987,17 @@ export const ALSO: Record<
 	],
 	'X-MMP': [
 		['h:Pyu City-States', 500, 832, true],
-		// The “rising sun” coins of Oc Eo and Angkor Borei, whole and cut in wedges
+		// More than 500 “rising sun” coins and cut fractions, a design of about the 5th century, from its
+		// cities of Oc Eo and Angkor Borei (Harris and others 2025)
 		['h:Funan', 500, 627, true]
 	],
 	'X-YEH': [['h:Himyarite Kingdom', 1, 199, true]],
+	// "The weak ones reviewed" there
+	'X-YES': [
+		['h:Sabaeans', -324, -149, true],
+		['h:Qataban', -324, -66, true]
+	],
+	'X-TDT': [['h:Wadai Empire', 1811, 1885, true]],
 	'X-NGK': [
 		['h:Empire of Kanem', 1337, 1384, true],
 		// Taxes were taken in it in the 17th century; cowries came in about 1849
@@ -1839,6 +1845,25 @@ export const STATE_NOTES: Record<ShapeRef, StateNote[]> = {
 			url: 'https://www.rivisteweb.it/doi/10.1410/34283'
 		}
 	],
+	// "The weak ones reviewed" there
+	'h:Avar Khaganate': [
+		{
+			from: 574,
+			to: 626,
+			text: 'The Eastern Roman Empire paid the Avars millions of gold coins in these years, but fewer than a hundred have been found from their time. That they were spent as money here isn’t known.',
+			source: 'Bollók, A Century of Gold',
+			url: 'https://real.mtak.hu/138885/1/A%20Century%20of%20Gold.pdf'
+		}
+	],
+	'h:Hadhramaut': [
+		{
+			from: -299,
+			to: 305,
+			text: 'Its coins were of bronze, some of them very large. What they were worth isn’t known.',
+			source: 'CoinWeek, Ancient Coinage of Yemen',
+			url: 'https://coinweek.com/coinweek-ancient-coin-series-ancient-coinage-of-yemen/'
+		}
+	],
 	'h:Kazakh Khanate': [
 		{
 			from: 1468,
@@ -2035,6 +2060,8 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 	'X-KRC': (['KP', 'KR'] as const).map((c) => [`t:${c}`, 244, null]),
 	'X-MMP': [['t:MM', 500, null]],
 	'X-YEH': [['t:YE', 1, null]],
+	'X-YES': [['t:YE', -324, null]],
+	'X-TDT': [['t:TD', 1811, null]],
 	'X-NGK': (['NG', 'TD'] as const).map((c) => [`t:${c}`, 1337, null]),
 	'X-INU': [['t:IN', 1015, null]],
 	'X-UAC': [['t:UA', 1441, null]],

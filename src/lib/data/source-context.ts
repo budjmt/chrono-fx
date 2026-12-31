@@ -4865,13 +4865,19 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'The usual weight of the Pyu cities’ coins. Their silver hasn’t been tested in the sources read, so they are counted as pure.'
+			'The usual weight of the Pyu cities’ coins. How much of it is silver comes from tests reported in another study.'
 	},
 	'kirfel-himyar': {
 		group: 'fx',
 		tier: 'E',
 		context:
-			'The silver found in a museum’s Himyarite coins, tested without damage. The weight is a typical one from another source, and coins varied a lot.'
+			'The silver found in a museum’s coins of ancient Yemen, tested without damage. The weight is a typical one from another source, and coins varied a lot.'
+	},
+	'nachtigal-wadai': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What a traveller found at the market of Wadai’s capital in 1873. Sellers often wanted beads instead, and his own figures for the dollar differ.'
 	},
 	'barth-bornu': {
 		group: 'fx',

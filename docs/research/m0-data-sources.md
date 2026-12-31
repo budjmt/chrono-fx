@@ -4763,7 +4763,32 @@ The Xiongnu, the Wusun, the Türks and the Yenisei Kyrgyz are drawn for the year
 
 **Blank states** rose from 26.4% to 26.9% of the map's area times years to 1885 (derived; those with a note count as blank).
 
+## The weak ones reviewed (2026-12-31, R-175)
+
+The blank share stays at 24.3%: what Wadai, Saba and Qataban fill is about what the Avars give back. The user's rule: a well-supported inference may stand, a vague one may not, and payment from outside isn't use as money.
+
+**Last round's weak entries**
+
+| Entry                              | What was found                                                                                                                                                                                                                                                                                                                                                         | Now                                                                                                      |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Solidi, Avars, 574–626             | [Bollók, _A Century of Gold_](https://real.mtak.hu/138885/1/A%20Century%20of%20Gold.pdf), p. 84: of roughly 6.3 million solidi paid, "fewer than one hundred gold coins minted before 626" come from secure Avar contexts, and a part of the payments never came as coins. R-166 had already left them out                                                             | **Taken off**, with a note in their place                                                                |
+| Silver, Medes, 615–551 BCE         | The British Museum calls its share of the Nush-i Jan hoard "[part of a hoard of silver currency](https://artsandculture.google.com/asset/part-of-a-hoard-of-silver-currency/BQF4skKbp5o0oQ)". A search extract of the Metropolitan Museum's page has silver bullion as the primary form of money in Iran before coins; the page itself refused scripts and wasn't read | Kept. It is still one hoard, and Vargyas's reviewer still doubts it                                      |
+| Pyu coin, Funan, 500–627           | [Harris and others 2025, _Antiquity_](https://www.cambridge.org/core/product/D230C1E8E1D8F71B8E4E5B7D31885C91/core-reader): more than 500 whole coins and cut fractions from Oc Eo and Angkor Borei, "most likely functioning both as currency and as stores of bullion value"; the design is of about the 5th century, and Funan's sites of the 1st to the 7th        | Kept, and the dates no longer rest on the Pyu cities alone                                               |
+| Pyu coin's value                   | The same: "a typical silver purity … of 80–90 per cent"                                                                                                                                                                                                                                                                                                                | **7.65 g in place of 9 g**, which had counted it as pure                                                 |
+| Hemp cloth, Unified Silla, 682–935 | The village registers give each of four villages a hemp field of about 1 _gyeol_, whose crop is taken to have gone to the state as cloth ([Encyclopedia of Korean Culture](https://encykorea.aks.ac.kr/Article/E0017433)). They are dated to 695, 755 or 815 by different scholars (search extract of LibreTexts)                                                      | Kept, now on evidence from within the years: a tax in cloth, as in Goguryeo. No price in cloth was found |
+
+**New, dotted**
+
+- **Wadai cotton strip, _tekaki_ (`X-TDT`), 1811–1885.** El-Tounsy (p. 65) has the sultan Sabun, who died in 1811, send him a load of strips "used as money". In 1873 Nachtigal was given 50, worth about 8 Maria Theresa thalers (p. 67), hired six men for four (p. 121), and saw taxes reckoned in them (p. 125). Value: 6.25 to the thaler, D; hardly more than 6 on the market (p. 162), and 10 by his price of milk (p. 161). He says they did the work of a fixed measure "only very imperfectly", as sellers often wanted beads. El-Tounsy's translator notes (p. 165) that trade was by exchange, or priced in enslaved people, and that gold and silver were little used.
+- **South Arabian silver unit (`X-YES`), Saba 325–150 BCE, Qataban 325–67 BCE.** About 5.5 g ([CoinWeek](https://coinweek.com/coinweek-ancient-coin-series-ancient-coinage-of-yemen/)); 86.5% silver in the copies of Athens's old owls and 99.7% in those of the new style ([Kirfel and others 2011](https://d-nb.info/1231947721/34), p. 947). D. That Qataban's later coins are of the second group is an inference: CoinWeek says it copied the new style. Qataban's didrachm of about 350–320 BCE (8.38 g) is on another standard, so the start is Saba's.
+
+**Notes only:** the Avars, 574–626; the Hadhramaut, 300 BCE – 305, whose coins were of bronze, with no value found.
+
+**Looked for, not found:** Alodia (nothing on how people paid; a search extract has the southern kingdoms trade by barter, but the page it names doesn't say so); the Kipchaks once more (only the customs of later peoples); the Minaeans' own coins. Heidelberg's journal pages (Zapolska 2017, on the Avars' solidi) are behind a bot check and weren't opened.
+
 ## The largest blanks (2026-12-29, R-175)
+
+**Corrected on 2026-12-31** in [the section above](#the-weak-ones-reviewed-2026-12-31-r-175): the Avars' solidi were taken off, and the Pyu coin's value lowered.
 
 The blank share goes from 25.4% to 24.3%. Everything added is dotted, except the first years of Mali's cowries. No free picture was found for the four new currencies.
 

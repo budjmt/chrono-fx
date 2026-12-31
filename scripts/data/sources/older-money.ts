@@ -5,11 +5,46 @@
  * with a weight only. The evidence is in docs/research/m0-data-sources.md, "Medieval money for the map".
  */
 import type { Currency, Tier, Year } from '../../../src/lib/domain/types.js';
-import { book, citeText, read, wiki, type Citation } from '../cite.js';
+import { doc, book, citeText, read, wiki, type Citation } from '../cite.js';
 import type { AncientAnchor, AncientSeries } from './ancient.js';
 import { TROY_OUNCE } from './bullion.js';
 
 export const OLDER_MONEY: Currency[] = [
+	{
+		id: 'X-YES',
+		name: 'South Arabian silver unit (Saba and Qataban)',
+		aliases: ['Saba', 'Sheba', 'Sabaean', 'Qataban', 'drachm', 'owl', 'Marib', 'Timna', 'Yemen'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// Saba's from the “late 4th” century BCE; Qataban's to the end of its borders on the map.
+		validFrom: -324,
+		validTo: -66,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
+		id: 'X-TDT',
+		name: 'Wadai cotton strip (tekaki)',
+		aliases: [
+			'tekaki',
+			'tékâki',
+			'toqqiya',
+			'tokkiya',
+			'ferda',
+			'cotton',
+			'cloth',
+			'Ouaddaï',
+			'Abéché'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'africa',
+		// The sultan Sabun, who gave El-Tounsy a load of them, died in 1811.
+		validFrom: 1811,
+		validTo: 1885,
+		kind: 'national'
+	},
 	{
 		id: 'X-KRC',
 		name: 'Korean hemp cloth (bolt)',
@@ -851,6 +886,25 @@ const BUKHARAN: Point[] = [
 
 // ── The to-do list of the blank states (2026-12-28) ──────────────────────────
 export const LISTED = {
+	YESw: read(
+		'CoinWeek, “Ancient Coinage of Yemen”',
+		'https://coinweek.com/coinweek-ancient-coin-series-ancient-coinage-of-yemen/',
+		'for centuries, South Arabian silver coins were based on a local unit of about 5.5 grams'
+	),
+	YESf: read(
+		'Kirfel, Kockelmann and Yule, “Non-destructive chemical analysis of Old South Arabian coins”, Archaeometry 53 (2011), p. 947',
+		'https://d-nb.info/1231947721/34',
+		[
+			'16 Old Style Athenian Imitations with 86.5%',
+			'16 New Style Athenian Imitations with 99.7% silver'
+		]
+	),
+	TDT: doc('nachtigal-1889-3', ['auf dem Markte ausgeboten wurde, kaum mehr als 6 Teqäqi']),
+	MMPf: read(
+		'Harris and others, “Rising Sun/Srivatsa coins”, Antiquity (2025)',
+		'https://www.cambridge.org/core/product/D230C1E8E1D8F71B8E4E5B7D31885C91/core-reader',
+		'Chemical analyses reveal a typical silver purity for these coins of 80–90 per cent, in some cases as high as 99.7 per cent'
+	),
 	KRC: read(
 		'高麗史, vol. 79, 食貨二, 貨幣 (1356)',
 		'https://zh.wikisource.org/wiki/高麗史/卷七十九',
@@ -1059,11 +1113,45 @@ const KRC_POINTS: Point[] = [
 const MMP_POINTS: Point[] = [
 	{
 		years: [500, 832],
-		grams: 9,
+		grams: 9 * 0.85,
+		low: 9 * 0.8,
+		high: 9 * 0.997,
 		tier: 'D',
 		source: 'met-lost-kingdoms',
-		how: 'One coin: about 9 g, counted as pure silver, as no assay was found. Finds at Halin and Oc Eo weigh up to a gram or two more or less.',
-		cites: [LISTED.MMP]
+		how: 'One coin: about 9 g, of which 80 to 90% is silver in most of those tested, taken as 85%: 7.65 g (derived).',
+		cites: [LISTED.MMP, LISTED.MMPf]
+	}
+];
+const YES_POINTS: Point[] = [
+	{
+		years: [-324, -149],
+		grams: 5.5 * 0.865,
+		tier: 'D',
+		source: 'kirfel-himyar',
+		how: 'One unit of about 5.5 g, with the 86.5% silver found on average in 16 copies of Athens’s old owls: 4.76 g (derived). The coins’ dates are approximate.',
+		cites: [LISTED.YESw, LISTED.YESf]
+	},
+	{
+		years: [-148, -66],
+		grams: 5.5 * 0.997,
+		tier: 'D',
+		source: 'kirfel-himyar',
+		how: 'One unit of about 5.5 g, with the 99.7% silver found on average in 16 copies of Athens’s new style of owl, the pattern of Qataban’s coins by then: 5.48 g (derived).',
+		cites: [LISTED.YESw, LISTED.YESf]
+	}
+];
+CITES.push({ label: 'OLDER X-TDT 1873', cite: LISTED.TDT });
+const TEKAKI: AncientAnchor[] = [
+	{
+		alone: true,
+		value: 6.25,
+		low: 6,
+		high: 10,
+		tier: 'D',
+		source: 'nachtigal-wadai',
+		year: 1873,
+		span: 1,
+		note: `Fifty strips, a gift of the king’s, were worth about eight Maria Theresa thalers at Abéché in 1873: 6.25 to the thaler (derived; Nachtigal, p. 67). On the market it fetched hardly more than 6, and he also counts half a strip as a twentieth of a thaler, or 10. ${citeText(LISTED.TDT)}`
 	}
 ];
 const YEH_POINTS: Point[] = [
@@ -1640,6 +1728,8 @@ const JAVA: Point[] = [
 ];
 
 export const OLDER_SERIES: AncientSeries[] = [
+	{ id: 'X-YES', hub: 'XAG', reach: 0, anchors: points('X-YES', YES_POINTS) },
+	{ id: 'X-TDT', hub: 'X-ATT', reach: 0, anchors: TEKAKI },
 	{ id: 'X-KRC', hub: 'XAG', reach: 0, anchors: points('X-KRC', KRC_POINTS) },
 	{ id: 'X-MMP', hub: 'XAG', reach: 0, anchors: points('X-MMP', MMP_POINTS) },
 	{ id: 'X-YEH', hub: 'XAG', reach: 0, anchors: points('X-YEH', YEH_POINTS) },
@@ -1698,6 +1788,17 @@ const RAPSON = (page: string, leaf: string, quote: string[]) =>
 	);
 
 export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
+	[
+		'X-YES',
+		read(
+			'CoinWeek, “Ancient Coinage of Yemen”',
+			'https://coinweek.com/coinweek-ancient-coin-series-ancient-coinage-of-yemen/',
+			[
+				'Arabia, like Egypt, had no silver mines, so silver was an exotic import. The earliest coins in the region were Athenian tetradrachms of the fifth century BCE.',
+				'As generations of die engravers made copies of copies, the designs deteriorated, so that the obverse head of Athena and the reverse owl become increasingly scraggly and schematic.'
+			]
+		)
+	],
 	[
 		'X-MMP',
 		wiki('Pyu city-states', [
