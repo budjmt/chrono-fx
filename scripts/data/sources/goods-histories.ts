@@ -69,7 +69,9 @@ export const GOODS_HISTORIES: Record<CurrencyId, Passage[]> = {
 			read(
 				'Al-Umari, 14th century, in “A forgotten African empire: the history of medieval Kānem”, African History Extra',
 				'https://www.africanhistoryextra.com/p/a-forgotten-african-empire-the-history',
-				'Their currency is a cloth that they weave, called dandi. Every piece is ten cubits long. They make purchases with it from a quarter of a cubit upwards. They also use cowries, beads, copper in round pieces and coined silver as currency, but all valued in terms of that cloth.'
+				[
+					'Regarding the Kānem heartland itself, the 14th century account of Al-Umari notes that “Their currency is a cloth that they weave, called dandi. Every piece is ten cubits long. They make purchases with it from a quarter of a cubit upwards. They also use cowries, beads, copper in round pieces and coined silver as currency, but all valued in terms of that cloth.'
+				]
 			)
 		),
 		// 1851: a village market, then the capital's.
@@ -370,13 +372,21 @@ export const GOODS_HISTORIES: Record<CurrencyId, Passage[]> = {
 		)
 	],
 	'X-USH': [
+		// John Kinnard, a Creek leader, to the Spanish governor of St Augustine, August 1790.
 		en(
-			SWAN('263 and 281', [
+			SWAN('261, 263 and 281', [
+				'Kinnard is a noted trader, farmer, and herdsman.',
+				'The following is a copy of a letter he dictated and sent to Don Juan Nepomecena de Quesada, the Governor of St. Augustine, in August, 1790.',
+				'Our people have had a talk given out here, that our beloved white man, James Allen, is put in jail by your talk, for making the red men take away Lang’s cattle, when Lang owed him 170 chalks, which was right. James Allen is our beloved white man, and must be given to us in twenty days back again, to buy our horses, as he did before.'
+			])
+		),
+		en(
+			SWAN('261, 263 and 281', [
 				'If the Indians were able to purchase for themselves, they would, however, prefer rifles in all cases, because they find them more sure and lasting : a good one will, at any time, command the price of 100 chalks, or $50, to be paid in skins or horses in the country.'
 			])
 		),
 		en(
-			SWAN('263 and 281', [
+			SWAN('261, 263 and 281', [
 				'If an Indian steals a horse, he is liable, by this law, to return him, or another of equal value, and pay a fine of thirty chalks, or fifteen dollars'
 			])
 		)
@@ -425,7 +435,7 @@ export const GOODS_HISTORIES: Record<CurrencyId, Passage[]> = {
 	'X-BRA': [
 		en(
 			LIMA_SUGAR(17, [
-				'They demanded that, in order for them “to be able to carry on living and to pay their debts, because otherwise the sugar mills and the farms will be empty and without capital”, the price of sugar should be officially set at 800 réis, and that “for such a price the creditors will be forced to accept it in payment of debts as if it was current money”.',
+				'the “good men and noble people of the captaincy” appealed to the local Camara, which was controlled by the sugar-mill owners and farmers. They demanded that, in order for them “to be able to carry on living and to pay their debts, because otherwise the sugar mills and the farms will be empty and without capital”, the price of sugar should be officially set at 800 réis, and that “for such a price the creditors will be forced to accept it in payment of debts as if it was current money”.',
 				'In Salvador, also in 1642, the local Council informed the king that due to the lack of money, which was being sent to Portugal by the merchants, there occurred a sharp drop in the price of sugar and other products.',
 				'white sugar was set at one thousand réis an arroba. The governor and the bishop were among those who signed the agreement'
 			])
@@ -433,13 +443,19 @@ export const GOODS_HISTORIES: Record<CurrencyId, Passage[]> = {
 	],
 	'X-BRK': [
 		pt(
-			LIMA_CLOTH('35 and 69', [
+			LIMA_CLOTH('35, 36, 41 and 69', [
 				'O pano era a moeda corrente mais importante no Maranhão, enquanto que o cacau era mais utilizado no Pará.'
+			])
+		),
+		pt(
+			LIMA_CLOTH('35, 36, 41 and 69', [
+				'em 1736, ao chegar do reino uma determinada quantidade de objetos e ferramentas como machados, ferros, pregos e munições ao custo total de 226$940 réis; a capitania do Pará deveria remeter a dita quantia em gêneros da terra em contrapartida. Foram enviadas dezessete sacas de cacau, contendo 70 arrobas',
+				'No Pará o mesmo ofício de escrivão dos contos recebia 160$000 réis, pagos em cacau que era considerado “bom dinheiro”.'
 			])
 		),
 		// La Condamine, who reached Pará in 1743.
 		pt(
-			LIMA_CLOTH('35 and 69', [
+			LIMA_CLOTH('35, 36, 41 and 69', [
 				'Em 1743 o viajante francês La Condamine aportou no Pará e deu uma descrição do comércio que havia com a metrópole.',
 				'Recebem as mercadorias da Europa em troca dos gêneros do país, que são, além de algum ouro em pó que transportam do interior das terras do lado do Brasil, todos os diferentes produtos úteis',
 				'e sobretudo, o cacau, que é a moeda corrente do país, e que constitui a riqueza dos habitantes'
@@ -502,20 +518,43 @@ export const GOODS_HISTORIES: Record<CurrencyId, Passage[]> = {
 	'X-BRP': [
 		pt(read(VIEIRA.citation, VIEIRA.url, 'O dinheiro desta terra é pano de algodão')),
 		pt(
-			LIMA_CLOTH(106, [
+			LIMA_CLOTH('51, 106 and 132–134', [
 				'Segundo a lei de 1688, um novelo de fio de algodão deveria valer 2 tostões (200 réis), como se fosse em moeda de prata ou em qualquer outra moeda, e o rolo de pano de algodão de cem varas deveria correr por 20$000 réis da mesma forma.',
 				'Ressaltavam os oficiais da Câmara que o pano de algodão era a “única moeda instituída no Estado”, devendo ser mantidos os valores citados.'
+			])
+		),
+		// The crown on soldiers' pay, 1712; a judge paid in yarn, 1725; the governor's report, 1748.
+		pt(
+			LIMA_CLOTH('51, 106 and 132–134', [
+				'A medida determinada pelo rei em 1708 estava sendo plenamente realizada.',
+				'sugeria que o pagamento deveria ser realizado sempre à vista dos oficiais de mostra, como se fazia no reino, dando-se a cada soldado 10 varas de pano e o mais nos quatro gêneros que corriam por dinheiro, que eram o cravo, o cacau, o açúcar e o tabaco.'
+			])
+		),
+		pt(
+			LIMA_CLOTH('51, 106 and 132–134', [
+				'Em 1725, o ouvidor-geral da capitania do Maranhão, Matias da Silva Freitas, escreveu uma carta',
+				'“na moeda da terra, e novelos de fio de algodão, em que todos eu tenho experimentado grandes prejuízos por achar por dentro cheio de fio podre, de redes velhas, de meias e trapos, muitas e muitas vezes sem o peso, que se requer',
+				'Em 1748, o governador Francisco Pedro de Mendonça Gurjão comentava sobre a sua chegada em São Luís',
+				'Segundo ele, o pano de algodão já era falsificado havia muito tempo',
+				'o rolo de cem varas se vendia com somente oitenta.',
+				'Esta deveria ser confiscada e queimada em praça pública como exemplo para os falsificadores'
 			])
 		)
 	],
 	'X-CLT': [
 		es(
-			URBINA('60 and 65', [
+			URBINA('60, 62 and 65', [
 				'El alerce llegó a ser la moneda de la provincia y el efecto que movía el comercio con el Perú.'
 			])
 		),
 		es(
-			URBINA('60 and 65', [
+			URBINA('60, 62 and 65', [
+				'En los siglos XVII y XVIII las tablas de alerce eran apreciadas en Lima, único lugar con el que los chilotes practicaban el comercio, cuando en verano llegaban los barcos desde el Callao a la feria de Chacao.',
+				'en 1743 el cabildo de Castro se lamentaba porque los alerzales están muy acabados'
+			])
+		),
+		es(
+			URBINA('60, 62 and 65', [
 				'Claudio Gay escribió en 1849 que en Calbuco las tablas de alerce son tan comunes que sirven de moneda y están recibidas como tal en todos los almacenes y bodegones',
 				'Es decir, fue moneda en Chiloé durante, al menos, dos siglos.',
 				'En Calbuco decir una tabla era lo mismo que decir un real, aunque en realidad 4 tablas equivalían a un real en 1842'
@@ -538,6 +577,13 @@ export const GOODS_HISTORIES: Record<CurrencyId, Passage[]> = {
 			CHAUNU([
 				// The web edition's OCR has “camicería”, “pulperfas”, and “cou” for “con” above.
 				'en la carnicería como en las demas pulperías, tavernas y las demas cosas'
+			])
+		),
+		// The council in 1603, asking the king for small coin that would not leave.
+		es(
+			CHAUNU([
+				'en reales sensillos, de a 2 y de a 4, para que dandoles el valor de los d(i)chos reales en oro o perlas o plata se repartan entre los vecinos della',
+				'se les pueda echar contramarca y señal de esta ciudad para que no puedan salir della'
 			])
 		)
 	]

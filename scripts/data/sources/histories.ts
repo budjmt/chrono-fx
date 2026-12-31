@@ -809,7 +809,8 @@ export const HISTORIES: History[] = [
 				])
 			),
 			ru(
-				pogrebetsky('62, 90, 125', [
+				pogrebetsky('61–62, 90, 125', [
+					'в связи с возможным бойкотом новых русских денежных знаков иностранными резидентами вплоть до закрытия ими торговых помещений, Торгово-Промышленная Палата и Биржевой Комитет об‘являют, что нормальное течение жизни нашей русской торговли отнюдь не должно быть этим нарушено и призывают торгово-промышленный класс во имя сохранения русского денежного знака на всемерную поддержку выпущенных новых кредитных билетов',
 					'9-го июня в виде протеста против денежной реформы японцы и китайцы на несколько часов закрыли магазины и лавки.',
 					'Средний курс за август был равен 84 руб. 22 коп., а за первые 9 дней сентября курс упал до 173 руб.',
 					'Средний курс частного рынка за ноябрь составлял 1938 рублей, за декабрь—1760 рублей.'
@@ -825,11 +826,15 @@ export const HISTORIES: History[] = [
 		id: 'X-RUC',
 		excerpts: [
 			ru(
-				pogrebetsky('254–257, 290', [
+				pogrebetsky('254–262, 277–278, 290', [
 					'Впоследствии боны эти получили общеизвестное название: купюры по пятьсот рублей — «голубки» и купюры по 100 руб. — «воробьи».',
 					'Выпуск этих бон производился Читинск. Отд. Госбанка с 18-го февраля по 17-ое августа 1920 года.',
 					'семеновские боны котировались уже в 350-400 рублей',
-					'Денежные знаки, выпущенные правительством Семенова всех достоинств, а также денежные знаки всех видов и достоинств Сибирского Правительства к обращению не допускаются.'
+					// The first half of June: the press outran its ink, so the notes changed colour.
+					'В первой половине июня курс на читинские боны упал до 5.000 рублей. Между тем, эмиссии не предвиделось и конца, печатный станок работал без устали, не хватало лишь краски и это вынуждало менять цвет выпускаемых бон.',
+					'Денежные знаки, выпущенные правительством Семенова всех достоинств, а также денежные знаки всех видов и достоинств Сибирского Правительства к обращению не допускаются.',
+					'Закон этот не оказал никакого влияния на хождение семеновских бон, ибо еще много ранее опубликования его, как отметили мы, знаки эти перестали приниматься рынком.',
+					'Следовательно, оказалось из‘ятым лишь около 15% общей суммы эмиссии'
 				])
 			)
 		]
@@ -3557,7 +3562,7 @@ export const HISTORIES: History[] = [
 			),
 			en(
 				wiki('History of Chinese currency', [
-					'They established the Central Reserve Bank of China (中央儲備銀行, pinyin: Zhōngyāng Chǔbèi Yínháng) which began issuing CRB yuan in 1941. Although initially set at par with the Nationalist fabi, it also was arbitrarily changed to equal 0.18 Japanese military yen.',
+					'reorganized into the Nanjing National Government (南京國民政府) in 1940. They established the Central Reserve Bank of China (中央儲備銀行, pinyin: Zhōngyāng Chǔbèi Yínháng) which began issuing CRB yuan in 1941. Although initially set at par with the Nationalist fabi, it also was arbitrarily changed to equal 0.18 Japanese military yen.',
 					"In 1945, the collaborationist regime's currency was also replaced by the Nationalist fabi at 200 CRB yuan = 1 fabi."
 				])
 			)
@@ -5148,7 +5153,7 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Belize dollar',
-					'At that time, the Canadian dollar was on the gold standard, and one Canadian dollar was equal to one American dollar. This is the point where the currency history of British Honduras diverges from that of the rest of the British West Indies. In 1885, 1 cent coins were issued, followed by higher denominations in 1894. This year also saw the first issue of banknotes by the government and a switch from the silver Guatemalan peso to the gold U.S. dollar as the base for the currency, with $4.866 = 1 pound. The rate of $4.866 as opposed to $4.80 is explained by the fact that when the US dollar was first created in 1792, it was based on the average weight of a selection of worn Spanish dollars. Hence, the US dollar was at a slight discount in relation to the Spanish dollar. Following the introduction of the US dollar gold standard to British Honduras, the 25 cent coins were referred to as shillings due to their closeness in value to shilling sterling.'
+					'a new currency was introduced into British Honduras based on the US dollar, bringing British Honduras into line with Canada. At that time, the Canadian dollar was on the gold standard, and one Canadian dollar was equal to one American dollar. This is the point where the currency history of British Honduras diverges from that of the rest of the British West Indies. In 1885, 1 cent coins were issued, followed by higher denominations in 1894. This year also saw the first issue of banknotes by the government and a switch from the silver Guatemalan peso to the gold U.S. dollar as the base for the currency, with $4.866 = 1 pound. The rate of $4.866 as opposed to $4.80 is explained by the fact that when the US dollar was first created in 1792, it was based on the average weight of a selection of worn Spanish dollars. Hence, the US dollar was at a slight discount in relation to the Spanish dollar. Following the introduction of the US dollar gold standard to British Honduras, the 25 cent coins were referred to as shillings due to their closeness in value to shilling sterling.'
 				)
 			)
 		]
@@ -6245,7 +6250,7 @@ export const HISTORIES: History[] = [
 			),
 			en(
 				flatt1988([
-					'They began to pay a premium of up to 30% for Peruvian coins of the full legal fineness.',
+					'If the people did not know that the coins had lost a significant part of their value, the foreign merchants did. They began to pay a premium of up to 30% for Peruvian coins of the full legal fineness.',
 					'by the first part of 1839, the only coins remaining in circulation in all of Peru were the debased pesetas and cuatros of Bolivia and South Peru.',
 					'The poor had suffered the most because they were unable to increase the price of their labor; having little money, they would not benefit from the reimbursement.',
 					'No provision was made for recall of the existing moneda feble, but the debased peso’s value was established as 80 centavos worth of the new coins.'
@@ -8802,7 +8807,7 @@ export const HISTORIES: History[] = [
 			),
 			en(
 				doc('yurovsky-1925-chervonets', [
-					'Its action took the form of granting the State Bank authority to issue notes, and it was in this manner that the Tchervonetz came into existence.',
+					'granting the State Bank authority to issue notes, and it was in this manner that the Tchervonetz came into existence.',
 					'The issue commenced at the end of November, 1922',
 					'it was not until the beginning of the Autumn of 1923, that the Tchervonetz began to be used for the calculation of wages.',
 					'The relation of the Tchervonetz to the pound and dollar began indeed to acquire real significance ; and thanks to this relation the bank notes began actually to represent gold, and prices expressed in Tchervontzi, to assume the character of gold prices.'
@@ -9881,10 +9886,10 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
-				wiki(
-					'Bank of Chōsen',
+				wiki('Bank of Chōsen', [
+					'the Bank of Korea was renamed the Bank of Chōsen by Japanese law in March 1911.',
 					'Its monetary role was modelled on that of the Bank of Japan, with the key difference that it was allowed to use BOJ banknotes as currency reserve alongside gold and silver. It was responsible for issuing currency in Korea, regulated domestic prices, serviced international trade. Its banknotes had legal tender status in Korea and also in the Kwantung Leased Territory and the South Manchuria Railway Zone; they could be exchanged one-to-one with those of the Bank of Japan.'
-				)
+				])
 			),
 			en(
 				wiki(
@@ -10016,7 +10021,7 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'West African Currency Board',
-					'It kept a reserve in British pound sterling for 100 percent of its issuance of coins and notes.'
+					'Established in London, the Currency Board started operations in 1913. It kept a reserve in British pound sterling for 100 percent of its issuance of coins and notes.'
 				)
 			),
 			en(
@@ -11018,7 +11023,7 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Israeli new shekel',
-					'This trend culminated in the old shekel experiencing hyperinflation in the early 1980s. After inflation was contained as a result of the 1985 Economic Stabilization Plan, the new shekel was introduced'
+					'Both it and its predecessor, the Israeli pound, experienced frequent devaluations against foreign currencies during the 1960s and 1970s. This trend culminated in the old shekel experiencing hyperinflation in the early 1980s. After inflation was contained as a result of the 1985 Economic Stabilization Plan, the new shekel was introduced'
 				)
 			),
 			en(
@@ -11706,14 +11711,15 @@ export const HISTORIES: History[] = [
 		excerpts: [
 			en(
 				wiki('North Yemeni rial', [
-					'During the reign of Imam Yahya, the first rial coins were issued. Denominations were given on coins as a fraction of the rial, with the "honorific" Imadi appearing on the coins of Imam Yahya and Ahmadi on the coins of Imam Ahmad.'
+					'During the reign of Imam Yahya, the first rial coins were issued. Denominations were given on coins as a fraction of the rial, with the "honorific" Imadi appearing on the coins of Imam Yahya and Ahmadi on the coins of Imam Ahmad.',
+					'Unusually, the 1⁄16 and 1⁄8 rial coins were pentagonal.'
 				])
 			),
 			en(
 				read(
 					'World Bank, report EMA-25a (16 October 1970), p. 33',
 					'https://documents.worldbank.org/curated/en/463271468170362225/pdf/multi0page.pdf',
-					'Prior to that date, the only currency in use was the Maria Theresa thaler which had a fixed silver content.'
+					'The problem of modern monetary management only arose after the introduction of paper money in 1964. Prior to that date, the only currency in use was the Maria Theresa thaler which had a fixed silver content.'
 				)
 			),
 			en(
@@ -11952,7 +11958,7 @@ export const HISTORIES: History[] = [
 		excerpts: [
 			en(
 				wiki('Ilkhanate', [
-					'His vizir Sadr-ud-Din Zanjani tried to bolster the state finances by adopting paper money from the Yuan dynasty, which remained largely unsuccessful.'
+					"Gaykhatu had to buy the support of his followers and as a result, ruined the realm's finances. His vizir Sadr-ud-Din Zanjani tried to bolster the state finances by adopting paper money from the Yuan dynasty, which remained largely unsuccessful."
 				])
 			),
 			en(
@@ -12102,6 +12108,7 @@ export const HISTORIES: History[] = [
 					'In 2000, a new ruble was introduced at a rate of 1 new ruble = 1,000,000 second rubles. This new currency consists of both coins and banknotes.',
 					'Coins dated 2000 were struck in Warsaw and transported via Ukraine to Transnistria in trucks belonging to the Transnistrian Republican Bank.',
 					'on 18 November 2005, the Tiraspol Mint (Тираспольский монетный двор) was opened',
+					'On 22 August 2014, the Transnistrian Republican Bank issued coins made of composite materials and come in denominations of 1, 3, 5 and 10 rubles.',
 					'The Transnistrian ruble is generally not accepted as currency outside of Transnistria'
 				])
 			)

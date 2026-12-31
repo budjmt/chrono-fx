@@ -1119,7 +1119,7 @@ export const LISTED = {
 		"Krishnaraja's extant coins are all of silver, round in shape, and 29 grains in weight."
 	]),
 	XRN: wiki('Nummus', [
-		'These were small, badly struck coins, weighing less than 1 gram, forming the lowest denomination of Byzantine coinage.',
+		'The term nummus is now usually applied solely to the 5th–7th century Byzantine issues. These were small, badly struck coins, weighing less than 1 gram, forming the lowest denomination of Byzantine coinage.',
 		'They were valued officially at 1⁄7,200 of the gold solidus but more usually rated to 1⁄6,000 or 1⁄12,000.'
 	]),
 	INU: read(
@@ -1128,6 +1128,7 @@ export const LISTED = {
 		['Weight: 3.72 gms', 'Weight: 3.88 gm', 'Weight: 3.8 gm']
 	),
 	INUh: wiki('Hoysala Kingdom', [
+		'King Vishnuvardhana\'s coins had the legends "victor at Nolambavadi"',
 		'Their gold coin was called Honnu or Gadyana and weighed 62 grains of gold.'
 	]),
 	XKHc: read(
@@ -1156,7 +1157,7 @@ export const LISTED = {
 		'purchased 1,370 horses for 10,545 taels of silver'
 	),
 	XKS: read(
-		'A. Levshin, Описание киргиз-казачьих… орд и степей (1832), pp. 376 and 396',
+		'A. Levshin, Описание киргиз-казачьих… орд и степей (1832), pp. 375–376 and 394–396',
 		'https://vostlit.narod.ru/Texts/Dokumenty/M.Asien/XIX/1820-1840/Levschin/text18.htm',
 		[
 			'Овца служит ему для определения цены вещам вместо денег.',
@@ -2175,10 +2176,10 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			'443',
 			'The standard weight for the base denomination remained at 1 misqāl (4.8 g).'
 		),
-		wiki(
-			'Khanate of Bukhara',
+		wiki('Khanate of Bukhara', [
+			'Baqi Muhammad Khan, despite his short reign, carried out administrative, tax and military reforms in the country',
 			'He issued coins with the inscription Baqi Muhammad Bahadurkhan and the names of the first four caliphs.'
-		),
+		]),
 		DAVIDOVICH('445', [
 			'During the third stage, tangas were minted with 35–22.5 per cent silver content.',
 			'When the treasury had collected a large quantity of these ‘good’ tangas, they were secretly melted down, and from each were cast four. Thus, each of the new tangas had a silver content of around 9 per cent.',
@@ -2348,14 +2349,21 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		read(
 			'S. P. Tyukhteneva, “One Hyphen – One Hundred: Revisiting the Issue of Livestock Count among the Turko-Mongolian Peoples”, Bulletin of the Kalmyk Institute for Humanities (2017), p. 132',
 			'https://kigiran.elpub.ru/jour/article/download/533/1748',
-			'один бодо равен одной лошади или одной корове, или пяти овцам, а один верблюд был равен двум бодо'
+			[
+				'По более поздним сведениям, содержащимся в своде законов 1640 г.',
+				'один бодо равен одной лошади или одной корове, или пяти овцам, а один верблюд был равен двум бодо',
+				'при наделении девушки по выходу замуж приданым в виде скота родители могли озвучить его размер числом голов скота в десять бодо. Это не означает, что обязательно будут даны десять лошадей или десять коров.'
+			]
 		),
 		LISTED.XBD
 	],
 	[
 		'X-XKS',
 		read(LISTED.XKS.citation, LISTED.XKS.url, [
+			'Стада овец изумляют здесь многочисленностию своею.',
+			'Богатейшие из киргизов имеют оных тысяч по двадцати.',
 			'он питается мясом ее, он укрывается от холода шубою, выделанною из ее кожи, покрывает жилище свое войлоками из ее шерсти, получает от нее молоко и любимый свой курт. Овца служит ему для определения цены вещам вместо денег, и наконец, она же составляет главнейший предмет торговли его со всеми соседними народами',
+			'променивают и продают в течение всего года товары,большею частию российских фабрик, и хлеб, а от киргизов выменивают и покупают до 100 000 баранов',
 			'по средней цене минувшего 1827 года, именно по 6 руб. 50 коп.'
 		])
 	],
@@ -2364,10 +2372,13 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		wiki('Xinjiang coins', 'The Dzungars minted pūl (a red copper coin).'),
 		LISTED.XYP,
 		read(
-			'O. Klimeš, on the Xinjiang cast cash in the Náprstek Museum, Annals of the Náprstek Museum (2004), p. 121',
+			'O. Klimeš, on the Xinjiang cast cash in the Náprstek Museum, Annals of the Náprstek Museum (2004), pp. 111, 112 and 121',
 			'https://publikace.nm.cz/file/a89f5fe0b6dd468a93e70057760f0c04/29696/ANpM_2004_7_Klimes_ocred.pdf',
 			[
-				'Junggar pul circulated chiefly in southern Xinjiang since the initiation of their manufacture, ie. 1700 roughly, till 1768, when the Qing authorities completed their reclamation and started recasting them into the new red cash.'
+				'Junggar pul circulated chiefly in southern Xinjiang since the initiation of their manufacture, ie. 1700 roughly, till 1768, when the Qing authorities completed their reclamation and started recasting them into the new red cash.',
+				'General Zhao Hui in his petition to Qianlong Emperor in July 1759 proposed reclaiming the pul from local population, melting it and using the scrap pul copper for casting new Qing cash.',
+				'Besides recasting pul the mint also used a lesser amount of Qing military equipment, such as cannons.',
+				'In 1760-1762, the reclamation rate of pul for red cash was set at 2:1. In this period, the Qing government managed to reclaim 6 300 000 pul'
 			]
 		),
 		wiki('Red cash', [
@@ -2380,7 +2391,12 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		read(LISTED.XDF.citation, LISTED.XDF.url, [
 			'Le toukkiyéh est une pièce d’étoffe de coton, longue de dix pyks',
 			'et large d’un pyk. Cette étoffe est de deux sortes : le chykéh, qui est un tissu léger et lâche ; le katkât, qui est un tissu fort et serré. Quatre toukkiyéh de chykéh valent un talari d’Espagne ; quatre toukkiyéh et demi de katkât valent également un talari.',
-			'On ne connaît au Dârfour ni le mahboub, pièce de vingt piastres de Constantinople, ni la piastre, ni le franc'
+			'On ne connaît au Dârfour ni le mahboub, pièce de vingt piastres de Constantinople, ni la piastre, ni le franc',
+			'A Noumleh et dans ses environs, les oignons sont la monnaie usitée pour se procurer les choses de médiocre valeur.',
+			'Les autres objets s’achètent avec les toukkiyéh',
+			'Au marché de Râs-el-Fyl, on a pour monnaie le hachâchah ou sarcloir.',
+			'les prix se font de un à vingt sarcloirs ; au delà, on achète avec le toukkiyéh',
+			'Il est digne de remarque que presque chaque contrée du Dârfour a des monnaies particulières et diffère des autres dans l’appréciation des matières d’échange'
 		])
 	],
 	[
@@ -2510,8 +2526,15 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	[
 		'X-HUA',
 		COINWEEK([
+			'Stephen was crowned as the first Hungarian king in 1000 (or 1001). As a symbol of sovereignty, he received from the German emperor a replica of the Holy Lance',
+			'This relic appears on a rare silver denar, probably issued at the royal capital, Esztergom, for Stephen’s coronation. The type was unknown until the discovery of about 40 pieces in a mixed hoard in 1968',
+			'a hand grasps the spear, adorned with a fringed pennant. The Latin inscription is LANCEA REGIS (“Spear of the King”).',
 			'Stephen’s common regular coinage began around 1020, crude denars modeled on contemporary German coins, both sides bearing a short cross with wedges in the angles',
+			'“The letters are straggly and badly formed, as if made by workmen to whom writing was unfamiliar',
+			'Coloman “the Learned”',
+			'became king in 1096.',
 			'About a dozen different denar types are known from this reign, mostly common, neatly struck on small flans (10-12 mm, about 0.35 gram)',
+			'In 1217, Andrew went on Crusade to the Holy Land',
 			'The cost of this adventure was so great he was forced to debase the coinage, which fell to about 75% silver.'
 		])
 	],

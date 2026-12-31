@@ -5771,3 +5771,16 @@ There was no Mexican currency before independence called the Mexican dollar. Unt
 - **Name:** `MXP` was "Mexican Silver Peso (1861–1992)", CLDR's years, though its data here start in 1822. It is now "(1822–1992)", can be searched as "Mexican dollar", and it and `X-XSD` have a note on the name.
 - **Links:** every "Mexican dollar" in the app's texts was checked against its date. One was wrong: Jackson's of 1809, on the Moroccan mithqal's page (`X-MAM`), now goes to `X-XSD`.
 - **Pages:** `MXP` (the old peso's following in Mexico, Kemmerer p. 469), `X-CNO` (the coin cut by 80 percent in 182 BCE and Jia Yi's protest, von Glahn p. 35), `X-TDT` (a sultan of Wadai made to give up a coinage, El-Tounsy p. xv; what a strip bought, Nachtigal p. 269) and `X-SUA` (its end in the rouble of 1923, Yurovsky p. 48; a clause quoted without its subject was taken out).
+
+### 2026-12-31: Ten more short pages, from sources read in full (R-128)
+
+Each gained dated incidents from the work it already cited. None changes a rate.
+
+- **Maranhão cloth** (`X-BRP`, Lima 2006, pp. 51 and 132–134): soldiers paid 10 varas; in 1725 a judge paid in balls of yarn stuffed with rotten thread, old hammocks and rags; in 1748 rolls of 100 varas that held 80, and a proposal to burn false cloth in the square.
+- **Pará cacao** (`X-BRK`, Lima, pp. 36 and 41): tools from Portugal paid for in 1736 with 17 sacks; a clerk's pay in cacao, "good money".
+- **Creek chalks** (`X-USH`, Swan, p. 261): John Kinnard's letter of August 1790 to the Spanish governor, over cattle taken for a debt of 170 chalks. Swan's own abuse of Kinnard is not quoted.
+- **Darfur cloth** (`X-XDF`, El-Tounsy 1845, ch. IX): onions and iron hoes for small purchases, cloth above that. The chapter also gives a price for people in cloth; left out of the quotations.
+- **Chita rouble** (`X-RUC`, Pogrebetsky, pp. 262, 277 and 278, read on the page images): the press ran short of ink, so the notes changed colour; only 15 percent were ever called in. **Primorye rouble** (`X-RUP`, p. 61): the chamber of commerce's appeal to support the notes. In the Internet Archive's scan, the leaf is the page number plus 15.
+- **Others:** `X-CLT` (Lima's market for Chiloé boards, and the forests used up by 1743, Urbina p. 62), `X-VER` (the council's request of 1603 for marked coin that would not leave, Chaunu nn. 89–90), `X-XKS` (Levshin, pp. 375 and 395) and `X-XBD` (a dowry of ten bodo; the code of 1640 named, Tyukhteneva p. 132).
+- **Four more, the same day:** `X-HUA` (the coronation denar with the Holy Lance; two quotations that said "this reign" and "this adventure" now name Coloman and Andrew II's crusade), `X-MDR` (the composite coins of 2014), `X-YEM` (Imam Yahya's five-sided coins) and `X-XYP`, the Dzungar pul (Klimeš 2004, pp. 111 and 112: 6.3 million called in at two for one, and cannons melted with them).
+- **Quotations that opened without a subject:** 15 began "They", "His", "Its" or "At that time" and never said who or when. Each now starts with the words before it in the same source: `X-CNN`, `BZD`, `X-PEP`, `X-KRY`, `X-XWP`, `ILS`, `X-YEM`, `X-NGK`, `X-BRA`, `X-XSH`, `X-INU`, `X-XRN`, `X-XIK` and `X-SUD`, with `X-HUA` above. The World Bank's "that date" for Yemen is 1964, when paper money began (EMA-25a, p. 33, read on the page image).

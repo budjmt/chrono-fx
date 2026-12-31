@@ -1414,7 +1414,7 @@ export const DENTALIUM: Point[] = [
 // ── Caracas's pearls ──────────────────────────────────────────────────────────
 export const CHAUNU = (quote: string | string[]) =>
 	read(
-		'Chaunu, P. (1959). Séville et l’Atlantique, 1504–1650: Structures et conjoncture, vol. 1, ch. 12, notes 86–88, quoting the minutes of the Caracas council',
+		'Chaunu, P. (1959). Séville et l’Atlantique, 1504–1650: Structures et conjoncture, vol. 1, ch. 12, notes 86–90, quoting the minutes of the Caracas council',
 		'https://books.openedition.org/iheal/5745',
 		quote
 	);
