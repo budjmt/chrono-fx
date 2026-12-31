@@ -4917,6 +4917,8 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 	});
 
 	it('values corn, skins, shells, pearls, sugar and cloth as money (R-136)', () => {
+		const tier = (id: string, y: number, t: string) =>
+			expect(history.fx[id]!.anchors!.find((a) => Math.abs(a.year - y) <= a.span)?.tier).toBe(t);
 		const value = (id: string, hub: string, y: number) => amount(run(1, id, y, hub, y, 'cti'));
 		near(value('X-MAI', 'GBP', 1633), 6 / 20, 1e-5); // six shillings a bushel
 		near(value('X-MAI', 'X-XSD', 1642), 2.5 / 5, 1e-5);
@@ -4930,7 +4932,9 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(value('X-MAI', 'X-MAC', 1683), 2 / 20, 1e-5); // a third off
 		near(value('X-USK', 'X-XSD', 1779), 1, 1e-5); // a buck, a dollar
 		for (const y of [1759, 1762, 1770, 1788, 1806]) near(value('X-USK', 'X-XSD', y), 1, 1e-5); // 7s 6d in 1762
-		near(value('X-USK', 'X-XSD', 1809), 0.6, 1e-5); // the trading house's own 47 cents for bucks and does
+		tier('X-USK', 1806, 'C'); // the trading house's own list
+		near(value('X-USK', 'X-XSD', 1809), 0.47 / ((403 + 1649 * 0.625) / 2052), 1e-5); // 47 cents, bucks and does
+		near(value('X-USK', 'X-XSD', 1811), 0.5 / ((403 + 1649 * 0.625) / 2052), 1e-5);
 		near(value('X-USS', 'X-SCC', 1716), 5 / 20, 1e-5); // five shillings a pound
 		near(value('X-USS', 'X-SCC', 1718), 1, 1e-5); // a pound of skins, a pound of money
 		near(value('X-USS', 'X-SCC', 1732), 14.75 / 20, 1e-5); // the Gazette's lists
@@ -4945,9 +4949,12 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		for (const y of [1796, 1797]) near(value('X-USH', 'X-XSD', y), 1 / 4, 1e-5);
 		near(value('X-USF', 'X-XSD', 1785), 20 / 6, 1e-5); // six shillings to the dollar
 		near(value('X-BRK', 'X-PTR', 1724), 1550, 1e-5);
-		near(value('X-BRK', 'X-PTR', 1730), 2400, 1e-5);
+		near(value('X-BRK', 'X-PTR', 1730), 4000, 1e-5); // Alden's yearly prices from here
 		near(value('X-BRK', 'X-PTR', 1733), 4800, 1e-5);
-		near(value('X-BRK', 'X-PTR', 1744), 1250, 1e-5);
+		near(value('X-BRK', 'X-PTR', 1740), 3000, 1e-5);
+		tier('X-BRK', 1740, 'C');
+		near(value('X-BRK', 'X-PTR', 1744), 1500, 1e-5);
+		near(value('X-BRK', 'X-PTR', 1747), 800, 1e-5);
 		near(value('X-BRK', 'X-PTR', 1750), 1000, 1e-5);
 		near(value('X-USL', 'X-XSD', 1799), 0.4, 1e-5);
 		near(value('X-USL', 'X-XSD', 1805), 1 / 3, 1e-5);

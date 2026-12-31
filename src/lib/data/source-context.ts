@@ -1526,17 +1526,18 @@ export const CONTEXT: Record<
 		context:
 			'What a buck was worth in Pennsylvania money, in merchants’ accounts of the Ohio trade, 1761–63.'
 	},
-	'ohs-tribes': {
+
+	'alden-1976': {
 		group: 'fx',
-		tier: 'D',
+		tier: 'C',
 		context:
-			'The average price of a buckskin at Fort Wayne in February 1806, from a booklet that names no source.'
+			'The yearly price of cacao loaded for export at Belém, which a historian drew from the customs registers of Pará.'
 	},
 	'griswold-1927': {
 		group: 'fx',
-		tier: 'D',
+		tier: 'C',
 		context:
-			'What the United States trading house at Fort Wayne put its deerskins at in 1808–09, bucks and does together.'
+			'What the United States trading house at Fort Wayne paid for buckskins in 1806, and what it put mixed lots of deerskins at to 1811.'
 	},
 	'pittsburgh-waste-book': {
 		group: 'fx',

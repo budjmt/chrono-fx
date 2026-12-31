@@ -44,7 +44,7 @@ export const MORE_AMERICAN_GOODS: Currency[] = [
 			'Kickapoo'
 		],
 		1748,
-		1809
+		1811
 	),
 	// From the founding of St. Louis to the last large purchase found in peltry.
 	good(
@@ -571,6 +571,16 @@ const FORT_WAYNE_HOUSE = (page: number, quote: string | string[]) =>
 		`https://archive.org/details/fortwaynegateway0000gris/page/${page}`,
 		quote
 	);
+/** Raw deerskins, bucks and does together, in the house's inventories: year, day, skins, cents each, page. */
+const FORT_WAYNE_LOTS: [Year, string, number, number, number][] = [
+	[1807, '6 July', 50, 44, 499],
+	[1808, '30 June', 145, 50, 533],
+	[1809, '31 March', 617, 47, 550],
+	[1810, '30 June', 43, 50, 618],
+	[1811, '31 March', 817, 50, 650]
+];
+/** Dollars for a buck in such a lot: 403 bucks to 1,649 does (p. 482), a doe at 62½ cents to a buck's dollar (p. 466). */
+const buckInLot = (cents: number) => cents / 100 / ((403 + 1649 * 0.625) / (403 + 1649));
 export const BUCKS: Point[] = [
 	{
 		years: [1759, 1760],
@@ -623,42 +633,31 @@ export const BUCKS: Point[] = [
 	{
 		years: [1806, 1806],
 		value: 1,
-		low: 0.8,
-		high: 1,
-		tier: 'D',
-		source: 'ohs-tribes',
-		how: 'One US dollar: the average price of a buckskin by the trader at Fort Wayne on 8 February 1806, as the Ohio Historical Society gives it without naming its source. Doeskins were 67 to 75 cents. Howe gives the same dollar for the early days of Mount Vernon, Ohio. A history of Fort Wayne has $1.25 a deerskin, a “nominal” price with no year, the end of the range. The dollar is taken as a Spanish one, which was worth about the same.',
+		tier: 'C',
+		source: 'griswold-1927',
+		how: 'One US dollar. In February 1806 the United States trading house at Fort Wayne listed what traders there gave for furs, prices that it followed too: 100 cents for a buckskin “always”, and 67 to 75 for a doe’s. On 1 July it held 40 bucks at a dollar each and 440 does at 62½ cents. The dollar is taken as a Spanish one, which was worth about the same.',
 		cites: [
-			read(
-				'Ohio Historical Society. Historic American Indian Tribes of Ohio, p. 13',
-				'https://www.rrcs.org/downloads/ohios%20historic%20indians%2038%20pages.pdf',
-				'Buck Skins (always) = 100 cents each'
-			),
-			read(
-				'Howe, H. (1852). Historical Collections of Ohio, p. 274',
-				'https://archive.org/details/historicalcollec00howe_2',
-				'According to their skin currency'
-			),
-			read(
-				'Poinsatte, C. (1976). Outpost in the Wilderness: Fort Wayne, 1706–1828, p. 42',
-				'https://www.gutenberg.org/ebooks/55762',
-				'Skins were worth deer, $1.25'
-			)
+			FORT_WAYNE_HOUSE(595, [
+				'are also the prices which governs the Factor. Feby. 8. 1806',
+				'Buck Skins. always'
+			]),
+			FORT_WAYNE_HOUSE(466, ['40 Bucks', '440 Does'])
 		]
 	},
-	{
-		years: [1809, 1809],
-		value: 1 / 0.6,
+	...FORT_WAYNE_LOTS.map(([year, day, skins, cents, page]): Point => ({
+		years: [year, year],
+		value: 1 / buckInLot(cents),
 		low: 1,
-		high: 1 / 0.47,
+		high: 100 / cents,
 		tier: 'D',
 		source: 'griswold-1927',
-		how: 'About 60 US cents (derived). The United States trading house at Fort Wayne valued 617 deerskins, bucks and does together, at 47 cents each early in 1809. A doe was put at half to three quarters of a buck, so with equal numbers a buck came to about 54 to 63 cents. In May 1808 the house valued 28 dressed skins at a dollar each, the end of the range. The dollar is taken as a Spanish one, which was worth about the same.',
+		how: `About ${Math.round(buckInLot(cents) * 100)} US cents (derived). On ${day} ${year} the trading house at Fort Wayne valued ${skins} raw deerskins, ${year === 1810 ? 'not told apart' : year === 1811 ? 'bucks and does in the same lot' : 'bucks and does together'}, at ${cents} cents each. A buck is worked out from two of its other records: a doe was put at five eighths of a buck in 1806, and four in five of the skins it sent off in 1807 were does. The dollar of 1806 is the end of the range.`,
 		cites: [
-			FORT_WAYNE_HOUSE(550, ['617', 'Bucks & Does', '289.99']),
-			FORT_WAYNE_HOUSE(503, 'Dressed Deer Skins average')
+			FORT_WAYNE_HOUSE(page, String(skins)),
+			FORT_WAYNE_HOUSE(482, ['1649', '403']),
+			FORT_WAYNE_HOUSE(466, '440 Does')
 		]
-	}
+	}))
 ];
 
 // ── South Carolina's trade deerskins ──────────────────────────────────────────
@@ -1643,6 +1642,57 @@ export const PARA_LABOUR = [
 	LIMA_CLOTH(62, 'os vendiam para os moradores, por preços estipulados, pagos com a moeda natural')
 ];
 export const PARA_COIN_ARRIVES = LIMA_CLOTH(182, 'em maio de 1750');
+const ALDEN = (page: number, quote: string) =>
+	read(
+		`Alden, D. (1976). The Significance of Cacao Production in the Amazon Region during the Late Colonial Period. Proceedings of the American Philosophical Society 120(2), p. ${page}`,
+		'https://www.jstor.org/stable/986517',
+		quote
+	);
+/** Réis an arroba, free on board at Belém (Alden, appendix 1). No ship came in 1748. */
+const BELEM_CACAO: Record<number, number> = {
+	1730: 4000,
+	1731: 4800,
+	1732: 4800,
+	1733: 4800,
+	1734: 4800,
+	1735: 4200,
+	1736: 3600,
+	1737: 3600,
+	1738: 3600,
+	1739: 3600,
+	1740: 3000,
+	1741: 2800,
+	1742: 2400,
+	1743: 1500,
+	1744: 1500,
+	1745: 1200,
+	1746: 1200,
+	1747: 800,
+	1749: 1200,
+	1750: 1000
+};
+const CACAO_REMARKS: Record<number, string> = {
+	1730: ' A royal judge wrote soon after 1729 that it had passed the set rate of 3,600, to about 4,500. Before the rise, a craftsman’s pay in cacao had been worth only 1,200 an arroba in coin.',
+	1733: ' About September 1733 a meeting called by the governor raised the set rate, at which cacao paid debts, from 3,600 to the same 4,800.',
+	1744: ' A roll of cotton cloth, worth 5,000 to 10,000 réis in coin in 1740–41, was bought for four arrobas in 1744: 1,250 to 2,500 an arroba (derived).',
+	1750: ' The governor put it at ten tostões, the same 1,000, in 1752.'
+};
+const CACAO_CITES: Record<number, Citation[]> = {
+	1730: [
+		LIMA_CLOTH(85, [
+			'em um cruzado (400 réis)',
+			'com valor de 3$600 réis por arroba',
+			'naquele momento valia 15 tostões (1$500 réis)'
+		])
+	],
+	1733: [LIMA_CLOTH(42, 'que foi de 3$600 para 4$800 réis por arroba')],
+	1744: [
+		LIMA_CLOTH(39, 'comprados por sua vez a quatro arrobas de cacau por cada rolo'),
+		LIMA_CLOTH(105, 'somente valiam 10$000 ou 8$000 réis'),
+		LIMA_CLOTH(49, 'correra o rolo de pano por somente 5$000 ou 6$000 réis em ouro')
+	],
+	1750: [MATOS(145, 'no ano da escrita da carta (1752) valia 10 tostões')]
+};
 export const PARA_CACAO: Point[] = [
 	cloth(
 		[1723, 1724],
@@ -1659,59 +1709,20 @@ export const PARA_CACAO: Point[] = [
 		],
 		{ low: 1 / 4000, high: 1 / 1400 }
 	),
-	cloth(
-		[1730, 1730],
-		1 / 2400,
-		'E',
-		'About 2,400 réis an arroba, between two figures from a royal judge soon after 1729 (derived). Before cacao’s price rose, a craftsman’s 1,200 réis a day in cacao was worth 400 in coin, or 1,200 an arroba. When he wrote, it had passed the set rate of 3,600, to about 4,500. In Portugal it had sold for 2,000 to 2,800 before a rise.',
-		[
-			LIMA_CLOTH(85, [
-				'em um cruzado (400 réis)',
-				'com valor de 3$600 réis por arroba',
-				'naquele momento valia 15 tostões (1$500 réis)'
-			]),
-			LIMA_CLOTH(111, 'antes valia de 2$000 a 2$800 réis')
-		],
-		{ low: 1 / 4500, high: 1 / 1200 }
-	),
-	cloth(
-		[1733, 1733],
-		1 / 4800,
-		'E',
-		'4,800 réis an arroba: the set rate, raised from 3,600 at a meeting that the governor called about September 1733. No price in coin was found. In 1734 merchants in Pará gave 11,000 réis in such goods for a roll of cloth that had sold for 12,000 in coin about 1730, so the two were then close. By 1739 an arroba had fetched 6,000 or 7,000 in Portugal.',
-		[
-			LIMA_CLOTH(42, 'que foi de 3$600 para 4$800 réis por arroba'),
-			LIMA_CLOTH(122, 'maior preço do que 11$000 réis por cada rolo'),
-			LIMA_CLOTH(111, 'com valores de 6$000 ou 7$000 réis a arroba'),
-			LIMA_CLOTH(115, 'Era uma espécie de moeda falsa')
-		],
-		{ low: 1 / 7000, high: 1 / 2400 }
-	),
-	cloth(
-		[1744, 1744],
-		1 / 1250,
-		'D',
-		'About 1,250 réis an arroba. A roll of cotton cloth was bought in Pará for four arrobas in 1744, and a roll had been worth between 5,000 and 10,000 réis in coin in 1740–41: 1,250 to 2,500 an arroba (derived). The low end is taken, as a historian puts cacao at 960 to 1,200 in the later 1750s, much as in the 1740s.',
-		[
-			LIMA_CLOTH(39, 'comprados por sua vez a quatro arrobas de cacau por cada rolo'),
-			LIMA_CLOTH(105, 'somente valiam 10$000 ou 8$000 réis'),
-			LIMA_CLOTH(49, 'correra o rolo de pano por somente 5$000 ou 6$000 réis em ouro'),
-			MATOS(
-				230,
-				'variava entre 960 e 1.200 réis a arroba de cacau, preço que se assemelhava ao da década anterior'
-			)
-		],
-		{ low: 1 / 2500, high: 1 / 960 }
-	),
-	cloth(
-		[1750, 1750],
-		1 / 1000,
-		'D',
-		'1,000 réis an arroba: the ten tostões that the governor put it at in 1752, two years after coin replaced it as money.',
-		[
-			MATOS(145, 'no ano da escrita da carta (1752) valia 10 tostões'),
-			MATOS(230, 'variava entre 960 e 1.200 réis a arroba de cacau')
-		],
-		{ low: 1 / 1200, high: 1 / 960 }
-	)
+	...Object.entries(BELEM_CACAO).map(([y, reis]): Point => {
+		const year = Number(y) as Year;
+		return {
+			years: [year, year],
+			value: 1 / reis,
+			...(year === 1730 ? { low: 1 / 4500, high: 1 / 1200 } : {}),
+			tier: 'C',
+			source: 'alden-1976',
+			hub: 'X-PTR',
+			how: `${reis.toLocaleString('en-GB')} réis an arroba, the price of cacao loaded for export at Belém, from its customs registers.${CACAO_REMARKS[year] ?? ''}`,
+			cites: [
+				ALDEN(133, 'Cacao Exports from Belém do Pará, 1730–1822'),
+				...(CACAO_CITES[year] ?? [])
+			]
+		};
+	})
 ];

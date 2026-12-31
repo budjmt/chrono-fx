@@ -4873,23 +4873,27 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/papersofsirwilli05johnuoft'
 		}
 	},
-	'ohs-tribes': {
-		id: 'ohs-tribes',
-		name: 'Ohio Historical Society, prices of skins at Fort Wayne: 1806',
-		url: 'https://www.rrcs.org/downloads/ohios%20historic%20indians%2038%20pages.pdf',
+
+	'alden-1976': {
+		id: 'alden-1976',
+		name: 'Alden, cacao prices at Belém do Pará: 1730–50',
+		url: 'https://www.jstor.org/stable/986517',
 		license: 'Copyright; figures cited as facts, with short quotes',
 		ref: {
-			type: 'book',
-			author: 'Ohio Historical Society',
-			date: '2003',
-			title: 'Historic American Indian Tribes of Ohio',
-			detail: 'Booklet, p. 13; dated by its file',
-			url: 'https://www.rrcs.org/downloads/ohios%20historic%20indians%2038%20pages.pdf'
+			type: 'article',
+			author: 'Alden, D.',
+			date: '1976',
+			title:
+				'The significance of cacao production in the Amazon region during the late colonial period: An essay in comparative economic history',
+			container: 'Proceedings of the American Philosophical Society',
+			volume: '120(2)',
+			pages: '103–135',
+			url: 'https://www.jstor.org/stable/986517'
 		}
 	},
 	'griswold-1927': {
 		id: 'griswold-1927',
-		name: 'Fort Wayne trading house, deerskins: 1808–09 (Griswold)',
+		name: 'Fort Wayne trading house, deerskins: 1806–11 (Griswold)',
 		url: 'https://archive.org/details/fortwaynegateway0000gris',
 		license: 'Public domain (published in the United States in 1927)',
 		ref: {

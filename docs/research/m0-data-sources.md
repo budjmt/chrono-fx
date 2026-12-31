@@ -5630,9 +5630,10 @@ The evidence and what was left out are in [R-136 §38](investigations/R-136-silv
 - **CC BY 4.0:** Fauvelle 2025. Its figure for the beads comes from Woodward 1934, which was not read.
 - **Public domain:** the Pittsburgh Waste Book, a manuscript of 1759–60. The University of Pittsburgh marks its copyright "undetermined". The site checks for browsers, so its pages were read in one.
 
-## The Fort Wayne trading house's deerskins, 1808–09 (2026-12-31, R-136)
+## The Fort Wayne trading house's deerskins, 1806–11, and Belém's cacao (2026-12-31, R-136)
 
-- **Griswold, ed. (1927)**, _Fort Wayne, Gateway of the West_, in the public domain: the account book of the United States trading house, with inventories that value deerskins, bucks and does together. Used for `X-USK`, 1809, D. The archive.org scan is of a 1973 reprint and is lent, so only the pages of its open preview were read.
+- **Griswold, ed. (1927)**, _Fort Wayne, Gateway of the West_, in the public domain: the account book of the United States trading house, with the prices it gave for skins in 1806 and its inventories to 1811. Used for `X-USK`, C in 1806 and D after. Read in a 1973 reprint that archive.org lends.
+- **Alden (1976)**, _Proceedings of the American Philosophical Society_ 120(2), in copyright, figures cited as facts: the price of cacao loaded at Belém, 1730–1822, from the customs registers. Used for `X-BRK`, 1730–50, C. Read on JSTOR.
 
 [R-136, §40](investigations/R-136-silver-pesos/REPORT.md).
 
@@ -5640,7 +5641,7 @@ The evidence and what was left out are in [R-136 §38](investigations/R-136-silv
 
 - **_The South-Carolina Gazette_** (archive.org, 1,325 issues of 1732–66), in the public domain: a weekly list of prices in South Carolina's money, with skins by the pound. Used for `X-USS`, C. The OCR misreads many figures, so each one used was read on the page image.
 - **Hudson (1897)**, _Overland Monthly_, in the public domain: 120 Pomo beads to the silver dollar. Used for `X-USB`, D.
-- **Matos (2019)**, UFPA thesis, in copyright, figures cited as facts: cacao's price in Pará in the 1750s. Used for `X-BRK`, 1744 and 1750, D.
+- **Matos (2019)**, UFPA thesis, in copyright, figures cited as facts: cacao's price in Pará in the 1750s. Cited for `X-BRK`, 1750.
 
 [R-136, §39](investigations/R-136-silver-pesos/REPORT.md).
 

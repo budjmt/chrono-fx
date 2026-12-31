@@ -3608,8 +3608,8 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   2026-12-29: `X-USS` valued yearly from 1732 from _The South-Carolina Gazette_, `X-USB` to 1897 and `X-BRK` to 1750; the
   goods' areas on the map cut to where they were used, and the thirteen colonies' pounds recoloured (§39 there). Leads: a
   price of deerskins for 1719–31, and Gallica's yearly reports on the colonial banks for `X-GPF`, 1862–82 (E).
-  2026-12-31: `X-USK` valued in 1809 from the Fort Wayne trading house's account book (§40 there). Leads: the rest of that book
-  (Griswold 1927, lent by archive.org) for 1802–11, and Alden 1976, p. 121, for Pará's cacao.
+  2026-12-31: `X-USK` valued from 1806 to 1811 from the Fort Wayne trading house's account book, and `X-BRK` yearly from 1730
+  from Alden 1976 (§40 there). Gallica's reports on the colonial banks give no rate for `X-GPF` before 1883 (E stays).
   2026-12-31: axe-money searched again ([axe-money.md](investigations/R-136-silver-pesos/axe-money.md)). `X-ECQ` added: the Quijos'
   strings of bone beads, east of Quito, 1577–95 (D, E). Still no rate for axe-money in Ecuador and Peru, and no estimate made, as it
   would mislead. Leads: the two reports behind `X-ECQ`, Ortegón's (Oberem, _Zeitschrift für Ethnologie_ 83, 1958, pp. 230–51) and Lobato
