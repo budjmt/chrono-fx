@@ -8051,6 +8051,10 @@ P3 · Suited to: Deep Research then Codex · Origin: user request of 2026-12-31 
 
 **Claimed 2026-12-31 by Claude Code**, for the first part: the two surveys and ten countries.
 
+**First part done, 2026-12-31** ([report](investigations/R-176-digital-asset-legal-status/REPORT.md)). The changes can be dated: 17 in ten countries, each to the day.
+Years before a country's first rule stay "not known". The surveys lead to the laws, but their labels can't be copied. Two questions for the user: whether to go on to the other countries,
+and whether "banned" should be split where holding isn't forbidden (China, Bolivia).
+
 - **Question:** in which countries, and between which dates, was each of the eight digital assets legal tender, legal, restricted or banned? Is that well enough dated for the map?
 - **Why this:** it asks what the map asks of any money, where it could be used and when, and it rests on published law. Holders by country are only surveyed or modelled (R-173).
 - **The user's requirement (2026-12-31):** a ban and what is legal must be very clear on the map. The brief sets six statuses and eight rules for the drawing. “No ban found” is never shown as legal, nor a restriction as a ban.
