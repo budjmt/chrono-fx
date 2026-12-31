@@ -244,6 +244,10 @@ const ON_PAGE: Record<CurrencyId, Record<string, CurrencyId>> = {
 	'X-HUA': { denar: 'X-HUA', denars: 'X-HUA' },
 	// Ragusa's own dinar, a twelfth of the perpera.
 	'X-XRP': { denar: 'X-XRP', denars: 'X-XRP' },
+	// The Periplus's "ancient drachmae" are the Indo-Greek kings' own.
+	'X-XIG': { 'ancient drachma': 'X-XIG', 'ancient drachmae': 'X-XIG' },
+	// Of 1952: hundredths of the Egyptian pound, not the older piastre.
+	'X-LYP': { 'egyptian piastre': 'EGP', 'egyptian piastres': 'EGP' },
 	// The Attic one, which the same article sets against the Phoenician.
 	'X-XNB': { 'greek drachma': 'X-XAR' },
 	'X-NIR': { 'peso moneda corriente': 'X-NIP' },

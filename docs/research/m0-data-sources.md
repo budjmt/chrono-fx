@@ -5655,4 +5655,19 @@ translation of 1604 (Hakluyt Society, 1880), the Commissioners of the Indian Tra
 
 - **Slips put right:** Chaunu's web edition has “camicería”, “pulperfas” and “cou” for “carnicería”, “pulperías” and
   “con”; Medina's scan has “(pie” for “que”. Rojas was read on the page images.
-- **Not found:** more on Costa Rica's cacao peso (`X-CRM`) than its two documents.
+
+### 2026-12-31: The other pages the same measure calls weak (R-128)
+
+The measure used for the goods, length and how clipped the quotations are, picked out 41 more pages. All but three
+are now fuller, and in order of time: the sheep of the Kazakh steppe (`X-XKS`), the Lucca franc (`X-ITF`) and the Dzungar
+pul (`X-XYP`) gained nothing, as nothing more was found that was sourced and to the point. None of it changes a rate.
+
+- **Costa Rica's cacao peso** rests on Chacón Hidalgo 2008 in full (read 2026-12-31): a witness of 1703, the governor's
+  order of 1709, meat prices of 1790, and the beans' rotting after two years. Its picture is now its own: beans grown and
+  dried in Costa Rica, a modern photograph, and says so. The beans beside Spanish coins, shared with Mexico's page, are second.
+- **A page number put right:** Wolbers's account of the first issue of card money is on p. 263, not p. 265.
+- **Slips put right in scans:** Ramsey 1853 has “raade”, “omcers” and “mhik” for “made”, “officers” and “mink”.
+- **Read on the page images:** Pogrebetsky 1924 pp. 37–38 (an Osaka court clears two men of forging Siberian notes, as Omsk
+  was no state), 62 (shops shut in protest) and 254 (the Chita notes' nicknames, “doves” and “sparrows”).
+- **New sources:** De Cola's thesis on Eritrea's money (Bologna, 2021, p. 44), Symes on the Libyan Currency Commission,
+  Spain's law of 26 June 1864 in the _Gaceta de Madrid_, and the Vietnamese central bank's newspaper on the đồng of 1946.

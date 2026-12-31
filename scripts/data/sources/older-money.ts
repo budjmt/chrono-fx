@@ -1907,9 +1907,15 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			'https://zh.wikisource.org/wiki/史記/卷030',
 			[
 				'及至秦，中一國之幣為二等，黃金以溢名，為上幣；銅錢識曰半兩，重如其文，為下幣。',
-				'乃更鑄四銖錢，其文為「半兩」，令民縱得自鑄錢。'
+				'於是為秦錢重難用，更令民鑄錢',
+				'米至石萬錢，馬一匹則百金。',
+				'至孝文時，莢錢益多，輕，乃更鑄四銖錢，其文為「半兩」，令民縱得自鑄錢。',
+				'鄧通，大夫也，以鑄錢財過王者。故吳、鄧氏錢布天下，而鑄錢之禁生焉。'
 			]
-		)
+		),
+		wiki('Banliang', [
+			'As the general populace found inconvenience in using the heavy Ban Liang coins the Han government allowed for the private production of smaller Ban Liang coins known as "elm seed" (榆莢) Ban Liang coins.'
+		])
 	],
 	[
 		'X-AFB',
@@ -1917,20 +1923,29 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			'As satrap, Diodotus continued to issue these coins, in the name of Antiochus II.',
 			'He minted an extensive coinage and administered a powerful and prosperous new kingdom.'
 		]),
-		LISTED.AFB
+		LISTED.AFB,
+		wiki('Greco-Bactrian Kingdom', [
+			'Some of the Greco-Bactrian coins, and those of their successors the Indo-Greeks, are considered the finest examples of Greek numismatic art',
+			'the largest gold coin was minted by Eucratides (reigned 171–145 BC)'
+		])
 	],
 	[
 		'X-PKJ',
 		read(LISTED.PKJ.citation, LISTED.PKJ.url, [
 			'The Ghaznavids used a 69% silver dirham weighing 2.9 grams from 997-1030',
 			'a 3.2 gram coin of about 18% silver, a very crude bull on one side, and the profession of faith on the other. As the dynasty collapsed, the silver content almost disappeared.'
+		]),
+		wiki('Jital', [
+			'During the 11th and 12th centuries, bull and horseman coins were simultaneously issued by Ghaznavids, Tomaras and Chauhans from different mints.',
+			"As a symbol of Hinduism most associated with Shiva, the trishula establishes the bull as Nandi, Shiva's mount and devotee."
 		])
 	],
 	[
 		'X-INU',
 		LISTED.INUh,
 		wiki('Western Chalukya Empire', [
-			'Lakkundi in Gadag district and Sudi in Dharwad district were the main mints'
+			"The Western Chalukyas minted punch-marked gold pagodas with Kannada and Nagari legends which were large, thin gold coins with several varying punch marks on the obverse side. They usually carried multiple punches of symbols such as a stylised lion, Sri in Kannada, a spearhead, the king's title, a lotus and others.",
+			'Their heaviest gold coin was the Gadyanaka, weighing 96 grains.'
 		]),
 		read(
 			LISTED.INU.citation,
@@ -1945,8 +1960,14 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			'https://coinindia.com/galleries-apollodotus1.html',
 			'switched to a square format coin reflecting the shape of the Mauryan karshapanas and a new weight standard of about 2.45 gm.'
 		),
+		wiki('Indo-Greek Kingdom', [
+			'all Indo-Greek kings after Apollodotus I mainly issued bilingual (Greek and Kharoshti) coins for circulation in their own territories'
+		]),
 		wiki('Strato II', [
 			'The coins deteriorated continuously, the Strato coins being the most debased and crude in style, a striking contrast to earlier kings who struck some of the most beautiful coins of antiquity.'
+		]),
+		wiki('Indo-Greek Kingdom', [
+			'To the present day ancient drachmae are current in Barygaza, coming from this country, bearing inscriptions in Greek letters, and the devices of those who reigned after Alexander, Apollodorus [sic] and Menander.'
 		])
 	],
 	[
@@ -1963,6 +1984,9 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	],
 	[
 		'X-XRN',
+		wiki('Anastasius I Dicorus', [
+			'The new system involved three denominations of gold, the solidus and its half (semissis) and third (tremissis); and five denominations of copper, the follis (worth 40 nummi) and its fractions down to a nummus.'
+		]),
 		LISTED.XRN,
 		read(
 			'D. P. M. Weerakkody, “Roman Coins of Sri Lanka: Some Observations”, p. 21',
@@ -1972,12 +1996,16 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	],
 	[
 		'X-UAC',
-		PAMUK(105, 'The Crimean khans minted their own silver coins'),
+		PAMUK(
+			105,
+			'The Crimean khans minted their own silver coins bearing the seal of the Giray dynasty without the name of the Ottoman sultans.'
+		),
 		PAMUK(106, [
-			'The basic coin and the leading unit of account in Crimea during the',
-			'content. However, the Crimean silver coinage fared better than the'
+			'The first known silver coin minted by the Crimean khans goes back to 1441–42.',
+			'Court documents from Bursa in the 1480s, for example, cite commercial transactions and debt in Kefevi akçes two of which equaled one Ottoman akçe.',
+			'Its official exchange rate against the akçe varied considerably, from two to five and as low as eleven for one Ottoman akçe, indicating increasing alloy and declining silver content. However, the Crimean silver coinage fared better than the Ottoman akçe and its exchange rate against the osmani rose during the seventeenth century.'
 		]),
-		PAMUK(185, 'The Khanate continued with its own')
+		PAMUK(185, 'system until 1774, issuing coins with the names of the Crimean khans.')
 	],
 	[
 		'X-XYU',
@@ -2059,7 +2087,8 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		'X-XNB',
 		wiki('Nabataean coinage', [
 			'The coinage of Nabataea began under the reign of Aretas II, c. 110 – 96 BC but it was his heir Aretas III, who at the time was in control of land extending to Damascus.',
-			'The local name of the denominations are not known so the Latin denarius and Greek drachma equivalents are used interchangeably.'
+			'The local name of the denominations are not known so the Latin denarius and Greek drachma equivalents are used interchangeably.',
+			'With a weight of roughly 4.5 grams the coins were issued by most of the kings, with the king and his wife on the obverse'
 		]),
 		LISTED.XNB
 	],

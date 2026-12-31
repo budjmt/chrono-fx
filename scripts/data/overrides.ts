@@ -6220,10 +6220,13 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'coin',
 		alt: 'Silver 8 reales of Peru, Lima, 1822'
 	},
+	// From a display of the stages of fermenting: the beans once dry, close enough to tell apart as an icon.
 	'X-CRM': {
-		file: 'Cacao-moneda.jpg',
+		file: 'Costa Rica - Sarapiqui 05.jpg',
 		shape: 'object',
-		alt: 'Cacao beans shown as money, beside Spanish silver cob coins'
+		crop: { x: 0.14, y: 0.82, width: 0.2, height: 0.1 },
+		trim: false,
+		alt: 'Cacao beans grown in Costa Rica, fermented and dried, photographed in 2016; 80 or 100 beans were a real of cacao'
 	},
 	'X-XCA': {
 		file: 'Central American Republic 8 Reales Coin 1824 Guatemala.png',
@@ -11965,6 +11968,13 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: '10 nakfa.jpg',
 			shape: 'note',
 			alt: '10 nakfa note of the 1997 series'
+		}
+	],
+	'X-CRM': [
+		{
+			file: 'Cacao-moneda.jpg',
+			shape: 'object',
+			alt: 'Cacao beans shown as money, beside Spanish silver cob coins'
 		}
 	],
 	'X-MXC': [

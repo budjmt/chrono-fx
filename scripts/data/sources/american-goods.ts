@@ -209,9 +209,9 @@ export const COCA: Point[] = [
 ];
 
 // ── Paraguay's peso hueco ─────────────────────────────────────────────────────
-export const SAGUIER = (page: number, quote: string | string[]) =>
+export const SAGUIER = (page: number | string, quote: string | string[]) =>
 	read(
-		`Saguier, E. R. Un debate inconcluso en América Latina, vol. XIII, ch. 4, p. ${page}`,
+		`Saguier, E. R. Un debate inconcluso en América Latina, vol. XIII, ch. 4, ${/–/.test(String(page)) ? 'pp.' : 'p.'} ${page}`,
 		'https://www.er-saguier.org/obras/udhielal/pdfs/Tomo_13/0-AG-04.pdf',
 		quote
 	);

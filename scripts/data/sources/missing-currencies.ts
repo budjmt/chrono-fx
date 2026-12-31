@@ -1955,7 +1955,7 @@ const CARTAGO = (volume: 1 | 2 | 3 | 4 | 5, page: number, quote: string | string
 		quote
 	);
 };
-const CHACON = (page: number, quote: string | string[]) =>
+export const CHACON = (page: number | string, quote: string | string[]) =>
 	read(
 		`Chacón Hidalgo, M. (2008). “El cacao como moneda en Costa Rica en el siglo XVIII”. Diálogos, special number, p. ${page}`,
 		'https://revistas.ucr.ac.cr/index.php/dialogos/article/view/31194',

@@ -8920,7 +8920,7 @@ export const butlin1953 = (page: number | string, quote: string | string[]): Cit
 /** Little's study of Tonga's currency board: free to reproduce without a fee, if credited (R-129). */
 export const little2017 = (page: number | string, quote: string | string[]): Citation =>
 	read(
-		`Little, C. C. (2017). The Tongan Board of Commissioners of Currency (1935–1989): Not an Orthodox Currency Board. Studies in Applied Economics 89. Johns Hopkins University, p. ${page}`,
+		`Little, C. C. (2017). The Tongan Board of Commissioners of Currency (1935–1989): Not an Orthodox Currency Board. Studies in Applied Economics 89. Johns Hopkins University, ${typeof page === 'string' && page.includes('–') ? 'pp.' : 'p.'} ${page}`,
 		'https://jscholarship.library.jhu.edu/handle/1774.2/44562',
 		quote
 	);
@@ -9241,7 +9241,7 @@ export const shortt1925 = (page: number, quote: string | string[]): Citation =>
 	);
 export const wolbers1861 = (page: number | string, quote: string | string[]): Citation =>
 	read(
-		`Wolbers, J. (1861). Geschiedenis van Suriname. Amsterdam: H. de Hoogh, p. ${page}`,
+		`Wolbers, J. (1861). Geschiedenis van Suriname. Amsterdam: H. de Hoogh, ${/–/.test(String(page)) ? 'pp.' : 'p.'} ${page}`,
 		archive('bub_gb_9VdVAAAAcAAJ'),
 		quote
 	);

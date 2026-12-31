@@ -6,26 +6,21 @@
  * where a footnote mark or some words are left out.
  */
 import { cigManchuria, slatin } from './collector-currencies.js';
-import {
-	bechhofer,
-	NORTH_FORTY,
-	NORTH_OLD,
-	NORTH_KOPECKS,
-	PRIMORYE_1920
-} from './civil-war-roubles.js';
+import { bechhofer, NORTH_FORTY, NORTH_OLD, NORTH_KOPECKS } from './civil-war-roubles.js';
 import { SYMES_END, SYMES_ISSUE, SYMES_PAR } from './biafra.js';
-import { CHITA_APRIL, CHITA_BARRED, CHITA_LAW, FER_END, FER_EXCHANGE } from './far-east-roubles.js';
+import { pogrebetsky } from './far-east-roubles.js';
 import { BROCK, HARIGAMI } from './crop-units.js';
-import { WORLD_TODAY } from './missing-currencies.js';
+import { CHACON, WORLD_TODAY } from './missing-currencies.js';
 import { MASAKI, PALLAVER_2015, PASQUIER } from './africa-money.js';
 import { AXES, BEAD_MONEY, SAGUIER } from './american-goods.js';
-import { DENTALIUM_MONEY, FRANKLIN_MONEY, CHUMASH_MONEY } from './american-goods-more.js';
+import { DENTALIUM_MONEY, CHUMASH_MONEY } from './american-goods-more.js';
 import { HANSEN_WANG, TAN_HORSES } from './rice-silk.js';
 import { GOODS_HISTORIES } from './goods-histories.js';
 import { OLDER_HISTORIES, OLDER_LANGUAGES } from './older-money.js';
 import type { CurrencyHistory, CurrencyId } from '../../../src/lib/domain/types.js';
 import {
 	armas2001,
+	little2017,
 	becker1968,
 	book,
 	bookText,
@@ -192,7 +187,9 @@ export const HISTORIES: History[] = [
 			),
 			en(
 				book('kelly-cambist-1821', 339, [
-					'Accounts are kept here in Lire, Soldi, and Denari, Piedmontese currency.'
+					'Accounts are kept here in Lire, Soldi, and Denari, Piedmontese currency.',
+					'The Carlino passes for 120 Lire, and the Doppia for 24 Lire, Piedmontese currency.',
+					'French coins not only pass here, but pieces have been coined of the value of the French Franc, which are called Nuove Lire.'
 				])
 			)
 		]
@@ -605,15 +602,18 @@ export const HISTORIES: History[] = [
 				doc('pogrebetsky-1924', [
 					'на территории от Урала до Байкала судьба их проста',
 					'постановлением советской власти они в феврале 1920 года',
-					'аннулированы, без какой-либо компенсации держателей.',
-					'некоторое время царили еще на денежном рынке.'
+					'аннулированы, без какой-либо компенсации держателей.'
 				])
 			),
 			ru(
-				doc('pogrebetsky-1924', [
-					'А с апреля началось и катастрофическое падение курса сибзнаков.',
-					'эвакуируемых с Запада иностранных войск, главным образом чехов, везли несметные количества сибирок',
-					'Следовательно, всего было обменено и зарегистрировано сибирских денежных знаков'
+				doc('pogrebetsky-1924', ['А с апреля началось и катастрофическое падение курса сибзнаков.'])
+			),
+			ru(
+				pogrebetsky('37–38', [
+					'Кроме того рынок наводнялся фальшивками.',
+					'постановление Осакского (Япония) Кассационного Департамента, который 11 июня 20 года по делу двух японских коммерсантов',
+					'привлеченных к ответственности за фабрикацию 10.000 штук 250 руб. знаков сибирского пр-ва — вынес оправдательный вердикт.',
+					'обвиняемые не могут быть привлечены к ответственности за подделку иностранных денег'
 				])
 			)
 		]
@@ -768,12 +768,16 @@ export const HISTORIES: History[] = [
 		excerpts: [
 			ru(
 				doc('pogrebetsky-1924', [
-					'Все эти знаки были заказаны в Америке, Правительством адм. Колчака, подтвердившим заказ Пр-ва Керенского.',
-					'9-го сентября иена стоила 200 рублей.',
-					'Средний курс частного рынка за ноябрь составлял 1938 рублей, за декабрь—1760 рублей.'
+					'Все эти знаки были заказаны в Америке, Правительством адм. Колчака, подтвердившим заказ Пр-ва Керенского.'
 				])
 			),
-			ru(PRIMORYE_1920)
+			ru(
+				pogrebetsky('62, 90, 125', [
+					'9-го июня в виде протеста против денежной реформы японцы и китайцы на несколько часов закрыли магазины и лавки.',
+					'Средний курс за август был равен 84 руб. 22 коп., а за первые 9 дней сентября курс упал до 173 руб.',
+					'Средний курс частного рынка за ноябрь составлял 1938 рублей, за декабрь—1760 рублей.'
+				])
+			)
 		]
 	},
 	{
@@ -782,11 +786,28 @@ export const HISTORIES: History[] = [
 	},
 	{
 		id: 'X-RUC',
-		excerpts: [ru(CHITA_LAW), ru(CHITA_APRIL), ru(CHITA_BARRED)]
+		excerpts: [
+			ru(
+				pogrebetsky('254–257, 290', [
+					'Впоследствии боны эти получили общеизвестное название: купюры по пятьсот рублей — «голубки» и купюры по 100 руб. — «воробьи».',
+					'Выпуск этих бон производился Читинск. Отд. Госбанка с 18-го февраля по 17-ое августа 1920 года.',
+					'семеновские боны котировались уже в 350-400 рублей',
+					'Денежные знаки, выпущенные правительством Семенова всех достоинств, а также денежные знаки всех видов и достоинств Сибирского Правительства к обращению не допускаются.'
+				])
+			)
+		]
 	},
 	{
 		id: 'X-RUF',
-		excerpts: [ru(FER_EXCHANGE), ru(FER_END)]
+		excerpts: [
+			ru(
+				pogrebetsky('283, 302', [
+					'Прибайкальская власть распорядилась — чернилами — „от руки“ переделать об‘явленное соотношение 1:10 на 1:100 и дополнительно дала по провинции телеграфное распоряжение об этом изменении. С 1-го июля начался обмен сибзнаков.',
+					'к началу 1922 года бумажные денежные знаки в пределах Д. В. Р., без особых на этот предмет узаконений, нулифицировались в естественном процессе денежного обращения',
+					'С момента введения правительством Д. В. Р. в обращение звонкой монеты (май 1921 г.) бумажных, буферных денег никто не стал брать и их стали употреблять на завертку валюты'
+				])
+			)
+		]
 	},
 	{
 		// R-079 (2026-12-17): the occupation currencies of R-095, from their articles.
@@ -1317,23 +1338,17 @@ export const HISTORIES: History[] = [
 		id: 'X-DMC',
 		excerpts: [
 			en(
-				book('chalmers-1893', 73, [
-					'In the autumn of 1798 Dominica likewise passed a Currency Act',
-					'between which and this Island the relation is so great',
-					'that any difference in the values established in the two colonies must make gold and silver the subject instead of being the medium of trade between them.'
-				])
-			),
-			en(
-				book('chalmers-1893', 75, [
-					'the silversmith in this Island cuts them for',
-					'The piece cut out is a scolloped round; on one side of each the letter D is stamped within a circle.'
-				])
-			),
-			en(
-				CHALMERS(78, [
-					'The next step was to assimilate the money of account to sterling',
-					'Dominica, 13th June 1842'
-				])
+				read(
+					'Chalmers, R. (1893). A History of Currency in the British Colonies. London: HMSO, pp. 73–78',
+					'https://archive.org/details/historyofcurrenc00chaluoft',
+					[
+						'In the autumn of 1798 Dominica likewise passed a Currency Act',
+						'an ingenious silversmith',
+						'for the purpose of having a piece not exceeding 2 dwts. cut out of the centre of each dollar.',
+						'The piece cut out is a scolloped round; on one side of each the letter D is stamped within a circle.',
+						'Dominica, following the lead of the Windward Islands, adopted for the uncut, or “round” dollar, the enhanced rating of 10s. 6d.'
+					]
+				)
 			)
 		]
 	},
@@ -2524,7 +2539,16 @@ export const HISTORIES: History[] = [
 	},
 	{
 		id: 'X-PYH',
-		excerpts: [es(SAGUIER(3, 'equivalentes a seis reales de plata'))]
+		excerpts: [
+			es(
+				SAGUIER('3–4', [
+					'a la moneda de la tierra Felipe II le fijó por Real Cédula de Octubre de 1618 un valor en pesos huecos, equivalentes a seis reales de plata',
+					'Cada peso hueco, o seis reales de plata, se componía o bien de 6 1/4 libras [un cuarto de arroba] de algodón, o de 6 1/4 libras de tabaco, o de 12 1/1 libras [media arroba] de yerba.',
+					'Como los deudores eran libres de satisfacer las costas judiciales, los derechos reales y los aranceles eclesiásticos en cualquier especie monetizada',
+					'Pagándose los aranceles y derechos incluso con gallinas también se obtenían jugosas diferencias.'
+				])
+			)
+		]
 	},
 	{
 		id: 'X-USB',
@@ -2540,7 +2564,28 @@ export const HISTORIES: History[] = [
 	},
 	{
 		id: 'X-USF',
-		excerpts: [en(FRANKLIN_MONEY)]
+		excerpts: [
+			en(
+				read(
+					'Ramsey, J. G. M. (1853). The Annals of Tennessee, pp. 297–298',
+					'https://archive.org/details/annalsoftennesse00rams',
+					[
+						'good, clean beaver skin, six shillings; cased otter skins, six shillings',
+						'rackoon and fox skins, one shilling and three pence',
+						'good distilled rye whiskey, at two shillings and six pence per gallon',
+						'And all the salaries and allowances hereby made, shall be paid',
+						'in specific articles as collected, and at the rates allowed by the state for the same; or in current money of the State of Franklin.',
+						'The rapidity of wit, which never stops to be informed, and which delights by its oddities, established it as an axiom, that the salaries of the governor, judges, and other officers, were to be paid in skins absolutely; and to add to their merriment, had them payable in mink skins.'
+					]
+				)
+			),
+			en(
+				wiki('State of Franklin', [
+					'Federal or foreign currencies were accepted.',
+					'the lack of hard currency and economic infrastructure slowed development and often created confusion.'
+				])
+			)
+		]
 	},
 	{
 		id: 'X-SNG',
@@ -3571,6 +3616,13 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-ESE',
 		excerpts: [
+			es(
+				read(
+					'Law of 26 June 1864, Gaceta de Madrid no. 180, 28 June 1864, p. 1',
+					'https://www.boe.es/datos/pdfs/BOE//1864/180/A00001-00001.pdf',
+					'En todos los dominios españoles será la unidad monetaria el escudo, moneda efectiva de plata, peso de 12 gramos 980 miligramos á la ley de 900 milésimas de fino.'
+				)
+			),
 			en(
 				wiki(
 					'Spanish escudo',
@@ -5574,6 +5626,13 @@ export const HISTORIES: History[] = [
 		id: 'X-FJP',
 		excerpts: [
 			en(
+				CHALMERS(292, [
+					'by the " Constitution Act of Fiji," it was declared that the right of coining money and of regulating the currency was vested in the newly-created King, acting by and with the advice of his Ministers',
+					'which notes had been "of great public convenience,"',
+					'Treasury notes were to be payable on demand in specie, or in Government Debentures bearing 10 per cent, interest.'
+				])
+			),
+			en(
 				wiki(
 					'Fijian pound',
 					'In 1871, £1 notes were issued at Levuka on the island of Ovalau. These were followed in 1873 by notes of the Fiji Banking and Commercial Company in denominations of 5/– and 10/– and £1 and £5. The Bank of New Zealand introduced notes in 1876 in denominations of £1, £5, £10 and £20, followed by 10/– notes in 1918. Bank of New South Wales issued £1 notes in 1901.'
@@ -5715,6 +5774,19 @@ export const HISTORIES: History[] = [
 		id: 'X-LYP',
 		excerpts: [
 			en(
+				read(
+					'Symes, P. “The Libyan Currency Commission”',
+					'https://web.archive.org/web/2024/http://www.pjsymes.com.au/articles/libya-cc.htm',
+					[
+						'By the force of circumstances, this resulted in separate currencies circulating in each of the three provinces.',
+						'The new Libyan currency was placed into circulation on 24 March 1952.',
+						'1 Libyan pound = 480 British Military Authority Lire',
+						'1 Libyan pound = 97½ Egyptian Piastres',
+						'1 Libyan Pound = 980 Algerian Francs'
+					]
+				)
+			),
+			en(
 				wiki(
 					'Libyan pound',
 					'In 1951, the pound was introduced, replacing the franc and lira at rates of £L1 = 480 lire = 980 francs and was equal in value to one pound sterling. While sterling was devalued in 1967, the Libyan pound did not follow suit, so one Libyan pound became worth £1 3s. 4d. sterling. The Libyan pound was replaced by the dinar at par in 1971 following the Libyan Revolution of 1969.'
@@ -5810,6 +5882,11 @@ export const HISTORIES: History[] = [
 		id: 'X-STE',
 		excerpts: [
 			en(
+				wiki('São Tomé and Príncipe escudo', [
+					'Initially, only banknotes were issued in the name of São Tomé and Príncipe and the colony used Portuguese coins. Only in 1929 were coins also issued for the colony.'
+				])
+			),
+			en(
 				wiki(
 					'São Tomé and Príncipe escudo',
 					'In 1914, the Banco National Ultramarino introduced notes for 10, 20 and 50 centavos, followed by 5 centavos notes in 1918. In 1921, larger denominations of 1, 2+1⁄2, 5, 10, 20, 50 and 100 escudos were introduced. 500 escudos were introduced in 1956, followed by 1000 escudos in 1964.'
@@ -5842,6 +5919,15 @@ export const HISTORIES: History[] = [
 					'Tongan pound',
 					'Initially, when Tonga became a British protectorate, the Pound sterling was circulated as the official Tongan currency. This was supplemented from 1921 by sterling banknotes issued by the Tongan government which became the Tongan Pound.'
 				)
+			),
+			en(
+				little2017('2–5', [
+					'Notes were issued for as little as 4 shillings, a denomination perhaps chosen because the value was close to 1 U.S. dollar and to the Spanish silver dollar',
+					'the Commissioners of Currency decided to fix the Tongan pound to the Australian pound',
+					'By the end of 1959, the value of notes in circulation was £280,747.90.',
+					'The substantial increase in value can be attributed to rising prices and increased production of Tonga’s main export, copra',
+					'On April 22, 1963, under the authority established by the Coinage Act of 1962, a series of gold coins memorializing the centenary of emancipation (the end of serfdom as a legal institution) were issued'
+				])
 			)
 		]
 	},
@@ -6076,14 +6162,12 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
-				flatt1988(
-					'by the first part of 1839, the only coins remaining in circulation in all of Peru were the debased pesetas and cuatros of Bolivia and South Peru.'
-				)
-			),
-			en(
-				flatt1988(
+				flatt1988([
+					'They began to pay a premium of up to 30% for Peruvian coins of the full legal fineness.',
+					'by the first part of 1839, the only coins remaining in circulation in all of Peru were the debased pesetas and cuatros of Bolivia and South Peru.',
+					'The poor had suffered the most because they were unable to increase the price of their labor; having little money, they would not benefit from the reimbursement.',
 					'No provision was made for recall of the existing moneda feble, but the debased peso’s value was established as 80 centavos worth of the new coins.'
-				)
+				])
 			)
 		]
 	},
@@ -6092,9 +6176,14 @@ export const HISTORIES: History[] = [
 		excerpts: [
 			es(
 				read(
-					'Governor Granda y Balbín’s order, Cartago, 8 July 1709, in Chacón Hidalgo, M. (2008). “El cacao como moneda en Costa Rica en el siglo XVIII”. Diálogos, special number, p. 736',
+					'A witness at Cartago, 23 August 1703, and Governor Granda y Balbín’s order of 8 July 1709, in Chacón Hidalgo, M. (2008). “El cacao como moneda en Costa Rica en el siglo XVIII”. Diálogos, special number, pp. 734–736',
 					'https://revistas.ucr.ac.cr/index.php/dialogos/article/view/31194',
-					'mas fasil les es allar el rreal de cacao, que de plata'
+					[
+						'la gente Pobre y espesialmente Pobres Viudas y guerfanas no les sirve su trabajo por Pagarselo en cacao Generos que an introducido no Resivirlo por ningun Genero de mantenimiento',
+						'mirando las muchas nesesidades que padesen, y que mas fasil les es allar el rreal de cacao, que de plata',
+						'mando, que desde oi dia de la fecha, en adelante, todos los vezinos criadores deganadoz',
+						'las que bendieren candelas, maís, dulse, sal, leña, manteca, javon, sevo, y demas cosas tocantes al mantenimiento resivan por ello, cacao, siendo bueno de dar y rresevir'
+					]
 				)
 			),
 			es(
@@ -6103,6 +6192,12 @@ export const HISTORIES: History[] = [
 					'https://archive.org/details/indicedelosproto03cost/page/n188',
 					'mil pesos de cacao, que es la moneda corriente en esta provincia por carecerse en ella de toda entrada de plata'
 				)
+			),
+			es(
+				CHACON(739, [
+					'en 1790 se definió en Cartago el precio de de la carne en “ocho libras de carne, pr un real de plata, y seis pr uno de cacao”',
+					'el cacao era perecedero, por lo que su acumulación se hacía difícil después de dos años, período después del cual la almendra empieza a podrirse.'
+				])
 			)
 		]
 	},
@@ -6363,16 +6458,16 @@ export const HISTORIES: History[] = [
 		id: 'X-SRC',
 		excerpts: [
 			nl(
-				wolbers1861(
-					265,
-					'In de vergadering van het Hof van 19 Mei 1761 werd tot de eerste uitgifte van dit kaartengeld besloten'
-				)
+				wolbers1861('263–264', [
+					'In de vergadering van het Hof van 19 Mei 1761 werd tot de eerste uitgifte van dit kaartengeld besloten',
+					'Dit kaartengeld moest ieder in de kolonie in betaling ontvangen, doch de schippers konden het bij hun vertrek voor wissels op het kantoor der Modique lasten inruilen'
+				])
 			),
 			nl(
-				wolbers1861(
-					483,
-					'Deze massa van papieren geld was veel te groot voor de kolonie; als een eerste gevolg hiervan had zij het weinige goud en zilver geld, dat in circulatie was, doen verdwijnen'
-				)
+				wolbers1861(483, [
+					'Deze massa van papieren geld was veel te groot voor de kolonie; als een eerste gevolg hiervan had zij het weinige goud en zilver geld, dat in circulatie was, doen verdwijnen; terwijl bij ruiling of inwisseling van kaarten tegen gouden of zilveren munt reeds 30 pCt. werd betaald.',
+					'vroeger gold de zilveren Spaansche daalder of piaster nooit meer dan 55 stuivers papieren geld.'
+				])
 			),
 			nl(
 				surinaamscheAlmanak1827(147, [
@@ -6525,14 +6620,15 @@ export const HISTORIES: History[] = [
 			en(
 				doc('walsh-1906', [
 					'the coinage of Tibet is very simple, consisting of a single coin, the tang-ka, the value of which is nominally six annas, though three of them exchange for an Indian rupee.',
-					'Its weight, however, varies'
+					'the edges are nearly always clipped and the centre is generally cut out',
+					'the silver so clipped is kept by the smith, who cuts up the coin, as his remuneration, or by the owner, if he cuts his own coin.'
 				])
 			),
 			en(
-				doc(
-					'bell-1928',
-					'During the last five years the Tibetan trang-ka has risen as high as three and a third and fallen as low as seven per rupee'
-				)
+				doc('bell-1928', [
+					'During the last five years the Tibetan trang-ka has risen as high as three and a third and fallen as low as seven per rupee',
+					'If there is a large wool crop and the price is good, more rupees come to Tibet and the value of the rupee falls. Conversely, if the crop is poor, the value rises.'
+				])
 			)
 		]
 	},
@@ -6587,16 +6683,20 @@ export const HISTORIES: History[] = [
 		id: 'X-PLD',
 		excerpts: [
 			en(
-				wiki(
-					'Danzig gulden',
-					'The gulden was introduced at a value of 25 gulden = 1 pound sterling, or 9.6d sterling per gulden.'
-				)
+				wiki('Danzig gulden', [
+					'Inflation during 1922–23 averaged roughly 2,440% per month. In July 1923 it was announced that a new and independent currency (the gulden) was being established with the approval of the League of Nations finance committee to replace the German mark. The gulden was introduced at a value of 25 gulden = 1 pound sterling, or 9.6d sterling per gulden.'
+				])
 			),
 			en(
-				wiki(
-					'Danzig gulden',
+				wiki('Free City of Danzig', [
+					"In 1935, Poland protested when Danzig's Senate reduced the value of the Gulden so that it would be the same as the Polish złoty."
+				])
+			),
+			en(
+				wiki('Danzig gulden', [
+					'Danzig, separated from Germany after World War I, was annexed by Nazi Germany on 1 September 1939',
 					'On 30 September the reichsmark became the sole currency on the territory of the former free city. Notes and coins of 5 and 10 gulden were withdrawn that day and could be exchanged for reichsmarks until 15 October.'
-				)
+				])
 			)
 		]
 	},
@@ -6619,12 +6719,24 @@ export const HISTORIES: History[] = [
 					'Papal lira',
 					'In 1866 Pope Pius IX, whose temporal domain had been reduced to only the province of Latium, decided to match its coinage to the Latin Monetary Union. The Papal States was never a formal member of that currency union, but this coinage was used in all of its neighboring countries.'
 				)
+			),
+			en(
+				wiki('Latin Monetary Union', [
+					"With the tacit agreement of Napoleon III of France, Giacomo Antonelli, the administrator of the Papal Treasury, embarked in 1866 on an ambitious increase in silver coinage, equivalent to Belgium's total.",
+					'The papal coins excessively circulated in other union states, to the profit of the Holy See (as the lower denominations contained a lower purity of silver compared to the 5 Fr. coin)',
+					'Swiss and French banks rejected papal coins'
+				])
 			)
 		]
 	},
 	{
 		id: 'X-ITS',
 		excerpts: [
+			en(
+				wiki('Sardinian lira', [
+					'On each coin, the ruling monarch was styled in Latin as King of Sardinia, Cyprus and Jerusalem by the Grace of God on the front side, and Duke of Savoy, Genoa and Montferrat, Prince of Piedmont et cetera on the back side.'
+				])
+			),
 			en(
 				wiki(
 					'Sardinian lira',
@@ -8332,7 +8444,24 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Eritrean tallero',
-					'From 1885, banknotes denominated in lire were issued by the Italian colonial authorities. In 1890, the silver tallero, patterned after the Maria Theresa thaler, was introduced (together with 50 centesimi, 1 and 2 lire coins). The last tallero were minted in 1918. In 1921, the tallero was abandoned and Italian currency circulated alone until banknotes were issued in lire in 1938.'
+					'From 1885, banknotes denominated in lire were issued by the Italian colonial authorities. In 1890, the silver tallero, patterned after the Maria Theresa thaler, was introduced (together with 50 centesimi, 1 and 2 lire coins).'
+				)
+			),
+			en(
+				read(
+					'De Cola, A. (2021). Transitions in the Monetary History of Eritrea: Colonial Policies, Military Labour, and the Maria Theresa Thaler (1885–1921). PhD thesis, University of Bologna, p. 44',
+					'https://amsdottorato.unibo.it/id/eprint/9652/',
+					[
+						'Between 1891 and 1896, a total of 1,979,975 Eritrean thalers were issued, but they made little impression and soon disappeared from circulation.',
+						'the MTTs were the preferred source of silver used to create jewellery, which was one of the most widespread ways to store value in the region.',
+						'soon after the issuing of the new currency, the value of the MTT dropped to 2.05 lire. Eritreans then preferred to buy the MTT to store value, as it offered almost the same quantity of silver at a lower price.'
+					]
+				)
+			),
+			en(
+				wiki(
+					'Eritrean tallero',
+					'In 1921, the tallero was abandoned and Italian currency circulated alone until banknotes were issued in lire in 1938.'
 				)
 			)
 		]
@@ -11613,6 +11742,11 @@ export const HISTORIES: History[] = [
 					'In 1815, silver coins were introduced in denominations of s.5 and s.10, L.1, L.2 and L.5, together with gold L.20 and L.40.',
 					'All coins until the death of Marie Louise were minted by the Austrian State in Milan.'
 				])
+			),
+			en(
+				wiki('Parman lira', [
+					'When the House of Bourbon rose to the throne in 1847, the Parman mint was re-opened but the intended issue of copper c.1, c.2 and c.5 was abandoned after the duke Charles III, whose effigy was presented on the coins, was assassinated in 1854. The only issued coin, L.5 of 1858, was struck in 1,000 copies.'
+				])
 			)
 		]
 	},
@@ -11643,16 +11777,14 @@ export const HISTORIES: History[] = [
 		excerpts: [
 			en(
 				read(
-					'Theal, G. M. (1889). History of South Africa: The Republics and Native Territories from 1854 to 1872. London: Swan Sonnenschein, p. 215',
+					'Theal, G. M. (1889). History of South Africa: The Republics and Native Territories from 1854 to 1872. London: Swan Sonnenschein, pp. 215–220',
 					'https://archive.org/details/historysouthafr03theagoog',
-					'As the paper previously issued was not current at more than half its nominal value, the volksraad passed a resolution that any licensed dealer who should refuse to receive the new notes as equal to gold or silver should lose his license.'
-				)
-			),
-			en(
-				read(
-					'Theal, G. M. (1889). History of South Africa: The Republics and Native Territories from 1854 to 1872. London: Swan Sonnenschein, p. 219',
-					'https://archive.org/details/historysouthafr03theagoog',
-					'Notwithstanding the stringent laws making the notes a legal tender, their purchasing power was then only thirty per cent of that of gold'
+					[
+						'there were a number of outstanding notes of hand issued by the government to meet the most pressing wants, there were salaries of officials in arrear, and there was nothing in the treasury.',
+						'As the paper previously issued was not current at more than half its nominal value, the volksraad passed a resolution that any licensed dealer who should refuse to receive the new notes as equal to gold or silver should lose his license.',
+						'Notwithstanding the stringent laws making the notes a legal tender, their purchasing power was then only thirty per cent of that of gold; but there was no other resource, and a fresh issue was resolved upon.',
+						'As security for the whole debt, one thousand farms — equal to three million morgen of land — were set apart'
+					]
 				)
 			)
 		]
@@ -11671,35 +11803,23 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-CHZ',
 		excerpts: [
-			en(
-				book(
-					'kelly-cambist-1821',
-					374,
-					'Florins of 60 Creutzers, or 480 Hellers; or in Florins of 40 Shillings'
-				)
-			),
-			en(
-				book('kelly-cambist-1821', 374, [
-					'There were formerly here two sorts of money ; currency and money of exchange.',
-					'Sales of merchandize and all daily transactions took place in currency'
-				])
-			),
-			en(
-				book('kelly-cambist-1821', 375, [
-					'Thus the Florin, Zurich currency, contains 164 English Grains of fine silver'
-				])
-			),
-			en(
-				wiki('Swiss franc', [
-					'The cantons of Zurich, Schwyz and Glarus, however, maintained a stronger gulden worth 1⁄22 a Cologne mark of fine silver.'
-				])
-			),
 			de(
 				read(
 					'Altherr, H. (1910). Das Münzwesen der Schweiz bis zum Jahre 1798. Bern: Stämpfli, pp. 60–61',
 					'https://archive.org/details/dasmnzwesendersc00alth',
 					'24 Blapharte einen rheinischen Gulden gelten'
 				)
+			),
+			en(
+				book('kelly-cambist-1821', 374, [
+					'Florins of 60 Creutzers, or 480 Hellers; or in Florins of 40 Shillings',
+					'There were formerly here two sorts of money ; currency and money of exchange. Sales of merchandize and all daily transactions took place in currency, in which money the old French Louis d’or (coined before 1786) was reckoned at 9 Florins 45 Creutzers'
+				])
+			),
+			en(
+				wiki('Swiss franc', [
+					'The cantons of Zurich, Schwyz and Glarus, however, maintained a stronger gulden worth 1⁄22 a Cologne mark of fine silver.'
+				])
 			)
 		]
 	},
@@ -11802,6 +11922,11 @@ export const HISTORIES: History[] = [
 					'The Arcot Rupee, which is also coined at the Fort St. George Mint',
 					'It is divided into 16 Annas or 192 Pice, like the other Rupees.'
 				])
+			),
+			en(
+				CHALMERS(338, [
+					'proclamation was issued in Madras giving currency to the new standard coin, in lieu of the gold pagoda, at the rate of 350 rupees to 100 pagodas.'
+				])
 			)
 		]
 	},
@@ -11814,6 +11939,18 @@ export const HISTORIES: History[] = [
 					'though the coins current were mainly Spanish',
 					'mercantile accounts are kept in "dollars and cents," the dollar of account being 4s. 2d. sterling'
 				])
+			),
+			en(
+				read(
+					'Chalmers, R. (1893). A History of Currency in the British Colonies. London: HMSO, p. 123, on Trinidad',
+					'https://archive.org/details/historyofcurrenc00chaluoft',
+					[
+						'private persons continue to reckon exclusively by dollars and cents, whilst (ii) in the Government offices accounts are kept both in £. s. d. and in $ currency.',
+						'the threepenny-piece, which is slowly creeping into use, is commonly called “six cents.”',
+						'in the middle of the century a local barber, Francois Declos, stamped his initials on all pence and half-pence (2 cents and 1 cent) which came into his hands',
+						'These “Stampees” were freely received at the barber’s valuation.'
+					]
+				)
 			),
 			en(
 				wiki(
@@ -12122,7 +12259,15 @@ export const HISTORIES: History[] = [
 					'In 1946, aluminium 20 xu, 5 hào and 1 đồng and bronze 2 đồng were issued, with the 20 xu coins dated 1945.',
 					'The government (Việt Nam Dân Chủ Cộng Hòa) issued two forms of paper money for this currency, "Vietnamese banknotes" (Giấy Bạc Việt Nam) and "Credit notes" (Tín Phiếu).'
 				])
-			)
+			),
+			{
+				lang: 'vi',
+				cite: read(
+					'Thời báo Ngân hàng, “Tiền do các địa phương phát hành: Tín phiếu Trung Bộ (1947–1954) – Kỳ III” (4 February 2026)',
+					'https://thoibaonganhang.vn/tien-do-cac-dia-phuong-phat-hanh-tin-phieu-trung-bo-1947-1954-ky-iii-177466.html',
+					'Chính phủ quy định 1 đổi 1 nhưng nhân dân yêu quý đồng bạc Việt Nam đã đổi 1 đồng bạc Việt Nam ngang 1,2-1,3 tiền Đông Dương.'
+				)
+			}
 		]
 	},
 	{
@@ -12173,6 +12318,11 @@ export const HISTORIES: History[] = [
 			en(
 				wiki('North Vietnamese đồng', [
 					'In 1951, the National Bank of Vietnam (Ngân hàng quốc gia Việt Nam, not to be confused with its Southern counterpart) introduced notes for 20, 50, 100, 200, 500 and 1000 đồng, with 5000 đồng notes added in 1953. These were the only circulating currency between 1951 and 1958.'
+				])
+			),
+			en(
+				wiki('North Vietnamese đồng', [
+					'In 1954, this became the currency of the newly recognized state of North Vietnam, with an exchange rate to the still circulating piastre and South Vietnamese đồng of 32 northern đồng = 1 piastre or southern đồng. In 1956, the đồng was pegged to the Chinese renminbi yuan at a rate of 1.47 đồng = 1 yuan. On 28 February 1959, another đồng replaced the second at a rate of 1 1959 đồng = 1000 1951 đồng.'
 				])
 			)
 		]
@@ -12253,6 +12403,11 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-OMS',
 		excerpts: [
+			en(
+				wiki('Omani rial', [
+					'Until 1940, the Indian rupee and the Maria Theresa thaler (known locally as the rial due to its similar size to the Spanish eight-real coin) were the main currencies circulating in Muscat and Oman, as the state was then known, with Indian rupees circulating on the coast and thaler in the interior.'
+				])
+			),
 			en(
 				wiki('Omani rial', [
 					'On 7 May 1970 the Saidi rial (named after the House of Al Said, not to be confused with Saudi riyal) was introduced as the currency of Oman to replace the Gulf rupee. It was equal to the British pound sterling and 1 Saidi rial = 21 Gulf rupees. The Saidi rial was subdivided into 1000 baisa. The Omani rial replaced the Saidi rial at par on 11 November 1972.'
