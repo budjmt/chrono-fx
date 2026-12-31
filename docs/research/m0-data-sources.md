@@ -5861,6 +5861,15 @@ The user's rule for quotations and Wikipedia extracts alike; it is in the [sourc
 **A currency's only picture is from its own region** (the user, the same day). Of the 155 with one picture, twelve were from elsewhere or from a place not known, and were replaced
 ([list](../../scripts/pictures/README.md#pictures-from-the-wrong-region-replaced-2026-12-31)). Bornu's strips, first shown by a shirt, have had a British Museum cloth of three such strips since later that day; Wadai's are still shown by a sultan's home ([list](../../scripts/pictures/README.md#the-goods-themselves-and-sichuans-notes-2026-12-31)).
 
+### 2026-12-31: Who gathered Paraguay's yerba (a note for `X-PYH`)
+
+- **Used:** Ruiz de Montoya, _Conquista espiritual_ (Madrid, 1639; public domain), ff. 8–9, read on the page images of the Internet Archive's copy, as its text layer garbles the long s. He saw the
+  yerba forests of Maracayú himself. He gives the tribute as five pesos huecos, or a month's labour, later doubled to ten, or two months. Perusset (2011) and
+  Pastore (1990, n. 11) agree that settlers used encomienda labour for yerba; Pastore, p. 11, has the missions' deaths and their plantations.
+- **Not used:** Gortari (2017, _Transatlantic Studies Network_ 3, p. 41) writes of the "masiva esclavización" of Guaraní, citing Garavaglia, whose book was not seen. Perusset and Pastore describe the
+  labour as the encomienda, which the law kept apart from slavery, though Pastore says that one form of it (the _originaria_) disguised slavery. The note says "forced".
+- **Not found:** a source on who gathered the yerba late in the 1700s. Gortari (p. 46) quotes a bishop's report of 1761 on the hardships of the _peones_ who carried it.
+
 ### 2026-12-31: Morocco's copper falus (R-177)
 
 `X-MAF`. The app had two mentions of the falus and no explanation; its account of the floating rate rested on one sentence of Wikipedia.
