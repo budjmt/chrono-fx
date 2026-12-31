@@ -5692,3 +5692,9 @@ pul (`X-XYP`) gained nothing, as nothing more was found that was sourced and to 
   was no state), 62 (shops shut in protest) and 254 (the Chita notes' nicknames, “doves” and “sparrows”).
 - **New sources:** De Cola's thesis on Eritrea's money (Bologna, 2021, p. 44), Symes on the Libyan Currency Commission,
   Spain's law of 26 June 1864 in the _Gaceta de Madrid_, and the Vietnamese central bank's newspaper on the đồng of 1946.
+
+### 2026-12-31: Twelve more short pages, and pictures for Himyar and the Crimea (R-128)
+
+Texts put in order of time and given dated incidents: `X-BBC`, `X-JMC`, `X-VGC`, `X-GDC`, `X-KNC`, `X-BZC`, `X-BZH` (Chalmers, 1893), `X-XIK` (Iranica, "Dirham", p. 3; Pamuk, p. 7), `X-XBA` (von Glahn, p. 56), `X-YEH` and `X-YES` (CoinWeek) and `X-NVD` (Wikipedia, "Russian ruble"). Two openings that only praised a currency's interest were taken out (`X-BBC`, `X-JMC`). Chalmers's scan has a garbled text layer in places: those passages were read on the page images.
+
+Pictures, both from Commons: a coin of ʿAmdan Bayyin for `X-YEH` (Classical Numismatic Group, CC BY-SA 3.0) and coins with the khans' tamga for `X-UAC` (CC BY-SA 4.0). Its uploader names only the khanate, so the caption gives no reign or denomination. No picture used for: `X-YES` (the Commons coins are described as "probably Hymiarite" or Himyarite), `X-USY` and `X-USB` (nothing found that is the string or bead itself). The Metropolitan Museum's collection service answers 410 (gone).

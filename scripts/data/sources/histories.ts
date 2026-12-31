@@ -77,6 +77,13 @@ const DEVROEY = (page: number, quote: string | string[]) => book('devroey-2015',
 const PENG = (page: number, quote: string | string[]) => book('peng-1994', page, quote);
 const HAIDER = (page: number, quote: string | string[]) => book('haider-2024', page, quote);
 const CHALMERS = (page: number, quote: string | string[]) => book('chalmers-1893', page, quote);
+/** Chalmers where the scan's text is garbled: read on the page image (2026-12-31). */
+const CHALMERS_SEEN = (page: number, quote: string | string[]) =>
+	read(
+		`Chalmers, R. (1893). A History of Currency in the British Colonies. London: HMSO, p. ${page}`,
+		'https://archive.org/details/historyofcurrenc00chaluoft',
+		quote
+	);
 const DINAR = (page: number, quote: string | string[]) => book('iranica-dinar', page, quote);
 const DIRHAM = (page: number, quote: string | string[]) => book('iranica-dirham', page, quote);
 const BACHARACH = (page: number, quote: string | string[]) => book('bacharach-1973', page, quote);
@@ -640,6 +647,24 @@ export const HISTORIES: History[] = [
 		id: 'X-BZH',
 		excerpts: [
 			en(
+				CHALMERS(142, [
+					'On 21st February 1855 the Colony passed the Act',
+					'Public accounts were to be kept in dollars and rials.'
+				])
+			),
+			en(
+				CHALMERS(144, [
+					'By 1878 it was stated that there was not in the Colony a single doubloon or other gold coin of full weight.',
+					'all half and quarter dollars should continue to pass as 50 and 25 cents respectively. Hence, in a very little time, the unfortunate Colony was flooded with fractions of Guatemalan and other dollars of the five-franc type.'
+				])
+			),
+			en(
+				CHALMERS_SEEN(145, [
+					'By Royal Proclamation under Order in Council of 15th September 1887',
+					'the Guatemalan dollar was made the standard of value'
+				])
+			),
+			en(
 				wiki(
 					'Belize dollar',
 					'In the wake of the international silver crisis of 1873 the silver peso of neighbouring Guatemala drove the British currency out of circulation. In an attempt to return British Honduras to the gold standard, and influenced by the fact that most imports were coming from New Orleans in the United States, a new currency was introduced into British Honduras based on the US dollar, bringing British Honduras into line with Canada.'
@@ -1191,33 +1216,51 @@ export const HISTORIES: History[] = [
 		id: 'X-BBC',
 		excerpts: [
 			en(
-				CHALMERS(
-					46,
-					'From the historical point of view, the currency of Barbados is of greater interest than that of any other existing colony.'
-				)
+				CHALMERS(50, [
+					'In the year 1700 and till the 1st day of January 1704',
+					'a great deal of the forreign coins passing here were clipp’d and made very light, and there was then no complaint made of the want of cash in this Island.'
+				])
 			),
 			en(
-				CHALMERS(
-					47,
-					'About 1715 Barbados dispensed with the use of commodities as money, and finally established a metallic standard.'
-				)
+				CHALMERS(52, [
+					'which bills were then directed to pass as current cash and be received and allowed in payments accordingly.',
+					'but these bills being of little or no credit, and occasioning all the gold and silver coin to be sent off the Island, and greatly discouraging the trade thereof, her late Most Excellent Majesty Queen Anne, by her Order in Council dated the twenty-first day of October 1706, was pleased to declare her disallowance of the said Act'
+				])
 			),
 			en(
-				CHALMERS(
-					57,
+				CHALMERS(52, [
+					'The money’d men were generally against this project, for they found their debtors were glad of an opportunity to pay them in paper.'
+				])
+			),
+			en(
+				CHALMERS(57, [
 					'ten years’ experience of the new system led to the passing of the local Act of 21st August 1848 (No. 195) for the assimilation of the Colonial currency and moneys of account to sterling'
-				)
+				])
 			)
 		]
 	},
 	{
 		id: 'X-JMC',
 		excerpts: [
+			// The want of money in 1671, the plenty of 1682 after the piece of eight was raised, and where it came from.
 			en(
-				CHALMERS(
-					97,
-					'A special importance attaches to the early history of currency in this island, seeing that in the seventeenth and eighteenth centuries it was the bullion-centre of the British possessions in the New World.'
-				)
+				CHALMERS(98, [
+					'dated 10th March 1671 (i.e., only 16 years after the capture of the island)',
+					'In the autumn of the same year the Council took the matter up, and passed the following Order',
+					'the great Want of mony in this Island, meerly occasioned by makeing it currant below the Intrinsick value'
+				])
+			),
+			en(
+				CHALMERS_SEEN(97, [
+					'Account of Jamaica, by Francis Hanson, written in 1682',
+					'in Port Royal there is more plenty of running cash (proportionably to the number of its inhabitants) than is in London, which (among other worthy acts) we chiefly owe to the provident care of his Excellency Sir Thomas Lynch, our present & former governour, who about ten years ago (by advise of his majesties council there) raised the value of our current coyns about one fifth more than they will yield in any part of Christendom, so that none care to carry money off, but bring great quantities thither.'
+				])
+			),
+			en(
+				CHALMERS(97, [
+					'The Island began to abound in Money, which was brought thither by the Buccaneers',
+					'yet winked at them, in consideration of the Treasures they brought thither and squandered away there.'
+				])
 			),
 			en(
 				CHALMERS(111, [
@@ -1284,6 +1327,12 @@ export const HISTORIES: History[] = [
 		id: 'X-KNC',
 		excerpts: [
 			en(
+				CHALMERS_SEEN(72, [
+					'Respecting these “Barbary Ducats” Mr. Wavell Smith wrote to his deputy about 1740 warning him against taking them',
+					'When I first discovered the introduction of these Barbary ducats in my office at St. Kitt’s, I soon put a stop to their currency by refusing them in my office; and afterwards talking with some gentlemen, they were desirous to give them a common name. Upon which I reply’d :— ‘Christen them as sons after their fathers’ name: so let them be called ‘Toby’s and Jerry’s,’ for they were introduced by a rich man at Nevis, Tobias Wall, and Jeremiah Brown, another very rich man at St. Christopher.'
+				])
+			),
+			en(
 				CHALMERS(63, [
 					'Still later evidence of the internal circulation of commodities as money is afforded by a Revenue Act passed in St. Christopher in 1784',
 					'And whereas it may be burthensome and oppressive to the Inhabitants of this Island to pay the amount in specie, be it enacted that the payment of the taxes aforesaid may be in cash, sugar, or rum, at the option of the person or persons liable to pay the same.'
@@ -1321,15 +1370,23 @@ export const HISTORIES: History[] = [
 		id: 'X-VGC',
 		excerpts: [
 			en(
-				CHALMERS(79, [
-					'There were no troops in the Islands to attract sterling coins, and the commerce of the little community was mainly with St. Thomas and the neighbouring Danish Islands.',
-					'Moreover, as a result of the cutting and stamping of dollars in 1801, the Virgin Islands possessed a circulatory medium which from sheer badness could only disappear if demonetised, or if driven out by a currency still worse.'
+				CHALMERS(75, [
+					'On 3rd February 1801, the Assembly of the Virgin Islands passed',
+					'for stamping half dollars, quarter dollars, and shillings, pistreens, bitts, half bitts, also the coin commonly called black dogs, and rendering the same current at their accustomed values.'
 				])
 			),
 			en(
-				CHALMERS(78, [
-					'The next step was to assimilate the money of account to sterling',
-					'Virgin Islands, 25th October 1852'
+				CHALMERS_SEEN(79, [
+					'There were no troops in the Islands to attract sterling coins, and the commerce of the little community was mainly with St. Thomas and the neighbouring Danish Islands.',
+					'Although in 1852 the Virgin Islands duly passed an Act to assimilate their currency to sterling',
+					'they simply halved the latter figure, and accordingly rated at half their old currency values the familiar Spanish and Mexican coins.',
+					'This anomalous result was convenient to a community which reckoned mainly by “dogs,” 66 to the dollar.'
+				])
+			),
+			en(
+				CHALMERS_SEEN(80, [
+					'Sixteen “dogs” weighed 283 grains, each coin being worn as thin as a sheet of writing paper',
+					'Lastly, in 1892, it was decided to do away with the circulation of cut-money altogether'
 				])
 			)
 		]
@@ -1482,9 +1539,11 @@ export const HISTORIES: History[] = [
 		id: 'X-GDC',
 		excerpts: [
 			en(
-				CHALMERS(82, [
+				CHALMERS_SEEN(82, [
 					'the currency of the three Windward Islands (Grenada, St. Vincent, and St. Lucia) was derived from, and identical with, that of the Leewards',
-					'But the characteristic feature of the Windward Islands was the prevalence of the Portuguese Johannes as the standard coin.'
+					'the words of the Grenada Act of 21st March 1787',
+					'a certain piece of silver called a “Bitt” (being the eleventh part of a dollar, marked with the letter G)',
+					'a practice hath lately prevailed amongst divers evil-disposed persons of cutting, for wicked gain’s sake, dollars into a greater number of parts than eleven, and marking each of such parts with a G, and then imposing the same on the public for a Bitt'
 				])
 			),
 			en(
@@ -11866,8 +11925,13 @@ export const HISTORIES: History[] = [
 				])
 			),
 			en(
-				wiki('Ghazan', [
-					'In fiscal policy, Ghazan introduced a unified bi-metallic currency including Ghazani dananeer'
+				DIRHAM(3, [
+					'the dinar, formerly a gold coin of 4.25 grams, was defined as six silver dirhams.'
+				])
+			),
+			en(
+				PAMUK(7, [
+					'went on to produce prodigious quantities of gold and silver coinage which included some of the most interesting examples of calligraphic engraving by an Islamic state. The network of Ilkhanid mints increased dramatically to more than 200 locations'
 				])
 			)
 		]
@@ -11887,23 +11951,18 @@ export const HISTORIES: History[] = [
 		id: 'X-BZC',
 		excerpts: [
 			en(
-				book('chalmers-1893', 139, [
-					'all debts contracted in the Bay of Honduras shall be payable in logwood, unless there shall be a special agreement made between the parties in writing to the contrary.',
-					'exchange was consciously and avowedly by commodities.'
+				CHALMERS_SEEN(139, [
+					'The first article of the popular Convention of 9th April 1765 (with which law began in British Honduras) provides that “whoever shall be found guilty of profane cursing and swearing shall',
+					'forfeit and pay for every such offence the sum of 2s. 6d., Jamaica currency, or the same value in merchantable unchipped logwood',
+					'all debts contracted in the Bay of Honduras shall be payable in logwood, unless there shall be a special agreement made between the parties in writing to the contrary.'
 				])
 			),
 			en(
-				book('chalmers-1893', 140, [
-					'all business in future shall be kept and',
-					'in Jamaica currency, and all former debts contracted in Bay currency shall be reduced to Jamaica currency'
-				])
-			),
-
-			en(
-				CHALMERS(
-					140,
+				CHALMERS(140, [
+					'in Jamaica currency, and all former debts contracted in Bay currency shall be reduced to Jamaica currency',
+					'that all wood under 15 inches shall be deemed unmerchantable, and not admitted in payment for debts',
 					'The currency of the Bay was now on a metallic basis. As the system adopted was that of Jamaica, British Honduras suffered under the same disadvantages as that island from the over-rating of gold, and the consequent dearth of silver coin.'
-				)
+				])
 			)
 		]
 	},

@@ -1794,6 +1794,8 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			'CoinWeek, “Ancient Coinage of Yemen”',
 			'https://coinweek.com/coinweek-ancient-coin-series-ancient-coinage-of-yemen/',
 			[
+				'THE ROMANS CALLED IT Arabia Felix (“Lucky Arabia”).',
+				'in antiquity it thrived on the caravan trade in frankincense and myrrh, the aromatic resins of desert shrubs, prized across the ancient world for incense and perfumes.',
 				'Arabia, like Egypt, had no silver mines, so silver was an exotic import. The earliest coins in the region were Athenian tetradrachms of the fifth century BCE.',
 				'As generations of die engravers made copies of copies, the designs deteriorated, so that the obverse head of Athena and the reverse owl become increasingly scraggly and schematic.'
 			]
@@ -1816,7 +1818,10 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		read(
 			'CoinWeek, “Ancient Coinage of Yemen”',
 			'https://coinweek.com/coinweek-ancient-coin-series-ancient-coinage-of-yemen/',
-			'In the second century CE, most Himyarite coins bear a long-haired male head on each side'
+			[
+				'In 25 BCE, the Roman prefect of Egypt, Aelius Gallus, attempted to conquer South Arabia. He besieged Ma’rib, but was forced to withdraw when the desert climate decimated his army. Friendly trade relations with Rome followed, however, as shown by an extensive issue of coins bearing a crude image of Emperor Augustus',
+				'In the second century CE, most Himyarite coins bear a long-haired male head on each side, the obverse possibly a god, or dynastic ancestor; the reverse a ruler, with an inscription giving his name and the mint city (usually Raydan)'
+			]
 		)
 	],
 	[
@@ -2137,6 +2142,10 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 				'the denga was a small silver coin, usually irregular in shape, with a fluctuating silver content',
 				'Novgorod also struck local dengi from the 1420s until the last decades of the fifteenth century, but their weight and value were twice the amount of the dengi minted in Moscow.'
 			]
+		),
+		wiki(
+			'Russian ruble',
+			'As the Novgorod denga bore the image of a rider with a spear (Russian: копьё, kop’yo), it later has become known as the kopeck.'
 		)
 	],
 	[
@@ -2162,10 +2171,10 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	],
 	[
 		'X-XBA',
-		wiki(
-			'Society of the Mongol Empire',
-			'The Mongols used Chinese silver ingot as unified money of public account while circulating paper money in China and coins in the western areas of the empire such as Golden Horde and Chagatai Khanate.'
-		),
+		book('von-glahn-1996', 56, [
+			'In 1229, the grand khan Ogodei',
+			'reorganized the fiscal structure of the far-flung Mongol empire by requiring the subject peoples to submit tribute in silver. The silver ingot (known in Chinese as ding, in Uighur as yastuq, and in Persian as balish) became the monetary standard of the Mongol fiscal system, though each client state continued to use its own indigenous currency.'
+		]),
 		CATHAY([
 			'the balish, whether of gold or silver, was a weight of five hundred mithkals. Wassaf, in the beginning of the fourteenth century, says the balish of gold was equal to two thousand dínárs; the balish of silver, two hundred dínárs; and the balish cháo, or of paper money, was but ten dínárs.'
 		])

@@ -6220,6 +6220,19 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'coin',
 		alt: 'Silver 8 reales of Peru, Lima, 1822'
 	},
+	'X-YEH': {
+		file: "'Amdan Bayyin coin.jpg",
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Silver coin of ʿAmdan Bayyin, king of Himyar, the side with two heads facing outwards'
+	},
+	'X-UAC': {
+		file: 'Kırım Hanlığı döneminden kalma Tarak damgalı paralar.jpg',
+		shape: 'object',
+		crop: { x: 0, y: 0, width: 1, height: 0.68 },
+		trim: false,
+		alt: 'Coins of the Crimean Khanate; some show the comb-shaped tamga, the khans’ seal'
+	},
 	// From a display of the stages of fermenting: the beans once dry, close enough to tell apart as an icon.
 	'X-CRM': {
 		file: 'Costa Rica - Sarapiqui 05.jpg',
