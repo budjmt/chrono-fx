@@ -988,24 +988,29 @@ the source's words. `pnpm data:catalog` adds "The back is blank." to their capti
 - The thirteen colonies' bills, the Continental notes and Texas, on 2026-12-31. No new blank backs.
   - [Newman](https://archive.org/details/earlypapermoneyo1997newm) describes printing on the backs of X-DEC 4 shillings 1776, X-GAC 40
     dollars 1778, X-MAC 8 pence 1778, X-NJC 12 shillings 1776, X-NYC 2 shillings 1775 and X-PAC 20 shillings 1771. X-MDC 1 dollar 1770
-    is "similar in form" to the issue of 1767, whose back is printed.
+    is printed too, by the photograph of its back on Commons.
   - Commons has photographs of the backs of five more. X-CTC 40 shillings 1775 and X-USC 20 dollars 1775 are printed. X-MAC 2 shillings
     1741, X-NCC £3 1729 and X-VAC £3 1773 have only handwriting, so by the rule above they are not called blank.
   - X-TXD: both notes are "redbacks" of 1839 and 1840, printed on the back.
-  - X-USC 1 dollar 1776: no photograph or description of its own back was read. Newman says the issue has the "same form" as the one before.
+  - X-USC 1 dollar 1776 is printed: "Back – ragweed and two willows" ([a facsimile seller's list](https://www.ajlambert.com/revolt/pap_mon.pdf)).
   - Two captions were wrong and are corrected. X-MAC 2 shillings 1741 was issued by a private bank at Ipswich, not by the Province (Newman, and
     the bill's own words). GBP £5 1697 is an Exchequer bill that paid interest, not a banknote.
+- A ninth pass, on 2026-12-31. Blank: the X-CNW Wu Zhu coin of the Han, by Commons' photograph of the back of the same coin.
+  - Not blank: both X-ZAR notes. The Cory Library, which holds the notes that Cory pictured, has photographs of their
+    [fronts](https://digitalarchives.ru.ac.za/s/cory/item/13062) (the 1 rix-dollar has the same number, 126197) and
+    [backs](https://digitalarchives.ru.ac.za/s/cory/item/6367), which have a printed pattern. Its images need a licence from the library.
+    [Nortje's catalogue](https://www.wcnumsoc.com/_files/ugd/3e597b_e3c2a9c02bcf47a380eb47b4a616c9d7.pdf) (June 2026), p. 27, shows
+    the same pattern on another 1 rix-dollar of 8 June 1822.
 - Still unsettled, with what was tried:
   - X-PEP 100 pesos 1867: banknote.ws (S353) shows only the front and does not mention the back.
   - X-STR 5,000 réis 1868: banknote.ws lists it (Angola P-10 stamped "S. Thomé") without a word on the back; so does the
     Caixa Geral de Depósitos' study.
-  - X-LBN labour note: Commons has two photographs of Manchester Museum's two hours, both of the front. A dealer says the 1 hour
-    notes it has seen were printed on the back later, as advertising, so backs vary.
-  - X-ZAR 20 rix-dollars 1814: banknote.ws says "uniface" of the 20 rix-dollars it lists, dated 1808 and 1823, but it lists
-    none of 1814. X-ZAR 1 rix-dollar 1822: Numista says the backs vary.
+  - X-LBN labour note, two hours: probably printed. The one hour of the same branch and date has an engraved back with the Exchange's
+    name, and a shop's bill of the 1910s printed over it ([Co-operative Heritage Trust](https://www.co-operativeheritage.coop/blog/the-national-equitable-labour-exchange)).
+    No back of a two hours was seen. Commons has two photographs of Manchester Museum's, both of the front.
   - X-JPM's small silver: [a dealer](https://buysell-kaitori.com/column/coin-keichomameitagin_kaitori/) says that Keichō pieces are as a
     rule stamped on one side only, with rare ones stamped on both. That does not settle the pieces pictured.
-  - The Kaiyuan Tongbao and Han Wu Zhu: some have marks on the back, and ours are shown only from the front.
+  - The Kaiyuan Tongbao: some have marks on the back, and ours is shown only from the front.
 - Notes from 1950 on were taken to be printed on both sides and not looked up.
 
 ## The digital assets' logos (2026-12-28)
