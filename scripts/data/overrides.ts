@@ -16180,9 +16180,9 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		position: 'after',
 		space: true,
 		cite: read(
-			'Notes of 1 to 50 lire for the Yugoslav zone of Istria, Rijeka and the Slovene Littoral, 1945; photograph on Wikimedia Commons (public domain)',
-			'https://commons.wikimedia.org/wiki/File:Jugolira.jpg',
-			'LIRA 50 LIRE'
+			'Yugoslav Military Government, Free Territory of Trieste, 100-lira stamp for 1 May 1948; picture on Wikimedia Commons',
+			'https://commons.wikimedia.org/wiki/File:StampTrieste_B1948Michel1I.JPG',
+			'100 L.'
 		)
 	},
 	// R-057
@@ -16190,19 +16190,139 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		position: 'after',
 		space: true,
 		cite: read(
-			'Republic and Canton of Geneva, 5 francs, 1848; photograph on Wikimedia Commons (public domain)',
-			'https://commons.wikimedia.org/wiki/File:GE_5Francs_(1848).jpg',
-			'5 FRANCS'
+			'Notice sur le Jardin botanique de Genève (Geneva: Ch. Gruaz, 1845), p. 24',
+			'https://archive.org/details/noticesurlejard00candgoog/page/n28',
+			'55,000 florins (25,384 fr. 60 c.)'
 		)
 	},
 	// R-057
 	'X-MNZ': {
+		position: 'before',
+		space: false,
+		cite: read(
+			'Mongolia, 1-dollar postage stamp, 1924; picture on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:Mongolia_1924_1$.jpg',
+			'$1 ONE DOLLAR'
+		)
+	},
+	// R-057
+	'X-CDK': {
 		position: 'after',
 		space: true,
 		cite: read(
-			'Mongolia, 10-dollar note, 1921, front (Bank of Mongolia)',
-			'https://www.mongolbank.mn/en/p/1392',
-			'10 DOLLARS'
+			'Livre blanc du Gouvernement katangais sur les événements de septembre et décembre 1961 (Elisabethville, 1962)',
+			'https://archive.org/details/LivreBlancDuGouvernementKatangaisSurLesEvenementsDeSeptembreEt/page/n27',
+			'50.000 fr.'
+		)
+	},
+	// R-057
+	'X-VNO': {
+		position: 'after',
+		space: false,
+		cite: read(
+			'Học tập (Hanoi), no. 9, September 1958, back cover: the journal’s prices',
+			'https://archive.org/details/hoctap-9.1958/page/n83',
+			['200đ.', '700 đ']
+		)
+	},
+	// R-057
+	'X-VNH': {
+		position: 'after',
+		space: false,
+		cite: read(
+			'Văn Như Cương, Lịch sử hình học (Hanoi: Khoa học và Kỹ thuật, 1977): the book’s price',
+			'https://archive.org/details/lich-su-hinh-hoc-van-nhu-cuong-b-5/page/n161',
+			'Giá tiền Bắc : 0đ45'
+		)
+	},
+	// R-057
+	'X-ITE': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Asmodeo il diavolo zoppo (Venice), 3 May 1849, front page: the paper’s subscription',
+			'https://archive.org/details/asmodeo-il-diavolo-zoppo-1849-05/page/n0',
+			'mensilmente con L. c. 1:75'
+		)
+	},
+	// R-057
+	'X-GEA': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Republic of Georgia, 2-rouble postage stamp, 1920; picture on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:Stamp_Georgia_1920_2r.jpg',
+			'მან'
+		)
+	},
+	// R-057
+	'X-LYM': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'British stamp overprinted for Tripolitania, 10 lire, 1950; picture on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:Stamp_UK_Tripolitania_1950_10mal.jpg',
+			'10 M.A.L.'
+		)
+	},
+	// R-057
+	TMM: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Turkmenistan, 3-manat postage stamp, 1994; picture on Wikimedia Commons',
+			'https://commons.wikimedia.org/wiki/File:Stamps_of_Turkmenistan,_1994_-_Repetek_institute.jpg',
+			'3 m'
+		)
+	},
+	// R-057
+	'X-AMR': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Republic of Armenia, 25-rouble postage stamp, 1920; picture on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:Stamp_of_Armenia_-_1920_-_Colnect_620406_-_Mount_Ararat.jpeg',
+			'ՐԲ'
+		)
+	},
+	// R-057
+	'X-CNQ': {
+		position: 'after',
+		space: false,
+		cite: read(
+			'李攸 (Li You), 宋朝事實, vol. 15, on the first government notes of Yizhou (Sichuan), 1023; text on Wikisource',
+			'https://zh.wikisource.org/wiki/宋朝事實/卷15',
+			'逐道交子，上書出錢數，自一貫至十貫文'
+		)
+	},
+	// R-057
+	'X-XBA': {
+		position: 'after',
+		space: false,
+		cite: read(
+			'陶宗儀 (Tao Zongyi), 輟耕錄 (1366), vol. 30, on silver ingots; text on Wikisource',
+			'https://zh.wikisource.org/wiki/輟耕錄/卷30',
+			'銷鑄作錠，每重五十兩'
+		)
+	},
+	// R-057
+	'X-JPK': {
+		position: 'after',
+		space: false,
+		cite: read(
+			'続日本紀 (Shoku Nihongi, 797), vol. 5, year 711; text on Wikisource',
+			'https://zh.wikisource.org/wiki/續日本紀/卷第五',
+			'以穀六升當錢一文'
+		)
+	},
+	// R-057
+	'X-THC': {
+		position: 'after',
+		space: false,
+		cite: read(
+			'費信 (Fei Xin), 星槎勝覽 (1436), vol. 1, on Siam (暹羅國); text on Wikisource',
+			'https://zh.wikisource.org/wiki/星槎勝覽/卷1',
+			['俗以海𧴩代錢通行於市', '貨用青白花磁器']
 		)
 	},
 	// R-057
@@ -16278,12 +16398,12 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 	},
 	// R-057
 	'X-CHG': {
-		position: 'after',
+		position: 'before',
 		space: true,
 		cite: read(
-			'Téron aîné, Changes et arbitrages de l’Helvétie et Genève, vol. I (Geneva, 1806), p. 21',
-			'https://archive.org/details/changesetarbitr00trgoog/page/n33',
-			['2 écus font égaux à 21 florins', '2 livres argent courant, à 7 florins']
+			'Téron aîné, Changes et arbitrages de l’Helvétie et Genève, vol. I (Geneva, 1806)',
+			'https://archive.org/details/changesetarbitr00trgoog/page/n62',
+			['au change de fl. 51 de Genève', 'fl. 17 de Genève']
 		)
 	},
 	// R-057
@@ -16341,9 +16461,9 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		position: 'after',
 		space: true,
 		cite: read(
-			'Government of El Salvador, acuerdo of 30 September 1865 (Leyes, San Salvador)',
-			'https://archive.org/details/leyeselsalva00elsguat/page/n592',
-			'Reducir á 8 reales el valor de dichos pasaportes'
+			'Lecciones de Geografía (San Salvador: Imprenta Nacional, 1878)',
+			'https://archive.org/details/leccionesdegeogr00gonguat/page/n198',
+			'año económico de 1877 ascendieron $ 3,245-4 4 rs.'
 		)
 	},
 	// R-057
@@ -16769,30 +16889,30 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		cite: doc('foltz-1912', 'so sullen si geben 6 m.')
 	},
 	'X-ARF': {
-		position: 'after',
+		position: 'before',
 		space: true,
 		cite: read(
-			'Banco de la Provincia de Buenos Aires, note for 200 pesos fuertes, 1 January 1869; picture on Wikimedia Commons (public domain)',
-			'https://commons.wikimedia.org/wiki/File:200_pesosfuertes_belgrano_tren_1869.jpg',
-			'DOSCIENTOS PESOS FUERTES'
+			'La Nación (Buenos Aires), 27 June 1874, front page',
+			'https://archive.org/details/BNA_S001197445_18740627N1313/page/n0',
+			['$f. 28,163,177—cts. 29', '$f. 3.483,185—cts 39']
 		)
 	},
 	'X-GQP': {
 		position: 'after',
 		space: true,
 		cite: read(
-			'Banco Central, República de Guinea Ecuatorial, note for 1,000 pesetas guineanas, 12 October 1969; picture on Wikimedia Commons (CC BY-SA 4.0)',
-			'https://commons.wikimedia.org/wiki/File:Old_Equatorial_Guinean_1000_pesetas_banknote,_1969.jpg',
-			'PESETAS GUINEANAS'
+			'Equatorial Guinea, 15-peseta airmail stamp, 1972, with two motor cars; picture on Wikimedia Commons',
+			'https://commons.wikimedia.org/wiki/File:Guinea_Ecuatorial_Exposicion_de_Coches_de_Epoca_-_27433225352.jpg',
+			'15 PTAS. GUINEANAS'
 		)
 	},
 	'X-XRU': {
 		position: 'after',
-		space: true,
+		space: false,
 		cite: read(
-			'Banque d’émission du Rwanda et du Burundi, note for 100 francs, 15 September 1960; picture on Wikimedia Commons',
-			'https://commons.wikimedia.org/wiki/File:RwandaBurundiP5-100Francs-600915-donatedth_f.jpg',
-			'CENT FRANCS'
+			'Rwanda, 1-franc postage stamp for independence, 1962; picture on Wikimedia Commons',
+			'https://commons.wikimedia.org/wiki/File:Stamp_of_Rwanda_-_1962_-_Colnect_154928_-_Independence.jpeg',
+			'1f'
 		)
 	},
 	// R-129
@@ -18019,9 +18139,9 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		position: 'after',
 		space: true,
 		cite: read(
-			'National Bank of Azerbaijan, banknotes, 2003 (Internet Archive copy)',
-			'https://web.archive.org/web/20031202225922/http://www.nba.az/az/currency/50000.shtml',
-			'10000 manat'
+			'Azerbaijan, postage stamp of 1993 overprinted with a new value; picture on Wikimedia Commons',
+			'https://commons.wikimedia.org/wiki/File:Stamp_of_Azerbaijan_-_1994_-_Colnect_287791_-_Government_building.jpeg',
+			'5 m.'
 		)
 	},
 	PES: {
@@ -18524,7 +18644,9 @@ export const PICTOGRAPHS: Record<string, string> = {
 	'X-BRP': '🧵',
 	'X-CLT': '🪵',
 	'X-COT': '🧵',
+	'X-ECQ': '📿',
 	'X-ETS': '🧂',
+	'X-ISV': '🧵',
 	'X-MAI': '🌽',
 	'X-MXH': '🪓',
 	'X-MXQ': '🧵',
@@ -18571,6 +18693,46 @@ export const CITED_SYMBOLS: Record<
 	string,
 	{ symbol: string; cite: Citation; also?: Citation | Citation[]; note?: string }
 > = {
+	// R-057
+	'X-CNQ': {
+		symbol: '貫',
+		cite: read(
+			'李攸 (Li You), 宋朝事實, vol. 15, on the first government notes of Yizhou (Sichuan), 1023; text on Wikisource',
+			'https://zh.wikisource.org/wiki/宋朝事實/卷15',
+			'逐道交子，上書出錢數，自一貫至十貫文'
+		),
+		note: '“On each note is written its sum, from one guan to ten”: a guan was a string of cash. Read in a modern copy of the text, not on a page of the time.'
+	},
+	// R-057
+	'X-XBA': {
+		symbol: '錠',
+		cite: read(
+			'陶宗儀 (Tao Zongyi), 輟耕錄 (1366), vol. 30, on silver ingots; text on Wikisource',
+			'https://zh.wikisource.org/wiki/輟耕錄/卷30',
+			'銷鑄作錠，每重五十兩'
+		),
+		note: 'The Chinese name of the ingot, one of 50 liang of silver, cast at Yangzhou for the Mongol court in 1276. No sign in Mongol or Persian writing was found. Read in a modern copy of the text.'
+	},
+	// R-057
+	'X-JPK': {
+		symbol: '文',
+		cite: read(
+			'続日本紀 (Shoku Nihongi, 797), vol. 5, year 711; text on Wikisource',
+			'https://zh.wikisource.org/wiki/續日本紀/卷第五',
+			'以穀六升當錢一文'
+		),
+		note: '“Six shō of grain are to count as one mon of coin”: the court’s own price, three years after its first copper coins. Read in a modern copy of the text.'
+	},
+	// R-057
+	'X-THC': {
+		symbol: '貝',
+		cite: read(
+			'費信 (Fei Xin), 星槎勝覽 (1436), vol. 1, on Siam (暹羅國); text on Wikisource',
+			'https://zh.wikisource.org/wiki/星槎勝覽/卷1',
+			['俗以海𧴩代錢通行於市', '貨用青白花磁器']
+		),
+		note: 'The Chinese character for a cowrie, chosen by this converter, as no Thai sign was found. Fei Xin says cowries (海𧴩, sea shells) passed as money in Siam’s markets, and that blue-and-white porcelain was traded there.'
+	},
 	// R-057: the cowrie's own character where China used or met the money (the user, 2026-12-31).
 	'X-CNB': {
 		symbol: '貝',
@@ -18670,33 +18832,33 @@ export const CITED_SYMBOLS: Record<
 	},
 	// R-057
 	'X-YUL': {
-		symbol: 'LIRE',
+		symbol: 'L.',
 		cite: read(
-			'Notes of 1 to 50 lire for the Yugoslav zone of Istria, Rijeka and the Slovene Littoral, 1945; photograph on Wikimedia Commons (public domain)',
-			'https://commons.wikimedia.org/wiki/File:Jugolira.jpg',
-			'LIRA 50 LIRE'
+			'Yugoslav Military Government, Free Territory of Trieste, 100-lira stamp for 1 May 1948; picture on Wikimedia Commons',
+			'https://commons.wikimedia.org/wiki/File:StampTrieste_B1948Michel1I.JPG',
+			'100 L.'
 		),
-		note: 'The notes’ Italian name for the unit, in capitals as printed. They also say LIRA and LIR, for its Croatian and Slovene readers. No shorter sign was found.'
+		note: 'From the zone’s own stamp. Its notes write “LIRE”.'
 	},
 	// R-057
 	'X-CHR': {
-		symbol: 'FRANCS',
+		symbol: 'fr.',
 		cite: read(
-			'Republic and Canton of Geneva, 5 francs, 1848; photograph on Wikimedia Commons (public domain)',
-			'https://commons.wikimedia.org/wiki/File:GE_5Francs_(1848).jpg',
-			'5 FRANCS'
+			'Notice sur le Jardin botanique de Genève (Geneva: Ch. Gruaz, 1845), p. 24',
+			'https://archive.org/details/noticesurlejard00candgoog/page/n28',
+			'55,000 florins (25,384 fr. 60 c.)'
 		),
-		note: 'The coin’s own name for the unit, in capitals as struck. No shorter sign was found in Geneva’s print of these years.'
+		note: 'Printed in Geneva in the franc’s own years. The coin itself says “5 FRANCS”.'
 	},
 	// R-057
 	'X-MNZ': {
-		symbol: 'DOLLARS',
+		symbol: '$',
 		cite: read(
-			'Mongolia, 10-dollar note, 1921, front (Bank of Mongolia)',
-			'https://www.mongolbank.mn/en/p/1392',
-			'10 DOLLARS'
+			'Mongolia, 1-dollar postage stamp, 1924; picture on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:Mongolia_1924_1$.jpg',
+			'$1 ONE DOLLAR'
 		),
-		note: 'The unit’s English name, in capitals as printed. The notes were printed but never issued.'
+		note: 'The sign on Mongolia’s own first stamps. Its dollar notes of 1921 write only the word, and were printed but never issued.'
 	},
 	// R-057
 	'X-JPS': {
@@ -18767,13 +18929,13 @@ export const CITED_SYMBOLS: Record<
 		note: 'The unit’s name in Armenian, from the note. No shorter sign was found.'
 	},
 	'X-AMR': {
-		symbol: 'ռուբլի',
+		symbol: 'ՐԲ',
 		cite: read(
-			'Republic of Armenia, 100-rouble note, 1919; photograph on Wikimedia Commons (public domain)',
-			'https://commons.wikimedia.org/wiki/File:ArmeniaP31-100Rubles1919-donatedoy_f.jpg',
-			'ՀԱՐԻՒՐ ՌՈՒԲԼԻ'
+			'Republic of Armenia, 25-rouble postage stamp, 1920; picture on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:Stamp_of_Armenia_-_1920_-_Colnect_620406_-_Mount_Ararat.jpeg',
+			'ՐԲ'
 		),
-		note: 'The unit’s name in Armenian, from the note, which also says “ROUBLES” and “РУБЛЕЙ”. No shorter sign was found.'
+		note: 'Short for the Armenian word for rouble. The stamp has it in a circle, with “25R” below. The notes write the word in full.'
 	},
 	'X-XTU': {
 		symbol: 'akşa',
@@ -18913,13 +19075,18 @@ export const CITED_SYMBOLS: Record<
 		note: 'The note’s own name for the unit, in capitals as printed.'
 	},
 	TMM: {
-		symbol: 'MANAT',
+		symbol: 'm',
 		cite: read(
-			'Türkmenistanyň Merkezi Döwlet Banky, 10-manat note, 1993, front; photograph on Wikimedia Commons (public domain)',
-			'https://commons.wikimedia.org/wiki/File:10_manat._T%C3%BCrkmenistan,_1993_a.jpg',
-			'ON MANAT'
+			'Turkmenistan, 3-manat postage stamp, 1994; picture on Wikimedia Commons',
+			'https://commons.wikimedia.org/wiki/File:Stamps_of_Turkmenistan,_1994_-_Repetek_institute.jpg',
+			'3 m'
 		),
-		note: 'The note’s own name for the unit, in capitals as printed: “on manat”, ten manat.'
+		also: read(
+			'Turkmenistan, 5,000-manat postage stamp, 2001; picture on Wikimedia Commons',
+			'https://commons.wikimedia.org/wiki/File:Turkmenistan_miniature_sheet_2001.jpg',
+			'5000m'
+		),
+		note: 'The post’s short form. The notes write “manat” in full.'
 	},
 	TJR: {
 		symbol: 'рубл',
@@ -21927,18 +22094,18 @@ export const CITED_SYMBOLS: Record<
 		])
 	},
 	AZM: {
-		symbol: 'manat',
+		symbol: 'm.',
 		cite: read(
-			'National Bank of Azerbaijan, banknotes, 2003 (Internet Archive copy)',
-			'https://web.archive.org/web/20031202225922/http://www.nba.az/az/currency/50000.shtml',
-			'10000 manat'
+			'Azerbaijan, postage stamp of 1993 overprinted with a new value; picture on Wikimedia Commons',
+			'https://commons.wikimedia.org/wiki/File:Stamp_of_Azerbaijan_-_1994_-_Colnect_287791_-_Government_building.jpeg',
+			'5 m.'
 		),
 		also: read(
-			'Day.Az, 1 March 2005',
-			'https://news.day.az/economy/21284.html',
-			'вырос с 23,9 млрд. манатов'
+			'Azerbaijan, 500-manat postage stamp, 1998; picture on Wikimedia Commons',
+			'https://commons.wikimedia.org/wiki/File:Stamp_of_Azerbaijan_512.jpg',
+			'500 m.'
 		),
-		note: 'Wikipedia gives a lowercase m, but the documents of the time we found write the word: manat in Azerbaijani, манатов in Russian, after the amount.'
+		note: 'The post’s short form. The central bank wrote “manat” in full.'
 	},
 	GHC: {
 		symbol: '¢',
@@ -24956,53 +25123,46 @@ export const CITED_SYMBOLS: Record<
 		note: 'The unit’s name, written out: prices of the summer of 1946 print no shorter form. The tax note has the word with the ending “-ről”.'
 	},
 	'X-ARF': {
-		symbol: 'pesos fuertes',
+		symbol: '$f.',
 		cite: read(
-			'Banco de la Provincia de Buenos Aires, note for 200 pesos fuertes, 1 January 1869; picture on Wikimedia Commons (public domain)',
-			'https://commons.wikimedia.org/wiki/File:200_pesosfuertes_belgrano_tren_1869.jpg',
-			'DOSCIENTOS PESOS FUERTES'
+			'La Nación (Buenos Aires), 27 June 1874, front page',
+			'https://archive.org/details/BNA_S001197445_18740627N1313/page/n0',
+			['$f. 28,163,177—cts. 29', '$f. 3.483,185—cts 39']
 		),
-		note: 'The unit’s name, as the note writes it. No shorter sign was looked for.'
+		note: 'The f is for fuerte, “strong”: it set these pesos apart from the paper ones.'
 	},
 	'X-GQP': {
-		symbol: 'pesetas',
+		symbol: 'PTAS.',
 		cite: read(
-			'Banco Central, República de Guinea Ecuatorial, note for 1,000 pesetas guineanas, 12 October 1969; picture on Wikimedia Commons (CC BY-SA 4.0)',
-			'https://commons.wikimedia.org/wiki/File:Old_Equatorial_Guinean_1000_pesetas_banknote,_1969.jpg',
-			'PESETAS GUINEANAS'
+			'Equatorial Guinea, 15-peseta airmail stamp, 1972, with two motor cars; picture on Wikimedia Commons',
+			'https://commons.wikimedia.org/wiki/File:Guinea_Ecuatorial_Exposicion_de_Coches_de_Epoca_-_27433225352.jpg',
+			'15 PTAS. GUINEANAS'
 		),
-		note: 'The unit’s name, as the note writes it. No shorter sign was looked for.'
+		note: 'In capitals, as printed. The stamp adds “guineanas” to tell them from Spain’s pesetas.'
 	},
 	'X-XRU': {
-		symbol: 'francs',
+		symbol: 'f',
 		cite: read(
-			'Banque d’émission du Rwanda et du Burundi, note for 100 francs, 15 September 1960; picture on Wikimedia Commons',
-			'https://commons.wikimedia.org/wiki/File:RwandaBurundiP5-100Francs-600915-donatedth_f.jpg',
-			'CENT FRANCS'
+			'Rwanda, 1-franc postage stamp for independence, 1962; picture on Wikimedia Commons',
+			'https://commons.wikimedia.org/wiki/File:Stamp_of_Rwanda_-_1962_-_Colnect_154928_-_Independence.jpeg',
+			'1f'
 		),
-		note: 'The unit’s name, as the note writes it. No shorter sign was looked for.'
+		also: read(
+			'Burundi, 4-franc postage stamp for its first year in the United Nations, 1963; picture on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:BDI_1963_MiNr0067_pm_B002.jpg',
+			'4F'
+		),
+		note: 'Rwanda and Burundi shared this franc until 1964.'
 	},
 	// R-057
 	'X-CDK': {
-		symbol: 'francs',
+		symbol: 'fr.',
 		cite: read(
-			'L’Essor du Congo (Elisabethville), no. 235, 12 December 1960, front page: the paper’s price',
-			'https://archive.org/details/katanga-et-moise-tshombe/page/n4',
-			'Le numéro 3 francs — Samedi 5 francs'
+			'Livre blanc du Gouvernement katangais sur les événements de septembre et décembre 1961 (Elisabethville, 1962)',
+			'https://archive.org/details/LivreBlancDuGouvernementKatangaisSurLesEvenementsDeSeptembreEt/page/n27',
+			'50.000 fr.'
 		),
-		also: [
-			read(
-				'L’Écho du Katanga (Elisabethville), 10 December 1960, p. 2: prizes of a music contest',
-				'https://archive.org/details/katanga-et-moise-tshombe/page/n2',
-				'Premier prix : 3.000 frs'
-			),
-			read(
-				'Constitution de l’État du Katanga (5 August 1960), summarised in Remarques congolaises, article 30',
-				'https://archive.org/details/ConstitutionDeLetatDuKatanga/page/n4',
-				'une indemnité de 300 frs'
-			)
-		],
-		note: 'The word, as the newspaper’s price has it. The short form of those months is the plural “frs”. The documents are from the last months of 1960, when Congolese notes still passed at par.'
+		note: 'From a book of Katanga’s own government. Its newspapers write “francs” in full.'
 	},
 	// R-057
 	'X-IDJ': {
@@ -25110,13 +25270,13 @@ export const CITED_SYMBOLS: Record<
 	},
 	// R-057
 	'X-GEA': {
-		symbol: 'მანეთი',
+		symbol: 'მან',
 		cite: read(
-			'Republic of Georgia, 1-maneti bon, 1919, front; photograph on Wikimedia Commons (public domain)',
-			'https://commons.wikimedia.org/wiki/File:GEO-1maneti-anv.jpg',
-			'ერთი მანეთი'
+			'Republic of Georgia, 2-rouble postage stamp, 1920; picture on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:Stamp_Georgia_1920_2r.jpg',
+			'მან'
 		),
-		note: 'The note’s own name for the unit: “one maneti”, the Georgian for rouble.'
+		note: 'Short for maneti, the Georgian for rouble. The stamp sets the three letters round the figure 2; the notes write the word in full.'
 	},
 	// R-057
 	'X-LVU': {
@@ -25169,23 +25329,23 @@ export const CITED_SYMBOLS: Record<
 	},
 	// R-057
 	'X-VNH': {
-		symbol: 'ĐỒNG',
+		symbol: 'đ',
 		cite: read(
-			'Ngân hàng Quốc gia Việt Nam, 1-đồng note dated 1958, front; photograph on Wikimedia Commons (public domain)',
-			'https://commons.wikimedia.org/wiki/File:1_%C4%90%E1%BB%93ng_-_North_Vietnam_(1958)_01.jpg',
-			'MỘT ĐỒNG'
+			'Văn Như Cương, Lịch sử hình học (Hanoi: Khoa học và Kỹ thuật, 1977): the book’s price',
+			'https://archive.org/details/lich-su-hinh-hoc-van-nhu-cuong-b-5/page/n161',
+			'Giá tiền Bắc : 0đ45'
 		),
-		note: 'The note’s own name for the unit, in capitals as printed. No Hanoi price of these years with the short “đ” has been found.'
+		note: '“Price in northern money”; the book gives a southern price beside it. The sign stands at the decimal point there.'
 	},
 	// R-057
 	'X-VNO': {
-		symbol: 'ĐỒNG',
+		symbol: 'đ',
 		cite: read(
-			'Ngân hàng Quốc gia Việt Nam, 20-đồng note, 1951, front; photograph on Wikimedia Commons (public domain)',
-			'https://commons.wikimedia.org/wiki/File:20_%C4%90%E1%BB%93ng_-_North_Vietnam_(1951)_01.jpg',
-			'HAI MƯƠI ĐỒNG'
+			'Học tập (Hanoi), no. 9, September 1958, back cover: the journal’s prices',
+			'https://archive.org/details/hoctap-9.1958/page/n83',
+			['200đ.', '700 đ']
 		),
-		note: 'The note’s own name for the unit, in capitals as printed; the note also has it in Chinese characters, 貳拾元.'
+		note: 'The notes write “đồng” in full, in capitals.'
 	},
 	// R-057
 	'X-LRK': {
@@ -25214,13 +25374,13 @@ export const CITED_SYMBOLS: Record<
 	},
 	// R-057
 	'X-LYM': {
-		symbol: 'LIRE',
+		symbol: 'M.A.L.',
 		cite: read(
-			'Military Authority in Tripolitania, 5-lire note, 1943, both sides; photograph on Wikimedia Commons (CC BY-SA 3.0)',
-			'https://commons.wikimedia.org/wiki/File:5_Tripolitanian_lira_note.jpg',
-			'5 LIRE'
+			'British stamp overprinted for Tripolitania, 10 lire, 1950; picture on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:Stamp_UK_Tripolitania_1950_10mal.jpg',
+			'10 M.A.L.'
 		),
-		note: 'The note’s own name for the unit, in capitals as printed; the Arabic beside it is ليرات. Writers called it the M.A.L.; no dated amount with that abbreviation has been found in Tripolitania’s own print.'
+		note: 'Military Authority lire, the British administration’s own short name for its money. The notes write “LIRE”.'
 	},
 	// R-057
 	'X-ITJ': {
@@ -25274,13 +25434,13 @@ export const CITED_SYMBOLS: Record<
 	},
 	// R-057
 	'X-ITE': {
-		symbol: 'lire',
+		symbol: 'L. c.',
 		cite: read(
-			'Antonio Rioba (Venice), no. 1, 13 July 1848, front page: the paper’s subscription',
-			'https://archive.org/details/sior-antonio-rioba-1848-07/page/n0',
-			'anticipate lire corr. 1 :50 al mese'
+			'Asmodeo il diavolo zoppo (Venice), 3 May 1849, front page: the paper’s subscription',
+			'https://archive.org/details/asmodeo-il-diavolo-zoppo-1849-05/page/n0',
+			'mensilmente con L. c. 1:75'
 		),
-		note: 'The word; “corr.” (correnti) names the lira current in Venice under the provisional government.'
+		note: 'Short for lire correnti, the lira current in Venice under its provisional government.'
 	},
 	// R-057
 	'X-PEB': {
@@ -25374,18 +25534,13 @@ export const CITED_SYMBOLS: Record<
 	},
 	// R-057
 	'X-SVR': {
-		symbol: 'reales',
+		symbol: 'rs.',
 		cite: read(
-			'Government of El Salvador, acuerdo of 30 September 1865 (Leyes, San Salvador)',
-			'https://archive.org/details/leyeselsalva00elsguat/page/n592',
-			'Reducir á 8 reales el valor de dichos pasaportes'
+			'Lecciones de Geografía (San Salvador: Imprenta Nacional, 1878)',
+			'https://archive.org/details/leccionesdegeogr00gonguat/page/n198',
+			'año económico de 1877 ascendieron $ 3,245-4 4 rs.'
 		),
-		also: read(
-			'Government of El Salvador, acuerdo of 19 November 1863 (Leyes, San Salvador)',
-			'https://archive.org/details/leyeselsalva00elsguat/page/n282',
-			'la suma de 762$ 4 reales'
-		),
-		note: 'The decrees write the word out after the number; $ there is the peso of eight reales.'
+		note: 'Printed the year after the real ended, for a sum of 1877. Laws of the 1860s write “reales” in full.'
 	},
 	// R-057
 	'X-ITT': {
@@ -25476,13 +25631,13 @@ export const CITED_SYMBOLS: Record<
 	},
 	// R-057
 	'X-CHG': {
-		symbol: 'florins',
+		symbol: 'fl.',
 		cite: read(
-			'Téron aîné, Changes et arbitrages de l’Helvétie et Genève, vol. I (Geneva, 1806), p. 21',
-			'https://archive.org/details/changesetarbitr00trgoog/page/n33',
-			['2 écus font égaux à 21 florins', '2 livres argent courant, à 7 florins']
+			'Téron aîné, Changes et arbitrages de l’Helvétie et Genève, vol. I (Geneva, 1806)',
+			'https://archive.org/details/changesetarbitr00trgoog/page/n62',
+			['au change de fl. 51 de Genève', 'fl. 17 de Genève']
 		),
-		note: 'The word is written out; “L.” there is the Genevan livre courante. No shorter sign has been found.'
+		note: 'The same book also writes “florins” in full. “L.” there is the Genevan livre.'
 	},
 	// R-123
 	UAK: {

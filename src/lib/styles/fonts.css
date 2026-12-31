@@ -114,7 +114,16 @@
 	font-display: swap;
 	font-weight: 100 900;
 	src: url('../assets/fonts/signs-armenian.woff2') format('woff2');
-	unicode-range: U+058F;
+	unicode-range: U+0532, U+0550, U+0562, U+056B-056C, U+0578, U+057C, U+0582, U+058F;
+}
+/* Georgia's rouble of 1919–23, მან, from Noto Sans Georgian. */
+@font-face {
+	font-family: 'Currency Signs';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('../assets/fonts/signs-georgian.woff2') format('woff2');
+	unicode-range: U+10D0, U+10DB-10DC;
 }
 @font-face {
 	font-family: 'Currency Signs';
@@ -230,7 +239,7 @@
 	src: url('../assets/fonts/signs-han.woff2') format('woff2');
 	unicode-range:
 		U+4E21, U+5143, U+5169, U+5301, U+5339, U+534A, U+5713, U+5E73, U+6587, U+77F3, U+8C9D, U+8CAB,
-		U+91D1, U+95DC;
+		U+91D1, U+9320, U+95DC;
 }
 @font-face {
 	font-family: 'East Asian Signs';

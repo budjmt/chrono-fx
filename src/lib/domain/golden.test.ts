@@ -1651,10 +1651,10 @@ describe('golden: data backlog (2026-11-30)', () => {
 
 	it('gives older codes of renamed currencies their own era’s symbol, not the current one', () => {
 		// ₺ dates from 2012, ₼ from 2013 and ₵ from 2007; documents of the time wrote the old ones
-		// as TL, manat and ¢ (CITED_SYMBOLS).
+		// as TL, m. and ¢ (CITED_SYMBOLS).
 		expect(byId.get('TRL')!.symbol).toBe('TL');
 		expect(byId.get('TRY')!.symbol).toBe('₺');
-		expect(byId.get('AZM')!.symbol).toBe('manat');
+		expect(byId.get('AZM')!.symbol).toBe('m.');
 		expect(byId.get('AFA')!.symbol).toBe('Af');
 		expect(byId.get('GHC')!.symbol).toBe('¢');
 	});

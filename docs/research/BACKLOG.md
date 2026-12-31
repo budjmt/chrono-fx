@@ -4597,6 +4597,34 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
     - X-INQ: Madras regulations of 1806 write "Arcot Rupees" in full.
   - The Internet Archive's full-text search refuses several queries at once (400): send them one at a time.
 
+- **2026-12-31 by Claude Code (fifth pass):** the user asked for better signs than the whole words. 17 words now have a short
+  sign, six more codes have a sign, and 121 still have none.
+  - **Stamps** are the new source: a state's own writing, dated, and usually short. Each value was read on the picture.
+    X-MNZ `$` (1924), X-GEA `მან` (1920), X-AMR `ՐԲ` (1920), X-XRU `f` (Rwanda 1962, Burundi 1963), AZM `m.` (1994, 1998),
+    TMM `m` (1994, 2001), X-LYM `M.A.L.` (1950), X-YUL `L.` (1948), X-GQP `PTAS.` (1972).
+  - **From print, read on the page image:** X-CHR `fr.`, X-CHG `fl.`, X-CDK `fr.`, X-ARF `$f.`, X-SVR `rs.`, X-VNO and X-VNH `đ`,
+    X-ITE `L. c.`. X-SVR's page was printed in 1878, a year after the real ended, for a sum of 1877.
+  - **From Chinese and Japanese texts, as Wikisource gives them** (a page image would be better): X-CNQ `貫`, X-XBA `錠`, X-JPK
+    `文`, X-THC `貝`. Siam's cowrie takes the Chinese character by the user's rule: Fei Xin (1436) describes Chinese goods
+    traded there.
+  - **Pictographs:** X-ISV 🧵, like the other cloth moneys, and X-ECQ 📿.
+  - **Armenian and Georgian letters** now ship with the app (signs-armenian, signs-georgian), and `錠` in signs-han.
+  - **Still whole words, nothing shorter found:** ERN, GNS, GQE, HRD, MDC, TJR, TMT, X-AMS, X-DKM, X-DOR, X-DOT, X-ERT, X-GNR,
+    X-GRP, X-HUT, X-ITF, X-ITJ, X-ITQ, X-ITT, X-KHL, X-LBN, X-LVU, X-MAR, X-MDT, X-MMJ, X-MUL, X-PEI, X-PGM, X-PTI, X-RUC, X-RUF,
+    X-RUM, X-RUP, X-UAO, X-UZV, X-XTU, and the words in Arabic script: X-AFR, X-EGF, X-EGM, X-GUR, X-IRQ, X-IRT, X-OMS, X-OTK, X-QDR,
+    X-SAH, X-TNR, X-TZS. Not all were searched again in this pass.
+  - **Looked at without result:** stamps of Tajikistan (1996–98) and Moldova (1992) give bare numbers; Tuva's (1936, 1943) give
+    kopecks only, and Fiume's (1919) centesimi; Hungary's of 1946 say "ezer P", the pengő's. For X-ITA, the Parma court
+    almanacs of 1824 and 1858 have no sums in their text layers. For X-ITC, Modena's money tables (`tavolediragguagl00cava`)
+    write "lire" in full, and "L. 80" only for Piedmont's coins. X-ITU's coin of 1838 says "LIRA". X-CRR: Molina's _Bosquejo_ (1851)
+    has "reales" as a word. X-HNR: its real of 1832 names no unit.
+  - **Leads:** X-DEL's joined mark sign (see the third pass) is not `₻` (U+20BB), which was compared with it; it would have to be
+    drawn. X-MMS: Mindon's coin (1852) may read `ကျပ်`; not read with confidence. X-IDG: the Batavia Society's _Verhandelingen_
+    print "Rds." for the rixdollar; no guilder sum was found in four volumes. X-RUF: a Chita paper of 1922
+    (`dalnie-vostochnyj-put---dvr----nnn`) prints "руб.", but for silver money, after the paper rouble.
+  - **A mistake:** about ten requests were made to numismatics.org, which disallows this agent (see the third pass), before that
+    note was read again. Nothing from it is used. Do not request it.
+
 <a id="r-058"></a>
 
 ### R-058 · Pre-decimal subdivisions and former country names
