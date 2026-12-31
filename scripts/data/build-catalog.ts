@@ -48,6 +48,7 @@ import {
 import {
 	ARTICLES,
 	CITED_SYMBOLS,
+	PICTOGRAPHS,
 	FLAG_FILES,
 	SIGNS_SINCE,
 	SYMBOLS_BEFORE,
@@ -813,6 +814,8 @@ export async function enrichCatalog(catalog: Catalog): Promise<Catalog> {
 					: {})
 			};
 		}
+		const pictograph = PICTOGRAPHS[c.id];
+		if (pictograph) return { ...c, symbol: pictograph, symbolSource: 'emoji' };
 		// A symbol chosen by hand (OVERRIDES: IR£, or an emoji for a commodity) stays.
 		const better =
 			OVERRIDES[c.id]?.symbol || c.symbolSource === 'emoji'

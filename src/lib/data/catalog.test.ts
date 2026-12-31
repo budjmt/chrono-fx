@@ -869,8 +869,6 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-USW': '📿',
 			'X-IEB': '🐄',
 			'X-XOX': '🐂',
-			'X-CNB': '🐚',
-			'X-INW': '🐚',
 			'X-MLC': '🐚',
 			'X-NGC': '🐚',
 			'X-UGC': '🐚',
@@ -879,11 +877,69 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-XHO': '🐎',
 			'X-XCT': '🐄',
 			'X-GHA': '☉',
-			'X-MXC': '🫘'
+			'X-MXC': '🫘',
+			// Goods that were money (R-057, 2026-12-31).
+			'X-AOZ': '🐚',
+			'X-BOC': '🌿',
+			'X-BRK': '🫘',
+			'X-BRP': '🧵',
+			'X-CLT': '🪵',
+			'X-COT': '🧵',
+			'X-ETS': '🧂',
+			'X-MAI': '🌽',
+			'X-MXH': '🪓',
+			'X-MXQ': '🧵',
+			'X-NGK': '🧵',
+			'X-SNG': '🧵',
+			'X-TDT': '🧵',
+			'X-USB': '📿',
+			'X-USH': '🦌',
+			'X-USK': '🦌',
+			'X-USL': '🦌',
+			'X-USM': '📿',
+			'X-USS': '🦌',
+			'X-USY': '📿',
+			'X-VER': '🦪',
+			'X-XBD': '🐄',
+			'X-XDF': '🧵',
+			'X-XKS': '🐑',
+			'X-XSB': '🐾'
 		}))
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'emoji' });
 		expect(index.get('X-MXC')?.drawn).toContain('Matrícula de Tributos');
 		for (const id of ['X-EGB', 'X-EGG']) expect(index.get(id)?.drawn, id).toContain('ÄM 8032');
+	});
+
+	it('reads the signs of 18 more currencies on their notes, coins and pages (R-057, 2026-12-31)', () => {
+		const shown = (id: string) =>
+			formatMoney(5, moneyOf(index.get(id)!), 'en-US').replaceAll('\u00a0', ' ');
+		const signs = {
+			'X-CNO': '半兩',
+			'X-CNH': '貫',
+			'X-XTB': 'ཊམ',
+			'X-XTS': 'སྲང',
+			MVP: 'ރުފިޔާ',
+			'X-RUN': 'руб.',
+			'X-SOL': 'L.',
+			'X-ZAT': '£',
+			'X-YUL': 'LIRE',
+			'X-CHR': 'FRANCS',
+			'X-MNZ': 'DOLLARS',
+			'X-JPS': '石',
+			'X-KRC': '匹',
+			'X-XSK': '匹',
+			'X-BBS': 'lb.',
+			'X-AGS': 'lb.',
+			'X-CNB': '貝',
+			'X-INW': '貝'
+		};
+		for (const [id, symbol] of Object.entries(signs))
+			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'document' });
+		expect(shown('X-ZAT')).toMatch(/^£5/);
+		expect(shown('X-SOL')).toMatch(/^L\. 5/);
+		expect(shown('X-RUN')).toMatch(/ руб\.$/);
+		expect(shown('X-JPS')).toMatch(/\d石$/);
+		expect(shown('X-BBS')).toMatch(/ lb\.$/);
 	});
 
 	it('shows the changed signs beside an amount and in the badge (R-056)', () => {

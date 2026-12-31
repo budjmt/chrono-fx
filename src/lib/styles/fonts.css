@@ -188,8 +188,9 @@
 	src: url('../assets/fonts/signs-hieroglyphs.woff2') format('woff2');
 	unicode-range: U+13132, U+13216;
 }
-/* Units with no sign of their own: wheat's and barley's 🌾, rice's 🍚, a day's wage's ⚒, the cowries' 🐚,
+/* Units with no sign of their own: wheat's and barley's 🌾, rice's 🍚, a day's wage's ⚒, Africa's cowries' 🐚,
    wampum's 📿, the Irish milch cow's 🐄, Athens's ox's 🐂, the sheep's 🐑, the horse's 🐎 and cacao's 🫘 (where the app's own drawing isn't used),
+   and the goods in PICTOGRAPHS (scripts/data/overrides.ts): 🌿 🪵 🧵 🧂 🌽 🪓 🦌 🦪 (the sable's 🐾 is the app's own drawing),
    from Noto Emoji, drawn in outline in the text's colour like every other sign (not a colour emoji). */
 @font-face {
 	font-family: 'Currency Signs';
@@ -198,7 +199,46 @@
 	font-weight: 100 900;
 	src: url('../assets/fonts/signs-emoji.woff2') format('woff2');
 	unicode-range:
-		U+1F33E, U+1F35A, U+2692, U+1F41A, U+1F4FF, U+1F404, U+1F402, U+1F411, U+1F40E, U+1FAD8;
+		U+1F33E, U+1F35A, U+2692, U+1F41A, U+1F4FF, U+1F404, U+1F402, U+1F411, U+1F40E, U+1FAD8,
+		U+1F33F, U+1FAB5, U+1F9F5, U+1F9C2, U+1F33D, U+1FA93, U+1F98C, U+1F9AA;
+}
+/* The Tibetan tangka's ཊམ and srang's སྲང, from Noto Serif Tibetan. */
+@font-face {
+	font-family: 'Currency Signs';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('../assets/fonts/signs-tibetan.woff2') format('woff2');
+	unicode-range: U+0F44, U+0F4A, U+0F58, U+0F66, U+0FB2;
+}
+/* The Maldivian rupee's ރުފިޔާ, from Noto Sans Thaana. */
+@font-face {
+	font-family: 'Currency Signs';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('../assets/fonts/signs-thaana.woff2') format('woff2');
+	unicode-range: U+0783, U+078A, U+0794, U+07A7, U+07A8, U+07AA;
+}
+/* Chinese, Japanese and Korean units' signs (the bolt's 匹, the cowrie's 貝, the koku's 石, the yuan's 圓, the won's 원), from
+   Noto Sans JP and KR, for devices without such a font. Its own family, last in the app's stacks. */
+@font-face {
+	font-family: 'East Asian Signs';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('../assets/fonts/signs-han.woff2') format('woff2');
+	unicode-range:
+		U+4E21, U+5143, U+5169, U+5301, U+5339, U+534A, U+5713, U+5E73, U+6587, U+77F3, U+8C9D, U+8CAB,
+		U+91D1, U+95DC;
+}
+@font-face {
+	font-family: 'East Asian Signs';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('../assets/fonts/signs-hangul.woff2') format('woff2');
+	unicode-range: U+C6D0, U+D658;
 }
 /* The Sri Lankan rupee's රු (Sinhala ra with u). */
 @font-face {
@@ -237,8 +277,8 @@
 	font-weight: 100 900;
 	src: url('../assets/fonts/derived.woff2') format('woff2');
 	/* And the hieroglyphs' vertical joiner, blank, where the deben isn't drawn stacked; and Ether's
-	   sign, for ⟠, which nothing else uses. */
-	unicode-range: U+20B5, U+27E0, U+13430;
+	   sign, for ⟠, and the sable skin, for 🐾, which nothing else uses. */
+	unicode-range: U+20B5, U+27E0, U+13430, U+1F43E;
 }
 @font-face {
 	font-family: 'Drawn Signs';

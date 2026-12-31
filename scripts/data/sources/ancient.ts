@@ -1540,9 +1540,6 @@ export const ANCIENT: Currency[] = [
 	{
 		id: 'X-INW',
 		name: 'Cowrie (Bengal)',
-		// No sign of its own: a shell (Unicode has no cowrie) (Noto Emoji; drawn by the app's font).
-		symbol: '🐚',
-		symbolSource: 'emoji',
 		aliases: [
 			'cowrie',
 			'cowries',
@@ -1574,9 +1571,6 @@ export const ANCIENT: Currency[] = [
 	{
 		id: 'X-CNB',
 		name: 'Cowrie (Yunnan)',
-		// No sign of its own: a shell (Unicode has no cowrie) (Noto Emoji; drawn by the app's font).
-		symbol: '🐚',
-		symbolSource: 'emoji',
 		aliases: ['cowrie', 'cowries', 'cowry', 'shell money', 'bazi', 'haiba', 'Yunnan', 'Dali'],
 		minorUnits: 0,
 		issuers: [],

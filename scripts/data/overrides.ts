@@ -15550,6 +15550,186 @@ const DEBEN_NOTATION: CuratedNotation = {
 	)
 };
 export const NOTATIONS: Record<string, CuratedNotation> = {
+	// R-057
+	'X-CNB': {
+		position: 'after',
+		space: false,
+		cite: read(
+			'宋濂 and others, 元史 (Yuan History, 1370), vol. 125, the life of 賽典赤贍思丁 (Sayyid Ajall), governor of Yunnan; text on Wikisource',
+			'https://zh.wikisource.org/wiki/元史_(維基文庫點校本)/卷125',
+			'雲南民以貝代錢'
+		)
+	},
+	// R-057
+	'X-INW': {
+		position: 'after',
+		space: false,
+		cite: read(
+			'費信 (Fei Xin), 星槎勝覽 (1436), vol. 1, on Bengal (榜葛剌), which he visited with the Ming fleets; text on Wikisource',
+			'https://zh.wikisource.org/wiki/星槎勝覽/卷1',
+			['通使海𧴩，準錢市用', '貨用金銀、布緞、色絹、青白花磁器']
+		)
+	},
+	// R-057
+	'X-CNO': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Western Han ban liang, cast bronze, both sides; photograph on Wikimedia Commons (CC BY-SA 3.0)',
+			'https://commons.wikimedia.org/wiki/File:Western_Han_Ban_Liang,_no_rim,_M-type_Liang.jpg',
+			'半兩'
+		)
+	},
+	// R-057
+	'X-CNH': {
+		position: 'after',
+		space: false,
+		cite: read(
+			'Bronze plate for printing huizi, Southern Song (National Museum of China); photograph on Wikimedia Commons (CC BY-SA 4.0)',
+			'https://commons.wikimedia.org/wiki/File:20251026_Bronze_Plate_for_Printing_Huizi.jpg',
+			'大壹貫文省'
+		)
+	},
+	// R-057
+	'X-XTB': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Government of Tibet, 50-tam note, 1659 of the Tibetan era (1913), front; photograph on Wikimedia Commons (CC BY-SA 3.0)',
+			'https://commons.wikimedia.org/wiki/File:50_tam_face.jpg',
+			'ཊམ ལྔ་བཅུ'
+		)
+	},
+	// R-057
+	'X-XTS': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Government of Tibet, 100-srang note, undated, front; photograph on Wikimedia Commons (CC BY-SA 3.0)',
+			'https://commons.wikimedia.org/wiki/File:100_tam_srang_face.jpg',
+			'ཤོག་དངུལ་སྲང་བརྒྱ་ཐམ་པ'
+		)
+	},
+	// R-057
+	MVP: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Maldivian State, 2-rupee note, 1379 AH (1960), in the National Museum, Malé; photograph on Wikimedia Commons (CC BY-SA 4.0)',
+			'https://commons.wikimedia.org/wiki/File:Male%27_National_Museum_Innen_Geld_3.jpg',
+			'ދެ ރުފިޔާ'
+		)
+	},
+	// R-057
+	'X-RUN': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Northern Russia, 10-rouble note, 1918, front (British Museum, CIB.17566)',
+			'https://www.britishmuseum.org/collection/object/C_CIB-17566',
+			'ПО КУРСУ 40 РУБ. = 1 ФУНТУ СТЕРЛИНГОВЪ'
+		)
+	},
+	// R-057
+	'X-SOL': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Italian Somaliland, 10-lire coin, 1925, reverse (Museo della Zecca di Roma)',
+			'https://www.museozecca.ipzs.it/collezione/monete/dettaglio.html?monetaId=735&vetrinaId=14',
+			'L. 10'
+		)
+	},
+	// R-057
+	'X-ZAT': {
+		position: 'before',
+		space: false,
+		cite: read(
+			'Zuid-Afrikaansche Republiek, one-pound note, Pretoria, 1872 (Scott Balson, tokencoins.com)',
+			'https://www.tokencoins.com/zar01.htm',
+			'£1'
+		)
+	},
+	// R-057
+	'X-YUL': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Notes of 1 to 50 lire for the Yugoslav zone of Istria, Rijeka and the Slovene Littoral, 1945; photograph on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:Jugolira.jpg',
+			'LIRA 50 LIRE'
+		)
+	},
+	// R-057
+	'X-CHR': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Republic and Canton of Geneva, 5 francs, 1848; photograph on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:GE_5Francs_(1848).jpg',
+			'5 FRANCS'
+		)
+	},
+	// R-057
+	'X-MNZ': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Mongolia, 10-dollar note, 1921, front (Bank of Mongolia)',
+			'https://www.mongolbank.mn/en/p/1392',
+			'10 DOLLARS'
+		)
+	},
+	// R-057
+	'X-JPS': {
+		position: 'after',
+		space: false,
+		cite: read(
+			'寛政武鑑 (Kansei Bukan), a directory of the daimyo, Edo, Kansei era (1789–1801), National Diet Library, image 20, the lord of Tsuyama; on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:NDL2539466_%E5%AF%9B%E6%94%BF%E6%AD%A6%E9%91%91.pdf',
+			'五万石'
+		)
+	},
+	// R-057
+	'X-KRC': {
+		position: 'after',
+		space: false,
+		cite: read(
+			'高麗史 (Goryeosa), vol. 79, 食貨二, 貨幣, a proposal of 1356; text on Wikisource',
+			'https://zh.wikisource.org/wiki/高麗史/卷七十九',
+			'今銀一兩，其直八匹'
+		)
+	},
+	// R-057
+	'X-XSK': {
+		position: 'after',
+		space: false,
+		cite: read(
+			'韓愈 (Han Yu), 論變鹽法事宜狀 (822), a memorial on the salt laws; text on Wikisource',
+			'https://zh.wikisource.org/wiki/論變鹽法事宜狀',
+			'今絹一匹，直錢八百'
+		)
+	},
+	// R-057
+	'X-BBS': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Acts of Assembly, passed in the Island of Barbadoes, from 1648, to 1718 (1732), abridgment, p. 452',
+			'https://archive.org/details/bim_eighteenth-century_acts-of-assembly-passed_barbados_1732/page/n467',
+			'on Penalty of 1000 lb. of Sugar'
+		)
+	},
+	// R-057
+	'X-AGS': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Acts of Assembly, passed in the Charibbee Leeward Islands, from 1690, to 1730 (1734), table of the general acts, under “Ministers”',
+			'https://archive.org/details/bim_eighteenth-century_acts-of-assembly-passed_leeward-islands_1734/page/n42',
+			'16,000 lb. of Sugar Annually'
+		)
+	},
 	// R-056
 	'X-GRC': {
 		position: 'before',
@@ -17807,6 +17987,40 @@ const PTAS = {
 };
 
 /**
+ * Goods that were money and have no sign of their own: a pictograph from Noto Emoji, drawn by the app's
+ * font (decided by the user, 2026-12-21; R-057). Where Unicode has no picture of the thing, the nearest
+ * is used: a spool of thread for cloth, a conch for the nzimbu shell. The sable's paw prints are drawn as a
+ * sable skin by the app's own font (sableSkin in derived-glyphs.ts).
+ */
+export const PICTOGRAPHS: Record<string, string> = {
+	'X-AOZ': '🐚',
+	'X-BOC': '🌿',
+	'X-BRK': '🫘',
+	'X-BRP': '🧵',
+	'X-CLT': '🪵',
+	'X-COT': '🧵',
+	'X-ETS': '🧂',
+	'X-MAI': '🌽',
+	'X-MXH': '🪓',
+	'X-MXQ': '🧵',
+	'X-NGK': '🧵',
+	'X-SNG': '🧵',
+	'X-TDT': '🧵',
+	'X-USB': '📿',
+	'X-USH': '🦌', // A chalk was a count of deerskins.
+	'X-USK': '🦌',
+	'X-USL': '🦌',
+	'X-USM': '📿',
+	'X-USS': '🦌',
+	'X-USY': '📿',
+	'X-VER': '🦪',
+	'X-XBD': '🐄',
+	'X-XDF': '🧵',
+	'X-XKS': '🐑',
+	'X-XSB': '🐾'
+};
+
+/**
  * `also`: further sources shown beside the first. The aim is three documents of the currency's own
  * time and country from two or more publishers, official and private (R-123). `note`: shown to
  * readers, e.g. why the symbol differs from the one Wikipedia gives.
@@ -17832,6 +18046,183 @@ export const CITED_SYMBOLS: Record<
 	string,
 	{ symbol: string; cite: Citation; also?: Citation | Citation[]; note?: string }
 > = {
+	// R-057: the cowrie's own character where China used or met the money (the user, 2026-12-31).
+	'X-CNB': {
+		symbol: '貝',
+		cite: read(
+			'宋濂 and others, 元史 (Yuan History, 1370), vol. 125, the life of 賽典赤贍思丁 (Sayyid Ajall), governor of Yunnan; text on Wikisource',
+			'https://zh.wikisource.org/wiki/元史_(維基文庫點校本)/卷125',
+			'雲南民以貝代錢'
+		),
+		note: 'The character for a cowrie, which began as a picture of one: “the people of Yunnan use cowries in place of coin”. Read in a modern copy of the text, not on a page of the time.'
+	},
+	'X-INW': {
+		symbol: '貝',
+		cite: read(
+			'費信 (Fei Xin), 星槎勝覽 (1436), vol. 1, on Bengal (榜葛剌), which he visited with the Ming fleets; text on Wikisource',
+			'https://zh.wikisource.org/wiki/星槎勝覽/卷1',
+			['通使海𧴩，準錢市用', '貨用金銀、布緞、色絹、青白花磁器']
+		),
+		note: 'The Chinese character for a cowrie, chosen by this converter, as no Bengali sign was found. Fei Xin says cowries (海𧴩, sea shells) passed as money in Bengal, and that silks and blue-and-white porcelain were traded there.'
+	},
+	// R-057
+	'X-CNO': {
+		symbol: '半兩',
+		cite: read(
+			'Western Han ban liang, cast bronze, both sides; photograph on Wikimedia Commons (CC BY-SA 3.0)',
+			'https://commons.wikimedia.org/wiki/File:Western_Han_Ban_Liang,_no_rim,_M-type_Liang.jpg',
+			'半兩'
+		),
+		note: 'The coin’s whole inscription: “half a liang”, its nominal weight and its name.'
+	},
+	// R-057
+	'X-CNH': {
+		symbol: '貫',
+		cite: read(
+			'Bronze plate for printing huizi, Southern Song (National Museum of China); photograph on Wikimedia Commons (CC BY-SA 4.0)',
+			'https://commons.wikimedia.org/wiki/File:20251026_Bronze_Plate_for_Printing_Huizi.jpg',
+			'大壹貫文省'
+		),
+		note: 'The plate’s own value, one guan (string) of cash. Its characters are cut in reverse, to print the right way round.'
+	},
+	// R-057
+	'X-XTB': {
+		symbol: 'ཊམ',
+		cite: read(
+			'Government of Tibet, 50-tam note, 1659 of the Tibetan era (1913), front; photograph on Wikimedia Commons (CC BY-SA 3.0)',
+			'https://commons.wikimedia.org/wiki/File:50_tam_face.jpg',
+			'ཊམ ལྔ་བཅུ'
+		),
+		note: '“Tam”, the short name of the tangka, from the note’s corners: tam above, fifty below.'
+	},
+	// R-057
+	'X-XTS': {
+		symbol: 'སྲང',
+		cite: read(
+			'Government of Tibet, 100-srang note, undated, front; photograph on Wikimedia Commons (CC BY-SA 3.0)',
+			'https://commons.wikimedia.org/wiki/File:100_tam_srang_face.jpg',
+			'ཤོག་དངུལ་སྲང་བརྒྱ་ཐམ་པ'
+		),
+		note: 'The unit’s name on its note, “paper money, one hundred srang”. No shorter sign was found.'
+	},
+	// R-057
+	MVP: {
+		symbol: 'ރުފިޔާ',
+		cite: read(
+			'Maldivian State, 2-rupee note, 1379 AH (1960), in the National Museum, Malé; photograph on Wikimedia Commons (CC BY-SA 4.0)',
+			'https://commons.wikimedia.org/wiki/File:Male%27_National_Museum_Innen_Geld_3.jpg',
+			'ދެ ރުފިޔާ'
+		),
+		note: 'The unit’s name in Dhivehi, “rufiyaa”, from the note. It names the rupee and today’s rufiyaa alike. No shorter sign was found.'
+	},
+	// R-057
+	'X-RUN': {
+		symbol: 'руб.',
+		cite: read(
+			'Northern Russia, 10-rouble note, 1918, front (British Museum, CIB.17566)',
+			'https://www.britishmuseum.org/collection/object/C_CIB-17566',
+			'ПО КУРСУ 40 РУБ. = 1 ФУНТУ СТЕРЛИНГОВЪ'
+		),
+		note: 'From the note’s own promise to change it at 40 roubles to the pound, printed in capitals.'
+	},
+	// R-057
+	'X-SOL': {
+		symbol: 'L.',
+		cite: read(
+			'Italian Somaliland, 10-lire coin, 1925, reverse (Museo della Zecca di Roma)',
+			'https://www.museozecca.ipzs.it/collezione/monete/dettaglio.html?monetaId=735&vetrinaId=14',
+			'L. 10'
+		)
+	},
+	// R-057
+	'X-ZAT': {
+		symbol: '£',
+		cite: read(
+			'Zuid-Afrikaansche Republiek, one-pound note, Pretoria, 1872 (Scott Balson, tokencoins.com)',
+			'https://www.tokencoins.com/zar01.htm',
+			'£1'
+		)
+	},
+	// R-057
+	'X-YUL': {
+		symbol: 'LIRE',
+		cite: read(
+			'Notes of 1 to 50 lire for the Yugoslav zone of Istria, Rijeka and the Slovene Littoral, 1945; photograph on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:Jugolira.jpg',
+			'LIRA 50 LIRE'
+		),
+		note: 'The notes’ Italian name for the unit, in capitals as printed. They also say LIRA and LIR, for its Croatian and Slovene readers. No shorter sign was found.'
+	},
+	// R-057
+	'X-CHR': {
+		symbol: 'FRANCS',
+		cite: read(
+			'Republic and Canton of Geneva, 5 francs, 1848; photograph on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:GE_5Francs_(1848).jpg',
+			'5 FRANCS'
+		),
+		note: 'The coin’s own name for the unit, in capitals as struck. No shorter sign was found in Geneva’s print of these years.'
+	},
+	// R-057
+	'X-MNZ': {
+		symbol: 'DOLLARS',
+		cite: read(
+			'Mongolia, 10-dollar note, 1921, front (Bank of Mongolia)',
+			'https://www.mongolbank.mn/en/p/1392',
+			'10 DOLLARS'
+		),
+		note: 'The unit’s English name, in capitals as printed. The notes were printed but never issued.'
+	},
+	// R-057
+	'X-JPS': {
+		symbol: '石',
+		cite: read(
+			'寛政武鑑 (Kansei Bukan), a directory of the daimyo, Edo, Kansei era (1789–1801), National Diet Library, image 20, the lord of Tsuyama; on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:NDL2539466_%E5%AF%9B%E6%94%BF%E6%AD%A6%E9%91%91.pdf',
+			'五万石'
+		),
+		note: 'The koku, a measure of rice. Here it counts the rated yield of a lord’s domain; stipends were counted in the same unit.'
+	},
+	// R-057
+	'X-KRC': {
+		symbol: '匹',
+		cite: read(
+			'高麗史 (Goryeosa), vol. 79, 食貨二, 貨幣, a proposal of 1356; text on Wikisource',
+			'https://zh.wikisource.org/wiki/高麗史/卷七十九',
+			'今銀一兩，其直八匹'
+		),
+		note: 'The bolt, as the proposal prices silver in it: “one liang of silver is now worth eight bolts”. Read in a modern copy of the text, not on a page of the time.'
+	},
+	// R-057
+	'X-XSK': {
+		symbol: '匹',
+		cite: read(
+			'韓愈 (Han Yu), 論變鹽法事宜狀 (822), a memorial on the salt laws; text on Wikisource',
+			'https://zh.wikisource.org/wiki/論變鹽法事宜狀',
+			'今絹一匹，直錢八百'
+		),
+		note: 'The bolt, as the memorial prices it: “a bolt of silk is now worth 800 cash”. Read in a modern copy of the text, not on a page of the time.'
+	},
+	// R-057
+	'X-BBS': {
+		symbol: 'lb.',
+		cite: read(
+			'Acts of Assembly, passed in the Island of Barbadoes, from 1648, to 1718 (1732), abridgment, p. 452',
+			'https://archive.org/details/bim_eighteenth-century_acts-of-assembly-passed_barbados_1732/page/n467',
+			'on Penalty of 1000 lb. of Sugar'
+		),
+		note: 'Pounds of sugar. The converter’s unit is 100 of them.'
+	},
+	// R-057
+	'X-AGS': {
+		symbol: 'lb.',
+		cite: read(
+			'Acts of Assembly, passed in the Charibbee Leeward Islands, from 1690, to 1730 (1734), table of the general acts, under “Ministers”',
+			'https://archive.org/details/bim_eighteenth-century_acts-of-assembly-passed_leeward-islands_1734/page/n42',
+			'16,000 lb. of Sugar Annually'
+		),
+		note: 'Pounds of sugar. The converter’s unit is 100 of them.'
+	},
 	'X-AZR': {
 		symbol: 'р.',
 		cite: read(

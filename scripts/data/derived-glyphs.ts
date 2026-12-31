@@ -11,6 +11,7 @@
  *   reconstruction on Wikimedia Commons, "Old Sheqel sign.svg";
  * - a load of cacao with the bean on it, after the Aztec tribute lists (Matrícula de Tributos), for
  *   🫘 (U+1FAD8, beans), as Unicode has no Aztec glyphs (cacaoLoad);
+ * - a sable skin, for 🐾 (U+1F43E, paw prints), as Unicode has no sable (sableSkin);
  * - Ether's sign, for ⟠ (U+27E0), as Unicode has no character for it (etherSign);
  * - the deben's 𓄲𓈖 stacked as one group, for 𓄲 + VERTICAL JOINER + 𓈖 (debenGroup).
  *
@@ -331,6 +332,97 @@ function cacaoLoad(): Path {
 	return path;
 }
 
+/**
+ * A sable skin, the money of the Sibir khanate: a dark pelt laid flat, with its ears, short legs and
+ * bushy tail. Its right half is listed from the snout to the tail's tip and mirrored; a smooth curve
+ * runs through the points. Three slits part the hairs of the tail. Drawn for this app.
+ */
+function sableSkin(): Path {
+	const path = new opentype.Path();
+	// Wider than it is drawn, and as tall as Noto's pictographs beside it.
+	const [KX, KY, MID, UP] = [1.4, 1.15, 310, -60];
+	const at = ([x, y]: Pt): Pt => [MID + x * KX, UP + y * KY];
+	const half: Pt[] = [
+		...([
+			[0, 770],
+			[26, 752],
+			[48, 715],
+			[92, 748],
+			[114, 708],
+			[84, 660],
+			[88, 628]
+		] as Pt[]),
+		...([
+			[150, 590],
+			[186, 540],
+			[168, 512],
+			[120, 524],
+			[108, 470],
+			[108, 390]
+		] as Pt[]),
+		...([
+			[120, 310],
+			[142, 262],
+			[184, 212],
+			[172, 180],
+			[132, 196],
+			[82, 222]
+		] as Pt[]),
+		...([
+			[40, 222],
+			[72, 170],
+			[92, 90],
+			[78, 10],
+			[36, -50],
+			[0, -72]
+		] as Pt[])
+	];
+	// Anticlockwise from the snout: down the left side, then up the right.
+	const left = half.slice(1, -1).map(([x, y]): Pt => [-x, y]);
+	const ring = [half[0]!, ...left, ...half.slice(1).reverse()].map(at);
+	const p = (i: number) => ring[(i + ring.length) % ring.length]!;
+	path.moveTo(...p(0));
+	ring.forEach((b, i) => {
+		const [a, c, d] = [p(i - 1), p(i + 1), p(i + 2)];
+		path.curveTo(
+			b[0] + (c[0] - a[0]) / 6,
+			b[1] + (c[1] - a[1]) / 6,
+			c[0] - (d[0] - b[0]) / 6,
+			c[1] - (d[1] - b[1]) / 6,
+			...c
+		);
+	});
+	path.closePath();
+	const slits: [Pt, Pt][] = [
+		[
+			[0, 160],
+			[0, 10]
+		],
+		[
+			[-32, 130],
+			[-24, 70]
+		],
+		[
+			[32, 130],
+			[24, 70]
+		]
+	];
+	for (const [[x0, y0], [x1, y1]] of slits)
+		polygon(
+			path,
+			(
+				[
+					[x0 - 7, y0],
+					[x0 + 7, y0],
+					[x1 + 7, y1],
+					[x1 - 7, y1]
+				] as Pt[]
+			).map(at),
+			false
+		);
+	return path;
+}
+
 /** `path` scaled by `k` and moved by (dx, dy), as a new path. */
 function placed(path: Path, k: number, dx: number, dy: number): Path {
 	const out = new opentype.Path();
@@ -539,7 +631,8 @@ export async function buildDerivedFont(oldSheqelSvg: string): Promise<Buffer> {
 			path: new opentype.Path()
 		}),
 		new opentype.Glyph({ name: 'dbn', advanceWidth: deben.advance, path: deben.path }),
-		new opentype.Glyph({ name: 'uni27E0', unicode: 0x27e0, advanceWidth: 584, path: etherSign() })
+		new opentype.Glyph({ name: 'uni27E0', unicode: 0x27e0, advanceWidth: 584, path: etherSign() }),
+		new opentype.Glyph({ name: 'u1F43E', unicode: 0x1f43e, advanceWidth: 620, path: sableSkin() })
 	];
 	const font = new opentype.Font({
 		familyName: 'Chrono Derived Signs',
@@ -555,7 +648,7 @@ export async function buildDerivedFont(oldSheqelSvg: string): Promise<Buffer> {
 	// 𓄲, the vertical joiner and 𓈖 → the stacked group.
 	font.substitution.add('liga', { sub: [8, 9, 10], by: 11 });
 	const otf = Buffer.from(font.toArrayBuffer());
-	return subsetFont(otf, '$₵IS🫘⟠\u{13132}\u{13430}\u{13216}', {
+	return subsetFont(otf, '$₵IS🫘⟠🐾\u{13132}\u{13430}\u{13216}', {
 		targetFormat: 'woff2',
 		keepFeatures: ['liga', 'ss01']
 	});

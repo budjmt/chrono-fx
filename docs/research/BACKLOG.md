@@ -4564,6 +4564,39 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
     (429), and archive.org's full-text search often failed (502). Rejected: a pamphlet on Georgia of 1919 whose sums predate
     Georgian money, a Brussels magazine for X-CDK.
 
+- **2026-12-31 by Claude Code (fourth pass):** 41 more codes have a sign, and 121 still have none (162 before, with the
+  currencies added since the third pass).
+  - **Goods that were money (25)** take a pictograph from Noto Emoji, as decided on 2026-12-21; they are listed in
+    `PICTOGRAPHS` (scripts/data/overrides.ts). Deerskins and the Creek chalk 🦌, Massachusetts corn 🌽, Chiloé's boards 🪵,
+    Potosí's coca 🌿, Pará's cacao 🫘 (the plain beans, not the Aztec drawing), salt bars 🧂, axe-money 🪓, pearls 🦪, bead
+    and dentalium money 📿, nzimbu shells 🐚, Kazakh sheep 🐑, the bodo 🐄. Unicode has no cloth and no sable: seven cloth
+    moneys take a spool of thread 🧵. The sable takes 🐾, which the app's derived font draws as a sable skin (the user found
+    the paw prints poor, 2026-12-31).
+  - **From notes, coins and a printing plate, each read on the picture:** X-CNO `半兩`, X-CNH `貫`, X-XTB `ཊམ`, X-XTS `སྲང`,
+    MVP `ރުފިޔާ`, X-RUN `руб.`, X-SOL `L.`, X-ZAT `£`, X-YUL `LIRE`, X-CHR `FRANCS`, X-MNZ `DOLLARS`. Tibetan and Thaana have
+    new font subsets (signs-tibetan, signs-thaana). The Chinese, Japanese and Korean signs have them too (signs-han,
+    signs-hangul), as they showed as empty boxes on a device without such a font.
+  - **From print and texts:** X-JPS `石`, from a directory of the daimyo, on the image; X-BBS and X-AGS `lb.`, from the
+    islands' printed Acts, on the images. X-KRC and X-XSK `匹` are from texts of 1356 and 822 as Wikisource gives them: a page
+    image of either would be better.
+  - **Cowries** (the user, 2026-12-31): the Chinese character for a cowrie, `貝`, only where China used the money or traded in
+    its market, and in the form of the money's own time. X-CNB (the Yuan History: 雲南民以貝代錢) and X-INW (Fei Xin, 1436) take
+    it in place of 🐚. Both are far later than oracle bones, so neither takes the bone-script form; a Shang or Zhou cowrie
+    money would, drawn after Heji 8490 (殷虛書契前編 5.10.2; Commons has a public-domain drawing, `貝-oracle.svg`). X-MLC, X-NGC
+    and X-UGC keep 🐚, as a local sign was wanted and none was found that is sure: the Akan adinkra _nserewa_ ("cowries",
+    adinkrasymbols.org) is four shells round a cross, but nothing read dates it to the money's years.
+  - **Leads:**
+    - X-TRR: Soviet books write "млн. переводных рублей" in full; a search for "пер. руб." timed out.
+    - X-INV: the Siyadoni inscription (Epigraphia Indica I, pp. 162–179, `in.ernet.dli.2015.56636`) counts in drammas. Whether
+      it shortens the word was not checked on the plate.
+    - X-IDV: the _Java Government Gazette_ (Batavia, 1812–16, `ddd_…_mpeg21` on the Internet Archive) prints "Rupees" as a
+      word in the six issues searched by their text layer. The images were not read.
+    - X-YEM: the imadi riyal of 1344 AH names itself "عمادي", not riyal. A Sanaa newspaper or law is wanted.
+    - X-RUG, X-RUK: Novgorod's birch-bark letters may shorten гривна; not searched.
+    - X-ISV: _Búalög_ (Hrappsey, 1775) may print a short form of alin; not searched.
+    - X-INQ: Madras regulations of 1806 write "Arcot Rupees" in full.
+  - The Internet Archive's full-text search refuses several queries at once (400): send them one at a time.
+
 <a id="r-058"></a>
 
 ### R-058 · Pre-decimal subdivisions and former country names
