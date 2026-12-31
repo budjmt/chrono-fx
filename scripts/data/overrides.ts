@@ -2649,6 +2649,17 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 			rationale: 'Shows cotton cloth of Darfur’s weaving, which no freely licensed picture does.'
 		}
 	},
+	'Cotton strip of Wadai, early 1900s (Musée du quai Branly, 71.1930.42.98.2)': {
+		image: 'scripts/pictures/originals/wadai-gabag-cotton-strip-quai-branly-71-1930-42-98-2.jpg',
+		page: 'https://collections.quaibranly.fr/',
+		license: 'Fair use',
+		author: '© Musée du quai Branly - Jacques Chirac, 71.1930.42.98.2',
+		via: 'its online collections',
+		use: {
+			basis: 'fair-use',
+			rationale: 'Shows Wadai’s strip cloth, which no freely licensed picture does.'
+		}
+	},
 	// Used under the Centre's own terms (D13, D15): free use of its photographs, with this credit.
 	'Dammur cloth of Sennar, 1920s (Textile Research Centre, Leiden, TRC 2016.0034)': {
 		image: 'scripts/pictures/originals/sudan-dammur-cloth-1920s-trc-leiden-2016-0034.jpg',
@@ -6244,11 +6255,12 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		alt: 'Three cotton strips sewn together, the middle one dyed and embroidered, made by Bura people in British-ruled Bornu Province, Nigeria, about 1926. Loose strips about this wide had been Bornu’s money'
 	},
 	'X-TDT': {
-		file: 'Home of Sabun, Wadai (El-Tounsy, 1851, plate III)',
+		file: 'Cotton strip of Wadai, early 1900s (Musée du quai Branly, 71.1930.42.98.2)',
 		shape: 'object',
-		crop: { x: 0.35, y: 0.25, width: 0.35, height: 0.29 },
+		// The icon only: the gallery shows the whole picture.
+		crop: { x: 0.06, y: 0.36, width: 0.5, height: 0.28 },
 		trim: false,
-		alt: 'The home in Wadai of Sabun before he was sultan, in El-Tounsy’s book of 1851. Sabun sent El-Tounsy a load of the cotton strips used as money. No free picture of the strips was found'
+		alt: 'A roll of plain cotton strip from Abéché in Wadai, early 1900s, of a cloth made across Wadai and called gabag (Musée du quai Branly, Paris). This one was for wearing; such local cloth had been Wadai’s money'
 	},
 	'X-YES': {
 		file: 'South Arabian silver unit, imitation of Athens, front (ANS 1944.100.69451)',
@@ -8519,6 +8531,15 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			shape: 'coin',
 			crop: 'left',
 			alt: 'Silver 1 lira of Napoleon’s Kingdom of Italy, 1812, which then ruled Modena. The duchy, restored in 1814, kept counting in this lira but struck none'
+		}
+	],
+	'X-TDT': [
+		{
+			file: 'Home of Sabun, Wadai (El-Tounsy, 1851, plate III)',
+			shape: 'object',
+			// The cloth is the icon, as the user allowed.
+			icon: false,
+			alt: 'The home in Wadai of Sabun before he was sultan, in El-Tounsy’s book of 1851. Sabun sent El-Tounsy a load of the cotton strips used as money'
 		}
 	],
 	'X-NGK': [

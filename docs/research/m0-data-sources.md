@@ -5859,7 +5859,7 @@ The user's rule for quotations and Wikipedia extracts alike; it is in the [sourc
   provisional lira.
 
 **A currency's only picture is from its own region** (the user, the same day). Of the 155 with one picture, twelve were from elsewhere or from a place not known, and were replaced
-([list](../../scripts/pictures/README.md#pictures-from-the-wrong-region-replaced-2026-12-31)). Bornu's strips, first shown by a shirt, have had a British Museum cloth of three such strips since later that day; Wadai's are still shown by a sultan's home ([list](../../scripts/pictures/README.md#the-goods-themselves-and-sichuans-notes-2026-12-31)).
+([list](../../scripts/pictures/README.md#pictures-from-the-wrong-region-replaced-2026-12-31)). Bornu's strips, first shown by a shirt, have had a British Museum cloth of three such strips since later that day; Wadai's were shown by a sultan's home until the user allowed the Musée du quai Branly's photograph of one, the same day ([list](../../scripts/pictures/README.md#the-goods-themselves-and-sichuans-notes-2026-12-31)).
 
 ### 2026-12-31: Who gathered Paraguay's yerba (a note for `X-PYH`)
 
