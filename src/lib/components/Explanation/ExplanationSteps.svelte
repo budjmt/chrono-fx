@@ -189,7 +189,18 @@
 				{@const sold = UNITS[step.from]}
 				{@const when = step.period === 'current' ? 'now' : `in ${formatPeriod(step.period)}`}
 				<p>
-					{#if bought}
+					{#if bought && step.average}
+						On average in England over {formatYear(step.average.from)}–{formatYear(
+							step.average.to
+						)}, at
+						{when.slice(3)} prices,
+						<code>
+							1 <CurrencyLink id={step.from} text={dc(step.from)} />
+							{bought.verb}
+							{fmtGood(step.rate)}
+							{bought.unit}
+						</code>
+					{:else if bought}
 						<!-- Wheat and work aren't currencies: say what the money paid for. -->
 						In {step.period === 'current' ? 'today’s prices' : formatPeriod(step.period)},
 						<code>
@@ -205,7 +216,11 @@
 							{fmtGood(step.rate)}
 							<CurrencyLink id={step.to} text={dc(step.to)} />
 						</code>
-						{when}
+						{#if step.average}
+							on average in England over {formatYear(step.average.from)}–{formatYear(
+								step.average.to
+							)}, at {when.slice(3)} prices
+						{:else}{when}{/if}
 					{:else}
 						Convert <span class="ccy">
 							<CurrencyLink id={step.from} text={dc(step.from)} />
@@ -304,7 +319,13 @@
 						)}.
 					</p>
 				{/if}
-				{#if step.reference}
+				{#if step.reference && step.economy === 'GB'}
+					<p class="note">
+						British prices stand in for both currencies’ own, which can’t be followed over these
+						years. This is what the money’s worth in pounds would buy in England, later the United
+						Kingdom, not in either currency’s own country.
+					</p>
+				{:else if step.reference}
 					<p class="note">
 						US prices stand in for both currencies’ own, which can’t be followed over these years.
 						This is what the money’s worth in dollars would buy in the United States, not in either
@@ -388,7 +409,7 @@
 							? 'amount'
 							: LIVESTOCK.has(step.good)
 								? 'number'
-								: 'weight'}, sold at the later price
+								: 'weight'}, {step.handover ? 'at England’s price' : 'sold at the later price'}
 					{/if}
 					{@render stepBadge(step, i)}
 				</p>
@@ -397,14 +418,18 @@
 						One wage stands in for all incomes: what the money was worth to the people who earned
 						it, in days of their work. Today’s day is eight hours at the UK’s national minimum wage
 						for adults.
+					{:else if step.handover}
+						No price index is older than England’s, so wheat stands in for all prices over these
+						years. It isn’t kept until today, because wheat is now very cheap beside other goods.
+						England’s wheat also stands in for other countries’, so this is a rough guide only.
 					{:else if step.good === 'X-XWT'}
 						Wheat stands in for all prices: what the money would buy in bread, then and now. For
 						most of history bread was most of what most people spent; today wheat is a small part,
-						so this flatters the past.
+						and cheap, so this makes old money look smaller than it was.
 					{:else if step.good === 'X-XBL'}
 						Barley stands in for all prices: in Babylon it was the staple grain, and wages and
 						rations were paid in it. Today barley is mostly animal feed and malt, and cheap, so this
-						flatters the past even more than wheat does.
+						makes old money look smaller still than wheat does.
 					{:else if LIVESTOCK.has(step.good)}
 						One animal’s price, in one place, stands in for all prices. It could be several times
 						higher or lower in the next country, and by age and breed. Farm animals have also grown

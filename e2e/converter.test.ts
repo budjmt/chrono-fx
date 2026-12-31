@@ -955,6 +955,17 @@ test.describe('year sliders', () => {
 		await expect(page.getByText('at today’s price of barley')).toBeVisible();
 	});
 
+	test('carries a denarius to England in wheat, then through British prices', async ({ page }) => {
+		await page.goto('/?from=XRD&fromYear=40&to=USD&toYear=2020&amount=1');
+		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+		await expect(page.getByText(/so this goes in wheat to England of about 1270/)).toBeVisible();
+		await page.getByRole('button', { name: /How this was calculated/ }).click();
+		await expect(
+			page.getByText(/on average in England over 1260–1280, at 1270 prices/)
+		).toBeVisible();
+		await expect(page.getByText(/British prices stand in for both currencies’ own/)).toBeVisible();
+	});
+
 	test('offers bread, rice and electricity for dollars across time, in years with a price', async ({
 		page
 	}) => {

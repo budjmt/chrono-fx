@@ -965,6 +965,8 @@ export type Step =
 			yearly?: CurrencyId[];
 			/** Currencies without a rate for the day asked for, taken at their month's average. */
 			wholeMonth?: CurrencyId[];
+			/** The rate is the average over these years, in the prices of `period` (handover.ts). */
+			average?: { from: Year; to: Year };
 			/** How the underlying data was adjusted (unit conversions, derivations). */
 			notes?: string[];
 			basis?: StepBasis[];
@@ -1035,6 +1037,8 @@ export type Step =
 			fromYear: Year;
 			toYear: Year;
 			tier: Tier;
+			/** Kept only until England's price index takes over, or from then back (method 'gb'). */
+			handover?: boolean;
 			/** Why this metal, where it isn't what the data is quoted in (Currency.goldStandard). */
 			note?: string;
 			/** For a digital asset, the periods it is held between; absent end: today (R-148). */
@@ -1094,6 +1098,8 @@ export type Step =
 /**
  * Inflate then convert, convert then inflate, or through the reference economy's prices
  * (REFERENCE in convert.ts), for when neither side's own can be followed (docs/spec.md §4.2).
+ * Or through British prices, where even those don't reach: for money before 1500, with wheat
+ * before England's price index begins (handover.ts, R-179).
  * Or by weight of metal: bought as gold or silver then, kept, and sold (M5's bullion bridge).
  * Or in wheat, or in days of unskilled work, the same way (M5).
  * Or by household purchasing power, between two places (household.ts, R-063).
@@ -1102,6 +1108,7 @@ export type ConversionMethod =
 	| 'itc'
 	| 'cti'
 	| 'ref'
+	| 'gb'
 	| 'metal'
 	| 'wheat'
 	| 'barley'

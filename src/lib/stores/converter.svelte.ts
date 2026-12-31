@@ -76,14 +76,15 @@ const convertInverse: typeof today.convertInverse = (amount, req, ctx) =>
  * in wheat, where a side is pinned before 1915 (`wheatEra`); the sixth, in barley (Babylon's
  * prices), where a side is pinned before 1500 (`deep`); the seventh, in days of work, where a side
  * is pinned before 1915 (`labourEra`, as wheat); each where it gives a
- * result. Both automatic choices fall back on wheat, then barley, then metal, when no prices can
+ * result. Both automatic choices fall back on British prices, reached with wheat (`gb`, which can't
+ * be chosen either), then wheat, then barley, then metal, when no prices can
  * be followed (ancient money); days of work, with far fewer data, only when chosen.
  * So are sheep, cattle and horses (R-166), offered as wheat is, with a price in few places and years.
  * So are bread, rice and electricity (R-149), for one money against itself (`quantityOffered`).
  * Household purchasing power (R-063) compares two places, so it has a control of its own
  * (`setHousehold`) and is only ever chosen.
  */
-export type MethodChoice = Exclude<ConversionMethod, 'ref'> | 'accurate' | 'supported';
+export type MethodChoice = Exclude<ConversionMethod, 'ref' | 'gb'> | 'accurate' | 'supported';
 export const METHOD_CHOICES: readonly MethodChoice[] = [
 	'accurate',
 	'supported',
@@ -102,10 +103,12 @@ export const METHOD_CHOICES: readonly MethodChoice[] = [
 export const isAutomatic = (m: MethodChoice): m is 'accurate' | 'supported' =>
 	m === 'accurate' || m === 'supported';
 
-/** Before 1500 there are no price indices; wheat prices are what there is (method 'wheat'). */
+/** Before 1500 most money has no price index; England's, or wheat, stands in (methods 'gb', 'wheat'). */
 const DEEP_BEFORE: Year = 1500;
-const isDeep = (sides: { from: { pin?: Period }; to: { pin?: Period } }) =>
-	[sides.from.pin, sides.to.pin].some((p) => p && p.year < DEEP_BEFORE);
+type Pinned = { from: { pin?: Period }; to: { pin?: Period } };
+const isBefore = (sides: Pinned, year: Year) =>
+	[sides.from.pin, sides.to.pin].some((p) => p && p.year < year);
+const isDeep = (sides: Pinned) => isBefore(sides, DEEP_BEFORE);
 /**
  * Wheat prices run every year from 1260, but "In wheat" is offered only for a side pinned before
  * 1915: a fifth method button folds the display options into a menu, which years as common as
@@ -430,7 +433,10 @@ export class ConverterState {
 		if (r.ok) return r;
 		const ref = this.#mayUseReference ? run('ref') : undefined;
 		if (ref?.ok) return ref;
-		const wheat = isDeep(sides) ? run('wheat') : undefined;
+		const early = isBefore(sides, WHEAT_BEFORE);
+		const gb = early ? run('gb') : undefined;
+		if (gb?.ok) return gb;
+		const wheat = early ? run('wheat') : undefined;
 		if (wheat?.ok) return wheat;
 		const barley = isDeep(sides) ? run('barley') : undefined;
 		if (barley?.ok) return barley;
@@ -438,7 +444,7 @@ export class ConverterState {
 		return metal?.ok ? metal : r;
 	}
 
-	/** A side pinned before 1500: wheat prices are the measure there (method 'wheat'). */
+	/** A side pinned before 1500: British or wheat prices are the measure there (methods 'gb', 'wheat'). */
 	get deep(): boolean {
 		return isDeep({ from: { pin: this.pin('from') }, to: { pin: this.pin('to') } });
 	}
@@ -450,7 +456,7 @@ export class ConverterState {
 
 	/** A side pinned before 1915: "In wheat" is offered. */
 	get wheatEra(): boolean {
-		return [this.pin('from'), this.pin('to')].some((p) => p && p.year < WHEAT_BEFORE);
+		return isBefore({ from: { pin: this.pin('from') }, to: { pin: this.pin('to') } }, WHEAT_BEFORE);
 	}
 
 	/**
@@ -653,7 +659,7 @@ export class ConverterState {
 
 	/**
 	 * Each method's result: cti only when it can differ, or is chosen outright; ref only when
-	 * neither of the others gives one.
+	 * neither of the others gives one, and gb only when that doesn't either, before 1915.
 	 */
 	#runs = $derived.by(() => {
 		const itc = this.#run('itc');
@@ -663,10 +669,11 @@ export class ConverterState {
 		// By weight of metal: when chosen, as the comparison where a side is metal, or when
 		// nothing else gives a result (money older than any price index).
 		const none = !itc.ok && !cti?.ok && !ref?.ok;
+		const gb = none && this.wheatEra ? this.#run('gb') : undefined;
 		const when = (m: ConversionMethod, offered: unknown) =>
 			this.method === m || offered ? this.#run(m) : undefined;
 		const metal = when('metal', this.metalSide && (this.methodMatters || none));
-		// In wheat likewise, where a side is pinned before 1915 (picked by itself only before 1500,
+		// In wheat likewise, where a side is pinned before 1915 (picked by itself only
 		// where nothing else gives a result).
 		const wheat = when(
 			'wheat',
@@ -680,6 +687,7 @@ export class ConverterState {
 			itc,
 			cti,
 			ref,
+			gb,
 			metal,
 			wheat,
 			barley,
@@ -706,15 +714,16 @@ export class ConverterState {
 	 * Whether a method gives a result here, so the page offers only those that do (or the one
 	 * chosen). True where it isn't worked out, which is where the page doesn't offer it.
 	 */
-	gives(method: Exclude<ConversionMethod, 'ref'>): boolean {
+	gives(method: Exclude<ConversionMethod, 'ref' | 'gb'>): boolean {
 		return this.#runs[method]?.ok ?? true;
 	}
 
 	/** The more reliable method here, whichever is chosen (itc on a tie). */
 	bestMethod: ConversionMethod = $derived.by(() => {
-		const { itc, cti, ref, metal, wheat, barley } = this.#runs;
+		const { itc, cti, ref, gb, metal, wheat, barley } = this.#runs;
 		if (this.needsAssets) return 'itc';
 		if (ref?.ok) return 'ref';
+		if (gb?.ok) return 'gb';
 		// No prices: what the money would buy in wheat or barley, else what its metal is worth.
 		if (!itc.ok && !cti?.ok && wheat?.ok) return 'wheat';
 		if (!itc.ok && !cti?.ok && barley?.ok) return 'barley';
@@ -761,6 +770,8 @@ export class ConverterState {
 		if (this.effectiveMethod === 'wheat' || this.effectiveMethod === 'barley')
 			return metal?.ok ? metal : prices;
 		if (this.effectiveMethod === 'metal') return wheat?.ok ? wheat : prices;
+		// British prices against the metal's worth, else the same wheat today.
+		if (this.effectiveMethod === 'gb') return metal?.ok ? metal : wheat?.ok ? wheat : prices;
 		const other = this.effectiveMethod === 'itc' ? cti : itc;
 		if (other?.ok) return other;
 		return wheat?.ok ? wheat : metal?.ok ? metal : other;

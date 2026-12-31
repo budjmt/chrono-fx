@@ -86,6 +86,8 @@ export function stepReasons(
 				text: `Price index interpolated for ${step.interpolated.join(', ')}, across a gap in the data.`
 			});
 	}
+	if (step.operation === 'hold' && step.handover && tier === step.tier)
+		out.push({ text: 'Wheat stands in for all prices, and England’s for other countries’.' });
 	if (step.operation === 'reprice' && tier === step.tier)
 		out.push({
 			text: `Average price of ${step.product}, ${span(step.fromYear, step.toYear)}: ${step.sources.map((id) => short(ctx.sourceName(id))).join(', ')}`,

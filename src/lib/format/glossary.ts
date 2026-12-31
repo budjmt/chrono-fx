@@ -127,6 +127,13 @@ export const TERMS: readonly Term[] = [
 			'A smaller unit a currency divides into, such as cents. Not always a hundredth: until 1971 a pound was 20 shillings of 12 pence.'
 	},
 	{
+		id: 'through-british-prices',
+		term: 'Through British prices',
+		words: /through British prices/,
+		meaning:
+			'Exchange the amount into pounds, follow English and then British prices to the target year, then exchange the pounds at that year’s rate. Used only for money before 1915, when nothing nearer can be followed. Before England’s index begins in 1209, wheat carries the amount to about 1270.'
+	},
+	{
 		id: 'through-us-prices',
 		term: 'Through US prices',
 		words: /through US prices/,

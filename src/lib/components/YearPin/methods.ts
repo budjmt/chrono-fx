@@ -17,7 +17,7 @@ const METHODS = [
 	{
 		id: 'supported',
 		label: 'Most supported',
-		hint: 'Whichever method rests on more reliable data for this conversion, or US prices if neither has any'
+		hint: 'Whichever method rests on more reliable data for this conversion, or US or British prices if neither has any'
 	},
 	{
 		id: 'itc',
@@ -160,6 +160,10 @@ export function bestReason(conv: ConverterState): string | undefined {
 	const metalName = metalOf(conv);
 	if (conv.effectiveMethod === 'ref')
 		return 'Neither method has the data here, so this goes through US prices: a rough guide only.';
+	if (conv.effectiveMethod === 'gb')
+		return conv.result.ok && conv.result.steps.some((s) => s.operation === 'hold')
+			? 'No price index reaches back so far, so this goes in wheat to England of about 1270, and from there through British prices: a rough guide only.'
+			: 'Neither method has the data here, so this goes through British prices, the longest there are: a rough guide only.';
 	if (conv.effectiveMethod === 'wheat')
 		return 'No price index reaches back so far, so this goes in wheat: what the money bought in wheat then, at a later price of wheat.';
 	if (conv.effectiveMethod === 'barley')

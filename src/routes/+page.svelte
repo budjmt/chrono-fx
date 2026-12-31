@@ -39,6 +39,7 @@
 		worstTier
 	} from '#lib/domain/reliability.js';
 	import type {
+		ConversionMethod,
 		ConversionResult,
 		Currency,
 		CurrencyId,
@@ -155,6 +156,8 @@
 		}
 		return p ? `at ${formatPeriod(p)} prices` : pinned ? 'at today’s prices' : '';
 	};
+	/** Another country's prices stand in for both sides' (methods 'ref' and 'gb'). */
+	const elsewhere = (m: ConversionMethod): m is 'ref' | 'gb' => m === 'ref' || m === 'gb';
 	/** Whether `side` is the later of the two (the one the metal is sold in). */
 	const isLater = (side: Side) => {
 		const year = (s: Side) => conv.pin(s)?.year ?? conv.currentYear;
@@ -1376,14 +1379,14 @@
 					value={conv.method}
 					onchange={(m) => (conv.method = m)}
 					disabled={!methodOpen}
-					inUse={conv.methodMatters && isAutomatic(conv.method) && conv.effectiveMethod !== 'ref'
+					inUse={conv.methodMatters && isAutomatic(conv.method) && !elsewhere(conv.effectiveMethod)
 						? conv.effectiveMethod
 						: undefined}
 					suggested={conv.methodMatters && !isAutomatic(conv.method) && !conv.needsAssets
 						? {
-								// Going through US prices isn't a choice of its own, but what "Most accurate" does.
-								id: conv.bestMethod === 'ref' ? 'accurate' : conv.bestMethod,
-								why: conv.bestMethod === 'ref' ? 'has a result here' : 'most supported here',
+								// Going through US or British prices isn't a choice of its own, but what "Most accurate" does.
+								id: elsewhere(conv.bestMethod) ? 'accurate' : conv.bestMethod,
+								why: elsewhere(conv.bestMethod) ? 'has a result here' : 'most supported here',
 								color: tierColor(conv.bestResult)
 							}
 						: undefined}

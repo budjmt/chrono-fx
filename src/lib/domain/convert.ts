@@ -1,7 +1,8 @@
 import { assetPrice, isAsset, isPriced, pricedDays, type AssetPack } from './assets.js';
 import { METALS } from './convert-now.js';
 import { currentCrossRate, pastCrossRate } from './fx.js';
-import { hubAt } from './history.js';
+import { BRITISH, HANDOVER, handoverStep, reversed, WHEAT } from './handover.js';
+import { hubAt, seriesRange } from './history.js';
 import type { HouseholdKit } from './household.js';
 import { latestYear, pricePeriod, priceRatio } from './inflation.js';
 import { invertSteps, linkYear, redenominate, type Lineage } from './lineage.js';
@@ -435,6 +436,80 @@ export function metalFor(
 	return metalOf(ctx, from, w1) ?? metalOf(ctx, to, w2) ?? 'XAU';
 }
 
+/** No live rate quotes wheat or wages: "now" is their latest year. */
+function pricedAt(ctx: ConversionContext, good: CurrencyId, w: When): When {
+	if (w !== 'now' || ctx.snapshot.rates[good]) return w;
+	const s = ctx.history?.fx[good];
+	return s?.values.length ? { year: s.start + s.values.length - 1 } : w;
+}
+
+/**
+ * Through British prices (R-179), from `a` in use at `w1` to `b` in use at `w2`: pounds at the
+ * earlier year's rate, moved with British prices, and exchanged at the later year's. Before that
+ * index begins, wheat carries the amount to it (handover.ts). Where both years are that old, there
+ * is no index to hand over to.
+ */
+function throughBritain(
+	ctx: ConversionContext,
+	a: CurrencyId,
+	b: CurrencyId,
+	w1: When,
+	w2: When
+): Leg {
+	if (!ctx.history) return { ok: false, reason: 'history-loading' };
+	const { currency: pound, economy } = BRITISH;
+	const goods = new Set(Object.values(KEPT).map(([good]) => good));
+	if (goods.has(a)) w1 = pricedAt(ctx, a, w1);
+	if (goods.has(b)) w2 = pricedAt(ctx, b, w2);
+	const [y1, y2] = [yearOf(w1, ctx), yearOf(w2, ctx)];
+	const starts = seriesRange(ctx.history.cpi[economy])?.[0];
+	const none: Leg = {
+		ok: false,
+		reason: 'no-price-index',
+		economy,
+		from: y1,
+		to: y2,
+		missing: []
+	};
+	if (starts === undefined) return none;
+	const old = (y: Year) => y < starts;
+	if ((old(y1) || old(y2)) && Math.max(y1, y2) <= HANDOVER.to) return none;
+
+	const steps: Step[] = [];
+	const hand = handoverStep(ctx.history);
+	if ((old(y1) || old(y2)) && !hand) return none;
+	/** One good for all prices, and England for the rest of the world: rough (D). */
+	const keep = (from: Year, to: Year): Step => ({
+		operation: 'hold',
+		good: WHEAT,
+		fromYear: from,
+		toYear: to,
+		handover: true,
+		tier: 'D'
+	});
+	const there = fxAt(ctx, a, old(y1) ? WHEAT : pound, w1, true);
+	if (!there.ok) return there;
+	steps.push(...there.steps);
+	if (old(y1)) steps.push(keep(y1, HANDOVER.year), hand!);
+	const turn: When = { year: HANDOVER.year };
+	const moved = travel(ctx, pound, old(y1) ? turn : w1, old(y2) ? turn : w2);
+	if (!moved.ok) return moved;
+	// As with US prices: an estimate, unless they are one side's own.
+	const own = [a, b].some((id) => ctx.lineage?.currency(id)?.economy === economy);
+	steps.push(
+		...moved.steps.map((s) =>
+			s.operation === 'inflate' && !own
+				? { ...s, reference: true, tier: worstTier([s.tier, 'C']) }
+				: s
+		)
+	);
+	if (old(y2)) steps.push(reversed(hand!), keep(HANDOVER.year, y2));
+	const back = fxAt(ctx, old(y2) ? WHEAT : pound, b, w2, true);
+	if (!back.ok) return back;
+	steps.push(...back.steps);
+	return { ok: true, id: b, steps };
+}
+
 /**
  * By the price of one product (R-149): both sides in the money it is priced in, each in a year with
  * a complete average. "Now" is the last such year, which the step names. C at best: the average's
@@ -510,6 +585,8 @@ function reprice(
  *   through time in the target's economy.
  * Or through the reference economy ("ref"): convert to dollars at the source period's rate, move
  * them through time with US prices, then convert at the target period's rate.
+ * Or through British prices ("gb"): the same with pounds, with wheat before England's price index
+ * begins (throughBritain).
  * Or by weight of metal ("metal"): buy the metal at the source period's rate, keep the ounces,
  * and sell them at the target period's (the bullion bridge, for money older than any price index).
  * Or in wheat ("wheat"): the same with hectolitres of wheat, which says what the money would buy;
@@ -588,12 +665,7 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 			metalOf(ctx, src.id, w1) ?? metalFor(ctx, X, Z, w1, w2),
 			'A' as const
 		];
-		// No live rate quotes wheat or wages: "now" is their latest year.
-		const at = (w: When): When => {
-			if (w !== 'now' || ctx.snapshot.rates[good]) return w;
-			const s = ctx.history?.fx[good];
-			return s?.values.length ? { year: s.start + s.values.length - 1 } : w;
-		};
+		const at = (w: When) => pricedAt(ctx, good, w);
 		const bought = take(fxAt(ctx, src.id, good, at(w1)));
 		if (bought) return bought;
 		const note =
@@ -631,6 +703,12 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 		const back = take(fxAt(ctx, REFERENCE, tgt.id, w2, true));
 		if (back) return back;
 		steps.push(...invertSteps(tgt.steps));
+	} else if (req.method === 'gb') {
+		const tgt = resolveAt(ctx, Z, w2, family(src.id));
+		if (!tgt.ok) return tgt;
+		const f = take(throughBritain(ctx, src.id, tgt.id, w1, w2));
+		if (f) return f;
+		steps.push(...invertSteps(tgt.steps));
 	} else {
 		const tgt = resolveAt(ctx, Z, w1, family(src.id));
 		if (!tgt.ok) return tgt;
@@ -660,11 +738,13 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 	// price): a metal parity all the same (R-054). Not the metal itself, whose price is a market one.
 	const throughMetal = (s: Step) =>
 		s.operation === 'fx' &&
+		// What wheat cost isn't a rate between two coins.
+		!(req.method === 'gb' && (s.from === WHEAT || s.to === WHEAT)) &&
 		((s.via && METALS.has(s.via)) ||
 			(s.basis ?? []).some(
 				(b) => b.series === 'fx' && METALS.has(b.key) && b.key !== s.from && b.key !== s.to
 			));
-	if (req.method === 'itc' || req.method === 'cti' || req.method === 'ref')
+	if (['itc', 'cti', 'ref', 'gb'].includes(req.method))
 		for (const [i, s] of steps.entries())
 			if (s.operation === 'fx' && throughMetal(s) && s.tier < 'C')
 				steps[i] = { ...s, tier: 'C', notes: [...(s.notes ?? []), BULLION_NOTE] };

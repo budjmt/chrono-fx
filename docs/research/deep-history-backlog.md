@@ -147,7 +147,8 @@ denarius_, so the names carry through even where no legal ratio does.
       every year from 1260. "In wheat" is offered as a method only where a side is pinned before 1915
       (`wheatEra`; decided 2026-12-06: a fifth method button folds the display options into the "Display"
       menu on desktop, which years as common as 1950 shouldn't pay for), and picked by itself only before
-      1500, where no prices reach. Later years are still priced in wheat as the other side.
+      1500, where no prices reach. Later years are still priced in wheat as the other side. Since 2026-12-31
+      (R-179) wheat isn't kept to today by itself: it hands over to England's prices at about 1270 (spec §4.2).
       **English prices 1209–1498** (`englishPrices`, done 2026-12-06): an index fitted to 22 of Clark's series
       (an item's level plus a year's, groups weighted towards food), chained to Clio Infra over 1500–1520 (1499–1520 before R-158).
       Checked against Clark's own index (Bank of England A47, validation only): within 8% by decade from 1330

@@ -217,8 +217,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-176](#r-176) | Where digital assets were legal, restricted or banned, by year                   | P3  | claimed    | Claude Code |                                              |
 | [R-177](#r-177) | Morocco's copper falus as a currency of its own                                  | P3  | done       | Claude Code |                                              |
 | [R-178](#r-178) | What a string of Zhou cowries was worth in metal                                 | P3  | open       |             |                                              |
+| [R-179](#r-179) | Wheat, gold and silver to today: hand over to a price index                      | P2  | done       | Claude Code |                                              |
 
-Next free ID: **R-179**.
+Next free ID: **R-180**.
 
 ---
 
@@ -8180,3 +8181,20 @@ converts to or from it and the app says why. Remove the mark once a rate is foun
   its sign would be the oracle-bone form.
 - **The dates:** from the first year of King Cheng, the earliest the Kang ding can be if its Grand Protector is the Duke of Shao (an inference), to the end of King Gong's reign, for the Qiu Wei he. No price was found after it.
 - **Acceptance:** a rate from a named source, with its quotation, the vessels it rests on and their dates; or a statement that specialists give none.
+
+<a id="r-179"></a>
+
+### R-179 · Wheat, gold and silver to today: hand over to a price index
+
+P2 · Suited to: Claude Code · Origin: user question of 2026-12-31 · No brief
+
+**Done 2026-12-31** (the commit named R-179). Decided by the user: where the automatic choices fell back on wheat kept until today, they now go through British prices, with wheat only before England's
+index begins in 1209 (spec §4.2, `handover.ts`). "In wheat" and "by weight of metal" are unchanged when chosen.
+
+- **Why not hand over from metal:** silver's buying power never held steady. All figures here are **derived** from the app's own series, to 2024. A denarius of 40 CE kept as silver and handed over at 1300 comes to $14, at 1500 to $22, at 1600 to $10 and at 1800 to $4.
+  Gold and silver are instead exchanged at once, for wheat or pounds of the same year.
+- **Check on other countries, 1695–1785 (France and the Netherlands 1505–1785):** each money against its own price index. British prices give 1.41 times the French result, 1.05 the Portuguese, 1.13 the
+  Ottoman, 1.09 the American and 3.06 the Dutch. Metal kept to 2024 gives 0.47, 2.84, 0.54, 0.52 and 1.01.
+- **Open:** why the guilder alone comes to a third of the British result. The gap arises in 1785–1900, when Dutch prices and the guilder's rate give 0.37 (1785–1850) and 0.69 (1850–1900) of what British prices do.
+  Before and after, the stretches lie between 0.90 and 1.52. The index (Clio Infra, 1499–1899), its joins or the guilder's rate of 1785 may be at fault.
+- **Open:** Babylonian years with barley prices and no wheat still keep barley until today, which makes them look too small. They need a price of barley against wheat, or in England about 1270.

@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { bestReason } from '#lib/components/YearPin/methods.js';
 import { CurrencyIndex } from '#lib/data/catalog.js';
 import type { Catalog, History } from '#lib/domain/types.js';
 import { snapshot } from '#lib/test/fixtures.js';
@@ -89,6 +90,52 @@ describe('which methods give a result before 1500', () => {
 
 	it('the pound after 1789 is paper again for "by weight of metal"', () => {
 		expect(make('from=GBP&fromYear=1900&to=USD').metalSide).toBeUndefined();
+	});
+});
+
+describe('through British prices, for money older than its prices (R-179)', () => {
+	it('is picked for a denarius, against its silver, and not in the link', () => {
+		const s = make('from=XRD&fromYear=40&to=USD&toYear=2020');
+		expect([s.effectiveMethod, s.bestMethod]).toEqual(['gb', 'gb']);
+		expect(s.result.ok && s.result.tier).toBe('D');
+		expect(s.alternative?.ok && s.alternative.steps).toContainEqual(
+			expect.objectContaining({ operation: 'hold', good: 'XAG' })
+		);
+		expect(s.toSearchParams().get('method')).toBeNull();
+		expect(s.past!.tiersByYear('from', 40, 40)).toEqual(['D']);
+	});
+
+	it('is picked to today, for metal and wheat, and under "Most supported"', () => {
+		for (const link of [
+			'from=XRD&fromYear=40&to=USD',
+			'from=XAG&fromYear=40&to=USD',
+			'from=XWT&fromYear=40&to=USD',
+			'from=USD&to=XRD&toYear=40',
+			'from=XRD&fromYear=40&to=USD&method=supported'
+		])
+			expect([link, make(link).effectiveMethod]).toEqual([link, 'gb']);
+	});
+
+	it('leaves chosen methods, prices of one’s own, and two ancient years as they were', () => {
+		expect(make('from=XRD&fromYear=40&to=USD&method=wheat').effectiveMethod).toBe('wheat');
+		expect(make('from=XRD&fromYear=40&to=USD&method=metal').effectiveMethod).toBe('metal');
+		expect(make('from=GBP&fromYear=1330&to=USD').effectiveMethod).toBe('itc');
+		expect(make('from=XRD&fromYear=40&to=XRD&toYear=100').effectiveMethod).toBe('wheat');
+	});
+
+	it('is picked after 1500 too, and shades the slider as the result is rated', () => {
+		const s = make('from=XAG&fromYear=1600&to=USD&toYear=2020');
+		expect(s.effectiveMethod).toBe('gb');
+		expect(s.result.ok && s.past!.tiersByYear('from', 1600, 1600)[0] === s.result.tier).toBe(true);
+	});
+
+	it('can’t be asked for in a link', () => {
+		expect(make('from=XRD&fromYear=40&to=USD&method=gb').method).toBe('accurate');
+	});
+
+	it('says why', () => {
+		expect(bestReason(make('from=XRD&fromYear=40&to=USD'))).toMatch(/in wheat to England/);
+		expect(bestReason(make('from=XAG&fromYear=1300&to=USD'))).toMatch(/through British prices/);
 	});
 });
 

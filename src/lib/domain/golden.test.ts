@@ -4213,6 +4213,82 @@ describe('golden: in wheat (M5)', () => {
 		expect(d.ok && d.tier).toBe('C');
 	});
 
+	describe('through British prices, from wheat (R-179)', () => {
+		/** Pounds of 1270 for a hectolitre of wheat, the long way: the geometric mean of 1260–1280. */
+		const pounds = () => {
+			let logs = 0;
+			for (let y = 1260; y <= 1280; y++)
+				logs += Math.log(
+					amount(run(1, 'X-XWT', y, 'GBP', y, 'cti')) * amount(run(1, 'GBP', y, 'GBP', 1270))
+				);
+			return Math.exp(logs / 21);
+		};
+
+		it('keeps a denarius’s wheat to 1270, then follows British prices', () => {
+			const r = run(1, 'X-XRD', 40, 'USD', 2020, 'gb');
+			const wheat = amount(run(1, 'X-XRD', 40, 'X-XWT', 40, 'cti'));
+			near(amount(r), wheat * pounds() * amount(run(1, 'GBP', 1270, 'USD', 2020)), 1e-9);
+			// Several times the same wheat's price in 2020.
+			expect(amount(r) / amount(run(1, 'X-XRD', 40, 'USD', 2020, 'wheat'))).toBeGreaterThan(4);
+			expect(r.ok && r.tier).toBe('D');
+			expect(r.ok && r.steps.map((s) => s.operation)).toEqual([
+				'fx',
+				'hold',
+				'fx',
+				'inflate',
+				'fx'
+			]);
+			expect(r.ok && r.steps[2]).toMatchObject({ average: { from: 1260, to: 1280 } });
+			expect(r.ok && r.steps[3]).toMatchObject({ economy: 'GB', reference: true });
+			// One note for the 21 harvests, and the pound's own.
+			const sold = r.ok ? r.steps[2]! : undefined;
+			expect(sold?.operation === 'fx' && sold.notes!.length).toBeLessThan(5);
+		});
+
+		it('comes back to the same amount', () => {
+			for (const [id, year] of [
+				['X-XRD', 40],
+				['XAG', 40],
+				['XAU', 1100],
+				['XAG', 1300],
+				['X-XWT', 40]
+			] as const) {
+				const there = amount(run(1, id, year, 'USD', 2020, 'gb'));
+				near(amount(run(there, 'USD', 2020, id, year, 'gb')), 1, 1e-9);
+			}
+		});
+
+		it('needs no wheat from 1209, when England’s index begins', () => {
+			const r = run(1, 'XAG', 1300, 'USD', 2020, 'gb');
+			near(
+				amount(r),
+				amount(run(1, 'XAG', 1300, 'GBP', 1300, 'cti')) * amount(run(1, 'GBP', 1300, 'USD', 2020)),
+				1e-9
+			);
+			expect(r.ok && r.steps.some((s) => s.operation === 'hold')).toBe(false);
+			// A pound of 1300 is its own prices, not a stand-in.
+			const pound = run(1, 'GBP', 1300, 'USD', 2020, 'gb');
+			near(amount(pound), amount(run(1, 'GBP', 1300, 'USD', 2020)), 1e-9);
+			expect(pound.ok && pound.steps.some((s) => 'reference' in s && s.reference)).toBe(false);
+		});
+
+		it('has no index to hand over to between two ancient years', () => {
+			expect(run(1, 'X-XRD', 40, 'XAG', 1100, 'gb').ok).toBe(false);
+			expect(run(1, 'X-XRD', 40, 'XAG', 1240, 'gb').ok).toBe(false);
+		});
+
+		it('is nearer than holding metal to other countries’ own prices (1695–1785)', () => {
+			// Portugal, the Ottoman Empire and France, each against its own index.
+			for (const id of ['X-PTR', 'X-OTK', 'X-XLT'])
+				for (const year of [1705, 1745, 1785]) {
+					const own = amount(run(1, id, year, 'USD', 2020));
+					const miss = (m: 'gb' | 'metal') =>
+						Math.abs(Math.log(amount(run(1, id, year, 'USD', 2020, m)) / own));
+					expect(miss('gb')).toBeLessThan(miss('metal'));
+				}
+		});
+	});
+
 	it('prices today’s wheat at its latest year, since no live rate quotes it', () => {
 		const now = convert(
 			{
