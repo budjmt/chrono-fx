@@ -8197,7 +8197,7 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'object',
 		crop: { x: 0.08, y: 0.3, width: 0.6, height: 0.52 },
 		trim: false,
-		alt: 'A sable near Khanty-Mansiysk in western Siberia, 2010. In 1555 the khanate’s envoys offered Moscow a sable a year for each common man'
+		alt: 'A sable near Khanty-Mansiysk in western Siberia, 2010. The khanate’s envoys once offered Moscow a sable a year for each common man'
 	},
 	'X-XKS': {
 		file: 'Fettschwanzschafe Usbekistan.JPG',
