@@ -227,6 +227,8 @@ describe('currencies named in text', () => {
 		expect(found('the Mexican peso today')).toEqual(['Mexican peso=MXN']);
 		// A book of 1809: a Spanish dollar struck at Mexico City, as Mexico had no money of its own yet.
 		expect(found('eighth-tenths of a Mexico dollar', [], 'X-MAM')).toEqual(['Mexico dollar=X-XSD']);
+		expect(found('une peseta et quelques floûs', [], 'X-MAM')).toContain('floûs=X-MAF');
+		expect(found('silver rupees circulated with copper fulus or falus', [], 'X-AFR')).toEqual([]);
 		expect(found('Since 1860, Parma has used the Italian lira', [], 'X-ITA')).toEqual([
 			'Italian lira=ITL'
 		]);

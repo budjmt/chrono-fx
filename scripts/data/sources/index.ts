@@ -3359,6 +3359,36 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/10291470bsb'
 		}
 	},
+	'nasiri-istiqsa': {
+		id: 'nasiri-istiqsa',
+		name: 'Al-Nasiri, Kitab al-Istiqsa (translated 1907): the dollar at Marrakesh and Fez, 1877',
+		url: 'https://archive.org/details/32882019289126-archivesmarocai',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Al-Nāṣirī, A.',
+			date: '1907',
+			title: 'Kitāb al-Istiqṣā, trans. E. Fumey (Archives marocaines X)',
+			detail: 'pp. 317–318 and 382',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/32882019289126-archivesmarocai'
+		}
+	},
+	'foucauld-1888': {
+		id: 'foucauld-1888',
+		name: 'Foucauld, Reconnaissance au Maroc (1888): the five-franc piece in copper by town, 1883–84',
+		url: 'https://archive.org/details/reconnaissanceaufouc',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Foucauld, C. de',
+			date: '1888',
+			title: 'Reconnaissance au Maroc, 1883–1884',
+			detail: 'pp. 22–23',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/reconnaissanceaufouc'
+		}
+	},
 	'frus-1879-morocco': {
 		id: 'frus-1879-morocco',
 		name: 'US consul at Tangier (1879): copper ounces to the five-franc piece',
@@ -9665,7 +9695,7 @@ export const SOURCES: Record<string, Source> = {
 			author: 'Sidbon Beyda, B.',
 			date: '1921',
 			title: 'La question monétaire au Maroc',
-			detail: 'doctoral thesis, pp. 38, 57–58 and 79',
+			detail: 'doctoral thesis, pp. 11, 14–15, 38, 57–58 and 79',
 			publisher: 'Paris',
 			url: 'https://archive.org/details/IA41552825_0042'
 		}

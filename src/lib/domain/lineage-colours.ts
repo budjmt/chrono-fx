@@ -43,6 +43,7 @@ const FIRST: Record<CurrencyId, CurrencyColour> = {
 	'X-DOR': { hue: 132, shade: -0.1 }, // Dominican peso (1844–1861)
 	'X-ECQ': { hue: 210, shade: 0.07 }, // Quijos bone-bead string (carato)
 	'X-HNR': { hue: 330, shade: -0.1, chroma: 0.55 }, // Honduran real
+	'X-MAF': { hue: 48, shade: -0.1 }, // Moroccan falus
 	'X-MAI': { hue: 144, shade: -0.1 }, // Massachusetts Indian corn (bushel)
 	'X-MBV': { hue: 60, shade: 0.07, chroma: 0.55 }, // Made Beaver
 	'X-MDT': { hue: 132, shade: 0.07 }, // Maryland tobacco (pound)

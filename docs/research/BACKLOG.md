@@ -215,6 +215,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-174](#r-174) | Exchange rates for the years that lack one                                       | P2  | done       | Claude Code |                                              |
 | [R-175](#r-175) | Blank places on the map, also those a note explains                              | P3  | open       | Claude Code |                                              |
 | [R-176](#r-176) | Where digital assets were legal, restricted or banned, by year                   | P3  | claimed    | Claude Code |                                              |
+| [R-177](#r-177) | Morocco's copper falus as a currency of its own                                  | P3  | done       | Claude Code |                                              |
 
 Next free ID: **R-177**.
 
@@ -8134,3 +8135,11 @@ and whether "banned" should be split where holding isn't forbidden (China, Boliv
 - **First part:** the Library of Congress's surveys of 2018 and 2021, and ten countries.
 - **Gate:** research only. Spec §2 and D8 limit digital assets to prices, so showing it needs the user's decision after the handoff.
 - **Acceptance:** S1–S5; every ban and every “legal” rests on the law's own text, or says that it doesn't; the years not known are listed; and a recommendation: map, list or neither.
+
+### R-177 · Morocco's copper falus as a currency of its own
+
+P3 · Suited to: Claude Code · Origin: user question of 2026-12-31 · No brief
+
+**Done 2026-12-31** (the commit named R-177): `X-MAF`, 1664–1902, with rates for about 1700, 1767, about 1800, 1821, 1837–45, 1852, 1873–84 and 1893–1902
+([research notes](m0-data-sources.md)). Still open: when the count changed from 24 falus to the mouzouna to 6, which would fill 1853–72; and Michaux-Bellaire's
+article in _Archives marocaines_ XI (1907), which Beyda follows and which was not found online.

@@ -4803,6 +4803,18 @@ export const CONTEXT: Record<
 		context:
 			'A German merchants’ handbook: how many ounces of ten to the mithqal the Spanish dollar passed for in Morocco, fixed at 20 in 1852. The earlier rates are given as “30 years ago” and “15 years ago”, so 1822 and 1837 are counted back.'
 	},
+	'nasiri-istiqsa': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A Moroccan historian and official of the time on the summer of 1877, when copper coin ran short at Marrakesh: what the dollar cost there and at Fez.'
+	},
+	'foucauld-1888': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What the five-franc piece was worth in copper in each town and district the traveller crossed in 1883–84. Fez, Meknes and Tangier had the same rate as another French writer gives for 1882.'
+	},
 	'frus-1879-morocco': {
 		group: 'fx',
 		tier: 'B',

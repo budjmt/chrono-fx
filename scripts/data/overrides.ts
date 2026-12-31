@@ -885,6 +885,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-JPS': ['JP'], // R-143
 	// R-140
 	'X-MAM': ['MA'],
+	'X-MAF': ['MA'],
 	'X-LRL': ['LR'],
 	'X-ZAT': ['ZA'],
 	'X-AOZ': ['AO', 'CD', 'CG'], // the Kingdom of Kongo
@@ -1133,6 +1134,7 @@ export const PLACES: Record<string, string[]> = {
 	'X-AUC': ['New South Wales', 'Sydney', 'Port Jackson'],
 	'X-XCA': ['Central America', 'Centro de América', 'New Guatemala'], // R-136
 	'X-CRM': ['Cartago'],
+	'X-MAF': ['Fez', 'Marrakesh'],
 	'X-MXQ': ['Aztec Empire'],
 	'X-MXH': ['Oaxaca', 'Guerrero'],
 	'X-BOC': ['Potosí'],
@@ -6666,6 +6668,11 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		trim: false,
 		alt: 'Tobacco and its casks on a wharf, with enslaved people at work, from the title of a map of Virginia and Maryland printed in 1775'
 	},
+	'X-MAF': {
+		file: 'Coin MA 2 Falus 1857 Obverse.jpg',
+		shape: 'coin',
+		alt: 'Copper 2 falus of Morocco, 1857, the side with Solomon’s seal'
+	},
 	'X-MAM': {
 		file: 'Moroccan silver mithqal, Rabat, AH 1191, front (photographed as ANS 1917.216.2713)',
 		shape: 'coin',
@@ -9433,6 +9440,23 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: '50 cents of Mongolia, 1921, printed in Soviet Russia but never issued'
 		}
 	],
+	'X-MAF': [
+		{
+			file: 'Coin MA 2 Falus 1857 Reverse.jpg',
+			shape: 'coin',
+			alt: 'Copper 2 falus of Morocco, 1857, the side with the mint, Fez, and the date'
+		},
+		{
+			file: 'Fulusmünze Av.JPG',
+			shape: 'coin',
+			alt: 'Copper falus of Morocco, 1871'
+		},
+		{
+			file: 'Moroccan 4 Falus Coin (AH 1290).jpg',
+			shape: 'coin',
+			alt: 'Copper 4 falus of Morocco, Fes, AH 1290 (1873–74), both sides'
+		}
+	],
 	'X-MAM': [
 		{
 			file: 'Moroccan silver mithqal, Marrakesh, AH 1190, front (ANS 1917.215.2632)',
@@ -9445,16 +9469,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			crop: { x: 0.06, y: 0.13, width: 0.385, height: 0.73 },
 			trim: false,
 			alt: 'Coin of Sidi Mohammed ben Abdallah, Essaouira, AH 1189 (1775–76)'
-		},
-		{
-			file: 'Fulusmünze Av.JPG',
-			shape: 'coin',
-			alt: 'Copper falus of Morocco, 1871'
-		},
-		{
-			file: 'Moroccan 4 Falus Coin (AH 1290).jpg',
-			shape: 'coin',
-			alt: 'Copper 4 falus of Morocco, Fes, AH 1290 (1873–74), both sides'
 		}
 	],
 	// R-129
@@ -15892,6 +15906,7 @@ const OWN_COUNTRY = [
 	'X-USN',
 	'X-PTL',
 	'X-MAM',
+	'X-MAF',
 	'X-LRL',
 	'X-NLL',
 	'X-DER'

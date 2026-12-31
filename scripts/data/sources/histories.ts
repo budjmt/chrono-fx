@@ -30,6 +30,7 @@ import {
 	CHAQUIRA_TRIBUTE,
 	SAGUIER
 } from './american-goods.js';
+import { ERCKMANN, FALUS_MATHEWS, NASIRI } from './missing-currencies.js';
 import { CHUMASH_TRADE, DENTALIUM_MONEY, DENTALIUM_STRINGS } from './american-goods-more.js';
 import { HANSEN_WANG, TAN_HORSES } from './rice-silk.js';
 import { GOODS_HISTORIES } from './goods-histories.js';
@@ -11748,10 +11749,54 @@ export const HISTORIES: History[] = [
 				])
 			),
 			en(
-				wiki(
-					'Falus',
-					'From 1862, the falus was allowed to float, while the exchange rate for the silver dirham was fixed: this resulted in currency speculation and depreciation, with effectively two parallel currencies.'
+				read(
+					'The Statesman’s Year-Book, 1913, p. 1182',
+					'https://en.wikisource.org/wiki/Page:Statesman%27s_Year-Book_1913.djvu/1182',
+					['The Ounce or Okia = 4 Blankeels', 'The Mitkal = 10 Ounces']
 				)
+			),
+			fr(
+				NASIRI('382', [
+					'Je bénéficie, me dit-il, d’une pension impériale mensuelle de 30 oqiyas. Vers 1260, le change de la peseta étant à 3 oqiyas, je recevais chaque mois 10 pesetas. Après 1260, la monnaie ayant commencé à monter, je ne touchai plus que 9 pesetas et quelques floûs. Deux ou trois ans après, ce furent 8 pesetas et des floûs, ensuite 7 pesetas, et ainsi de suite, de telle sorte qu’aujourd’hui, dans les années postérieures à 1290, je ne reçois plus qu’une peseta et quelques floûs.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-MAF',
+		excerpts: [
+			fr(
+				read(
+					'Sidbon Beyda, B. (1921). La question monétaire au Maroc. Paris (thesis), pp. 11–12 (read on the page image)',
+					'https://archive.org/details/IA41552825_0042',
+					[
+						'L’unité monétaire de bronze est le fels (pluriel : flous) ; il y en a 6 par mouzouna, mais il y en a eu d’abord 48, puis 24 à la mouzouna.',
+						'toutes les monnaies d’or (bendakis, demi-bendakis, double-bendakis), les monnaies d’argent (mitqâls, ouquias, mouzounas) finissent par n’être plus que des monnaies fictives, de simples appellations qui se prêtent à de nombreuses combinaisons et seuls les flous subsistent.'
+					]
+				)
+			),
+			fr(
+				read(
+					'The French minister of war to the governor-general at Algiers, 18 April 1838, in Serraj, K. (2025). “Comment Oran a cessé d’utiliser le dirham marocain en 1838”. Le360, 19 January 2025',
+					'https://fr.le360.ma/societe/comment-oran-a-cesse-dutiliser-le-dirham-marocain-en-1838-tel-que-documente-par-les-archives_H72LOO3HCRETHCABUMY25QJ63Q/',
+					[
+						'les embarras occasionnés par l’émission sur la place d’Oran d’une très grande quantité de la petite monnaie de cuivre du Maroc appelée “Felous”',
+						'vendre aux enchères les felous qui se trouvent dans les caisses du receveur des Douanes, du Caissier Municipal et du Receveur de l’octroi à Oran.'
+					]
+				)
+			),
+			fr(
+				NASIRI('317–318', [
+					'Durant cette période, les floûs de cuivre devinrent très rares à Morrâkch : on faillit en manquer. Le douro européen était devenu très cher à Morrâkch, tandis qu’il était à bas prix à Fès : le change était, à Morrâkch, à 63 oqiyas, tandis qu’à Fès il était à 53 oqiyas. Les négociants de Fès faisaient donc venir de Morrâkch des floûs de cuivre et les changeaient en douros à Fès : ils gagnaient ainsi un mitsqâl environ par douro.',
+					'Les gens faisaient le tour de tous les marchés avec une peseta ou un douro sans trouver quelqu’un pour les changer ; ils ne pouvaient rien acheter pour leur nourriture, si le prix était inférieur à une peseta.'
+				])
+			),
+			en(FALUS_MATHEWS),
+			fr(
+				ERCKMANN('159–161', [
+					'Les pièces de cuivre sont très grossièrement fondues. Elles portent d’un côté l’anneau de Salomon et de l’autre l’indication de la ville où elle a été fondue et la date.',
+					'Dans tout l’empire, et surtout dans le Sous, qui renferme des mines de cuivre, on fabrique constamment des flouss faux, d’où il résulte qu’en beaucoup d’endroits on accepte indifféremment la bonne et la mauvaise monnaie ; suivant que cette monnaie est plus ou moins abondante, le maghzen spécule dessus en augmentant ou diminuant son rapport avec le réal ; en sorte que sa valeur change d’un lieu à un autre.'
+				])
 			)
 		]
 	},

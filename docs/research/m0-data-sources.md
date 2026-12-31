@@ -5827,3 +5827,18 @@ The user's rule for quotations and Wikipedia extracts alike; it is in the [sourc
 
 **A currency's only picture is from its own region** (the user, the same day). Of the 155 with one picture, twelve were from elsewhere or from a place not known, and were replaced
 ([list](../../scripts/pictures/README.md#pictures-from-the-wrong-region-replaced-2026-12-31)). Two of the new ones are still not the money itself: Bornu's strips and Wadai's, shown by a shirt and by a sultan's home from those places.
+
+### 2026-12-31: Morocco's copper falus (R-177)
+
+`X-MAF`. The app had two mentions of the falus and no explanation; its account of the floating rate rested on one sentence of Wikipedia.
+
+- **The word:** the plural of _fals_, the general Arabic name for a copper coin (Pamuk, p. 38). Only Morocco's is this currency, so the Afghan, Bukharan, Tunisian and Mamluk
+  pages don't link to it. The Afghan page has a note.
+- **Two counts:** Kelly (1821) and Noback (1858) have 24 falus to the blanquil or mouzouna, Noback as six _quartes_ of four. The American consul in 1879 has six, so the quarte
+  had taken the name. Foucauld's coin of a sixth of a mouzouna agrees. Erckmann (1885) still counts the old way: his piece of 16 is the coin catalogued as 4 falus. Each rate
+  counts the falus of its time.
+- **Rates:** ounces or mithqals of copper to the dollar, times that count. 1879 is the best: a consul's report in copper ounces. 1877 is al-Nasiri's, 63 ounces at Marrakesh and
+  53 at Fez, dated by the lunar eclipse of 23 August 1877. Beyda's 1873 and 1893 were read on the page image; the scan's text garbles them.
+- **Empty:** 1853–72, as no source says when the count changed. Wikipedia dates the floating rate to 1862, after Pennell, whose book was not seen.
+- **Moved:** the two pictures of copper falus on the mithqal's page are now on the falus's own.
+- **Not found:** Michaux-Bellaire, _Archives marocaines_ XI. The Internet Archive's set of the journal lacks a labelled copy.

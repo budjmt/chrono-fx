@@ -1089,6 +1089,26 @@ describe('golden: historical exchange rates', () => {
 		expect(r).toMatchObject({ tier: 'C' });
 	});
 
+	it('Morocco’s copper falus, each rate in the falus of its time (R-177)', () => {
+		const at = (hub: string, y: number) => run(1, hub, y, 'X-MAF', y, 'cti');
+		const table: [string, number, number, string][] = [
+			['X-XSD', 1800, 960, 'D'],
+			['X-XSD', 1821, 1296, 'C'], // 54 blanquils of 24
+			['X-FRR', 1873, 168, 'C'], // 35 ounces of 24 to five francs
+			['X-FRR', 1877, 277.4, 'C'], // 53 ounces at Fez, 63 at Marrakesh
+			['X-FRR', 1879, 252, 'B'],
+			['X-FRR', 1883, 480, 'C'],
+			['X-MAR', 1893, 3360, 'C'],
+			['X-MAR', 1902, 3360, 'C']
+		];
+		for (const [hub, y, units, tier] of table) {
+			near(amount(at(hub, y)), units, 2e-3);
+			expect(at(hub, y), String(y)).toMatchObject({ tier });
+		}
+		// Between the old count and the new, nothing is joined.
+		expect(at('X-FRR', 1865)).not.toMatchObject({ ok: true });
+	});
+
 	it('Costa Rica’s cacao peso, from contracts priced in cacao and in silver (R-136)', () => {
 		const at = (y: number) => run(1, 'X-XSD', y, 'X-CRM', y, 'cti');
 		const table: [number, number, string][] = [

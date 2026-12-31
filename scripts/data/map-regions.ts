@@ -1240,6 +1240,7 @@ export const ALSO: Record<
 	],
 	// Beside silver, by today's borders
 	'X-CRM': [['t:CR', 1699, 1817, true]],
+	'X-MAF': [['t:MA', 1664, 1902, true]],
 	// R-136: goods that were money, beside silver or before it. Those of a part of a country are in REGIONS.
 	'X-PYH': [['t:PY', 1618, 1799, true]],
 	'X-BBS': [['t:BB', 1640, 1715, true]],

@@ -42,6 +42,18 @@ export const MISSING_CURRENCIES: Currency[] = [
 		kind: 'national'
 	},
 	{
+		id: 'X-MAF',
+		name: 'Moroccan falus',
+		aliases: ['falus', 'flous', 'floos', 'fulus', 'felous', 'fels', 'fluce', 'Morocco', 'Fez'],
+		minorUnits: 0,
+		issuers: [],
+		region: 'africa',
+		// Moulay ar-Rashid's copper fels (Bank Al-Maghrib Museum: 1664) to the bronze struck in 1903 to replace it (Beyda).
+		validFrom: 1664,
+		validTo: 1902,
+		kind: 'national'
+	},
+	{
 		id: 'X-LRL',
 		name: 'Liberian dollar (1847–1907)',
 		aliases: ['Liberian paper currency', 'Liberia', 'Monrovia'],
@@ -588,6 +600,199 @@ const MITHQAL: Point[] = [
 				'In January last the Spanish dollar circulated for 51 copper ounces of 4 blankils, and the 5-franc piece for 50.',
 				'During last month the accumulation of floos increased the exchange of the silver dollar to 60 ounces, and brought the Spanish and French dollar to an equal value. The exchange of these coins now are 55 ounces.'
 			])
+		]
+	}
+];
+
+// ── The Moroccan falus ────────────────────────────────────────────────────────
+// Counted 24 to the blanquil (mouzouna) to the 1850s, as six quartes of four. By 1879 the quarte itself was
+// called a falus, six to the blanquil: four of the old. Each rate counts the falus of its own time.
+const BEYDA_CHANGE = (page: number, quote: string | string[]) =>
+	read(
+		`Sidbon Beyda, B. (1921). La question monétaire au Maroc. Paris (thesis), p. ${page} (read on the page image)`,
+		'https://archive.org/details/IA41552825_0042',
+		quote
+	);
+const FLOOS_COUNT = '24 to the copper ounce or 6 to a blankil, 4 blankils making a copper ounce';
+export const NASIRI = (page: string, quote: string | string[]) =>
+	read(
+		`Al-Nāṣirī, A. Kitāb al-Istiqṣā, trans. E. Fumey (1907), Archives marocaines X, p. ${page}`,
+		ia('32882019289126-archivesmarocai'),
+		quote
+	);
+export const FALUS_MATHEWS = MATHEWS([
+	'The coins of the Emperor are the gold bontkee, equal in value to the 10-franc gold piece',
+	`the copper floos, ${FLOOS_COUNT}. The value of the French and Spanish silver is not fixed, but subject to variations according to the amount of copper floos in market.`,
+	'During last month the accumulation of floos increased the exchange of the silver dollar to 60 ounces'
+]);
+export const ERCKMANN = (page: string, quote: string | string[]) =>
+	read(
+		`Erckmann, J. (1885). Le Maroc moderne. Paris, p. ${page}`,
+		ia('lemarocmoderne00erckuoft'),
+		quote
+	);
+export const FOUCAULD = (quote: string | string[]) =>
+	read(
+		'Foucauld, C. de (1888). Reconnaissance au Maroc, 1883–1884. Paris, p. 22',
+		ia('reconnaissanceaufouc'),
+		quote
+	);
+/** Falus to the Spanish dollar, as falus to the troy ounce of silver. */
+const falusSilver = (perDollar: number) => perOunce(DOLLAR / perDollar);
+const FALUS: Point[] = [
+	{
+		years: [1690, 1710],
+		value: falusSilver(7.5 * 4 * 24),
+		tier: 'D',
+		source: 'beyda-1921',
+		how: 'Late in the 17th century and early in the 18th, 7½ ounces to the Spanish dollar: at 4 mouzounas to the ounce and 24 falus to the mouzouna, 720 falus (derived). That the count was already 24 rests on a tradition of Moulay ar-Rashid’s reign.',
+		cites: [
+			BEYDA_CHANGE(14, 'il vaut 7 onces 1/2'),
+			book('beyda-1921', 11, 'puis 24 à la mouzouna')
+		]
+	},
+	{
+		years: [1767, 1767],
+		value: falusSilver(9 * 4 * 24),
+		tier: 'D',
+		source: 'beyda-1921',
+		how: 'In 1767, 9 ounces to the Spanish dollar: at 96 falus to the ounce, 864 falus (derived).',
+		cites: [
+			BEYDA_CHANGE(14, 'en 1767, sous le règne de Mohammed ben Abdallah, 9 onces'),
+			book('beyda-1921', 11, 'puis 24 à la mouzouna')
+		]
+	},
+	{
+		years: [1795, 1805],
+		value: falusSilver(10 * 4 * 24),
+		tier: 'D',
+		source: 'beyda-1921',
+		how: 'About 1800, under Moulay Sliman, 10 ounces to the Spanish dollar: at 96 falus to the ounce, 960 falus (derived).',
+		cites: [
+			BEYDA_CHANGE(14, 'au commencement du 19e siècle, sous Moulay Sliman, 10 onces'),
+			book('beyda-1921', 11, 'puis 24 à la mouzouna')
+		]
+	},
+	{
+		years: [1821, 1821],
+		value: falusSilver(54 * 24),
+		tier: 'C',
+		source: 'kelly-cambist-1821',
+		how: 'In 1821, 54 blanquils to the dollar and 24 falus (“fluce”) to the blanquil: 1,296 falus (derived).',
+		cites: [
+			book('kelly-cambist-1821', 260, 'the Blankeel into 24 Fluce'),
+			book('kelly-cambist-1821', 260, 'The Blankeel, 54 ditto ditto.')
+		]
+	},
+	{
+		years: [1837, 1845],
+		value: falusSilver(16 * 4 * 24),
+		tier: 'C',
+		source: 'noback-1858',
+		how: 'From about 1837 to 1845, 16 ounces to the Spanish dollar. The ounce was 4 blanquils until 1852, of 24 falus each: 1,536 falus (derived).',
+		cites: [
+			NOBACK([
+				'vor 15 Jahren 16',
+				'welche bisher 4 Musunen oder Blanquillos galt',
+				'à 6 Quartes, à 4 Flus'
+			]),
+			BEYDA_CHANGE(14, 'on le retrouve à 16 onces en 1845')
+		]
+	},
+	{
+		years: [1852, 1852],
+		value: falusSilver(20 * 4.5 * 24),
+		tier: 'B',
+		source: 'noback-1858',
+		how: 'The rate fixed at the start of 1852: 20 ounces to the Spanish dollar, the ounce raised to 4½ blanquils “to further the circulation of the quartes”, each blanquil 6 quartes of 4 falus: 2,160 falus (derived).',
+		cites: [
+			NOBACK([
+				'à 6 Quartes, à 4 Flus',
+				'auf den Werth von 20 Uckien',
+				'auf 4½ Blanquillos (siehe oben), erhöht worden, um den Umlauf der Quartes zu fördern'
+			])
+		]
+	},
+	{
+		years: [1873, 1873],
+		value: (35 * 24) / 5,
+		hub: 'X-FRR',
+		tier: 'C',
+		source: 'beyda-1921',
+		how: 'In 1873 (AH 1290), 35 ounces to the Spanish dollar: at the 24 falus to the ounce of 1879, 840 falus (derived). The dollar is taken as a five-franc piece, 2 per cent less in 1879.',
+		cites: [
+			BEYDA_CHANGE(
+				15,
+				'En 1290 de l’hégire, moins de 30 ans après, sous le règne de Sidi-Mohammed ben Abderrahman, le douro espagnol passe de 16 onces à 35'
+			),
+			MATHEWS(FLOOS_COUNT)
+		]
+	},
+	{
+		years: [1877, 1877],
+		value: round((Math.sqrt(53 * 63) * 24) / 5),
+		low: (53 * 24) / 5,
+		high: (63 * 24) / 5,
+		hub: 'X-FRR',
+		tier: 'C',
+		source: 'nasiri-istiqsa',
+		how: 'In August 1877, 63 ounces to the dollar at Marrakesh and 53 at Fez: 1,512 and 1,272 falus at 24 to the ounce, and 1,387 between them (geometric mean; derived). The chronicle dates it by an eclipse of the moon, that of 23 August 1877. The sultan then ordered 32½. The dollar is taken as a five-franc piece.',
+		cites: [
+			NASIRI(
+				'317',
+				'le change était, à Morrâkch, à 63 oqiyas, tandis qu’à Fès il était à 53 oqiyas.'
+			),
+			MATHEWS(FLOOS_COUNT)
+		]
+	},
+	{
+		years: [1879, 1879],
+		value: (52.5 * 24) / 5,
+		low: (50 * 24) / 5,
+		high: (60 * 24) / 5,
+		hub: 'X-FRR',
+		tier: 'B',
+		source: 'frus-1879-morocco',
+		how: 'The market in 1879: the five-franc piece passed for 50 copper ounces of 24 falus in January and 55 in July, 1,200 and 1,320 falus (derived), with 1,260 between them. In June it touched 60 ounces, or 1,440.',
+		cites: [
+			MATHEWS([
+				FLOOS_COUNT,
+				'In January last the Spanish dollar circulated for 51 copper ounces of 4 blankils, and the 5-franc piece for 50.',
+				'The exchange of these coins now are 55 ounces.'
+			])
+		]
+	},
+	{
+		years: [1882, 1884],
+		value: (100 * 24) / 5,
+		low: (80 * 24) / 5,
+		high: (120 * 24) / 5,
+		hub: 'X-FRR',
+		tier: 'C',
+		source: 'foucauld-1888',
+		how: 'Ten mithqals of copper to the five-franc piece in 1882, by Erckmann, and at Tangier, Fez and Meknes in 1883, by Foucauld: 100 ounces of 24 falus, 2,400 (derived). It ran from 8 to 12 elsewhere in the north and centre, and was 4 or less in the Sahara. Foucauld’s coin of a sixth of a mouzouna is the falus. Erckmann still counts in the old falus, 96 to the ounce.',
+		cites: [
+			ERCKMANN('160', 'En 1882, le réal valait 10 mettquall'),
+			FOUCAULD([
+				'il y en a de 2/3 de mouzouna, de 1/6 de mouzouna, etc.',
+				'Tanger, Tétouan, El Qçar, Fâs, Meknâs, 10 mitqals',
+				'la pièce de 5 francs ou real vaut de 8 à 12 mitqals dans le nord et dans le centre du Maroc'
+			])
+		]
+	},
+	{
+		years: [1893, 1902],
+		value: 140 * 24,
+		hub: 'X-MAR',
+		tier: 'C',
+		source: 'beyda-1921',
+		how: 'From 1893 (AH 1310), 14 mithqals to the dollar on average, a rate made official under Moulay Abdelaziz (1894–1908): 140 ounces of 24 falus, 3,360 to the rial (derived). At Rabat about 1905 the rial was still 560 mouzounas.',
+		cites: [
+			BEYDA_CHANGE(
+				15,
+				'en 1310 de l’hégire, il vaut 14 mitqâls en moyenne (140 onces), et ce taux devient officiel sous Moulay Abdelaziz'
+			),
+			MATHEWS(FLOOS_COUNT)
 		]
 	}
 ];
@@ -2253,6 +2458,8 @@ export const DANISH_MARK_BEFORE_1541 = points('X-DKM', DANISH);
 export const MISSING_SERIES: AncientSeries[] = [
 	// 15 years part the mithqal's figures of 1822, 1837 and 1852, a rise the source describes step by step.
 	{ id: 'X-MAM', hub: 'XAG', reach: 15, anchors: points('X-MAM', MITHQAL) },
+	// Four years part the falus's figures of 1873 and 1877, and nine those of 1884 and 1893.
+	{ id: 'X-MAF', hub: 'XAG', reach: 9, anchors: points('X-MAF', FALUS) },
 	{ id: 'X-LRL', hub: 'USD', reach: 0, anchors: points('X-LRL', LIBERIA) },
 	{ id: 'X-ZAT', hub: 'GBP', reach: 2, anchors: points('X-ZAT', TRANSVAAL) },
 	{ id: 'X-AOZ', hub: 'X-PTR', reach: 0, anchors: points('X-AOZ', NZIMBU) },

@@ -240,10 +240,13 @@ const ON_PAGE: Record<CurrencyId, Record<string, CurrencyId>> = {
 	'X-NIP': { 'peso moneda corriente': 'X-NIP' },
 	// In February 1859 the lira of the Italian standard was Sardinia's; Tuscany's came that spring.
 	'X-ITC': { 'italian lire': 'X-ITS' },
+	// Elsewhere the word is any copper coin of an Islamic country.
+	'X-MAR': { 'copper falus': 'X-MAF' },
+	MAD: { falus: 'X-MAF' },
+	'X-MAM': { 'mexico dollar': 'X-XSD', 'mexico dollars': 'X-XSD', flous: 'X-MAF' },
 	// "Since 1860": the kingdom's lira, not Tuscany's provisional one.
 	'X-ITA': { 'italian lira': 'ITL' },
 	// In a book of 1809, before Mexico was independent: a Spanish dollar struck at Mexico City.
-	'X-MAM': { 'mexico dollar': 'X-XSD', 'mexico dollars': 'X-XSD' },
 	// Medieval Hungary's own, not North Macedonia's.
 	'X-HUA': { denar: 'X-HUA', denars: 'X-HUA' },
 	// Ragusa's own dinar, a twelfth of the perpera.

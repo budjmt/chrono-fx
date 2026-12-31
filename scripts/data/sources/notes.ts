@@ -603,6 +603,42 @@ export const NOTES: Note[] = [
 			)
 		]
 	},
+	// R-174's rates of 1985–86 are the banking market's, against the page's "equal to the United States dollar".
+	{
+		id: 'GTQ',
+		text: 'The quetzal was equal to the dollar only at the official rate. By 1985 that rate covered part of trade and the public debt. All other dealings went through a banking market, where the dollar cost more: the rates of 1985 and 1986 are that market’s.',
+		cites: [
+			book(
+				'imf-areaer-1986',
+				255,
+				'All other transactions take place in the banking market at a fluctuating rate.'
+			)
+		]
+	},
+	{
+		id: 'X-MAF',
+		text: 'Falus, or flous, is the plural of fals, the Arabic name for a copper coin. Six went to the mouzouna, or blanquil, and 24 to the ounce, by the last count. Until the 1850s the word meant a piece a quarter the size, 24 to the mouzouna, so a falus of the 1870s is worth four older ones. Each rate here counts the falus of its own time. No source found says in which year the count changed, which is why 1853 to 1872 have no rate.',
+		cites: [
+			book('beyda-1921', 11, 'puis 24 à la mouzouna'),
+			read(
+				'Mathews, F. A. (1879), in Papers relating to the Foreign Relations of the United States, 1879, document 401, p. 843',
+				'https://history.state.gov/historicaldocuments/frus1879/d401',
+				'24 to the copper ounce or 6 to a blankil, 4 blankils making a copper ounce'
+			)
+		]
+	},
+	{
+		id: 'X-AFR',
+		text: 'Fulus, or falus, was the general name for copper coins in Islamic countries, not one currency. It is the plural of fals, a word that goes back to the Byzantine follis. Jordan’s fils has the same plural.',
+		cites: [
+			book(
+				'pamuk-2000',
+				38,
+				'Pul goes back to the Byzantine folis which was then adopted as fels or fulus in plural by the medieval Islamic societies.'
+			),
+			wiki('Jordanian dinar', '1000 fulus (singular is fils)')
+		]
+	},
 	{
 		id: 'X-CRM',
 		text: 'In six of the contracts behind these rates, of 1721 to 1784, the rate comes from the price put on an enslaved person. Two of them were buying their own freedom. The contracts are records of slavery in colonial Costa Rica. The historian José Corrales writes that cacao would not have been produced there on such a scale without enslaved labour.',
