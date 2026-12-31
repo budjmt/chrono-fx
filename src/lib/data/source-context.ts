@@ -4803,6 +4803,41 @@ export const CONTEXT: Record<
 		context:
 			'A German merchants’ handbook: how many ounces of ten to the mithqal the Spanish dollar passed for in Morocco, fixed at 20 in 1852. The earlier rates are given as “30 years ago” and “15 years ago”, so 1822 and 1837 are counted back.'
 	},
+	'windus-1725': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The coins of Morocco as a member of the British embassy of 1721 met them, valued in round pence.'
+	},
+	'chenier-1787': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A French diplomat’s table of Moroccan coins in livres, sols and deniers, from his years there to 1782.'
+	},
+	'lempriere-1793': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What Moroccan coins were worth in English money, by a British surgeon who travelled there in 1789–90.'
+	},
+	'godard-1860': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Gives both the sultan’s tariff and the price in trade about 1859, and explains why they parted.'
+	},
+	'rohlfs-1873': {
+		group: 'fx',
+		tier: 'C',
+		context: 'The coins in use at Fez, where the German traveller stayed in 1861–62.'
+	},
+	'leared-1876': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'An Irish doctor’s appendix on trade and money, for his journey of 1872. The US consul at Tangier gives the same rate in 1871.'
+	},
 	'nasiri-istiqsa': {
 		group: 'fx',
 		tier: 'C',

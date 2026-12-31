@@ -605,8 +605,9 @@ const MITHQAL: Point[] = [
 ];
 
 // ── The Moroccan falus ────────────────────────────────────────────────────────
-// Counted 24 to the blanquil (mouzouna) to the 1850s, as six quartes of four. By 1879 the quarte itself was
-// called a falus, six to the blanquil: four of the old. Each rate counts the falus of its own time.
+// Counted 24 to the blanquil (mouzouna) up to 1852, as six quartes of four. A book of 1854 calls the quarte
+// itself a falus, and so do Rohlfs (1861–62) and all after him but Erckmann: six to the blanquil, each worth four
+// of the old. The change is put at 1853. Each rate counts the falus of its own time.
 const BEYDA_CHANGE = (page: number, quote: string | string[]) =>
 	read(
 		`Sidbon Beyda, B. (1921). La question monétaire au Maroc. Paris (thesis), p. ${page} (read on the page image)`,
@@ -625,6 +626,32 @@ export const FALUS_MATHEWS = MATHEWS([
 	`the copper floos, ${FLOOS_COUNT}. The value of the French and Spanish silver is not fixed, but subject to variations according to the amount of copper floos in market.`,
 	'During last month the accumulation of floos increased the exchange of the silver dollar to 60 ounces'
 ]);
+export const WINDUS = (quote: string | string[]) =>
+	read(
+		'Windus, J. (1725). A journey to Mequinez. London, p. 65 (read on the page image)',
+		ia('b30505562'),
+		quote
+	);
+export const GODARD = (page: string, quote: string | string[]) =>
+	read(
+		`Godard, L. (1860). Description et histoire du Maroc, vol. 1. Paris, ${page} (read on the page image)`,
+		ia('descriptionethis00goda'),
+		quote
+	);
+const ROHLFS = read(
+	'Rohlfs, G. (1873). Mein erster Aufenthalt in Marokko. Bremen, pp. 255–256 (Fez, 1861–62)',
+	ia('bub_gb_7z5aAAAAcAAJ'),
+	[
+		'Sechs Flus bilden die imaginäre Münze, Mosona genannt',
+		'Vier Mosonat bilden sodann eine Okia, d. h. Unze',
+		'silberne 20 Centimes-Stücke schlagen, welche in Marokko im Werthe einer Unze cursiren.'
+	]
+);
+export const LEARED = read(
+	'Leared, A. (1876). Morocco and the Moors. London, p. 343 (read on the page image)',
+	ia('moroccoandmoors00leargoog'),
+	'Accounts are kept in mitcals (ducats). The mitcal is a fictitious value, which is made up of ten okeas (ounces); the ounce is divided into four mozounas; the mozouna into six flous. But commercial payments are generally made in five-franc pieces, computed at 32½ ounces each, as fixed by a decree of the Sultan. The change of the five-franc piece nevertheless ranges at times as high as 36 ounces.'
+);
 export const ERCKMANN = (page: string, quote: string | string[]) =>
 	read(
 		`Erckmann, J. (1885). Le Maroc moderne. Paris, p. ${page}`,
@@ -639,6 +666,8 @@ export const FOUCAULD = (quote: string | string[]) =>
 	);
 /** Falus to the Spanish dollar, as falus to the troy ounce of silver. */
 const falusSilver = (perDollar: number) => perOunce(DOLLAR / perDollar);
+/** Falus to the pound sterling, by the silver in twenty shillings: 62 to the troy pound, 92.5% fine. */
+const falusSterling = (perPound: number) => perOunce((373.2417 * 0.925 * 20) / 62 / perPound);
 const FALUS: Point[] = [
 	{
 		years: [1690, 1710],
@@ -660,6 +689,55 @@ const FALUS: Point[] = [
 		cites: [
 			BEYDA_CHANGE(14, 'en 1767, sous le règne de Mohammed ben Abdallah, 9 onces'),
 			book('beyda-1921', 11, 'puis 24 à la mouzouna')
+		]
+	},
+	{
+		years: [1721, 1721],
+		value: falusSterling(240 * 12),
+		tier: 'D',
+		source: 'windus-1725',
+		how: 'In 1721, 24 falus (“fluces”) to the blanquil, which was worth about two pence: 12 to the penny, or 2,880 to the pound sterling (derived). Windus gives a falus as a third of a farthing, which agrees.',
+		cites: [
+			WINDUS([
+				'worth about two Pence',
+				'twenty four of which go to a Blankill, so that their lowest piece of Money is equal to the third part of a Farthing'
+			])
+		]
+	},
+	{
+		years: [1775, 1782],
+		value: falusSilver((107 * 12 * 24) / 40),
+		tier: 'D',
+		source: 'chenier-1787',
+		how: 'In Chénier’s years as France’s chargé d’affaires, to 1782, 24 falus to the blanquil of 3 sols 4 deniers, and the Spanish dollar worth about 107 sols: 32 blanquils, or 770 falus (derived).',
+		cites: [
+			read(
+				'Chénier, L. de (1787). Recherches historiques sur les Maures, vol. III. Paris, p. 535',
+				ia('rechercheshistor03ch'),
+				[
+					'la blanquille vaut 24 flus, le flus est la seule monnoie de cuivre qui ait cours',
+					'La blanquille vaut 3 sols 4 deniers de France'
+				]
+			),
+			read(
+				'Chénier, L. de (1787). Recherches historiques sur les Maures, vol. III. Paris, p. 252',
+				ia('rechercheshistor03ch'),
+				'la piastre d’Espagne, qui, dans la proportion du titre de Paris, vaut environ cinq livres sept sous'
+			)
+		]
+	},
+	{
+		years: [1789, 1790],
+		value: falusSterling((240 / 1.25) * 24),
+		tier: 'C',
+		source: 'lempriere-1793',
+		how: 'In 1789–90, 24 falus (“fluces”) to the blanquil, worth five farthings: 4,608 to the pound sterling (derived).',
+		cites: [
+			read(
+				'Lempriere, W. (1793). A tour from Gibraltar to Tangier, Sallee, Mogodore, Santa Cruz, Tarudant. 2nd edn, London, p. 199 (read on the page image)',
+				ia('b28762071'),
+				'blanquils, of five farthings, both silver coins; fluces, which are of copper, twenty-four being equal to a blanquil'
+			)
 		]
 	},
 	{
@@ -714,6 +792,69 @@ const FALUS: Point[] = [
 		]
 	},
 	{
+		years: [1853, 1854],
+		value: (19 * 4.5 * 6) / 5,
+		hub: 'X-FRR',
+		tier: 'D',
+		source: 'nasiri-istiqsa',
+		how: 'The sultan’s rate of 1852, 19 ounces to the five-franc piece and 4½ blanquils to the ounce: at 6 falus to the blanquil, 513 (derived). It was still his tariff about 1859, when trade gave 24½ or more. From here the falus is the larger piece, once called a quarte. A book of 1854 gives it as four maravedis, a quarte’s value; the old falus was about one. The year of the change isn’t known exactly.',
+		cites: [
+			NASIRI('188–189', [
+				'celle du douro « sans canon » à 19 oqiyas',
+				'roubâ’i à 4 moûzoûnas et demie'
+			]),
+			GODARD('p. 167', 'Il la reçoit, selon son tarif, pour 19 onces seulement'),
+			read(
+				'Durrieu, X. (1854). The present state of Morocco. London, p. 64',
+				ia('presentstateofmo00durruoft'),
+				'The copper flous, four maravedis, or two-thirds of a half-penny.'
+			)
+		]
+	},
+	{
+		years: [1859, 1860],
+		value: (24.75 * 24) / 5,
+		low: (24.5 * 24) / 5,
+		high: (25 * 24) / 5,
+		hub: 'X-FRR',
+		tier: 'C',
+		source: 'godard-1860',
+		how: 'About 1859, 24½ to 25 ounces to the five-franc piece in trade, against 19 by the sultan’s tariff: at 4 mouzounas of 6 falus to the ounce, 594 falus (derived). Godard says one was worth less than a centime, which agrees.',
+		cites: [
+			GODARD('p. 167', [
+				'Il la reçoit, selon son tarif, pour 19 onces seulement, tandis qu’elle en représente 24 1/2 ou 25 dans le commerce.',
+				'cette monnaie, dont l’unité ne vaut pas un centime'
+			]),
+			ROHLFS
+		]
+	},
+	{
+		years: [1861, 1862],
+		value: 24 / 0.2,
+		hub: 'X-FRR',
+		tier: 'C',
+		source: 'rohlfs-1873',
+		how: 'At Fez in 1861–62, the French piece of 20 centimes passed for one ounce, of 4 mouzounas of 6 falus: 120 falus to the franc, or 600 to the five-franc piece (derived).',
+		cites: [ROHLFS]
+	},
+	{
+		years: [1870, 1872],
+		value: (32.5 * 24) / 5,
+		high: (36 * 24) / 5,
+		hub: 'X-FRR',
+		tier: 'B',
+		source: 'leared-1876',
+		how: 'Before 1873, 32½ ounces of 24 falus to the five-franc piece, by the sultan’s decree and in trade: 780 falus (derived). It ranged “at times as high as 36 ounces”, or 864. The US consul gives the same 32½ in April 1871.',
+		cites: [
+			LEARED,
+			read(
+				'Mathews, F. A., report of 21 April 1871, in Commercial relations of the United States with foreign countries (Washington, 1871), supplement, p. 466 (read on the page image)',
+				ia('commercialrelat04unkngoog'),
+				'The five-franc piece is equivalent to 32½ ounces.'
+			)
+		]
+	},
+	{
 		years: [1873, 1873],
 		value: (35 * 24) / 5,
 		hub: 'X-FRR',
@@ -763,16 +904,27 @@ const FALUS: Point[] = [
 		]
 	},
 	{
-		years: [1882, 1884],
+		years: [1882, 1882],
 		value: (100 * 24) / 5,
-		low: (80 * 24) / 5,
-		high: (120 * 24) / 5,
 		hub: 'X-FRR',
 		tier: 'C',
 		source: 'foucauld-1888',
-		how: 'Ten mithqals of copper to the five-franc piece in 1882, by Erckmann, and at Tangier, Fez and Meknes in 1883, by Foucauld: 100 ounces of 24 falus, 2,400 (derived). It ran from 8 to 12 elsewhere in the north and centre, and was 4 or less in the Sahara. Foucauld’s coin of a sixth of a mouzouna is the falus. Erckmann still counts in the old falus, 96 to the ounce.',
+		how: 'In 1882, ten mithqals of copper to the rial or five-franc piece, by Erckmann: 100 ounces of 24 falus, 2,400 (derived). Foucauld has the same at Tangier, Fez and Meknes in 1883. Erckmann still counts in the old falus, 96 to the ounce.',
 		cites: [
 			ERCKMANN('160', 'En 1882, le réal valait 10 mettquall'),
+			FOUCAULD('Tanger, Tétouan, El Qçar, Fâs, Meknâs, 10 mitqals')
+		]
+	},
+	{
+		years: [1883, 1884],
+		value: 100 * 24,
+		low: 80 * 24,
+		high: 120 * 24,
+		hub: 'X-MAR',
+		tier: 'C',
+		source: 'foucauld-1888',
+		how: 'Ten mithqals of copper to the rial or five-franc piece at Tangier, Fez and Meknes in 1883: 100 ounces of 24 falus, 2,400 (derived). It ran from 8 to 12 elsewhere in the north and centre, and was 4 or less in the Sahara. Foucauld’s coin of a sixth of a mouzouna is the falus.',
+		cites: [
 			FOUCAULD([
 				'il y en a de 2/3 de mouzouna, de 1/6 de mouzouna, etc.',
 				'Tanger, Tétouan, El Qçar, Fâs, Meknâs, 10 mitqals',
@@ -2458,7 +2610,7 @@ export const DANISH_MARK_BEFORE_1541 = points('X-DKM', DANISH);
 export const MISSING_SERIES: AncientSeries[] = [
 	// 15 years part the mithqal's figures of 1822, 1837 and 1852, a rise the source describes step by step.
 	{ id: 'X-MAM', hub: 'XAG', reach: 15, anchors: points('X-MAM', MITHQAL) },
-	// Four years part the falus's figures of 1873 and 1877, and nine those of 1884 and 1893.
+	// Eight years part the falus's figures of 1862 and 1870, and nine those of 1884 and 1893.
 	{ id: 'X-MAF', hub: 'XAG', reach: 9, anchors: points('X-MAF', FALUS) },
 	{ id: 'X-LRL', hub: 'USD', reach: 0, anchors: points('X-LRL', LIBERIA) },
 	{ id: 'X-ZAT', hub: 'GBP', reach: 2, anchors: points('X-ZAT', TRANSVAAL) },

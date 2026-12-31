@@ -3359,6 +3359,96 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/10291470bsb'
 		}
 	},
+	'windus-1725': {
+		id: 'windus-1725',
+		name: 'Windus, A Journey to Mequinez (1725): Moroccan copper in pence, 1721',
+		url: 'https://archive.org/details/b30505562',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Windus, J.',
+			date: '1725',
+			title: 'A journey to Mequinez',
+			detail: 'p. 65',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/b30505562'
+		}
+	},
+	'chenier-1787': {
+		id: 'chenier-1787',
+		name: 'Chénier, Recherches historiques sur les Maures (1787): Moroccan copper in French money',
+		url: 'https://archive.org/details/rechercheshistor03ch',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Chénier, L. de',
+			date: '1787',
+			title: 'Recherches historiques sur les Maures, vol. III',
+			detail: 'p. 535',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/rechercheshistor03ch'
+		}
+	},
+	'lempriere-1793': {
+		id: 'lempriere-1793',
+		name: 'Lempriere, A Tour from Gibraltar to Tangier (1793): Moroccan copper in farthings, 1789–90',
+		url: 'https://archive.org/details/b28762071',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Lempriere, W.',
+			date: '1793',
+			title: 'A tour from Gibraltar to Tangier, Sallee, Mogodore, Santa Cruz, Tarudant (2nd edn)',
+			detail: 'p. 199',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/b28762071'
+		}
+	},
+	'godard-1860': {
+		id: 'godard-1860',
+		name: 'Godard, Description et histoire du Maroc (1860): the five-franc piece by tariff and in trade',
+		url: 'https://archive.org/details/descriptionethis00goda',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Godard, L.',
+			date: '1860',
+			title: 'Description et histoire du Maroc, vol. 1',
+			detail: 'pp. 166–168',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/descriptionethis00goda'
+		}
+	},
+	'rohlfs-1873': {
+		id: 'rohlfs-1873',
+		name: 'Rohlfs, Mein erster Aufenthalt in Marokko (1873): money at Fez, 1861–62',
+		url: 'https://archive.org/details/bub_gb_7z5aAAAAcAAJ',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Rohlfs, G.',
+			date: '1873',
+			title: 'Mein erster Aufenthalt in Marokko',
+			detail: 'pp. 255–256',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/bub_gb_7z5aAAAAcAAJ'
+		}
+	},
+	'leared-1876': {
+		id: 'leared-1876',
+		name: 'Leared, Morocco and the Moors (1876): the five-franc piece in ounces, 1872',
+		url: 'https://archive.org/details/moroccoandmoors00leargoog',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Leared, A.',
+			date: '1876',
+			title: 'Morocco and the Moors',
+			detail: 'pp. 343–344',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/moroccoandmoors00leargoog'
+		}
+	},
 	'nasiri-istiqsa': {
 		id: 'nasiri-istiqsa',
 		name: 'Al-Nasiri, Kitab al-Istiqsa (translated 1907): the dollar at Marrakesh and Fez, 1877',
@@ -3369,7 +3459,7 @@ export const SOURCES: Record<string, Source> = {
 			author: 'Al-Nāṣirī, A.',
 			date: '1907',
 			title: 'Kitāb al-Istiqṣā, trans. E. Fumey (Archives marocaines X)',
-			detail: 'pp. 317–318 and 382',
+			detail: 'pp. 188–189, 317–318 and 382',
 			container: 'Internet Archive',
 			url: 'https://archive.org/details/32882019289126-archivesmarocai'
 		}

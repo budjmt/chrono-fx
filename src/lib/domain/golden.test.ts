@@ -1092,12 +1092,17 @@ describe('golden: historical exchange rates', () => {
 	it('Morocco’s copper falus, each rate in the falus of its time (R-177)', () => {
 		const at = (hub: string, y: number) => run(1, hub, y, 'X-MAF', y, 'cti');
 		const table: [string, number, number, string][] = [
+			['X-XSD', 1780, 770.4, 'D'], // 24 to a blanquil of 3 sols 4 deniers, the dollar at 107 sols
 			['X-XSD', 1800, 960, 'D'],
 			['X-XSD', 1821, 1296, 'C'], // 54 blanquils of 24
+			['X-FRR', 1860, 118.8, 'C'], // 24½ to 25 ounces of 24 in trade
+			['X-FRR', 1862, 120, 'C'], // 20 centimes to the ounce, at Fez
+			['X-FRR', 1871, 156, 'B'], // 32½ ounces, by decree
 			['X-FRR', 1873, 168, 'C'], // 35 ounces of 24 to five francs
 			['X-FRR', 1877, 277.4, 'C'], // 53 ounces at Fez, 63 at Marrakesh
 			['X-FRR', 1879, 252, 'B'],
-			['X-FRR', 1883, 480, 'C'],
+			['X-FRR', 1882, 480, 'C'],
+			['X-MAR', 1883, 2400, 'C'],
 			['X-MAR', 1893, 3360, 'C'],
 			['X-MAR', 1902, 3360, 'C']
 		];
@@ -1105,8 +1110,17 @@ describe('golden: historical exchange rates', () => {
 			near(amount(at(hub, y)), units, 2e-3);
 			expect(at(hub, y), String(y)).toMatchObject({ tier });
 		}
-		// Between the old count and the new, nothing is joined.
-		expect(at('X-FRR', 1865)).not.toMatchObject({ ok: true });
+		// By weight of silver, 12 to the penny in 1721 and 19.2 in 1789–90.
+		near(amount(at('XAG', 1721)), (2880 * 31.1034768) / 111.37, 2e-3);
+		near(amount(at('XAG', 1790)), (4608 * 31.1034768) / 111.37, 2e-3);
+		// The falus of 1853 is the old quarte, four of the falus of 1852.
+		const drop = amount(at('XAG', 1852)) / amount(at('XAG', 1853));
+		expect(drop).toBeGreaterThan(3.8);
+		expect(drop).toBeLessThan(4.1);
+		const empty: number[] = [];
+		for (let y = 1767; y <= 1902; y++) if (!at('XAG', y).ok) empty.push(y);
+		const years = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+		expect(empty).toEqual([...years(1806, 1820), ...years(1822, 1836)]);
 	});
 
 	it('Costa Rica’s cacao peso, from contracts priced in cacao and in silver (R-136)', () => {

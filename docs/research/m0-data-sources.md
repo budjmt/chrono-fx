@@ -5842,3 +5842,18 @@ The user's rule for quotations and Wikipedia extracts alike; it is in the [sourc
 - **Empty:** 1853–72, as no source says when the count changed. Wikipedia dates the floating rate to 1862, after Pennell, whose book was not seen.
 - **Moved:** the two pictures of copper falus on the mithqal's page are now on the falus's own.
 - **Not found:** Michaux-Bellaire, _Archives marocaines_ XI. The Internet Archive's set of the journal lacks a labelled copy.
+
+### 2026-12-31: The falus's empty years (R-177, second part)
+
+- **1853–72, now filled.** Godard (1860): 24½ to 25 ounces to five francs in trade, 19 by tariff. Rohlfs at Fez (1861–62): 20 centimes pass for an ounce, and six falus make a
+  mouzouna. Leared (1872): 32½ ounces by decree, at times 36, and 24 falus to the ounce. The US consul's report of 21 April 1871 also has 32½, and 34¼ for the Spanish dollar (the
+  scan's text says 34½; the page image 34¼).
+- **When the count changed:** between 1852 (Noback: 24 to the blanquil) and 1854 (Durrieu: a falus of four maravedis, which is the old quarte). The series puts it at 1853. Torrijos
+  (1859) still has the old falus at one maravedi, so both counts were in print for a time.
+- **The decree of 1852** is in al-Nasiri (pp. 188–189, letter of 14 Rabi II 1268): 20 ounces to the pillar dollar, 19 to the other, 4½ mouzounas to the small dirham. It matches Noback.
+  He also has 16 ounces in AH 1258 and 1261 (1842 and 1845).
+- **The 1700s:** Windus (1721), Chénier (to 1782) and Lempriere (1789–90) all count 24 to the blanquil and value the blanquil in their own money. Chénier's gives about 770 to the
+  Spanish dollar, less than the 864 of 1767; he may have rounded.
+- **Not used:** Godard's 4 centimes to the mouzouna, which doesn't fit his own 25 ounces (5 centimes would). Braithwaite (1729): the scan has 20 falus to the blanquil, the only
+  source that does. Pidou de Saint-Olon (1693) has 24.
+- **Read without a rate:** the US Commercial Relations volumes of 1863, 1865, 1866, 1872 and 1873; Tate (1874), which repeats Noback; Richardson (1860); Hooker (1878).

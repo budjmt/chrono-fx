@@ -30,7 +30,7 @@ import {
 	CHAQUIRA_TRIBUTE,
 	SAGUIER
 } from './american-goods.js';
-import { ERCKMANN, FALUS_MATHEWS, NASIRI } from './missing-currencies.js';
+import { ERCKMANN, FALUS_MATHEWS, GODARD, NASIRI, WINDUS } from './missing-currencies.js';
 import { CHUMASH_TRADE, DENTALIUM_MONEY, DENTALIUM_STRINGS } from './american-goods-more.js';
 import { HANSEN_WANG, TAN_HORSES } from './rice-silk.js';
 import { GOODS_HISTORIES } from './goods-histories.js';
@@ -11775,6 +11775,11 @@ export const HISTORIES: History[] = [
 					]
 				)
 			),
+			en(
+				WINDUS(
+					'The Fluce is a Copper Coyn, twenty four of which go to a Blankill, so that their lowest piece of Money is equal to the third part of a Farthing; and yet Things are so reasonable here, that two or three of them will purchase a Loaf of Bread'
+				)
+			),
 			fr(
 				read(
 					'The French minister of war to the governor-general at Algiers, 18 April 1838, in Serraj, K. (2025). “Comment Oran a cessé d’utiliser le dirham marocain en 1838”. Le360, 19 January 2025',
@@ -11784,6 +11789,11 @@ export const HISTORIES: History[] = [
 						'vendre aux enchères les felous qui se trouvent dans les caisses du receveur des Douanes, du Caissier Municipal et du Receveur de l’octroi à Oran.'
 					]
 				)
+			),
+			fr(
+				GODARD('p. 167', [
+					'Ce qui, dans le commerce, augmente beaucoup la valeur des monnaies d’or et d’argent, c’est la fabrication illimitée des flous, grossière monnaie de billon, qu’Abd-er-Rahman a fait couler par quantités énormes, sans proportion avec les besoins du pays. Il en résulte que cette monnaie, dont l’unité ne vaut pas un centime, perd chaque jour de sa propre valeur. Mais le sultan y gagne, parce que, d’une part, il maintient le tarif de l’État pour l’or et l’argent, et que, de l’autre, il ne reçoit aucune monnaie de billon. Il paye en flous, mais on ne le paye qu’en or ou en argent'
+				])
 			),
 			fr(
 				NASIRI('317–318', [

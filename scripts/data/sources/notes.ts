@@ -640,7 +640,7 @@ export const NOTES: Note[] = [
 	},
 	{
 		id: 'X-MAF',
-		text: 'Falus, or flous, is the plural of fals, the Arabic name for a copper coin. Six went to the mouzouna, or blanquil, and 24 to the ounce, by the last count. Until the 1850s the word meant a piece a quarter the size, 24 to the mouzouna, so a falus of the 1870s is worth four older ones. Each rate here counts the falus of its own time. No source found says in which year the count changed, which is why 1853 to 1872 have no rate.',
+		text: 'Falus, or flous, is the plural of fals, the Arabic name for a copper coin. Six went to the mouzouna, or blanquil, and 24 to the ounce, by the last count. Up to 1852 the word meant a piece a quarter the value, 24 to the mouzouna, so a falus of the 1860s counts as four older ones. The drop between 1852 and 1853 in the rates here is that change of name, not a fall in the dollar. Its exact year isn’t known: a handbook has the old count for 1852, and a book of 1854 the new.',
 		cites: [
 			book('beyda-1921', 11, 'puis 24 à la mouzouna'),
 			read(
