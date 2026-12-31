@@ -44,7 +44,7 @@ export const MORE_AMERICAN_GOODS: Currency[] = [
 			'Kickapoo'
 		],
 		1748,
-		1806
+		1809
 	),
 	// From the founding of St. Louis to the last large purchase found in peltry.
 	good(
@@ -565,6 +565,12 @@ const WASTE_BOOK = (image: string, quote: string | string[]) =>
 		`https://digital.library.pitt.edu/islandora/object/pitt%3A31735061278424-${image}`,
 		quote
 	);
+const FORT_WAYNE_HOUSE = (page: number, quote: string | string[]) =>
+	read(
+		`Griswold, B. J., ed. (1927). Fort Wayne, Gateway of the West, 1802–1813: Garrison Orderly Books, Indian Agency Account Book. Indiana Historical Collections XV, p. ${page}`,
+		`https://archive.org/details/fortwaynegateway0000gris/page/${page}`,
+		quote
+	);
 export const BUCKS: Point[] = [
 	{
 		years: [1759, 1760],
@@ -638,6 +644,19 @@ export const BUCKS: Point[] = [
 				'https://www.gutenberg.org/ebooks/55762',
 				'Skins were worth deer, $1.25'
 			)
+		]
+	},
+	{
+		years: [1809, 1809],
+		value: 1 / 0.6,
+		low: 1,
+		high: 1 / 0.47,
+		tier: 'D',
+		source: 'griswold-1927',
+		how: 'About 60 US cents (derived). The United States trading house at Fort Wayne valued 617 deerskins, bucks and does together, at 47 cents each early in 1809. A doe was put at half to three quarters of a buck, so with equal numbers a buck came to about 54 to 63 cents. In May 1808 the house valued 28 dressed skins at a dollar each, the end of the range. The dollar is taken as a Spanish one, which was worth about the same.',
+		cites: [
+			FORT_WAYNE_HOUSE(550, ['617', 'Bucks & Does', '289.99']),
+			FORT_WAYNE_HOUSE(503, 'Dressed Deer Skins average')
 		]
 	}
 ];

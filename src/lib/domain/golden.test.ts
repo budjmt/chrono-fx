@@ -4883,6 +4883,7 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(value('X-MAI', 'X-MAC', 1683), 2 / 20, 1e-5); // a third off
 		near(value('X-USK', 'X-XSD', 1779), 1, 1e-5); // a buck, a dollar
 		for (const y of [1759, 1762, 1770, 1788, 1806]) near(value('X-USK', 'X-XSD', y), 1, 1e-5); // 7s 6d in 1762
+		near(value('X-USK', 'X-XSD', 1809), 0.6, 1e-5); // the trading house's own 47 cents for bucks and does
 		near(value('X-USS', 'X-SCC', 1716), 5 / 20, 1e-5); // five shillings a pound
 		near(value('X-USS', 'X-SCC', 1718), 1, 1e-5); // a pound of skins, a pound of money
 		near(value('X-USS', 'X-SCC', 1732), 14.75 / 20, 1e-5); // the Gazette's lists

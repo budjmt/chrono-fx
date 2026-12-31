@@ -5557,6 +5557,12 @@ The evidence and what was left out are in [R-136 §38](investigations/R-136-silv
 - **CC BY 4.0:** Fauvelle 2025. Its figure for the beads comes from Woodward 1934, which was not read.
 - **Public domain:** the Pittsburgh Waste Book, a manuscript of 1759–60. The University of Pittsburgh marks its copyright "undetermined". The site checks for browsers, so its pages were read in one.
 
+## The Fort Wayne trading house's deerskins, 1808–09 (2026-12-31, R-136)
+
+- **Griswold, ed. (1927)**, _Fort Wayne, Gateway of the West_, in the public domain: the account book of the United States trading house, with inventories that value deerskins, bucks and does together. Used for `X-USK`, 1809, D. The archive.org scan is of a 1973 reprint and is lent, so only the pages of its open preview were read.
+
+[R-136, §40](investigations/R-136-silver-pesos/REPORT.md).
+
 ## Charles Town's prices of skins, 1732–57, and two others (2026-12-29, R-136)
 
 - **_The South-Carolina Gazette_** (archive.org, 1,325 issues of 1732–66), in the public domain: a weekly list of prices in South Carolina's money, with skins by the pound. Used for `X-USS`, C. The OCR misreads many figures, so each one used was read on the page image.

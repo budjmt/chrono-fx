@@ -4811,6 +4811,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.rrcs.org/downloads/ohios%20historic%20indians%2038%20pages.pdf'
 		}
 	},
+	'griswold-1927': {
+		id: 'griswold-1927',
+		name: 'Fort Wayne trading house, deerskins: 1808–09 (Griswold)',
+		url: 'https://archive.org/details/fortwaynegateway0000gris',
+		license: 'Public domain (published in the United States in 1927)',
+		ref: {
+			type: 'book',
+			author: 'Griswold, B. J. (Ed.)',
+			date: '1927',
+			title:
+				'Fort Wayne, gateway of the West, 1802–1813: Garrison orderly books, Indian agency account book',
+			detail: 'Indiana Historical Collections, Vol. XV; read in the 1973 reprint',
+			url: 'https://archive.org/details/fortwaynegateway0000gris'
+		}
+	},
 	'pittsburgh-waste-book': {
 		id: 'pittsburgh-waste-book',
 		name: 'Pittsburgh Waste Book, deerskins at Pittsburgh: 1759–60',

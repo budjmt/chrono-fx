@@ -1470,3 +1470,31 @@ Pará's price comes from [Matos (2019)](https://pphist.propesp.ufpa.br/ARQUIVOS/
 
 **Audit:** an independent audit read 21 of the prices again on the images and found none wrong. It found earlier lists that lowered 1733 from 18s. 1½d. to 16s. 8½d. and 1753 from 12s. 6d. to 12s. 1d., the 11s. of May 1751, and Hudson's page. It also asked for the note that the skins are taken as dressed. Its new readings were checked on the images. It judged C right for the lists and E right for the beads of 1877.
 
+## 40. Fort Wayne's own deerskin prices, and leads that led nowhere (2026-12-31)
+
+The user asked for a session of its own on axe-money (its findings are kept apart from this report) and for the other open gaps to be followed up.
+
+### The Ohio country buckskin (`X-USK`), 1809
+
+The account book of the United States trading house at Fort Wayne is printed in [Griswold (1927)](https://archive.org/details/fortwaynegateway0000gris). Its archive.org scan is lent, and only a limited preview is open. The pages below were read there. On pages 503, 550 and 581 the price times the count gives the total printed; the other totals were not checked.
+
+| Page | Date | Skins | Cents each |
+| --- | --- | --- | --- |
+| 503 | 5 May 1808 | 28 dressed deerskins, "average" | 100 |
+| 533 | not seen; by its place, May 1808 to March 1809 | 30 dressed, bucks and does | 80 |
+| 533 | the same | 145 deerskins, bucks and does | 50 |
+| 550 | not seen; just before the inventory of 31 March 1809 | 617, bucks and does | 47 |
+| 571 | not seen; after March 1809 | 87 dressed, bucks and does | 75 |
+| 581 | the same | 1,227, bucks and does | 50 |
+
+- **1809 is about 60 cents a buck (derived), D.** The book gives one price for bucks and does. Zeisberger had two does to a buck, and Fort Wayne's prices of 1806 put a doe at 67 to 75 cents to the buck's dollar. With equal numbers of each, 47 cents makes a buck 54 to 63 cents. The range runs from 47 cents to the dollar of dressed skins.
+- **1806 keeps its dollar.** The preview's page for May 1806 counts 678 skins without a price.
+- The buckskin's dates now run to 1809.
+- **Not read:** pages 628, 650, 660 and 662, which also name deerskins, and the headings that date pages 533, 571 and 581. Borrowing the book would date them, and may give prices for 1802–07 and 1810–11.
+
+### Looked for and not found
+
+- **Guadeloupe, 1862–82:** the yearly reports on the colonial banks survive on Gallica for 1873, 1875, 1876, 1880 and 1882. Searched in a browser, the one for 1873–74 speaks of a premium only for French Guiana; the site then refused further searches. Buffon (1979, p. 283 of the book) has the bank raising its drafts from 1% to 2% in June 1884, which fits the 1% carried. E stays.
+- **Pará's cacao, 1730 and 1733:** [Dias](https://amazoniacolonial.site/wp-content/uploads/2025/02/Producao-agricola-e-extrativismo_Camila_Loureiro_Dias.pdf) has 4,800 réis an arroba for 1731–35, the set rate already used. Her 1,500 réis for 1730–55 is the price of sugar; a search engine gave it as cacao's. [Lima and others (2009)](https://revistas.icanh.gov.co/index.php/fh/article/view/429) cite Alden (1976, p. 121) for a steady fall in cacao's price to the 1750s: the best lead, not open.
+- **Carolina's deerskins, 1719–31:** Purry's description of September 1731 counts skins and gives no price.
+- **Chumash beads:** Woodward (1934) was not found online.

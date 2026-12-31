@@ -1525,6 +1525,12 @@ export const CONTEXT: Record<
 		context:
 			'The average price of a buckskin at Fort Wayne in February 1806, from a booklet that names no source.'
 	},
+	'griswold-1927': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What the United States trading house at Fort Wayne put its deerskins at in 1808–09, bucks and does together.'
+	},
 	'pittsburgh-waste-book': {
 		group: 'fx',
 		tier: 'D',

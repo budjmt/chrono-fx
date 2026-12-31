@@ -3607,6 +3607,8 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   2026-12-29: `X-USS` valued yearly from 1732 from _The South-Carolina Gazette_, `X-USB` to 1897 and `X-BRK` to 1750; the
   goods' areas on the map cut to where they were used, and the thirteen colonies' pounds recoloured (§39 there). Leads: a
   price of deerskins for 1719–31, and Gallica's yearly reports on the colonial banks for `X-GPF`, 1862–82 (E).
+  2026-12-31: `X-USK` valued in 1809 from the Fort Wayne trading house's account book (§40 there). Leads: the rest of that book
+  (Griswold 1927, lent by archive.org) for 1802–11, and Alden 1976, p. 121, for Pará's cacao.
   <a id="r-044"></a>
 
 **Closed 2026-12-24 by Claude Code** (commit `R-037, …: …`). A verdict for each chain the question names:
