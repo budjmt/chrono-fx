@@ -1336,7 +1336,8 @@ export const TRADE_UNIT_SERIES: AncientSeries[] = [
 	{ id: 'X-MXH', hub: 'X-XSD', reach: 0, anchors: points('X-MXH', AXES) },
 	// 15 years part the sales of 1589 and 1604.
 	{ id: 'X-BOC', hub: 'X-XSD', reach: 15, anchors: points('X-BOC', COCA) },
-	{ id: 'X-PYH', hub: 'X-XSD', reach: 0, anchors: points('X-PYH', PESO_HUECO) },
+	// 18 years part the rates of 1621 and 1639, both three to the silver peso.
+	{ id: 'X-PYH', hub: 'X-XSD', reach: 18, anchors: points('X-PYH', PESO_HUECO) },
 	{ id: 'X-CLT', hub: 'X-XSD', reach: 20, anchors: points('X-CLT', BOARDS) },
 	{ id: 'X-COT', hub: 'XAU', reach: 21, anchors: points('X-COT', CLOTHS) },
 	{ id: 'X-BBS', hub: 'X-BBC', reach: 12, anchors: points('X-BBS', BARBADOS_SUGAR) },

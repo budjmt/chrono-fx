@@ -22,6 +22,7 @@ import {
 	CHAQUIRA_QUASI,
 	CHAQUIRA_SEEDS,
 	CHAQUIRA_TRIBUTE,
+	MONTOYA,
 	PASTO_LAND,
 	QUIJOS_LAND
 } from './american-goods.js';
@@ -585,22 +586,17 @@ export const NOTES: Note[] = [
 			)
 		]
 	},
-	// Montoya's spelling, with the long s written as s; read on the page images of the first edition.
 	{
 		id: 'X-PYH',
 		text: 'In the 1600s, Spanish settlers forced many Guaraní people to cut, dry and carry yerba mate, one of the goods this money was paid in. The tribute they owed the settlers was set in pesos huecos and paid off in labour. The Jesuit Antonio Ruiz de Montoya wrote in 1639 that the yerba had cost many thousands of them their lives. The Jesuits’ missions also sent Guaraní to gather it, at a high cost in lives, until they planted their own.',
 		cites: [
-			read(
-				'Ruiz de Montoya, A. (1639). Conquista espiritual hecha por los religiosos de la Compañía de Jesús en las provincias del Paraguay, Paraná, Uruguay y Tape. Madrid: Imprenta del Reyno, ff. 8–9',
-				ia('A1100623'),
-				[
-					'Tiene la labor de aquesta yerua consumidos muchos millares de Indios, testigo soy de auer visto por aquellos montes ossarios bien grãdes de Indios',
-					'Prohibio con graues penas el forçar los Indios al beneficio de la yerua',
-					'mas no se cumple',
-					'El Doctor don Francisco tassò los Indios en cinco pesos huecos',
-					'pagados en dos meses de seruidumbre personal'
-				]
-			),
+			MONTOYA('ff. 8–9', [
+				'Tiene la labor de aquesta yerua consumidos muchos millares de Indios, testigo soy de auer visto por aquellos montes ossarios bien grãdes de Indios',
+				'Prohibio con graues penas el forçar los Indios al beneficio de la yerua',
+				'mas no se cumple',
+				'El Doctor don Francisco tassò los Indios en cinco pesos huecos',
+				'pagados en dos meses de seruidumbre personal'
+			]),
 			read(
 				'Perusset, M. (2011). Dinámicas socio-culturales entre los grupos guaraníes frente a la violencia del régimen de encomienda. Paraguay (siglos XVI–XVII). Revista Eletrônica da ANPHLAC 10, p. 168',
 				'https://anphlac.emnuvens.com.br/anphlac/article/download/1292/1159',

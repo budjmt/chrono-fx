@@ -4952,6 +4952,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.er-saguier.org/obras/udhielal/pdfs/Tomo_13/0-AG-04.pdf'
 		}
 	},
+	'ruiz-de-montoya-1639': {
+		id: 'ruiz-de-montoya-1639',
+		name: 'Ruiz de Montoya, Conquista espiritual (1639): the peso hueco in silver',
+		url: 'https://archive.org/details/A1100623',
+		license: 'Public domain (1639)',
+		ref: {
+			type: 'book',
+			author: 'Ruiz de Montoya, A.',
+			date: '1639',
+			title:
+				'Conquista espiritual hecha por los religiosos de la Compañía de Jesús en las provincias del Paraguay, Paraná, Uruguay y Tape',
+			detail: 'Madrid: Imprenta del Reyno, f. 2',
+			url: 'https://archive.org/details/A1100623'
+		}
+	},
 	'urbina-2011': {
 		id: 'urbina-2011',
 		name: 'Urbina, the alerce in Chiloé (2011): boards in reales, 1740–1842',

@@ -5866,6 +5866,8 @@ The user's rule for quotations and Wikipedia extracts alike; it is in the [sourc
 - **Used:** Ruiz de Montoya, _Conquista espiritual_ (Madrid, 1639; public domain), ff. 8–9, read on the page images of the Internet Archive's copy, as its text layer garbles the long s. He saw the
   yerba forests of Maracayú himself. He gives the tribute as five pesos huecos, or a month's labour, later doubled to ten, or two months. Perusset (2011) and
   Pastore (1990, n. 11) agree that settlers used encomienda labour for yerba; Pastore, p. 11, has the missions' deaths and their plantations.
+- **A rate for 1639, C:** "por vn patacon de ocho reales de plata dan tres pesos huecos, en frutos de la tierra" (f. 2). It is the rate that Saguier gives for 1621 from Garavaglia, so 1622–38
+  are joined, at E (`X-PYH`, reach 18). Nothing is given for 1640–1788. The year is the book's; Montoya had left the province a little before.
 - **Not used:** Gortari (2017, _Transatlantic Studies Network_ 3, p. 41) writes of the "masiva esclavización" of Guaraní, citing Garavaglia, whose book was not seen. Perusset and Pastore describe the
   labour as the encomienda, which the law kept apart from slavery, though Pastore says that one form of it (the _originaria_) disguised slavery. The note says "forced".
 - **Not found:** a source on who gathered the yerba late in the 1700s. Gortari (p. 46) quotes a bishop's report of 1761 on the hardships of the _peones_ who carried it.

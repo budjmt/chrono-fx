@@ -1277,7 +1277,7 @@ The user asked for the five goods found, for Spanish American wages, for more wo
 | Aztec cotton cloak (_quachtli_) | `X-MXQ` | 1486–1529, 1554 | cacao beans | D, E |
 | Mesoamerican copper axe-money | `X-MXH` | 1548 | Spanish dollars | D |
 | Coca at Potosí, the basket | `X-BOC` | 1587–1649 | Spanish dollars | C, D |
-| Paraguay's _peso hueco_ | `X-PYH` | 1618–21, 1789–99 | Spanish dollars | C, D |
+| Paraguay's _peso hueco_ | `X-PYH` | 1618–39, 1789–99 | Spanish dollars | C, D |
 | Chiloé's alerce board | `X-CLT` | 1740–90, 1842 | Spanish dollars, Chilean pesos | C, D |
 | Muisca cotton cloth | `X-COT` | 1555–1603 | fine gold | C, D, E |
 | Barbados sugar, 100 lb | `X-BBS` | 1652–1700 | Barbados pounds | C, D |
@@ -1286,7 +1286,7 @@ The user asked for the five goods found, for Spanish American wages, for more wo
 
 - **Cloaks:** the inquiry of 1554 was into tribute once paid to Moctezuma, so its 240 beans may be a value from before the conquest (an inference). It is E, and nothing is joined to it. Its edition (Scholes and Adams, 1957) would settle this.
 - **Coca:** ten dated prices. An earlier message said 14: the other four in the table are llamas and wine.
-- **Peso hueco:** the two reales come from court papers of about 1789–99, so nothing is given for 1622–1788. A bishop's 200 pesos of 1761 for cloth not worth 30 in silver was a debt charged to yerba workers, not a rate.
+- **Peso hueco:** the two reales come from court papers of about 1789–99, so nothing is given for 1640–1788. (To 2026-12-31 it was 1622–1788: Ruiz de Montoya, 1639, f. 2, has three to the silver peso, as in 1621, and the years between are joined.) A bishop's 200 pesos of 1761 for cloth not worth 30 in silver was a debt charged to yerba workers, not a rate.
 - **Cloths:** valued by the gold in the peso, about 4.6 g at the carats stated. For 1555 no carats are given, so E.
 - **Sugar:** two units, as the same 12s. 6d. was different silver: a piece of eight passed at 5s. in Barbados and 6s. in the Leewards. These are legal ratings. An act dated 1688 on Chalmers's page isn't used, as its order there suggests 1668.
 - **Beads:** worth from about 1 to 25 cents with size and place. A pony bought for $15 in gold sold for $40 in shell money, so a "dollar" of beads may not be a gold one.

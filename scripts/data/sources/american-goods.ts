@@ -407,6 +407,13 @@ export const SAGUIER = (page: number | string, quote: string | string[]) =>
 		'https://www.er-saguier.org/obras/udhielal/pdfs/Tomo_13/0-AG-04.pdf',
 		quote
 	);
+/** Montoya's spelling, with the long s written as s; read on the page images of the first edition. */
+export const MONTOYA = (folio: string, quote: string | string[]) =>
+	read(
+		`Ruiz de Montoya, A. (1639). Conquista espiritual hecha por los religiosos de la Compañía de Jesús en las provincias del Paraguay, Paraná, Uruguay y Tape. Madrid: Imprenta del Reyno, ${folio}`,
+		'https://archive.org/details/A1100623',
+		quote
+	);
 export const PESO_HUECO: Point[] = [
 	{
 		years: [1618, 1620],
@@ -423,6 +430,19 @@ export const PESO_HUECO: Point[] = [
 		source: 'saguier-peso-hueco',
 		how: 'Three to the silver peso in 1621, by Garavaglia (1983) as Saguier cites him.',
 		cites: [SAGUIER(3, 'alcanzando una paridad de uno a tres')]
+	},
+	{
+		years: [1639, 1639],
+		value: 3,
+		tier: 'C',
+		source: 'ruiz-de-montoya-1639',
+		how: 'Three in goods for a silver peso of eight reales, by the Jesuit Antonio Ruiz de Montoya, who had worked in the province; his book came out in 1639. It is the rate of 1621, so the years between are joined.',
+		cites: [
+			MONTOYA(
+				'f. 2',
+				'por vn patacon de ocho reales de plata dan tres pesos huecos, en frutos de la tierra'
+			)
+		]
 	},
 	{
 		years: [1789, 1799],

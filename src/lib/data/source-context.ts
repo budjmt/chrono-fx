@@ -1495,6 +1495,12 @@ export const CONTEXT: Record<
 		context:
 			'What Paraguay’s peso hueco, paid in goods, was worth in silver: by law in 1618, and in use in 1621 and at the end of the eighteenth century.'
 	},
+	'ruiz-de-montoya-1639': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What Paraguay’s peso hueco was worth in silver in 1639, by a Jesuit who had worked in the province.'
+	},
 	'urbina-2011': {
 		group: 'fx',
 		tier: 'C',

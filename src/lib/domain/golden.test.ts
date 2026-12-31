@@ -5132,6 +5132,16 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(value('X-BOC', 'X-XSD', 1589), 10.86, 1e-5);
 		near(value('X-BOC', 'X-XSD', 1636), 4.77, 1e-5);
 		near(value('X-PYH', 'X-XSD', 1618), 6 / 8, 1e-5);
+		// Three to the silver peso in 1621 (Garavaglia) and 1639 (Ruiz de Montoya, f. 2), joined between
+		for (const [y, tier] of [
+			[1621, 'D'],
+			[1630, 'E'],
+			[1639, 'C']
+		] as const) {
+			near(value('X-PYH', 'X-XSD', y), 1 / 3, 1e-5);
+			expect(run(1, 'X-PYH', y, 'X-XSD', y, 'cti')).toMatchObject({ ok: true, tier });
+		}
+		expect(run(1, 'X-PYH', 1700, 'X-XSD', 1700, 'cti').ok).toBe(false);
 		near(value('X-PYH', 'X-XSD', 1789), 2 / 8, 1e-5);
 		near(value('X-CLT', 'X-XSD', 1783), 1.25 / 8, 1e-5);
 		near(value('X-CLT', 'X-CLS', 1842), 1 / 32, 1e-5);
