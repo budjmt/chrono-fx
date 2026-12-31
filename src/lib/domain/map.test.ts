@@ -643,7 +643,11 @@ it('has rice and silk where coins were missing', () => {
 
 it('has herds where the peoples of the steppe paid in them', () => {
 	expect(refs('X-XOV', -100)).toEqual(['h:Xiongnu']);
-	expect(refs('X-XOV', 100).toSorted()).toEqual(['h:Xianbei', 'h:Xiongnu']);
+	// On the Xiongnu's land until the borders give it to the Xianbei, who took it after 91
+	expect(refs('X-XOV', 105).toSorted()).toEqual(['h:Xianbei', 'h:Xiongnu']);
+	expect(refs('X-XOV', 106)).toEqual(['h:Xianbei']);
+	expect(stateNoteAt(map, 'h:Xiongnu', 105)).toBeUndefined();
+	for (const year of [106, 153]) expect(stateNoteAt(map, 'h:Xiongnu', year)).toBeDefined();
 	// The Wusun's horses are known only as gifts to the Han court
 	expect(refs('X-XHO', -50)).toEqual([]);
 	expect(stateNoteAt(map, 'h:Wusun', -50)).toBeDefined();

@@ -1081,7 +1081,9 @@ export const ALSO: Record<
 	// antiquity" there): sheep for all livestock where the texts name them, and horses where they name only
 	// those. The years after antiquity are those that the account covers, or a span about it.
 	'X-XOV': [
-		['h:Xiongnu', -207, 153, true],
+		// Historians disagree on the tax in livestock ("The Xiongnu's own taxes" there). After their defeat of 91
+		// the Xianbei held the land, which these borders give them only from 106
+		['h:Xiongnu', -207, 105, true],
 		['h:Xianbei', 60, 237, true],
 		// The Tang's years, whose history tells of them (no borders for 763–792)
 		['h:Yenisei Kyrgyz', 618, 762, true],
@@ -1786,7 +1788,7 @@ export const MEMBERS: Record<
 /** What an area stands for, said beside the map, for a currency that isn't shared as those are. */
 export const AREA_NOTES: Record<CurrencyId, MapNote> = {
 	'X-XOV': {
-		text: 'Shown over peoples of the steppe who paid tribute, bride-prices or fines in livestock, or traded it for goods. The Nogais of the 16th century reckoned sums in sheep too. Of the others that isn’t known.',
+		text: 'Shown over peoples of the steppe who paid taxes, tribute, bride-prices or fines in livestock, or traded it for goods. Historians disagree on whether the Xiongnu taxed their own herders. The Xianbei took most of the Xiongnu’s land after 91, though the borders here change in 106. The Nogais of the 16th century reckoned sums in sheep too. Of the others that isn’t known.',
 		source: 'Hou Han shu, ch. 90 (in Chinese)',
 		url: 'https://zh.wikisource.org/wiki/後漢書_(維基文庫點校本)/卷90'
 	},
@@ -2027,6 +2029,15 @@ export const STATE_NOTES: Record<ShapeRef, StateNote[]> = {
 			text: 'Very few graves of the steppe hold coins. In 1103 a captured khan offered Rus gold, silver, horses and livestock as ransom. What the Kipchaks paid each other with isn’t known.',
 			source: 'Fedorov-Davydov, Кочевники Восточной Европы; Primary Chronicle, 1103',
 			url: 'https://historylib.org/historybooks/German-Alekseevich-Fedorov-Davydov_Kochevniki-Vostochnoy-Evropy-pod-vlastyu-zolotoordynskikh-khanov/18'
+		}
+	],
+	'h:Xiongnu': [
+		{
+			from: 106,
+			to: 153,
+			text: 'Some of the Xiongnu fled west after their defeat in 91. What they paid each other with isn’t known.',
+			source: 'Miller, Xiongnu: The World’s First Nomadic Empire, pp. 223–224',
+			url: 'https://global.oup.com/academic/product/xiongnu-9780190083694'
 		}
 	],
 	'h:Wusun': [
