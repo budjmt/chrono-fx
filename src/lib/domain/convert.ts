@@ -532,6 +532,11 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 		return { ok: false, reason: 'asset-method', currency: asset };
 	const w1 = whenOf(req.from, ctx, !!asset);
 	const w2 = whenOf(req.to, ctx, !!asset);
+	const unvalued = [req.from.currency, req.to.currency].find(
+		(id) => ctx.lineage?.currency(id)?.unvalued
+	);
+	if (unvalued && !(req.from.currency === req.to.currency && sameWhen(w1, w2)))
+		return { ok: false, reason: 'no-value', currency: unvalued };
 	// Before anything that takes one currency on both sides for the same money: €100 in Germany
 	// isn't €100 in Portugal.
 	if (req.method === 'household')

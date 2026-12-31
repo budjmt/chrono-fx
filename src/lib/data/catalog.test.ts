@@ -967,6 +967,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-CNQ': '5貫',
 			'X-XBA': '5錠',
 			'X-JPK': '5文',
+			'X-CNS': '貝5',
 			'X-THC': '5貝',
 			// In front, as every money with units other than hundredths is written (moneyParts).
 			'X-DEL': '₻5'

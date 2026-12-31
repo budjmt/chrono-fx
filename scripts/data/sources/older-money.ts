@@ -58,6 +58,32 @@ export const OLDER_MONEY: Currency[] = [
 		metal: 'XAG'
 	},
 	{
+		id: 'X-CNS',
+		name: 'Cowrie (Western Zhou)',
+		aliases: [
+			'cowrie',
+			'cowries',
+			'cowry',
+			'shell money',
+			'bei',
+			'peng',
+			'string',
+			'貝',
+			'贝',
+			'朋',
+			'Zhou'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// From the first year the Kang ding can have (King Cheng's reign) to the end of King Gong's, the
+		// Qiu Wei he's. No price in cowries is known from the Shang or after (R-178).
+		validFrom: -1041,
+		validTo: -899,
+		kind: 'national',
+		unvalued: true
+	},
+	{
 		id: 'X-THC',
 		name: 'Cowrie (Siam)',
 		aliases: [
@@ -2058,6 +2084,19 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		wiki(
 			'Rasulid dynasty',
 			"The Rasulid state nurtured Yemen's commercial links with India and the Far East. They profited greatly by the Red Sea transit trade via Aden and Zabid."
+		)
+	],
+	[
+		'X-CNS',
+		read(
+			'Theobald, U., “Currencies” of the Zhou period, ChinaKnowledge (2019)',
+			'https://web.archive.org/web/20240226014027/http://www.chinaknowledge.de/History/Zhou/zhou-econ-currency.html',
+			'reports prices of "royal audience jades" (jinzhang 堇章) of 80 and of 20 peng'
+		),
+		read(
+			'Li, Y. (2003). On the Function of Cowries in Shang and Western Zhou China. Journal of East Asian Archaeology 5, pp. 1–26, abstract (read through OpenAlex)',
+			'https://doi.org/10.1163/156852303776172999',
+			'The paper suggests that, on present evidence, cowries began to assume the role of a standard of value only during the Middle Western Zhou period. The main function of cowries in the Shang and Western Zhou periods is more likely to have been ornamental, funerary, or ritual.'
 		)
 	],
 	[

@@ -4867,7 +4867,7 @@ The blank share goes from 25.4% to 24.3%. Everything added is dotted, except the
 **Notes only, on the map**
 
 - **Dali, 947–1259.** Still no cowries. The _New Tang History_ (222A) gives Nanzhao silk and shells, 16 to a _mi_, and Li Xun is quoted for Yunnan's shells "used as money"; but the _Man shu_ of 864 has silk only, Pelliot doubts the Li Xun quotation, and Zhou Qufei in 1178 has Dali wear shells on armour. The _Yuan shi_ (125) has them as money by 1276.
-- **Zhou, 1000–771 BCE.** Prices of 80 and 20 strings of cowries on the Qiu Wei he. No value in metal, so no currency.
+- **Zhou, 1000–771 BCE.** Prices of 80 and 20 strings of cowries on the Qiu Wei he, and 50 on the Kang ding, where the shells were handed over. No value in metal. Since 2026-12-31 a currency without a rate, `X-CNS`, 1042–900 BCE (the user's decision; R-178).
 - **Middle Assyria, 1350–1050 BCE.** _Annaku_, probably lead, in place of silver (Rosa 2011). No rate to silver was found, so no currency.
 - **Kazakhs, 1468–1599.** Ibn Ruzbihan has sheep, horses, camels and furs exchanged at Sighnaq in 1509. That is trade in goods, not payment in them, so no sheep.
 

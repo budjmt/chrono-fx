@@ -29,6 +29,8 @@ export function describeFailure(f: ConversionFailure, ctx: FailureContext): stri
 			return `Unknown currency ${f.currency}.`;
 		case 'no-rate':
 			return `No current rate is available for ${ctx.currencyName(f.currency)}.`;
+		case 'no-value':
+			return `${ctx.currencyName(f.currency)} was money, but what it was worth in any other isn’t known, so it can’t be converted.`;
 		case 'history-loading':
 		case 'historical-unavailable':
 			return 'Loading historical data…';

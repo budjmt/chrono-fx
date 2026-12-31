@@ -450,6 +450,29 @@ export const NOTES: Note[] = [
 		]
 	},
 	{
+		id: 'X-CNS',
+		text: 'Nothing converts to or from this money: no source found gives its worth in metal, grain or any other money. Two bronze vessels give prices in strings (peng) of cowries. On the Kang ding a jade is bought for 50 strings and the shells are handed over. On the Qiu Wei he goods are valued at 80 and 20 strings, and land is given for them. Historians disagree on whether this makes cowries money or only a measure of value. A string is mostly thought to have been ten shells. The dates are the earliest the first vessel can have and the end of the reign of King Gong, to which the second is dated. Under the Shang, before, cowries were given as gifts and buried with the dead, but no price in them is known.',
+		cites: [
+			read(
+				'陈剑 (Chen Jian), on the bronze character for a jade, Fudan University Center for Excavated Documents',
+				'https://fdgwz.org.cn/Web/Show/271',
+				'五十朋'
+			),
+			read(
+				'寧鎮疆 (Ning Zhenjiang), 西周金文中的“出入事人”研究, part 1 (copy on Sohu)',
+				'https://m.sohu.com/a/816905714_121124388/',
+				'亞貝五十朋'
+			),
+			read(
+				'National Museum of China, report of a conference with 朱凤瀚 (Zhu Fenghan) on the Kang ding and the Ren ding (2021)',
+				'https://www.chnmuseum.cn/yj/kydt/202110/t20211021_251801.shtml',
+				'证实了“貝”在当时已具有货币功能'
+			),
+			wiki('King Cheng of Zhou', ['the second king of the Zhou dynasty of China from 1042 BCE']),
+			wiki('King Gong of Zhou', ['until his death in 900 BC'])
+		]
+	},
+	{
 		id: 'X-ECQ',
 		text: 'The Quijos, between the rivers Coca and Napo, held weekly markets. By about 1595 the strings also paid mitayos, Indigenous people forced to work for Spaniards. The Quijos rose against Spanish rule in 1578, between the two reports that value the strings. In 1604 some paid their tribute in strings. The dates here are those of the records, not of the beads. The old forms of trade there are not found after the seventeenth century. The Quijos are one of the Indigenous nationalities of Ecuador’s Amazon today.',
 		cites: [

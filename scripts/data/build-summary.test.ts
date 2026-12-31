@@ -52,8 +52,16 @@ describe('the committed summary', () => {
 		readFileSync(new URL('../../static/data/core/summary.json', import.meta.url), 'utf8')
 	) as Summary;
 	it('gives every currency something it can be valued by', () => {
+		const { currencies: catalog } = JSON.parse(
+			readFileSync(new URL('../../static/data/core/catalog.json', import.meta.url), 'utf8')
+		) as { currencies: { id: string; unvalued?: true }[] };
+		const unvalued = catalog.filter((c) => c.unvalued).map((c) => c.id);
+		// Known as money, with no rate found (R-178). Adding to this list needs the user's decision.
+		expect(unvalued).toEqual(['X-CNS']);
 		for (const [id, s] of Object.entries(currencies))
-			expect(s.prices.length || s.fx.length || Object.keys(s.goods ?? {}).length, id).toBeTruthy();
+			expect(!!(s.prices.length || s.fx.length || Object.keys(s.goods ?? {}).length), id).toBe(
+				!unvalued.includes(id)
+			);
 	});
 	it('values by goods only the years that prices and rates leave empty', () => {
 		expect(currencies['X-XBS']!.goods?.metal?.[0]).toEqual([-2599, -60, 'C']);

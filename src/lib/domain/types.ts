@@ -268,6 +268,11 @@ export interface Currency {
 	 */
 	metal?: 'XAU' | 'XAG';
 	/**
+	 * Known to have been money, but not what it was worth in any other: nothing converts to or from it
+	 * (the Zhou cowrie, R-178). Goes once a rate is found.
+	 */
+	unvalued?: true;
+	/**
 	 * Years its paper or token money was, in practice, gold: "by weight of metal" values it by
 	 * gold then, whatever its history is quoted in (the pound, 1717–1931, while its data before
 	 * 1789 is in silver). With the note shown for it.
@@ -1128,6 +1133,8 @@ export interface ConversionRequest {
 export type ConversionFailure =
 	| { reason: 'unknown-currency'; currency: CurrencyId }
 	| { reason: 'no-rate'; currency: CurrencyId }
+	/** It was money, but its worth in any other isn't known (Currency.unvalued). */
+	| { reason: 'no-value'; currency: CurrencyId }
 	| { reason: 'historical-unavailable' }
 	| { reason: 'history-loading' }
 	| { reason: 'not-in-use'; currency: CurrencyId; year: Year; month?: Month; day?: number }

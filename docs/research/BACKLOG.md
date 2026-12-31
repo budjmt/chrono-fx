@@ -216,8 +216,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-175](#r-175) | Blank places on the map, also those a note explains                              | P3  | open       | Claude Code |                                              |
 | [R-176](#r-176) | Where digital assets were legal, restricted or banned, by year                   | P3  | claimed    | Claude Code |                                              |
 | [R-177](#r-177) | Morocco's copper falus as a currency of its own                                  | P3  | done       | Claude Code |                                              |
+| [R-178](#r-178) | What a string of Zhou cowries was worth in metal                                 | P3  | open       |             |                                              |
 
-Next free ID: **R-177**.
+Next free ID: **R-179**.
 
 ---
 
@@ -8136,6 +8137,8 @@ and whether "banned" should be split where holding isn't forbidden (China, Boliv
 - **Gate:** research only. Spec §2 and D8 limit digital assets to prices, so showing it needs the user's decision after the handoff.
 - **Acceptance:** S1–S5; every ban and every “legal” rests on the law's own text, or says that it doesn't; the years not known are listed; and a recommendation: map, list or neither.
 
+<a id="r-177"></a>
+
 ### R-177 · Morocco's copper falus as a currency of its own
 
 P3 · Suited to: Claude Code · Origin: user question of 2026-12-31 · No brief
@@ -8143,3 +8146,23 @@ P3 · Suited to: Claude Code · Origin: user question of 2026-12-31 · No brief
 **Done 2026-12-31** (the commit named R-177): `X-MAF`, 1664–1902, with rates for about 1700, 1767, about 1800, 1821, 1837–45, 1852, 1873–84 and 1893–1902
 ([research notes](m0-data-sources.md)). Still open: when the count changed from 24 falus to the mouzouna to 6, which would fill 1853–72; and Michaux-Bellaire's
 article in _Archives marocaines_ XI (1907), which Beyda follows and which was not found online.
+
+<a id="r-178"></a>
+
+### R-178 · What a string of Zhou cowries was worth in metal
+
+P3 · Suited to: Deep Research · Origin: user request of 2026-12-31 · No brief
+
+`X-CNS`, the cowrie of the Western Zhou (1042–900 BCE), is in the catalogue with no value, by the user's decision of 2026-12-31. It is marked `unvalued`, so nothing
+converts to or from it and the app says why. Remove the mark once a rate is found.
+
+- **Question:** what was a string (朋, _peng_) of cowries worth in bronze by weight (寽, _lüe_), grain, or any other money? How many shells were on a string?
+- **Best lead:** 朱凤瀚 (Zhu Fenghan) explored the conversion of 貝 to 寽 in a paper on the Kang ding and the Ren ding. The
+  [National Museum's report](https://www.chnmuseum.cn/yj/kydt/202110/t20211021_251801.shtml) (2021) prints no figure, and the paper itself was not found.
+- **Not usable:** 1 _peng_ = 1 _lüe_, in a collectors' article (coin.shouxi.com, 2015). It joins the price of a slave under King Cheng to one on the Hu ding, from another reign. The weight of the _lüe_ is disputed too.
+- **Not read:** Yung-ti Li (2003) beyond its abstract; Ma Chengyuan (2000), who published the Kang ding; Huang Xiquan; Yang Bin; Kakinuma; Cook and Goldin (2016), pp. 88–89.
+- **The Shang, left out:** no price or purchase in cowries was found. The inscriptions read record gifts (Heji 29694 and 40073, the Xiaochen Yi jia). Li's abstract puts their use as a standard of value in the
+  middle Western Zhou, and Peng Xinwei puts their use as money at the change from Shang to Zhou. Huang Xiquan infers that they were money under the Shang. A Shang inscription with a price would change this;
+  its sign would be the oracle-bone form.
+- **The dates:** from the first year of King Cheng, the earliest the Kang ding can be if its Grand Protector is the Duke of Shao (an inference), to the end of King Gong's reign, for the Qiu Wei he. No price was found after it.
+- **Acceptance:** a rate from a named source, with its quotation, the vessels it rests on and their dates; or a statement that specialists give none.

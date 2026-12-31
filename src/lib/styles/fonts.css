@@ -296,5 +296,5 @@
 	font-display: swap;
 	font-weight: 100 900;
 	src: url('../assets/fonts/derived.woff2') format('woff2');
-	unicode-range: U+0024, U+0049, U+0053, U+20BB, U+27E0, U+1FAD8, U+13132, U+13216, U+13430;
+	unicode-range: U+0024, U+0049, U+0053, U+20BB, U+27E0, U+8C9D, U+1FAD8, U+13132, U+13216, U+13430;
 }

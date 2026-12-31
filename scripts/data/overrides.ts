@@ -908,6 +908,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-YES': ['YE'],
 	'X-YER': ['YE'],
 	'X-MMA': ['MM'],
+	'X-CNS': ['CN'],
 	'X-THC': ['TH'],
 	'X-JPK': ['JP'],
 	'X-XAL': ['GR', 'TR', 'SY', 'IQ', 'IR', 'EG'], // Alexander's empire
@@ -6136,6 +6137,12 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		file: 'Khalili Collection Hajj and Arts of Pilgrimage arc.mx 0061.1.jpg',
 		shape: 'coin',
 		alt: 'Silver dirham of 636 AH (1238–39), thought to have been struck at Mina, near Mecca, for the first Rasulid sultan, al-Mansur Umar (Khalili Collections)'
+	},
+	'X-CNS': {
+		file: 'Chinese shell money 16th 8th century BCE.jpg',
+		shape: 'object',
+		crop: { x: 0.33, y: 0.03, width: 0.44, height: 0.92 },
+		alt: 'Cowrie shells from China, 16th to 8th century BCE, with holes for stringing them (Japan Currency Museum)'
 	},
 	'X-THC': {
 		file: 'Money cowrie from Thailand, underside (iNaturalist 379658619)',
@@ -16346,6 +16353,17 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		)
 	},
 	// R-057
+	'X-CNS': {
+		position: 'before',
+		space: false,
+		drawn:
+			'the character 貝 as bronze vessels of the Western Zhou write it (after the public-domain drawing “貝-bronze.svg” on Wikimedia Commons, from the Geng Ying you, early Western Zhou)',
+		cite: read(
+			'寧鎮疆 (Ning Zhenjiang), 西周金文中的“出入事人”研究, part 1, quoting the Kang ding (亢鼎), a bronze vessel of the early Western Zhou (copy on Sohu)',
+			'https://m.sohu.com/a/816905714_121124388/',
+			'亞貝五十朋'
+		)
+	},
 	'X-THC': {
 		position: 'after',
 		space: false,
@@ -18770,6 +18788,15 @@ export const CITED_SYMBOLS: Record<
 		note: '“Six shō of grain are to count as one mon of coin”: the court’s own price, three years after its first copper coins. Read in a modern copy of the text.'
 	},
 	// R-057
+	'X-CNS': {
+		symbol: '貝',
+		cite: read(
+			'寧鎮疆 (Ning Zhenjiang), 西周金文中的“出入事人”研究, part 1, quoting the Kang ding (亢鼎), a bronze vessel of the early Western Zhou (copy on Sohu)',
+			'https://m.sohu.com/a/816905714_121124388/',
+			'亞貝五十朋'
+		),
+		note: 'The character for a cowrie, in the form used on bronze vessels of the Western Zhou. The inscriptions put it before the number of strings.'
+	},
 	'X-THC': {
 		symbol: '貝',
 		cite: read(

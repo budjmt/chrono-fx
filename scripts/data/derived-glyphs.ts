@@ -14,6 +14,8 @@
  * - a sable skin, for 🐾 (U+1F43E, paw prints), as Unicode has no sable (sableSkin);
  * - Lübeck's mark, for ₻ (U+20BB, the Nordic mark sign), as Unicode has no character for the city's
  *   own joined sign (lubeckMark);
+ * - the cowrie's character 貝 (U+8C9D) as Western Zhou bronzes write it, from the public-domain drawing on
+ *   Wikimedia Commons, "貝-bronze.svg" (zhouCowrie);
  * - Ether's sign, for ⟠ (U+27E0), as Unicode has no character for it (etherSign);
  * - the deben's 𓄲𓈖 stacked as one group, for 𓄲 + VERTICAL JOINER + 𓈖 (debenGroup).
  *
@@ -34,6 +36,7 @@ export const DERIVED_FONT_PATH = resolve(root, 'src/lib/assets/fonts/derived.wof
 const PLEX =
 	require.resolve('@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-standard-normal.woff2');
 export const OLD_SHEQEL_FILE = 'Old Sheqel sign.svg';
+export const ZHOU_COWRIE_FILE = '貝-bronze.svg';
 const HIEROGLYPHS = resolve(root, 'src/lib/assets/fonts/signs-hieroglyphs.woff2');
 
 type Cmd = {
@@ -610,7 +613,55 @@ function lubeckMark(): Path {
 	return path;
 }
 
-export async function buildDerivedFont(oldSheqelSvg: string): Promise<Buffer> {
+/** An SVG path of lines and cubics, relative or not (opentype.js loses its place after a "z"). */
+function pathOf(d: string): Path {
+	const path = new opentype.Path();
+	const SIZE: Record<string, number> = { M: 2, L: 2, H: 1, V: 1, C: 6, Z: 0 };
+	let [start, at]: [Pt, Pt] = [
+		[0, 0],
+		[0, 0]
+	];
+	for (const [, letter, args] of d.matchAll(/([MLHVCZ])([^MLHVCZ]*)/gi)) {
+		const kind = letter!.toUpperCase();
+		const n = (args!.match(/-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?/gi) ?? []).map(Number);
+		if (kind === 'Z') {
+			path.closePath();
+			at = start;
+			continue;
+		}
+		for (let i = 0; i < n.length; i += SIZE[kind]!) {
+			const [ox, oy] = letter === kind ? [0, 0] : at;
+			if (kind === 'H') at = [ox + n[i]!, at[1]];
+			else if (kind === 'V') at = [at[0], oy + n[i]!];
+			else at = [ox + n[i + SIZE[kind]! - 2]!, oy + n[i + SIZE[kind]! - 1]!];
+			if (kind === 'M' && !i) path.moveTo(...(start = at));
+			else if (kind === 'C')
+				path.curveTo(ox + n[i]!, oy + n[i + 1]!, ox + n[i + 2]!, oy + n[i + 3]!, ...at);
+			else path.lineTo(...at);
+		}
+	}
+	return path;
+}
+
+/** The cowrie as Western Zhou bronzes draw it: the Commons drawing (y down), scaled to a letter's height. */
+function zhouCowrie(svg: string): { path: Path; advance: number } {
+	const d = /\sd="([^"]+)"/.exec(svg)?.[1];
+	if (!d) throw new Error(`${ZHOU_COWRIE_FILE}: no path`);
+	const raw = pathOf(d);
+	const b = new opentype.Glyph({ name: 'raw', advanceWidth: 0, path: raw }).getBoundingBox();
+	const [HEIGHT, LOW, SIDE] = [820, -70, 50];
+	const k = HEIGHT / (b.y2 - b.y1);
+	const path = placed(raw, k, SIDE - b.x1 * k, 0);
+	for (const c of path.commands as Cmd[])
+		for (const y of ['y', 'y1', 'y2'] as const)
+			if (c[y] !== undefined) c[y] = b.y2 * k - c[y]! + LOW;
+	return { path, advance: Math.round((b.x2 - b.x1) * k + 2 * SIDE) };
+}
+
+export async function buildDerivedFont(
+	oldSheqelSvg: string,
+	zhouCowrieSvg: string
+): Promise<Buffer> {
 	const src = await subsetFont(readFileSync(PLEX), 'SCI$', {
 		targetFormat: 'truetype',
 		variationAxes: { wght: 600 }
@@ -679,6 +730,7 @@ export async function buildDerivedFont(oldSheqelSvg: string): Promise<Buffer> {
 	}
 
 	const deben = await debenGroup();
+	const cowrie = zhouCowrie(zhouCowrieSvg);
 	const notdef = new opentype.Glyph({
 		name: '.notdef',
 		advanceWidth: 600,
@@ -740,7 +792,13 @@ export async function buildDerivedFont(oldSheqelSvg: string): Promise<Buffer> {
 		new opentype.Glyph({ name: 'dbn', advanceWidth: deben.advance, path: deben.path }),
 		new opentype.Glyph({ name: 'uni27E0', unicode: 0x27e0, advanceWidth: 584, path: etherSign() }),
 		new opentype.Glyph({ name: 'u1F43E', unicode: 0x1f43e, advanceWidth: 620, path: sableSkin() }),
-		new opentype.Glyph({ name: 'uni20BB', unicode: 0x20bb, advanceWidth: 650, path: lubeckMark() })
+		new opentype.Glyph({ name: 'uni20BB', unicode: 0x20bb, advanceWidth: 650, path: lubeckMark() }),
+		new opentype.Glyph({
+			name: 'uni8C9D',
+			unicode: 0x8c9d,
+			advanceWidth: cowrie.advance,
+			path: cowrie.path
+		})
 	];
 	const font = new opentype.Font({
 		familyName: 'Chrono Derived Signs',
@@ -756,7 +814,7 @@ export async function buildDerivedFont(oldSheqelSvg: string): Promise<Buffer> {
 	// 𓄲, the vertical joiner and 𓈖 → the stacked group.
 	font.substitution.add('liga', { sub: [8, 9, 10], by: 11 });
 	const otf = Buffer.from(font.toArrayBuffer());
-	return subsetFont(otf, '$₵IS🫘⟠🐾₻\u{13132}\u{13430}\u{13216}', {
+	return subsetFont(otf, '$₵IS🫘⟠🐾₻貝\u{13132}\u{13430}\u{13216}', {
 		targetFormat: 'woff2',
 		keepFeatures: ['liga', 'ss01']
 	});
@@ -764,7 +822,8 @@ export async function buildDerivedFont(oldSheqelSvg: string): Promise<Buffer> {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
 	const svg = (await commonsOriginal(OLD_SHEQEL_FILE)).toString('utf8');
-	const font = await buildDerivedFont(svg);
+	const cowrie = (await commonsOriginal(ZHOU_COWRIE_FILE)).toString('utf8');
+	const font = await buildDerivedFont(svg, cowrie);
 	writeFileSync(DERIVED_FONT_PATH, font);
 	console.log(`Wrote ${DERIVED_FONT_PATH.replace(root + '/', '')} (${font.length} bytes)`);
 }

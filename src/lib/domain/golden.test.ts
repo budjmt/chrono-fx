@@ -6377,6 +6377,15 @@ describe('golden: old money for the map (R-166)', () => {
 		expect(r).toMatchObject({ ok: true, tier });
 		near(amount(r) * 31.1034768, grams, 1e-4);
 	});
+	it('converts nothing to or from the Western Zhou’s cowries, whose worth isn’t known (R-178)', () => {
+		for (const method of ['itc', 'cti', 'metal', 'wheat'] as const) {
+			const failure = { ok: false, reason: 'no-value', currency: 'X-CNS' };
+			expect(run(80, 'X-CNS', -919, 'USD', 2020, method)).toMatchObject(failure);
+			expect(run(80, 'USD', 2020, 'X-CNS', -919, method)).toMatchObject(failure);
+		}
+		expect(run(80, 'X-CNS', -919, 'X-CNS', -919, 'itc')).toMatchObject({ ok: true, factor: 1 });
+	});
+
 	it('has Japan’s coin at 2 kg of rice in 711, and 1/150 of that by about 850', () => {
 		const coins = (year: number) => run(1, 'X-XRI', year, 'X-JPK', year, 'cti');
 		near(amount(coins(711)), 41.575, 1e-4);

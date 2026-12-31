@@ -1017,6 +1017,12 @@ export const ALSO: Record<
 		// Then beside many Mamluk dirhams from Syria
 		['h:Rasulid Dynasty', 1427, 1458, true]
 	],
+	// Most of the prices are from the king's lands in Shaanxi (R-178)
+	'X-CNS': [
+		// The Zhou have no borders on the map before 1000 BCE
+		['t:CN', -1041, -1000, true],
+		['h:Zhou Dynasty', -999, -899, true]
+	],
 	'X-THC': [
 		['h:Sukhothai Kingdom', 1300, 1449, true],
 		['h:Sukhothai Kingdom', 1453, 1458, true],
@@ -1883,9 +1889,9 @@ export const STATE_NOTES: Record<ShapeRef, StateNote[]> = {
 	],
 	'h:Zhou Dynasty': [
 		{
-			from: -999,
+			from: -898,
 			to: -770,
-			text: 'Some bronze inscriptions give prices in strings of cowrie shells. What a string was worth in metal isn’t known.',
+			text: 'Earlier bronze inscriptions give prices in strings of cowrie shells. None was found from these years.',
 			source: 'ChinaKnowledge, Currencies of the Zhou period',
 			url: 'https://web.archive.org/web/20240226014027/http://www.chinaknowledge.de/History/Zhou/zhou-econ-currency.html'
 		}
@@ -2142,6 +2148,7 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 	'X-YES': [['t:YE', -324, null]],
 	'X-YER': [['t:YE', 1236, null]],
 	'X-MMA': [['t:MM', 1500, null]],
+	'X-CNS': [['t:CN', -1041, null]],
 	'X-THC': [['t:TH', 1300, null]],
 	'X-JPK': [['t:JP', 708, null]],
 	'X-XAL': (['GR', 'TR', 'SY', 'IQ', 'IR', 'EG'] as const).map((c) => [`t:${c}`, -334, null]),

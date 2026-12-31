@@ -52,7 +52,7 @@ describe('the app’s own sign fonts', () => {
 	// Firefox on Windows leaves holes where a glyph's contours overlap, at the sizes of text.
 	it.each(['derived', 'signs-new'])('%s: no glyph has overlapping contours', async (name) => {
 		const file = readFileSync(new URL(`../../src/lib/assets/fonts/${name}.woff2`, import.meta.url));
-		const text = name === 'derived' ? '$₵IS🫘⟠🐾₻' : '\u20c1\u20c2\u20c3\u20c4\u20c5';
+		const text = name === 'derived' ? '$₵IS🫘⟠🐾₻貝' : '\u20c1\u20c2\u20c3\u20c4\u20c5';
 		const sfnt = await subsetFont(file, text, {
 			targetFormat: 'sfnt',
 			keepFeatures: ['liga', 'ss01']
@@ -77,5 +77,25 @@ describe('the app’s own sign fonts', () => {
 			expect(most, `glyph ${i}`).toBe(1);
 		}
 		expect(drawn).toBeGreaterThan(2);
+	});
+
+	// A sign drawn but left out of unicode-range shows as an empty box.
+	it('are used for every sign the app draws itself', () => {
+		const css = readFileSync(new URL('../../src/lib/styles/fonts.css', import.meta.url), 'utf8');
+		const face = css.split('@font-face').find((f) => f.includes("'Drawn Signs'"))!;
+		const range = /unicode-range:([^;]+);/
+			.exec(face)![1]!
+			.trim()
+			.split(/[,\s]+/);
+		const { currencies } = JSON.parse(
+			readFileSync(new URL('../../static/data/core/catalog.json', import.meta.url), 'utf8')
+		) as { currencies: { id: string; symbol?: string; drawn?: string }[] };
+		const drawn = currencies.filter((c) => c.drawn);
+		expect(drawn.length).toBeGreaterThan(10);
+		for (const { id, symbol } of drawn)
+			for (const ch of symbol!)
+				expect(range, id).toContain(
+					`U+${ch.codePointAt(0)!.toString(16).toUpperCase().padStart(4, '0')}`
+				);
 	});
 });

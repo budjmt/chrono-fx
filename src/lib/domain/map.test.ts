@@ -722,6 +722,10 @@ it('has money in Korea, the Pyu cities, Himyar and Bornu, and silver and gold fu
 	expect(refs('X-JPK', 900)).toEqual(['h:Heian Japan']);
 	expect(rough('X-YER', 1300)).toBe(false);
 	expect(rough('X-YER', 1450)).toBe(true);
+	expect(refs('X-CNS', -1020)).toEqual(['t:CN']);
+	expect(rough('X-CNS', -1020)).toBe(true);
+	expect(refs('X-CNS', -950)).toEqual(['h:Zhou Dynasty']);
+	expect(refs('X-CNS', -850)).toEqual([]);
 	expect(refs('X-THC', 1420)).toEqual(
 		expect.arrayContaining(['h:Sukhothai Kingdom', 'h:Lan Na Kingdom', 'h:Ayutthaya Kingdom'])
 	);
