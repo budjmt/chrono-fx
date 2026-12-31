@@ -1,6 +1,6 @@
 # R-176: Where digital assets were legal, restricted or banned (research report, 2026-12-31)
 
-For ChronoFX, task R-176 from [BACKLOG.md](../../BACKLOG.md#r-176). First part: both Library of Congress surveys and ten countries. The [second part](#second-part-2026-12-31) adds Bangladesh, the surveys' absolute bans, stablecoins and seizures, and replaces the first where they differ.
+For ChronoFX, task R-176 from [BACKLOG.md](../../BACKLOG.md#r-176). First part: both Library of Congress surveys and ten countries. The [second part](#second-part-2026-12-31) adds Bangladesh, the surveys' absolute bans, stablecoins and seizures. The [third](#third-part-2026-12-31) adds the implicit bans and four large places, and changes Bolivia. A later part replaces an earlier one where they differ.
 Researched by: Claude Code (Claude Opus 5.6).
 
 Conventions: tiers as the app's. **Derived** marks arithmetic of mine. The first part uses six statuses; the [brief](TASK.md#the-statuses) now has eight.
@@ -26,7 +26,7 @@ Every row, with its quotation, address, licence and tier, is in [status.csv](dat
 | Algeria | 2018-01-01 (derived) | Banned | Buying, selling, using and **holding** | A |
 | Bangladesh | 2017-12-24 | Not known | The sources disagree | C |
 | | 2022-09-15 | Banned | Dealing, for every person and firm | A |
-| Bolivia | 2014-05-06 | Banned | Using them in the payment system, for everyone; holding isn't named | A |
+| Bolivia | 2014-05-06 | Banned (since corrected to Restricted) | Using them in the payment system, for everyone; holding isn't named | A |
 | | 2020-12-15 | Restricted | Financial firms dealing in them; electronic payments for them | B |
 | | 2024-06-25 | Legal | | A |
 | Central African Republic | 2020-10-23 | Restricted | Offering services in them | B |
@@ -189,7 +189,70 @@ The sample was looked at in light, dark, greyscale and a simulation of green-bli
 
 ## What remains
 
-- **The 42 implicit bans,** and any country in neither survey. Most of the world is _not known_.
-- **Not read:** Nepal's and Tunisia's notices, Egypt's Arabic text, and US and UK rules for the group.
-- **Before anything ships:** terms of reuse, an independent audit, and the user's decision on scope (spec §2 and D8). `HANDOFF.md` waits for the rest of the countries.
+- **Countries in neither ban list.** The 42 implicit bans are in the [third part](#third-part-2026-12-31).
+- **Not read:** Nepal's and Tunisia's notices, and Egypt's Arabic text.
+- **Before anything ships:** terms of reuse, an independent audit, and the user's decision on scope (spec §2 and D8). See the [handoff](HANDOFF.md).
 - **Contested places:** the EU's and Morocco's shapes are the app's own. Whose law is shown in Western Sahara, Crimea and Taiwan is still to be listed.
+
+# Third part, 2026-12-31
+
+The survey's 42 implicit bans, with the United States, the United Kingdom and Russia. Three helpers (Claude Code subagents) read the sources. I reviewed every row, and read again the texts behind the bans they proposed in Burundi, Libya, DR Congo, Tanzania, Kuwait and Kazakhstan.
+A script found each quotation in its saved source, apart from three read by eye in the first part.
+
+## Findings
+
+1. **Only one of the 42 implicit bans was a ban on everyone when the survey was made: Kazakhstan.** Nineteen were restrictions on banks, payments or firms. In eleven a source found no ban, three were already legal, one was unclear and seven aren't known.
+2. **Two have become bans since:** Kuwait (2023) and DR Congo (2025). Kazakhstan's ended.
+3. **Fourteen of the 42 are legal now.** Most changed between 2023 and 2026.
+4. **Only Algeria forbids holding,** of all the places read.
+5. **"Legal" often still bars paying with them,** as in Indonesia, Turkey, Vietnam and Russia. The words beside the colour say so.
+6. **A map is sound from 2018 on.** It would have a known status for 35 countries on 1 July 2018, 50 in 2021 and 79 in 2026. Before 2018 there are eight or fewer.
+
+The table now has 99 rows for 55 places. Two of the places are currency unions and one is the EU, and the counts of countries above give each member the union's status.
+
+## The 42 places
+
+| Status in November 2021 | Places |
+| --- | --- |
+| Banned to use or trade | Kazakhstan |
+| Restricted | Bolivia, Cameroon, Central African Republic, Chad, Ecuador, Gabon, Jordan, Kuwait, Lebanon, Macao, Maldives, Namibia, Nigeria, Pakistan, Palau, Republic of the Congo, Turkey, Vietnam, Zimbabwe |
+| Unclear | Tanzania |
+| No ban found | Benin, Burkina Faso, Côte d'Ivoire, DR Congo, Georgia, Lesotho, Mali, Niger, Senegal, Tajikistan, Togo |
+| Legal | Bahrain, Indonesia, United Arab Emirates |
+| Not known | Burundi, Guyana, Libya, Moldova, Oman, Saudi Arabia, Turkmenistan |
+
+| Status on 31 December 2026 | Places |
+| --- | --- |
+| Banned to use or trade | DR Congo, Kuwait |
+| Restricted | Benin, Burkina Faso, Cameroon, Central African Republic, Chad, Côte d'Ivoire, Ecuador, Gabon, Guyana, Lebanon, Macao, Maldives, Mali, Moldova, Palau, Republic of the Congo, Senegal |
+| Unclear | Tanzania |
+| No ban found | Lesotho, Niger, Togo |
+| Legal | Bahrain, Bolivia, Georgia, Indonesia, Jordan, Kazakhstan, Namibia, Nigeria, Pakistan, Turkey, Turkmenistan, United Arab Emirates, Vietnam, Zimbabwe |
+| Not known | Burundi, Libya, Oman, Saudi Arabia, Tajikistan |
+
+The three large places: the United States is _legal_ from 2020-07-22 and the United Kingdom from 2023-10-08. Russia is _restricted_ from 2021-01-01 (no paying with it) and _legal_ from 2026-09-01.
+
+## Decided on review
+
+| Place | The helper's status | Here | Why |
+| --- | --- | --- | --- |
+| Burundi, 2019 | Banned | Not known | The press said so. The words quoted from the bank say only "not legal tender" |
+| Libya, 2018 | Banned | Not known | A newspaper says everyone, the survey says banks |
+| Tanzania, 2019 | Banned, then unclear | Unclear | The bank called dealing unlawful under older rules. The country later told a regional body that it neither bans nor allows it, and a court held that trading isn't illegal |
+| DR Congo, 2025 | Banned (tier B) | Banned (tier C) | The law and the regional report on it were read only in a summary |
+| Kuwait, 2023 | Banned (tier A) | Banned (tier B) | Worded for the whole country, but addressed to firms |
+| Lebanon, 2013; Saudi Arabia, 2018 | Unclear | Not known | The texts leave a doubt, but no two authorities contradict each other |
+
+**Bolivia is corrected.** The first part called its order of 2014 a ban. The order's title limits it to the national payment system. A bar on payment alone is _restricted_ everywhere else, so it is here too.
+
+## Weakest rows
+
+- **DR Congo from 2025** and **Nepal** are bans that rest on others' accounts of the text (tier C).
+- **Restricted, for want of a licence:** in the two African unions, firms need a licence that nobody had been given. It could also be read as _legal_ with a licence.
+- **Guyana from 2026** is derived: the bar on licences ran out, but the need for one did not.
+- **Vietnam, Pakistan, Jordan, the UAE:** the start of _legal_ could move by weeks or months, by which law or licence is taken as the start. Each row says so.
+- **Not open to a script, so not read:** among others, the State Bank of Pakistan, the Bank of Russia, the regional bank commission's decision for Central Africa, and the laws of Jordan and Turkmenistan.
+
+## Rules due after 2026
+
+Moldova's licensing law (17 March 2027), the US stablecoin law (expected 18 January 2027), Russia's rule that residents use licensed firms (1 July 2027), and the UK's full licensing (25 October 2027). The table would need another pass then.

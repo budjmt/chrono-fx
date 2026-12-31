@@ -214,7 +214,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-173](#r-173) | Governments’ holdings of the eight digital assets, by date                       | P3  | done       | Claude Code |                                              |
 | [R-174](#r-174) | Exchange rates for the years that lack one                                       | P2  | done       | Claude Code |                                              |
 | [R-175](#r-175) | Blank places on the map, also those a note explains                              | P3  | open       | Claude Code |                                              |
-| [R-176](#r-176) | Where digital assets were legal, restricted or banned, by year                   | P3  | claimed    | Claude Code |                                              |
+| [R-176](#r-176) | Where digital assets were legal, restricted or banned, by year                   | P3  | handed-off | Claude Code |                                              |
 | [R-177](#r-177) | Morocco's copper falus as a currency of its own                                  | P3  | done       | Claude Code |                                              |
 | [R-178](#r-178) | What a string of Zhou cowries was worth in metal                                 | P3  | open       |             |                                              |
 | [R-179](#r-179) | Wheat, gold and silver to today: hand over to a price index                      | P2  | done       | Claude Code |                                              |
@@ -8147,6 +8147,10 @@ Bangladesh is "unclear" from 2014 and banned to use or trade from 2022. Of the 2
 Seizures: 47 rows, with sales where found. Left: the 42 "implicit" bans, the handoff, terms of reuse, and the user's decision on the app.
 
 **Claimed 2026-12-31 by Claude Code**, for the third part: the 42 "implicit" bans. The user, 2026-12-31: go on; and draw the seizures as a group of symbols in different colours, not one circle a country.
+
+**Third part done, 2026-12-31** ([handoff](investigations/R-176-digital-asset-legal-status/HANDOFF.md), [report](investigations/R-176-digital-asset-legal-status/REPORT.md#third-part-2026-12-31)).
+99 rows for 55 places. Of the 42 implicit bans, only Kazakhstan's was a ban on everyone in 2021; Kuwait and DR Congo have banned dealing since. A map would be sound from 2018 on.
+In the sample, each seizure symbol stands for a set number of coins (the user, 2026-12-31). Left: the user's decision on the app, an independent audit, and terms of reuse.
 
 - **Question:** in which countries, and between which dates, was each of the eight digital assets legal tender, legal, restricted or banned? Is that well enough dated for the map?
 - **Why this:** it asks what the map asks of any money, where it could be used and when, and it rests on published law. Holders by country are only surveyed or modelled (R-173).
