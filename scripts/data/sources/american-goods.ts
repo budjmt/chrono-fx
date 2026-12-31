@@ -2,7 +2,7 @@
  * Goods that were money in the Americas, and day wages of Spanish America (R-136, 2026-12-29): Aztec
  * cotton cloaks, Oaxaca's copper axe-money, Potosí's coca, Paraguay's peso hueco, Chiloé's boards, the
  * Muisca's cotton cloths, sugar in the English West Indies and California's clam-shell beads; and, added
- * 2026-12-31, the Quijos' strings of bone beads (R-136's axe-money.md). Each point
+ * 2026-12-31, the Quijos' strings of bone beads and the Pastos' (R-136's axe-money.md). Each point
  * is a rate that its source states, or simple arithmetic on one (derived). Years without one have no
  * value. The evidence, with what was left out, is in docs/research/investigations/R-136-silver-pesos/
  * REPORT.md, section 35.
@@ -103,7 +103,8 @@ export const AMERICAN_GOODS: Currency[] = [
 		1897,
 		{ wiki: 'Shell money' }
 	),
-	// The years of the two reports that value it: Ortegón's of 1577 and Lobato de Sosa's of about 1595.
+	// From Ortegón's report of 1577 to the tribute paid in strings in 1604. Lobato de Sosa's report of about
+	// 1595 has its worth in coin.
 	good(
 		'X-ECQ',
 		'Quijos bone-bead string (carato)',
@@ -119,7 +120,24 @@ export const AMERICAN_GOODS: Currency[] = [
 			'Ecuador'
 		],
 		1577,
-		1595
+		1604
+	),
+	// Owed as tribute by the lists of 1558 and of 1570–71; priced in the second.
+	good(
+		'X-COQ',
+		'Pasto bone-bead fathom (chaquira)',
+		[
+			'chaquira',
+			'braza de chaquira',
+			'bone beads',
+			'bead money',
+			'Pasto',
+			'Pastos',
+			'Nariño',
+			'Colombia'
+		],
+		1558,
+		1571
 	)
 ];
 
@@ -218,33 +236,49 @@ export const AXES_IXTLILXOCHITL = read(
 );
 
 // ── The Quijos' bone beads ────────────────────────────────────────────────────
-// Oberem and Hartmann report two manuscripts, which weren't seen: Diego de Ortegón's report of 1577 and
-// Diego Lobato de Sosa's memorial of about 1595 (f. 1v). Hartmann follows Oberem in part.
+// Diego de Ortegón's report of 1577 is in print whole (Oberem 1958), read on the page image. Diego Lobato
+// de Sosa's memorial of about 1595 (f. 1v) wasn't seen: Oberem, Hartmann and Salomon report it, the last
+// two after Oberem at least in part.
+/** The same page has a claim about payment for sex, which isn't used or quoted (docs/sensitivities.md). */
+const ORTEGON = (quote: string) =>
+	read(
+		'Ortegón, D. de (1577), report on the province of Quijos, ff. 2–3, in Oberem, U. (1958). Diego de Ortegóns Beschreibung der «Gobernación de los Quijos, Zumaco y la Canela». Zeitschrift für Ethnologie 83, p. 235',
+		'https://digi.evifa.de/viewer/image/1552306660907/245/',
+		quote
+	);
+const SALOMON = (page: number | string, quote: string | string[]) =>
+	read(
+		`Salomon, F. (2011). Los señores étnicos de Quito en la época de los incas, 2nd ed. Quito: Instituto Metropolitano de Patrimonio and Universidad Andina Simón Bolívar, ${typeof page === 'number' ? 'p.' : 'pp.'} ${page}`,
+		'https://openlibrary.org/books/OL31294730M',
+		quote
+	);
 const OBEREM = (page: number, quote: string | string[]) =>
 	read(
 		`Oberem, U. (1974). Trade and Trade Goods in the Ecuadorian Montaña. In P. J. Lyon (ed.), Native South Americans, p. ${page}`,
 		`https://books.google.com/books?id=KTr7DwAAQBAJ&pg=PA${page}`,
 		quote
 	);
-const HARTMANN = (quote: string | string[], report = '') =>
+const HARTMANN = (quote: string | string[]) =>
 	read(
-		`${report}Hartmann, R. (1971), in Archiv für Völkerkunde 25, p. 44`,
+		`Hartmann, R. (1971), in Archiv für Völkerkunde 25, p. 44`,
 		'https://books.google.com/books?id=DncLAAAAIAAJ&q=mitayos',
 		quote
 	);
-export const CARATO_MARKET = HARTMANN(
-	[
-		'de ocho a ocho días en ciertas partes tienen señaladas donde se juntan a un mercado que llaman ellos gato',
-		'allí venden lo que tienen así rropa como joyas de oro comyda e otras cosas'
-	],
-	'Ortegón, D. de (1577), report on the province of Quijos, in '
+export const CARATO_MARKET = ORTEGON(
+	'de ocho a ocho dias en ciertas partes tienen señaladas donde se juntan a un mercado que llaman ellos gato y alli venden lo que tienen asi rropa como joyas de oro comyda e otras cosas de la tierra trocando uno por otro'
 );
 const TOMIN = 'una de estas chaquiras correspondía al valor de un tomín (= un real)';
 const MITAYOS = 'Servían para pagar a los mitayos';
 const CARATO_TOMIN = HARTMANN(TOMIN);
 export const CARATO_MITAYOS = HARTMANN(MITAYOS);
 export const CARATO_WORTH = HARTMANN([TOMIN, MITAYOS]);
-export const CARATO_UNIT = OBEREM(348, 'strings of twenty-four small bone beads');
+export const CARATO_UNIT = ORTEGON(
+	'tienen una manera de rresgate que llaman carato que son unos hilillos de quentas pequeñas de huesso como abalorio que tienen veynte y cuatro quentezuelas e se alquylan entre ellos por un dia para trabajar e dan sus comydas e rresgates por ello'
+);
+export const CARATO_1604 = SALOMON(174, [
+	'Hacia 1595, Diego Lobato de Sosa informó sobre su equivalencia en moneda, avaluando la sarta en un tomín',
+	'en 1604 algunos quijos pagaron su tributo en carato'
+]);
 export const CARATO_END = OBEREM(
 	356,
 	'The old forms of trade reported to us, especially from Hatunquijos, are not found after the 17th century.'
@@ -258,34 +292,41 @@ export const QUIJOS_LAND = read(
 		'La rebelión de 1578 fue el inicio de un nuevo período para la región.'
 	]
 );
-const QUITO_1576 = 'Relaciones geográficas de Indias: Perú, vol. III. Madrid, 1897';
+const QUITO_REPORTS = 'Relaciones geográficas de Indias: Perú, vol. III. Madrid, 1897';
+/** The low gold of Quito's markets: what it was worth, and its fineness. */
+const MARKET_GOLD = read(
+	`Report of the treasury officers of Quito, 1576, in ${QUITO_REPORTS}, p. 2`,
+	'https://archive.org/details/b24871771_0003/page/n49',
+	'vale un peso de plata marcada un peso y dos tomines deste oro, y sale despues de fundido á once y á doce y á trece y á catorce quilates'
+);
+const OFFICES = `Report on the offices of the Audiencia of Quito, 1582 or soon after, in ${QUITO_REPORTS}`;
+/** The gold of the tribute assessments that the Audiencia made to the end of 1582. */
+const TRIBUTE_GOLD = read(
+	`${OFFICES}, p. 24`,
+	'https://archive.org/details/b24871771_0003/page/n71',
+	'Está tasado cada indio de los encomendados de esta cibdad á peso y medio de oro de diez y nueve quilates y tres granos'
+);
 const QUITO_TOMIN = [
-	read(
-		`Report of the treasury officers of Quito, 1576, in ${QUITO_1576}, p. 2`,
-		'https://archive.org/details/b24871771_0003/page/n49',
-		'vale un peso de plata marcada un peso y dos tomines deste oro'
-	),
-	read(
-		`Report on the offices of the Audiencia of Quito (undated), in ${QUITO_1576}, p. 25`,
-		'https://archive.org/details/b24871771_0003/page/n72',
-		[
-			'en oro á razón de 450 maravedís cada un peso de 22 quilates y medio',
-			'un peso de la dicha plata, que vale nueve reales'
-		]
-	)
+	MARKET_GOLD,
+	read(`${OFFICES}, p. 25`, 'https://archive.org/details/b24871771_0003/page/n72', [
+		'por cédula nueva y general se los mandan pagar en el dicho oro á razon de á 556 maravedis cada un peso de los dichos quilates',
+		'un peso de la dicha plata, que vale nueve reales'
+	])
 ];
 /**
  * What a tomín could be in the Audiencia of Quito then, in reales (derived). Low gold of the markets:
- * 10 tomines to a silver peso of 9 reales. Good gold: an eighth of a peso of 450 maravedís, at 34 to the real.
+ * 10 tomines to a silver peso of 9 reales. Good gold, 22½ carats: an eighth of a peso of 556 maravedís, at 34
+ * to the real. The older rate, 450, would make it 1.65.
  */
 const LOW_GOLD_TOMIN = 9 / 10;
-const GOOD_GOLD_TOMIN = 450 / 8 / 34;
+const GOOD_GOLD_TOMIN = 556 / 8 / 34;
 const TOMIN_RANGE =
-	'At Quito then a tomín could be worth from nine tenths of a real, in the low gold of its markets, to about one and two thirds, in good gold: 8.9 to 4.8 strings to the dollar (derived).';
+	'By reports of 1576 and about 1582, a tomín at Quito could be worth from nine tenths of a real, in the low gold of its markets, to about two, in good gold: 8.9 to 3.9 strings to the dollar (derived).';
 const CARATO_RATE = [
 	OBEREM(348, 'one of these strings was worth one tomín'),
 	OBEREM(357, 'The tomín is an old silver coin (= 1 real = 1/8 peso)'),
 	CARATO_TOMIN,
+	CARATO_1604,
 	...QUITO_TOMIN
 ];
 export const CARATOS: Point[] = [
@@ -306,7 +347,17 @@ export const CARATOS: Point[] = [
 		high: 8 / LOW_GOLD_TOMIN,
 		tier: 'D',
 		source: 'oberem-1974',
-		how: `One tomín a string between Spaniards and Indigenous people, by Diego Lobato de Sosa’s report of about 1595, as two historians give it, one partly after the other. Both take the tomín as a silver real, an eighth of the Spanish dollar. ${TOMIN_RANGE}`,
+		how: `One tomín a string between Spaniards and Indigenous people, by Diego Lobato de Sosa’s report of about 1595, as historians give it, the later ones after the first at least in part. They take the tomín as a silver real, an eighth of the Spanish dollar. ${TOMIN_RANGE}`,
+		cites: CARATO_RATE
+	},
+	{
+		years: [1596, 1604],
+		value: 8,
+		low: 8 / GOOD_GOLD_TOMIN,
+		high: 8 / LOW_GOLD_TOMIN,
+		tier: 'E',
+		source: 'oberem-1974',
+		how: `An estimate: the rate reported about 1595, one silver real a string, carried on to 1604, when some Quijos paid their tribute in strings. ${TOMIN_RANGE}`,
 		cites: CARATO_RATE
 	}
 ];
@@ -562,6 +613,72 @@ export const CLOTHS: Point[] = [
 		'D',
 		'Two gold pesos of 13 carats, the value set for tribute in 1599–1603.',
 		VANEGAS_THESIS(108, ['Valor en pesos 13 quilates', '33,783 2 ps 67,566'])
+	)
+];
+
+// ── The Pastos' bone beads ────────────────────────────────────────────────────
+// Salomon reports the book of the tribute assessment of San Juan de Pasto and Almaguer, 1570–71 (AGI, Quito
+// 60:2), which wasn't seen. He gives its price for a fathom, and the uses of the beads.
+export const CHAQUIRA_PRICE = SALOMON(
+	362,
+	'De acuerdo con una lista de precios de 1570 (AGI/S Aud. Quito 60: 2:f.217v), cada braza valía dos tomines de oro o, en otras palabras, la sexta parte del valor de una manta de algodón, dos tercios del de una libra de algodón hilado o un cuarto del de una carga de ají.'
+);
+export const CHAQUIRA_TRIBUTE = SALOMON(
+	362,
+	'desde los 1550 se volvió un tributo igualmente ubicuo exigido por los encomenderos para su propio uso. La cuota usual era de “media braza” o “una braza” por tributario por año al señor étnico y un monto igual al encomendero.'
+);
+const RED_OR_WHITE = [
+	'Las “cuentas coloradillas o de hueso blanco” aparecen por una larga faja de la Sierra norte',
+	'En Colombia, eran producidos en enormes cantidades para el tributo de todas clases incluso el tributo a los españoles',
+	'Igual que el oro, eran intercambiables por bienes de todas clases. Las fuentes son unánimes al decir que eran de hueso, y de color rojo o blanco.'
+];
+export const CHAQUIRA_MONEY = SALOMON(174, RED_OR_WHITE);
+/** The first of his passages on their page, which cites them all together. */
+export const CHAQUIRA_FIRST = SALOMON('174 and 361–62', RED_OR_WHITE);
+/** A settler's evidence of 1570, on the Pastos' markets. */
+export const CHAQUIRA_MARKET = SALOMON(361, [
+	'lo mesmo petates que los hazen en cantidad y los venden por oro y chaquira',
+	'corrobora que el oro y la chakira eran objetos de riqueza cuasi-monetarios'
+]);
+export const CHAQUIRA_1558 = read(
+	'Tribute list of Chapal, 30 November 1558, by Bishop García Díez Arias and Tomás López, from Ares Queija, B. (1989), Libro de tributos 1558–1559 (Madrid), in Cortés Moreno, J. V., El tributo de los indios (Puerres, Nariño)',
+	'https://puerres.com.co/cultura/historia-cultura/el-tributo-de-los-indios/',
+	'ziento y quarenta y quatro bracas de chaquira'
+);
+export const PASTO_LAND = SALOMON(
+	386,
+	'habitaba la parte sur de la actual provincia de Nariño, Colombia, y las partes vecinas a ella del Carchi'
+);
+/** Fathoms to the troy ounce of fine gold, at two tomines, eighths of a peso, of so many carats. */
+const fathoms = (carats: number) => TROY_OUNCE / (((2 / 8) * PESO_WEIGHT * carats) / 24);
+const TRIBUTE_CARATS = 19.75;
+const FATHOM_HOW = `The gold’s fineness isn’t given: the 19¾ carats of the Audiencia of Quito’s tribute assessments is assumed, ${(TROY_OUNCE / fathoms(TRIBUTE_CARATS)).toFixed(2)} g of fine gold a fathom (derived). The range is from the 22½ carats of good gold to the 11 of the poorest in Quito’s markets.`;
+const fathom = (years: [Year, Year], tier: Tier, how: string, more: Citation[] = []): Point => ({
+	years,
+	value: fathoms(TRIBUTE_CARATS),
+	low: fathoms(22.5),
+	high: fathoms(11),
+	tier,
+	source: 'salomon-2011',
+	how: `${how} ${FATHOM_HOW}`,
+	cites: [CHAQUIRA_PRICE, ...more, TRIBUTE_GOLD, MARKET_GOLD, GOLD_PESO]
+});
+export const FATHOMS: Point[] = [
+	fathom(
+		[1558, 1569],
+		'E',
+		'An estimate: the price of 1570, two gold tomines a fathom of beads, carried back to 1558, when Pasto towns already had to pay beads by the fathom as tribute.',
+		[CHAQUIRA_1558]
+	),
+	fathom(
+		[1570, 1570],
+		'D',
+		'Two tomines, eighths of a gold peso, for a fathom of beads, by a price list of 1570 in the book of a Spanish tribute assessment, as a historian gives it. It may be the assessors’ valuation, not a market price.'
+	),
+	fathom(
+		[1571, 1571],
+		'E',
+		'An estimate: the price of 1570, two gold tomines a fathom of beads, carried on to 1571, the last year of the assessment.'
 	)
 ];
 
@@ -961,18 +1078,18 @@ export const AMERICAN_WAGES: AncientAnchor[] = [
 		[1577, 1577],
 		1,
 		'D',
-		'oberem-1974',
-		'A day’s work among the Quijos, east of Quito: one string of 24 bone beads, by Diego de Ortegón’s report of 1577, as a historian gives it.',
-		[OBEREM(348, 'worth a day’s work')]
+		'oberem-1958',
+		'A day’s work among the Quijos, east of Quito: they hired one another for a day for a string of 24 bone beads, by Diego de Ortegón’s report of 1577. He doesn’t say how many strings, and historians read it as one.',
+		[CARATO_UNIT, OBEREM(348, 'worth a day’s work')]
 	),
 	wage(
 		'X-ECQ',
-		[1578, 1595],
+		[1578, 1604],
 		1,
 		'E',
-		'oberem-1974',
+		'oberem-1958',
 		'A day’s work among the Quijos: the string of beads reported in 1577, carried on as an estimate. By a report of about 1595, strings also paid mitayos, Indigenous people forced to work for Spaniards. It isn’t said how many a day.',
-		[OBEREM(348, 'worth a day’s work'), CARATO_MITAYOS]
+		[CARATO_UNIT, OBEREM(348, 'worth a day’s work'), CARATO_MITAYOS]
 	)
 ];
 export const AMERICAN_WAGE_CITES = WAGE_CITES;

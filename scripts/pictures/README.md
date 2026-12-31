@@ -1244,6 +1244,9 @@ Currencies catalogued since the last pass (R-128).
 - **Ethnologisches Museum, Berlin:** a necklace of glass beads and monkeys' teeth from the Napo, given by Wilh. Schroeter in 1907 (X-ECQ, V A 61299, CC BY-NC-SA 4.0). **A stand-in, and its caption says so:** the money was strings of small bone beads.
 - **Not used:** Commons's `Bia value cowry shell.png`, a spotted shell that isn't the money cowrie.
 
+**The Pastos' bone beads (`X-COQ`), added the same day (R-136): no picture.** Searched without a find: Commons's categories for the Nariño and Tuza cultures and for the Nariño and Carchi artefacts in the Museo de América, and the Metropolitan Museum's collection for a
+necklace from Nariño. The Metropolitan's eight other results for "Nariño" weren't opened. Commons has painted bowls of the Tuza culture from the Los Angeles County Museum of Art, in the public domain. They come from the same country but aren't money, so none is used.
+
 ## Pictures from the wrong region replaced, 2026-12-31
 
 All 155 currencies with one picture were checked. Twelve pictures came from somewhere else, or from a place not known, and were replaced.

@@ -9,9 +9,16 @@ import {
 	AXES,
 	AXES_IXTLILXOCHITL,
 	AXES_TETIQUIPA,
+	CARATO_1604,
 	CARATO_END,
 	CARATO_MARKET,
 	CARATO_MITAYOS,
+	CHAQUIRA_1558,
+	CHAQUIRA_MARKET,
+	CHAQUIRA_MONEY,
+	CHAQUIRA_PRICE,
+	CHAQUIRA_TRIBUTE,
+	PASTO_LAND,
 	QUIJOS_LAND
 } from './american-goods.js';
 import {
@@ -444,16 +451,34 @@ export const NOTES: Note[] = [
 	},
 	{
 		id: 'X-ECQ',
-		text: 'The Quijos, between the rivers Coca and Napo, held weekly markets. By about 1595 the strings also paid mitayos, Indigenous people forced to work for Spaniards. The Quijos rose against Spanish rule in 1578, between the two reports that value the strings. The dates are those of the reports, not of the beads. The old forms of trade there are not found after the seventeenth century. The Quijos are one of the Indigenous nationalities of Ecuador’s Amazon today.',
+		text: 'The Quijos, between the rivers Coca and Napo, held weekly markets. By about 1595 the strings also paid mitayos, Indigenous people forced to work for Spaniards. The Quijos rose against Spanish rule in 1578, between the two reports that value the strings. In 1604 some paid their tribute in strings. The dates here are those of the records, not of the beads. The old forms of trade there are not found after the seventeenth century. The Quijos are one of the Indigenous nationalities of Ecuador’s Amazon today.',
 		cites: [
 			QUIJOS_LAND,
 			CARATO_MARKET,
 			CARATO_MITAYOS,
+			CARATO_1604,
 			CARATO_END,
 			read(
 				'En la Amazonía ecuatoriana habitan 11 nacionalidades indígenas. El Oriente, 7 August 2023',
 				'https://www.eloriente.com/articulo/en-la-amazonia-ecuatoriana-habitan-11-nacionalidades-indigenas/41062',
 				'Los Quijos son un pueblo ancestral que se encuentra en Napo.'
+			)
+		]
+	},
+	{
+		id: 'X-COQ',
+		text: 'The beads were of red or white bone, and like gold they could be exchanged for goods of all kinds. A historian calls them almost money (“cuasi-monetarios”). The Pasto towns had to give them as tribute, both to their own lords and, from the 1550s, to Spaniards who held colonial grants of their tribute. The price comes from a Spanish assessment of the tribute due from Indigenous towns around San Juan de Pasto, so the map shows today’s Nariño. The dates here are those of two tribute records, of 1558 and 1570–71, not of the beads. The Pastos lived on both sides of today’s border, in Nariño and in Carchi, Ecuador. They are an Indigenous people of both countries today.',
+		cites: [
+			CHAQUIRA_MONEY,
+			CHAQUIRA_MARKET,
+			CHAQUIRA_TRIBUTE,
+			CHAQUIRA_1558,
+			CHAQUIRA_PRICE,
+			PASTO_LAND,
+			read(
+				'Carrión Sánchez, C. P. (2015). Desafiando al Estado-nación: Reclamos de autonomía del pueblo pasto. Universitas Humanística 80, p. 135',
+				'https://www.redalyc.org/pdf/791/79135351006.pdf',
+				'ubicados en zona fronteriza al norte de Ecuador y al sur de Colombia en la parte central del Departamento de Nariño y en el norte de la Provincia del Carchi'
 			)
 		]
 	},

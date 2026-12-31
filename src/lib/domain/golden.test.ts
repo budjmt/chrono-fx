@@ -4998,16 +4998,33 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(at(1580)).toMatchObject({ ok: true, tier: 'E' });
 		// What a tomín could be at Quito: good gold, or the low gold of its markets.
 		const point = history.fx['X-ECQ']!.anchors!.find((a) => a.year === 1595)!;
-		near(point.low!, (8 * 34 * 8) / 450, 1e-5);
+		near(point.low!, (8 * 34 * 8) / 556, 1e-5);
 		near(point.high!, 80 / 9, 1e-5);
 		// A day's work each, by Ortegón's report of 1577 and not by Mexico's or Potosí's pay.
 		const work = (y: number) => run(3, 'X-ECQ', y, 'X-XWG', y, 'cti');
-		for (const y of [1577, 1595]) near(amount(work(y)), 3, 1e-5);
+		for (const y of [1577, 1595, 1604]) near(amount(work(y)), 3, 1e-5);
 		expect(work(1577)).toMatchObject({ ok: true, tier: 'D' });
 		expect(work(1595)).toMatchObject({ ok: true, tier: 'E' }); // carried on
-		// Neither report speaks of earlier or later years.
+		// Strings were still paid as tribute in 1604: carried on.
+		near(amount(at(1604)), 1 / 8, 1e-5);
+		expect(at(1604)).toMatchObject({ ok: true, tier: 'E' });
+		// No record speaks of earlier or later years.
 		expect(run(1, 'X-ECQ', 1560, 'X-XSD', 1560, 'cti').ok).toBe(false);
 		expect(run(1, 'X-ECQ', 1620, 'X-XSD', 1620, 'cti').ok).toBe(false);
+	});
+
+	it('values the Pastos’ fathoms of bone beads in gold (R-136)', () => {
+		const run1 = (y: number) => run(1, 'X-COQ', y, 'XAU', y, 'cti');
+		// Two tomines, a quarter of a gold peso of 4.6 g, by the price list of 1570, at 19¾ carats
+		for (const y of [1558, 1570, 1571])
+			near(amount(run1(y)) * 31.1034768, ((4.6 / 4) * 19.75) / 24, 1e-5);
+		expect(run1(1570)).toMatchObject({ ok: true, tier: 'D' });
+		for (const y of [1558, 1571]) expect(run1(y)).toMatchObject({ ok: true, tier: 'E' });
+		// From good gold of 22½ carats to the poorest of Quito's markets, 11.
+		const point = history.fx['X-COQ']!.anchors!.find((a) => a.year === 1570)!;
+		near(point.low! / point.value, 19.75 / 22.5, 1e-5);
+		near(point.high! / point.value, 19.75 / 11, 1e-5);
+		for (const y of [1550, 1580]) expect(run1(y).ok).toBe(false);
 	});
 
 	it('counts days of work in the wages of Mexico, 1486–1815 (R-136)', () => {

@@ -19,10 +19,15 @@ import {
 	AXES_MOTOLINIA,
 	AXES_TETIQUIPA,
 	BEAD_MAKING,
+	CARATO_1604,
 	CARATO_END,
 	CARATO_MARKET,
 	CARATO_UNIT,
 	CARATO_WORTH,
+	CHAQUIRA_FIRST,
+	CHAQUIRA_MARKET,
+	CHAQUIRA_PRICE,
+	CHAQUIRA_TRIBUTE,
 	SAGUIER
 } from './american-goods.js';
 import { CHUMASH_TRADE, DENTALIUM_MONEY, DENTALIUM_STRINGS } from './american-goods-more.js';
@@ -2626,9 +2631,19 @@ export const HISTORIES: History[] = [
 		]
 	},
 	{
-		// Ortegón's words of 1577 on the market first; then the unit and its worth.
+		// Ortegón's words of 1577 on the market and the unit first; then its worth.
 		id: 'X-ECQ',
-		excerpts: [es(CARATO_MARKET), en(CARATO_UNIT), es(CARATO_WORTH), en(CARATO_END)]
+		excerpts: [
+			es(CARATO_MARKET),
+			es(CARATO_UNIT),
+			es(CARATO_WORTH),
+			es(CARATO_1604),
+			en(CARATO_END)
+		]
+	},
+	{
+		id: 'X-COQ',
+		excerpts: [es(CHAQUIRA_FIRST), es(CHAQUIRA_MARKET), es(CHAQUIRA_TRIBUTE), es(CHAQUIRA_PRICE)]
 	},
 	{
 		id: 'X-PYH',

@@ -1,6 +1,6 @@
 # R-136: axe-money and bead money, a second search
 
-Claude Code, 2026-12-31. Part of [R-136](../../BACKLOG.md#r-136). Sections 35 to 39 of [REPORT.md](REPORT.md) hold the
+Claude Code, 2026-12-31, with Ortegón's report and Salomon's book added later the same day. A second audit moved the gold of `X-COQ` from 22½ carats to 19¾. Part of [R-136](../../BACKLOG.md#r-136). Sections 35 to 39 of [REPORT.md](REPORT.md) hold the
 first searches.
 
 ## Result
@@ -9,7 +9,7 @@ first searches.
 | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | A rate for copper axe-money in Ecuador or Peru        | None found. Nothing added, and no estimate made ([why](#no-estimate-for-the-andes)).                                                                     |
 | What working axes or copper cost in early Quito       | Only a smith's charges for iron and steel tools. Not used.                                                                                               |
-| A value for _chaquira_ (beads) near Quito             | **Found for the Quijos, east of Quito**: a string of 24 bone beads was a day's work in 1577 and one tomín about 1595. Added as `X-ECQ`, D and E.         |
+| A value for _chaquira_ (beads) near Quito | **Found twice.** The Quijos, east of Quito: a string of 24 bone beads was a day's work in 1577 and one tomín about 1595 (`X-ECQ`, D and E). The Pastos, to the north: a fathom was two gold tomines in 1570 (`X-COQ`, D and E). |
 | More values for Mexico's axe-money (`X-MXH`)          | None. The letter of 1548 is still the only one. Four more dated witnesses to its use are now on its page, with a note on its dates and area.             |
 
 ## The Quijos' bead strings (`X-ECQ`)
@@ -17,22 +17,28 @@ first searches.
 In the sixteenth century the Quijos lived between the rivers Coca and Napo, about the Spanish town of Baeza (Ospina 1992, p. 4). The
 sources call the unit a _carato_: a string of 24 small bone beads.
 
-| Year       | Worth of a string | Source                                                                                                                                                                              |
-| ---------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1577       | a day's work      | Diego de Ortegón's report on the province, in Oberem (1974), [p. 348](https://books.google.com/books?id=KTr7DwAAQBAJ&pg=PA348): "worth a day's work". Salomon (1987, p. 66) gives the date |
-| about 1595 | one tomín         | Diego Lobato de Sosa's memorial, f. 1v, in Oberem (1974), p. 348 with [note 7, p. 357](https://books.google.com/books?id=KTr7DwAAQBAJ&pg=PA357): "one of these strings was worth one tomín" |
-| about 1595 | one tomín         | the same memorial, in Hartmann (1971), _Archiv für Völkerkunde_ 25, [p. 44, n. 8](https://books.google.com/books?id=DncLAAAAIAAJ&q=mitayos): "correspondía al valor de un tomín (= un real)" |
+| Year | Worth of a string | Source |
+| --- | --- | --- |
+| 1577 | a day's work | Diego de Ortegón's report of 1 February 1577, f. 3, printed whole in Oberem (1958), [p. 235](https://digi.evifa.de/viewer/image/1552306660907/245/): "tienen veynte y cuatro quentezuelas e se alquylan entre ellos por un dia para trabajar e dan sus comydas e rresgates por ello" |
+| about 1595 | one tomín | Diego Lobato de Sosa's memorial, f. 1v, in Oberem (1974), [p. 348](https://books.google.com/books?id=KTr7DwAAQBAJ&pg=PA348) with [note 7, p. 357](https://books.google.com/books?id=KTr7DwAAQBAJ&pg=PA357): "one of these strings was worth one tomín" |
+| about 1595 | one tomín | the same memorial, in Hartmann (1971), _Archiv für Völkerkunde_ 25, [p. 44, n. 8](https://books.google.com/books?id=DncLAAAAIAAJ&q=mitayos): "correspondía al valor de un tomín (= un real)" |
+| 1604 | still paid as tribute | Salomon (2011), p. 174, from Oberem (1971, I, pp. 171–72): "en 1604 algunos quijos pagaron su tributo en carato" |
 
-These pages were read as page images in a browser. The second, independent check could not open them, as Google Books asked it to
-prove it was not a robot. Hartmann follows Oberem in part, so the two are not separate witnesses.
+Ortegón's report was read on the page image. It says nothing of the strings' worth in coin. It doesn't say how many strings
+paid for a day: one is Oberem's reading, and Salomon's.
+
+Oberem (1974) and Hartmann were read as page images in a browser. The second, independent check could not open them, as Google Books
+asked it to prove it was not a robot. Salomon, read later from a copy in the user's cache, gives the same value from Oberem. He and
+Hartmann follow Oberem at least in part, so the three are one witness.
 
 **In the app**
 
-- 1595: 8 strings to the Spanish dollar (derived: 8 reales to the dollar, one real a string), with a range of 4.8 to 8.9. D, as the
-  manuscript was read only through two historians.
+- 1595: 8 strings to the Spanish dollar (derived: 8 reales to the dollar, one real a string), with a range of 3.9 to 8.9. D, as the
+  memorial was read only through historians.
 - 1577–94: the same rate, carried back across the rising of 1578. E.
-- A day's work: one string, D in 1577 and E in 1578–95, carried on. The memorial of 1595 says that strings paid _mitayos_, Indigenous
-  people forced to work for Spaniards, but the pages read don't say how many a day.
+- 1596–1604: the same rate, carried on to the tribute paid in strings. E.
+- A day's work: one string, D in 1577 and E in 1578–1604, carried on. D, not C, as it is one Spanish official's account. The memorial of
+  1595 says that strings paid _mitayos_, Indigenous people forced to work for Spaniards, but the pages read don't say how many a day.
 - Outside these years: no value. Oberem says that the old forms of trade there are not found after the seventeenth century (p. 356).
 - Area: Napo province (`EC-N`). The colonial province also reached Ávila, in today's Orellana, but the bead money is reported
   for Hatunquijos, about Baeza.
@@ -47,12 +53,12 @@ has a range. All figures in the last two columns are derived.
 | current silver                    | "un peso de la dicha plata, que vale nueve reales" ([III, p. 25][rgi25])              | 1.125     | 7.1                   |
 | current silver, court fees        | "á tomin por cada hoja […] ques un real y un cuarto" ([III, p. 26][rgi26])            | 1.25      | 6.4                   |
 | gold, Puerto Viejo                | "un tomin de oró, que vale real y medio" ([I, p. 28][rgi28])                          | 1.5       | 5.3                   |
-| good gold at 450 maravedís a peso | "en oro á razón de 450 maravedís cada un peso de 22 quilates y medio" (III, p. 25)   | 1.65      | 4.8                   |
+| good gold, the older rate | "en oro á razon de 450 maravedis cada un peso de 22 quilates y medio" (III, p. 25) | 1.65 | 4.8 |
+| good gold, by a new decree | "á 556 maravedis cada un peso de los dichos quilates" (III, p. 25) | 2.04 | 3.9 |
 
-The first row takes the marked silver peso at the nine reales of p. 25. The same page says that a new decree rated that gold at 556
-maravedís, which would make 3.9 strings. That was the rate for officials' salaries, and is left out of the range. The volumes are the
-_Relaciones geográficas de Indias: Perú_, I (1881) and III (1897), read on the page images. The reports on pp. 25–26 and on Puerto Viejo are
-undated there.
+The first row takes the marked silver peso at the nine reales of p. 25. Both rates for good gold are those of officials' salaries. The
+report on pp. 24–26 is of 1582 or soon after, as it counts the assessments made "hasta fin del año de [15]82" (p. 24). The one on Puerto
+Viejo is undated there. The volumes are the _Relaciones geográficas de Indias: Perú_, I (1881) and III (1897), read on the page images.
 
 [rgi2]: https://archive.org/details/b24871771_0003/page/n49
 [rgi25]: https://archive.org/details/b24871771_0003/page/n72
@@ -68,15 +74,46 @@ undated there.
   under 1591–92. It looks like a different document (inferred).
 - **Hartmann's article title** was not confirmed, so the citation gives the journal and page.
 
-**Left out:** a source also repeats a colonial writer's claim about payment for sex with Indigenous women. The app doesn't use or quote
-it, though the linked page shows it. It should not be added later.
+**Left out:** Ortegón's report also claims payment for sex with Indigenous women, which later works repeat, and the sale of enslaved
+people, cannibalism and incest. It is one hostile official's account. The app doesn't use or quote any of this, though the linked pages
+show it. It should not be added later.
 
-**Not the same thing**
+**Not the same thing:** Cieza de León (_La crónica del Perú_, 1922 edition, [p. 166](https://archive.org/details/lacrnicadelper00ciez/page/n205))
+tells of over 1,500 pesos given for under a pound of red _chaquira_ at Quimbaya, in Colombia, as an example of Spaniards overcharging.
 
-- The Pasto towns, to the north, owed _chaquira_ by the fathom (_braza_) as tribute in 1558 and 1570–71, beside cloth, fowls and
-  gold pesos. The lists give amounts and no values (a thesis of the Universidad Mariana, tables 7 to 36).
-- Cieza de León (_La crónica del Perú_, 1922 edition, [p. 166](https://archive.org/details/lacrnicadelper00ciez/page/n205)) tells
-  of over 1,500 pesos given for under a pound of red _chaquira_ at Quimbaya, in Colombia, as an example of Spaniards overcharging.
+## The Pastos' fathoms of beads (`X-COQ`)
+
+The Pasto towns lay in what is now southern Nariño, Colombia, and next to it in Carchi, Ecuador (Salomon 2011, p. 386). Salomon was read from
+a copy in the user's cache.
+
+| Year | What it says | Source |
+| --- | --- | --- |
+| 1558 | Chapal owed 144 fathoms (_brazas_) a year, Canchala 130 and Tescual 140 or 144, beside as many cloths | Tomás López Medel's lists, in [Cortés Moreno](https://puerres.com.co/cultura/historia-cultura/el-tributo-de-los-indios/), from Ares Queija, _Libro de tributos_ (1989), dated 30 November 1558 |
+| from the 1550s | half a fathom or one a year from each tributary to his lord, and as much to the _encomendero_ | Salomon, p. 362 |
+| 1570 | petates (mats) sold "por oro y chaquira" | a settler's evidence, in Salomon, p. 361 (AGI, Quito 60:2, ff. 206v–207r) |
+| 1570 | **a fathom was worth two tomines of gold** | a price list, in Salomon, p. 362 (the same book, f. 217v) |
+
+Salomon adds what that made in other goods: a sixth of a cotton cloth, two thirds of a pound of spun cotton, or a quarter of a load of
+chilli. The lists of tribute themselves give amounts and no values (a thesis of the Universidad Mariana, tables 7 to 36).
+
+**In the app**
+
+- 1570: 32.9 fathoms to the troy ounce of fine gold (derived: a quarter of a peso of 4.6 g and 19¾ carats is 0.95 g). D, as the price
+  list was read only through a historian.
+- 1558–69: the same, carried back to the first list of tribute found. E. 1571: carried on to the last year of the assessment. E.
+- **The gold's fineness isn't given.** 19¾ carats is assumed. The Audiencia of Quito, whose judge made the Pasto assessment, set its own
+  towns' tribute "á peso y medio de oro de diez y nueve quilates y tres granos" by 1582
+  ([_Relaciones geográficas_ III, p. 24](https://archive.org/details/b24871771_0003/page/n71), read on the page image; Salomon, p. 136, has the
+  same). The range runs from good gold, 22½ carats (28.8 fathoms), to the poorest of Quito's market gold, 11 carats (59 fathoms; III, p. 2).
+- `X-COT` in 1555 is E for want of a fineness. This is D, as the fineness comes from the same court's own assessments of tribute.
+- The list stands in the assessors' book, so it may be their valuation and not a market price (inferred).
+- A tomín is taken as the usual eighth of a peso.
+- Area: Nariño (`CO-NAR`). The book covers the towns of San Juan de Pasto and Almaguer. Salomon uses the list for the Pastos. Carchi came
+  under Quito, and no price was found there.
+- The beads were of bone, red or white, "intercambiables por bienes de todas clases" (Salomon, p. 174) and "cuasi-monetarios" (p. 361). He
+  thinks the Quijos' strings and these too much alike for chance, but takes them for two things.
+
+**Not known:** how many beads made a fathom, and what a day's work was worth in them.
 
 ## Axe-money in the Andes: what was read
 
@@ -95,6 +132,8 @@ it, though the linked page shows it. It should not be added later.
 - **Rostworowski (1970):** the Chincha report says that copper had a fixed price by the _marco_, but not what it was.
 - **Quito's council** set smiths' charges: a new edge on an axe was one peso, or two if the smith found the iron and steel (1534–38), and
   making a large axe 3½ pesos with the customer's metal (1539–43). These are for iron tools. The scanned text was read, not the page images.
+- **Salomon (2011), pp. 176–78:** axes were bride gifts and grave goods in the highlands, and "hachuelas" were what the people of the coast
+  "más estiman" at the end of the sixteenth century. An _encomendero_ had 1,500 axes made to pay a debt. No price for one.
 - **Montalvo-Puente and others (2026), the _Relaciones geográficas_ of Peru, vols. 1–4, Las Casas, and Jaramillo Arango (2015):** no
   rate.
 
@@ -144,11 +183,13 @@ fullest study since, give no other.
 
 ## What could not be read
 
-- **The best next step for `X-ECQ`:** Ortegón's report of 1577, printed by Oberem in _Zeitschrift für Ethnologie_ 83 (1958), pp. 230–51
-  (the market and the _caratos_ at pp. 234–38, by Hechler 2023); and Lobato de Sosa's memorial in Landázuri (ed.), _La Gobernación de los
-  Quijos_ (Iquitos, 1989), which Ospina cites at pp. 384–88. The beads are on its first leaf, so perhaps before p. 384.
-- Oberem, _Los Quijos_ (1980), pp. 41–42, which a history of Baeza is said to cite for both values.
-- Salomon, _Los señores étnicos de Quito_ (2011, pp. 176–78). ResearchGate has the author's copy, as a download only.
+- **The best next step for `X-ECQ`:** Lobato de Sosa's memorial in Landázuri (ed.), _La Gobernación de los Quijos_ (Iquitos, 1989), which Ospina
+  cites at pp. 384–88. The beads are on its first leaf, so perhaps before p. 384. An article of 2020 with almost the same title (Uribe
+  Taborda and others, _Universitas_ 32) was read. It doesn't have the memorial or the beads.
+- **The best next step for `X-COQ`:** the price list of 1570 itself (AGI, Quito 60:2, f. 217v), which may also give the gold's fineness. Calero,
+  _Chiefdoms under Siege_ (1997), uses the same book.
+- Oberem, _Los Quijos_ (1980), pp. 41–42, which a history of Baeza is said to cite for both values; or the first edition (1971), I, pp. 171–72.
 - Salomon (1987) in full; Szászdi (1980); Holm (1966–80). Not found free to read.
 - The _Información_ of 1554 (Scholes and Adams 1957), which may value the axes paid as tribute.
-- Refused to scripts, and not pressed: archive.org's search inside lent books, si.edu, tesis.pucp.edu.pe, academia.edu.
+- Refused to scripts, and not pressed: archive.org's search inside lent books, si.edu, tesis.pucp.edu.pe, academia.edu,
+  repositorio.flacsoandes.edu.ec (Salomon's edition of 1980) and repositorio.banrep.gov.co.

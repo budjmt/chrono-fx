@@ -34,6 +34,7 @@ const FIRST: Record<CurrencyId, CurrencyColour> = {
 	'X-BRP': { hue: 36, shade: -0.1 }, // Maranhão cotton cloth (vara)
 	'X-CLT': { hue: 192, shade: 0.07 }, // Chiloé alerce board
 	'X-COB': { hue: 276, shade: 0.07 }, // Colombian paper peso (1886–1905)
+	'X-COQ': { hue: 228, shade: -0.1 }, // Pasto bone-bead fathom (chaquira)
 	'X-COR': { hue: 270, shade: 0.07, chroma: 0.55 }, // Colombian real
 	'X-COT': { hue: 0, shade: -0.1 }, // Muisca cotton cloth (manta)
 	'X-CRM': { hue: 180, shade: -0.1 }, // Costa Rican cacao peso

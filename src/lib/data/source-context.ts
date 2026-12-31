@@ -1451,9 +1451,23 @@ export const CONTEXT: Record<
 	'oberem-1974': {
 		group: 'fx',
 		tier: 'D',
-		tierNote: 'E for 1577–94 in silver, and for a day’s work after 1577.',
+		tierNote: 'E for 1577–94 and 1596–1604.',
 		context:
-			'What a string of the Quijos’ bone beads was worth in Spanish silver and in days of work, from two colonial reports, as a historian gives them.'
+			'What a string of the Quijos’ bone beads was worth in Spanish silver, from a report of about 1595, as a historian gives it.'
+	},
+	'oberem-1958': {
+		group: 'fx',
+		tier: 'D',
+		tierNote: 'E after 1577.',
+		context:
+			'What the Quijos paid for a day’s work in strings of bone beads, from a Spanish judge’s report of 1577.'
+	},
+	'salomon-2011': {
+		group: 'fx',
+		tier: 'D',
+		tierNote: 'E for 1558–69 and 1571.',
+		context:
+			'What a fathom of the Pastos’ bone beads was worth in gold, from a Spanish assessment of their tribute in 1570–71, as a historian gives it.'
 	},
 	'harlow-1926': {
 		group: 'fx',

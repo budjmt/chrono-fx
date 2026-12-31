@@ -85,6 +85,7 @@ describe('the goods that were money in the Americas', () => {
 			'X-COT',
 			'X-CLT',
 			'X-ECQ',
+			'X-COQ',
 			'X-PYH'
 		);
 		const alike: string[] = [];

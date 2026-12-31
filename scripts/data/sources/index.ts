@@ -4646,7 +4646,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'oberem-1974': {
 		id: 'oberem-1974',
-		name: 'Oberem, Trade in the Ecuadorian Montaña (1974): the Quijos’ bone beads, 1577–95',
+		name: 'Oberem, Trade in the Ecuadorian Montaña (1974): the Quijos’ bone beads, about 1595',
 		url: 'https://books.google.com/books?id=KTr7DwAAQBAJ&pg=PA348',
 		license: 'Copyright; figures cited as facts, with short quotes',
 		ref: {
@@ -4656,6 +4656,36 @@ export const SOURCES: Record<string, Source> = {
 			title: 'Trade and Trade Goods in the Ecuadorian Montaña',
 			detail: 'In P. J. Lyon (ed.), Native South Americans, pp. 348 and 356–57',
 			url: 'https://books.google.com/books?id=KTr7DwAAQBAJ&pg=PA348'
+		}
+	},
+	'oberem-1958': {
+		id: 'oberem-1958',
+		name: 'Ortegón’s report on the Quijos (1577), in Oberem (1958): a day’s work in bone beads',
+		url: 'https://digi.evifa.de/viewer/image/1552306660907/240/',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Oberem, U.',
+			date: '1958',
+			title:
+				'Diego de Ortegóns Beschreibung der «Gobernación de los Quijos, Zumaco y la Canela»: Ein ethnographischer Bericht aus dem Jahre 1577',
+			detail: 'Zeitschrift für Ethnologie, 83, pp. 230–51',
+			url: 'https://digi.evifa.de/viewer/image/1552306660907/240/'
+		}
+	},
+	'salomon-2011': {
+		id: 'salomon-2011',
+		name: 'Salomon, Los señores étnicos de Quito (2011): the Pastos’ bone beads, 1570',
+		url: 'https://openlibrary.org/books/OL31294730M',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Salomon, F.',
+			date: '2011',
+			title: 'Los señores étnicos de Quito en la época de los incas',
+			detail:
+				'2nd ed. Quito: Instituto Metropolitano de Patrimonio and Universidad Andina Simón Bolívar, pp. 174, 361–62 and 386',
+			url: 'https://openlibrary.org/books/OL31294730M'
 		}
 	},
 	'harlow-1926': {

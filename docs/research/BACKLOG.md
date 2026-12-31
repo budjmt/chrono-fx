@@ -3612,8 +3612,10 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   from Alden 1976 (§40 there). Gallica's reports on the colonial banks give no rate for `X-GPF` before 1883 (E stays).
   2026-12-31: axe-money searched again ([axe-money.md](investigations/R-136-silver-pesos/axe-money.md)). `X-ECQ` added: the Quijos'
   strings of bone beads, east of Quito, 1577–95 (D, E). Still no rate for axe-money in Ecuador and Peru, and no estimate made, as it
-  would mislead. Leads: the two reports behind `X-ECQ`, Ortegón's (Oberem, _Zeitschrift für Ethnologie_ 83, 1958, pp. 230–51) and Lobato
-  de Sosa's (Landázuri, 1989, to p. 388).
+  would mislead.
+  2026-12-31: Ortegón's report on the Quijos read in print (Oberem 1958), and `X-ECQ` carried on to 1604 (E). `X-COQ` added: the Pastos'
+  fathoms of bone beads, two gold tomines in 1570 (D), 1558–71 (Salomon 2011). Leads: Lobato de Sosa's memorial of about 1595 (Landázuri,
+  1989, to p. 388), and the price list of 1570 itself (AGI, Quito 60:2, f. 217v; Calero 1997).
   <a id="r-044"></a>
 
 **Closed 2026-12-24 by Claude Code** (commit `R-037, …: …`). A verdict for each chain the question names:

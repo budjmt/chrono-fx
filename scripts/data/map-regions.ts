@@ -427,6 +427,7 @@ export const REGIONS: Record<CurrencyId, string[]> = {
 	'X-VER': ['VE-A', 'VE-X', 'VE-M', 'VE-O'], // Caracas and Margarita
 	'X-COT': ['CO-CUN', 'CO-BOY'],
 	'X-ECQ': ['EC-N'], // Hatunquijos, about Baeza, between the Coca and the Napo
+	'X-COQ': ['CO-NAR'], // the towns about San Juan de Pasto; the price is from their Spanish tribute assessment
 	'X-BRA': ['BR-RJ', 'BR-BA'],
 	'X-BRP': ['BR-MA', 'BR-PI'],
 	'X-BRK': ['BR-PA'],
@@ -2226,6 +2227,7 @@ export const SOMEWHERE_IN: Record<CurrencyId, true | string[]> = {
 	'X-AGS': true,
 	'X-USB': true, // R-136: goods, beside other money
 	'X-ECQ': true,
+	'X-COQ': true,
 	'X-MAI': true,
 	'X-USK': true,
 	'X-USL': true,

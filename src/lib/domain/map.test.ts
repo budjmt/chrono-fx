@@ -812,6 +812,7 @@ describe('goods that were money in a part of a country (R-136)', () => {
 		expect(refs('X-USB', 1890)).toEqual(['r:X-CLAM-BEADS']);
 		expect(refs('X-USM', 1823)).toEqual(['r:X-CHUMASH']);
 		expect(refs('X-ECQ', 1595)).toEqual(['r:EC-N']);
+		expect(refs('X-COQ', 1570)).toEqual(['r:CO-NAR']);
 	});
 });
 
