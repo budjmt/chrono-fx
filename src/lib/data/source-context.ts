@@ -3407,7 +3407,7 @@ export const CONTEXT: Record<
 		tierNote:
 			'D where a dollar cost five times the official rate or more on the parallel market; B where the parallel market asked no more, or there wasn’t one.',
 		context:
-			'Rates the reliability of official exchange rates for 1946–1998: where a dollar cost over 10% more on the parallel (black) market than the official rate shown, or one of several, it is rated C (Uncertain). Also gives the rate itself for about 160 years between 1942 and 1987 that no other source has, or has right (China, Indonesia, Japan, Nicaragua, Chile, Turkey, Bolivia and others).'
+			'Rates the reliability of official exchange rates for 1946–1998: where a dollar cost over 10% more on the parallel (black) market than the official rate shown, or one of several, it is rated C (Uncertain). Also gives the rate itself for about 200 years between 1942 and 1987 that no other source has or has right, or when few people could buy at the official one (China, Indonesia, Japan, Chile, Turkey, Bolivia, Ghana, Guinea, Uganda and others).'
 	},
 	'irr-unified': {
 		group: 'fx',

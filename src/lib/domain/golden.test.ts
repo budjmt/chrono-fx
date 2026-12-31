@@ -3099,6 +3099,22 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(tierAt(history.fx.ARS!, 1993)).toBe('A');
 	});
 
+	it('has the black market’s rate where the official one was closed to most people (R-174)', () => {
+		for (const [id, from, values] of [
+			['GHC', 1977, [9.201, 8.955, 15.563, 15.867, 26.25, 61.667]],
+			['GNS', 1981, [73.079, 98.333, 128.083, 283.417, 310.667]],
+			['UGS', 1975, [53.333, 72.583, 51.9, 78.583, 68.083, 75.667]]
+		] as const)
+			values.forEach((v, i) => {
+				near(at(history.fx[id]!, from + i)!, v, 1e-6);
+				expect(tierAt(history.fx[id]!, from + i), `${id} ${from + i}`).toBe('D');
+			});
+		// The years beside them keep the official rate.
+		near(at(history.fx.GHC!, 1976)!, 1.149, 0.001);
+		near(at(history.fx.GNS!, 1980)!, 18.97, 0.001);
+		near(at(history.fx.UGS!, 1974)!, 7.136, 0.001);
+	});
+
 	it('has the price of notes in Switzerland for six currencies, 1941–44 (R-174)', () => {
 		// Read off the BIS's graph: a point either way moves the smallest of them by a quarter or so.
 		for (const [id, values] of [

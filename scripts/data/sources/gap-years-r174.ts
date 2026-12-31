@@ -1045,8 +1045,111 @@ const DINAR_1953 = mean(
 		)
 	)
 );
-/** These replace an official rate that another source gives; the year's note says what that was. */
-export const R174_REPLACE: CrossRate[] = (
+// ── Three African currencies at the black market's rate ────────────────────────
+// The user's decision of 2026-12-31: the official rate was closed to most people
+// (docs/research/investigations/R-174-missing-rates/OFFICIAL-RATES.md). Yearly averages of the monthly figures.
+const GHANA_LICENCES = book(
+	'imf-areaer-1982',
+	190,
+	'For cases not requiring the provision of official foreign exchange, there is a special license by which specific goods could be imported in commercial quantities.'
+);
+const GHANA_COCOA = book(
+	'kiguel-oconnell-1995',
+	18,
+	'the smuggling that diverted the majority of the cocoa crop to neighboring'
+);
+const GUINEA_1983 = book(
+	'imf-areaer-1984',
+	225,
+	'Application of the official exchange rate is limited for the time being to exchange transactions effected through the official channel; all other exchange transactions are effected through a free parallel market.'
+);
+const GUINEA_1984 = book(
+	'imf-areaer-1985',
+	235,
+	'all other exchange transactions are effected through a tolerated but strictly illegal parallel market.'
+);
+const GUINEA_1985 = book('imf-areaer-1986', 258, [
+	'Only foreign exchange transactions of the public sector and the mining companies take place at the official exchange rate.',
+	'The exchange rate in the second market is GS 36 per F 1'
+]);
+const UGANDA_1979 = book(
+	'wb-uganda-1979',
+	11,
+	'the black market is at the same time far from being peripheral -- a large proportion of transactions clearly do take place at these rates.'
+);
+const BLACK_MARKET = 'The black market’s rate, the average of monthly figures.';
+const AFRICA: CrossRate[] = (
+	[
+		...(
+			[
+				[1977, 9.201, '1.15'],
+				[1978, 8.955, '1.15 until June, then 2.75 from late August'],
+				[1979, 15.563, '2.75'],
+				[1980, 15.867, '2.75'],
+				[1981, 26.25, '2.75'],
+				[1982, 61.667, '2.75']
+			] as const
+		).map(([year, rate, official]) => [
+			'GHC',
+			year,
+			rate,
+			`${year === 1979 ? 'The black market’s rate, the average of the six months known.' : BLACK_MARKET} The official one was ${official}, for licensed imports and for cocoa sold to the state. ${
+				year < 1981
+					? `That few others could buy at it is known from 1981–82, and inferred here. ${cited(GHANA_LICENCES)}`
+					: `Other goods came in without official dollars, and much of the cocoa was smuggled out. ${cited(GHANA_LICENCES, GHANA_COCOA)}`
+			}`
+		]),
+		...(
+			[
+				[1981, 73.079, '20.9'],
+				[1982, 98.333, '22.4'],
+				[1983, 128.083, '23.1'],
+				[1984, 283.417, '24.1'],
+				[1985, 310.667, '24.3']
+			] as const
+		).map(([year, rate, official]) => [
+			'GNS',
+			year,
+			rate,
+			`${BLACK_MARKET} The official one was ${official}, for the state and the mines. ${
+				year < 1983
+					? `Others are known to have used the parallel market in 1983; that they already did is inferred. ${cited(GUINEA_1983)}`
+					: year === 1983
+						? cited(GUINEA_1983)
+						: year === 1984
+							? cited(GUINEA_1984)
+							: `A second legal rate, from October, came to about 290 (derived, through the French franc). ${cited(GUINEA_1985)}`
+			}`
+		]),
+		...(
+			[
+				[1975, 53.333, '7.42'],
+				[1976, 72.583, '8.27'],
+				[1977, 51.9, '8.26'],
+				[1978, 78.583, '7.74'],
+				[1979, 68.083, '7.48'],
+				[1980, 75.667, '7.42']
+			] as const
+		).map(([year, rate, official]) => [
+			'UGS',
+			year,
+			rate,
+			`${BLACK_MARKET} The official one was ${official}, at which coffee, most of the exports, was paid for. ${
+				year < 1979 ? 'The World Bank’s account is of 1979; that it held earlier is inferred. ' : ''
+			}${cited(UGANDA_1979)}`
+		])
+	] as [CurrencyId, number, number, string][]
+).map(([id, year, ratio, note]) => ({
+	id,
+	to: 'USD',
+	year,
+	ratio,
+	tier: 'D',
+	source: 'reinhart-parallel',
+	note
+}));
+
+const REPLACED: CrossRate[] = (
 	[
 		[
 			'X-FRR',
@@ -1114,6 +1217,8 @@ export const R174_REPLACE: CrossRate[] = (
 	source,
 	note
 }));
+/** These replace an official rate that another source gives; the year's note says what that was. */
+export const R174_REPLACE: CrossRate[] = [...REPLACED, ...AFRICA];
 
 const DINAR: CrossRate[] = (
 	[
@@ -2034,6 +2139,9 @@ export const R174_LINKS: Record<CurrencyId, CurrencyId> = {
 };
 
 export const R174_CITES: { label: string; cite: Citation }[] = [
+	...[GHANA_LICENCES, GHANA_COCOA].map((cite) => ({ label: 'GHC 1977–82', cite })),
+	...[GUINEA_1983, GUINEA_1984, GUINEA_1985].map((cite) => ({ label: 'GNS 1981–85', cite })),
+	{ label: 'UGS 1975–80', cite: UGANDA_1979 },
 	...[SIAM_MINT, SIAM_1906, SIAM_1908].map((cite) => ({ label: 'THB 1903–07', cite })),
 	...[
 		SA_ECONOMY,

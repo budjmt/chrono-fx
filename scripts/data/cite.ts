@@ -4212,6 +4212,20 @@ export const BOOKS = {
 		file: '.cache/books/pl-mp-2024-347.pdf',
 		offset: 0
 	},
+	'wb-uganda-1979': {
+		citation:
+			'World Bank (1979). The Rehabilitation of Uganda: A Preliminary Progress Report, report 2744-UG (pages of the PDF)',
+		url: 'https://documents1.worldbank.org/curated/en/783441468350200813/pdf/multi0page.pdf',
+		file: '.cache/books/wb-uganda-1979.pdf',
+		offset: 0
+	},
+	'kiguel-oconnell-1995': {
+		citation:
+			'Kiguel, M. and O’Connell, S. A. (1995). “Parallel Exchange Rates in Developing Countries”, World Bank Research Observer 10(1) (pages of the PDF)',
+		url: 'https://documents1.worldbank.org/curated/en/690401468766186922/pdf/multi0page.pdf',
+		file: '.cache/books/kiguel-oconnell-1995.pdf',
+		offset: 0
+	},
 	'wb-uganda-1987': {
 		citation: 'World Bank (1987). Report on a proposed credit to Uganda',
 		url: 'https://documents1.worldbank.org/curated/en/169341468110057350/pdf/multi-page.pdf',

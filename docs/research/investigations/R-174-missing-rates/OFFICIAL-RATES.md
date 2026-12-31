@@ -1,6 +1,7 @@
 # R-174 · Official rates far from the market's: who could use them?
 
-2026-12-31, Claude Code. Evidence for a decision; **no rate has been changed**.
+2026-12-31, Claude Code. Evidence for a decision. **Decided the same day by the user:** group 1 below (Guinea 1981–85, Ghana 1977–82, Uganda 1975–80) now has the
+black-market rate, D, with the official one in the note. The app's figures quoted here are those before the change. The other groups are open.
 
 In about 150 currency-years of 1946–98 a dollar cost at least three times the app's official rate on the black market
 (Reinhart and Rogoff's workbook, "RR" below). The first count, about 130, missed Korea, Laos and Turkey, whose names didn't match.
@@ -109,7 +110,7 @@ The IMF's reports read here start in 1981, so the earlier cases need other sourc
 
 ## Recommendation
 
-1. **Switch to the black-market rate, D:** Guinea 1981–85, Ghana 1977–82 and Uganda 1975–80: 17 currency-years.
+1. **Switch to the black-market rate, D:** Guinea 1981–85, Ghana 1977–82 and Uganda 1975–80: 17 currency-years. **Done.** Ghana 1979 averages the six months the workbook has.
 2. **Use the legal market rate, C:** Egypt 1987–89 and Nigeria 1995–98 once their yearly averages are found; Guatemala and El Salvador 1985, Haiti
    1989–90 and Syria 1985–86 if more than a year-end figure is found.
 3. **Keep the rest**, with the market's rate in the note, until there is better evidence. Bolivia, Austria and Korea come first.
