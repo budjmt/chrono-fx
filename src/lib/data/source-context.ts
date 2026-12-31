@@ -4920,7 +4920,7 @@ export const CONTEXT: Record<
 		context:
 			'The silver found in a museum’s coins of ancient Yemen, tested without damage. The weight is a typical one from another source, and coins varied a lot.'
 	},
-	'album-checklist': {
+	'album-yemen': {
 		group: 'fx',
 		tier: 'E',
 		context:

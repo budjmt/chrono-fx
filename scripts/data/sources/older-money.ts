@@ -1322,7 +1322,7 @@ const YER_POINTS: Point[] = [
 		years: [1236, 1458],
 		grams: 1.85,
 		tier: 'E',
-		source: 'album-checklist',
+		source: 'album-yemen',
 		how: 'One dirham of about 1.85 g, taken as fine silver. No test of its silver was found, so the value is a ceiling.',
 		cites: [LISTED.YER]
 	}

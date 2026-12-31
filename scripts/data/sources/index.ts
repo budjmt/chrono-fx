@@ -3663,8 +3663,8 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://d-nb.info/1231947721/34'
 		}
 	},
-	'album-checklist': {
-		id: 'album-checklist',
+	'album-yemen': {
+		id: 'album-yemen',
 		name: 'Album, Checklist of Islamic Coins: Yemen',
 		url: 'https://www.stevealbum.com/pdfs/ChecklistOfIslamicCoins3rdEdition2011Free.pdf',
 		license: 'Figures cited as facts, with short quotes',
