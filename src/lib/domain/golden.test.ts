@@ -1546,8 +1546,18 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(amount(run(1, 'DEM', 1985, 'YUD', 1985)), 93.2, 0.02);
 		// Cost of living 1969 = 100: 67 in 1965, 617 in 1980, across the 100:1 redenomination.
 		near(amount(run(100, 'X-YUF', 1965, 'YUD', 1980)), 617 / 67, 0.001);
-		// Before 1955 the IMF has only a par few transactions used; from 1955 the settlement rate.
-		expect(at(history.fx['X-YUF']!, 1954) ?? null).toBeNull();
+		// Before 1955 the IMF has only a par few transactions used; from March 1954 the settlement rate,
+		// and in 1952–53 the market where firms sold part of what they earned (R-174).
+		near(at(history.fx['X-YUF']!, 1954)!, (672 * 257 + 632 * 31) / 288, 1e-5);
+		near(at(history.fx['X-YUF']!, 1952)!, 600, 1e-5);
+		expect([1947, 1952, 1953, 1954].map((y) => tierAt(history.fx['X-YUF']!, y))).toEqual([
+			'D',
+			'D',
+			'E',
+			'C'
+		]);
+		for (const y of [1946, 1948, 1949, 1950, 1951])
+			expect(at(history.fx['X-YUF']!, y) ?? null, String(y)).toBeNull();
 		near(amount(run(632, 'X-YUF', 1957, 'USD', 1957)), 1, 0.001);
 		// The 1965 survey (1960 = 100) has 83 for 1956 and 140 for 1964.
 		near(amount(run(100, 'X-YUF', 1956, 'X-YUF', 1964)), 100 * (140 / 83), 0.001);
@@ -3046,6 +3056,31 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-DER', 1945]
 		] as const)
 			expect(run(1, id, y, 'USD', y, 'cti').ok, `${id} ${y}`).toBe(false);
+	});
+
+	it('has market or trading rates where the official one was hardly used, 1945–52 (R-174)', () => {
+		const perDollar = (id: string, y: number) => at(history.fx[id]!, y)!;
+		// Paris: 130 to 250 francs in 1945, then the workbook's monthly average (3.11667 and 2.6 new francs).
+		near(perDollar('X-FRR', 1945), 190, 1e-5);
+		near(perDollar('X-FRR', 1946), 311.667, 1e-5);
+		near(perDollar('X-FRR', 1947), 260, 1e-5);
+		// Rome: 305, 267, 305 and 307 lire.
+		near(perDollar('ITL', 1945), 296, 1e-5);
+		// The official 3.80 rupiah and 7.60 for the certificate.
+		near(perDollar('X-IDP', 1951), 3.8 + 7.6, 1e-5);
+		near(perDollar('X-IDP', 1950), 10.13, 1e-3);
+		for (const [id, y] of [
+			['X-FRR', 1945],
+			['X-FRR', 1947],
+			['ITL', 1945]
+		] as const)
+			expect(tierAt(history.fx[id]!, y), `${id} ${y}`).toBe('D');
+		// Money that moved freely to France keeps its fixed value in francs.
+		for (const id of ['XOF', 'DJF'])
+			near(amount(run(1, id, 1947, 'X-FRR', 1947, 'cti')), 1.7, 1e-4);
+		near(amount(run(1, 'X-DZR', 1946, 'X-FRR', 1946, 'cti')), 1, 1e-4);
+		// Syria and Lebanon's pound had its own market.
+		near(perDollar('X-LSP', 1947), 119.107 / 54.35, 1e-4);
 	});
 
 	it('estimates the yen of 1943–45 by black-market food prices, for the yen alone (R-174)', () => {
@@ -7953,7 +7988,8 @@ describe('golden: France 1946–49 and Israel 1952–55 (R-011, 2026-12-11)', ()
 		};
 	};
 	it('takes the Fed’s free franc for 1948–49 at B, with the official rate in the note', () => {
-		expect(at('X-FRR', 1947)).toMatchObject({ source: 'fed-bms-1941-1970', tier: 'A' });
+		// 1947 at the black market's rate since R-174; the official one was 119.
+		expect(at('X-FRR', 1947)).toMatchObject({ source: 'reinhart-parallel', tier: 'D' });
 		near(at('X-FRR', 1948).value!, 100 / 0.324, 1e-6);
 		near(at('X-FRR', 1949).value!, 100 / 0.3017, 1e-6);
 		expect(at('X-FRR', 1949)).toMatchObject({ source: 'fed-bms-1941-1970', tier: 'B' });
@@ -9948,8 +9984,8 @@ describe('golden: currencies named in other currencies’ articles (2026-12-21)'
 	it('starts the Cypriot pound in 1879 and the Djibouti franc in 1909 (2026-12-25)', () => {
 		for (const y of [1879, 1900, 1913]) near(rate('CYP', 'GBP', y), 1, 1e-4);
 		for (const y of [1909, 1930, 1944]) near(rate('DJF', 'X-FRR', y), 1, 1e-4);
-		// Not at par after 1945: the IMF's 70, 126 and 214.392 to the dollar.
-		near(rate('DJF', 'USD', 1947), 70, 1e-3);
+		// Not at par after 1945: 1.70 French francs (R-174), then the IMF's 126 and 214.392 to the dollar.
+		near(rate('DJF', 'X-FRR', 1947), 1 / 1.7, 1e-3);
 		near(rate('DJF', 'USD', 1948), 126, 1e-3);
 		near(rate('DJF', 'USD', 1949), 214.392, 1e-3);
 	});

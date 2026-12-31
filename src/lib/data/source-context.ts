@@ -4345,6 +4345,41 @@ export const CONTEXT: Record<
 		context:
 			'A thesis that gives the open market’s yearly average for 1947 and its first and last rates, for a time when the official rate was under half as many baht to the dollar.'
 	},
+	'time-1945-franc': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The range on the Paris black market when US soldiers were paid at 50 francs to the dollar, about August 1945.'
+	},
+	'southard-1946': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What dollar notes and pounds fetched on Rome’s black market on four days between April and June 1945.'
+	},
+	'gatt-w7-16': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What importers in Indonesia paid for a dollar in 1950–52: the official rate and the exchange certificate that went with it.'
+	},
+	'frus-yugoslavia-1947': {
+		group: 'fx',
+		tier: 'D',
+		context: 'The US embassy in Belgrade on what dinars cost outside the country in July 1947.'
+	},
+	'oenb-ws13-2007': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The dinar on the market opened in 1952, where Yugoslav firms sold part of the foreign money they earned. Two rounded figures; the app’s 1953 is an estimate between them, rated E.'
+	},
+	'bsi-dinar-history': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The rate Yugoslav trade was settled at from March 1954, when the official rate was used for little.'
+	},
 	'imes-2018-e-17': {
 		group: 'fx',
 		tier: 'E',

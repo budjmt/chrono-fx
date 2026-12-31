@@ -22,6 +22,10 @@ const MARKET_SOURCES = new Set([
 	'xjp-ve',
 	'sakharet-1957',
 	'imes-2018-e-17',
+	'time-1945-franc',
+	'southard-1946',
+	'frus-yugoslavia-1947',
+	'oenb-ws13-2007',
 	'frus-china-1944',
 	'sl-fews-fx',
 	...MARKET_YEAR_SOURCES

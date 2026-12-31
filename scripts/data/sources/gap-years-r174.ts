@@ -985,6 +985,177 @@ export const R174_YEN: CrossRate[] = (
 	note: `An estimate from prices, not a rate anyone dealt at: practically nobody could change yen into dollars. It takes the black market’s 160 yen to the dollar in March 1946 back by the black-market prices of rice, sweet potatoes, potatoes, eggs and sugar (derived). ${how} It could be several times too low: one source has 875 yen in February 1946. ${cited(YEN_PRICES, YEN_875)}`
 }));
 
+// ── Market or trading rates in place of an official one hardly anyone could use ─
+const TIME_1945 = read(
+	'“France: Bonus”, Time, 3 September 1945',
+	'https://content.time.com/time/magazine/article/0,9171,855227,00.html',
+	'the official rate of 50 francs to the dollar, v. the black-bourse rate of 130 to 250 francs'
+);
+const CAFFERY_1947 = FRUS(
+	'1947, vol. III',
+	'frus1947v03/d461',
+	'document 461',
+	'Paris, 19 June 1947',
+	['The franc on the black market has fallen in the past week from 225 to 268 per dollar']
+);
+const SOUTHARD = read(
+	'Southard, F. A. (1946). Some European Currency and Exchange Experiences: 1943–1946. Essays in International Finance 7, Princeton University, p. 4',
+	'https://ies.princeton.edu/pdf/E7.pdf',
+	'The Rome black-market quotations in May and June, 1945'
+);
+const GATT_RUPIAH = read(
+	'General Agreement on Tariffs and Trade, W.7/16, 11 October 1952 (Indonesia)',
+	'https://www.wto.org/gatt_docs/English/SULPDF/91850240.pdf',
+	'is actually the same as the former official rate of Rupiah 3.80 per US Dollar, plus the price of the then existing foreign exchange certificate'
+);
+const HANSARD_RUPIAH = read(
+	'Hansard, HC Deb 22 February 1951, written answers, “Indonesia (Exchange Rate)”',
+	'https://api.parliament.uk/historic-hansard/written-answers/1951/feb/22/indonesia-exchange-rate',
+	'The effective rate of exchange with sterling is therefore about 32 rupiahs to the pound'
+);
+const DINAR_1947 = FRUS(
+	'1947, vol. IV',
+	'frus1947v04/d568',
+	'document 568',
+	'Belgrade, 22 July 1947, point 4',
+	['Yugoslav dinars can be purchased outside of the country at a fifth the official rate']
+);
+const DINAR_MARKET = read(
+	'Stojanović, B. (2008). Exchange Rate Regimes of the Dinar 1945–1990. Workshops: Proceedings of OeNB Workshops 13, Oesterreichische Nationalbank, p. 206',
+	'https://web.archive.org/web/20251108220411/https://www.oenb.at/dam/jcr:dceeca43-b473-407e-8586-d81a3ae554cd/stojanovic_tcm16-80905.pdf',
+	[
+		'the average free floating rate was around 600 dinars per U.S. dollar',
+		'When the free floating rate at the end of 1953 reached 2,000 dinars per U.S. dollar'
+	]
+);
+const DINAR_SETTLEMENT = read(
+	'Banka Slovenije, Zgodovina deviznih tečajev 1945–1998, §5',
+	'https://www.bsi.si/sl/statistika/devizni-tecaji/zgodovina-deviznih-tecajev-1945-1998',
+	'672'
+);
+/** The free market’s dinar in 1953, on a straight line of logs from mid-October 1952 to the end of 1953. */
+const DINAR_1953 = mean(
+	Array.from({ length: 12 }, (_, i) =>
+		logLine(
+			[
+				[-2.5, 600],
+				[12, 2000]
+			],
+			i + 0.5
+		)
+	)
+);
+/** These replace an official rate that another source gives; the year's note says what that was. */
+export const R174_REPLACE: CrossRate[] = (
+	[
+		[
+			'X-FRR',
+			1945,
+			mean([130, 250]),
+			'D',
+			'time-1945-franc',
+			`The middle of the range on the Paris black market about August 1945, 130 to 250 francs (derived). The official rate was 50 until 26 December, then 119. ${cited(TIME_1945)}`
+		],
+		[
+			'X-FRR',
+			1946,
+			311.667,
+			'D',
+			'reinhart-parallel',
+			'The black market’s rate, the average of monthly figures. The official one was 119 francs to the dollar.'
+		],
+		[
+			'X-FRR',
+			1947,
+			260,
+			'D',
+			'reinhart-parallel',
+			`The black market’s rate, the average of monthly figures. The official one was 119 francs to the dollar. The US ambassador reported 225 to 268 in June. ${cited(CAFFERY_1947)}`
+		],
+		[
+			'ITL',
+			1945,
+			mean([305, 267, 305, 307]),
+			'D',
+			'southard-1946',
+			`Rome’s black market: 305, 267, 305 and 307 lire for a dollar note on four days from 28 April to 30 June, averaged (derived). Dollars with a yellow seal, the Allied forces’ own, fetched 100 to 270. The official rate was 100. ${cited(SOUTHARD)}`
+		],
+		[
+			'X-IDP',
+			1950,
+			(3.8 * 61 + 11.4 * 304) / 365,
+			'C',
+			'gatt-w7-16',
+			`What a buyer of dollars paid: 3.80 rupiah until March, then 11.40 with the exchange certificate that went with every purchase, weighted by days (derived). Exporters received about 7.60. On the black market a dollar cost about 24.50 (Reinhart and Rogoff). ${cited(GATT_RUPIAH)}`
+		],
+		[
+			'X-IDP',
+			1951,
+			11.4,
+			'C',
+			'gatt-w7-16',
+			`What a buyer of dollars paid: the official 3.80 rupiah and 7.60 for the exchange certificate that went with every purchase. Exporters received about 7.60. On the black market a dollar cost about 16 (Reinhart and Rogoff). ${cited(GATT_RUPIAH, HANSARD_RUPIAH)}`
+		],
+		[
+			'X-IDP',
+			1952,
+			11.4,
+			'C',
+			'gatt-w7-16',
+			`The official rate from 4 February, and what a buyer of dollars already paid before it, with the exchange certificate. On the black market a dollar cost about 20 (Reinhart and Rogoff). ${cited(GATT_RUPIAH)}`
+		]
+	] as const
+).map(([id, year, ratio, tier, source, note]) => ({
+	id,
+	to: 'USD',
+	year,
+	ratio,
+	tier,
+	source,
+	note
+}));
+
+const DINAR: CrossRate[] = (
+	[
+		[
+			1947,
+			250,
+			'D',
+			'frus-yugoslavia-1947',
+			`Outside Yugoslavia, in July 1947, a dinar cost a fifth of its official price: 250 to the dollar instead of 50 (derived). ${cited(DINAR_1947)}`
+		],
+		[
+			1952,
+			600,
+			'D',
+			'oenb-ws13-2007',
+			`October’s average on the market opened in mid-1952, where firms could sell part of the foreign money they earned. The official rate was 300. ${cited(DINAR_MARKET)}`
+		],
+		[
+			1953,
+			DINAR_1953,
+			'E',
+			'oenb-ws13-2007',
+			`On the market where firms could sell part of the foreign money they earned: about 600 dinars in October 1952 and 2,000 at the end of 1953, averaged along a steady rise between them (derived). The market was small. The official rate was 300. ${cited(DINAR_MARKET)}`
+		],
+		[
+			1954,
+			(672 * 257 + 632 * 31) / 288,
+			'C',
+			'bsi-dinar-history',
+			`The “settlement rate” trade was based on, 672 dinars from 19 March and 632 from 1 December, weighted by days (derived). The official 300 applied to few transactions; on the firms’ own market a dollar cost over 2,000. ${cited(DINAR_SETTLEMENT)}`
+		]
+	] as const
+).map(([year, ratio, tier, source, note]) => ({
+	id: 'X-YUF',
+	to: 'USD',
+	year,
+	ratio,
+	tier,
+	source,
+	note
+}));
+
 // ── Greece under occupation: drachmas to the gold sovereign in Athens ─────────
 const SOVEREIGNS = read(
 	'South-Eastern European monetary and economic statistics from the nineteenth century to World War II (2014), Greece, tables GR7_A and GR7_M, series GR7C, and p. 140',
@@ -1689,6 +1860,7 @@ export const R174_CROSS: CrossRate[] = [
 	...YUAN,
 	...DRACHMA,
 	...BAHT,
+	...DINAR,
 	{
 		id: 'X-XTS',
 		to: 'XAG',
@@ -1760,5 +1932,9 @@ export const R174_CITES: { label: string; cite: Citation }[] = [
 	{ label: 'X-DER 1946–48', cite: BAVARIA },
 	{ label: 'JPY 1943–45', cite: YEN_PRICES },
 	{ label: 'JPY 1943–45', cite: YEN_875 },
+	...[TIME_1945, CAFFERY_1947].map((cite) => ({ label: 'X-FRR 1945–47', cite })),
+	{ label: 'ITL 1945', cite: SOUTHARD },
+	...[GATT_RUPIAH, HANSARD_RUPIAH].map((cite) => ({ label: 'X-IDP 1950–52', cite })),
+	...[DINAR_1947, DINAR_MARKET, DINAR_SETTLEMENT].map((cite) => ({ label: 'X-YUF 1947–54', cite })),
 	{ label: 'THB 1946–47', cite: BAHT_1947 }
 ];

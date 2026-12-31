@@ -8308,10 +8308,12 @@ export const FX_PEGS: Peg[] = [
 	},
 	{
 		id: 'X-LSP',
-		to: 'X-FRR',
-		ratio: 1 / 54.35,
+		// To the dollar, at the franc's official 119.107: the franc's black market (R-174) isn't this pound's.
+		to: 'USD',
+		ratio: 119.107 / 54.35,
 		years: [1946, 1947],
-		note: 'Derived from a fixed rate. One pound was 54.35 French francs.',
+		tier: 'C',
+		note: 'Derived from fixed rates. One pound was 54.35 French francs, and the dollar 119.107 francs officially. The pound had a free market of its own, where a dollar cost more.',
 		cite: wiki(
 			'Syrian pound',
 			'the pound was pegged once again to the franc at a rate of LS 1 = 54.35 F'
@@ -8912,10 +8914,10 @@ export const FX_PEGS: Peg[] = [
 		// The IMF's schedule of 30 June 1947 (p. 74) has it among the CFA francs, at 1.70 French francs, and so
 		// has the BIS (1950). Liganda says Somaliland “did not take over the CFA Franc”.
 		id: 'DJF',
-		to: 'USD',
-		ratio: 70,
+		to: 'X-FRR',
+		ratio: 1 / 1.7,
 		years: [1946, 1947],
-		note: 'The first par value agreed with the IMF, 70 to the US dollar: 1.70 French francs, as for the CFA franc.',
+		note: 'Derived from a fixed rate. One franc was 1.70 French francs, as for the CFA franc. The par value agreed with the IMF was 70 to the US dollar.',
 		cite: book('imf-ar-1949', 58, 'was 70 Djibouti francs per U. S. dollar')
 	},
 	{

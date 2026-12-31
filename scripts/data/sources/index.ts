@@ -2520,6 +2520,93 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://ruor.uottawa.ca/bitstreams/c8c5e780-acb9-4a8e-8d32-a3d96d1bd1c4/download'
 		}
 	},
+	'time-1945-franc': {
+		id: 'time-1945-franc',
+		name: 'Time (1945): the franc in Paris',
+		url: 'https://content.time.com/time/magazine/article/0,9171,855227,00.html',
+		license: 'In copyright, free to read online; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Time',
+			date: '1945-09-03',
+			title: 'France: Bonus',
+			container: 'Time',
+			url: 'https://content.time.com/time/magazine/article/0,9171,855227,00.html'
+		}
+	},
+	'southard-1946': {
+		id: 'southard-1946',
+		name: 'European currencies 1943–46 (Southard, 1946): Rome’s black market',
+		url: 'https://ies.princeton.edu/pdf/E7.pdf',
+		license: 'In copyright, free to read online; figures cited as facts, with short quotes',
+		ref: {
+			type: 'report',
+			author: 'Southard, F. A.',
+			date: '1946',
+			title: 'Some European Currency and Exchange Experiences: 1943–1946',
+			container: 'Essays in International Finance 7, Princeton University',
+			detail: 'p. 4',
+			url: 'https://ies.princeton.edu/pdf/E7.pdf'
+		}
+	},
+	'gatt-w7-16': {
+		id: 'gatt-w7-16',
+		name: 'GATT paper W.7/16 (1952): Indonesia’s exchange certificates',
+		url: 'https://www.wto.org/gatt_docs/English/SULPDF/91850240.pdf',
+		license: 'In copyright, free to read online; figures cited as facts, with short quotes',
+		ref: {
+			type: 'report',
+			author: 'General Agreement on Tariffs and Trade',
+			date: '1952-10-11',
+			title: 'W.7/16 (Indonesia)',
+			container: 'GATT documents',
+			url: 'https://www.wto.org/gatt_docs/English/SULPDF/91850240.pdf'
+		}
+	},
+	'frus-yugoslavia-1947': {
+		id: 'frus-yugoslavia-1947',
+		name: 'US diplomatic papers (1947): the dinar outside Yugoslavia',
+		url: 'https://history.state.gov/historicaldocuments/frus1947v04/d568',
+		license: 'Public domain (US government work)',
+		ref: {
+			type: 'webpage',
+			author: 'US Department of State',
+			date: '1947',
+			title: 'Document 568',
+			container: 'Foreign Relations of the United States, 1947, vol. IV',
+			url: 'https://history.state.gov/historicaldocuments/frus1947v04/d568'
+		}
+	},
+	'oenb-ws13-2007': {
+		id: 'oenb-ws13-2007',
+		name: 'The dinar’s exchange rates 1945–1990 (Stojanović, 2008)',
+		url: 'https://web.archive.org/web/20251108220411/https://www.oenb.at/dam/jcr:dceeca43-b473-407e-8586-d81a3ae554cd/stojanovic_tcm16-80905.pdf',
+		license: 'In copyright, free to read online; figures cited as facts, with short quotes',
+		ref: {
+			type: 'chapter',
+			author: 'Stojanović, B.',
+			date: '2008',
+			title:
+				'Exchange Rate Regimes of the Dinar 1945–1990: An Assessment of Appropriateness and Efficiency',
+			container: 'Workshops: Proceedings of OeNB Workshops 13, Oesterreichische Nationalbank',
+			detail: 'p. 206',
+			url: 'https://web.archive.org/web/20251108220411/https://www.oenb.at/dam/jcr:dceeca43-b473-407e-8586-d81a3ae554cd/stojanovic_tcm16-80905.pdf'
+		}
+	},
+	'bsi-dinar-history': {
+		id: 'bsi-dinar-history',
+		name: 'Bank of Slovenia: history of exchange rates 1945–1998',
+		url: 'https://www.bsi.si/sl/statistika/devizni-tecaji/zgodovina-deviznih-tecajev-1945-1998',
+		license: 'Reuse with the source named and the data unchanged; averages derived here are marked',
+		ref: {
+			type: 'webpage',
+			author: 'Banka Slovenije',
+			title: 'Zgodovina deviznih tečajev 1945–1998',
+			container: 'Banka Slovenije',
+			detail: '§5',
+			url: 'https://www.bsi.si/sl/statistika/devizni-tecaji/zgodovina-deviznih-tecajev-1945-1998'
+		}
+	},
 	'imes-2018-e-17': {
 		id: 'imes-2018-e-17',
 		name: 'Black-market prices in wartime Japan (Bank of Japan, 2018): five foods, 1943–46',
