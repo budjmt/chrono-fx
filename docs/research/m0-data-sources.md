@@ -5556,6 +5556,12 @@ And these for other reasons:
 - **1941 too:** New York quoted the mark and the lira officially until 14 June, but at a rate few could use, and the six should be on one basis.
 - **Money fixed to the mark, the French franc or the lira doesn't follow** (`R174_LINKS`): the koruna, złoty, lev, kroner and others keep their official dollar rates, since these prices are for other notes. Each is still converted to and from the mark, franc or lira at its fixed rate, by a point kept for that pair (`ownHub`). So a koruna by way of marks is worth less in dollars than directly: both were true.
 - **Not used:** the peseta and the pound, on the same graph. Both have rates people traded at.
+- **Checked against** the _Thirteenth Annual Report_'s own graph (p. 42, to mid-1943): the same lines at the same levels for the mark, French franc, lira and dollar.
+
+**An eighth pass (2026-12-31): official rates far from the market's.** Every yearly rate of 1946–98 was compared with Reinhart and Rogoff's black-market column. Some official rates were rated A or B though a dollar cost up to 3.7 times as much on the black market: Ilzetzki, Reinhart and Rogoff didn't flag a dual market that year (Guinea 1970–71 and 1975–80, Iraq 1986–88, Rhodesia 1971 and 1976–79, Haiti 1992–95, Ghana 1963–70), or the source was the Federal Reserve or Clio Infra, which the rule passed over (the pound 1946, the guilder and the krone of Denmark 1946–48, Finland and Austria 1946–48). A premium over 50% now rates such a year C by itself, with the note. Values didn't change. Money fixed to one of these takes the lower tier too. Smaller gaps with only one study behind them stay as they were.
+
+- **For a decision:** in about 130 currency-years the black market's dollar cost at least three times the official rate the app shows, among them Austria 1946–48, Ghana 1977–83, Guinea 1972–85, Uganda 1973–88, Suriname 1985–93, Iran 1981–86, Iraq 1984–90 and Algeria 1981–94. The app keeps the official rate, C or D.
+- **Nothing found for 1945:** the guilder and the Belgian franc (official, B), the lev and the leu. The app's lev of 1945 already mentions the premium of 14 December. **Leads:** Rosen, M. (1947), "The Demand for Cigarettes in Austria", _Southern Economic Journal_ 14, pp. 186–91, has a series of Vienna's black-market dollar in 1945 (cited in an EconomiX working paper, 2009-02; not read); the WIFO's monthly reports of 1945–49 (the links found give a "not found" page).
 
 ## New England's paper pounds (2026-12-28, R-136)
 

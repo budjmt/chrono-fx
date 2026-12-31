@@ -79,6 +79,8 @@ import {
 	downgrade,
 	exchangeControl,
 	parallelPremium,
+	PREMIUM_ALONE,
+	PREMIUM_THRESHOLD,
 	CLIO_POUND,
 	MARKET_POUND,
 	FX_COLLAPSES,
@@ -2453,11 +2455,21 @@ async function main() {
 			const official =
 				['wb-fx', 'bis-fx', 'imf-fx', 'imf-par', 'bcb-fx'].includes(best.source) ||
 				(best.source === 'clio-fx' && year >= 1950);
+			// The Federal Reserve's are quotations in New York, some of them free ones (the franc of 1948–49),
+			// and Clio Infra's before 1950 are mixed: only a wide gap counts against these.
+			const quotation =
+				year >= 1946 && ['clio-fx', 'fed-bms-1941-1970'].includes(best.source) && !official;
 			// Not on a market rate, or an estimate of one.
 			const quoted = isMarketRate(id, year, best.source) ? undefined : exchangeControl(id, year);
 			const premium =
-				!quoted && issuer && official
-					? parallelPremium(issuer, year, best.value, unitsOf(id))
+				!quoted && issuer && (official || quotation)
+					? parallelPremium(
+							issuer,
+							year,
+							best.value,
+							unitsOf(id),
+							quotation ? PREMIUM_ALONE : PREMIUM_THRESHOLD
+						)
 					: undefined;
 			// The datasets behind a premium rating appear among the sources, like those of values.
 			if (premium) for (const s of ['reinhart-parallel', 'irr-unified']) srcIdx(s);

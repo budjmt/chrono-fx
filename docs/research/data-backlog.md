@@ -27,7 +27,7 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
 - **Exchange controls (official rate ≠ market rate), rated C.** Now mostly from data (2026-12-01): for
   1946–1998 an official rate is rated C where Reinhart and Rogoff's parallel premium averaged over 10% that
   year, the value shown matches their official rate (within 10%), and Ilzetzki, Reinhart and Rogoff flag
-  a dual or parallel market (the last check drops Argentina's 1992–93 convertibility peso). About 1,270
+  a dual or parallel market (the last check drops Argentina's 1992–93 convertibility peso). Since 2026-12-31 a premium over 50% is enough by itself, and also counts against the Federal Reserve's and Clio Infra's rates of 1946–49 (R-174). About 1,270
   currency-years are rated C for it. Derived table: `scripts/data/sources/parallel-premia.json`, from
   `scripts/data/derive/parallel-premia.py`. The quoted list still covers what the data doesn't: Venezuela
   2003–07 (VEB) and 2008–17 (VEF), Iraq 1989–90, Liberia 1985, China 1980–93, Myanmar 2001–12, Lebanon

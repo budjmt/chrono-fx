@@ -264,7 +264,7 @@ Each link in [lineage.ts](../../scripts/data/lineage.ts) is `link(from, to, date
 Pick the tier from spec §6.3, then:
 
 - **Downgrade on evidence, not on suspicion.** A quoted control period or a measured parallel premium
-  rates an official rate C. An unexplained extreme move is D until a cited event explains it.
+  rates an official rate C (over 10% where two studies agree on it, over 50% where only one has it). An unexplained extreme move is D until a cited event explains it.
 - **The note says what the user should know:** what the value is (official, market, estimated), what
   it covers, what was done to it (chained, moved, restated), and the source. Keep the wording stable
   across years so consecutive years share a note, which keeps `history.json` small. The parallel

@@ -3082,6 +3082,23 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(perDollar('X-LSP', 1947), 119.107 / 54.35, 1e-4);
 	});
 
+	it('rates no official rate A or B where a dollar cost over half as much again (R-174)', () => {
+		for (const [id, year] of [
+			['X-GNR', 1971],
+			['GNS', 1976],
+			['IQD', 1987],
+			['RHD', 1977],
+			['HTG', 1994],
+			['NLG', 1947],
+			['DKK', 1948],
+			['X-FIR', 1948],
+			['ATS', 1946]
+		] as const)
+			expect(tierAt(history.fx[id]!, year), `${id} ${year}`).toBe('C');
+		// A small one, with no second study behind it, still doesn't count.
+		expect(tierAt(history.fx.ARS!, 1993)).toBe('A');
+	});
+
 	it('has the price of notes in Switzerland for six currencies, 1941–44 (R-174)', () => {
 		// Read off the BIS's graph: a point either way moves the smallest of them by a quarter or so.
 		for (const [id, values] of [

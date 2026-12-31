@@ -10913,6 +10913,9 @@ const PREMIA = PARALLEL.rows;
 /** A parallel premium above this marks the official rate as uncertain (C). */
 export const PREMIUM_THRESHOLD = 10;
 
+/** Above this it does so by itself, whether or not the second study flags a parallel market, and for quotations as well as official rates. */
+export const PREMIUM_ALONE = 50;
+
 /**
  * The note for a rate people couldn't freely buy dollars at (rated C), else undefined: the parallel
  * market's was over the threshold above it that year. Either `value` is the official rate (within
@@ -10925,7 +10928,8 @@ export function parallelPremium(
 	area: string,
 	year: number,
 	value: number,
-	units: readonly number[] = [1]
+	units: readonly number[] = [1],
+	threshold = PREMIUM_THRESHOLD
 ): string | undefined {
 	const row = PREMIA[area]?.[String(year)];
 	if (!row) return undefined;
@@ -10935,12 +10939,19 @@ export function parallelPremium(
 	const isOfficial = Math.abs(Math.log(ratio)) <= Math.log(1.1);
 	// What the parallel market asked over the rate shown.
 	const gap = isOfficial ? p : ((1 + p / 100) / ratio - 1) * 100;
-	if (gap <= PREMIUM_THRESHOLD || ratio < 1 / 1.1) return undefined;
+	if (gap <= threshold || ratio < 1 / 1.1) return undefined;
 	// Where Ilzetzki, Reinhart and Rogoff cover the year, they must also flag a dual or parallel
 	// market (Reinhart and Rogoff's premium for Argentina's 1992–93 convertibility peso isn't
-	// backed by one).
+	// backed by one), unless the dollar cost over half as much again: then an official rate can't be
+	// taken as what the money was worth, though the two studies differ (Guinea 1971, Iraq 1986–88).
 	const covered = PARALLEL.dualCovered[area];
-	if (covered && year >= covered[0] && year <= covered[1] && !PARALLEL.dual[area]?.includes(year))
+	if (
+		gap <= PREMIUM_ALONE &&
+		covered &&
+		year >= covered[0] &&
+		year <= covered[1] &&
+		!PARALLEL.dual[area]?.includes(year)
+	)
 		return undefined;
 	const band =
 		gap > 100
