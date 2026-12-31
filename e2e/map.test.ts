@@ -1,11 +1,12 @@
 import { expect as expects, test, type Locator, type Page } from '@playwright/test';
 import { stubLiveRates, wcag } from './helpers.js';
 
-// Reading a year's borders, and drawing them, takes a busy machine longer than the usual 5 seconds.
-const expect = expects.configure({ timeout: 20_000 });
+// Reading a year's borders, and drawing them, takes a busy machine longer than the usual 5 seconds. One that
+// is short of memory can take half a minute over a single frame: only a test that fails waits this long.
+const expect = expects.configure({ timeout: 60_000 });
 
 test.beforeEach(async ({ page }) => {
-	test.slow();
+	test.setTimeout(240_000);
 	await stubLiveRates(page);
 });
 
@@ -31,25 +32,63 @@ const drawn = (map: Locator) =>
 		return hash;
 	});
 
+/** The most frames that the map may take to come to rest: half a minute of them, where they are quick. */
+const FRAMES = 1800;
 /**
- * The drawing once it has stopped changing: the borders are read, and it is sharp again. Read only
- * once the map says so itself, as reading it back holds the page up.
+ * The drawing once it has stopped changing: the borders are read, and it is sharp again. Read only once the
+ * map says so itself, as reading it back holds the page up. It is waited for by frames, not by seconds: they
+ * are as many on a slow machine, and a map that never rests still fails.
  */
-async function still(map: Locator) {
-	let last = NaN;
-	await expect
-		.poll(
-			async () => {
-				if ((await map.getAttribute('data-settled')) !== 'true') return false;
-				const now = await drawn(map);
-				const same = now === last;
-				last = now;
-				return same;
-			},
-			{ intervals: [100] }
-		)
-		.toBe(true);
-	return last;
+async function still(map: Locator): Promise<number> {
+	const hash = await map.evaluate(async (c: HTMLCanvasElement, most) => {
+		const read = () => {
+			const { data } = c.getContext('2d')!.getImageData(0, 0, c.width, c.height);
+			let hash = 0;
+			for (let i = 0; i < data.length; i += 41) hash = (hash * 31 + data[i]!) | 0;
+			return hash;
+		};
+		let last: number | undefined;
+		let since = 0;
+		for (let n = 0; n < most; n++) {
+			await new Promise(requestAnimationFrame);
+			if (c.dataset.settled !== 'true') last = undefined;
+			// Twice the same, some frames apart.
+			else if (last === undefined) [last, since] = [read(), n];
+			else if (n - since >= 6) {
+				const now = read();
+				if (now === last) return now;
+				[last, since] = [now, n];
+			}
+		}
+		return undefined;
+	}, FRAMES);
+	expect(hash, `the map is at rest within ${FRAMES} frames`).toBeDefined();
+	return hash!;
+}
+
+/**
+ * For what depends on how quickly things follow each other: time is the test's, once the map is at rest, and
+ * passes only as it says. A slow frame is no pause then. Before the page is opened.
+ */
+async function ownTime(page: Page) {
+	await page.clock.install();
+	return {
+		stop: async (map: Locator) => {
+			await still(map);
+			// Well ahead: it can't be stopped at a time that has gone by.
+			await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 60_000);
+		},
+		pass: (ms: number) => page.clock.runFor(ms),
+		/** The map comes to rest, which takes it less than a second of its own time. */
+		rest: async (map: Locator) => {
+			const settled = () => map.getAttribute('data-settled');
+			for (let n = 0; n < 10; n++) {
+				await page.clock.runFor(100);
+				if ((await settled()) === 'true') break;
+			}
+			expect(await settled()).toBe('true');
+		}
+	};
 }
 
 async function setYear(dialog: Locator, year: string) {
@@ -223,35 +262,15 @@ test('the map zooms and moves by pointer', async ({ page }) => {
 });
 
 test('a double click glides, drawn on the way', async ({ page }) => {
+	const time = await ownTime(page);
 	const { map } = await openMap(page);
-	await still(map);
-	const glide = () =>
-		map.evaluate(
-			(c) =>
-				new Promise<number>((done) => {
-					const seen = new Set<string>();
-					c.addEventListener(
-						'dblclick',
-						() => {
-							const until = performance.now() + 1500;
-							const look = () => {
-								seen.add((c as HTMLCanvasElement).toDataURL());
-								if (performance.now() < until) requestAnimationFrame(look);
-								else done(seen.size);
-							};
-							look();
-							// First: d3-zoom lets no one after it hear of it.
-						},
-						{ capture: true }
-					);
-				})
-		);
-	// As it was, as it ends, and at least one between: a busy machine may draw none, so more than once.
-	await expect(async () => {
-		const drawn = glide();
-		await map.dblclick();
-		expect(await drawn).toBeGreaterThan(2);
-	}).toPass({ timeout: 25_000 });
+	await time.stop(map);
+	const before = await drawn(map);
+	await map.dblclick();
+	await time.pass(120);
+	const between = await drawn(map);
+	await time.rest(map);
+	expect(new Set([before, between, await drawn(map)]).size).toBe(3);
 });
 
 test('the map zooms and moves by button and key', async ({ page }) => {
@@ -543,26 +562,31 @@ test('the edge of the area pointed at lies against its colour, at rest and in ev
 });
 
 test('stripes are all as wide at any zoom', async ({ page }) => {
+	// Small, as it is drawn many times.
+	await page.setViewportSize({ width: 900, height: 600 });
+	const time = await ownTime(page);
 	const { dialog, map } = await openMap(page);
 	await setYear(dialog, '800 CE');
 	await dialog.getByText('Map and borders').click();
 	await changes(map, () => dialog.getByRole('checkbox', { name: 'Names' }).uncheck());
 	// Arabia, in the Abbasid Caliphate: gold and silver coins.
 	const at = await placeOf(map, [44, 24.5]);
+	await time.stop(map);
 	/** Notches of a wheel, so many milliseconds apart: as quick as a hand, or all at once. */
-	const zoom = (times: number, apart = 0, deltaY = -50) =>
-		map.evaluate(
-			async (c, { x, y, times, apart, deltaY }) => {
-				const { left, top } = c.getBoundingClientRect();
-				const [clientX, clientY] = [left + x, top + y];
-				for (let i = 0; i < times; i++) {
-					if (i && apart) await new Promise((done) => setTimeout(done, apart));
+	const zoom = async (times: number, apart = 0, deltaY = -50) => {
+		for (let i = 0; i < times; i++) {
+			if (i && apart) await time.pass(apart);
+			await map.evaluate(
+				(c, { x, y, deltaY }) => {
+					const { left, top } = c.getBoundingClientRect();
+					const [clientX, clientY] = [left + x, top + y];
 					c.dispatchEvent(new WheelEvent('wheel', { deltaY, clientX, clientY, cancelable: true }));
-				}
-			},
-			{ ...at, times, apart, deltaY }
-		);
-	/** How wide each stripe is along a line through there, without the first and last. */
+				},
+				{ ...at, deltaY }
+			);
+		}
+	};
+	/** How wide each stripe is along a line through there, without the first and last, and how far apart. */
 	const widths = () =>
 		map.evaluate((c: HTMLCanvasElement, { x, y }) => {
 			const ratio = c.width / c.clientWidth;
@@ -571,28 +595,37 @@ test('stripes are all as wide at any zoom', async ({ page }) => {
 				.getContext('2d')!
 				.getImageData(Math.round(x * ratio) - wide / 2, Math.round(y * ratio), wide, 1);
 			const runs: number[] = [];
+			const starts: number[] = [];
 			let last = '';
 			for (let i = 0; i < wide; i++) {
 				const [r, g, b] = [...data.slice(4 * i, 4 * i + 3)];
 				// The light between them, or half of it.
 				const kind = Math.min(r!, g!, b!) > 60 ? '' : r! > g! ? 'red' : 'green';
 				if (kind && kind === last) runs[runs.length - 1]!++;
-				else if (kind) runs.push(1);
+				else if (kind) {
+					runs.push(1);
+					starts.push(i);
+				}
 				last = kind;
 			}
-			return runs.slice(1, -1).map((n) => n / ratio);
+			return {
+				all: runs.slice(1, -1).map((n) => n / ratio),
+				apart: (starts.at(-1)! - starts[1]!) / (starts.length - 2) / ratio
+			};
 		}, at);
-	const seen: number[] = [];
+	// Straight across they are 15 pixels, and this line crosses them aslant.
+	const usual = 15 * Math.SQRT2;
 	const even = async () => {
-		await still(map);
-		const all = await widths();
+		await time.rest(map);
+		const { all, apart } = await widths();
 		expect(all.length).toBeGreaterThan(1);
 		expect(Math.max(...all) - Math.min(...all)).toBeLessThan(4);
-		seen.push(...all);
-		// Nor much wider or narrower than at another stop: by a notch of the wheel either way.
-		expect(Math.max(...seen) / Math.min(...seen)).toBeLessThan(1.45);
+		// The map may rest a notch of the wheel from where they were laid: 1.15 times. Over many stripes, as each
+		// is only read to a pixel.
+		expect(apart).toBeGreaterThan(usual / 1.18);
+		expect(apart).toBeLessThan(usual * 1.18);
 	};
-	await zoom(22);
+	await zoom(30);
 	await even();
 	// Stopped after every few notches, in and out again.
 	for (const way of [-100, -100, -100, -100, -100, 100, 100, 100]) {
@@ -602,51 +635,59 @@ test('stripes are all as wide at any zoom', async ({ page }) => {
 });
 
 test('stripes stay on the land while the map is zoomed', async ({ page }) => {
+	const time = await ownTime(page);
 	const { dialog, map } = await openMap(page);
 	await setYear(dialog, '800 CE');
 	await dialog.getByText('Map and borders').click();
 	await changes(map, () => dialog.getByRole('checkbox', { name: 'Names' }).uncheck());
 	// Arabia, in the Abbasid Caliphate.
 	const at = await placeOf(map, [44, 24.5]);
-	/** Where the light edges between stripes are, right of the pointer, after so many steps of a zoom. */
-	const edges = (steps: number, deltaY: number) =>
-		map.evaluate(
-			async (c: HTMLCanvasElement, { x, y, steps, deltaY }) => {
-				const { left, top } = c.getBoundingClientRect();
-				const [clientX, clientY] = [left + x, top + y];
-				const scale = () => (c as unknown as { __zoom: { k: number } }).__zoom.k;
-				const from = scale();
-				for (let i = 0; i < steps; i++) {
+	await time.stop(map);
+	const scale = () => map.evaluate((c) => (c as unknown as { __zoom: { k: number } }).__zoom.k);
+	const zoom = async (steps: number, deltaY: number) => {
+		const from = await scale();
+		for (let i = 0; i < steps; i++) {
+			await map.evaluate(
+				(c, { x, y, deltaY }) => {
+					const { left, top } = c.getBoundingClientRect();
+					const [clientX, clientY] = [left + x, top + y];
 					c.dispatchEvent(new WheelEvent('wheel', { deltaY, clientX, clientY, cancelable: true }));
-					await new Promise(requestAnimationFrame);
+				},
+				{ ...at, deltaY }
+			);
+			// A frame.
+			await time.pass(17);
+		}
+		return (await scale()) / from;
+	};
+	/** Where the light edges between stripes are, right of the pointer. */
+	const edges = () =>
+		map.evaluate((c: HTMLCanvasElement, { x, y }) => {
+			const ratio = c.width / c.clientWidth;
+			const wide = Math.round(90 * ratio);
+			const { data } = c
+				.getContext('2d')!
+				.getImageData(Math.round(x * ratio), Math.round(y * ratio), wide, 1);
+			const all: number[] = [];
+			let light = 0;
+			for (let i = 0; i < wide; i++) {
+				if (Math.min(data[4 * i]!, data[4 * i + 1]!, data[4 * i + 2]!) > 120) light++;
+				else if (light) {
+					all.push((i - light / 2) / ratio);
+					light = 0;
 				}
-				await new Promise((done) => setTimeout(done));
-				const ratio = c.width / c.clientWidth;
-				const wide = Math.round(90 * ratio);
-				const { data } = c
-					.getContext('2d')!
-					.getImageData(Math.round(x * ratio), Math.round(y * ratio), wide, 1);
-				const all: number[] = [];
-				let light = 0;
-				for (let i = 0; i < wide; i++) {
-					if (Math.min(data[4 * i]!, data[4 * i + 1]!, data[4 * i + 2]!) > 120) light++;
-					else if (light) {
-						all.push((i - light / 2) / ratio);
-						light = 0;
-					}
-				}
-				return { all, times: scale() / from };
-			},
-			{ ...at, steps, deltaY }
-		);
-	await edges(1, -1200);
-	await still(map);
-	const before = await edges(0, 0);
-	expect(before.all.length).toBeGreaterThan(2);
-	const { all, times } = await edges(5, -50);
+			}
+			return all;
+		}, at);
+	await zoom(1, -1200);
+	await time.rest(map);
+	const before = await edges();
+	expect(before.length).toBeGreaterThan(2);
+	const times = await zoom(5, -50);
+	const all = await edges();
 	expect(times).toBeGreaterThan(1.3);
 	// Each as much farther from the pointer as the land is.
-	for (const x of before.all.filter((x) => x * times < 85))
+	for (const x of before.filter((x) => x * times < 85))
 		expect(Math.min(...all.map((now) => Math.abs(now - x * times)))).toBeLessThan(2.5);
 });
 

@@ -354,7 +354,7 @@ export function createStage() {
 			if (scale !== last.scale && last.scale) last.zoomed = now;
 			last.scale = scale;
 			const zooming = now - last.zoomed < RESTS;
-			last.fresh = Math.min(1, last.fresh + Math.min(100, now - last.drawn) / THROUGH);
+			last.fresh = Math.min(1, last.fresh + (now - last.drawn) / THROUGH);
 			last.drawn = now;
 			const to = jumps
 				? scale

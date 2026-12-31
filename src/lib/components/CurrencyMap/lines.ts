@@ -193,6 +193,8 @@ export function createLines(gl: WebGLRenderingContext, drawLand: () => void) {
 	let kind: MapProjection | undefined;
 	let bytes = 0;
 	let frame = 0;
+	/** When the last frame was drawn, if it left some lines coarse. */
+	let since = 0;
 	let islands = new Map<Shape, Map<number, Islands>>();
 	/** The level of detail that the coast was last drawn at. */
 	let shoreLevel = -1;
@@ -216,7 +218,10 @@ export function createLines(gl: WebGLRenderingContext, drawLand: () => void) {
 		frame++;
 		const globe = look.kind === 'globe';
 		const level = levelFor((at.scale * Math.PI) / 180);
-		const until = performance.now() + PACE;
+		const now = performance.now();
+		// Without a graphics chip a frame takes a quarter of a second, whatever is worked out in it: with a few
+		// milliseconds in each, the map took many of them to be sharp.
+		const until = now + (since ? Math.max(PACE, Math.min(60, (now - since) / 4)) : PACE);
 		let coarse = false;
 		/** An object's lines at this level, or for now at another. */
 		const linesOf = (of: object, coordinates: (level: number) => Position[][], one = false) => {
@@ -438,6 +443,7 @@ export function createLines(gl: WebGLRenderingContext, drawLand: () => void) {
 					}
 				if (!levels.size) kept.delete(of);
 			}
+		since = coarse ? now : 0;
 		return coarse;
 	}
 	return { draw, clear };
