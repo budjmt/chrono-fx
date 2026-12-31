@@ -31,7 +31,7 @@ import {
 	CHAQUIRA_TRIBUTE,
 	SAGUIER
 } from './american-goods.js';
-import { ERCKMANN, FALUS_MATHEWS, GODARD, NASIRI, WINDUS } from './missing-currencies.js';
+import { ERCKMANN, FALUS_MATHEWS, GODARD, LEARED, NASIRI, WINDUS } from './missing-currencies.js';
 import { CHUMASH_TRADE, DENTALIUM_MONEY, DENTALIUM_STRINGS } from './american-goods-more.js';
 import { HANSEN_WANG, TAN_HORSES } from './rice-silk.js';
 import { GOODS_HISTORIES } from './goods-histories.js';
@@ -11755,13 +11755,7 @@ export const HISTORIES: History[] = [
 					'The above coins are struck in several cities of Barbary, and are not considered as accurately minted.'
 				])
 			),
-			en(
-				read(
-					'The Statesman’s Year-Book, 1913, p. 1182',
-					'https://en.wikisource.org/wiki/Page:Statesman%27s_Year-Book_1913.djvu/1182',
-					['The Ounce or Okia = 4 Blankeels', 'The Mitkal = 10 Ounces']
-				)
-			),
+			en(LEARED),
 			fr(
 				NASIRI('382', [
 					'Je bénéficie, me dit-il, d’une pension impériale mensuelle de 30 oqiyas. Vers 1260, le change de la peseta étant à 3 oqiyas, je recevais chaque mois 10 pesetas. Après 1260, la monnaie ayant commencé à monter, je ne touchai plus que 9 pesetas et quelques floûs. Deux ou trois ans après, ce furent 8 pesetas et des floûs, ensuite 7 pesetas, et ainsi de suite, de telle sorte qu’aujourd’hui, dans les années postérieures à 1290, je ne reçois plus qu’une peseta et quelques floûs.'

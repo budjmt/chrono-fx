@@ -537,73 +537,6 @@ const MATHEWS = (quote: string | string[]) =>
 		'https://history.state.gov/historicaldocuments/frus1879/d401',
 		quote
 	);
-const MITHQAL: Point[] = [
-	mithqal([1800, 1817], 1.25, {
-		// A dollar to the mithqal, as Jackson's sum for ostrich feathers has it.
-		low: perOunce(DOLLAR),
-		high: perOunce(DOLLAR / 1.25),
-		tier: 'C',
-		source: 'jackson-1809',
-		how: 'Eight-tenths of a dollar, by Jackson about 1800–08, and 12½ ounces to the dollar at Saffi about 1817, by Meakin: 1.25 mithqals of 10 ounces (derived). A sum elsewhere in Jackson’s book takes 10 ounces to the dollar, so the mithqal may have been worth up to a quarter more.',
-		cites: [
-			read(
-				'Jackson, J. G. (1809). An Account of the Empire of Marocco. London, p. 247',
-				ia('accountofempireo00jack'),
-				'The mitkal, called by Europeans ducat, is worth eighth-tenths of a Mexico dollar'
-			),
-			read(
-				'Jackson, J. G. (1809). An Account of the Empire of Marocco. London, on the trade in ostrich feathers',
-				ia('accountofempireo00jack'),
-				'100 lb. at 90 drahims per lb. is 9000, or 900 Mexico dollars.'
-			),
-			read(
-				'Meakin, B. (1901). The Land of the Moors. London: Swan Sonnenschein, p. 193',
-				ia('landofmoorscompr00meakuoft'),
-				'At that period the dollar was worth only 12½ okiat, and the peseta passed for 2½.'
-			)
-		]
-	}),
-	mithqal([1822, 1822], 1.35, {
-		tier: 'C',
-		source: 'noback-1858',
-		how: `About 1822, 13½ ounces to the Spanish dollar, or 1.35 mithqals. ${COUNTED_BACK} A London handbook of 1821 has 54 blanquils of four to the ounce, the same.`,
-		cites: [NOBACK(NOBACK_RISE), book('kelly-cambist-1821', 260, 'The Blankeel, 54 ditto ditto.')]
-	}),
-	mithqal([1837, 1837], 1.6, {
-		tier: 'C',
-		source: 'noback-1858',
-		how: `About 1837, 16 ounces to the Spanish dollar, or 1.6 mithqals. ${COUNTED_BACK}`,
-		cites: [NOBACK(NOBACK_RISE)]
-	}),
-	mithqal([1852, 1852], 2, {
-		tier: 'B',
-		source: 'noback-1858',
-		how: 'The rate fixed at the start of 1852: 20 ounces to the Spanish dollar, or 2 mithqals, after steps of 17, 18 and 19.',
-		cites: [
-			NOBACK([
-				'dann wurde er nacheinander auf 17, 18 und 19 Uckien erhöht, endlich auf 20 Uckien oder 2 Mitskal',
-				'auf den Werth von 20 Uckien'
-			])
-		]
-	}),
-	{
-		years: [1879, 1879],
-		value: 1.05,
-		low: 1,
-		high: 1.2,
-		hub: 'X-FRR',
-		tier: 'C',
-		source: 'frus-1879-morocco',
-		how: 'The market in 1879: the five-franc piece passed for 50 copper ounces in January and 55 in July, so 1.0 and 1.1 mithqals to the franc (derived), and 1.05 between them. In June it had touched 60, or 1.2. Customs still took it at 32½ silver ounces, an official rate.',
-		cites: [
-			MATHEWS([
-				'In January last the Spanish dollar circulated for 51 copper ounces of 4 blankils, and the 5-franc piece for 50.',
-				'During last month the accumulation of floos increased the exchange of the silver dollar to 60 ounces, and brought the Spanish and French dollar to an equal value. The exchange of these coins now are 55 ounces.'
-			])
-		]
-	}
-];
-
 // ── The Moroccan falus ────────────────────────────────────────────────────────
 // Counted 24 to the blanquil (mouzouna) up to 1852, as six quartes of four. A book of 1854 calls the quarte
 // itself a falus, and so do Rohlfs (1861–62) and all after him but Erckmann: six to the blanquil, each worth four
@@ -626,9 +559,9 @@ export const FALUS_MATHEWS = MATHEWS([
 	`the copper floos, ${FLOOS_COUNT}. The value of the French and Spanish silver is not fixed, but subject to variations according to the amount of copper floos in market.`,
 	'During last month the accumulation of floos increased the exchange of the silver dollar to 60 ounces'
 ]);
-export const WINDUS = (quote: string | string[]) =>
+export const WINDUS = (quote: string | string[], page = 65) =>
 	read(
-		'Windus, J. (1725). A journey to Mequinez. London, p. 65 (read on the page image)',
+		`Windus, J. (1725). A journey to Mequinez. London, p. ${page}${page === 65 ? ' (read on the page image)' : ''}`,
 		ia('b30505562'),
 		quote
 	);
@@ -664,10 +597,218 @@ export const FOUCAULD = (quote: string | string[]) =>
 		ia('reconnaissanceaufouc'),
 		quote
 	);
+/** Grams of silver in twenty shillings: 62 to the troy pound, 92.5% fine. */
+const STERLING = (373.2417 * 0.925 * 20) / 62;
+const CHENIER = read(
+	'Chénier, L. de (1787). Recherches historiques sur les Maures, vol. III. Paris, p. 535',
+	ia('rechercheshistor03ch'),
+	[
+		'la blanquille vaut 24 flus, le flus est la seule monnoie de cuivre qui ait cours',
+		'La blanquille vaut 3 sols 4 deniers de France'
+	]
+);
+const CHENIER_PIASTRE = read(
+	'Chénier, L. de (1787). Recherches historiques sur les Maures, vol. III. Paris, p. 252',
+	ia('rechercheshistor03ch'),
+	'la piastre d’Espagne, qui, dans la proportion du titre de Paris, vaut environ cinq livres sept sous'
+);
+const LEMPRIERE = read(
+	'Lempriere, W. (1793). A tour from Gibraltar to Tangier, Sallee, Mogodore, Santa Cruz, Tarudant. 2nd edn, London, p. 199 (read on the page image)',
+	ia('b28762071'),
+	'blanquils, of five farthings, both silver coins; fluces, which are of copper, twenty-four being equal to a blanquil'
+);
+const CONSUL_1871 = read(
+	'Mathews, F. A., report of 21 April 1871, in Commercial relations of the United States with foreign countries (Washington, 1871), supplement, p. 466 (read on the page image)',
+	ia('commercialrelat04unkngoog'),
+	'The five-franc piece is equivalent to 32½ ounces.'
+);
+const MITHQAL: Point[] = [
+	mithqal([1690, 1710], 0.75, {
+		tier: 'D',
+		source: 'beyda-1921',
+		how: 'Late in the 17th century and early in the 18th, 7½ ounces to the Spanish dollar, or 0.75 mithqals.',
+		cites: [BEYDA_CHANGE(14, 'il vaut 7 onces 1/2')]
+	}),
+	{
+		years: [1721, 1721],
+		value: perOunce(STERLING / 3),
+		tier: 'D',
+		source: 'windus-1725',
+		how: 'In 1721, the “ordinary ducat” of ten ounces at 6 shillings and 8 pence: 3 to the pound sterling (derived), taken by the silver in twenty shillings.',
+		cites: [
+			WINDUS(
+				'the ordinary Ducat, which with them is ten Ounces, or six Shillings and eight Pence of our Money.',
+				66
+			)
+		]
+	},
+	mithqal([1767, 1767], 0.9, {
+		tier: 'D',
+		source: 'beyda-1921',
+		how: 'In 1767, 9 ounces to the Spanish dollar, or 0.9 mithqals.',
+		cites: [BEYDA_CHANGE(14, 'en 1767, sous le règne de Mohammed ben Abdallah, 9 onces')]
+	}),
+	mithqal([1775, 1782], 107 / (133 + 1 / 3), {
+		tier: 'D',
+		source: 'chenier-1787',
+		how: 'In Chénier’s years there, to 1782, the ducat of ten ounces at 40 blanquils of 3 sols 4 deniers, and the Spanish dollar at about 107 sols: 0.8 mithqals (derived).',
+		cites: [CHENIER, CHENIER_PIASTRE]
+	}),
+	{
+		years: [1789, 1790],
+		value: perOunce((STERLING * 50) / 240),
+		tier: 'C',
+		source: 'lempriere-1793',
+		how: 'In 1789–90, the ounce at about five pence, so ten at 50: 4.8 mithqals to the pound sterling (derived), taken by the silver in twenty shillings.',
+		cites: [LEMPRIERE]
+	},
+	mithqal([1800, 1817], 1.25, {
+		// A dollar to the mithqal, as Jackson's sum for ostrich feathers has it.
+		low: perOunce(DOLLAR),
+		high: perOunce(DOLLAR / 1.25),
+		tier: 'C',
+		source: 'jackson-1809',
+		how: 'Eight-tenths of a dollar, by Jackson about 1800–08, and 12½ ounces to the dollar at Saffi about 1817, by Meakin: 1.25 mithqals of 10 ounces (derived). A sum elsewhere in Jackson’s book takes 10 ounces to the dollar, so the mithqal may have been worth up to a quarter more.',
+		cites: [
+			read(
+				'Jackson, J. G. (1809). An Account of the Empire of Marocco. London, p. 247',
+				ia('accountofempireo00jack'),
+				'The mitkal, called by Europeans ducat, is worth eighth-tenths of a Mexico dollar'
+			),
+			read(
+				'Jackson, J. G. (1809). An Account of the Empire of Marocco. London, on the trade in ostrich feathers',
+				ia('accountofempireo00jack'),
+				'100 lb. at 90 drahims per lb. is 9000, or 900 Mexico dollars.'
+			),
+			read(
+				'Meakin, B. (1901). The Land of the Moors. London: Swan Sonnenschein, p. 193',
+				ia('landofmoorscompr00meakuoft'),
+				'At that period the dollar was worth only 12½ okiat, and the peseta passed for 2½.'
+			)
+		]
+	}),
+	mithqal([1822, 1822], 1.35, {
+		tier: 'C',
+		source: 'noback-1858',
+		how: `About 1822, 13½ ounces to the Spanish dollar, or 1.35 mithqals. ${COUNTED_BACK} A London handbook of 1821 has 54 blanquils of four to the ounce, the same.`,
+		cites: [NOBACK(NOBACK_RISE), book('kelly-cambist-1821', 260, 'The Blankeel, 54 ditto ditto.')]
+	}),
+	mithqal([1837, 1845], 1.6, {
+		tier: 'C',
+		source: 'noback-1858',
+		how: `From about 1837 to 1845, 16 ounces to the Spanish dollar, or 1.6 mithqals. ${COUNTED_BACK} A Moroccan chronicle has the same in 1842 and 1845.`,
+		cites: [NOBACK(NOBACK_RISE), NASIRI('172', 'La piastre forte « au canon » était à 16 oqiyas')]
+	}),
+	mithqal([1852, 1852], 2, {
+		tier: 'B',
+		source: 'noback-1858',
+		how: 'The rate fixed at the start of 1852: 20 ounces to the Spanish dollar, or 2 mithqals, after steps of 17, 18 and 19.',
+		cites: [
+			NOBACK([
+				'dann wurde er nacheinander auf 17, 18 und 19 Uckien erhöht, endlich auf 20 Uckien oder 2 Mitskal',
+				'auf den Werth von 20 Uckien'
+			])
+		]
+	}),
+	{
+		years: [1853, 1854],
+		value: 1.9 / 5,
+		hub: 'X-FRR',
+		tier: 'D',
+		source: 'nasiri-istiqsa',
+		how: 'The sultan’s rate of 1852, 19 ounces to the five-franc piece, or 1.9 mithqals (derived). It was still his tariff about 1859, when trade gave 24½ or more.',
+		cites: [
+			NASIRI('188–189', 'celle du douro « sans canon » à 19 oqiyas'),
+			GODARD('p. 167', 'Il la reçoit, selon son tarif, pour 19 onces seulement')
+		]
+	},
+	{
+		years: [1859, 1860],
+		value: 2.475 / 5,
+		low: 2.45 / 5,
+		high: 2.5 / 5,
+		hub: 'X-FRR',
+		tier: 'C',
+		source: 'godard-1860',
+		how: 'About 1859, 24½ to 25 ounces to the five-franc piece in trade, or 2.475 mithqals (derived), against 19 by the sultan’s tariff.',
+		cites: [
+			GODARD(
+				'p. 167',
+				'Il la reçoit, selon son tarif, pour 19 onces seulement, tandis qu’elle en représente 24 1/2 ou 25 dans le commerce.'
+			)
+		]
+	},
+	{
+		years: [1861, 1862],
+		value: 0.5,
+		hub: 'X-FRR',
+		tier: 'C',
+		source: 'rohlfs-1873',
+		how: 'At Fez in 1861–62, the French piece of 20 centimes passed for one ounce: 2.5 mithqals to the five-franc piece (derived).',
+		cites: [ROHLFS]
+	},
+	{
+		years: [1870, 1872],
+		value: 3.25 / 5,
+		high: 3.6 / 5,
+		hub: 'X-FRR',
+		tier: 'B',
+		source: 'leared-1876',
+		how: 'Before 1873, 32½ ounces to the five-franc piece, or 3.25 mithqals (derived), by the sultan’s decree and in trade. It ranged “at times as high as 36 ounces”. The US consul gives the same 32½ in April 1871.',
+		cites: [LEARED, CONSUL_1871]
+	},
+	{
+		years: [1873, 1873],
+		value: 3.5 / 5,
+		hub: 'X-FRR',
+		tier: 'C',
+		source: 'beyda-1921',
+		how: 'In 1873 (AH 1290), 35 ounces to the Spanish dollar, or 3.5 mithqals (derived). The dollar is taken as a five-franc piece, 2 per cent less in 1879.',
+		cites: [
+			BEYDA_CHANGE(
+				15,
+				'En 1290 de l’hégire, moins de 30 ans après, sous le règne de Sidi-Mohammed ben Abderrahman, le douro espagnol passe de 16 onces à 35'
+			)
+		]
+	},
+	{
+		years: [1877, 1877],
+		value: round(Math.sqrt(5.3 * 6.3) / 5),
+		low: 5.3 / 5,
+		high: 6.3 / 5,
+		hub: 'X-FRR',
+		tier: 'C',
+		source: 'nasiri-istiqsa',
+		how: 'In August 1877, 63 ounces to the dollar at Marrakesh and 53 at Fez: 5.78 mithqals between them (geometric mean; derived). The sultan then ordered 3¼. The dollar is taken as a five-franc piece.',
+		cites: [
+			NASIRI(
+				'317',
+				'le change était, à Morrâkch, à 63 oqiyas, tandis qu’à Fès il était à 53 oqiyas.'
+			)
+		]
+	},
+	{
+		years: [1879, 1879],
+		value: 1.05,
+		low: 1,
+		high: 1.2,
+		hub: 'X-FRR',
+		tier: 'C',
+		source: 'frus-1879-morocco',
+		how: 'The market in 1879: the five-franc piece passed for 50 copper ounces in January and 55 in July, so 1.0 and 1.1 mithqals to the franc (derived), and 1.05 between them. In June it had touched 60, or 1.2. Customs still took it at 32½ silver ounces, an official rate.',
+		cites: [
+			MATHEWS([
+				'In January last the Spanish dollar circulated for 51 copper ounces of 4 blankils, and the 5-franc piece for 50.',
+				'During last month the accumulation of floos increased the exchange of the silver dollar to 60 ounces, and brought the Spanish and French dollar to an equal value. The exchange of these coins now are 55 ounces.'
+			])
+		]
+	}
+];
+
 /** Falus to the Spanish dollar, as falus to the troy ounce of silver. */
 const falusSilver = (perDollar: number) => perOunce(DOLLAR / perDollar);
-/** Falus to the pound sterling, by the silver in twenty shillings: 62 to the troy pound, 92.5% fine. */
-const falusSterling = (perPound: number) => perOunce((373.2417 * 0.925 * 20) / 62 / perPound);
+/** Falus to the pound sterling, by its silver. */
+const falusSterling = (perPound: number) => perOunce(STERLING / perPound);
 const FALUS: Point[] = [
 	{
 		years: [1690, 1710],
@@ -710,21 +851,7 @@ const FALUS: Point[] = [
 		tier: 'D',
 		source: 'chenier-1787',
 		how: 'In Chénier’s years as France’s chargé d’affaires, to 1782, 24 falus to the blanquil of 3 sols 4 deniers, and the Spanish dollar worth about 107 sols: 32 blanquils, or 770 falus (derived).',
-		cites: [
-			read(
-				'Chénier, L. de (1787). Recherches historiques sur les Maures, vol. III. Paris, p. 535',
-				ia('rechercheshistor03ch'),
-				[
-					'la blanquille vaut 24 flus, le flus est la seule monnoie de cuivre qui ait cours',
-					'La blanquille vaut 3 sols 4 deniers de France'
-				]
-			),
-			read(
-				'Chénier, L. de (1787). Recherches historiques sur les Maures, vol. III. Paris, p. 252',
-				ia('rechercheshistor03ch'),
-				'la piastre d’Espagne, qui, dans la proportion du titre de Paris, vaut environ cinq livres sept sous'
-			)
-		]
+		cites: [CHENIER, CHENIER_PIASTRE]
 	},
 	{
 		years: [1789, 1790],
@@ -732,13 +859,7 @@ const FALUS: Point[] = [
 		tier: 'C',
 		source: 'lempriere-1793',
 		how: 'In 1789–90, 24 falus (“fluces”) to the blanquil, worth five farthings: 4,608 to the pound sterling (derived).',
-		cites: [
-			read(
-				'Lempriere, W. (1793). A tour from Gibraltar to Tangier, Sallee, Mogodore, Santa Cruz, Tarudant. 2nd edn, London, p. 199 (read on the page image)',
-				ia('b28762071'),
-				'blanquils, of five farthings, both silver coins; fluces, which are of copper, twenty-four being equal to a blanquil'
-			)
-		]
+		cites: [LEMPRIERE]
 	},
 	{
 		years: [1795, 1805],
@@ -845,14 +966,7 @@ const FALUS: Point[] = [
 		tier: 'B',
 		source: 'leared-1876',
 		how: 'Before 1873, 32½ ounces of 24 falus to the five-franc piece, by the sultan’s decree and in trade: 780 falus (derived). It ranged “at times as high as 36 ounces”, or 864. The US consul gives the same 32½ in April 1871.',
-		cites: [
-			LEARED,
-			read(
-				'Mathews, F. A., report of 21 April 1871, in Commercial relations of the United States with foreign countries (Washington, 1871), supplement, p. 466 (read on the page image)',
-				ia('commercialrelat04unkngoog'),
-				'The five-franc piece is equivalent to 32½ ounces.'
-			)
-		]
+		cites: [LEARED, CONSUL_1871]
 	},
 	{
 		years: [1873, 1873],

@@ -1089,6 +1089,29 @@ describe('golden: historical exchange rates', () => {
 		expect(r).toMatchObject({ tier: 'C' });
 	});
 
+	it('Morocco’s mithqal of ten ounces from 1853 to 1879, in francs (R-177)', () => {
+		for (const [y, units, tier] of [
+			[1853, 0.38, 'D'], // 19 ounces to five francs, by tariff
+			[1860, 0.495, 'C'],
+			[1862, 0.5, 'C'],
+			[1871, 0.65, 'B'], // 32½
+			[1873, 0.7, 'C'],
+			[1877, 1.1557, 'C'],
+			[1879, 1.05, 'C']
+		] as const) {
+			const result = run(1, 'X-FRR', y, 'X-MAM', y, 'cti');
+			near(amount(result), units, 2e-3);
+			expect(result, String(y)).toMatchObject({ tier });
+		}
+		// The falus is the 240th part of it from 1853, and the 960th before.
+		for (const [y, n] of [
+			[1845, 960],
+			[1865, 240],
+			[1878, 240]
+		] as const)
+			near(amount(run(1, 'X-MAM', y, 'X-MAF', y, 'cti')), n, 2e-3);
+	});
+
 	it('Morocco’s copper falus, each rate in the falus of its time (R-177)', () => {
 		const at = (hub: string, y: number) => run(1, hub, y, 'X-MAF', y, 'cti');
 		const table: [string, number, number, string][] = [
@@ -3689,9 +3712,15 @@ describe('golden: data backlog (2026-11-30)', () => {
 		const at = (id: string, y: number, to = 'XAG') => run(1, id, y, to, y, 'cti');
 		const of = (id: string, y: number) => amount(at(id, y)) * OZ;
 		const table: [string, number, number, string][] = [
+			['X-MAM', 1700, 32.591, 'D'], // 7½ ounces to the dollar
+			['X-MAM', 1721, 37.123, 'D'], // three to the pound sterling
+			['X-MAM', 1767, 27.159, 'D'],
+			['X-MAM', 1780, 30.46, 'D'],
+			['X-MAM', 1790, 23.202, 'C'],
 			['X-MAM', 1808, 19.554, 'C'], // eight-tenths of the dollar's 24.443 g
 			['X-MAM', 1822, 18.106, 'C'],
 			['X-MAM', 1837, 15.277, 'C'],
+			['X-MAM', 1845, 15.277, 'C'],
 			['X-MAM', 1852, 12.222, 'B'],
 			['X-DKM', 1231, 70.16, 'D'], // three marks of pennies to 210.5 g
 			['X-DKM', 1282, 42.09, 'D'],
@@ -3730,7 +3759,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(1 / amount(at('X-AFR', 1898, 'GBP')), 20, 1e-6);
 		// Years without a figure stay empty: nothing is joined across them.
 		for (const [id, y] of [
-			['X-MAM', 1865],
+			['X-MAM', 1745], // no rate between 1721 and 1767
 			['X-AOZ', 1553], // no value for the real before 1688
 			['X-DKM', 1380],
 			['X-DKM', 1538],

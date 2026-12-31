@@ -6557,10 +6557,17 @@ export const LINEAGE: LineageLink[] = [
 		note: 'Italian money became legal tender in Fiume on 2 March 1924, and the “Città di Fiume” krone was bought in at 0.40 lire until 30 April. Each converts by its own value, not through this link.'
 	}),
 	// R-140: display only.
-	link('X-MAM', 'X-MAR', '1882', 5.25, 'D', {
-		...WIKI('Moroccan rial', '2026-12-24'),
+	link('X-MAM', 'X-MAR', '1882', 10, 'C', {
+		...OFFICIALS(
+			'X-MAM → X-MAR',
+			read(
+				'Erckmann, J. (1885). Le Maroc moderne. Paris, p. 160',
+				'https://archive.org/details/lemarocmoderne00erckuoft',
+				'En 1882, le réal valait 10 mettquall'
+			)
+		),
 		informational: true,
-		note: 'The rial, a coin like the French five-franc piece, took over from the old coins in 1882. No source gives a rate between the two: the ratio is the market’s for the five-franc piece in 1879, 50 to 55 ounces of ten to the mithqal (derived). Each converts by its own value, not through this link.'
+		note: 'The rial, a coin like the French five-franc piece, took over from the old coins in 1882. Ten mithqals to the rial is what a French officer gives for that year, by the price of silver in copper money. It wasn’t a fixed rate: the five-franc piece had been worth about 5¼ in 1879. Each converts by its own value, not through this link.'
 	}),
 	link('X-ZAT', 'X-GBP-ZA', '1873', 1, 'C', {
 		...OFFICIALS(

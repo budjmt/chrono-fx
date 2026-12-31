@@ -729,6 +729,7 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 		ids: ['lineage-multi0page.pdf']
 	},
 	old(1821, 'lineage-kelly-cambist-1821'),
+	old(1885, 'lineage-lemarocmoderne00erckuoft'),
 	old(1837, 'lineage-vocabulairefrana00marc'),
 	oldInUs(1926, 'lineage-bonistika.com'),
 	noTerms(

@@ -674,6 +674,34 @@ export const NOTES: Note[] = [
 			)
 		]
 	},
+	// R-174's rates for these years are the market's, against the official ones the pages quote.
+	{
+		id: 'KRO',
+		text: 'The 6,000 won to the dollar of 1953 was the official rate. It was kept low in the war, because the UN’s forces paid back in dollars, at that rate, the won they were advanced. In August 1953, just after the won was replaced, a dollar note fetched 264 hwan, or 26,400 of these won. The rates here from 1946 are the black market’s.',
+		cites: [
+			book(
+				'yoo-2008',
+				8,
+				'the exchange rate was kept low and devaluation was delayed as long as possible'
+			),
+			book('yoo-2008', 9, 'Aug. 28, 1953 6.00 n.a. n.a. 26.4')
+		]
+	},
+	{
+		id: 'KRH',
+		text: 'The 6,000 won to the dollar of 1953, or 60 hwan, was the official rate, kept low in the war. A dollar note fetched 264 hwan that August and 387 in December. The rates here for 1953 to 1955 are the market’s, and those from 1956 are official.',
+		cites: [
+			book(
+				'yoo-2008',
+				8,
+				'the exchange rate was kept low and devaluation was delayed as long as possible'
+			),
+			book('yoo-2008', 9, [
+				'Aug. 28, 1953 6.00 n.a. n.a. 26.4',
+				'Dec. 15, 1953 18.0 n.a. n.a. 38.7'
+			])
+		]
+	},
 	{
 		id: 'X-MAF',
 		text: 'Falus, or flous, is the plural of fals, the Arabic name for a copper coin. Six went to the mouzouna, or blanquil, and 24 to the ounce, by the last count. Up to 1852 the word meant a piece a quarter the value, 24 to the mouzouna, so a falus of the 1860s counts as four older ones. The drop between 1852 and 1853 in the rates here is that change of name, not a fall in the dollar. Its exact year isn’t known: a handbook has the old count for 1852, and a book of 1854 the new.',

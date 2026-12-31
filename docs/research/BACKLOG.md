@@ -8161,7 +8161,7 @@ Seizures: 47 rows, with sales where found. Left: the 42 "implicit" bans, the han
 
 P3 · Suited to: Claude Code · Origin: user question of 2026-12-31 · No brief
 
-**Done 2026-12-31** (the commits named R-177): `X-MAF`, 1664–1902. Every year from 1837 to 1902 has a rate or lies on a line between two; so do 1767–1805. Before that, 1690–1710 and 1721, and also 1821
+**Done 2026-12-31** (the commits named R-177): `X-MAF`, 1664–1902, and the same figures for the mithqal (`X-MAM`), 1690–1881. Every year from 1837 to 1902 has a rate or lies on a line between two; so do 1767–1805. Before that, 1690–1710 and 1721, and also 1821
 ([research notes](m0-data-sources.md)). Still open: 1664–89, 1711–20, 1722–66, 1806–20 and 1822–36; the exact year when the quarte took the name falus (1852–54); and Michaux-Bellaire's article in
 _Archives marocaines_ XI (1907), which Beyda follows and which was not found online.
 

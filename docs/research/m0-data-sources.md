@@ -5901,3 +5901,10 @@ The user's rule for quotations and Wikipedia extracts alike; it is in the [sourc
 - **Not used:** Godard's 4 centimes to the mouzouna, which doesn't fit his own 25 ounces (5 centimes would). Braithwaite (1729): the scan has 20 falus to the blanquil, the only
   source that does. Pidou de Saint-Olon (1693) has 24.
 - **Read without a rate:** the US Commercial Relations volumes of 1863, 1865, 1866, 1872 and 1873; Tate (1874), which repeats Noback; Richardson (1860); Hooker (1878).
+
+### 2026-12-31: The mithqal from the same books (R-177, third part)
+
+- **1853–78:** the falus's sources give ounces to the five-franc piece or the dollar, and ten ounces are a mithqal. These are copper ounces, as the figure for 1879 already was.
+- **1690–1790, new:** Beyda (about 1700 and 1767), Windus (the ordinary ducat of ten ounces at 6s. 8d.), Chénier and Lempriere. 1722–66 stays empty.
+- **1837–45:** al-Nasiri has 16 ounces in 1842 and 1845, so the rate now holds to 1845 instead of rising on a line from 1837.
+- **The changeover to the rial (1882)** is 10 mithqals, tier C, from Erckmann, where it had been 5.25 taken from 1879, with a note that no source gave one.
