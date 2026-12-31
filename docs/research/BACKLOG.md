@@ -214,7 +214,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-173](#r-173) | Governments’ holdings of the eight digital assets, by date                       | P3  | done       | Claude Code |                                              |
 | [R-174](#r-174) | Exchange rates for the years that lack one                                       | P2  | done       | Claude Code |                                              |
 | [R-175](#r-175) | Blank places on the map, also those a note explains                              | P3  | open       | Claude Code |                                              |
-| [R-176](#r-176) | Where digital assets were legal, restricted or banned, by year                   | P3  | open       |             |                                              |
+| [R-176](#r-176) | Where digital assets were legal, restricted or banned, by year                   | P3  | claimed    | Claude Code |                                              |
 
 Next free ID: **R-177**.
 
@@ -8046,6 +8046,8 @@ P3 · Suited to: Claude Code · Origin: the user (2026-12-29), after R-166
 ### R-176 · Where digital assets were legal, restricted or banned, by year
 
 P3 · Suited to: Deep Research then Codex · Origin: user request of 2026-12-31 · [Brief](investigations/R-176-digital-asset-legal-status/TASK.md)
+
+**Claimed 2026-12-31 by Claude Code**, for the first part: the two surveys and ten countries.
 
 - **Question:** in which countries, and between which dates, was each of the eight digital assets legal tender, legal, restricted or banned? Is that well enough dated for the map?
 - **Why this:** it asks what the map asks of any money, where it could be used and when, and it rests on published law. Holders by country are only surveyed or modelled (R-173).
