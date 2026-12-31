@@ -985,6 +985,16 @@ the source's words. `pnpm data:catalog` adds "The back is blank." to their capti
   - The Cooleemee Mill Town Collection has six scans of foreign notes; the three opened are a Japanese-occupation 1 peso, a note's back
     numbered 50, and Algeria's 5 francs of 16 November 1942. Their terms were not read.
   - The Preston Davie Collection's folder 23 shows only North Carolina's bills of 1780.
+- The thirteen colonies' bills, the Continental notes and Texas, on 2026-12-31. No new blank backs.
+  - [Newman](https://archive.org/details/earlypapermoneyo1997newm) describes printing on the backs of X-DEC 4 shillings 1776, X-GAC 40
+    dollars 1778, X-MAC 8 pence 1778, X-NJC 12 shillings 1776, X-NYC 2 shillings 1775 and X-PAC 20 shillings 1771. X-MDC 1 dollar 1770
+    is "similar in form" to the issue of 1767, whose back is printed.
+  - Commons has photographs of the backs of five more. X-CTC 40 shillings 1775 and X-USC 20 dollars 1775 are printed. X-MAC 2 shillings
+    1741, X-NCC £3 1729 and X-VAC £3 1773 have only handwriting, so by the rule above they are not called blank.
+  - X-TXD: both notes are "redbacks" of 1839 and 1840, printed on the back.
+  - X-USC 1 dollar 1776: no photograph or description of its own back was read. Newman says the issue has the "same form" as the one before.
+  - Two captions were wrong and are corrected. X-MAC 2 shillings 1741 was issued by a private bank at Ipswich, not by the Province (Newman, and
+    the bill's own words). GBP £5 1697 is an Exchequer bill that paid interest, not a banknote.
 - Still unsettled, with what was tried:
   - X-PEP 100 pesos 1867: banknote.ws (S353) shows only the front and does not mention the back.
   - X-STR 5,000 réis 1868: banknote.ws lists it (Angola P-10 stamped "S. Thomé") without a word on the back; so does the

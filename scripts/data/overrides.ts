@@ -11169,6 +11169,13 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	GBP: [
 		{
+			// "This Bill entitles the Bearer to Five Pounds to pass in all Paym[en]ts to Receiv[e]rs or Collect[o]rs of Supplys", "A farthing a day Interest."
+			file: 'Kingdom of England Exchequer note-5 Pounds (1697).jpg',
+			shape: 'note',
+			icon: false,
+			alt: 'Exchequer bill for £5, 6 August 1697, front and back: accepted by tax collectors and paying a farthing a day in interest, not a banknote (National Numismatic Collection)'
+		},
+		{
 			// "Pay to the order of", signed by Montgomery Brothers: a draft, though Commons calls it a banknote.
 			file: 'BelfastBankingCo-2Pounds NewYorkBranch 1866 UlsterMuseum-Belfast 20220531.jpg',
 			shape: 'note',
@@ -12703,9 +12710,10 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'Eightpence bill of the State of Massachusetts Bay, 16 October 1778, engraved and printed by Paul Revere'
 		},
 		{
+			// Not the Province's, as Commons says: "We jointly and severally, for our selves and partners", "Dated at Ipswich".
 			file: 'US-Colonial (MA-87.15)-Massachusetts-1 May 1741 OBV.jpg',
 			shape: 'note',
-			alt: 'Two shillings bill of the Province of Massachusetts Bay, 1 May 1741'
+			alt: 'Two shillings bill of a private bank at Ipswich, Massachusetts Bay, 1 May 1741, payable in produce or manufactures'
 		},
 		{
 			file: 'Robert Sanderson - Shilling - 1940.438 - Cleveland Museum of Art.jpg',
