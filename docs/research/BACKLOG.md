@@ -928,6 +928,8 @@ P2 · Suited to: Codex · Origin: [data-backlog §5, "Yugoslavia"](data-backlog.
 rates and the NBS grids aren't shipped, as decided. The official 1990 average (11.3203) agrees with the app's 11.3176. Petrović and Mladenović's table wasn't found; Nielsen's figures stay.
 Evidence: m0-data-sources.md, 2026-12-24.
 
+**Replaced in part 2026-12-31 by Claude Code** (R-174, commit `R-174: Market and trading rates for the franc, lira, rupiah and dinar, 1945–54`): `X-YUF` now has 1947 (250, D), 1952 (600, D), 1953 (1,266, E) and 1954 (667.7, C). The user's rule of 2026-12-28 is that a year stays empty only until there is better data, or where practically nobody could convert at the rate; on 2026-12-31, shown that these years were empty by the decision above, the user asked for work on them to go on. The new figures are market and settlement rates. The registered 50 and 300 still aren't added, and 1946 and 1948–51 stay without rates. Evidence: m0-data-sources.md, "A sixth pass".
+
 <a id="r-016"></a>
 
 ### R-016 · Liberia 1992–94 market rate

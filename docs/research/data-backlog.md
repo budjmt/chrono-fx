@@ -119,7 +119,7 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
     excluded. Rated C, and D for 2000, because black-market rates were weaker.
   - Prices 1956–89: the cost-of-living index in the OECD Economic Surveys of 1965, 1972, 1981 and 1990, joined at
     1963–64. From 1994: the World Bank's index for Serbia.
-  - Prices 1952–55 were added on 2026-12-24 (R-015, UN yearbooks). **Settled (R-015):** 1946–54 stays without exchange rates, and the black
+  - Prices 1952–55 were added on 2026-12-24 (R-015, UN yearbooks). **Settled (R-015; 1947 and 1952–54 filled since, R-174, 2026-12-31):** 1946–54 stays without exchange rates, and the black
     market of 1994–2000 is in the notes only.
   - **1992–93 (used in M6):** monthly retail-price inflation for January 1992 to December 1994 is in Bogetić and others
     (2022), table 1 (Federal Bureau of Statistics; December 1993 and January 1994 are unreliable, says Nielsen 2004).
