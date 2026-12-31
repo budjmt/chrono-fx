@@ -1,7 +1,7 @@
 /**
  * The dots and bands that areas are filled with. They lie on the map and move with it, but are about the
  * same size on the screen at every scale. As it is zoomed in and dots move apart, new ones grow between
- * them, until the pattern is as it was; bands stay as wide, and are moved along instead (`lieAt`).
+ * them, until the pattern is as it was; bands are laid anew, as wide as before (`layAt`).
  */
 import { geoAzimuthalEqualArea, geoDistance } from 'd3-geo';
 
@@ -79,7 +79,7 @@ export function turnOf(i: number, j: number, of: number): number {
 	return turn < 0 ? turn + of : turn;
 }
 
-/** A band's width in pixels, straight across, at every scale. */
+/** A band's width in pixels, straight across, wherever the map rests. */
 export const BAND = 15;
 /** The light edge between two bands, where two colours can be nearly alike. */
 export const EDGE = 1.8;
@@ -89,16 +89,26 @@ export interface Lie {
 	many: number;
 	by: number;
 }
-/**
- * Bands are as wide at every scale, so they can't stay where they are on the map as it is zoomed. They
- * keep their place at `s`, the point it is zoomed about, and so stand still on the screen. When they grew
- * with the map instead, new ones among them made stripes of two sizes, and splitting them all at once
- * made them suddenly thinner (the user, 2026-12-29). Moved, the map takes them with it.
- */
+/** As many others, which lie as those did at `s`: the point the map is zoomed about, where least changes then. */
 export const lieAt = (was: Lie, many: number, s: number): Lie => ({
 	many,
 	by: was.by + s * (was.many - many)
 });
+
+/** How far a map at rest may be from the scale its bands were laid for, as a power of two: a notch of a wheel. */
+const NEARLY = 0.21;
+/** And one that is being zoomed. */
+const FAR = 0.85;
+/**
+ * The scale to lay bands for, when they were laid for another. They lie on the land and are zoomed with it:
+ * standing still on the screen, they seemed to slide, as all else moved (the user, 2026-12-31). So they grow,
+ * and are laid anew as wide as before once the map rests, or when they are far too wide. The new ones come
+ * through the old, in place: nothing moves, and none is split.
+ */
+export function layAt(laid: number, scale: number, zooming: boolean): number {
+	const off = Math.abs(Math.log2(scale / laid));
+	return off > (zooming ? FAR : NEARLY) ? scale : laid;
+}
 
 /**
  * The bands where the browser has no WebGL: how wide each is, and how much of that has its colour. They

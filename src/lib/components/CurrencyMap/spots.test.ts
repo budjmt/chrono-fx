@@ -5,6 +5,7 @@ import {
 	bandsAt,
 	dashesAt,
 	gridAt,
+	layAt,
 	lieAt,
 	placeOn,
 	spots,
@@ -73,19 +74,24 @@ it.each([1, 2, 3, 4, 5])('zooms without a jump: dots in %i colours', (of) => {
 		expect((turns.filter((t) => t === turn).length * of) / turns.length).toBeCloseTo(1, 0);
 });
 
-it('keeps bands as wide, and in place where the map is zoomed about', () => {
+it('lays new bands as wide as before, in place where the map is zoomed about', () => {
 	const at = 0.37;
 	const along = (l: Lie, s: number) => s * l.many + l.by;
-	let lie: Lie = { many: 1000 / BAND, by: 0 };
-	const before = along(lie, at);
-	for (let scale = 1000; scale < 60_000; scale *= 1.15) {
-		lie = lieAt(lie, scale / BAND, at);
-		expect(along(lie, at)).toBeCloseTo(before, 6);
-		// A band's width of the screen farther there is the next band.
-		expect(along(lie, at + BAND / scale) - along(lie, at)).toBeCloseTo(1);
-	}
-	// Moved without a zoom, they stay on the map.
-	expect(lieAt(lie, lie.many, -2)).toEqual(lie);
+	const was: Lie = { many: 1000 / BAND, by: 0.2 };
+	const now = lieAt(was, 1700 / BAND, at);
+	expect(along(now, at)).toBeCloseTo(along(was, at));
+	// A band's width of the screen farther there is the next band.
+	expect(along(now, at + BAND / 1700) - along(now, at)).toBeCloseTo(1);
+});
+
+it('leaves bands on the land while it is zoomed, and lays them anew once it rests', () => {
+	expect(layAt(1000, 1600, true)).toBe(1000);
+	expect(layAt(1000, 1600, false)).toBe(1600);
+	expect(layAt(1000, 620, true)).toBe(1000);
+	// Not for a notch of the wheel, and not left far too wide or narrow.
+	expect(layAt(1000, 1148, false)).toBe(1000);
+	expect(layAt(1000, 1900, true)).toBe(1900);
+	expect(layAt(1000, 500, true)).toBe(500);
 });
 
 it('has bands of one width without WebGL too, at every scale', () => {

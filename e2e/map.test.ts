@@ -587,8 +587,10 @@ test('stripes are all as wide at any zoom', async ({ page }) => {
 		await still(map);
 		const all = await widths();
 		expect(all.length).toBeGreaterThan(1);
+		expect(Math.max(...all) - Math.min(...all)).toBeLessThan(4);
 		seen.push(...all);
-		expect(Math.max(...seen) - Math.min(...seen)).toBeLessThan(4);
+		// Nor much wider or narrower than at another stop: by a notch of the wheel either way.
+		expect(Math.max(...seen) / Math.min(...seen)).toBeLessThan(1.45);
 	};
 	await zoom(22);
 	await even();
@@ -597,6 +599,55 @@ test('stripes are all as wide at any zoom', async ({ page }) => {
 		await zoom(3, 50, way);
 		await even();
 	}
+});
+
+test('stripes stay on the land while the map is zoomed', async ({ page }) => {
+	const { dialog, map } = await openMap(page);
+	await setYear(dialog, '800 CE');
+	await dialog.getByText('Map and borders').click();
+	await changes(map, () => dialog.getByRole('checkbox', { name: 'Names' }).uncheck());
+	// Arabia, in the Abbasid Caliphate.
+	const at = await placeOf(map, [44, 24.5]);
+	/** Where the light edges between stripes are, right of the pointer, after so many steps of a zoom. */
+	const edges = (steps: number, deltaY: number) =>
+		map.evaluate(
+			async (c: HTMLCanvasElement, { x, y, steps, deltaY }) => {
+				const { left, top } = c.getBoundingClientRect();
+				const [clientX, clientY] = [left + x, top + y];
+				const scale = () => (c as unknown as { __zoom: { k: number } }).__zoom.k;
+				const from = scale();
+				for (let i = 0; i < steps; i++) {
+					c.dispatchEvent(new WheelEvent('wheel', { deltaY, clientX, clientY, cancelable: true }));
+					await new Promise(requestAnimationFrame);
+				}
+				await new Promise((done) => setTimeout(done));
+				const ratio = c.width / c.clientWidth;
+				const wide = Math.round(90 * ratio);
+				const { data } = c
+					.getContext('2d')!
+					.getImageData(Math.round(x * ratio), Math.round(y * ratio), wide, 1);
+				const all: number[] = [];
+				let light = 0;
+				for (let i = 0; i < wide; i++) {
+					if (Math.min(data[4 * i]!, data[4 * i + 1]!, data[4 * i + 2]!) > 120) light++;
+					else if (light) {
+						all.push((i - light / 2) / ratio);
+						light = 0;
+					}
+				}
+				return { all, times: scale() / from };
+			},
+			{ ...at, steps, deltaY }
+		);
+	await edges(1, -1200);
+	await still(map);
+	const before = await edges(0, 0);
+	expect(before.all.length).toBeGreaterThan(2);
+	const { all, times } = await edges(5, -50);
+	expect(times).toBeGreaterThan(1.3);
+	// Each as much farther from the pointer as the land is.
+	for (const x of before.all.filter((x) => x * times < 85))
+		expect(Math.min(...all.map((now) => Math.abs(now - x * times)))).toBeLessThan(2.5);
 });
 
 test('an area in borders of today has a line round it over another’s dots', async ({ page }) => {

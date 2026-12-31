@@ -329,12 +329,12 @@ export function globe(
 			[px, py] = [px / off, py / off];
 			const pz = Math.sqrt(1 - px * px - py * py);
 			const about = [0, 1, 2].map((k) => px * right[k]! + py * up[k]! + pz * near[k]!);
-			stage.begin(look, palette, view, about, { turn, near });
+			const laying = stage.begin(look, palette, view, about, { turn, near });
 			const inner = (t: GlobeTile) =>
 				t.seen && dot(t.seen.near, near) < 1 - 1e-6 ? t.seen.inner : t.count;
 			for (const t of tiles) stage.lay(t, inner(t));
 			if (fading) stage.lay(fading.tile, inner(fading.tile), fading.strength);
-			const more = stage.lines(look, { ...view, round: { turn, near } });
+			const more = stage.lines(look, { ...view, round: { turn, near } }) || laying;
 			ctx.setTransform(1, 0, 0, 1, 0, 0);
 			ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 			ctx.setTransform(look.ratio, 0, 0, look.ratio, 0, 0);

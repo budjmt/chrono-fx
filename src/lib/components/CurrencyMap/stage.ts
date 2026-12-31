@@ -9,7 +9,7 @@
  */
 import type { Painted } from './draw.js';
 import { createLines, type Place } from './lines.js';
-import { BAND, EDGE, lieAt, NEAR, SPOT, type Lie } from './spots.js';
+import { BAND, EDGE, layAt, lieAt, NEAR, SPOT, type Lie } from './spots.js';
 import type { Look } from './tiles.js';
 
 /** A drawing on its way, or its mask. */
@@ -33,11 +33,17 @@ const ROOM = 28.6;
 const smallness = (extent: number, colours: number) =>
 	Math.min(1, Math.max(0.4, extent / (colours * ROOM)));
 /**
- * Where bands lay last, by their area, and those of any area on a flat map: the same in another year, or in
- * a map that is opened again.
+ * Where the bands of each area lie, those before them and those now, and of any area on a flat map: the same
+ * in another year, or in a map that is opened again.
  */
-const lay = new Map<string, Lie>();
-let usual: Lie | undefined;
+const lay = new Map<string, { laid: number; was: Lie; now: Lie }>();
+let usual: { was: Lie; now: Lie } | undefined;
+/** The scales that those were laid for. */
+let laid: { was: number; now: number } | undefined;
+/** A zoom is over so long after its last step, in milliseconds. */
+const RESTS = 160;
+/** How long new bands take to come through the old. */
+const THROUGH = 260;
 /** The most areas of which that is kept. */
 const MANY = 4096;
 /** How far along the way across its bands a place on the globe is, for an area with this middle: as the shader has it. */
@@ -63,7 +69,7 @@ void main() {
 }`;
 const FRAGMENT = `precision highp float;
 uniform sampler2D drawn, mask, palette;
-uniform bool globe, land, firm; uniform vec2 grain; uniform float strength, scale, ratio; uniform vec3 light, eye;
+uniform bool globe, land, firm; uniform vec2 grain; uniform float strength, scale, ratio, fresh; uniform vec2 laid; uniform vec3 light, eye;
 varying vec2 v; varying vec3 place;
 const float HALF = .70710678, PI = 3.14159265;
 
@@ -72,14 +78,23 @@ vec4 cell(float row, float column) {
 }
 float number(vec4 c) { return (floor(c.r * 255. + .5) * 256. + floor(c.g * 255. + .5)) / 65535.; }
 
-/** Bands, \`s\` along the way across them: \`cell\` 10 says how far they are moved along (lieAt, spots.ts). */
-vec3 bands(float row, float n, float s, float small, float soft) {
-	float wide = ${f(BAND)} * small, edge = ${f(EDGE)} * small;
-	float along = s * scale / wide + number(cell(row, 10.)) * n, i = floor(along), at = (along - i) * wide;
+/**
+ * Bands, \`s\` along the way across them, that were laid for a scale: they are zoomed with the land since.
+ * \`by\`: how far they are moved along (lieAt, spots.ts).
+ */
+vec3 bandsOf(float row, float n, float s, float extent, float at_, float by, float soft) {
+	float small = clamp(extent * at_ / (n * ${f(ROOM)}), .4, 1.);
+	float wide = ${f(BAND)} * small * scale / at_, edge = ${f(EDGE)} * small;
+	float along = s * at_ / (${f(BAND)} * small) + by * n, i = floor(along), at = (along - i) * wide;
 	// As much of the light edge as there is in this pixel: each band ends in one.
 	float low = at - .5 / soft, high = at + .5 / soft;
 	float lit = max(0., min(0., high) - max(-edge, low)) + max(0., min(wide, high) - max(wide - edge, low));
 	return mix(light, cell(row, 1. + mod(i, n)).rgb, 1. - clamp(lit * soft, 0., 1.));
+}
+/** The new ones through the old: \`cell\` 10 and 11 say where each lie. */
+vec3 bands(float row, float n, float s, float extent, float soft) {
+	vec3 now = bandsOf(row, n, s, extent, laid.y, number(cell(row, 11.)), soft);
+	return fresh >= 1. ? now : mix(bandsOf(row, n, s, extent, laid.x, number(cell(row, 10.)), soft), now, fresh);
 }
 
 /** As gridAt and turnOf there. */
@@ -127,7 +142,7 @@ vec3 patterned(float row, vec3 ground) {
 	// Finer in an area too small for two of its bands, or a few dots: it had one colour, or none.
 	return head.g > .5
 		? dots(row, n, q, clamp(extent / 60., .5, 1.), soft, ground)
-		: bands(row, n, s, clamp(extent / (n * ${f(ROOM)}), .4, 1.), soft);
+		: bands(row, n, s, extent / scale, soft);
 }
 
 /** Which pattern a pixel of the mask has: 0 where it has none, or a mixture of two. */
@@ -178,8 +193,11 @@ export interface Palette {
 	/** What to paint an area with in the mask. */
 	colour(painted: Painted, extent: number, middle?: [number, number]): string;
 	clear(): void;
-	/** Lays the bands for this scale, in place at the point of the map, or of the globe, that is zoomed about. */
-	step(scale: number, about: readonly number[], globe: boolean): void;
+	/**
+	 * Works out where bands lie that aren't laid yet, or all, `anew`. They keep their place at the point of the
+	 * map, or of the globe, that is zoomed about.
+	 */
+	lie(about: readonly number[], globe: boolean, anew: boolean): void;
 	/** On the graphics chip, as it is now. */
 	ready(): void;
 }
@@ -201,8 +219,10 @@ export function createStage() {
 	}
 	gl.linkProgram(program);
 	if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return undefined;
+	/** The last frame's scale and time, when the map was last zoomed, and how far new bands have come through. */
+	const last = { scale: 0, drawn: 0, zoomed: -Infinity, fresh: 1 };
 	/** What was laid in this frame, for where its land is. */
-	let laid: [Laid, number][] = [];
+	let shown: [Laid, number][] = [];
 	const lines = createLines(gl, () => {
 		gl.useProgram(program);
 		gl.enableVertexAttribArray(at);
@@ -211,7 +231,7 @@ export function createStage() {
 		// Each over those before it, sea too: under a sharper drawing there is a coarser coast.
 		gl.uniform1i(uniform.firm!, 0);
 		if (rounded) gl.enable(gl.CULL_FACE);
-		for (const [t, count] of laid) {
+		for (const [t, count] of shown) {
 			bind(t);
 			gl.drawArrays(gl.TRIANGLES, 0, count);
 		}
@@ -225,7 +245,7 @@ export function createStage() {
 	gl.useProgram(program);
 	const [at, on] = [gl.getAttribLocation(program, 'at'), gl.getAttribLocation(program, 'on')];
 	const uniform = Object.fromEntries(
-		'globe land firm grain turn size origin scale strength ratio light eye drawn mask palette'
+		'globe land firm grain turn size origin scale strength ratio fresh laid light eye drawn mask palette'
 			.split(' ')
 			.map((name) => [name, gl.getUniformLocation(program, name)])
 	);
@@ -317,7 +337,8 @@ export function createStage() {
 		},
 		/**
 		 * Clears the screen for a frame. `about`: the point of the map, or of the globe, that is zoomed about.
-		 * `turn`: the globe's, by columns, and what of it is nearest.
+		 * `turn`: the globe's, by columns, and what of it is nearest. True if its bands are to be laid anew, or
+		 * are just being.
 		 */
 		begin(
 			look: Look,
@@ -325,8 +346,27 @@ export function createStage() {
 			view: { scale: number; x: number; y: number },
 			about: readonly number[],
 			round?: { turn: number[]; near: readonly number[] }
-		) {
-			palette.step(view.scale, about, !!round);
+		): boolean {
+			const now = performance.now();
+			const { scale } = view;
+			// To somewhere else at once, there is nothing to zoom with.
+			const jumps = last.scale > 0 && Math.abs(Math.log2(scale / last.scale)) > 0.6;
+			if (scale !== last.scale && last.scale) last.zoomed = now;
+			last.scale = scale;
+			const zooming = now - last.zoomed < RESTS;
+			last.fresh = Math.min(1, last.fresh + Math.min(100, now - last.drawn) / THROUGH);
+			last.drawn = now;
+			const to = jumps
+				? scale
+				: last.fresh < 1
+					? laid!.now
+					: layAt(laid?.now ?? scale, scale, zooming);
+			const anew = !laid || to !== laid.now;
+			if (anew) {
+				last.fresh = laid && !jumps ? 0 : 1;
+				laid = { was: laid?.now ?? to, now: to };
+			}
+			palette.lie(about, !!round, anew);
 			const [width, height] = [
 				Math.round(look.width * look.ratio),
 				Math.round(look.height * look.ratio)
@@ -336,7 +376,7 @@ export function createStage() {
 				canvas.height = height;
 				gl.viewport(0, 0, width, height);
 			}
-			laid = [];
+			shown = [];
 			rounded = !!round;
 			gl.useProgram(program);
 			gl.enableVertexAttribArray(at);
@@ -354,8 +394,11 @@ export function createStage() {
 			gl.uniform2f(uniform.origin!, view.x, view.y);
 			gl.uniform1f(uniform.scale!, view.scale);
 			gl.uniform1f(uniform.ratio!, look.ratio);
+			gl.uniform2f(uniform.laid!, laid!.was, laid!.now);
+			gl.uniform1f(uniform.fresh!, last.fresh * last.fresh * (3 - 2 * last.fresh));
 			gl.uniform3fv(uniform.light!, rgb(look.colours.halo));
 			gl.clear(gl.COLOR_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
+			return zooming || last.fresh < 1;
 		},
 		lay(t: Laid, count: number, strength = 1) {
 			if (strength < 1) gl.enable(gl.BLEND);
@@ -366,7 +409,7 @@ export function createStage() {
 				gl.drawArrays(gl.TRIANGLES, 0, count);
 				return;
 			}
-			laid.push([t, count]);
+			shown.push([t, count]);
 			// Where its land is, in place of that of any drawing under it.
 			gl.enable(gl.STENCIL_TEST);
 			gl.stencilOp(gl.KEEP, gl.KEEP, gl.REPLACE);
@@ -403,7 +446,7 @@ export function createStage() {
 				colours: number;
 				extent: number;
 				middle: [number, number];
-				laid?: boolean;
+				laid?: number;
 			}[] = [];
 			const put = (column: number, colour: string, row = next) => {
 				ctx.fillStyle = colour;
@@ -446,22 +489,39 @@ export function createStage() {
 					banded = [];
 					next = 1;
 				},
-				step(scale, about, globe) {
-					const many = (small: number) => scale / (BAND * small);
+				lie(about, globe, anew) {
+					const { was, now } = laid!;
+					const many = (at: number, small: number) => at / (BAND * small);
 					const s = (about[0]! - about[1]!) * Math.SQRT1_2;
-					if (!globe) usual = lieAt(usual ?? { many: many(1), by: 0 }, many(1), s);
+					if (!usual || (anew && !globe)) {
+						const last = usual?.now ?? { many: many(was, 1), by: 0 };
+						usual = { was: last, now: lieAt(last, many(now, 1), s) };
+					}
 					if (lay.size > MANY) lay.clear();
 					for (const b of banded) {
+						if (b.laid === now) continue;
 						const id = [globe, b.middle, b.colours, b.extent].join();
-						const now = many(smallness(b.extent * scale, b.colours));
-						const was = lay.get(id) ?? (globe ? undefined : usual) ?? { many: now, by: 0 };
-						// Already there.
-						if (b.laid && was.many === now) continue;
-						const lie = lieAt(was, now, globe ? acrossAt(about, b.middle) : s);
-						lay.set(id, lie);
-						const share = lie.by / b.colours;
-						number(10, share - Math.floor(share), b.row);
-						b.laid = changed = true;
+						let lies = lay.get(id);
+						if (lies?.laid !== now) {
+							const [before, after] = [was, now].map((at) =>
+								many(at, smallness(b.extent * at, b.colours))
+							) as [number, number];
+							const large = !globe && smallness(b.extent * Math.min(was, now), b.colours) === 1;
+							const last = lies?.laid === was ? lies.now : { many: before, by: 0 };
+							lies = {
+								laid: now,
+								...(large && lies?.laid !== was
+									? usual
+									: { was: last, now: lieAt(last, after, globe ? acrossAt(about, b.middle) : s) })
+							};
+							lay.set(id, lies);
+						}
+						[lies.was, lies.now].forEach(({ by }, k) => {
+							const share = by / b.colours;
+							number(10 + k, share - Math.floor(share), b.row);
+						});
+						b.laid = now;
+						changed = true;
 					}
 				},
 				ready() {
