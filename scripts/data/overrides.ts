@@ -2241,6 +2241,108 @@ export const COMMONS_AUTHORS: Record<string, string> = {
 };
 
 export const OUTSIDE_FILES: Record<string, OutsideFile> = {
+	// R-128, 2026-12-31: pictures for currencies that had none.
+	'South Arabian silver unit, imitation of Athens, front (ANS 1944.100.69451)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1944/1944.100.69451.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1944.100.69451',
+		license: 'Public domain',
+		author: 'ANS 1944.100.69451. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'South Arabian silver unit, imitation of Athens, back (ANS 1944.100.69451)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1944/1944.100.69451.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1944.100.69451',
+		license: 'Public domain',
+		author: 'ANS 1944.100.69451. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Elk-horn money box and string of dentalium shells (Goddard 1903, plate 18)': {
+		image: 'scripts/pictures/originals/hupa-money-box-and-dentalium-1903.jpg',
+		page: 'https://archive.org/details/cu31924104079433/page/n179',
+		license: 'Public domain',
+		author: 'P. E. Goddard, Life and Culture of the Hupa (1903), plate 18',
+		via: 'the Internet Archive'
+	},
+	'Clam-shell money of California (Stearns 1889, plate IX)': {
+		image: 'scripts/pictures/originals/california-clam-shell-money-1889.jpg',
+		page: 'https://archive.org/details/reportofunitedst1887unit/page/n376',
+		license: 'Public domain',
+		author:
+			'R. E. C. Stearns, Ethno-Conchology: a Study of Primitive Money, in the Report of the United States National Museum for 1887, plate IX',
+		via: 'the Internet Archive'
+	},
+	'Olivella shells cut for beads (Stearns 1889, fig. 17)': {
+		image: 'scripts/pictures/originals/olivella-shells-cut-for-beads-1889.jpg',
+		page: 'https://archive.org/details/reportofunitedst1887unit/page/n348',
+		license: 'Public domain',
+		author:
+			'R. E. C. Stearns, Ethno-Conchology: a Study of Primitive Money, in the Report of the United States National Museum for 1887, p. 325',
+		via: 'the Internet Archive'
+	},
+	'Purple olive shell, San Diego (iNaturalist 217779191)': {
+		image: 'https://inaturalist-open-data.s3.amazonaws.com/photos/385303579/original.jpg',
+		page: 'https://www.inaturalist.org/observations/217779191',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Roberto Daniel Avila',
+		via: 'iNaturalist'
+	},
+	'Cacao beans drying, Medicilândia, Pará (iNaturalist 35833214)': {
+		image: 'https://inaturalist-open-data.s3.amazonaws.com/photos/56555663/original.jpg',
+		page: 'https://www.inaturalist.org/observations/35833214',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'Eric Fischer Rempe',
+		via: 'iNaturalist'
+	},
+	'Ear of maize, Plympton, Massachusetts (iNaturalist 315633082)': {
+		image: 'https://inaturalist-open-data.s3.amazonaws.com/photos/570200395/original.jpg',
+		page: 'https://www.inaturalist.org/observations/315633082',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'Melissa Greenstein',
+		via: 'iNaturalist'
+	},
+	'White-tailed buck, Ohio (iNaturalist 416213179)': {
+		image: 'https://inaturalist-open-data.s3.amazonaws.com/photos/766485332/original.jpg',
+		page: 'https://www.inaturalist.org/observations/416213179',
+		license: 'CC BY-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+		author: 'ewransky',
+		via: 'iNaturalist'
+	},
+	'White-tailed buck, St Catherines Island, Georgia (iNaturalist 403723583)': {
+		image: 'https://inaturalist-open-data.s3.amazonaws.com/photos/741304098/original.jpg',
+		page: 'https://www.inaturalist.org/observations/403723583',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Dan Vickers',
+		via: 'iNaturalist'
+	},
+	'Cotton bolls, São Vicente Ferrer, Maranhão (iNaturalist 297962674)': {
+		image: 'https://inaturalist-open-data.s3.amazonaws.com/photos/536662219/original.jpg',
+		page: 'https://www.inaturalist.org/observations/297962674',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'Ana Luiza Santos Castro',
+		via: 'iNaturalist'
+	},
+	'Cotton bolls, Villanueva, Santander (iNaturalist 254984546)': {
+		image: 'https://inaturalist-open-data.s3.amazonaws.com/photos/456852307/original.jpeg',
+		page: 'https://www.inaturalist.org/observations/254984546',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'DanielRomero',
+		via: 'iNaturalist'
+	},
+	'Atlantic pearl oyster shell, inside (iNaturalist 139791010)': {
+		image: 'https://inaturalist-open-data.s3.amazonaws.com/photos/239169929/original.jpg',
+		page: 'https://www.inaturalist.org/observations/139791010',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Thomas Irvine',
+		via: 'iNaturalist'
+	},
 	// R-086, 2026-12-28: money of the last currencies without a picture, and nearer pictures for four of the goods.
 	'Dirham of the Chagatai Khanate, 1278–79, front (ANS 1959.165.193)': {
 		image: 'https://numismatics.org/collectionimages/19501999/1959/1959.165.193.obv.noscale.jpg',
@@ -5814,6 +5916,147 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
  * note: a weight, a grain, a bar) is drawn whole, in its frame. Chosen by eye for one clear object of the currency's own era; Nazi-era coins (with a swastika) are avoided.
  */
 export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
+	// R-128, 2026-12-31: currencies that had no picture.
+	'X-AGS': {
+		file: 'Shipping Sugar, Antigua.jpg',
+		shape: 'object',
+		crop: { x: 0.183, y: 0.755, width: 0.123, height: 0.175 },
+		trim: false,
+		alt: 'Enslaved people loading hogsheads of sugar at Antigua: a view by William Clark first published in 1823, here in a later printing. Such prints made the work look gentle'
+	},
+	'X-BRK': {
+		file: 'Cacao beans drying, Medicilândia, Pará (iNaturalist 35833214)',
+		shape: 'object',
+		crop: { x: 0.3, y: 0.4, width: 0.65, height: 0.6 },
+		trim: false,
+		alt: 'Cacao beans drying at Medicilândia, Pará, 2016'
+	},
+	'X-MAI': {
+		file: 'Ear of maize, Plympton, Massachusetts (iNaturalist 315633082)',
+		shape: 'object',
+		crop: { x: 0.1, y: 0.12, width: 0.85, height: 0.66 },
+		trim: false,
+		alt: 'An ear of maize in a field at Plympton, Massachusetts, 2025. The corn of the 1600s was of older kinds'
+	},
+	'X-USK': {
+		file: 'White-tailed buck, Ohio (iNaturalist 416213179)',
+		shape: 'object',
+		crop: { x: 0.38, y: 0.02, width: 0.56, height: 0.98 },
+		trim: false,
+		alt: 'A white-tailed buck in Ohio, 2026. A buck was the price of one such animal’s skin'
+	},
+	'X-USH': {
+		file: 'White-tailed buck, St Catherines Island, Georgia (iNaturalist 403723583)',
+		shape: 'object',
+		crop: { x: 0.02, y: 0.18, width: 0.92, height: 0.62 },
+		trim: false,
+		alt: 'A white-tailed buck on St Catherines Island, Georgia, 2026. A chalk was no object but a count, used in the deerskin trade with the Creek (Muscogee) towns'
+	},
+	'X-BRP': {
+		file: 'Cotton bolls, São Vicente Ferrer, Maranhão (iNaturalist 297962674)',
+		shape: 'object',
+		crop: { x: 0.05, y: 0.3, width: 0.8, height: 0.57 },
+		trim: false,
+		alt: 'Cotton in Maranhão, 2025: what its cloth money was woven from. No picture of the cloth was found'
+	},
+	'X-COT': {
+		file: 'Cotton bolls, Villanueva, Santander (iNaturalist 254984546)',
+		shape: 'object',
+		crop: { x: 0.1, y: 0.3, width: 0.8, height: 0.38 },
+		trim: false,
+		alt: 'Cotton at Villanueva, Santander, Colombia, 2024: what the Muisca’s mantas were woven from. Most surviving mantas come from burials, so none is shown'
+	},
+	'X-NGK': {
+		file: 'Kapsiki spinners.jpg',
+		shape: 'object',
+		crop: { x: 0.27, y: 0.42, width: 0.26, height: 0.28 },
+		trim: false,
+		alt: 'Kapsiki men weaving narrow strips of cotton at Rhumsiki, Cameroon, south of Bornu, 2004. They stand in for Bornu’s own strips, of which no free picture was found'
+	},
+	'X-TDT': {
+		file: 'Les tisserands.jpg',
+		shape: 'object',
+		crop: { x: 0.4, y: 0.3, width: 0.6, height: 0.65 },
+		trim: false,
+		alt: 'A man weaving narrow strips of cloth in Cameroon, 2022. They stand in for Wadai’s own strips, of which no picture was found; a wider cloth from Wadai is on the page of Darfur’s cloth'
+	},
+	'X-YES': {
+		file: 'South Arabian silver unit, imitation of Athens, front (ANS 1944.100.69451)',
+		shape: 'coin',
+		alt: 'Silver unit of Saba, about 350–250 BCE, copying the coins of Athens: the head of Athena (American Numismatic Society)'
+	},
+	'X-USY': {
+		file: 'Elk-horn money box and string of dentalium shells (Goddard 1903, plate 18)',
+		shape: 'object',
+		trim: false,
+		alt: 'Elk-horn box for shell money, and a string of dentalium shells wrapped as money, of the Hupa people on the Trinity River, which joins the Klamath; published in 1903'
+	},
+	'X-BRA': {
+		file: 'Cukrová homole 001.jpg',
+		shape: 'object',
+		crop: { x: 0, y: 0.08, width: 1, height: 0.9 },
+		trim: false,
+		alt: 'A loaf of white sugar, set in a cone-shaped mould. This one is not from Brazil: it was made in Iran, and photographed in 2010'
+	},
+	'X-BBS': {
+		file: 'Muscovado 04.jpg',
+		shape: 'object',
+		crop: { x: 0.12, y: 0.05, width: 0.75, height: 0.88 },
+		trim: false,
+		alt: 'Muscovado, the raw brown sugar that Barbados reckoned in; photographed in 2025'
+	},
+	'X-USL': {
+		file: 'Dressed skin bundles.JPG',
+		shape: 'object',
+		crop: { x: 0.05, y: 0.08, width: 0.42, height: 0.48 },
+		trim: false,
+		alt: 'A fur-trade store rebuilt at Fort William, Ontario: bales of pelts packed in dressed skins of moose, deer and buffalo, photographed in 2004'
+	},
+	'X-USF': {
+		file: 'Capitol-replica-greeneville-tn1.jpg',
+		shape: 'object',
+		crop: { x: 0.15, y: 0.05, width: 0.75, height: 0.75 },
+		trim: false,
+		alt: 'Replica of the State of Franklin’s log capitol at Greeneville, Tennessee, 2008. The state paid its officers in goods, or in its own money'
+	},
+	'X-USS': {
+		file: 'FUR BUYER WITH A LOAD OF DEER HIDES IN LEAKEY, NEAR SAN ANTONIO - NARA - 554952.jpg',
+		shape: 'object',
+		crop: { x: 0.05, y: 0.4, width: 0.9, height: 0.55 },
+		trim: false,
+		alt: 'A fur buyer’s load of deer hides, Leakey, Texas, 1973. South Carolina’s traders took their deerskins dressed, by weight'
+	},
+	'X-MMP': {
+		file: 'Pyu coins.jpg',
+		shape: 'coin',
+		crop: { x: 0.57, y: 0.02, width: 0.41, height: 0.96 },
+		alt: 'Two silver coins of the Pyu; the one on the right has a srivatsa, a sign of good fortune'
+	},
+	'X-KRC': {
+		file: 'Sambe.jpg',
+		shape: 'object',
+		trim: false,
+		alt: 'Korean hemp cloth, sambe, woven today; photographed for the National Institute of Korean Language in 2011'
+	},
+	'X-USB': {
+		file: 'Clam-shell money of California (Stearns 1889, plate IX)',
+		shape: 'object',
+		crop: { x: 0, y: 0, width: 0.6, height: 0.88 },
+		trim: false,
+		alt: 'Clam-shell beads, the money of the Pomo, Nisenan, Patwin and other peoples of California: a large and a small one from the front and the edge, drawn for the US National Museum’s report for 1887'
+	},
+	'X-USM': {
+		file: 'Purple olive shell, San Diego (iNaturalist 217779191)',
+		shape: 'object',
+		crop: { x: 0.05, y: 0, width: 0.75, height: 1 },
+		trim: false,
+		alt: 'Shell of the purple olive snail, San Diego, 2024. The Chumash cut their bead money from shells of this kind'
+	},
+	'X-VER': {
+		file: 'Atlantic pearl oyster shell, inside (iNaturalist 139791010)',
+		shape: 'object',
+		alt: 'Inside of a shell of the Atlantic pearl oyster, the kind fished for pearls around Margarita; this one is from Bermuda, 2022'
+	},
 	// The digital assets (R-148): no coin or note exists, so each is shown by its logo.
 	BTC: { file: 'Bitcoin.svg', shape: 'object', drawing: true, alt: 'Bitcoin logo' },
 	ETH: {
@@ -7985,6 +8228,23 @@ export const PICTURE_YEARS: Record<string, number> = {
  * like the rest.
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
+	// R-128, 2026-12-31: how shell money was made
+	'X-USB': [
+		{
+			file: 'Pomo Indian drilling shell money with primitive hand drill.jpg',
+			shape: 'object',
+			icon: false,
+			alt: 'Two Pomo men, one with the drill that pierces shell beads for money and finished beads in front of him; photographed by Victor King Chesnut about 1890. The source doesn’t name them'
+		}
+	],
+	'X-USM': [
+		{
+			file: 'Olivella shells cut for beads (Stearns 1889, fig. 17)',
+			shape: 'object',
+			trim: false,
+			alt: 'Olive snail shells, drawn for the US National Museum’s report for 1887; the circle on the first shows where a disc bead was cut'
+		}
+	],
 	// R-086, 2026-12-28: the last currencies without a picture, and four of the goods
 	'X-MUL': [
 		{

@@ -5785,3 +5785,17 @@ Each gained dated incidents from the work it already cited. None changes a rate.
 - **Others:** `X-CLT` (Lima's market for Chiloé boards, and the forests used up by 1743, Urbina p. 62), `X-VER` (the council's request of 1603 for marked coin that would not leave, Chaunu nn. 89–90), `X-XKS` (Levshin, pp. 375 and 395) and `X-XBD` (a dowry of ten bodo; the code of 1640 named, Tyukhteneva p. 132).
 - **Four more, the same day:** `X-HUA` (the coronation denar with the Holy Lance; two quotations that said "this reign" and "this adventure" now name Coloman and Andrew II's crusade), `X-MDR` (the composite coins of 2014), `X-YEM` (Imam Yahya's five-sided coins) and `X-XYP`, the Dzungar pul (Klimeš 2004, pp. 111 and 112: 6.3 million called in at two for one, and cannons melted with them).
 - **Quotations that opened without a subject:** 15 began "They", "His", "Its" or "At that time" and never said who or when. Each now starts with the words before it in the same source: `X-CNN`, `BZD`, `X-PEP`, `X-KRY`, `X-XWP`, `ILS`, `X-YEM`, `X-NGK`, `X-BRA`, `X-XSH`, `X-INU`, `X-XRN`, `X-XIK` and `X-SUD`, with `X-HUA` above. The World Bank's "that date" for Yemen is 1964, when paper money began (EMA-25a, p. 33, read on the page image).
+
+### 2026-12-31: Pictures for the 21 currencies that had none (R-128)
+
+Each now has its own icon. The files, licences and photographers are in [scripts/pictures/README.md](../../scripts/pictures/README.md#the-last-21-currencies-without-a-picture-2026-12-31). None of it changes a rate.
+
+**Shown by a stand-in, as the thing itself was not found:**
+
+- **Wadai's strips (`X-TDT`):** a loom in Cameroon, 2022. Nothing in Commons's categories for Chad's weaving, Abéché and Wadai. Leiden's photographs of Abéché in 1962 show markets, not weaving.
+- **Bornu's strips (`X-NGK`):** Kapsiki weavers in Cameroon, 2004. The Pitt Rivers rolls 1932.73 are Bura-Pabir, not Bornu, and its terms page can't be read (403). Vienna's currency cloth (Weltmuseum 627514) is for private use only. The British Museum's
+  Af1926,0705.5 couldn't be read. Berlin has three shirts from Bornu given by Nachtigal in 1876 (III C 15328–15330, CC BY-NC-SA 4.0). They are embroidered all over, so the plain cloth hardly shows; not used.
+- **Maranhão's cloth (`X-BRP`) and the Muisca manta (`X-COT`):** cotton from each place. Surviving mantas are mostly from burials, so none was sought there. Commons's text search was too busy on the day to be relied on, so its empty answers prove little.
+- **The Creek chalk (`X-USH`):** a deer. The painting of Benjamin Hawkins with Creek people (about 1805, public domain) shows farming, not the deerskin trade, and was not used.
+
+**Not used:** Commons's photographs of the "Trilha do Cacau" at Belém, which show the river and no cacao; shell money at the Smithsonian marked "usage conditions apply"; and the kernels on p. 167 of Weatherwax's _Story of the Maize Plant_ (1923), too small for an icon.

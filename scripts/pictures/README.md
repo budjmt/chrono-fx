@@ -1204,6 +1204,33 @@ Eleven gained an icon; Darfur's cloth has a picture in its gallery only.
 - **Not used:** a photograph of yaks in Tibet (Library of Congress), as Tibet is outside the bodo's area here; Cleveland's Egyptian cattle relief and _Three Horses and Four Grooms_ (CC0) and Hokusai's
   _Rats and rice bales_ (Freer F1904.132, CC0), as those units had pictures by then.
 
+## The last 21 currencies without a picture, 2026-12-31
+
+Asked for under R-128. Most are goods, so most pictures are of the good itself, and the caption gives its place and date. None is shared with another currency.
+
+- **American Numismatic Society**, Public Domain Mark: both sides of a Sabaean imitation of Athens (X-YES, 1944.100.69451, dated 350–250 BCE).
+- **Books, public domain, cut from the Internet Archive's scans into `originals/`:** plate 18 of Goddard's _Life and Culture of the Hupa_ (1903), an elk-horn money box and a string of dentalium (X-USY); plate IX and
+  figure 17 of Stearns's _Ethno-Conchology_ (1889), clam-shell money (X-USB) and olive shells cut for beads (X-USM).
+- **iNaturalist:**
+
+| Currency | Picture                                  | Observation | Licence      | Photographer            |
+| -------- | ---------------------------------------- | ----------- | ------------ | ----------------------- |
+| X-USM    | purple olive shell, San Diego            | 217779191   | CC BY 4.0    | Roberto Daniel Avila    |
+| X-VER    | Atlantic pearl oyster, Bermuda           | 139791010   | CC BY 4.0    | Thomas Irvine           |
+| X-BRK    | cacao beans drying, Medicilândia, Pará   | 35833214    | CC BY-NC 4.0 | Eric Fischer Rempe      |
+| X-MAI    | ear of maize, Plympton, Massachusetts    | 315633082   | CC BY-NC 4.0 | Melissa Greenstein      |
+| X-USK    | white-tailed buck, Ohio                  | 416213179   | CC BY-SA 4.0 | ewransky                |
+| X-USH    | white-tailed buck, St Catherines, Georgia | 403723583  | CC BY 4.0    | Dan Vickers             |
+| X-BRP    | cotton, São Vicente Ferrer, Maranhão     | 297962674   | CC BY-NC 4.0 | Ana Luiza Santos Castro |
+| X-COT    | cotton, Villanueva, Santander            | 254984546   | CC BY-NC 4.0 | DanielRomero            |
+
+- **Commons:** two Pyu coins (X-MMP), Korean hemp cloth (X-KRC), a sugar loaf (X-BRA), muscovado (X-BBS), William Clark's _Shipping Sugar_ (X-AGS), bales packed in dressed skins at Fort William (X-USL),
+  Franklin's rebuilt capitol (X-USF), deer hides in Texas (X-USS), strip weavers in Cameroon (X-NGK and X-TDT, two pictures), and Chesnut's photograph of two Pomo men with a bead drill (X-USB, gallery only).
+- **Stand-ins, and their captions say so:** the cotton for Maranhão's cloth and the Muisca manta, the Cameroon weavers for Bornu's and Wadai's strips, and an Iranian sugar loaf for Brazil's. The Creek chalk was a unit of account, so it shows the animal whose skin it counted.
+- **X-AGS:** Commons dates the print to 1823, when Clark's _Ten Views_ came out. Its imprint is the "Infant School Society Depository, 19 Cheapside", so it is from the reissue of about 1833, whose text calls the same people
+  emancipated ([Race and Regency](https://www.raceandregency.org/clarksviews)). They were drawn as enslaved, and the caption says so.
+- **Icons without faces:** X-AGS is cut to one hogshead, and X-NGK and X-TDT to the loom and the strip. The gallery shows all three whole.
+
 ## Three captions checked on 2026-12-25
 
 - **Genbun koban (X-JPR):** Commons's `Genbun Inari Koban Kin.jpg` was taken out. It shows two foxes facing a jewel,
