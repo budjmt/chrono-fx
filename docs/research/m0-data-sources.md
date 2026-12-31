@@ -4837,6 +4837,16 @@ So it is a specialist's inference, mostly from passages already read, and none o
 
 **92–105:** Cliopatria's borders keep Mongolia with the Xiongnu to 105, without their western lands from 91, and give it to the Xianbei from 106, with the Xiongnu left near Lake Balkhash. By ch. 90 the people of Mongolia in those years were counted as Xianbei, whose livestock payments are drawn. So sheep stay on it, dotted, for the Xianbei there and not on evidence of the Xiongnu (an inference; the user's decision). The Xiongnu near Lake Balkhash, 106–153, have a note.
 
+### Han coins among the Xianbei: not drawn
+
+The user asked what the Xianbei used as money, and whether they used the Han's coins. **No use of coins as money was found, so they keep their sheep, dotted, and no coins.**
+
+- **They were paid coins.** From about 58 CE the provinces of Qing and Xu "gave coins, 270 million a year, as a regular thing" (青徐二州給錢歲二億七千萬為常, [_Hou Han shu_ 90](https://zh.wikisource.org/wiki/後漢書/卷90)). It is a payment from outside, and the passage doesn't say what they did with them. For the Southern Xiongnu, [ch. 45](https://zh.wikisource.org/wiki/後漢書/卷45) puts the yearly supply at a "cost" of over 190 million (費直), so a sum in coins need not mean coins; the Xianbei's text does say coins.
+- **What they came for was goods.** Ying Shao, against hiring Xianbei horsemen: they submit only for the frontier markets, and "only want China's precious goods" (唯至互巿，乃來靡服。苟欲中國珍貨, [ch. 48](https://zh.wikisource.org/wiki/後漢書/卷48)). That the coins were spent there is an inference; no text read says so.
+- **Few coins in graves.** The 50 graves at Sandaowan (late 2nd century) gave "a small number" of coins ([_Inner Mongolia Daily_, 2020](http://nm.people.com.cn/n2/2020/1217/c196687-34479572.html)). Five wuzhu by a search extract of a local-history site that refuses scripts (not read). Most of the graves had been robbed. Coins at Shijiagou are given to the Southern Xiongnu there ([_Palace Museum Journal_ 2024/1](https://www.dpm.org.cn/Uploads/File/2024/01/17/u65a7341942fb9.pdf)).
+- **Later:** in the Northern Wei, the state of the Tuoba Xianbei, coins "circulated nowhere" from its start to the Taihe years, 477–499 (魏初至於太和，錢貨無所周流, [_Wei shu_ 110](https://zh.wikisource.org/wiki/魏書/卷110)). The map has silk there to 494.
+- **Not read:** the excavation reports of Sandaowan, Dongdajing and Zhalainuoer; Yü Ying-shih, _Trade and Expansion in Han China_ (1967), on the payments and the markets. A count of coins by grave, with their place on the body, would show whether they were ornaments.
+
 ## The weak ones reviewed (2026-12-31, R-175)
 
 The blank share stays at 24.3%: what Wadai, Saba and Qataban fill is about what the Avars give back. The user's rule: a well-supported inference may stand, a vague one may not, and payment from outside isn't use as money.
