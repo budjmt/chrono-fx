@@ -3362,20 +3362,23 @@ export const LINEAGE: LineageLink[] = [
 		})
 	),
 	// Successors read in the user's borrowed copies (Chrome worker, 2026-12-16), shown only.
-	link('X-IEB', 'GBP', '1497', 20, 'D', {
-		source: 'kelly-1997',
-		citation: 'Kelly, F. (1997). Early Irish Farming, p. 598',
-		url: 'https://archive.org/details/earlyirishfarmin0000kell',
+	// The Annals of Ulster's cow of 1497 isn't used: it went for "two in-calf cows and for a shilling or more" in a
+	// famine (vol. III, p. 423), not for a shilling, as Kelly's shortened quotation (p. 598) has it (R-187).
+	link('X-IEB', 'X-IEO', '1471', 4, 'D', {
+		source: 'dublin-wills-1898',
+		citation:
+			'Berry, H. F. (Ed.) (1898). Register of Wills and Inventories of the Diocese of Dublin, 1457–1483, p. 94',
+		url: 'https://archive.org/details/registerofwillsi00royarich',
 		ref: {
 			type: 'book',
-			author: 'Kelly, F.',
-			date: '1997',
-			title: 'Early Irish Farming',
-			publisher: 'Dublin Institute for Advanced Studies',
-			url: 'https://archive.org/details/earlyirishfarmin0000kell'
+			author: 'Berry, H. F. (Ed.)',
+			date: '1898',
+			title: 'Register of Wills and Inventories of the Diocese of Dublin, 1457–1483',
+			publisher: 'University Press for the Royal Society of Antiquaries of Ireland',
+			url: 'https://archive.org/details/registerofwillsi00royarich'
 		},
 		informational: true,
-		note: 'Kelly (p. 598): “The reference in the Annals of Ulster of the year 1497 to a milch cow worth a shilling (an loilgech . . . ar sgilling) belongs therefore to the period before the shilling coin.” A shilling a cow is 20 cows to the pound (derived), a pound of account, not necessarily sterling. Each converts by its own value, not through this link.'
+		note: 'An inventory made near Dublin in February 1471 has “11 cows, each cow worth 5s; sum total 55s.” That is 4 cows to the Irish pound (derived). Each converts by its own value, not through this link.'
 	}),
 	link('X-MLC', 'X-FRR', '1900', 1000, 'C', {
 		source: 'hogendorn-1986',

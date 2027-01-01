@@ -6012,11 +6012,11 @@ Asked for by the user: other early uses of cattle that deserve a currency, why e
 
 What the first pass left. The test is the same: people counted or paid in cattle, and a source says so. Three more places pass.
 
-| Currency                       | Years          | What was reckoned in it                                                              | One animal                                         | Tier |
-| ------------------------------ | -------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------- | ---- |
-| Ancient India `X-INX`          | 1000 BCE – 600 | Prices where no unit is named, “probably the cow”; gifts and penances                | 2 silver purāṇas, 7.5 g (derived), in 301–600 only | E    |
-| Sasanian Iran `X-IRO`          | 224–651        | The “ox-contract”; healers' fees by the worth of an ox; cleansers' fees in livestock | 12 istīrs, 48 drachms, in 501–651 only             | D    |
-| Old Saxony `X-DEY`, a yearling | 797–803        | The Saxons' solidus: a year-old ox, or grain, honey or 12 pence                      | 12 Frankish pence                                  | C    |
+| Currency                       | Years          | What was reckoned in it                                                              | One animal                             | Tier |
+| ------------------------------ | -------------- | ------------------------------------------------------------------------------------ | -------------------------------------- | ---- |
+| Ancient India `X-INX`          | 1000 BCE – 600 | Prices where no unit is named, “probably the cow”; gifts and penances                | corrected by R-187, below              | E    |
+| Sasanian Iran `X-IRO`          | 224–651        | The “ox-contract”; healers' fees by the worth of an ox; cleansers' fees in livestock | 12 istīrs, 48 drachms, in 501–651 only | D    |
+| Old Saxony `X-DEY`, a yearling | 797–803        | The Saxons' solidus: a year-old ox, or grain, honey or 12 pence                      | 12 Frankish pence                      | C    |
 
 **Iceland, by date.** McCooey (2017), _Farming practices in pre-modern Iceland_, [University of Birmingham](https://etheses.bham.ac.uk/id/eprint/7371/), pp. 80–83. Copyright: read from a copy in the cache, for figures and short quotations.
 
@@ -6032,6 +6032,7 @@ What the first pass left. The test is the same: people counted or paid in cattle
 - Kane, _History of Dharmaśāstra_ IV, pp. 128–129: cows could be given in place of a penance, and their price in place of cows. His page also gives 360 cows for the penance for the gravest sins, killing a Brahmin first among them. That is in effect a sum for a killing, so it isn't used or quoted. Kātyāyana has 32 paṇas a cow, and 16 paṇas are a purāṇa. Another rule has 1 purāṇa for a cow and 3 for one in milk, which is the range.
 - Kane III, p. 121, note 162: a purāṇa of about 57.6 grains. Kane dates the jurist Kātyāyana to the 4th to 6th century (vol. I, read as a text on the web), and says that “several works were ascribed to Kātyāyana, though they were composed by different persons”.
 - **Not certain:** that the verse on the price, known from a later writer's quotation, is by that Kātyāyana. So E. Kane himself turns the 32 paṇas into about 26 tolas of copper; the silver here is by his 16 paṇas to a purāṇa.
+- **Withdrawn the same day** ([R-187](#what-cattle-were-worth-by-place-and-date-2027-01-01-r-187)): the verse is from a ritual list of the 10th to 16th century.
 - The passages in vols. III and IV and the _Vedic Index_ were read on page images.
 
 **The Avesta.** _The Vendîdâd_, [Sacred Books of the East IV](https://archive.org/details/MullerSacredBooksOfTheEastVolIV1880TheZendAvesta) (1880), pp. 35, 85 and 129, on page images.
@@ -6577,3 +6578,29 @@ February 1980 is 6.67 in the workbook, between 14.29 and 16.67. Read as 16.67, b
 **Ghana, 1983: 41.83 stands.** The market's whole-year mean, 76.58, is the figure the paper prints (p. 35, note 4). Its official rate for 1983, with the surcharges, is 2.75 × 6.8 = 18.70; weighing our legal rates by days gives 19.29 (derived). The same note has Accra's Daily Graphic at 150 for 1983, so the black market may have been dearer still.
 
 **Ghana, 1977–80: the licence.** That few could buy at the official rate was inferred. It now rests on Jebuni, Oduro and Tutu (1994), p. 11: the licence to import with one's own dollars was restricted in 1977, withdrawn in 1978 and back in 1980. **Against the black market's rate:** their table 2 has letters of credit for 1,083 to 1,478 million cedis a year in 1977–79, so the official rate still paid for much of the recorded imports. The user's decision of 2026-12-31 is kept.
+
+## What cattle were worth, by place and date (2027-01-01, R-187)
+
+Asked for by the user. The [report](investigations/R-187-cattle-worth/REPORT.md) has every figure, the quotations, the test and the dead ends.
+
+**Corrected:**
+
+- **Ireland:** no cow sold for a shilling in 1497. The annal has “for two in-calf cows and for a shilling or more”, in a famine (_Annals of Ulster_ III, p. 423). The link is now 4 cows to the Irish pound in 1471.
+- **India:** the 32 paṇas are from a ritual list of the 10th to 16th century (Kashikar 1994, p. 54), not of 301–600. An ox at 12 kahāpaṇas, in [Jātaka 257](https://ancient-buddhist-texts.net/English-Texts/Jataka/257.htm), takes their place: 40 g of silver (derived), 300 BCE – 400 CE, E. The coin's metal is disputed.
+
+**Added:**
+
+| What              | Years         | Value                             | Tier | Source                                                                                                                                                                                                         |
+| ----------------- | ------------- | --------------------------------- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Irish cow         | 1295–1314     | 5 shillings, median of 59         | C    | Calendar of the Justiciary Rolls, [I](https://archive.org/details/calendarofjustic01irel), [II](https://archive.org/details/calendarofjustic02irel), [III](https://archive.org/details/calendarofjustic03irel) |
+| Irish cow         | 1460–1483     | 5 shillings Irish, among 44       | D    | [Dublin wills](https://archive.org/details/registerofwillsi00royarich), 1898                                                                                                                                   |
+| Cattle, Babylonia | 1683–1651 BCE | 7.9 shekels (ox 10.23, cow 5.50)  | D    | Farber 2021, pp. 92–93                                                                                                                                                                                         |
+| Cattle, Babylonia | 556–539 BCE   | 9 shekels, Jursa's own assumption | D    | Jursa 2010, p. 574                                                                                                                                                                                             |
+| Cattle, Delos     | 190–169 BCE   | 70 to 120 drachmas, taken as 95   | D    | [Pritchett 1956](https://www.ascsa.edu.gr/uploads/media/hesperia/147037.pdf), p. 257                                                                                                                           |
+| Cow, Roman Egypt  | 124–128 CE    | 87 drachmas, mean of three        | D    | [P.Sarap. 10](https://aquila.zaw.uni-heidelberg.de/hgv/17024) and [11](https://aquila.zaw.uni-heidelberg.de/hgv/17025)                                                                                         |
+
+- **Wales and Scotland hold.** A cow at Ruthin in 1295 was 5 shillings, the law's 60 pence. The king of Scots sold 40 at 60 pence and took 20 at 36 in 1264–66, around the law's 48.
+- **Two irregular gaps stay in Ireland:** 1461–1474 and 1476–1483 have a value in Irish money only, as the app rates that money against sterling in 1460 and 1475 alone.
+- **Weight:** today's animal gives about twice the meat of an English ox of 1548, and “in cattle” now says so.
+
+**Proposed, not built:** fill between two values of one society up to 200 years apart, and carry the first or last up to 50 years, in silver, at E. Tested on England, filling is typically 22% off over 200 years and at worst 2.5 times. The user decides.

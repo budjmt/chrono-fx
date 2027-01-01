@@ -8270,7 +8270,7 @@ Rome, Wales, Scotland and Iceland were added on 2026-12-31 ([evidence and reason
 **What would improve it:**
 
 - **Sasanian Iran's ox:** a date for the Pahlavi commentary, from the Encyclopaedia Iranica's page, which refused the request.
-- **India:** an edition of Kātyāyana's verses, to show that the price of a cow is his.
+- **India:** settled by [R-187](#r-187). The price isn't that Kātyāyana's, and is withdrawn.
 
 ### R-182 · Coins of the Persian governors, and Croesus's silver
 
@@ -8378,3 +8378,12 @@ A cow or ox used as money has a value in metal in one year, or a few, of the cen
 - **Find:** dated values of cattle in money, and in grain or wages at the same place and date: Greece and Rome, Mesopotamia and Iran, Ireland, Wales and Scotland, Iceland, India.
 - **Then propose** how to carry each unit's value to its years without one, with limits and tiers drawn from that evidence. The user decides before anything is built.
 - **Agreed:** a note, wherever cattle link two eras, that today's animal gives more meat: about twice that of an English ox in 1548.
+
+**Researched 2027-01-01** ([report](investigations/R-187-cattle-worth/REPORT.md)):
+
+- **Two values were wrong, and are corrected:** Ireland's link of 1497 and India's price of a cow.
+- **Six dated values are added:** the Irish cow in 1295–1314 and 1460–1483, and cattle in Babylonia (two), on Delos and in Roman Egypt.
+- **The note on weight is in.**
+- **The rule waits for the user:** fill between two values of one society up to 200 years apart, and carry the first or last up to 50 years, in silver, at E.
+
+**What would improve it:** the books named at the end of the report. Most are for loan or download, and the user decides on those.

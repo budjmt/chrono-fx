@@ -132,10 +132,21 @@ describe('checkContinuity', () => {
 			// Aksumite gold 270–600, the Sasanian drachm 224–651, and the Parthian drachm 247 BCE–224 CE
 			// and the kārṣāpaṇa to 1 BCE (R-024), and the Tyrian shekel 126 BCE–66 CE (R-137)
 			// and Roman Egypt's drachma, valued by the denarius, 20–296 CE (R-138), and the Western Satraps drachm 43–409
-			// (R-166), and Himyar's silver 1–199 (R-175), so those are left out too.
+			// (R-166), and Himyar's silver 1–199 (R-175), and ancient India's ox 300 BCE – 400 CE (R-187), so those are left out too.
 			expect(
 				checkContinuity(
-					without('X-XWS', 'X-XRD', 'X-XPA', 'X-XTY', 'X-EGR', 'X-XNB', 'X-XBR', 'X-XYU', 'X-YEH'),
+					without(
+						'X-XWS',
+						'X-XRD',
+						'X-XPA',
+						'X-XTY',
+						'X-EGR',
+						'X-XNB',
+						'X-XBR',
+						'X-XYU',
+						'X-YEH',
+						'X-INX'
+					),
 					history
 				)
 			).toEqual(['continuity: no currency converts to today in 9–94']);
@@ -151,7 +162,8 @@ describe('checkContinuity', () => {
 						'X-XNB',
 						'X-XBR',
 						'X-XYU',
-						'X-YEH'
+						'X-YEH',
+						'X-INX'
 					),
 					history
 				)
@@ -170,7 +182,8 @@ describe('checkContinuity', () => {
 						'X-XNB',
 						'X-XBR',
 						'X-XYU',
-						'X-YEH'
+						'X-YEH',
+						'X-INX'
 					),
 					history
 				)
@@ -178,12 +191,12 @@ describe('checkContinuity', () => {
 			// The Sasanian drachm and Aksumite gold cover the solidus's years too; without all three, the
 			// Gupta dinar (to 467) and Merovingian gold (575–674, R-050) still leave 468–574. The nummus,
 			// a part of the solidus, Krishnaraja's rupaka (550–711) and the Pyu coin (500–832, R-175) are left out too,
-			// and so are India's cow (301–600) and Sasanian Iran's ox (501–651, R-181).
+			// and so is Sasanian Iran's ox (501–651, R-181).
 			expect(checkContinuity(without('X-XRS'), history)).toEqual([]);
 			expect(checkContinuity(without('X-XRS', 'X-XSN'), history)).toEqual([]);
 			expect(
 				checkContinuity(
-					without('X-XRS', 'X-XSN', 'X-ETA', 'X-XRN', 'X-INZ', 'X-MMP', 'X-INX', 'X-IRO'),
+					without('X-XRS', 'X-XSN', 'X-ETA', 'X-XRN', 'X-INZ', 'X-MMP', 'X-IRO'),
 					history
 				)
 			).toEqual(['continuity: no currency converts to today in 468–574']);

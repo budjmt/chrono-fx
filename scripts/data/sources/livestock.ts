@@ -150,6 +150,18 @@ const KIEL = read(
 		'the average price for sheep around 1570, namely 28 akçe'
 	]
 );
+/** The Heidelberg catalogue's Greek text of a papyrus, read 2027-01-01 (R-187). */
+const PAPYRUS = (name: string, hgv: number, quote: string) =>
+	read(
+		`${name}, in the Heidelberger Gesamtverzeichnis der griechischen Papyrusurkunden Ägyptens`,
+		`https://aquila.zaw.uni-heidelberg.de/hgv/${hgv}`,
+		quote
+	);
+const DELOS_CATTLE = read(
+	'Pritchett, W. K. (1956). The Attic Stelai, Part II. Hesperia, 25, p. 257',
+	'https://www.ascsa.edu.gr/uploads/media/hesperia/147037.pdf',
+	'Other Delian prices of the period 190-169 vary from 70 to 120 drachmas.'
+);
 const CAPE = read(
 	'Cape Historical Data Repository, version 1.2 (Walters, Schoots and Fourie 2026), prices at estate auctions',
 	'https://github.com/leapstellenbosch/cape-historical-data',
@@ -412,6 +424,20 @@ const SHEEP: Price[] = [
 
 const CATTLE: Price[] = [
 	{
+		years: [-1682, -1650],
+		each: 7.9,
+		low: 5.5,
+		high: 10.23,
+		hub: 'X-XBS',
+		tier: 'D',
+		source: 'farber-cattle',
+		how: 'Cattle in northern Babylonia under King Ammi-ditana, 1683–1647 BCE: 10.23 shekels for an ox, on average, in 9 sales, and 5.50 for a cow, in 4. Taken as 7.9 (derived), and used to 1651 BCE. Single oxen cost from 4.5 to 48 shekels in the whole period.',
+		cites: [
+			book('farber-2021', 92, 'were 10.23 and 7.97 shekels respectively'),
+			book('farber-2021', 93, ['10.23', '5.50'])
+		]
+	},
+	{
 		years: [-1649, -1499],
 		each: 9.5 * 12.4,
 		low: 7 * 8.3,
@@ -434,6 +460,17 @@ const CATTLE: Price[] = [
 			)
 		]
 	},
+	{
+		years: [-555, -538],
+		each: 9,
+		low: 5,
+		high: 20,
+		hub: 'X-XBS',
+		tier: 'D',
+		source: 'jursa-2010',
+		how: 'Cattle in Babylonia under King Nabonidus, 556–539 BCE: 9 shekels, which Jursa takes as the average for 180 head that a temple bought to fatten. Oxen could cost 20.',
+		cites: [book('jursa-2010', 574, 'If one assumes an average price of nine shekels')]
+	},
 	...ATHENS_CATTLE.map((c): Price => ({
 		years: c.years,
 		each: c.drachmas * 4.31,
@@ -444,6 +481,30 @@ const CATTLE: Price[] = [
 		how: `${c.how} The drachma is taken at 4.31 g of silver.`,
 		cites: c.cites
 	})),
+	{
+		years: [-189, -168],
+		each: 95 * 4.31,
+		low: 70 * 4.31,
+		high: 120 * 4.31,
+		tier: 'D',
+		source: 'pritchett-1956',
+		how: 'Cattle on Delos, 190–169 BCE: 70 to 120 drachmas, taken as 95 (derived). The drachma is taken at 4.31 g of silver.',
+		cites: [DELOS_CATTLE]
+	},
+	{
+		years: [124, 128],
+		each: 87,
+		low: 62,
+		high: 100,
+		hub: 'X-EGR',
+		tier: 'D',
+		source: 'egypt-cow-sales',
+		how: 'A cow near Hermopolis in Roman Egypt: two sold for 200 drachmas in 124 and one for 62 in 128, 87 on average (derived).',
+		cites: [
+			PAPYRUS('P.Sarap. 10', 17024, 'βόας δύο'),
+			PAPYRUS('P.Sarap. 11', 17025, 'δραχμὰς ἑξήκοντα δύο')
+		]
+	},
 	{
 		years: [301, 301],
 		each: (3500 / 6000) * ROMAN_POUND,

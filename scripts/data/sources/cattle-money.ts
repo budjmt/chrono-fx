@@ -165,6 +165,12 @@ const WELSH_COW = WELSH_LAW(
 const WELSH_POUNDS = SEEBOHM(
 	'The galanas of the uchelwr or breyr being 120 cows, and the cow being reckoned at three scores or ounces of silver, the galanas would equal 360 scores or ounces, or thirty pounds of silver.'
 );
+/** A court in Dyffryn Clwyd, 10 June 1295, read on the page image, 2027-01-01 (R-187). */
+const RUTHIN_COW = read(
+	'Roberts, R. A. (Ed.) (1893). The Court Rolls of the Lordship of Ruthin or Dyffryn-Clwydd of the Reign of King Edward the First. London: C. J. Clark, p. 4',
+	'https://archive.org/details/courtrollsoflord00ruth',
+	'the cow by judgment remains to the lord, price 5s.'
+);
 const CRO = read(
 	'Leges inter Brettos et Scottos, in Seebohm, F. (1902). Tribal Custom in Anglo-Saxon Law. London: Longmans, Green',
 	'https://www.gutenberg.org/ebooks/56145',
@@ -175,6 +181,15 @@ const INNES = read(
 	'https://electricscotland.com/history/middleages/chapter6.htm',
 	"The estimation, or appraising as we should say in vulgar parlance, of the king of Scots, was a thousand cows, or three thousand of the coin called ores, each of which was equal to sixteen pennies. The king's son, or an earl, was estimated at seven score cows and ten. An earl's son, or a thane, at a hundred cows."
 );
+/** The king of Scots' accounts of 1264–66, read on the page images, 2027-01-01 (R-187). */
+const EXCHEQUER = (page: number, quote: string) =>
+	read(
+		`Stuart, J., & Burnett, G. (Eds.) (1878). The Exchequer Rolls of Scotland, vol. I. Edinburgh: H.M. General Register House, p. ${page}`,
+		'https://archive.org/details/rotuliscaccariir01scot',
+		quote
+	);
+const KINROSS_COWS = EXCHEQUER(16, 'Inde venduntur quadraginta vacce pro decem libris');
+const KINTYRE_COWS = EXCHEQUER(11, 'viginti vaccas pro tribus libris');
 const KUGILDI = read(
 	'Love, J. and others (2020). A Lexicon of Medieval Nordic Law. Cambridge: Open Book Publishers, appendix D1 (CC BY 4.0)',
 	'https://books.openbookpublishers.com/10.11647/obp.0188/appendixD1.xhtml',
@@ -216,23 +231,28 @@ const KANE_COWS = KANE(
 	'128',
 	'one should substitute the gift of one cow for Prājāpatya penance, of two cows for Sāntapana, of three cows for Parāka, Tapta-kṛcchra and Ati-kṛcchra and eight for Cāndrāyaṇa'
 );
-const KANE_PRICE = KANE(4, '129', [
-	'the price of a milch cow (payasvinī) was 3 purāṇas, that of an ordinary cow (go) one purāṇa and that of a bull was five purāṇas',
-	'quotes Kātyāyana to the effect that the price of a cow (go) is 32 paṇas',
-	'16 paṇas were equal to one purāṇa'
-]);
-const KANE_WEIGHT = KANE(
-	3,
-	'121, note 162',
-	'a silver dharaṇa or purāṇa (of 32 raktikās) should weigh about 57.6 grains'
+/**
+ * The price of an ox in a Buddhist birth story (R-187, 2027-01-01). It replaces the 32 paṇas that Kane's "Kātyāyana"
+ * gives for a cow: those words open the Mūlyādhyāya, a ritual list of money for priests in place of animals, which
+ * Kashikar puts in the 10th to 16th century, not in the time of the jurist Kātyāyana.
+ */
+const JATAKA_OXEN = read(
+	'The Jātaka, or Stories of the Buddha’s Former Births, vol. II, no. 257, translated by W. H. D. Rouse (Cambridge, 1895), p. 212',
+	'https://ancient-buddhist-texts.net/English-Texts/Jataka/257.htm',
+	'you shall yourself pay him twenty-four pieces of money as the price of the oxen'
 );
-const KANE_DATE = read(
-	'Kane, P. V. (1930). History of Dharmaśāstra, vol. I. Poona: Bhandarkar Oriental Research Institute, on Kātyāyana (a copy of the text)',
-	'https://vishvasa.github.io/kalpAntaram/dharmaH/nibandhaH/en/kANe/history/v1p1/38_kAtyAyana',
+const JATAKA_KAHAPANA = read(
+	'Rhys Davids, C. A. F. (1901). Notes on early economic conditions in Northern India. Journal of the Royal Asiatic Society, pp. 859–888',
+	'https://buddhism.lib.ntu.edu.tw/FULLTEXT/JR-ENG/car.htm',
 	[
-		'Kātyāyana flourished between the 4th and 6th century A. D.',
-		'several works were ascribed to Kātyāyana, though they were composed by different persons'
+		'the unit of current money in Buddhist times was evidently the bronze kahapana',
+		'A pair of oxen cost 24 pieces.'
 	]
+);
+const JATAKA_DATE = read(
+	'Wikipedia, “Jataka tales”',
+	'https://en.wikipedia.org/wiki/Jataka_tales',
+	'The tales are dated between 300 BCE and 400 CE.'
 );
 const VENDIDAD = (page: string, quote: string | string[]) =>
 	read(
@@ -286,7 +306,7 @@ export const CATTLE_MONEY_QUOTES: Record<CurrencyId, Citation[]> = {
 	'X-GBB': [GALANAS, WELSH_COW, WELSH_POUNDS],
 	'X-GBK': [CRO, INNES],
 	'X-ISG': [SIGURDSON, KUGILDI, MCCOOEY],
-	'X-INX': [VEDIC_INDEX, KANE_COWS, KANE_PRICE, KANE_WEIGHT],
+	'X-INX': [VEDIC_INDEX, KANE_COWS, JATAKA_OXEN, JATAKA_KAHAPANA, JATAKA_DATE],
 	'X-IRO': [OX_CONTRACT, OX_ISTIRS, HEALER, CLEANSER],
 	'X-DEY': [SAXON, SAXON_LAW]
 };
@@ -321,8 +341,8 @@ const ROMAN_POUND = 322.8;
 const BRONZE_TO_SILVER = 120;
 const OX_OF_ROME = (100 * ROMAN_POUND) / BRONZE_TO_SILVER;
 
-/** Two purāṇas of 57.6 grains. */
-const PURANA = 57.6 * 0.06479891;
+/** Grams of silver in a punch-marked kārṣāpaṇa (KARSHAPANA_STANDARDS, ancient.ts); kahāpaṇa is its name in Pali. */
+const KAHAPANA = 3.3;
 
 const WALES =
 	'A cow in Welsh law: three score pence, a quarter of a pound of silver. The law sets it, in a manuscript of about 1285, and tradition gives the laws to Hywel Dda, who died about 950.';
@@ -356,8 +376,8 @@ const VALUES: Record<CurrencyId, Value[]> = {
 			hub: 'GBP',
 			tier: 'D',
 			source: 'welsh-law',
-			how: `${WALES} In sterling.`,
-			cites: [WELSH_COW, WELSH_POUNDS]
+			how: `${WALES} In sterling. A court at Ruthin put the same price on a real cow in 1295: 5 shillings.`,
+			cites: [WELSH_COW, WELSH_POUNDS, RUTHIN_COW]
 		}
 	],
 	'X-GBK': [
@@ -373,11 +393,13 @@ const VALUES: Record<CurrencyId, Value[]> = {
 		{
 			years: [1209, 1304],
 			each: 48 / 240,
+			low: 36 / 240,
+			high: 60 / 240,
 			hub: 'GBP',
 			tier: 'D',
 			source: 'brets-and-scots',
-			how: `${SCOTLAND} In sterling, which Scotland’s money equalled.`,
-			cites: [CRO, INNES]
+			how: `${SCOTLAND} In sterling, which Scotland’s money equalled. Real cows bear it out: in the king’s accounts of 1264–66, 40 were sold at 60 pence each and 20 taken at 36 (derived).`,
+			cites: [CRO, INNES, KINROSS_COWS, KINTYRE_COWS]
 		}
 	],
 	'X-ISG': [
@@ -404,15 +426,13 @@ const VALUES: Record<CurrencyId, Value[]> = {
 	],
 	'X-INX': [
 		{
-			years: [301, 600],
-			each: (2 * PURANA) / TROY_OUNCE,
-			low: PURANA / TROY_OUNCE,
-			high: (3 * PURANA) / TROY_OUNCE,
+			years: [-299, 400],
+			each: (12 * KAHAPANA) / TROY_OUNCE,
 			hub: 'XAG',
 			tier: 'E',
-			source: 'kane-dharmasastra',
-			how: `A cow in India’s law books: 32 paṇas, or 2 silver purāṇas, ${(2 * PURANA).toFixed(1)} g of silver (derived). It is what could be given in place of a cow owed as a penance. A later writer gives the price as Kātyāyana’s. Kane puts the jurist of that name in the 4th to 6th century, but other works went under it too, so the date is a guess. Kane turns the paṇas into copper. A medieval writer has 1 purāṇa for a cow and 3 for one in milk.`,
-			cites: [KANE_PRICE, KANE_WEIGHT, KANE_DATE]
+			source: 'jataka-257',
+			how: `An ox in a Buddhist birth story, where a king orders 24 kahāpaṇas paid for two: 12 each, ${(12 * KAHAPANA).toFixed(0)} g of silver by the punch-marked coin’s 3.3 g (derived). The stories are dated between 300 BCE and 400 CE. The story doesn’t name the metal. C. Rhys Davids thought the common coin was bronze, but 12 of those would be worth only about a gram of silver.`,
+			cites: [JATAKA_OXEN, JATAKA_KAHAPANA, JATAKA_DATE]
 		}
 	],
 	'X-IRO': [

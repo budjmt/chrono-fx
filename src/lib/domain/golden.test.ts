@@ -6014,6 +6014,32 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1, 'X-IEB', 1200, 'XAG', 1200, 'cti').ok).toBe(false);
 	});
 
+	it('prices cattle in Babylonia, Delos and Roman Egypt, and not between (R-187)', () => {
+		near(amount(run(1, 'X-XCT', -1660, 'X-XBS', -1660, 'cti')), 7.9, 1e-5);
+		near(amount(run(1, 'X-XCT', -549, 'X-XBS', -549, 'cti')), 9, 1e-5);
+		near(amount(run(1, 'X-XCT', -179, 'XAG', -179, 'cti')) * 31.1034768, 95 * 4.31, 1e-5);
+		near(amount(run(1, 'X-XCT', 126, 'X-EGR', 126, 'cti')), 87, 1e-5);
+		for (const year of [-1660, -549, -179, 126])
+			expect(run(1, 'X-XCT', year, 'XAG', year, 'cti')).toMatchObject({ tier: 'D' });
+		for (const year of [-1690, -700, -200, 50, 200])
+			expect(run(1, 'X-XCT', year, 'XAG', year, 'cti').ok, `${year}`).toBe(false);
+	});
+
+	it('values the Irish milch cow at 5 shillings in 1295–1314 and 1460–1483, and not between (R-187)', () => {
+		for (const year of [1295, 1305, 1314]) {
+			const r = run(1, 'X-IEB', year, 'GBP', year, 'cti');
+			near(amount(r), 0.25, 1e-5);
+			expect(r).toMatchObject({ tier: 'C' });
+		}
+		for (const year of [1460, 1471, 1483]) {
+			const r = run(1, 'X-IEB', year, 'X-IEO', year, 'cti');
+			near(amount(r), 0.25, 1e-5);
+			expect(r).toMatchObject({ tier: 'D' });
+		}
+		for (const year of [1107, 1294, 1315, 1459, 1484])
+			expect(run(1, 'X-IEB', year, 'XAG', year, 'cti').ok, `${year}`).toBe(false);
+	});
+
 	it('values the early Greek ox at Solon’s five drachmas, E, in 594 BCE only (R-089)', () => {
 		const r = run(1, 'X-XOX', -593, 'XAG', -593, 'cti');
 		near(amount(r), (5 * 4.31) / 31.1034768, 1e-5);
@@ -6049,10 +6075,11 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1, 'X-ISG', 1200, 'X-ISV', 1200, 'cti')).toMatchObject({ tier: 'D' });
 		near(amount(run(1, 'X-ISG', 1450, 'X-ISV', 1450, 'cti')), 120, 1e-5);
 		expect(run(1, 'X-ISG', 1450, 'X-ISV', 1450, 'cti')).toMatchObject({ tier: 'C' });
-		// India's from the law books' price for a gift of a cow: 2 purāṇas of 57.6 grains. None for the Vedas.
-		const go = run(1, 'X-INX', 500, 'XAG', 500, 'cti');
-		near(amount(go) * OZ, 2 * 57.6 * 0.06479891, 1e-5);
+		// India's from a Buddhist birth story: 24 kahāpaṇas of 3.3 g for two oxen (R-187). None for the Vedas.
+		const go = run(1, 'X-INX', -250, 'XAG', -250, 'cti');
+		near(amount(go) * OZ, 12 * 3.3, 1e-5);
 		expect(go).toMatchObject({ tier: 'E' });
+		expect(run(1, 'X-INX', 500, 'XAG', 500, 'cti').ok).toBe(false);
 		expect(run(1, 'X-INX', -900, 'XAG', -900, 'cti').ok).toBe(false);
 		// The Vendidad's commentary: 12 stērs of 4 drachms.
 		near(amount(run(1, 'X-IRO', 600, 'X-XSN', 600, 'cti')), 48, 1e-5);

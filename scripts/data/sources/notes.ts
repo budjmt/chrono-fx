@@ -189,6 +189,15 @@ const SERB_NOTES: Note[] = [
 	}
 ];
 /** Twelve years before Mexico's independence. */
+/** Read on the page image, 2027-01-01. Kelly (1997), p. 598, shortens it to a cow "worth a shilling" (R-187). */
+const IRISH_FAMINE = read(
+	'Annals of Ulster, vol. III (1379–1541), edited and translated by B. Mac Carthy (Dublin: H.M. Stationery Office, 1895), p. 423, under 1497',
+	'https://archive.org/details/annalauladhannal03magu',
+	[
+		'Very great, grievous famine throughout all Ireland this year',
+		'the milch-cow, for two in-calf cows and for a shilling or more'
+	]
+);
 const MEXICO_DOLLAR_1809 = read(
 	'Jackson, J. G. (1809). An Account of the Empire of Marocco. London, p. 247',
 	'https://archive.org/details/accountofempireo00jack',
@@ -254,6 +263,11 @@ export const NOTES: Note[] = [
 		cites: CATTLE_MONEY_QUOTES['X-XRB']!
 	},
 	{
+		id: 'X-IEB',
+		text: 'Its value comes from three places: the law texts and annals up to 1106, the English courts from 1295 to 1314, and the wills of Dublin from 1460 to 1483. A cow was worth about three times as much silver in 1295 as in the law texts. No value is known for the years between, so they have none here. In the famine of 1497 a milch cow went for two cows in calf and a shilling or more, which is not a usual price.',
+		cites: [IRISH_FAMINE]
+	},
+	{
 		id: 'X-GBB',
 		text: 'Welsh law counted the price of a life in cows. Its cow was worth three ounces of silver, three times the Irish milch cow, so the two are separate here.',
 		cites: CATTLE_MONEY_QUOTES['X-GBB']!
@@ -270,7 +284,7 @@ export const NOTES: Note[] = [
 	},
 	{
 		id: 'X-INX',
-		text: 'The Vedas give few prices, and where no unit is named it was probably the cow. Later Vedic texts also name a weight of gold. Later law books still counted some gifts and penances in cows, and let their price be given instead. Only that later price is known, so 301–600 is the one period with a value in silver. The years begin about 1000 BCE, by when most scholars think that the Rigveda was complete. Other estimates are earlier, and the custom may be older.',
+		text: 'The Vedas give few prices, and where no unit is named it was probably the cow. Later Vedic texts also name a weight of gold. Later law books still counted some gifts and penances in cows. The one price known is for two oxen, in a Buddhist birth story, so only 300 BCE – 400 CE has a value in silver. That’s when the stories are dated. The years begin about 1000 BCE, by when most scholars think that the Rigveda was complete. Other estimates are earlier, and the custom may be older.',
 		cites: [...CATTLE_MONEY_QUOTES['X-INX']!, RIGVEDA_DATE]
 	},
 	{

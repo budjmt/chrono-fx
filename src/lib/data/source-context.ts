@@ -1927,6 +1927,18 @@ export const CONTEXT: Record<
 		context:
 			'Ireland, 1106: Cellach’s levy of a cow for every six people or half an ounce of silver for every four, which makes a cow three-quarters of an ounce (derived).'
 	},
+	'irish-justiciary-rolls': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a cow was worth in Ireland from 1295 to 1314, as the king’s courts valued stolen or seized cattle: 5 shillings, the median of 59 entries. The rolls themselves burned in 1922, except one; these are the summaries printed from them.'
+	},
+	'dublin-wills-1898': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What a cow was worth near Dublin from 1457 to 1483, in lists of what people left at their death: most often 5 shillings of Irish money. Irish coins lost silver in these years.'
+	},
 	'bowrey-1905': {
 		group: 'fx',
 		tier: 'C',
@@ -2225,7 +2237,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'Barley in Babylonia, 617–487 BCE: Jursa’s table of dated prices in silver from temple and private archives, each year’s median a point, rated C. Also a letter of the late 8th century: barley at Nineveh in a good year, 100 litres a shekel, rated E. For 1069–416 BCE, where few wheat prices survive, wheat is taken as 1.5 to 1.8 times Mesopotamia’s barley prices (the ratio on a boundary stone of about 964 BCE), rated E.'
+			'Barley in Babylonia, 617–487 BCE: Jursa’s table of dated prices in silver from temple and private archives, each year’s median a point, rated C. Also a letter of the late 8th century: barley at Nineveh in a good year, 100 litres a shekel, rated E. For 1069–416 BCE, where few wheat prices survive, wheat is taken as 1.5 to 1.8 times Mesopotamia’s barley prices (the ratio on a boundary stone of about 964 BCE), rated E. And cattle in 556–539 BCE at 9 shekels a head, Jursa’s own assumption for a temple’s purchases, rated D.'
 	},
 	'jursa-2015': {
 		group: 'fx',
@@ -5302,11 +5314,11 @@ export const CONTEXT: Record<
 		context:
 			'That prices in the Vedas were probably counted in cows where no unit is named. It gives no value for one, so it only ties the cow of ancient India to cattle, head for head.'
 	},
-	'kane-dharmasastra': {
+	'jataka-257': {
 		group: 'fx',
 		tier: 'E',
 		context:
-			'What could be paid in place of a cow owed as a penance in India’s law books. The prices come from medieval writers, who differ by three times. One quotes Kātyāyana, a name usually put in the 4th to 6th century.'
+			'The price of two oxen, 24 kahāpaṇas, in a story of the Buddha’s former births. It is the only price of cattle found for ancient India. The stories are dated between 300 BCE and 400 CE, and the coin’s metal isn’t certain.'
 	},
 	'vendidad-1880': {
 		group: 'fx',
@@ -5392,6 +5404,23 @@ export const CONTEXT: Record<
 		tier: 'B',
 		context:
 			'The average value of a sheep and of a head of cattle on American farms each 1 January, by the Department of Agriculture.'
+	},
+	'farber-cattle': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Average prices of oxen and cows in Babylonia, from the few dated sales on clay tablets. Single oxen cost from 4.5 to 48 shekels.'
+	},
+	'pritchett-1956': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The range of prices for cattle on Delos in the early 2nd century BCE, from the temple’s accounts cut in stone.'
+	},
+	'egypt-cow-sales': {
+		group: 'fx',
+		tier: 'D',
+		context: 'What three cows cost near Hermopolis in Roman Egypt, by the contracts of sale.'
 	},
 	'diocletian-animals': {
 		group: 'fx',

@@ -4161,20 +4161,19 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2027-01-01'
 		}
 	},
-	'kane-dharmasastra': {
-		id: 'kane-dharmasastra',
-		name: 'Kane: the price of a cow given in place of a penance, and the weight of the purāṇa',
-		url: 'https://archive.org/details/HistoryOfDharmasastraancientAndMediaevalReligiousAndCivilLawV.4',
-		license:
-			'Marked public domain by its uploader to the Internet Archive, which isn’t confirmed; figures cited as facts, with short quotes',
+	'jataka-257': {
+		id: 'jataka-257',
+		name: 'The Jātaka, no. 257: the price of two oxen in a Buddhist birth story',
+		url: 'https://ancient-buddhist-texts.net/English-Texts/Jataka/257.htm',
+		license: 'Public domain (1895 translation)',
 		ref: {
 			type: 'book',
-			author: 'Kane, P. V.',
-			date: '1953',
-			title: 'History of Dharmaśāstra',
-			detail: 'vol. IV, pp. 128–129; vol. III (1946), p. 121',
-			publisher: 'Bhandarkar Oriental Research Institute',
-			url: 'https://archive.org/details/HistoryOfDharmasastraancientAndMediaevalReligiousAndCivilLawV.4',
+			author: 'Rouse, W. H. D. (trans.)',
+			date: '1895',
+			title: 'The Jātaka, or Stories of the Buddha’s Former Births, vol. II',
+			detail: 'no. 257, p. 212',
+			publisher: 'Cambridge University Press',
+			url: 'https://ancient-buddhist-texts.net/English-Texts/Jataka/257.htm',
 			retrieved: '2027-01-01'
 		}
 	},
@@ -4366,6 +4365,51 @@ export const SOURCES: Record<string, Source> = {
 			author: 'U.S. Bureau of the Census',
 			title: 'Historical Statistics of the United States, Colonial Times to 1970, series K 564–582',
 			url: 'https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chK.pdf'
+		}
+	},
+	'farber-cattle': {
+		id: 'farber-cattle',
+		name: 'Farber: the price of oxen and cows in Babylonia, 1683–1626 BCE',
+		url: 'https://knowledge.uchicago.edu/records/nzeh6-a4a58',
+		license: 'Copyright thesis; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Farber, H. M.',
+			date: '2021',
+			title: 'An Examination of Prices and Wages in Babylonia, ca. 2000–1600 B.C.E.',
+			detail: 'PhD dissertation, pp. 92–93',
+			publisher: 'University of Chicago',
+			url: 'https://knowledge.uchicago.edu/records/nzeh6-a4a58',
+			retrieved: '2027-01-01'
+		}
+	},
+	'pritchett-1956': {
+		id: 'pritchett-1956',
+		name: 'Pritchett: the price of cattle on Delos, 190–169 BCE',
+		url: 'https://www.ascsa.edu.gr/uploads/media/hesperia/147037.pdf',
+		license: 'Copyright; figures cited as facts, with a short quote',
+		ref: {
+			type: 'article',
+			author: 'Pritchett, W. K.',
+			date: '1956',
+			title: 'The Attic Stelai, Part II',
+			publisher: 'Hesperia',
+			detail: '25, p. 257',
+			url: 'https://www.ascsa.edu.gr/uploads/media/hesperia/147037.pdf',
+			retrieved: '2027-01-01'
+		}
+	},
+	'egypt-cow-sales': {
+		id: 'egypt-cow-sales',
+		name: 'Papyri of Roman Egypt: cows sold in 124 and 128',
+		url: 'https://aquila.zaw.uni-heidelberg.de/hgv/17024',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Heidelberger Gesamtverzeichnis der griechischen Papyrusurkunden Ägyptens',
+			title: 'P.Sarap. 10 and 11',
+			url: 'https://aquila.zaw.uni-heidelberg.de/hgv/17024',
+			retrieved: '2027-01-01'
 		}
 	},
 	'diocletian-animals': {
@@ -11679,6 +11723,39 @@ export const SOURCES: Record<string, Source> = {
 			detail: 's.a. 1106 §4',
 			publisher: 'Dublin Institute for Advanced Studies',
 			url: 'https://celt.ucc.ie/published/T100001A.html'
+		}
+	},
+	'irish-justiciary-rolls': {
+		id: 'irish-justiciary-rolls',
+		name: 'Calendar of the Justiciary Rolls of Ireland: what cows were worth, 1295–1314',
+		url: 'https://archive.org/details/calendarofjustic01irel',
+		license:
+			'Volumes of 1905 and 1914: public domain. Third volume: Irish government publication, cited with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Mills, J. (Ed.)',
+			date: '1905',
+			title: 'Calendar of the Justiciary Rolls of Ireland',
+			detail: 'vol. 1, p. 8; vol. 2 (1914), p. 20; third volume (Edward II), p. 301',
+			publisher: 'Stationery Office, Dublin',
+			url: 'https://archive.org/details/calendarofjustic01irel',
+			retrieved: '2027-01-01'
+		}
+	},
+	'dublin-wills-1898': {
+		id: 'dublin-wills-1898',
+		name: 'Berry: wills and inventories of the diocese of Dublin, 1457–1483',
+		url: 'https://archive.org/details/registerofwillsi00royarich',
+		license: 'Public domain (1898)',
+		ref: {
+			type: 'book',
+			author: 'Berry, H. F. (Ed.)',
+			date: '1898',
+			title: 'Register of Wills and Inventories of the Diocese of Dublin, 1457–1483',
+			detail: 'p. 94',
+			publisher: 'University Press for the Royal Society of Antiquaries of Ireland',
+			url: 'https://archive.org/details/registerofwillsi00royarich',
+			retrieved: '2027-01-01'
 		}
 	},
 	'bowrey-1905': {

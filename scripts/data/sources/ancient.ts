@@ -1516,7 +1516,8 @@ export const ANCIENT: Currency[] = [
 		issuers: [],
 		region: 'europe',
 		// The law texts of the 7th–8th centuries (Kelly); still a currency "long after the Norman
-		// invasion" (Kelly, p. 587). Valued to 1106, the Annals of Ulster's rate.
+		// invasion" (Kelly, p. 587). Valued by the laws to 1106, then by what cows were worth in the English
+		// courts (1295–1314) and the wills of Dublin (1460–1483). No value is known for 1107–1294 (R-187).
 		validFrom: 600,
 		validTo: 1500,
 		kind: 'national',
@@ -11765,6 +11766,68 @@ const JOYCE_OUNCE = doc(
 	'joyce-1913-2',
 	'The unga or ounce (576 grains of wheat or about 432 grains Troy) was the standard used in weighing metals.'
 );
+/**
+ * What a cow was worth in the English courts of Ireland and in the wills of Dublin (R-187, 2027-01-01). The
+ * pages quoted were read on their images; the medians are from the entries in
+ * docs/research/investigations/R-187-cattle-worth/data/irish-cow-prices.csv, most read only in the search text.
+ * Irish money was at par with sterling until 1460. Nothing joins these to the laws' value, or to each other.
+ */
+const JUSTICIARY = (volume: 1 | 2 | 3, page: number, quote: string) =>
+	read(
+		volume === 3
+			? `Wood, H., Langman, A. E., & Griffith, M. C. (Eds.). Calendar of the Justiciary Rolls of Ireland, I to VII years of Edward II. Dublin: Stationery Office, p. ${page}`
+			: `Mills, J. (Ed.) (${volume === 1 ? 1905 : 1914}). Calendar of the Justiciary Rolls of Ireland, ${volume === 1 ? 'XXIII to XXXI' : 'XXXIII to XXXV'} years of Edward I. Dublin: Stationery Office, p. ${page}`,
+		`https://archive.org/details/calendarofjustic0${volume}irel`,
+		quote
+	);
+const DUBLIN_WILL = read(
+	'Berry, H. F. (Ed.) (1898). Register of Wills and Inventories of the Diocese of Dublin, 1457–1483. Dublin: University Press for the Royal Society of Antiquaries of Ireland, p. 94',
+	'https://archive.org/details/registerofwillsi00royarich',
+	'11 cows, each cow worth 5s; sum total 55s.'
+);
+const IRISH_COW_PRICES: AncientAnchor[] = [
+	{
+		years: [1295, 1314] as const,
+		hub: 'GBP',
+		pence: 60,
+		low: 48,
+		high: 80,
+		tier: 'C' as const,
+		source: 'irish-justiciary-rolls',
+		how: 'A cow in the English courts of Ireland, 1295–1314: 5 shillings, the median of 59 entries (derived). Four in five lie between 4 shillings and half a mark (6s 8d). Most are valuations, not sales. Irish money was then at par with sterling.',
+		cites: [
+			JUSTICIARY(1, 8, 'they took 300 cows (value each 5s.)'),
+			JUSTICIARY(2, 20, '60 cows (each 5s.)'),
+			JUSTICIARY(3, 301, 'he sold a cow to Walter Godsone for 5s.')
+		]
+	},
+	{
+		years: [1460, 1483] as const,
+		hub: 'X-IEO',
+		pence: 60,
+		low: 40,
+		high: 80,
+		tier: 'D' as const,
+		source: 'dublin-wills-1898',
+		how: 'A cow in the wills and inventories of the diocese of Dublin: most often 5 shillings of Irish money, and in most of 44 entries between 3s 4d and 5s (derived). Irish coins lost silver in these years, so what 5 shillings weighed changed from one year to the next.',
+		cites: [DUBLIN_WILL]
+	}
+].map(({ years: [from, to], hub, pence, low, high, tier, source, how, cites }) => {
+	checked(`IRISH_COW ${from}–${to}`, cites);
+	return {
+		year: (from + to) / 2,
+		span: (to - from) / 2,
+		// Cows to the pound.
+		value: 240 / pence,
+		low: 240 / high,
+		high: 240 / low,
+		hub,
+		tier,
+		source,
+		alone: true,
+		note: `${how} ${cites.map(citeText).join(' ')}`
+	};
+});
 const IRISH_COW: Standard[] = [
 	{
 		years: [600, 1105],
@@ -17824,7 +17887,12 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-NGC', hub: 'XAU', reach: REACH, anchors: anchorsOf(COAST_COWRIES) },
 	{ id: 'X-CNB', hub: 'XAG', reach: REACH, anchors: anchorsOf(YUNNAN_COWRIES) },
 	{ id: 'X-INW', hub: 'XAG', reach: REACH, anchors: anchorsOf(BENGAL_COWRIES) },
-	{ id: 'X-IEB', hub: 'XAG', reach: REACH, anchors: anchorsOf(IRISH_COW) },
+	{
+		id: 'X-IEB',
+		hub: 'XAG',
+		reach: REACH,
+		anchors: [...anchorsOf(IRISH_COW), ...IRISH_COW_PRICES]
+	},
 	{ id: 'X-XOX', hub: 'XAG', reach: 0, anchors: anchorsOf(ATHENS_OX) },
 	{ id: 'X-HUD', hub: 'XAU', reach: REACH, anchors: anchorsOf(HUNGARY_GOLD_STANDARDS) },
 	{ id: 'X-IRT', hub: 'XAU', reach: REACH, anchors: anchorsOf(TUMAN_STANDARDS) },
