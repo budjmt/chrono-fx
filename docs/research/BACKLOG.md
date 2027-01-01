@@ -8194,6 +8194,9 @@ Both are in the sample, with Israel and Transnistria added (112 rows, 57 places)
 **Done 2027-01-01** (the commits named R-176). The user's decision, 2027-01-01: build it. It opens from a digital asset's details (spec §4.6), and D8 is extended to allow it. The app carries facts, our sentences and links, and no source's own text.
 Still open: countries in neither ban list (Canada, Brazil, Australia and South Korea among them), Ukraine's law of December 2026, which wasn't read, and more seizures.
 
+**Claimed 2027-01-01 by Claude Code**, for the fourth part, at the user's word: the large countries still blank. First Canada, Brazil, Australia, South Korea and Ukraine; then Argentina, Mexico, Chile, Colombia, Peru,
+Venezuela, South Africa, Ethiopia, Angola, Kenya, Sudan, Iran, Mongolia, Uzbekistan, Belarus, the Philippines, Malaysia and New Zealand.
+
 - **Question:** in which countries, and between which dates, was each of the eight digital assets legal tender, legal, restricted or banned? Is that well enough dated for the map?
 - **Why this:** it asks what the map asks of any money, where it could be used and when, and it rests on published law. Holders by country are only surveyed or modelled (R-173).
 - **The user's requirement (2026-12-31):** a ban and what is legal must be very clear on the map. The brief sets eight statuses and ten rules for the drawing. “No ban found” is never shown as legal, nor a restriction as a ban.
