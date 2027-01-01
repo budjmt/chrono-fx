@@ -3183,6 +3183,10 @@ describe('golden: data backlog (2026-11-30)', () => {
 				near(at(history.fx[id]!, from + i)!, v, 1e-6);
 				expect(tierAt(history.fx[id]!, from + i), `${id} ${from + i}`).toBe('D');
 			});
+		// 1983: the black market to April, then the legal rates for every payment.
+		near(at(history.fx.GHC!, 1983)!, 41.827, 1e-4);
+		expect(tierAt(history.fx.GHC!, 1983)).toBe('D');
+		near(at(history.fx.GHC!, 1984)!, 35.967, 1e-3);
 		// The years beside them keep the official rate.
 		near(at(history.fx.GHC!, 1976)!, 1.149, 0.001);
 		near(at(history.fx.GNS!, 1980)!, 18.97, 0.001);
@@ -8846,6 +8850,49 @@ describe('golden: Gibraltar’s retail prices (R-021, 2026-12-10)', () => {
 		expect(run(100, 'GIP', 1973, 'GIP', 2025).ok).toBe(false);
 		// The pound's parity with sterling is unchanged.
 		near(amount(run(100, 'GIP', 2025, 'GBP', 2025, 'cti')), 100, 1e-9);
+	});
+});
+
+describe('golden: Bermuda’s own prices, and France’s for Monaco (R-174, 2027-01-01)', () => {
+	const level = (e: string, y: number) => history.cpi[e]!.values[y - history.cpi[e]!.start]!;
+	const tierAt = (e: string, y: number) =>
+		history.cpi[e]!.segments.find(([from, to]) => from <= y && y <= to)![3];
+	it('has Bermuda’s consumer price index from 1961, at B', () => {
+		for (const [from, to, change] of [
+			[1963, 1967, 1.08],
+			[1970, 1972, 1.2],
+			[1972, 1981, 257.5 / 116.4],
+			[1982, 1991, 185.3 / 120.6],
+			[1993, 2002, 136.2 / 109.9],
+			[2002, 2005, 116 / 105.3],
+			[2006, 2015, 100 / 79.6]
+		] as const)
+			near(level('BM', to) / level('BM', from), change, 0.002);
+		// The means of the months follow the yearly changes the department prints.
+		for (const [y, percent] of [
+			[2016, 1.5],
+			[2017, 1.9],
+			[2018, 1.4],
+			[2019, 1.0],
+			[2020, 0],
+			[2021, 1.5],
+			[2022, 4.0],
+			[2023, 3.3],
+			[2024, 1.9],
+			[2025, 2.0]
+		] as const)
+			expect(Math.abs((level('BM', y) / level('BM', y - 1) - 1) * 100 - percent)).toBeLessThan(
+				0.12
+			);
+		for (const y of [1961, 1972, 1990, 2005, 2025]) expect(tierAt('BM', y)).toBe('B');
+		expect(tierAt('BM', 1960)).toBe('C');
+	});
+
+	it('moves Monaco’s prices as France’s, at C', () => {
+		for (const y of [1970, 1990, 2004, 2025]) {
+			near(level('MC', y) / level('MC', 2010), level('FR', y) / level('FR', 2010), 1e-6);
+			expect(tierAt('MC', y)).toBe('C');
+		}
 	});
 });
 

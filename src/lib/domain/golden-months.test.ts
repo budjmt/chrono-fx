@@ -594,6 +594,18 @@ describe('Ghana’s black market by the month (R-174)', () => {
 			near(months.reduce((a, m) => a + m.value, 0) / 12, values[year - start]!, 1e-4);
 		}
 	});
+
+	it('passes to the legal rates in May 1983', () => {
+		const months = Array.from({ length: 12 }, (_, i) =>
+			monthPointAt(monthly.fx.GHC, monthAt(monthNumber(1983, i + 1)))!
+		);
+		expect(months.slice(0, 4).map((m) => m.value)).toEqual([85, 75, 70, 60]);
+		for (const m of months.slice(4, 9)) near(m.value, 24.692, 1e-6);
+		near(months[9]!.value, 28.459, 1e-4);
+		expect(months[11]!.value).toBe(30);
+		const { values, start } = history.fx.GHC!;
+		near(months.reduce((a, m) => a + m.value, 0) / 12, values[1983 - start]!, 1e-4);
+	});
 });
 
 describe('Bolivia’s free market by the month (R-174)', () => {

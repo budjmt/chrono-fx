@@ -11103,6 +11103,36 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.gibraltar.gov.gi/uploads/statistics/2026/Index%20of%20Retail%20Prices/October%202026%20Inflation%20Calculator.xls'
 		}
 	},
+	'bm-cpi': {
+		id: 'bm-cpi',
+		name: 'Government of Bermuda, Department of Statistics: Consumer Price Index',
+		url: 'https://www.gov.bm/consumer-price-index',
+		license: '© Government of Bermuda; no terms for reuse found; facts cited',
+		ref: {
+			type: 'dataset',
+			author: 'Government of Bermuda, Department of Statistics',
+			date: '2026',
+			title: 'Consumer Price Index',
+			detail:
+				'All items, April 2015 = 100: annual averages 2006–15 in “Understanding the Consumer Price Index” (2016), p. 15; months of 2016–25 in the December reports',
+			url: 'https://www.gov.bm/consumer-price-index'
+		}
+	},
+	'imf-areaer-1984': {
+		id: 'imf-areaer-1984',
+		name: 'IMF, Annual Report on Exchange Arrangements and Exchange Restrictions 1984',
+		url: 'https://www.elibrary.imf.org/display/book/9781475550191/9781475550191.xml',
+		license: '© International Monetary Fund; facts cited',
+		ref: {
+			type: 'book',
+			author: 'International Monetary Fund',
+			date: '1984',
+			title: 'Annual Report on Exchange Arrangements and Exchange Restrictions 1984',
+			detail: 'Ghana’s exchange rates in 1983, pp. 15, 210 and 212',
+			publisher: 'International Monetary Fund',
+			url: 'https://www.elibrary.imf.org/display/book/9781475550191/9781475550191.xml'
+		}
+	},
 	'ilo-ylb': {
 		id: 'ilo-ylb',
 		name: 'International Labour Office, Year Book of Labour Statistics, 1982–2009 editions',
@@ -11114,7 +11144,7 @@ export const SOURCES: Record<string, Source> = {
 			date: '2009',
 			title: 'Year book of labour statistics',
 			detail:
-				'Consumer prices, general indices: 1982 ed., table 22, p. 592; 1989–90 ed., table 23, pp. 901–902; 1994 ed., table 23, pp. 861, 863; 1998 ed., table 7A, p. 1019; 2003 ed., table 7A, p. 1246; 2006 ed., table 7A, p. 1082; 2009 ed., vol. 1, table 7A, p. 1074. Scans in the Internet Archive (Index to International Statistics microfiche)',
+				'Consumer prices, general indices: 1982 ed., table 22, p. 592; 1989–90 ed., table 23, pp. 901–902; 1994 ed., table 23, pp. 861, 863; 1998 ed., table 7A, p. 1019; 2003 ed., table 7A, p. 1246; 2006 ed., table 7A, p. 1082; 2009 ed., vol. 1, table 7A, p. 1074. Bermuda: 1982 ed., table 22, p. 592; 1987 ed., table 23, p. 869; 1992 ed., table 23, p. 948; 1999 ed., table 7A, p. 1041; 2003 ed., table 7A, p. 1245. Scans in the Internet Archive (Index to International Statistics microfiche)',
 			publisher: 'International Labour Office, Geneva',
 			url: 'https://archive.org/details/micro_IA41948447_0103'
 		}

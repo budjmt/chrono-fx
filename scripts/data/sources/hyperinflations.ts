@@ -31,7 +31,7 @@ import {
 	run
 } from './older-inflations.js';
 import { AT_1919_RATES, EE_1919_RATES, HU_1919_RATES } from './gap-years-fx.js';
-import { BOLIVIANO_MONTHS } from './gap-years-r174.js';
+import { BOLIVIANO_MONTHS, CEDI_1983 } from './gap-years-r174.js';
 import { RU_MONTHLY_PRICES, RU_MONTHLY_RATES } from './soviet.js';
 import { PRIMORYE_MONTHLY } from './civil-war-roubles.js';
 import { CHITA_MONTHLY, FER_MONTHLY } from './far-east-roubles.js';
@@ -405,7 +405,8 @@ const ZW_CASH =
 const CEDI_MONTHS: Months = new Map([
 	...run(1977, 1, [6.67, 7.14, 10, 11.11, 12.5, 12.5, 9.09, 10, 8.33, 7.69, 7.69, 7.69]),
 	...run(1981, 1, [25, 25, 25, 25, 33.33, 16.67, 20, 20, 25, 25, 25, 50]),
-	...run(1982, 1, [50, 45, 40, 42, 44, 47, 47, 46, 59, 80, 120, 120])
+	...run(1982, 1, [50, 45, 40, 42, 44, 47, 47, 46, 59, 80, 120, 120]),
+	...run(1983, 1, CEDI_1983.black)
 ]);
 
 export const HYPERINFLATIONS: Hyperinflation[] = [
@@ -437,7 +438,15 @@ export const HYPERINFLATIONS: Hyperinflation[] = [
 				values: CEDI_MONTHS,
 				tier: 'D',
 				market: true,
-				note: 'The black market’s rate. The official one was 1.15 in 1977, and 2.75 in 1981–82.'
+				note: 'The black market’s rate. The official one was 1.15 in 1977, and 2.75 from 1981 to 21 April 1983.'
+			},
+			{
+				currency: 'GHC',
+				source: 'imf-areaer-1984',
+				values: run(1983, 5, CEDI_1983.legal),
+				tier: 'C',
+				market: true,
+				note: 'The legal rate for every payment. Until 10 October it was one of two, 23.375 or 29.975, here at the average of 24.692 that the IMF gives; then 30. The black market asked 55 to 97.'
 			}
 		]
 	},

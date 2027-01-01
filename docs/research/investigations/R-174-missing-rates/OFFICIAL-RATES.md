@@ -150,6 +150,17 @@ The IMF's reports read here start in 1981, so the earlier cases need other sourc
 
 **Not opened:** the NBER chapter on Korea and vobolex.org (403).
 
+## Ghana 1983 (2027-01-01)
+
+The user asked for it to be looked into. **41.83, D, in place of 8.83.**
+
+- **To 21 April:** the official rate was still 2.75, and the black market asked 60 to 85. Licences were needed as in 1982, so the black market's months are used (D).
+- **From 21 April:** surcharges and bonuses gave two rates. 23.375 applied to oil, essential raw materials, basic food, capital goods, and exports of cocoa, gold, timber and diamonds; 29.975 "was applied to all other payments and receipts" (IMF, _Annual Report on Exchange Arrangements_, 1984, p. 212, read on the page image). The IMF gives their average as 24.692 (p. 15). From 10 October there was one rate, 30.
+- **Why the old figure was wrong:** the World Bank's 8.83 averages 2.75 to October with 30 after it, and leaves the surcharges out (inferred from the dates). No payment was made at 2.75 after April.
+- **For the legal rate from May:** it covered every legal payment, cocoa exports too.
+- **Against:** imports still needed a licence, and the black market asked 55 to 97, two to four times as much. By 1984 it was 2.7 times as much on average, and 1984 already keeps the official rate.
+- **The months** now run 120, 85 … 60, 24.69 … 30, and average to the year (derived; October by days).
+
 ## Limits
 
 - Read on the page images: the first table's figures, and the quotations for Guinea and from the World Bank on Uganda, with Tanzania's shares and Laos's rates. The rest are from the text layer, including Ghana's licences and cocoa.
@@ -182,4 +193,4 @@ The IMF's reports read here start in 1981, so the earlier cases need other sourc
 - **Nigeria 1994 keeps the official rate:** the autonomous market opened in 1995, so the rate jumps from 22 to 81.
 - **Not opened:** ECLAC's repository (403) and the older Banco de Guatemala table, which leaves 1981–85 blank.
 
-**Ghana's months:** prices more than doubled in 1977 and 1981–83, so the app shows months there. Those of 1977 and 1981–82 now have the workbook's black-market figures (D), which average to the yearly rates. 1983 keeps the official rate, so the months fall from 120 to 2.75 at the new year.
+**Ghana's months:** prices more than doubled in 1977 and 1981–83, so the app shows months there. Those of 1977 and 1981–82 now have the workbook's black-market figures (D), which average to the yearly rates. 1983 kept the official rate, so the months fell from 120 to 2.75 at the new year. Changed on 2027-01-01, below.

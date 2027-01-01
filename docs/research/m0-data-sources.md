@@ -6399,3 +6399,32 @@ Radloff's and Velyaminov-Zernov's figures were read in Ploskikh, pp. 135 and 103
 - **The yearly surveys of Semirechye, 1882–84**, searched by OCR: no price of a sheep was found.
 
 **Map:** dotted over today's Kyrgyzstan, as the map has no borders for the Kyrgyz then. **Picture:** sheep on the southern shore of Issyk-Kul, 2009 (Commons, CC BY-SA 2.0).
+
+### Prices for Bermuda and Monaco, and Ghana's 1983 rate (2027-01-01, R-174)
+
+The World Bank's GDP deflator stood in for both places' prices, with a note that no consumer index was found.
+
+**Bermuda has one.** It was "discontinued in Bermuda at the end of World War II but re-introduced in 1961" ([Department of Statistics, 2016](https://www.gov.bm/consumer-price-index), p. 6). Now at B from 1961, each row read on the page image:
+
+| Years     | Source                                                          | Base             |
+| --------- | --------------------------------------------------------------- | ---------------- |
+| 1961–67   | UN Statistical Yearbook 1968, table 181, p. 541                 | 1963 = 100       |
+| 1968–72   | UN Statistical Yearbook 1974, table 179, p. 592                 | 1970 = 100       |
+| 1973–81   | ILO Year Book 1982, table 22, p. 592                            | as printed       |
+| 1982–86   | ILO 1987, table 23, p. 869                                      | 1980 = 100       |
+| 1987–91   | ILO 1992, table 23, p. 948                                      | 1980 = 100       |
+| 1992–93   | ILO 1999, table 7A, p. 1041                                     | 1990 = 100       |
+| 1994–2002 | ILO 2003, table 7A, p. 1245                                     | 1990 = 100       |
+| 2003–06   | UN Statistical Yearbook, 53rd issue, table 30                   | 2000 = 100       |
+| 2007–15   | The department's printed annual averages (2016 booklet, p. 15)  | April 2015 = 100 |
+| 2016–25   | The mean of the twelve months in its December reports (derived) | April 2015 = 100 |
+
+- **Checks:** neighbouring runs agree where they overlap. The means for 2016–25 are within 0.12 points of the yearly changes the department prints; 2022 is furthest off (3.89% against 4.0%).
+- **The ILO's 1999 edition** has the Falklands' and Saint Helena's figures a year early (R-021). Bermuda's are in the right years: they equal the 2003 edition's for 1993–98.
+- **Effect:** prices rise 9.8-fold from 1970 to 2025; the deflator had 21-fold, with 29% in 1996 alone.
+- **Limits:** 1961–72 are whole numbers, so a year can be half a point off. 1960 keeps the deflator, joined at 1961 (C).
+- **Terms:** the government's site states none for reuse. The figures are cited as facts with credit, as the user accepted for Saint Helena in 2026.
+
+**Monaco has none that could be found.** Its statistics office prints France's index among the "Principaux indices français utilisés en Principauté" ([Monaco en chiffres 2026](https://imsee.mc/en/publications/monaco-in-figures-2026), annexes, pp. 250, 252). It takes inflation out of GDP with the index "for France published by INSEE" ([GDP 2025](https://imsee.mc/en/thematics/economy/publications/gdp-reports), p. 13). So the World Bank's "Monaco" deflator was France's too, within 0.4 points a year except 2004 (−0.24% against 1.63%). France's consumer prices now stand in, 1970–2025, at C. They can't show where Monaco's own prices moved differently, rents above all.
+
+**Ghana 1983:** 41.83 cedis per dollar (D), not 8.83: the black market to April, then the legal rates with their surcharges ([OFFICIAL-RATES.md](investigations/R-174-missing-rates/OFFICIAL-RATES.md)).

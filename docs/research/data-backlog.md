@@ -136,7 +136,7 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
   as they can be staff estimates. Armenia, Kazakhstan, Laos, Mongolia, Mozambique, Cambodia and São Tomé,
   left out because the two disagreed, were settled 2026-12-17 (R-022): five had a wrong year in the app’s own index. South Sudan and
   Yemen stay out. Fourteen more wrong years were corrected 2026-12-18 (R-109); the unsettled cases are R-115. **Still no prices:** Cuba, North Korea, ~~East Germany,
-  South Yemen~~ (Aden's prices, done 2026-12-24, R-021), Bermuda, ~~the Falklands, Saint Helena~~, Monaco. (Gibraltar's own index from 1974, done 2026-12-10,
+  South Yemen~~ (Aden's prices, done 2026-12-24, R-021), ~~Bermuda~~ (its own index, done 2027-01-01, R-174), ~~the Falklands, Saint Helena~~, ~~Monaco~~ (France's index stands in, R-174). (Gibraltar's own index from 1974, done 2026-12-10,
   R-021. The Falklands 1973–88 and 1990–2002 and Saint Helena 1981–2008 from the ILO yearbooks, done 2026-12-10,
   R-021; later years need the governments' permission.)
 - **Taiwan (opened 2026-12-03).** Rates 1957–82 from Penn World Table, and its consumption deflator for prices
@@ -282,7 +282,7 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
      they match our 1880–1913 rates within about 2% for the pound, mark, franc and guilder, but not for the yen before 1897
      (a silver currency until then; its rates match silver within about 3%, and 1877–85 are its paper money, R-030) or Argentina's paper peso. The US Mint's annual reports (FRASER) print the values of foreign coins. Never across
      time: £1 of 1913 is about 5 times as much today by gold as by prices.
-  4. ~~Prices for Bermuda, Cuba and Monaco~~: done 2026-12-04 (GDP deflator, rated C).
+  4. ~~Prices for Bermuda, Cuba and Monaco~~: done 2026-12-04 (GDP deflator, rated C). Replaced 2027-01-01 (R-174): Bermuda's own index from 1961 (B), and France's for Monaco (C).
   5. **What money buys across countries.** Both methods end at a market exchange rate, which undervalues money in poorer countries. The
      World Bank's purchasing power parities (`PA.NUS.PPP`, from 1990) could give a second figure for recent target years, and
      wages or GDP per person a "share of income" one. Either answers another question, so beside the result and not in place of it.

@@ -1058,6 +1058,36 @@ const GHANA_COCOA = book(
 	18,
 	'the smuggling that diverted the majority of the cocoa crop to neighboring'
 );
+/** Monaco's prices are France's (build-history.ts). */
+export const MONACO_INDICES = book(
+	'imsee-mc-2026',
+	250,
+	'Principaux indices français utilisés en Principauté'
+);
+export const MONACO_GDP = book(
+	'imsee-gdp-2025',
+	13,
+	'The price index used for these calculations is that for France published by INSEE.'
+);
+const BERMUDA_INDEX = book('bm-cpi-2016', 6, [
+	'The CPI was discontinued in Bermuda at the end of World War II but re-introduced in 1961.'
+]);
+const GHANA_1983 = book('imf-areaer-1984', 212, [
+	'The second implicit rate of',
+	'was applied to all other payments and receipts.'
+]);
+const GHANA_1983_MEAN = book('imf-areaer-1984', 15, [
+	'of the implicit average exchange rate of',
+	'that was in effect since April 22.'
+]);
+/**
+ * Ghana, 1983: the black market to April, in Reinhart and Rogoff's workbook; then the legal rates, which
+ * covered every payment from 21 April. October is weighed by days (9 at 24.692, 22 at 30).
+ */
+export const CEDI_1983 = {
+	black: [85, 75, 70, 60],
+	legal: [24.692, 24.692, 24.692, 24.692, 24.692, (9 * 24.692 + 22 * 30) / 31, 30, 30]
+};
 const GUINEA_1983 = book(
 	'imf-areaer-1984',
 	225,
@@ -1099,6 +1129,12 @@ const AFRICA: CrossRate[] = (
 					: `Other goods came in without official dollars, and much of the cocoa was smuggled out. ${cited(GHANA_LICENCES, GHANA_COCOA)}`
 			}`
 		]),
+		[
+			'GHC',
+			1983,
+			mean([...CEDI_1983.black, ...CEDI_1983.legal]),
+			`The average of the months: the black market’s rate to April, then the legal ones (derived). Until 21 April the official rate was 2.75, for licensed imports and for cocoa sold to the state. From then every legal payment went at 23.375 or 29.975, 24.692 on average, and from 10 October at 30. The black market still asked 55 to 97. ${cited(GHANA_1983, GHANA_1983_MEAN)}`
+		],
 		...(
 			[
 				[1981, 73.079, '20.9'],
@@ -2429,6 +2465,9 @@ export const R174_CITES: { label: string; cite: Citation }[] = [
 	{ label: 'SVC 1985', cite: SALVADOR_1985 },
 	...[HAITI_1990, HAITI_1991].map((cite) => ({ label: 'HTG 1990–91', cite })),
 	...[GHANA_LICENCES, GHANA_COCOA].map((cite) => ({ label: 'GHC 1977–82', cite })),
+	...[MONACO_INDICES, MONACO_GDP].map((cite) => ({ label: 'CPI MC', cite })),
+	{ label: 'CPI BM', cite: BERMUDA_INDEX },
+	...[GHANA_1983, GHANA_1983_MEAN].map((cite) => ({ label: 'GHC 1983', cite })),
 	...[GUINEA_1983, GUINEA_1984, GUINEA_1985].map((cite) => ({ label: 'GNS 1981–85', cite })),
 	{ label: 'UGS 1975–80', cite: UGANDA_1979 },
 	...[SIAM_MINT, SIAM_1906, SIAM_1908].map((cite) => ({ label: 'THB 1903–07', cite })),

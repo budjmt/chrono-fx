@@ -5299,6 +5299,26 @@ export const BOOKS = {
 		file: '.cache/sources/areaer1983.pdf',
 		offset: 11
 	},
+	// R-174: whose prices Monaco uses, and when Bermuda's index began.
+	'imsee-mc-2026': {
+		citation: 'IMSEE, Monaco en chiffres 2026 (annexes)',
+		url: 'https://imsee.mc/en/publications/monaco-in-figures-2026',
+		file: '.cache/books/imsee-mc-2026-annexes.pdf',
+		offset: -248
+	},
+	'imsee-gdp-2025': {
+		citation: 'IMSEE (Monaco Statistics), Gross Domestic Product 2025, November 2026',
+		url: 'https://imsee.mc/en/thematics/economy/publications/gdp-reports',
+		file: '.cache/books/imsee-gdp-2025.pdf',
+		offset: 0
+	},
+	'bm-cpi-2016': {
+		citation:
+			'Government of Bermuda, Department of Statistics (2016). Understanding the Consumer Price Index',
+		url: 'https://www.gov.bm/consumer-price-index',
+		file: '.cache/books/bm-understanding-cpi-2016.pdf',
+		offset: 0
+	},
 	'imf-areaer-1984': {
 		citation:
 			'International Monetary Fund, Annual Report on Exchange Arrangements and Exchange Restrictions, 1984',

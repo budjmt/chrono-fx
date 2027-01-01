@@ -248,6 +248,8 @@ import { GAP_YEARS_CROSS, GAP_YEARS_FX } from './sources/gap-years-fx.js';
 import { R014_CROSS } from './sources/gap-years-r014.js';
 import { R024_CROSS, R024_FX } from './sources/gap-years-r024.js';
 import {
+	MONACO_GDP,
+	MONACO_INDICES,
 	R174_CROSS,
 	R174_LINKS,
 	R174_NOTES,
@@ -518,6 +520,8 @@ const SHORT: Record<string, string> = {
 	'th-syb-1945-55': 'Thailand’s Statistical Yearbook for 1945–1955',
 	'un-syb-2008': 'the UN Statistical Yearbook, 52nd issue',
 	'un-syb-2011': 'the UN Statistical Yearbook, 56th issue',
+	'bm-cpi': 'Bermuda’s Department of Statistics',
+	'imf-areaer-1984': 'the IMF’s 1984 report on exchange restrictions',
 	'sh-inflation': 'the Saint Helena Government’s Statistics Office',
 	'un-syb-1961': 'the UN Statistical Yearbook 1961',
 	'un-syb-1964': 'the UN Statistical Yearbook 1964',
@@ -822,7 +826,15 @@ const STEADY_GAP = 4;
 const STEADY_YEARS = [1935, 1971] as const;
 const STEADY_MOVE = 1.02;
 /** Economies whose prices are the World Bank's GDP deflator, as no database here has a consumer index. Cuba's from 1997 are in CPI_TAILS. */
-const DEFLATOR_ONLY = new Set<EconomyId>(['BM', 'CU', 'MC']);
+const DEFLATOR_ONLY = new Set<EconomyId>(['CU']);
+/** Those with the deflator only for the years before their own index starts, chained to it. */
+const DEFLATOR_BEFORE = new Set<EconomyId>(['BM']);
+/**
+ * Monaco publishes no consumer index. Its statistics office lists France's among the French indices used
+ * in the Principality, and takes inflation out of its GDP with France's price index (R-174).
+ */
+const MONACO_FROM = 1970;
+const MONACO_NOTE = `France’s consumer prices, standing in for Monaco’s. No index of Monaco’s own was found: its statistics office lists France’s among the French indices used in the Principality, and takes inflation out of its GDP with French prices. ${[MONACO_INDICES, MONACO_GDP].map(citeText).join(' ')}`;
 /** Not where the gap is Japan’s occupation, which brought its own money. */
 const OCCUPIED = new Set(['HKD', 'PHP', 'X-ICP', 'X-MYD', 'X-MMR']);
 const steady: string[] = [];
@@ -2890,6 +2902,17 @@ async function main() {
 						.join(' ')
 				});
 			}
+		const own = Math.min(...base.keys());
+		const joined = DEFLATOR_BEFORE.has(e) ? deflators.get(e)?.get(own) : undefined;
+		if (joined)
+			for (const [y, value] of deflators.get(e)!)
+				if (y < own)
+					base.set(y, {
+						value: (value * base.get(own)!.value) / joined,
+						source: 'wb-deflator',
+						tier: 'C',
+						note: 'The consumer price index starts a year later. These are the prices of everything the economy produces (the GDP deflator), joined to it.'
+					});
 		// Places without a consumer price index: the prices of everything the economy produces.
 		if (!base.size && DEFLATOR_ONLY.has(e))
 			for (const [y, value] of deflators.get(e) ?? [])
@@ -3633,6 +3656,14 @@ async function main() {
 				prices.map(({ year, value, source, tier, note }) => [year, { value, source, tier, note }])
 			)
 		);
+
+	const french = [...cpiPoints.get('FR')!].filter(([y]) => y >= MONACO_FROM);
+	cpiPoints.set(
+		'MC',
+		new Map(
+			french.map(([y, { value, source }]) => [y, { value, source, tier: 'C', note: MONACO_NOTE }])
+		)
+	);
 
 	// docs/spec.md §6.4: inside a high-inflation year an annual figure says little about any date, so
 	// that year's price index and the economy's exchange rates are rated D until monthly data

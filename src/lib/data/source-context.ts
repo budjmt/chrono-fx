@@ -3241,11 +3241,23 @@ export const CONTEXT: Record<
 		context:
 			'Gibraltar’s retail price index from 1974, from its government’s statistics office: the mean of the prices it records each January, April, July and October.'
 	},
+	'bm-cpi': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Bermuda’s consumer price index from 2006, from its government’s statistics office. Averages for 2006–15 are as printed; later years are the mean of the twelve months it publishes. The UN’s and the ILO’s yearbooks have the same index from 1961.'
+	},
+	'imf-areaer-1984': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Ghana’s legal rates from 21 April 1983: two rates, 23.375 and 29.975 cedis per dollar, averaging 24.692, then one of 30 from 10 October.'
+	},
 	'ilo-ylb': {
 		group: 'prices',
 		tier: 'B',
 		context:
-			'The official retail price indices of the Falkland Islands (Stanley, 1973–1988 without rent and 1990–2002 with it) and Saint Helena (1981–2008), as the governments reported them to the International Labour Office, from seven printed editions chained where they overlap. From 1990 they match the governments’ own annual means within 0.1% a year.'
+			'The official retail price indices of the Falkland Islands (Stanley, 1973–1988 without rent and 1990–2002 with it) and Saint Helena (1981–2008), and the consumer price index of Bermuda (1973–2002), as the governments reported them to the International Labour Office, from printed editions chained where they overlap. From 1990 the two islands’ match their governments’ own annual means within 0.1% a year.'
 	},
 	'un-syb-2008': {
 		group: 'prices',
@@ -3573,7 +3585,7 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'C',
 		context:
-			'Prices of everything the economy produces, for Bermuda, Cuba and Monaco, where no consumer price index was found.'
+			'Prices of everything the economy produces, for Cuba to 2020, where no consumer price index was found, and for Bermuda in 1960, the year before its own starts.'
 	},
 	'gus-cpi': {
 		group: 'prices',
@@ -3585,7 +3597,7 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'B',
 		context:
-			'Consumer prices in Nepal, 2006–08, and Conakry (Guinea), 2007–08, where the World Bank’s index has some years wrong.'
+			'Consumer prices in Nepal, 2006–08, and Conakry (Guinea), 2007–08, where the World Bank’s index has some years wrong; and in Bermuda, 2003–05.'
 	},
 	'un-syb-1955': {
 		group: 'prices',
@@ -4282,13 +4294,14 @@ export const CONTEXT: Record<
 	'un-syb-1968': {
 		group: 'prices',
 		tier: 'B',
-		context: 'Consumer prices in Praia, 1959–1963 (Cape Verde), chained to the 1961 yearbook’s.'
+		context:
+			'Consumer prices in Praia, 1959–1963 (Cape Verde), chained to the 1961 yearbook’s, and in Bermuda, 1961–1967.'
 	},
 	'un-syb-1974': {
 		group: 'prices',
 		tier: 'B',
 		context:
-			'Consumer prices in Praia (Cape Verde) and Lourenço Marques (Mozambique), 1964–1969, chained to earlier yearbooks’.'
+			'Consumer prices in Praia (Cape Verde) and Lourenço Marques (Mozambique), 1964–1969, and in Bermuda, 1968–1972, chained to earlier yearbooks’.'
 	},
 	'un-syb-1979': {
 		group: 'prices',

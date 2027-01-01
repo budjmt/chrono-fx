@@ -16,13 +16,37 @@
 /** One edition's run: the figures as printed, on the edition's base. */
 interface Run {
 	/** The publication, when not the ILO yearbook. */
-	source?: 'un-syb-2008' | 'un-syb-2011' | 'sh-inflation';
+	source?:
+		| 'un-syb-1968'
+		| 'un-syb-1974'
+		| 'un-syb-53'
+		| 'un-syb-2008'
+		| 'un-syb-2011'
+		| 'bm-cpi'
+		| 'sh-inflation';
 	/** The ILO edition, as it reads after "Printed in the"; for another publication, its name. */
 	edition: string;
 	/** Table and printed page. */
 	where: string;
 	values: Record<number, number>;
 }
+
+/** Bermuda's all-items index by the month, April 2015 = 100, from the department's December reports. */
+const BERMUDA_MONTHS: Record<number, number[]> = {
+	2016: [100.3, 100.2, 100.1, 101.1, 100.9, 101.5, 102.2, 101.7, 102.7, 102.7, 102.2, 102.1],
+	2017: [102.2, 102.1, 102.5, 102.8, 103.3, 103.3, 103.9, 104.0, 104.2, 104.1, 104.2, 104.0],
+	2018: [103.8, 104.1, 104.3, 104.9, 105.1, 105.0, 105.4, 104.9, 105.3, 105.2, 105.0, 104.9],
+	2019: [105.2, 105.2, 105.6, 106.0, 105.4, 105.7, 106.7, 106.5, 106.1, 105.9, 105.9, 105.4],
+	2020: [106.3, 106.1, 105.9, 106.0, 105.8, 105.7, 105.2, 105.8, 105.4, 105.7, 105.8, 105.7],
+	2021: [106.0, 106.3, 106.7, 107.0, 107.3, 107.0, 107.5, 107.5, 107.7, 108.3, 108.8, 108.6],
+	2022: [108.6, 109.0, 109.4, 110.7, 111.3, 112.0, 112.6, 112.8, 113.4, 112.6, 113.1, 113.3],
+	2023: [113.7, 113.8, 114.5, 115.1, 115.0, 115.2, 115.7, 115.5, 116.1, 117.0, 116.6, 116.0],
+	2024: [116.5, 116.6, 116.7, 117.6, 117.7, 117.8, 117.9, 118.1, 118.2, 118.3, 117.9, 118.4],
+	2025: [118.6, 118.8, 118.9, 119.7, 119.8, 119.8, 120.3, 120.4, 120.8, 121.2, 121.0, 121.2]
+};
+const BERMUDA_MONTHLY_MEANS: Record<number, number> = Object.fromEntries(
+	Object.entries(BERMUDA_MONTHS).map(([y, m]) => [y, m.reduce((a, v) => a + v, 0) / m.length])
+);
 
 /** Runs chained at the latest year each shares with what comes before. */
 function chain(runs: Run[]): {
@@ -215,3 +239,97 @@ const SAINT_HELENA_RUNS: Run[] = [
 
 export const FALKLANDS_CPI = chain(FALKLANDS_RUNS);
 export const SAINT_HELENA_CPI = chain(SAINT_HELENA_RUNS);
+
+/**
+ * Bermuda's Consumer Price Index, dropped at the end of the Second World War and taken up again in 1961
+ * (Department of Statistics, *Understanding the Consumer Price Index*, 2016, p. 6). The UN's and the
+ * ILO's yearbooks print it to 2005, and the department's own reports from 2006 (R-174). Each row was read
+ * from the page image. The department's averages for 2006–15 are as printed (p. 15 of the same); later years
+ * are the mean of the twelve months in its December reports (derived), within 0.12 points of its printed yearly changes.
+ */
+const BERMUDA_RUNS: Run[] = [
+	{
+		source: 'un-syb-1968',
+		edition: 'the UN Statistical Yearbook 1968',
+		where: 'table 181, p. 541 (1963 = 100)',
+		values: { 1961: 98, 1962: 98, 1963: 100, 1964: 101, 1965: 102, 1966: 105, 1967: 108 }
+	},
+	{
+		source: 'un-syb-1974',
+		edition: 'the UN Statistical Yearbook 1974',
+		where: 'table 179, p. 592 (1970 = 100)',
+		values: { 1967: 81, 1968: 89, 1969: 94, 1970: 100, 1971: 109, 1972: 120 }
+	},
+	{
+		edition: '1982',
+		where: 'table 22, p. 592',
+		values: {
+			1972: 116.4,
+			1973: 131.4,
+			1974: 153.0,
+			1975: 162.9,
+			1976: 165.5,
+			1977: 171.2,
+			1978: 181.4,
+			1979: 200.2,
+			1980: 230.2,
+			1981: 257.5
+		}
+	},
+	{
+		edition: '1987',
+		where: 'table 23, p. 869 (1980 = 100)',
+		values: { 1981: 111.9, 1982: 120.6, 1983: 127.9, 1984: 134.4, 1985: 139.2, 1986: 144.9 }
+	},
+	{
+		edition: '1992',
+		where: 'table 23, p. 948 (1980 = 100)',
+		values: { 1986: 144.9, 1987: 151.2, 1988: 158.9, 1989: 167.5, 1990: 177.5, 1991: 185.3 }
+	},
+	{
+		edition: '1999',
+		where: 'table 7A, p. 1041 (1990 = 100)',
+		values: { 1990: 100.0, 1991: 104.3, 1992: 107.2, 1993: 109.9 }
+	},
+	{
+		edition: '2003',
+		where: 'table 7A, p. 1245 (1990 = 100)',
+		values: {
+			1993: 109.9,
+			1994: 112.4,
+			1995: 115.3,
+			1996: 118.1,
+			1997: 120.6,
+			1998: 123.0,
+			1999: 126.0,
+			2000: 129.4,
+			2001: 133.1,
+			2002: 136.2
+		}
+	},
+	{
+		source: 'un-syb-53',
+		edition: 'the UN Statistical Yearbook, 53rd issue',
+		where: 'table 30 (2000 = 100)',
+		values: { 2002: 105.3, 2003: 108.6, 2004: 112.5, 2005: 116.0, 2006: 119.5 }
+	},
+	{
+		source: 'bm-cpi',
+		edition: 'the department’s own reports',
+		where: 'all items (April 2015 = 100)',
+		values: {
+			2006: 79.6,
+			2007: 82.6,
+			2008: 86.6,
+			2009: 88.1,
+			2010: 90.3,
+			2011: 92.7,
+			2012: 95.0,
+			2013: 96.6,
+			2014: 98.6,
+			2015: 100.0,
+			...BERMUDA_MONTHLY_MEANS
+		}
+	}
+];
+export const BERMUDA_CPI = chain(BERMUDA_RUNS);

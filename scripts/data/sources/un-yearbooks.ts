@@ -12,7 +12,7 @@ import { CITY_CPI } from './city-prices.js';
 import { ROMANIA_1950, romaniaNote } from './state-prices.js';
 import { BULGARIA_1952 } from './second-pass-prices.js';
 import { GIBRALTAR_IRP } from './gibraltar.js';
-import { FALKLANDS_CPI, SAINT_HELENA_CPI } from './ilo-yearbooks.js';
+import { BERMUDA_CPI, FALKLANDS_CPI, SAINT_HELENA_CPI } from './ilo-yearbooks.js';
 import { yearMean } from '../monthly.js';
 import { AUSTRIA_CPI } from './oenb-cpi.js';
 import { GR_YEARS_NOTE, greekYears } from './older-inflations.js';
@@ -70,6 +70,8 @@ export interface YearbookCpi {
 		| 'un-syb-2008'
 		| 'un-syb-2011'
 		| 'sh-inflation'
+		| 'bm-cpi'
+		| 'un-syb-53'
 		| 'imf-cr-96-44'
 		| 'imf-cr-96-104'
 		| 'imf-weo'
@@ -482,6 +484,28 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 		tier: () => 'B',
 		scope: (y) =>
 			`${SAINT_HELENA_CPI.source[y] === 'sh-inflation' ? 'Its retail price index, ' : 'Printed in '}${SAINT_HELENA_CPI.edition[y]}. Prices on Saint Helena itself, not Ascension or Tristan da Cunha.`
+	},
+	// R-174: Bermuda's own index, which no database carries.
+	{
+		area: 'BM',
+		source: 'ilo-ylb',
+		where: 'consumer prices, general indices',
+		values: BERMUDA_CPI.values,
+		seed: true,
+		sourceOf: (y) => BERMUDA_CPI.source[y],
+		tier: () => 'B',
+		scope: (y) =>
+			[
+				BERMUDA_CPI.source[y] === 'bm-cpi'
+					? `Bermuda’s consumer price index, ${BERMUDA_CPI.edition[y]}.`
+					: `Bermuda’s consumer price index, printed in ${BERMUDA_CPI.edition[y]}.`,
+				y < 1973
+					? 'Printed in whole numbers, so a year’s change can be half a point off.'
+					: undefined,
+				y > 2015 ? 'The average of the twelve months (derived).' : undefined
+			]
+				.filter(Boolean)
+				.join(' ')
 	},
 	// R-021: Gibraltar's own index, which no database carries.
 	{
