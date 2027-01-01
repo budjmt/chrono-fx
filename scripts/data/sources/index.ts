@@ -10040,14 +10040,14 @@ export const SOURCES: Record<string, Source> = {
 	'igpi-georgia-1993': {
 		id: 'igpi-georgia-1993',
 		name: 'Institute for Humanitarian and Political Studies (Moscow), political monitoring: Georgia, June 1993',
-		url: 'http://igpi.ru/monitoring/1047645476/jun1993/gruzia.html',
+		url: 'https://web.archive.org/web/20251101085907/http://igpi.ru/monitoring/1047645476/jun1993/gruzia.html',
 		license: '© IGPI; facts cited',
 		ref: {
 			type: 'report',
 			author: 'Институт гуманитарно-политических исследований',
 			date: '1993',
 			title: 'Политический мониторинг: Грузия, июнь 1993',
-			url: 'http://igpi.ru/monitoring/1047645476/jun1993/gruzia.html'
+			url: 'https://web.archive.org/web/20251101085907/http://igpi.ru/monitoring/1047645476/jun1993/gruzia.html'
 		}
 	},
 	'wb-arm-1996': {
