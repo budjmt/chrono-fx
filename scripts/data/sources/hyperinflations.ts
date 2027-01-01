@@ -32,6 +32,7 @@ import {
 } from './older-inflations.js';
 import { AT_1919_RATES, EE_1919_RATES, HU_1919_RATES } from './gap-years-fx.js';
 import {
+	BOLIVIA_PESO,
 	BOLIVIANO_MONTHS,
 	CEDI_1983,
 	COUPON_AUGUST,
@@ -39,7 +40,8 @@ import {
 	COUPON_OFFICIAL_MONTHS,
 	COUPON_OFFICIAL_NOTE,
 	COUPON_STREET_MONTHS,
-	COUPON_STREET_NOTE
+	COUPON_STREET_NOTE,
+	SURINAME_MONTHS
 } from './gap-years-r174.js';
 import { RU_MONTHLY_PRICES, RU_MONTHLY_RATES } from './soviet.js';
 import { PRIMORYE_MONTHLY } from './civil-war-roubles.js';
@@ -433,6 +435,66 @@ export const HYPERINFLATIONS: Hyperinflation[] = [
 				tier: 'C',
 				market: true,
 				note: 'The legal free market’s rate. The official one was 60, then 190 from 14 May 1953 until December 1956.'
+			}
+		]
+	},
+	{
+		// The peso's free and black market; the yearly rates average these months (R-174).
+		economy: 'BO',
+		years: [1982, 1985],
+		rates: [
+			{
+				currency: 'BOP',
+				source: 'reinhart-parallel',
+				values: run(1982, 1, BOLIVIA_PESO.official1982),
+				tier: 'C',
+				note: 'The official rate. Dealing outside it was forbidden from 5 February to 22 March.'
+			},
+			{
+				currency: 'BOP',
+				source: 'reinhart-parallel',
+				values: run(1982, 4, BOLIVIA_PESO.market),
+				tier: 'D',
+				market: true,
+				note: 'The market’s rate, legal until 7 November 1982 and a black market after that. Few could buy dollars at the official one, 44 in April 1982 and about 75,000 in July 1985.'
+			},
+			{
+				currency: 'BOP',
+				source: 'reinhart-parallel',
+				values: run(1985, 9, BOLIVIA_PESO.official1985),
+				tier: 'C',
+				market: true,
+				note: 'The official rate, which followed the market after the reform of 29 August 1985.'
+			}
+		]
+	},
+	{
+		// Suriname's free market, between the old official rate and the single one (R-174).
+		economy: 'SR',
+		years: [1993, 1994],
+		rates: [
+			{
+				currency: 'SRG',
+				source: 'reinhart-parallel',
+				values: run(1993, 1, SURINAME_MONTHS.official1993),
+				tier: 'C',
+				note: 'The official rate. On the black market a dollar cost about 16.'
+			},
+			{
+				currency: 'SRG',
+				source: 'reinhart-parallel',
+				values: run(1993, 6, SURINAME_MONTHS.free),
+				tier: 'D',
+				market: true,
+				note: 'The free market’s rate, legal from 1 June 1993. The official one stayed at 1.785 for the state’s debts.'
+			},
+			{
+				currency: 'SRG',
+				source: 'reinhart-parallel',
+				values: run(1994, 7, SURINAME_MONTHS.unified1994),
+				tier: 'C',
+				market: true,
+				note: 'The single rate that replaced all others on 11 July 1994.'
 			}
 		]
 	},

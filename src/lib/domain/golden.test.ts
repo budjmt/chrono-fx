@@ -2162,7 +2162,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-LTS', 1928, 10],
 			['X-YUA', 1928, 56.8],
 			['X-NIR', 1965, 7.05],
-			['X-CLS', 1950, 31],
+			['X-CLS', 1950, 55.4], // what importers paid on average; the official rate was 31 (R-174)
 			// Paper pesos at the height of the crisis: 287% more than gold ones.
 			['ARM', 1891, 4.01]
 		] as const)
@@ -10737,6 +10737,27 @@ describe('golden: currencies named in other currencies’ articles (2026-12-21)'
 		near(rate('DJF', 'X-FRR', 1947), 1 / 1.7, 1e-3);
 		near(rate('DJF', 'USD', 1948), 126, 1e-3);
 		near(rate('DJF', 'USD', 1949), 214.392, 1e-3);
+	});
+
+	it('uses what people paid for dollars in Chile, Bolivia and Suriname (R-174)', () => {
+		near(rate('X-CLS', 'USD', 1945), 37.18, 1e-4);
+		near(rate('X-CLS', 'USD', 1952), 71, 1e-4); // was the official 31
+		near(rate('X-CLS', 'USD', 1959), 1056, 1e-4);
+		expect(run(1, 'USD', 1952, 'X-CLS', 1952, 'cti')).toMatchObject({ tier: 'C' });
+		near(rate('BOP', 'USD', 1982), 164.76, 1e-3);
+		near(rate('BOP', 'USD', 1983), 802.5, 1e-4); // was the official 231.6
+		near(rate('BOP', 'USD', 1984), 9898.1, 1e-4);
+		near(rate('BOP', 'USD', 1985), 727_967, 1e-4);
+		near(rate('SRG', 'USD', 1993), 42.16, 1e-3); // was the official 1.785
+		near(rate('SRG', 'USD', 1994), 197.1, 1e-3); // the World Bank's 222 has a hundredfold slip
+		for (const [id, year] of [
+			['BOP', 1983],
+			['SRG', 1993]
+		] as const)
+			expect(run(1, 'USD', year, id, year, 'cti')).toMatchObject({ tier: 'D' });
+		// Libya's "parallel" months of 1955 are a straight line between two points.
+		const libya = history.fx['X-LYP']!.segments.find((s) => s[0] <= 1955 && s[1] >= 1955)!;
+		expect(history.notes[libya[4] as number] ?? '').not.toMatch(/parallel market/);
 	});
 
 	it('adds the Java rupee and the Genevan franc by their silver (2026-12-25)', () => {

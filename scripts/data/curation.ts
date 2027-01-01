@@ -10150,15 +10150,6 @@ export const FX_PEGS: Peg[] = [
 		cite: book('lon-yearbook-1942-44', 201, '176.6')
 	},
 	{
-		id: 'X-CLS',
-		to: 'USD',
-		ratio: 100 / 3.215,
-		years: [1945, 1945],
-		tier: 'C',
-		note: 'The cheaper of the two official rates the UN prints, 3.215 US cents a peso, the same from 1943 to 1947; the other was 5.163 cents. The figures to 1944, from the League of Nations, follow another official rate, 25 to the dollar.',
-		cite: book('un-syb-1948', 373, '3.215')
-	},
-	{
 		id: 'XAF',
 		to: 'USD',
 		ratio: 119.107 / 1.7,

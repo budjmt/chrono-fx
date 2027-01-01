@@ -1583,11 +1583,155 @@ const BOLIVIA_KOREA: CrossRate[] = (
 	note
 }));
 
-/** The won of 1946–49 has no database rate to replace. */
+// ── Chile, Bolivia and Suriname: rates people paid, in place of an official one few could use ──
+const CHILE_METHOD = book(
+	'wagner-diaz-2008',
+	38,
+	'Se busca identificar lo que efectivamente pagaron los importadores'
+);
+const CHILE_TABLE = book('wagner-diaz-2008', 89, 'TIPO DE CAMBIO DE ESTE INFORME');
+const BOLIVIA_DUAL = book(
+	'imf-areaer-1983',
+	108,
+	'the commercial banks and exchange houses were authorized to operate in the free market'
+);
+const BOLIVIA_BLACK = book(
+	'morales-sachs-1990',
+	231,
+	'who progressively turned to the black market in order to pay for their imports'
+);
+const SURINAME_FREE = book(
+	'imf-areaer-1994',
+	478,
+	'a free market rate is determined in the official free market in which six commercial banks and five nonbank cambios participate (this rate is applied to all other transactions)'
+);
+const SURINAME_UNIFIED = book(
+	'imf-areaer-1995',
+	469,
+	'July 11. The multiple exchange rate system was unified'
+);
+/** Reinhart and Rogoff’s months, pesos bolivianos to the dollar: the free or black market’s, and the official ones around them. */
+export const BOLIVIA_PESO = {
+	official1982: [24.52, 38.49, 43.15],
+	market: [
+		...[81, 99, 103, 165, 265, 273, 235, 300, 350],
+		...[430, 560, 525, 600, 500, 525, 650, 800, 900, 990, 1150, 2000],
+		...[2150, 2200, 3125, 4000, 4000, 4100, 9000, 11100, 16950, 17000, 21052, 24100],
+		...[120e3, 150e3, 155e3, 250e3, 300e3, 540e3, 850e3, 1.5e6]
+	],
+	official1985: [1_044_700, 1_101_900, 1_197_400, 1_526_600]
+};
+const BOLIVIA_ALL = [
+	...BOLIVIA_PESO.official1982,
+	...BOLIVIA_PESO.market,
+	...BOLIVIA_PESO.official1985
+];
+/** The same for Suriname, June 1993 to June 1994 on the legal free market. */
+export const SURINAME_MONTHS = {
+	official1993: [1.785, 1.785, 1.785, 1.785, 1.785],
+	free: [50, 58, 64, 78, 80, 82, 85, 90, 92, 135, 155, 150, 145],
+	unified1994: [185.6, 188.328, 189.66, 235.63, 369.476, 430]
+};
+const SURINAME_ALL = [
+	...SURINAME_MONTHS.official1993,
+	...SURINAME_MONTHS.free,
+	...SURINAME_MONTHS.unified1994
+];
+const CHILE_BOLIVIA_SURINAME: CrossRate[] = (
+	[
+		...(
+			[
+				[1945, 37.18, '31'],
+				[1946, 38.27, '31'],
+				[1947, 36.55, '31'],
+				[1948, 39.52, '31'],
+				[1949, 40.72, '31'],
+				[1950, 55.4, '31'],
+				[1951, 63.11, '31'],
+				[1952, 71, '31'],
+				[1953, 94, '31, then 110'],
+				[1954, 137, '110, then 200'],
+				[1955, 246, '200, then 300'],
+				[1956, 463, undefined],
+				[1957, 653, undefined],
+				[1958, 808, undefined],
+				[1959, 1056, undefined]
+			] as const
+		).map(([year, rate, official]) => [
+			'X-CLS',
+			year,
+			rate,
+			'C',
+			'wagner-diaz-2008',
+			`What importers paid on average, each of the rates in force weighted by the imports it paid for${year >= 1952 ? ', with the taxes on buying dollars' : ''}.${official ? ` The official rate was ${official}.` : ''} ${cited(CHILE_METHOD, CHILE_TABLE)}`
+		]),
+		[
+			'BOP',
+			1982,
+			mean(BOLIVIA_ALL.slice(0, 12)),
+			'D',
+			'reinhart-parallel',
+			`The average of the months (derived): the official rate to March, then the market’s, which was legal from 22 March to 7 November. From 22 March the official rate, 44, was only for the state’s own payments. Bolivia’s planning ministry put the gap between the two far lower that year. ${cited(BOLIVIA_DUAL)}`
+		],
+		...(
+			[
+				[1983, '200, then 500 from 21 November'],
+				[1984, '500 at first and about 8,800 in December']
+			] as const
+		).map(([year, official]) => [
+			'BOP',
+			year,
+			mean(BOLIVIA_ALL.slice((year - 1982) * 12, (year - 1981) * 12)),
+			'D',
+			'reinhart-parallel',
+			`The black market’s rate, the average of monthly figures. The official one was ${official}, and the central bank had few dollars to sell at it. ${cited(BOLIVIA_BLACK)}`
+		]),
+		[
+			'BOP',
+			1985,
+			mean(BOLIVIA_ALL.slice(36)),
+			'D',
+			'reinhart-parallel',
+			`The average of the months (derived): the black market’s rate to August, then the official one, which from that month’s reform followed the market. Until then the official rate was at most about 75,000. ${cited(BOLIVIA_BLACK)}`
+		],
+		[
+			'SRG',
+			1993,
+			mean(SURINAME_ALL.slice(0, 12)),
+			'D',
+			'reinhart-parallel',
+			`The average of the months (derived): the official 1.785 to May, then the legal free market’s rate, 50 in June and 85 in December. The official rate was left for the state’s debts. ${cited(SURINAME_FREE)}`
+		],
+		[
+			'SRG',
+			1994,
+			mean(SURINAME_ALL.slice(12)),
+			'D',
+			'reinhart-parallel',
+			`The average of the months (derived): the legal free market’s rate to June, then the single rate that replaced all others in July. The World Bank’s average, 222, takes the old official rate as 178.5, a hundred times too high. ${cited(SURINAME_UNIFIED)}`
+		]
+	] as [CurrencyId, number, number, Tier, string, string][]
+).map(([id, year, ratio, tier, source, note]) => ({
+	id,
+	to: 'USD',
+	year,
+	ratio,
+	source,
+	tier,
+	note
+}));
+
+/** The won of 1946–49 and Chile's peso of 1945 have no database rate to replace. */
 const isEarlyWon = (p: CrossRate) => p.id === 'KRO' && p.year < 1950;
 const BOLIVIA_KOREA_KNOWN = BOLIVIA_KOREA.filter((p) => !isEarlyWon(p));
 
-export const R174_REPLACE: CrossRate[] = [...REPLACED, ...AFRICA, ...LEGAL, ...BOLIVIA_KOREA_KNOWN];
+export const R174_REPLACE: CrossRate[] = [
+	...REPLACED,
+	...AFRICA,
+	...LEGAL,
+	...BOLIVIA_KOREA_KNOWN,
+	...CHILE_BOLIVIA_SURINAME.filter((p) => p.year > 1945)
+];
 
 const DINAR: CrossRate[] = (
 	[
@@ -2417,6 +2561,7 @@ const COUPON: CrossRate[] = [
 ];
 
 export const R174_CROSS: CrossRate[] = [
+	...CHILE_BOLIVIA_SURINAME.filter((p) => p.year === 1945),
 	...COUPON,
 	...BOLIVIA_KOREA.filter(isEarlyWon),
 	...SIAM,
@@ -2605,6 +2750,9 @@ export const R174_LINKS: Record<CurrencyId, CurrencyId> = {
 };
 
 export const R174_CITES: { label: string; cite: Citation }[] = [
+	...[CHILE_METHOD, CHILE_TABLE].map((cite) => ({ label: 'X-CLS 1945–59', cite })),
+	...[BOLIVIA_DUAL, BOLIVIA_BLACK].map((cite) => ({ label: 'BOP 1982–85', cite })),
+	...[SURINAME_FREE, SURINAME_UNIFIED].map((cite) => ({ label: 'SRG 1993–94', cite })),
 	{ label: 'BOL 1950–52', cite: BOLIVIA_IMPORTS },
 	{ label: 'BOL 1953–56', cite: BOLIVIA_FREE },
 	...[KOREA_OFFICIAL, KOREA_WAR].map((cite) => ({ label: 'KRO 1946–52 and KRH 1953–55', cite })),

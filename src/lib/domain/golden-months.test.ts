@@ -647,3 +647,20 @@ describe('Bolivia’s free market by the month (R-174)', () => {
 		expect(month(1956, 12)).toMatchObject({ value: 7760, tier: 'C' });
 	});
 });
+
+describe('Bolivia’s and Suriname’s free and black markets by the month (R-174)', () => {
+	const month = (id: string, y: number, m: number) =>
+		monthPointAt(monthly.fx[id], monthAt(monthNumber(y, m)))!;
+	it('follows the market while the official rate was closed to most', () => {
+		expect(month('BOP', 1982, 3)).toMatchObject({ value: 43.15, tier: 'C' });
+		expect(month('BOP', 1982, 4)).toMatchObject({ value: 81, tier: 'D' });
+		expect(month('BOP', 1985, 8)).toMatchObject({ value: 1_500_000, tier: 'D' });
+		near(month('BOP', 1985, 9).value, 1_044_700, 1e-4);
+	});
+	it('has no hundredfold official rate in Suriname in early 1994', () => {
+		expect(month('SRG', 1993, 5).value).toBeCloseTo(1.785, 4);
+		expect(month('SRG', 1993, 6)).toMatchObject({ value: 50, tier: 'D' });
+		expect(month('SRG', 1994, 1).value).toBeCloseTo(90, 4); // was 178.5
+		expect(month('SRG', 1994, 7).value).toBeCloseTo(185.6, 3);
+	});
+});

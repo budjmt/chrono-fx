@@ -2996,6 +2996,12 @@ export const CONTEXT: Record<
 		context:
 			'Norway’s krone to the dollar in 1914 and 1945, the central bank’s averages for years the other sources leave out. Oslo quoted the dollar from September 1914.'
 	},
+	'wagner-diaz-2008': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Chile’s peso to the dollar, 1945–59, when several rates were in force at once: what importers paid on average, each rate weighted by the imports it paid for.'
+	},
 	'bcb-historia-monetaria': {
 		group: 'fx',
 		tier: 'C',
@@ -3539,7 +3545,7 @@ export const CONTEXT: Record<
 		tierNote:
 			'D where a dollar cost five times the official rate or more on the parallel market; B where the parallel market asked no more, or there wasn’t one.',
 		context:
-			'Rates the reliability of official exchange rates for 1946–1998: where a dollar cost over 10% more on the parallel (black) market than the official rate shown, or one of several, it is rated C (Uncertain). Also gives the rate itself for about 200 years between 1942 and 1987 that no other source has or has right, or when few people could buy at the official one (China, Indonesia, Japan, Chile, Turkey, Bolivia, Ghana, Guinea, Uganda and others).'
+			'Rates the reliability of official exchange rates for 1946–1998: where a dollar cost over 10% more on the parallel (black) market than the official rate shown, or one of several, it is rated C (Uncertain). Also gives the rate itself for about 200 years between 1942 and 1987 that no other source has or has right, or when few people could buy at the official one (China, Indonesia, Japan, Turkey, Bolivia, Ghana, Guinea, Suriname, Uganda and others).'
 	},
 	'irr-unified': {
 		group: 'fx',

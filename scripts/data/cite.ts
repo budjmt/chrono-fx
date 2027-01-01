@@ -7030,6 +7030,20 @@ export const BOOKS = {
 		file: '.cache/books/prinsep-1834.pdf',
 		offset: 11
 	},
+	'morales-sachs-1990': {
+		citation:
+			'Morales, J. A. and Sachs, J. D. (1990). The Emergence of Hyperinflation, 1982–85. In Sachs, J. D. (ed.), Developing Country Debt and Economic Performance, vol. 2. University of Chicago Press',
+		url: 'https://www.nber.org/system/files/chapters/c8938/c8938.pdf',
+		file: '.cache/research/R-174/oth/c8938.pdf',
+		offset: -223
+	},
+	'wagner-diaz-2008': {
+		citation:
+			'Wagner, G. and Díaz, J. (2008). Inflación y tipo de cambio: Chile 1810–2005. Pontificia Universidad Católica de Chile, Documento de Trabajo 328',
+		url: 'https://economia.uc.cl/wp-content/uploads/2022/10/dt_328.pdf',
+		file: '.cache/research/R-174/oth/uc328.pdf',
+		offset: 3
+	},
 	'michaely-1971': {
 		citation:
 			'Michaely, M. (1971). Israel’s Foreign Exchange Rate System. Maurice Falk Institute for Economic Research in Israel',

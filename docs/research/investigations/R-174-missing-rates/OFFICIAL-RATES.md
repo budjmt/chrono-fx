@@ -87,20 +87,9 @@ RR is the month's figure. Differences are derived: RR ÷ other − 1.
 | Zambia, 1988–90              | Dollars were allocated at it. In 1990 a second legal rate, 40.0–47.4, was close to the app's 30.3 (1991, p. 568 on)              | "No-funds-involved" licences ran beside it. Exporters sold their dollars at about 80 at the end of 1990 (RR: 133, 66% higher)                                                      |
 | Guyana, 1985–88; Nigeria, 1984–85; Mauritania, 1992 | A single rate for licensed dealings                                                                        | Arrears (Guyana, Nigeria); shares unknown                                                       |
 
-## 4. Not enough evidence yet: leave as they are
+## 4. The cases first left open
 
-The IMF's reports read here start in 1981, so the earlier cases need other sources.
-
-| Currency, years                                   | What is known                                                                                                                    | What would settle it                                                    |
-| ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| Bolivia, 1951–56 | **Settled 2026-12-31:** import rates for 1950–52 and the legal free market for 1953–56; see the last section | — |
-| Austria, 1946–48 | **Kept at 10**; see the last section | — |
-| Korea, 1946–54 | **Settled 2026-12-31:** the black market for 1946–55; see the last section | — |
-| Turkey, 1955–58                                   | Several rates; premium in three digits (Reinhart 2002)                                                                          | Krueger (1974), ch. IV and VIII                                         |
-| Chile, 1952–53 and 1971–73                        | Six rates by 1973, the highest 52 times the lowest (Universidad Católica, doc. 160, p. 4 of the PDF)                              | Imports by rate; perhaps a weighted average, not the black market       |
-| Indonesia, 1947–48, 1955 and 1959–61              | Several rates; the user kept the guilder's                                                                                       | Effective import rates, 1955 and 1959–61                                |
-| Finland, 1947–48; Israel, 1951; China, 1957–62 and 1989; Paraguay, 1951; Peru, 1988; Bolivia, 1983–84 | RR alone, or not yet looked into                                              | A source on who used each rate                                          |
-| Libya, 1955; Brazil, 1956; Argentina, 1974; Rhodesia, 1977; Suriname, 1993 | Single years: a switch would add two jumps                                                                | The same                                                                |
+Bolivia 1951–56, Austria and Korea were settled on 2026-12-31, and the rest on 2027-01-01. See the sections on each below.
 
 ## Pros and cons of switching, in general
 
@@ -163,6 +152,37 @@ The user asked for it to be looked into. **41.83, D, in place of 8.83.**
 
 **Later the same day:** checked against the World Currency Yearbook's averages in Pinto (1985); 1983 stands, and 1980 is corrected to 16.70. See "Bermuda's first index, Monaco from 1960 and Ghana's 1980" in [m0-data-sources.md](../../m0-data-sources.md).
 
+## The rest of the open cases (2027-01-01)
+
+**Changed**
+
+| Currency, years | Now | Evidence |
+| --- | --- | --- |
+| Chile (`X-CLS`), 1945–59 | What importers paid on average, C: 71 pesos in 1952 where the official rate was 31 | Wagner and Díaz (2008), table 5.2.2, p. 89. To 1951 they divide imports in pesos by imports in dollars; from 1952 they take Ffrench-Davis's weighted rate, with the taxes on buying dollars (pp. 38–39, 42) |
+| Bolivia (`BOP`), 1982–85 | The market's rate, D, from April 1982 to August 1985, with months | The dual system of 22 March 1982 left the official rate to the state; it ended on 8 November (AREAER 1983, p. 108). After that, importers "progressively turned to the black market in order to pay for their imports" (Morales and Sachs 1990, p. 231). Sachs's working paper 2073 says that the black-market rate "best reflects the marginal cost of foreign exchange for most imports during the period" |
+| Suriname (`SRG`), June 1993 – June 1994 | The legal free market's rate, D, with months | Six banks and five exchange houses set it, for "all other transactions"; most exporters no longer had to surrender their dollars (AREAER 1994, pp. 478 and 481). All rates were unified on 11 July 1994 (AREAER 1995, p. 469) |
+
+- **Chile, a check:** Behrman's table A.7 (1976, pp. 334–337) has lower averages, which weight every legal rate and not only imports: 66 in 1952, 104 in 1954 and 715 in 1958. Brokers charged 124, 290 and 1,000, and the black market 122, 335 and 1,100.
+- **Bolivia, a check:** RR's gap over the official rate against the planning ministry's (Morales and Sachs, table 6.3), by quarter: 1983, 155, 174, 296 and 315% against 116, 105, 242 and 225%; 1984, 394, 123, 247 and 211% against 327, 70, 310 and 303%. They agree in size. For 1982 they don't: 119 and 443% in the middle quarters against 4 and 5%. RR's market rate fits the new official rate of 200 set that November; the ministry's figure would put the market near 45.
+- **Suriname, an error in the databases:** the World Bank and the BIS give 178.5 guilders for January to June 1994. The official rate was still 1.785 (AREAER 1994, p. 478; RR), so this is a hundredfold slip. It made the year's average 222.
+
+**Kept, C or D, with the market's rate in the note**
+
+| Currency, years | Why |
+| --- | --- |
+| Chile, 1971–73 | The average of all legal rates was 13.47 escudos in 1971 and 21.87 in 1972 (Behrman, table A.7), near the app's 12.2 and 20.8. The black market asked ten times as much in 1972, but that figure is "from verbal reports" (p. 338). Nothing was found on 1973 |
+| Turkey, 1955–58 | Most exports "received virtually the official exchange rate until 1956", and "virtually all invisible and capital account transactions" did until October of that year (Krueger 1974, ch. II). With surcharges and duties, importers of machinery paid 4.02 lira in 1955 and 5.97 in 1957 (table II-3) |
+| Indonesia, 1955 and 1959–61 | Exporters of rubber, more than half of non-mineral exports, got 11.07, 32.21, 37.52 and 40.50 with all premiums (Pitt 1981, table 5.10), near the app's 11.4, 40.8, 45 and 45. Smuggling was large: the market asked 285 in 1960 |
+| Israel, 1951 | Importers paid 0.395 with every charge, against the app's 0.360 (Michaely 1971, table 4-3). The black market asked 1.54 |
+| Peru, 1988 | The parallel market's average was 314.82 intis by [the statistics office](http://proyectos.inei.gob.pe/web/biblioineipub/bancopub/Est/LIB0170/N148/iecvv054.htm), not RR's 428: 2.4 times the app's 128.8. In 1989 72% of imports were at the official rate (AREAER 1990) |
+| Argentina, 1974 | Trade went at 5 pesos and other dealings at about 10. Only news articles were found |
+| Paraguay, 1951 | The app's 5.5 is an average of official rates. No source was found on who used which |
+| Finland, 1947–48; Rhodesia, 1977; China, 1957–62 and 1989 | No source was found on who got which rate. RR's "official" column for China equals its market one in 1989, so it can't be used there |
+| Brazil, 1956 | Nothing to settle: the app already has a market rate, 69.3 |
+| Libya, 1955 | **Not a market rate.** RR's months fall in a straight line from 3.69 to 0.37, so they were filled in between two figures. The app no longer repeats them |
+
+**What would reopen these:** the IMF's first reports on exchange restrictions (1950–60), which would cover Finland, Paraguay and Turkey; its study of Indonesia's effective rates ([Staff Papers, 1966](https://www.elibrary.imf.org/view/journals/024/1966/002/article-A006-en.xml)), whose site refused automated reading.
+
 ## Limits
 
 - Read on the page images: the first table's figures, and the quotations for Guinea and from the World Bank on Uganda, with Tanzania's shares and Laos's rates. The rest are from the text layer, including Ghana's licences and cocoa.
@@ -170,6 +190,12 @@ The user asked for it to be looked into. **41.83, D, in place of 8.83.**
 
 ## Sources
 
+- Wagner, G. and Díaz, J. (2008). [_Inflación y tipo de cambio: Chile 1810–2005_](https://economia.uc.cl/wp-content/uploads/2022/10/dt_328.pdf). Universidad Católica, Documento de Trabajo 328.
+- Behrman, J. R. (1976). _Foreign Trade Regimes and Economic Development: Chile_, [ch. 3](https://www.nber.org/system/files/chapters/c4026/c4026.pdf) and [appendices](https://www.nber.org/system/files/chapters/c4037/c4037.pdf).
+- Morales, J. A. and Sachs, J. D. (1990). [The Emergence of Hyperinflation, 1982–85](https://www.nber.org/system/files/chapters/c8938/c8938.pdf); Sachs, J. D. (1986). [NBER Working Paper 2073](https://www.nber.org/system/files/working_papers/w2073/w2073.pdf), read by OCR.
+- Krueger, A. O. (1974). _Foreign Trade Regimes and Economic Development: Turkey_, [ch. II](https://www.nber.org/system/files/chapters/c4107/c4107.pdf).
+- Pitt, M. M. (1981). [Alternative Trade Strategies and Employment in Indonesia](https://www.nber.org/system/files/chapters/c8734/c8734.pdf).
+- Michaely, M. (1971). [_Israel's Foreign Exchange Rate System_](https://en.falk.huji.ac.il/sites/default/files/falk/files/foratesystem.pdf).
 - IMF, _Annual Report on Exchange Arrangements and Exchange Restrictions_, 1981–99, read from copies in the user's cache.
 - Reinhart and Rogoff, [official and parallel exchange rates](https://carmenreinhart.com/exchange-rates-official-and-parallel/); Reinhart (2002), [_The Country Histories, 1946–2001_](https://mpra.ub.uni-muenchen.de/13191/1/MPRA_paper_13191.pdf).
 - World Bank (1979), [_The Rehabilitation of Uganda_](https://documents1.worldbank.org/curated/en/783441468350200813/pdf/multi0page.pdf), report 2744-UG.

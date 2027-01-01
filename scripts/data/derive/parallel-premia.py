@@ -18,6 +18,8 @@ out={}
 for a in sorted(prem):
   rows={}
   for y,p in sorted(prem[a].items()):
+    # Libya, 1955: the workbook's months fall in a straight line from 3.69 to 0.37, so they are no market's (R-174).
+    if (a,y)==('LY',1955): continue
     o=off.get(a,{}).get(y)
     if o: rows[str(y)]=[round(p,1), float(f'{o:.6g}')]
   out[a]=rows

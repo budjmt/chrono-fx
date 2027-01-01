@@ -10454,6 +10454,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.norges-bank.no/globalassets/upload/hms/data/fx.xlsx'
 		}
 	},
+	'wagner-diaz-2008': {
+		id: 'wagner-diaz-2008',
+		name: 'Wagner and Díaz (2008), Inflación y tipo de cambio, table 5.2.2: Chilean pesos per dollar, 1945–1959',
+		url: 'https://economia.uc.cl/wp-content/uploads/2022/10/dt_328.pdf',
+		license: 'Working paper; figures cited with attribution',
+		ref: {
+			type: 'book',
+			author: 'Wagner, G., & Díaz, J.',
+			date: '2008',
+			title: 'Inflación y tipo de cambio: Chile 1810–2005',
+			detail: 'Documento de Trabajo 328, table 5.2.2, p. 89',
+			publisher: 'Pontificia Universidad Católica de Chile',
+			url: 'https://economia.uc.cl/wp-content/uploads/2022/10/dt_328.pdf'
+		}
+	},
 	'bcb-historia-monetaria': {
 		id: 'bcb-historia-monetaria',
 		name: 'Banco Central de Bolivia, Historia monetaria de Bolivia, vol. 2: bolivianos to the pound, 1911–1929, and import rates, 1950–1952',

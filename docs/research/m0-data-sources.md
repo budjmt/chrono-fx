@@ -6816,3 +6816,13 @@ coin is probably the double budju (an inference). The sentence is left out of th
 
 Not found: a passage on Dominica's own money in Atwood (1791), or on Armenia's own notes in Elliott (1924) and Buxton.
 Temple (1830) on the Potosí mint says little of Bolivia's own coin.
+### Chile, Bolivia and Suriname at the rates people paid (2027-01-01, R-174)
+
+The last of the official rates that were far too strong. The evidence for each, and for those kept, is in
+[OFFICIAL-RATES.md](investigations/R-174-missing-rates/OFFICIAL-RATES.md).
+
+- **`X-CLS` 1945–59 (C):** pesos per dollar from [Wagner and Díaz (2008)](https://economia.uc.cl/wp-content/uploads/2022/10/dt_328.pdf), table 5.2.2, p. 89, read on the page image: 37.18, 38.27, 36.55, 39.52, 40.72, 55.40, 63.11, 71, 94, 137, 246, 463, 653, 808 and 1,056. They replace an official rate of 31 to September 1953, and the databases' averages after it. 1938–44 keep the League of Nations' export rate.
+- **`BOP` 1982–85 (D):** Reinhart and Rogoff's monthly market rate from April 1982 to August 1985, with their official rate before and after. The years are the averages of the months (derived): 164.8, 802.5, 9,898 and 727,967. The official averages were 64, 232, 3,136 and 440,029.
+- **`SRG` 1993–94 (D):** the same workbook's market rate from June 1993, when it became legal, to June 1994, and the official one on either side. The years are 42.2 and 197.1 (derived).
+- **An error found:** the World Bank and the BIS have 178.5 guilders to the dollar for January to June 1994. It was 1.785 by the IMF's report and by Reinhart and Rogoff's official column.
+- **Another:** in Reinhart and Rogoff's workbook, Libya's "parallel" months of 1955 fall in a straight line from 3.69 to 0.37. The app's note of a parallel market that year was taken from them and is gone. Kenya 1967–69 and Libya 1956–69 are filled in the same way, between figures a year apart, and were left: their premiums are small.
