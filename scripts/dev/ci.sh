@@ -77,9 +77,11 @@ window)
 	ls "$ci/queue"
 	;;
 run)
+	# A linked node_modules has the type settings of the checkout it belongs to: errors that aren't there.
+	[ ! -L node_modules ] || { echo 'node_modules is a link: run pnpm install here first' >&2; exit 2; }
 	out=$(realpath -m "${2:?a folder for the logs}")
 	shift 2
-	[ $# -gt 0 ] || set -- data+lint check+test e2e budget
+	[ $# -gt 0 ] || set -- data+lint+check+test e2e budget
 	mkdir -p "$out"
 	say waiting 0 'for the lock' $$
 	exec 9>"$lock"
@@ -114,7 +116,7 @@ run)
 		say testing 0 "$group" $$
 		stages=(${group//+/ })
 		# Side by side only with memory for it: a machine that swaps is slower than one that waits.
-		if [ ${#stages[@]} -gt 1 ] && [ "$(awk '/MemAvailable/ { print int($2 / 1e6) }' /proc/meminfo)" -ge 4 ]; then
+		if [ ${#stages[@]} -gt 1 ] && [ "$(awk '/MemAvailable/ { print int($2 / 1e6) }' /proc/meminfo)" -ge $((2 + ${#stages[@]})) ]; then
 			pids=()
 			for stage in "${stages[@]}"; do one "$stage" 9>&- & pids+=($!); done
 			for p in "${pids[@]}"; do wait "$p" || failed=1; done
