@@ -3359,7 +3359,7 @@ Wheat's other stand-ins are kept knowingly (R-090). What was searched:
   The UN marks a year where two indices were linked with a dash on each side; such years are joined, not broken. The 14th yearbook's 35 for Saigon in 1949 is 1948's figure.
 - **Czechoslovak prices (2026-12-24, R-154):** `sources/czech-prices.ts`, C. The UN yearbooks' index of state prices, 1953–89, joined at 1990 by the 38th issue
   (113 and 124, 1980 = 100), and Prague's cost of living, 1929–48, apart from it.
-- **Nine more currencies, and two carried further back (2026-12-24, R-140):** by silver, the Moroccan mithqal (`X-MAM`), the Zurich gulden (`X-CHZ`),
+- **Eight more currencies, and two carried further back (2026-12-24, R-140):** by silver, the Moroccan mithqal (`X-MAM`), the Zurich gulden (`X-CHZ`),
   the Golden Horde's dang (`X-XGH`), the Ilkhanid dinar (`X-XIK`) and the medieval Serbian dinar (`X-RSM`); by a rate, Liberia's first dollar
   (`X-LRL`), the Transvaal's paper pound (`X-ZAT`), the Kongo's nzimbu (`X-AOZ`) and Sichuan's paper money (`X-CNQ`). The Danish mark now
   starts in 1231 and the Afghan rupee in 1747. Tiers, gaps and what was left out:
@@ -6523,3 +6523,10 @@ argument, not a record. Steinsaltz's commentary glosses the _griva_ as a _se'ah_
 
 No rate of interest is given. At the 9 and 12% a year of Nasik's weavers' guilds in the 2nd century (an inscription known here from secondary sources only), with a kilogram of wheat a day and all the money spent on it, the gifts allow 1.6 to 2.2 g of gold a hectolitre in 450 and 0.3 to 0.5 g in 412 (**derived**). Egypt's 1.05 to 1.16 g lies between them.
 So Egypt's wheat is of the right order for India, and nothing closer can be said.
+
+- **Eight more pages with period voices:** the solidus (Cosmas on the two coins shown to the king of Ceylon), the US
+  dollar (Jefferson in 1784, in Watson 1899), the Neapolitan ducat (Swinburne 1783, page images), the medieval
+  pfennig (Luschin 1904: 16 old pennies for 12 new), the Korean won (McKenzie 1908, Hulbert 1906), the Burmese kyat
+  (more of Yule), and the huizi and baochao (Xin Qiji and the decree on forgers, in Peng). The OCR's long s is written
+  as s, and "fs" as ß. **Not read:** the Sachsenspiegel's article on recalled pennies (II 26, p. 150 of the 1848
+  edition): its text layer is garbled and the page image answered 502.

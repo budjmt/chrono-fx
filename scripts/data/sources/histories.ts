@@ -4965,6 +4965,17 @@ export const HISTORIES: History[] = [
 		id: 'X-ITN',
 		excerpts: [
 			en(
+				read(
+					'Swinburne, H. (1783). Travels in the Two Sicilies, vol. 1. London: P. Elmsly, pp. 64, 65 and 68 (read on the page images; long s modernised)',
+					'https://archive.org/details/b28770407_0001',
+					[
+						'As the salary of a judge in Naples is only fifty ducats a month (£ 9 : 7 : 6), he cannot afford to be honest or expeditious: but the case is still worse in the provinces, where the judges have but twenty-five ducats, and with that must keep a coach and proper household establishment.',
+						'there are at this day above twelve thousand criminals rotting in the different prisons of the kingdom, whose maintenance costs the state above two hundred thousand ducats a year (thirty-seven thousand five hundred pounds).',
+						'it is a fixed rule, that all ladies whatever, be the circumstance of their husbands affluent or circumscribed, have an hundred ducats a month, and no more, allowed them for pin-money.'
+					]
+				)
+			),
+			en(
 				wiki(
 					'Two Sicilies ducat',
 					'The piastra was the unofficial name of the biggest silver coin, which had a value of 120 grana. When the Italian lira replaced the coinage of the House of Bourbon in 1861, a rate of 1 piastra = 5.1 lire was established.'
@@ -5119,13 +5130,23 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Solidus (coin)',
-					'In the Byzantine Empire, the solidus or nomisma remained a highly pure gold coin until the 11th century, when several Byzantine emperors began to strike the coin with less and less gold. The nomisma was finally abolished by Alexios I Komnenos in 1092, who replaced it with the hyperpyron, which also came to be known as a "bezant". The Byzantine solidus also inspired the zolotnik in the Kievan Rus\' and the originally slightly less pure gold dinar first issued by the Umayyad Caliphate beginning in 697.'
+					"The solidus was initially introduced by Diocletian in small issues and later reintroduced for mass circulation by Constantine the Great in c. AD 312 and was composed of relatively solid gold. Constantine's solidus was struck at a rate of 72 to a Roman pound (of about 326.6 g) of gold; each coin weighed 24 Greco-Roman carats"
+				)
+			),
+			en(
+				read(
+					'Cosmas Indicopleustes, about 550, The Christian Topography, translated by J. W. McCrindle (1897). London: Hakluyt Society, pp. 368–370',
+					'https://archive.org/details/kosmaaigyptioumo00cosmrich',
+					[
+						'So the king asked : Have you, Roman, nothing to say? What have I to say, he rejoined, when he there has said such things ? but if you wish to learn the truth you have the two kings here present. Examine each and you will see which of them is the grander and the more powerful. The king on hearing this was amazed at his words and asked, How say you that I have both the kings here ? You have, replied Sopatrus, the money of both — the nomisma of the one, and the drachma, that is, the miliarision of the other. Examine the image of each, and you will see the truth.',
+						'Now the Roman coin had a right good ring, was of bright metal and finely shaped, for pieces of this kind are picked for export to the island. But the miliarision, to say it in one word, was of silver, and not to be compared with the gold coin.'
+					]
 				)
 			),
 			en(
 				wiki(
 					'Solidus (coin)',
-					"The solidus was initially introduced by Diocletian in small issues and later reintroduced for mass circulation by Constantine the Great in c. AD 312 and was composed of relatively solid gold. Constantine's solidus was struck at a rate of 72 to a Roman pound (of about 326.6 g) of gold; each coin weighed 24 Greco-Roman carats"
+					'In the Byzantine Empire, the solidus or nomisma remained a highly pure gold coin until the 11th century, when several Byzantine emperors began to strike the coin with less and less gold. The nomisma was finally abolished by Alexios I Komnenos in 1092, who replaced it with the hyperpyron, which also came to be known as a "bezant". The Byzantine solidus also inspired the zolotnik in the Kievan Rus\' and the originally slightly less pure gold dinar first issued by the Umayyad Caliphate beginning in 697.'
 				)
 			)
 		]
@@ -6802,6 +6823,24 @@ export const HISTORIES: History[] = [
 		id: 'X-KRW',
 		excerpts: [
 			en(
+				read(
+					'McKenzie, F. A. (1908). The Tragedy of Korea. London: Hodder and Stoughton, pp. 111–112',
+					'https://archive.org/details/tragedyofkorea00mckeuoft',
+					[
+						'The famous gibe of a British Consul in an official report, that the Korean coins might be divided into good, good counterfeits, bad counterfeits, and counterfeits so bad that they can only be passed off in the dark, was by no means an effort of imagination. In the days before the war it was necessary, when one received any sum of money, to employ an expert to count over the coins, and put aside the worst counterfeits.'
+					]
+				)
+			),
+			en(
+				read(
+					'Hulbert, H. B. (1906). The Passing of Korea. London: William Heinemann, p. 217',
+					'https://archive.org/details/passingofkorea00hulbuoft',
+					[
+						'When the day of exchanging came, it was found that the supply of new nickels was entirely inadequate. So the exchange was put off for two months ; then for two months more. Meanwhile the Korean merchants were going to the wall because they could not meet their notes, owing to the tightness of the money market.'
+					]
+				)
+			),
+			en(
 				daiIchi1909(
 					108,
 					'From October 1906, it maintained its legal rate of 200 won per one hundred yen.'
@@ -8172,6 +8211,17 @@ export const HISTORIES: History[] = [
 	{
 		id: 'USD',
 		excerpts: [
+			en(
+				read(
+					'T. Jefferson, Notes on the establishment of a money unit (1784), in Watson, D. K. (1899). History of American Coinage. New York: G. P. Putnam’s Sons, pp. 15–16',
+					'https://archive.org/details/coinagehistory00watsrich',
+					[
+						'The unit, or dollar, is a known coin, and the most familiar of all to the minds of the people. It is already adopted from South to North, has identified our currency, and therefore happily offers itself as a Unit already introduced.',
+						'Or shall we hang the pound sterling as a common badge about all their necks ?',
+						'It is difficult to familiarize a new coin to the people. It is more difficult to familiarize them to a new coin with an old name.'
+					]
+				)
+			),
 			en(
 				doc(
 					'enwiki-united-states-dollar',
@@ -11130,6 +11180,21 @@ export const HISTORIES: History[] = [
 		]
 	},
 	{
+		id: 'X-DEO',
+		excerpts: [
+			de(
+				read(
+					'Luschin von Ebengreuth, A. (1904). Allgemeine Münzkunde und Geldgeschichte des Mittelalters und der neueren Zeit. München: R. Oldenbourg, pp. 173 and 221',
+					'https://archive.org/details/bub_gb_-DWGAAAAMAAJ',
+					[
+						'der oftmalige Wechsel des Münzbildes, der mit der in manchen Münzstätten jährlich oder selbst in kürzeren Zwischenräumen vorgenommenen Münzverrufung zusammenhing und an die Erfindungsgabe der Eisenschneider die Anforderung stellte, für die neue Münze ein von dem früheren augenfällig unterschiedenes Gepräge herzustellen.',
+						'Wurden z. B. wie in der Mark Brandenburg seit dem Anfange des 14. Jahrh. zu Jakobi für 16 alte Pfennige 12 neue ausgegeben, so war deren Wert bis Michaelis, also in einem Vierteljahr, auch um den vierten Teil der Jakobi künftigen Jahrs zu gewärtigenden Einbuße gesunken'
+					]
+				)
+			)
+		]
+	},
+	{
 		id: 'GNS',
 		excerpts: [
 			fr(
@@ -11960,7 +12025,14 @@ export const HISTORIES: History[] = [
 			),
 			en(
 				book('von-glahn-1996', 248, [
-					'The new paper currency (huizi) instituted in 1160 linked the monetary system to silver'
+					'The new paper currency (huizi) instituted in 1160 linked the monetary system to silver, which provided the bulk of the reserve funds backing the huizi notes.',
+					'Paper money became a critical component of state payments, while local tax revenues often were remitted to the central government in the form of silver.'
+				])
+			),
+			en(
+				PENG(438, [
+					'For generations custom has viewed only copper as expensive and mulberry paper as cheap. People did not realize that in not being able to clothe you when cold or feed you when starving, copper and mulberry paper are identical.',
+					'In the past, the people have been obliged to pay their taxes with a greater proportion of ready cash than of Account Notes. And yet when the government offices pay out money, ready cash is smaller in proportion than Account Notes. It is for this reason that among the people a 1 string Account Note exchanged for 610 to 620 cash.'
 				])
 			),
 			en(
@@ -11977,7 +12049,17 @@ export const HISTORIES: History[] = [
 			en(
 				wiki('Great Ming Treasure Note', 'They were first issued in 1375 under the Hongwu Emperor.')
 			),
-			en(book('von-glahn-1996', 71, 'from the first the Ming baochao were nonconvertible.')),
+			en(
+				book('von-glahn-1996', 71, [
+					'whereas the Yuan, at least initially, had backed its paper money with hard currency by making its notes convertible with silver, from the first the Ming baochao were nonconvertible. As a result, large discrepancies emerged between the nominal value of the notes as fixed by the state and the real value they could obtain in the marketplace.'
+				])
+			),
+			en(
+				PENG(573, [
+					'In Liangzhe, Jiangdong and Jiangxi, counterfeiters were terribly numerous among the people.',
+					'the decapitated bodies were laid out all along the way, so extreme were the punishments. His Majesty thought there could not possibly be any further offenses, but in less than a year, the people of this district’s villages were counterfeiting Treasure Certificates.'
+				])
+			),
 			en(
 				book(
 					'von-glahn-1996',
@@ -12036,7 +12118,9 @@ export const HISTORIES: History[] = [
 			en(
 				doc('yule-ava-1858', [
 					'the Burmese have no coinage.',
-					'Silver bullion is, according to a system at once rude and complicated, the medium of their transactions'
+					'Silver bullion is, according to a system at once rude and complicated, the medium of their transactions',
+					'one is always asked to show the money. Thus a new element of bargaining comes into every purchase; the value of the money has to be ascertained, as well as the value of the goods',
+					'all the silver current in the country is believed to go through the melting-pot on the average twice a-year'
 				])
 			),
 			en(
