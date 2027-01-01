@@ -10757,7 +10757,7 @@ describe('golden: currencies named in other currencies’ articles (2026-12-21)'
 			expect(run(1, 'USD', year, id, year, 'cti')).toMatchObject({ tier: 'D' });
 		// Libya's "parallel" months of 1955 are a straight line between two points.
 		const libya = history.fx['X-LYP']!.segments.find((s) => s[0] <= 1955 && s[1] >= 1955)!;
-		expect(history.notes[libya[4] as number] ?? '').not.toMatch(/parallel market/);
+		expect(history.notes![libya[4] as number] ?? '').not.toMatch(/parallel market/);
 	});
 
 	it('adds the Java rupee and the Genevan franc by their silver (2026-12-25)', () => {
