@@ -6457,6 +6457,7 @@ The digital assets' map (spec §4.6) is made by `pnpm data:asset-map` from R-176
   only facts, sentences of ours, the citation and the link. The quotations stay in the research tables, one short one a row.
 - **Tiers** are the tables' own, each with its reason there.
 - **Outlines:** the currency map's (Natural Earth, public domain), drawn flat at 960 × 480 and simplified.
+
 ## Late antique wheat, 300–700 (2027-01-01, R-186)
 
 Wheat for 600–624 rested on one price, 5.8 g of silver a hectolitre, between medians of 16.7 and 12.4 g. Through British prices, 48 Sasanian drachms came to $1,134 in 501 and $4,082 in 600 (2024 dollars).
