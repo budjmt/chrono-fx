@@ -10497,6 +10497,34 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/annualreportonex0000inte'
 		}
 	},
+	'imf-restrictions-1977': {
+		id: 'imf-restrictions-1977',
+		name: 'International Monetary Fund, Annual Report on Exchange Restrictions, 1977 and 1978 editions',
+		url: 'https://archive.org/details/annualreportonex0000inte_s0k2',
+		license: 'In copyright; figures transcribed from borrowed copies, the books not redistributed',
+		ref: {
+			type: 'report',
+			author: 'International Monetary Fund',
+			date: '1977',
+			title: 'Annual Report on Exchange Restrictions',
+			detail: 'Egypt, 1977 pp. 161–165 and 1978 pp. 137–140; Jamaica, 1978 pp. 233–236',
+			url: 'https://archive.org/details/annualreportonex0000inte_s0k2'
+		}
+	},
+	'wb-sri-lanka-certificates': {
+		id: 'wb-sri-lanka-certificates',
+		name: 'World Bank (1978), Sri Lanka: Development issues and prospects: rupees per dollar with exchange certificates, 1969–1977',
+		url: 'https://documents.worldbank.org/curated/en/590361468308384082/pdf/multi0page.pdf',
+		license: 'World Bank report, publicly disclosed; figures cited with attribution',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '1978',
+			title: 'Sri Lanka: Development issues and prospects',
+			detail: 'Report 1937-CE, currency equivalents',
+			url: 'https://documents.worldbank.org/curated/en/590361468308384082/pdf/multi0page.pdf'
+		}
+	},
 	'wagner-diaz-2008': {
 		id: 'wagner-diaz-2008',
 		name: 'Wagner and Díaz (2008), Inflación y tipo de cambio, table 5.2.2: Chilean pesos per dollar, 1945–1959',

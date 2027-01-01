@@ -3020,6 +3020,18 @@ export const CONTEXT: Record<
 		context:
 			'The IMF’s survey of its members’ exchange rules at the end of 1961. It gives the share of dollars changed at each of several rates.'
 	},
+	'imf-restrictions-1977': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The IMF’s surveys of its members’ exchange rules at the end of 1976 and 1977. They date each change of Egypt’s and Jamaica’s second legal rates, and say who used them.'
+	},
+	'wb-sri-lanka-certificates': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a dollar cost in Sri Lanka with the exchange certificate that most payments abroad needed, by year. A World Bank mission compiled it after the certificates were abolished in November 1977.'
+	},
 	'wagner-diaz-2008': {
 		group: 'fx',
 		tier: 'C',

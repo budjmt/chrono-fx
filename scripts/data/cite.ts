@@ -5400,6 +5400,45 @@ export const BOOKS = {
 		file: '.cache/research/R-174/af/af78.pdf',
 		offset: 6
 	},
+	'wb-egypt-1977': {
+		citation:
+			'World Bank (1977). Arab Republic of Egypt: Economic report 1624-EGT (page of the PDF)',
+		url: 'https://documents.worldbank.org/curated/en/260081468248085882/pdf/multi-page.pdf',
+		file: '.cache/research/R-174/eg/eg77.pdf',
+		offset: 0
+	},
+	'wb-sri-lanka-1978': {
+		citation: 'World Bank (1978). Sri Lanka: Development issues and prospects (page of the PDF)',
+		url: 'https://documents.worldbank.org/curated/en/590361468308384082/pdf/multi0page.pdf',
+		file: '.cache/research/R-174/lk/lk78.pdf',
+		offset: 0
+	},
+	'wb-sri-lanka-1975': {
+		citation:
+			'World Bank (1975). Sri Lanka: Recent economic developments and current prospects (page of the PDF)',
+		url: 'https://documents.worldbank.org/curated/en/529171468308383784/pdf/multi0page.pdf',
+		file: '.cache/research/R-174/lk/lk75.pdf',
+		offset: 0
+	},
+	'wb-ceylon-1970': {
+		citation:
+			'World Bank (1970). Ceylon: Current economic position and prospects, volume 1 (page of the PDF)',
+		url: 'https://documents.worldbank.org/curated/en/685771468115458836/pdf/multi0page.pdf',
+		file: '.cache/research/R-174/lk/lk70.pdf',
+		offset: 0
+	},
+	'wb-jamaica-1978': {
+		citation: 'World Bank (1978). Jamaica: Economic memorandum (page of the PDF)',
+		url: 'https://documents.worldbank.org/curated/en/581551468284646956/pdf/multi0page.pdf',
+		file: '.cache/research/R-174/jm/jm1.pdf',
+		offset: 0
+	},
+	'wb-guinea-1977': {
+		citation: 'World Bank (1977). Guinea: Medium term macro-economic framework (page of the PDF)',
+		url: 'https://documents.worldbank.org/curated/en/307391676071393207/pdf/Guinea-Medium-Term-Macro-Econonic-Framework-Special-Study.pdf',
+		file: '.cache/research/R-174/lk/gn77.pdf',
+		offset: 0
+	},
 	'wb-fsu-handbook-1995': {
 		citation: 'World Bank (1995). Statistical Handbook 1995: States of the Former USSR',
 		url: 'https://documents.worldbank.org/en/publication/documents-reports/documentdetail/271611468757191932',

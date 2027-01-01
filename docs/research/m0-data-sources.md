@@ -6869,3 +6869,35 @@ From the IMF's Thirteenth Annual Report on Exchange Restrictions (1962), read in
 | Five staples, 1950 to the end of 1952           | +9.4%                     | about +10%                |
 
 So 1948–49 and 1952–58 agree within about 2%. In 1950, the year after sterling's devaluation, Bermuda's six staples rose about 14% and the stand-in 1%. They are six foods out of a whole budget, so the values stay, at D, but the join between the two indices could be out by about a tenth, not by several per cent as said above.
+
+### Second legal rates in Egypt, Sri Lanka and Jamaica, and Guinea's black market, 1968–80 (2027-01-01, R-174)
+
+From the IMF's Annual Reports on Exchange Restrictions of [1977](https://archive.org/details/annualreportonex0000inte_s0k2) and [1978](https://archive.org/details/annualreportonex0000inte_n7e8), read in the user's borrowed copies, and World Bank reports. Egypt's rates, Jamaica's rules and rates at the end of 1977, and Sri Lanka's table were read on the page images; the rest is from the text layer.
+
+**The Egyptian pound (`EGP`), 1974–78 (C): the legal parallel market, in place of the official 0.391.** It opened in September 1973.
+
+| Dates                 | Buying   | Selling  |
+| --------------------- | -------- | -------- |
+| To 18 February 1976   | 0.586957 | 0.606522 |
+| From 19 February 1976 | 0.645653 | 0.665218 |
+| From 20 May 1976      | 0.680870 | 0.700435 |
+| From 27 November 1976 | 0.700    | 0.714    |
+| From 3 January 1978   | 0.700    | 0.707    |
+
+- **Values:** midway between buying and selling, with 1976 weighted by days (derived): 0.597, 0.597, 0.671, 0.707 and 0.7035. 1973 stays official, as the market had only four months of it.
+- **Who used it:** tourists, people sending money home and private payments abroad. Its share of imports of goods was 5.5% in 1974, 5.8% in 1975, 42.4% in 1976 and 71.3% in the budget for 1977 ([World Bank 1977](https://documents.worldbank.org/curated/en/260081468248085882/pdf/multi-page.pdf), table 1.7, PDF p. 21). So in 1974–75 most trade was still official, and these two years rest on what private people could use, as 1985–90 do.
+- **A slip in that report:** it dates the change of February 1976 to 1975. The IMF and the World Bank's report of 1978 have 1976.
+
+**The Sri Lankan rupee (`LKR`), 1968–77 (C): with exchange certificates, in place of the official rate.** From 6 May 1968 most imports and payments abroad needed a certificate, which added 44%, then 55% from June 1969 and 65% by 1973. It "applied to about 35% of current receipts of foreign exchange and 60% of current payments" ([World Bank 1978](https://documents.worldbank.org/curated/en/590361468308384082/pdf/multi0page.pdf), PDF p. 2). Tea, rubber and coconut exports, and imports of food and fertiliser, stayed at the official rate.
+
+- **Values:** that page's yearly averages for 1970–76. Derived: 1968, 5.95 and then 8.57, by days; 1969, 8.57 and then 9.22, by months, as the day in June isn't known; 1977, 13.01 and then the single rate of 16 from 15 November, by days.
+- The same page gives 9.22 for 1969 as a whole. The World Bank's report of [1970](https://documents.worldbank.org/curated/en/685771468115458836/pdf/multi0page.pdf) (PDF p. 31) dates the rise to June.
+
+**The Jamaican dollar (`JMD`), 1977–78 (C): the "special" rate while there were two.** From 27 April 1977 it was 1.25, from 21 October 1.28 and from 14 January 1978 1.35. The basic rate was 0.909, then 1.05. One rate of 1.55 replaced both on 9 May 1978 (the World Bank says 10 May). 1977 is weighted by days. 1978 averages the months, with the single rate from Reinhart and Rogoff's official column (derived).
+
+**Guinea's syli (`GNS`), 1972–80: the black market, in place of the official 19–23.** The values are Reinhart and Rogoff's months, averaged. 1972 takes October to December, as the syli began on 2 October.
+
+- **Why E to 1977:** the World Bank's report of [1977](https://documents.worldbank.org/curated/en/307391676071393207/pdf/Guinea-Medium-Term-Macro-Econonic-Framework-Special-Study.pdf) has the syli "exchanged in the parallel market at little more than one tenth of its official exchange rate" (PDF p. 15), so near 200 to the dollar. The months average 56 to 91. April and May 1974 stand at 250, and the months around them at 65. Nothing found says which is right.
+- **1978–80 (D):** about 30 to 42. No second source was found.
+
+**Unchanged:** Ghana 1976 ([why](investigations/R-174-missing-rates/OFFICIAL-RATES.md)), Uganda, and Afghanistan from 1977: the bazaar's rate was 42.18 to 42.48 at the end of that year, within 7% of the app's 45.

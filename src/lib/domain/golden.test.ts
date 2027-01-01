@@ -3159,7 +3159,6 @@ describe('golden: data backlog (2026-11-30)', () => {
 	it('rates no official rate A or B where a dollar cost over half as much again (R-174)', () => {
 		for (const [id, year] of [
 			['X-GNR', 1971],
-			['GNS', 1976],
 			['IQD', 1987],
 			['RHD', 1977],
 			['HTG', 1994],
@@ -3189,7 +3188,6 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(at(history.fx.GHC!, 1984)!, 35.967, 1e-3);
 		// The years beside them keep the official rate.
 		near(at(history.fx.GHC!, 1976)!, 1.149, 0.001);
-		near(at(history.fx.GNS!, 1980)!, 18.97, 0.001);
 		near(at(history.fx.UGS!, 1974)!, 7.136, 0.001);
 	});
 
@@ -10774,6 +10772,28 @@ describe('golden: currencies named in other currencies’ articles (2026-12-21)'
 		// Libya's "parallel" months of 1955 are a straight line between two points.
 		const libya = history.fx['X-LYP']!.segments.find((s) => s[0] <= 1955 && s[1] >= 1955)!;
 		expect(history.notes![libya[4] as number] ?? '').not.toMatch(/parallel market/);
+	});
+
+	it('uses the second legal rates of 1968–78, and the black market in Guinea (R-174)', () => {
+		near(rate('EGP', 'USD', 1974), 0.59674, 1e-4); // was the official 0.391
+		near(rate('EGP', 'USD', 1976), 0.67091, 1e-4); // four rates, by days
+		near(rate('EGP', 'USD', 1977), 0.707, 1e-4);
+		near(rate('EGP', 'USD', 1979), 0.7, 1e-4); // one rate again
+		near(rate('LKR', 'USD', 1968), 7.668, 1e-3);
+		near(rate('LKR', 'USD', 1975), 11.63, 1e-4); // was the official 7.007
+		near(rate('LKR', 'USD', 1977), 13.395, 1e-3);
+		near(rate('JMD', 'USD', 1977), 1.1476, 1e-3); // was the basic 0.909
+		near(rate('JMD', 'USD', 1978), 1.5229, 1e-3);
+		near(rate('GNS', 'USD', 1975), 57.083, 1e-4); // was the official 20.7
+		near(rate('GNS', 'USD', 1979), 30.583, 1e-4);
+		for (const [id, year, tier] of [
+			['EGP', 1975, 'C'],
+			['LKR', 1972, 'C'],
+			['JMD', 1977, 'C'],
+			['GNS', 1976, 'E'],
+			['GNS', 1980, 'D']
+		] as const)
+			expect(run(1, 'USD', year, id, year, 'cti'), `${id} ${year}`).toMatchObject({ tier });
 	});
 
 	it('adds the Java rupee and the Genevan franc by their silver (2026-12-25)', () => {

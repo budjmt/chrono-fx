@@ -1877,6 +1877,259 @@ const PESO_1961: CrossRate = {
 	note: `What exporters got from 2 March: a quarter at the official 2.00 and the rest at the free rate. That was 3.00, going by the mixed rates for imports, 2.50 and 2.75 (derived). Importers also paid a fee of 15%. ${cited(PESO_EXPORTS, PESO_IMPORTS)}`
 };
 
+// ── Second legal rates of 1968–78, and Guinea's black market (2027-01-01) ──────
+/**
+ * The IMF's reports for 1976 and 1977, read in the user's borrowed copies on archive.org (2027-01-01), so their
+ * passages aren't checked again when the data is built.
+ */
+const IMF_1977 = (page: string, quote: string | string[]): Citation =>
+	read(
+		`International Monetary Fund (1977). Twenty-Eighth Annual Report on Exchange Restrictions, ${page}`,
+		'https://archive.org/details/annualreportonex0000inte_s0k2',
+		quote
+	);
+const IMF_1978 = (page: string, quote: string | string[]): Citation =>
+	read(
+		`International Monetary Fund (1978). Twenty-Ninth Annual Report on Exchange Restrictions, ${page}`,
+		'https://archive.org/details/annualreportonex0000inte_n7e8',
+		quote
+	);
+const EGYPT_1976_RATES = IMF_1977('pp. 164–165', [
+	'Previously, these rates were LE 0.586957 and LE 0.606522, respectively, per US$1.',
+	'resulting in buying and selling rates of LE 0.645653 and LE 0.665218, respectively, per US$1.',
+	'resulting in buying and selling rates of LE 0.680870 and LE 0.700435, respectively, per US$1.'
+]);
+const EGYPT_1976_USE = IMF_1977(
+	'p. 163',
+	'Virtually all nongovernment payments for current invisibles due in convertible currency and not related to trade transactions must be settled in the parallel market'
+);
+const EGYPT_1977_RATES = IMF_1978('p. 137', [
+	'A large proportion of exchange transactions take place in the parallel market or at the parallel market rates.',
+	'LE 0.700 and LE 0.714, respectively, per US$1.'
+]);
+const EGYPT_KEPT = IMF_1978(
+	'p. 140',
+	'leaving about 35 per cent of such transactions at the official rate'
+);
+const EGYPT_SHARES = book('wb-egypt-1977', 21, 'EXCHANGE MARKET ANALYSIS');
+const EGYPT_OPENED = book('wb-egypt-1977', 20, 'From September 1973');
+/** Days of a year at each rate, averaged. */
+const byDays = (spans: readonly (readonly [days: number, rate: number])[]) =>
+	spans.reduce((a, [days, rate]) => a + days * rate, 0) / spans.reduce((a, [days]) => a + days, 0);
+/** The parallel market's buying and selling rates, midway, from September 1973. */
+export const EGYPT_PARALLEL = [
+	(0.586957 + 0.606522) / 2,
+	(0.645653 + 0.665218) / 2,
+	(0.68087 + 0.700435) / 2,
+	(0.7 + 0.714) / 2
+] as const;
+const EGYPT_YEARS: [year: number, rate: number, how: string, share: string, cites: Citation[]][] = [
+	...([1974, 1975] as const).map((year): [number, number, string, string, Citation[]] => [
+		year,
+		EGYPT_PARALLEL[0],
+		'midway between buying and selling',
+		`That rate still covered over nine tenths of imports of goods, but ${year === 1974 ? '28.5' : '45'}% of export and service earnings came through this market`,
+		[EGYPT_1976_RATES, EGYPT_SHARES, EGYPT_OPENED]
+	]),
+	[
+		1976,
+		byDays([
+			[49, EGYPT_PARALLEL[0]],
+			[91, EGYPT_PARALLEL[1]],
+			[191, EGYPT_PARALLEL[2]],
+			[35, EGYPT_PARALLEL[3]]
+		]),
+		'its four rates of the year weighted by their days',
+		'About 42% of imports of goods were paid for through this market',
+		[EGYPT_1976_RATES, EGYPT_1976_USE, EGYPT_SHARES]
+	],
+	[
+		1977,
+		EGYPT_PARALLEL[3],
+		'midway between buying and selling',
+		'From February only cotton, rice and oil exports and basic imports kept that rate',
+		[EGYPT_1977_RATES, EGYPT_KEPT]
+	],
+	[
+		1978,
+		(0.7 + 0.707) / 2,
+		'midway between buying and selling',
+		'Only cotton, rice and oil exports and basic imports kept that rate',
+		[EGYPT_1977_RATES, EGYPT_KEPT]
+	]
+];
+const EGYPT_70S: CrossRate[] = EGYPT_YEARS.map(([year, ratio, how, share, cites]) => ({
+	id: 'EGP',
+	to: 'USD',
+	year,
+	ratio,
+	tier: 'C',
+	source: 'imf-restrictions-1977',
+	note: `The legal parallel market’s rate, for tourists, money sent home and private payments abroad: ${how} (derived). The official rate was 0.391. ${share}. ${cited(...cites)}`
+}));
+
+const CERTIFICATES = book('wb-sri-lanka-1978', 2, [
+	'Rs 10.56 (65% FEEC)',
+	'This rate applied to about 35% of current receipts of foreign exchange and'
+]);
+const CERTIFICATES_1968 = book('wb-sri-lanka-1975', 6, 'Certificate (FEEC) Rates');
+const CERTIFICATES_1969 = book(
+	'wb-ceylon-1970',
+	31,
+	'total, had been brought under the FEEC scheme.'
+);
+const CERTIFICATES_1976 = IMF_1977('p. 415', [
+	'There is another effective rate which is maintained at a 65 per cent premium over the official rate',
+	'Certificates with a face value corresponding at the official rate to the amount of foreign exchange required must be surrendered when purchasing foreign exchange for payments in respect of most imports and most invisibles.'
+]);
+const CERTIFICATES_END = IMF_1978('p. 378', 'The exchange rate was unified at SL Rs 16 = US$1');
+const CERTIFICATE_YEARS: [
+	year: number,
+	rate: number,
+	official: string,
+	how: string,
+	cites: Citation[]
+][] = [
+	[
+		1968,
+		byDays([
+			[126, 5.95],
+			[240, 8.57]
+		]),
+		'5.95',
+		'They began on 6 May, at 8.57 rupees; the year is weighted by days (derived)',
+		[CERTIFICATES_1968]
+	],
+	[
+		1969,
+		byDays([
+			[5.5, 8.57],
+			[6.5, 9.22]
+		]),
+		'5.95',
+		'They rose from 8.57 to 9.22 in June; the year is weighted by months (derived)',
+		[CERTIFICATES_1968, CERTIFICATES_1969]
+	],
+	[1970, 9.22, '5.95', 'They added 55%', []],
+	[1971, 9.22, '5.95', 'They added 55%', []],
+	[1972, 9.3, '6.00', 'They added 55%', []],
+	[1973, 10.56, '6.40', 'They added 65%', []],
+	[1974, 10.97, '6.65', 'They added 65%', []],
+	[1975, 11.63, '7.05', 'They added 65%', []],
+	[1976, 13.96, '8.46', 'They added 65%', []],
+	[
+		1977,
+		byDays([
+			[318, 13.01],
+			[47, 16]
+		]),
+		'7.89',
+		'They added 65%, until one rate of about 16 replaced both on 15 November; the year is weighted by days (derived)',
+		[CERTIFICATES_END]
+	]
+];
+const SRI_LANKA: CrossRate[] = CERTIFICATE_YEARS.map(([year, ratio, official, how, cites]) => ({
+	id: 'LKR',
+	to: 'USD',
+	year,
+	ratio,
+	tier: 'C',
+	source: 'wb-sri-lanka-certificates',
+	note: `The rate with exchange certificates, which most imports, travel and other payments abroad needed. Tourists were paid it too, and exporters of anything but tea, rubber and coconut. ${how}. The official rate was ${official}, for those exports and for imports of food and other basics. ${cited(CERTIFICATES, CERTIFICATES_1976, ...cites)}`
+}));
+
+const JAMAICA_SPLIT = IMF_1978('p. 233', [
+	'and a “special” market, where all other transactions are conducted at a depreciated rate.',
+	'The depreciated rate has been set at J$1 = US$0.78125 since October 21, 1977.',
+	'From May 9, 1978 the dual market system was abolished. The new unitary rate is J$1.55 per US$1.'
+]);
+const JAMAICA_RATES = book('wb-jamaica-1978', 2, 'all transactions except essential imports');
+/** January to May 1978 at the special rate, by days; then the single rate by month. */
+export const JAMAICA_1978 = [
+	byDays([
+		[13, 1.28],
+		[18, 1.35]
+	]),
+	1.35,
+	1.35,
+	1.35,
+	byDays([
+		[8, 1.35],
+		[23, 1.55]
+	]),
+	...[1.5647, 1.5874, 1.6136, 1.636, 1.6561, 1.667, 1.681]
+];
+const JAMAICA: CrossRate[] = (
+	[
+		[
+			1977,
+			byDays([
+				[116, 1 / 1.1],
+				[177, 1.25],
+				[72, 1.28]
+			]),
+			`One rate of 0.909 held until 26 April. Then the “special” rate, 1.25 and from 21 October 1.28, applied to everything except essential imports, the government and bauxite. They kept 0.909. The year is weighted by days (derived).`
+		],
+		[
+			1978,
+			mean(JAMAICA_1978),
+			`Until 8 May the “special” rate, 1.28 and from 14 January 1.35, applied to everything except essential imports, the government and bauxite. They had 0.909, then 1.05. From 9 May there was one rate, 1.55 and rising. The average of the months (derived).`
+		]
+	] as const
+).map(([year, ratio, note]) => ({
+	id: 'JMD',
+	to: 'USD',
+	year,
+	ratio,
+	tier: 'C',
+	source: 'imf-restrictions-1977',
+	note: `${note} ${cited(JAMAICA_SPLIT, JAMAICA_RATES)}`
+}));
+
+const GUINEA_SPLIT = book(
+	'wb-guinea-1977',
+	15,
+	'with the Syli exchanged in the parallel market at little more'
+);
+const GUINEA_TRADE = book(
+	'wb-guinea-1977',
+	17,
+	'but much trading is carried out in the parallel market, including exports and'
+);
+const GUINEA_1976 = IMF_1977('p. 210', [
+	'Foreign trade is a state monopoly.',
+	'All payments for invisibles require the authorization of the Exchange Control Office'
+]);
+/**
+ * The World Bank put the syli of about 1976 near 200 to the dollar, three times these months' rate, so those years
+ * give only the size (E).
+ */
+const GUINEA_70S: CrossRate[] = (
+	[
+		[1972, mean([38, 38, 40]), '22.7', 'E'],
+		[1973, 56, '20.7', 'E'],
+		[1974, 91.25, '20.6', 'E'],
+		[1975, 57.083, '20.7', 'E'],
+		[1976, 60.833, '21.4', 'E'],
+		[1977, 60.917, '21.1', 'E'],
+		[1978, 30.583, '19.7', 'D'],
+		[1979, 30.583, '19.1', 'D'],
+		[1980, 41.7, '19.0', 'D']
+	] as [number, number, string, Tier][]
+).map(([year, ratio, official, tier]) => ({
+	id: 'GNS',
+	to: 'USD',
+	year,
+	ratio,
+	tier,
+	source: 'reinhart-parallel',
+	note: `${year === 1972 ? 'The black market’s rate, the average of October to December, the syli’s first months.' : BLACK_MARKET} The official one was ${official}, for the state, which had the monopoly of foreign trade. ${
+		tier === 'E'
+			? 'A World Bank report of 1977 put the black market’s nearer 200, so this gives only the size.'
+			: 'Much trade went through the parallel market, by a report of 1977.'
+	} ${cited(GUINEA_TRADE, GUINEA_SPLIT, GUINEA_1976)}`
+}));
+
 /** The won of 1946–49 and Chile's peso of 1945 have no database rate to replace. */
 const isEarlyWon = (p: CrossRate) => p.id === 'KRO' && p.year < 1950;
 const BOLIVIA_KOREA_KNOWN = BOLIVIA_KOREA.filter((p) => !isEarlyWon(p));
@@ -1888,7 +2141,11 @@ export const R174_REPLACE: CrossRate[] = [
 	...BOLIVIA_KOREA_KNOWN,
 	...CHILE_BOLIVIA_SURINAME.filter((p) => p.year > 1945),
 	...KABUL.filter((p) => p.year > 1954),
-	PESO_1961
+	PESO_1961,
+	...EGYPT_70S,
+	...SRI_LANKA,
+	...JAMAICA,
+	...GUINEA_70S
 ];
 
 const DINAR: CrossRate[] = (
@@ -3017,5 +3274,12 @@ export const R174_CITES: { label: string; cite: Citation }[] = [
 	...[GATT_RUPIAH, HANSARD_RUPIAH].map((cite) => ({ label: 'X-IDP 1950–52', cite })),
 	...[DINAR_1947, DINAR_MARKET, DINAR_SETTLEMENT].map((cite) => ({ label: 'X-YUF 1947–54', cite })),
 	{ label: 'THB 1946–47', cite: BAHT_1947 },
-	...[SWISS_NOTES, SWISS_CLEARING].map((cite) => ({ label: 'Notes in Switzerland 1941–44', cite }))
+	...[SWISS_NOTES, SWISS_CLEARING].map((cite) => ({ label: 'Notes in Switzerland 1941–44', cite })),
+	...[EGYPT_1976_RATES, EGYPT_1976_USE, EGYPT_1977_RATES, EGYPT_KEPT].map((cite) => ({
+		label: 'EGP 1974–78',
+		cite
+	})),
+	...[CERTIFICATES_1976, CERTIFICATES_END].map((cite) => ({ label: 'LKR 1968–77', cite })),
+	{ label: 'JMD 1977–78', cite: JAMAICA_SPLIT },
+	{ label: 'GNS 1972–80', cite: GUINEA_1976 }
 ];
