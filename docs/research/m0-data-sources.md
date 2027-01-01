@@ -6262,6 +6262,7 @@ Cuba's earlier years are the informal market's, which ECLAC puts at 583 for Janu
 Prices rise 79% from 1997 to 2020; the GDP deflator had 112%. All were read in the Internet Archive's copies. Before 1996 the GDP deflator stays.
 
 **A consequence.** Most rates of 2026 are now out, so the rule for a year just ended no longer fills 2026 with today's rate. Currencies still without a 2026 average have no result for 2026 until it is added: [R-183](BACKLOG.md#r-183) lists them. Most prices of 2026 aren't out, so conversions that need them still use the latest, with the note.
+
 ### 2027-01-01: The last thin quotes, and a page for Ghana's second cedi (R-128)
 
 - **The cedi of 1967–2007 (`GHC`)** had only its article's introduction, which is about the other cedis. It now has the
@@ -6280,6 +6281,7 @@ Prices rise 79% from 1997 to 2020; the GDP deflator had 112%. All were read in t
   indiction.
 - **Not reached:** Masaki (2025) answered 429, Dansk Mønt's page on Galster is gone, and Wikipedia's API refused after
   four articles, so those pages keep what they had or use the cached copies.
+
 ## A string of Zhou cowries in bronze (2027-01-01, R-178)
 
 **Result:** no rate. Nothing that could be read gives a string (朋, _peng_) in bronze, grain or any other money, so `X-CNS` stays unvalued. This doesn't show that specialists give none: three papers that may were not reached (below).
@@ -6319,8 +6321,8 @@ Texts: [Gong 2026](https://doi.org/10.5281/zenodo.24329683), a preprint, pp. 11�
 - **Zhu Fenghan's paper:** searched in Chinese and English. Only the reports of the 2021 conference came up.
 - **Zhou Xiang 2019**, on the Qiu Wei he and the Kang ding: the [free page](https://m.fx361.com/news/2019/0404/11515621.html) stops after the first inscription.
 - **Sites that refused:** Zhihu asks for a check, so it was left. Scribd has a copy of Li that its publisher didn't put there, and it wasn't opened.
-**Not read:** van Riel, [Commodity, product and factor prices in the Netherlands, 1800–1913](https://doi.org/10.24416/UU01-DTZOGY) (Utrecht, 2021; CC BY 4.0). It is newer, by the author of the prices that
-Smits and the others used, and may fill 1800–1814. Its files are behind a bot check.
+  **Not read:** van Riel, [Commodity, product and factor prices in the Netherlands, 1800–1913](https://doi.org/10.24416/UU01-DTZOGY) (Utrecht, 2021; CC BY 4.0). It is newer, by the author of the prices that
+  Smits and the others used, and may fill 1800–1814. Its files are behind a bot check.
 
 ## The Kyrgyz and their sheep (2027-01-01, R-180)
 
