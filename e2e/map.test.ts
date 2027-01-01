@@ -1070,7 +1070,9 @@ test('the list has the money of the place tapped, and leads to its details @mobi
 	const rows = dialog.getByRole('button', { name: /^Details of / });
 	await expect(rows.nth(5)).toBeVisible();
 	await tap(map, [134, -25]);
-	await expect(dialog.getByRole('heading', { name: 'Australia in 2026' })).toBeVisible();
+	await expect(
+		dialog.getByRole('heading', { name: `Australia in ${new Date().getUTCFullYear()}` })
+	).toBeVisible();
 	await expect(rows).toHaveCount(1);
 	await dialog.getByRole('button', { name: /^All \d+ currencies/ }).click();
 	await expect(rows.nth(5)).toBeVisible();
