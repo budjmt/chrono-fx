@@ -32,8 +32,17 @@ Grain is wheat unless marked. All grams, litres and ratios are derived.
 | Roman Egypt | 346 CE | cow, 600 talents | not worked out | 4.7 hl | P.Abinn. 60 |
 | Ireland | 7th–8th c. (law) | 1 ounce | 28 g | | Kelly 1997, p. 587 |
 | Ireland | 1106 | ¾ ounce | 21 g | | Annals of Ulster |
+| Ireland, Ulster | 1260–1261 | 40 pence | 54 g | | Pipe roll, in _UJA_ 3, p. 158 |
+| Ireland | 1276–1294 | 60 pence, median of nine | 80 g | | The king's accounts |
 | Ireland | 1295–1314 | 5 shillings | 80 g | 1–1.8 crannocs | Justiciary rolls |
+| Ireland | 1318 | 6s 8d taken for debt, 10s resold | 107–160 g | 1.5–1.7 crannocs | St Mary's Abbey I, pp. 261–262 |
+| Ireland | 1337–1343 | 72 pence, from oxen at 80 | 96 g | | Holy Trinity, pp. 22–23, 35–36 |
+| Ireland, Ormond | 1356–1358 | 6s 8d, middle of three | 86 g | | Ormond Deeds II, pp. 46 and 49 |
+| Ireland, Ormond | 1402–1404 | 6s 8d, five of seven | 86 g | | Ormond Deeds II, pp. 256–258, 272, 275 |
+| Ireland, Ormond | 1428 | 5 shillings | 54 g | | Ormond Deeds III, p. 63 |
+| Ireland, Ormond | 1452 | 6s 8d | 72 g | | Ormond Deeds III, p. 169 |
 | Ireland | 1460–1483 | 5 shillings Irish | 43 g in 1460, 35 g in 1475 | | Dublin wills |
+| Ireland | 1537–1540 | 10 shillings Irish | 51–58 g | | St Mary's Abbey II, pp. 82 and 88 |
 | Wales | law, to 1284 | 60 pence | 80 g | | Welsh laws |
 | Wales | 1295 | 5 shillings | 80 g | | Ruthin court roll, p. 4 |
 | Scotland | law, 1124–1304 | 48 pence | 64 g | | Brets and Scots |
@@ -58,14 +67,24 @@ England has an ox price and a wheat price for every decade from 1263 to 1582 ([e
 
 England's series is one kind of animal from one kind of record. Elsewhere a law is set beside a court or a sale, so the real errors will be larger.
 
-## What is proposed (the user decides)
+**The same test on Ireland's own prices.** The _Calendar of Ormond Deeds_ was read after the rule was proposed. So its four prices test the rule: what would filling from 1343 to 1460 have given? (derived)
 
-For a cattle money in a year without a value, at tier E:
+| Year | Filled | Real | Out by |
+| --- | --- | --- | --- |
+| 1356 | 87 g | 86 g | 1.01 |
+| 1403 | 60 g | 86 g | 1.43 |
+| 1428 | 49 g | 54 g | 1.09 |
+| 1452 | 41 g | 72 g | 1.75 |
 
-1. **Fill between two values of the same society, up to 200 years apart.** Only Ireland has such gaps: 1107–1294 and 1315–1459.
-2. **Carry its first or last value up to 50 years beyond.** Greece 644–595 BCE, Iran 451–500, India 350–301 BCE and 401–450, Ireland 1484–1500.
-3. **Use silver for both.** None of these has a grain price of its own at both ends. Where one is found, use grain.
-4. **Give no value beyond that.** "In cattle" still works there, as it counts animals: Greece 750–645 BCE, India 1000–351 BCE and 451–600, Iran 224–450.
+## The rule
+
+The user agreed to it on 2027-01-01, on the condition that real prices were looked for first. For a cattle money in a year without a value, at tier E and in silver:
+
+1. **Fill between two values of the same society, up to 200 years apart.** Only Ireland needs it. Its longest gap is 1107–1259.
+2. **Carry its first or last value up to 50 years beyond.** Greece 644–595 BCE, Iran 451–500, India 350–301 BCE and 401–450. Ireland no longer needs this, as its values now run past 1500.
+3. **Give no value beyond that.** "In cattle" still works there, as it counts animals: Greece 750–645 BCE, India 1000–351 BCE and 451–600, Iran 224–450.
+
+None of these has a grain price of its own at both ends. Where one is found, use grain.
 
 Why 50 years and not 100: Athens's ox rose 10 times in silver in the 180 years after 594 BCE. At that pace a value is nearly 2 times out after 50 years and 3.6 times after 100 (derived).
 
@@ -77,13 +96,46 @@ Why 50 years and not 100: Athens's ox rose 10 times in silver in the 180 years a
 
 ## What was added
 
-- **Ireland:** 5 shillings in 1295–1314 (C) and 1460–1483 (D). The entries are in [irish-cow-prices.csv](data/irish-cow-prices.csv): 59 from the rolls, median 60 pence, and 44 from the wills, median 58.8.
+- **Ireland:** 5 shillings in 1295–1314 (C) and 1460–1483 (D), and nine more dated values (next section). The entries are in [irish-cow-prices.csv](data/irish-cow-prices.csv): 59 from the rolls, median 60 pence, and 44 from the wills, median 58.8.
 - **Wales and Scotland:** prices of real cows, as a check on the laws' values. They agree.
 - **Cattle, by the head:** Babylonia 1683–1651 BCE and 556–539 BCE, Delos 190–169 BCE and Roman Egypt 124–128 CE, all D. The first ends in 1651, where the Hittite laws' price begins.
 
+## Ireland's gaps, filled from its own records
+
+The user asked on 2027-01-01 to look for real prices in the gaps before any rule fills them. Ireland had none in 1107–1294 and 1315–1459. It now has these:
+
+- **1260–1261:** "John Byset 7 cows, the price of each cow being 40d." One valuation, in Ulster.
+- **1276–1294:** nine entries from 40 to 81 pence, with a median of 60. That is the same as the 59 entries of 1295–1314. Four are purchases or sales: 20 cows, 280, 60 and 14. One is a mixed lot of oxen and cows, three are fines counted in cows, and one is a valuation.
+- **1318:** the sheriff took 30 cows from St Mary's Abbey at 6s 8d. The abbey notes that a cow was sold back to it at 10s. This is just after the Bruces' war and a famine, so both are high.
+- **1337–1343:** the priory of the Holy Trinity bought nine oxen, with a median of 80 pence. It prices no cow. Six Irish entries of 1305–1318 price both animals, and a cow is worth 0.75 to 1 of an ox, 0.9 on average. So a cow is put at 72 pence (derived).
+- **1356–1358:** three herds said to be stolen: 20 cows "each worth a half mark", 400 worth £100 and 100 worth £40. That is 80, 60 and 96 pence.
+- **1402–1404:** seven entries. Five are at half a mark (80 pence), nine cows let with a farm are at 40 pence, and three cows are at 20 shillings each, which is out of line.
+- **1428:** "sixty cows each worth 5s."
+- **1452:** a contract for "228 kine, the price of every cow 6s. 8d., or the sum thereof in money".
+- **1537–1540:** leases reckon a fat cow at 10 shillings Irish. This is after the cattle money's years, but it closes 1484–1500.
+
+The entries are in [irish-cow-prices.csv](data/irish-cow-prices.csv) and [irish-ox-prices.csv](data/irish-ox-prices.csv).
+
+**Left out:**
+
+- "Fine of 100 cows" with £10 or £14 3s 4d received (_Documents_ III, pp. 56 and 161). The second was part of £16 13s 4d; the first is probably an instalment too. A search extract from the Virtual Record Treasury says the Exchequer took ten cows to the pound when it recorded such payments. The page itself wasn't read, and no roll read here states that rate, and the sales of the same years are two to three times higher.
+- 294 cows taken for the army of Desmond at £55 13s 4d, 45 pence each (_Documents_ III, p. 80). The date, 1270–1272, is inferred from the justiciar named.
+- Cows and oxen of Dunbrody Abbey in 1279–1280 (St Mary's II, pp. lxxxii–lxxxiii). "Three cows, price 20 shillings" may mean each or all.
+- Ormond Deeds: "a cow price 10d." in 1410 (II, p. 290), far out of line; three cows with bullocks and calves "each worth forty pence (?)" in 1415 (III, p. 9), where the editor doubts the figure; two cows at 12 shillings in 1383 or 1405 (II, p. 349), undated; a cow worth 5 shillings on an undated roll (II, p. 350).
+
+**Still without a price of its own:** 1107–1259, and shorter gaps of up to 53 years between the later values. Those years are filled in between the values either side.
+
+## Greece, Iran and India, looked at again
+
+Two subagents looked for prices beyond the known ones. They found none, so the values are carried.
+
+- **Greece before 594 BCE:** no price in metal. Homer has an ox for a cauldron and 12 oxen for a tripod, and a law of Gortyn has a tripod for ten cauldrons, but neither is given a weight. Solon's 5 drachmas are themselves disputed: Davis (_Historia_ 61, 2012) argues that the drachmas in Solon's laws can't be weights of silver. His article wasn't read, only its abstract in a search result.
+- **Iran:** the Vendidad's commentary has three grades of cow: "a cow 12, 14, or 30 stērs, depending on whether it was of inferior, medium, or superior quality (Vd. 7.41)" (Gignoux, "Dirham i", _Encyclopædia Iranica_ VII/4, read in the source library's copy). So the app's 48 drachms are the lowest grade, and 120 is now the high figure. A Bactrian list has cows at one dinar each, but it is undated and not from Iran.
+- **India:** full-text searches for the price of a cow in Pāṇini, his commentators, the _Arthaśāstra_ and Gupta inscriptions found none. This was a short search. Kane on priests' fees, the Nāsik and Nānāghāṭ inscriptions, and Fleet's and Mirashi's volumes were not read.
+
 ## How it was checked
 
-- **On page images:** the annal of 1497; the justiciary rolls I, pp. 8 and 31, II, pp. 20 and 165, and III, p. 301; the Dublin will, p. 94; Ruthin, p. 4; the Exchequer Rolls I, pp. 4, 11 and 16; Kashikar, p. 54; Pran Nath's text of the _Mūlyādhyāya_ (1929, appendix A); the _Smārtollāsa_, p. 56.
+- **On page images:** every Irish entry of 1260–1297, 1306–1463 and 1537–1540 in the CSV marked “read on the page”; the annal of 1497; the justiciary rolls I, pp. 8 and 31, II, pp. 20 and 165, and III, p. 301; the Dublin will, p. 94; Ruthin, p. 4; the Exchequer Rolls I, pp. 4, 11 and 16; Kashikar, p. 54; Pran Nath's text of the _Mūlyādhyāya_ (1929, appendix A); the _Smārtollāsa_, p. 56.
 - **As text:** Farber, Jursa, Pritchett p. 257, the Jātaka, Rhys Davids, and the papyri in the Heidelberg catalogue.
 - **Less certain:** most of the 103 Irish entries were read only in archive.org's search text. Where a fraction of a mark was garbled, half a mark is assumed, and the file says so. Entries with calves, mixed lots or unclear figures were left out.
 - **Not checked by the main session:** the prices of Egypt in 153–152 BCE and 115 CE, Cos, Lusitania, and early Rome by Plutarch. None is used.
@@ -98,9 +150,10 @@ Why 50 years and not 100: Athens's ox rose 10 times in silver in the 180 years a
 
 ## What would settle more
 
-- Ireland, 1107–1294: the Irish Pipe Roll of 14 John; Lucas, _Cattle in Ancient Ireland_; Kelly, pp. 587–598 in full.
+- Ireland, 1107–1259: _Calendar of Ormond Deeds_ I (1172–1350), free from the Irish Manuscripts Commission; the Irish Pipe Roll of 14 John; Lucas, _Cattle in Ancient Ireland_; Kelly, pp. 587–598 in full.
 - Scotland: Gemmill and Mayhew, _Changing Values in Medieval Scotland_.
-- Iran: Sperber, _Roman Palestine 200–400: Money and Prices_; Weber's editions of the Pahlavi documents from Qom.
+- Greece: Leão and Rhodes, _The Laws of Solon_, fr. 92; Kroll 1998, "Silver in Solon's Laws"; Davis 2012.
+- Iran: Moazami (2014) for the Pahlavi text of Vd. 4.2 and 7.41; Cantera (2004) for its date; Sperber, _Roman Palestine 200–400: Money and Prices_; Weber's editions of the Pahlavi documents from Qom.
 - Egypt: Drexhage (1991), pp. 303 f.; Johnson (1936), about pp. 230–232.
 - Babylonia: Snell (1982), _Ledgers and Prices_; Pirngruber on the Seleucid years.
 - India: the Ujjain edition of the _Mūlyādhyāyapariśiṣṭa_; the _Prāyaścittatattva_, pp. 517–518, which Kane cites.

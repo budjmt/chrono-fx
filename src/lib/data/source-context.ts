@@ -1939,6 +1939,36 @@ export const CONTEXT: Record<
 		context:
 			'Ireland, 1106: Cellach’s levy of a cow for every six people or half an ounce of silver for every four, which makes a cow three-quarters of an ounce (derived).'
 	},
+	'ulster-exchequer-1260': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What a cow was worth in Ulster in 1260–1261, in the English king’s accounts: 40 pence. The same roll lists over 3,000 cows owed by Brian O’Neill, without a price. The roll burned in 1922; this is a copy printed in 1855.'
+	},
+	'irish-pipe-rolls': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What cows fetched when the English government in Ireland bought, seized or sold them, 1276–1294: 60 pence, the median of nine entries. The rolls burned in 1922; these are the summaries printed from them.'
+	},
+	'st-marys-dublin': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What cows were worth to an abbey in Dublin: taken by the sheriff for debt in 1318, and owed as rent in 1537–1540.'
+	},
+	'holy-trinity-dublin': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What a priory in Dublin paid for its plough oxen from 1337 to 1343. A cow’s worth is worked out from the ox’s.'
+	},
+	'ormond-deeds': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What a cow was worth in the Earl of Ormond’s lands in Ireland, 1356–1452: 5 shillings to 6s 8d. Most are what jurors said of stolen cattle; one is a contract for 228 cows.'
+	},
 	'irish-justiciary-rolls': {
 		group: 'fx',
 		tier: 'C',

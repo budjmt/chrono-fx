@@ -7425,7 +7425,7 @@ const solonGrain = (): AncientAnchor => ({
 /**
  * The ox at Athens in 594 BCE (R-089): Solon's laws' five drachmas, "the price of an ox", at the 4.31 g
  * that Solon's grain takes. E: Plutarch wrote some 700 years later and had it from Demetrius of
- * Phalerum, and the drachma's weight before Athens had coins is assumed. One year only.
+ * Phalerum, and the drachma's weight before Athens had coins is assumed. One year, carried back 50 (R-187).
  */
 const ATHENS_OX: Standard[] = [
 	{
@@ -7439,6 +7439,20 @@ const ATHENS_OX: Standard[] = [
 				'the man who brought in a wolf, was given five drachmas, and for a wolf’s whelp, one; the former sum, according to Demetrius the Phalerian, was the price of an ox, the latter that of a sheep'
 			),
 			ATTIC
+		],
+		source: 'perrin-solon'
+	},
+	{
+		// The user's decision of 2027-01-01 (R-187): a first or last value is carried up to 50 years, at E.
+		years: [-643, -594],
+		grams: 5 * ATTIC_DRACHMA_G,
+		tier: 'E',
+		how: `No price of an ox is known for these years. This is the one of 594 BCE, carried back up to 50 years: 5 drachmas, ${(5 * ATTIC_DRACHMA_G).toFixed(2)} g of silver (derived). Plutarch reports that price some 700 years later.`,
+		cites: [
+			doc(
+				'perrin-solon',
+				'the former sum, according to Demetrius the Phalerian, was the price of an ox'
+			)
 		],
 		source: 'perrin-solon'
 	}
@@ -11767,11 +11781,24 @@ const JOYCE_OUNCE = doc(
 	'The unga or ounce (576 grains of wheat or about 432 grains Troy) was the standard used in weighing metals.'
 );
 /**
- * What a cow was worth in the English courts of Ireland and in the wills of Dublin (R-187, 2027-01-01). The
- * pages quoted were read on their images; the medians are from the entries in
- * docs/research/investigations/R-187-cattle-worth/data/irish-cow-prices.csv, most read only in the search text.
- * Irish money was at par with sterling until 1460. Nothing joins these to the laws' value, or to each other.
+ * What a cow was worth in Ireland from 1260 to 1540 (R-187, 2027-01-01), from sales, the king's
+ * accounts, courts, wills and leases. The pages quoted were read on their images. The entries behind each median
+ * are in docs/research/investigations/R-187-cattle-worth/data/irish-cow-prices.csv; most of the justiciary rolls'
+ * and the wills' were read only in the search text.
+ *
+ * Stated in silver, at the sterling penny's silver in each year as the app has it (Allen–Unger), so that the years
+ * between two values are filled in silver, rated E (`reach`, the user's decision of 2027-01-01). Irish money was at
+ * par with sterling until 1460.
  */
+const PENNY_G = {
+	1260: 1.3506,
+	1276: 1.3318,
+	1351: 1.0774,
+	1412: 0.899,
+	1460: 0.899,
+	1475: 0.7192,
+	1537: 0.6393
+};
 const JUSTICIARY = (volume: 1 | 2 | 3, page: number, quote: string) =>
 	read(
 		volume === 3
@@ -11780,19 +11807,82 @@ const JUSTICIARY = (volume: 1 | 2 | 3, page: number, quote: string) =>
 		`https://archive.org/details/calendarofjustic0${volume}irel`,
 		quote
 	);
+const IRISH_DOCUMENTS = (volume: 2 | 4, page: number, quote: string) =>
+	read(
+		`Sweetman, H. S. (Ed.) (1875–1886). Calendar of Documents Relating to Ireland (Vol. ${volume}). London: Longman, p. ${page}`,
+		`https://archive.org/details/calendarofdocume0${volume}grea_0`,
+		quote
+	);
+const IRISH_PIPE_ROLLS = (report: 36 | 37, page: number, quote: string) =>
+	read(
+		`${report === 36 ? 'Thirty-sixth' : 'Thirty-seventh'} Report of the Deputy Keeper of the Public Records in Ireland (${report === 36 ? 1904 : 1905}), appendix: accounts in the pipe rolls of the Irish Exchequer. Dublin: Stationery Office, p. ${page}`,
+		`https://archive.org/details/op125503${report === 36 ? 1 : 2}-1001`,
+		quote
+	);
+const ST_MARYS = (volume: 1 | 2, page: number, quote: string) =>
+	read(
+		`Gilbert, J. T. (Ed.) (1884). Chartularies of St. Mary’s Abbey, Dublin (Vol. ${volume}). London: Longman, p. ${page}`,
+		`https://archive.org/details/chartulariesofst000${volume}john`,
+		quote
+	);
+const HOLY_TRINITY = (page: number, quote: string) =>
+	read(
+		`Mills, J. (Ed.) (1891). Account Roll of the Priory of the Holy Trinity, Dublin, 1337–1346. Dublin: Royal Society of Antiquaries of Ireland, p. ${page}`,
+		'https://archive.org/details/accountrollofpri00holy',
+		quote
+	);
+const ULSTER_1260 = read(
+	'Ancient Exchequer Accounts of Ulster, A.D. 1260–62. (1855). Ulster Journal of Archaeology, 3, p. 158',
+	'https://archive.org/details/jstor-20608757',
+	'John Byset 7 cows, the price of each cow being 40d., for making a distress.'
+);
+const ORMOND = (volume: 2 | 3, page: number, quote: string) =>
+	read(
+		`Curtis, E. (Ed.) (${volume === 2 ? 1934 : 1935}). Calendar of Ormond Deeds (Vol. ${volume}). Dublin: Stationery Office for the Irish Manuscripts Commission, p. ${page}`,
+		`https://www.irishmanuscripts.ie/product/ormond-deeds-${volume}/`,
+		quote
+	);
 const DUBLIN_WILL = read(
 	'Berry, H. F. (Ed.) (1898). Register of Wills and Inventories of the Diocese of Dublin, 1457–1483. Dublin: University Press for the Royal Society of Antiquaries of Ireland, p. 94',
 	'https://archive.org/details/registerofwillsi00royarich',
 	'11 cows, each cow worth 5s; sum total 55s.'
 );
-const IRISH_COW_PRICES: AncientAnchor[] = [
+const DUBLIN_WILLS_HOW =
+	'A cow in the wills and inventories of the diocese of Dublin: most often 5 shillings of Irish money, and in most of 44 entries between 3s 4d and 5s (derived).';
+const IRISH_COW_PRICES: Standard[] = [
 	{
-		years: [1295, 1314] as const,
-		hub: 'GBP',
-		pence: 60,
-		low: 48,
-		high: 80,
-		tier: 'C' as const,
+		years: [1260, 1261],
+		grams: 40 * PENNY_G[1260],
+		tier: 'D',
+		source: 'ulster-exchequer-1260',
+		how: `A cow in Ulster in the king’s accounts, 1260–1261: 40 pence, ${(40 * PENNY_G[1260]).toFixed(0)} g of silver (derived). One entry, and a valuation.`,
+		cites: [ULSTER_1260]
+	},
+	{
+		years: [1276, 1294],
+		grams: 60 * PENNY_G[1276],
+		low: 44 * PENNY_G[1276],
+		high: 81.4 * PENNY_G[1276],
+		tier: 'C',
+		source: 'irish-pipe-rolls',
+		how: 'A cow in the king’s accounts for Ireland, 1276–1294: 60 pence, the median of nine entries between 40 and 81 pence (derived). Four are herds or cows the government bought or sold: 20 for £4 18s 8d (59 pence each), 280 for £95 (81 pence), 60 for £17 6s 8d (69 pence) and 14 for 51s 4d (44 pence).',
+		cites: [
+			IRISH_DOCUMENTS(2, 258, 'for 20 cows bought by him for the K.’s use'),
+			IRISH_PIPE_ROLLS(
+				36,
+				53,
+				'95l. from sale of 280 cows out of prey of Thomund; 17l. 6s. 8d. from sale of 60 cows thereof'
+			),
+			IRISH_PIPE_ROLLS(37, 30, '51s. 4d. from John de Stratton for 14 cows'),
+			IRISH_DOCUMENTS(4, 66, 'six cows and 4 bullocks, worth 4s. each')
+		]
+	},
+	{
+		years: [1295, 1314],
+		grams: 60 * PENNY_G[1276],
+		low: 48 * PENNY_G[1276],
+		high: 80 * PENNY_G[1276],
+		tier: 'C',
 		source: 'irish-justiciary-rolls',
 		how: 'A cow in the English courts of Ireland, 1295–1314: 5 shillings, the median of 59 entries (derived). Four in five lie between 4 shillings and half a mark (6s 8d). Most are valuations, not sales. Irish money was then at par with sterling.',
 		cites: [
@@ -11802,32 +11892,114 @@ const IRISH_COW_PRICES: AncientAnchor[] = [
 		]
 	},
 	{
-		years: [1460, 1483] as const,
-		hub: 'X-IEO',
-		pence: 60,
-		low: 40,
-		high: 80,
-		tier: 'D' as const,
+		years: [1318, 1318],
+		grams: 80 * PENNY_G[1276],
+		low: 80 * PENNY_G[1276],
+		high: 120 * PENNY_G[1276],
+		tier: 'D',
+		source: 'st-marys-dublin',
+		how: 'A cow near Dublin in November 1318, after the Bruces’ war: the sheriff took the abbey’s cows for debt at 6s 8d each. The abbey writes that a cow was sold back to it at 10 shillings, the high figure.',
+		cites: [
+			ST_MARYS(1, 262, 'xxx. vaccas, precio cujuslibet vi. solidorum et viii. denariorum'),
+			ST_MARYS(1, 261, 'Revenditur nobis … vacca pro x. solidis')
+		]
+	},
+	{
+		years: [1337, 1343],
+		grams: 72 * PENNY_G[1276],
+		low: 48 * PENNY_G[1276],
+		high: 99 * PENNY_G[1276],
+		tier: 'D',
+		source: 'holy-trinity-dublin',
+		how: 'Worked out from oxen (derived): the priory of the Holy Trinity, Dublin, bought nine for its ploughs in 1337–1343, at 5 shillings to 8s 3d, the median 80 pence. In six Irish entries of 1305–1318 that price both, a cow is worth nine tenths of an ox: 72 pence. The accounts price no cow.',
+		cites: [
+			HOLY_TRINITY(22, 'And in 3 oxen bought of William the bailiff, for same, 24s. 8d.'),
+			HOLY_TRINITY(36, 'Also in 2 oxen bought for ploughs, 13s.'),
+			JUSTICIARY(2, 236, '60 oxen, value 24l., 17 afers (value 110s.), 80 cows (28l.)')
+		]
+	},
+	{
+		years: [1356, 1358],
+		grams: 80 * PENNY_G[1351],
+		low: 60 * PENNY_G[1351],
+		high: 96 * PENNY_G[1351],
+		tier: 'D',
+		source: 'ormond-deeds',
+		how: 'A cow in the Earl of Ormond’s courts, 1356–1358: half a mark, 6s 8d, the middle of three herds said to be stolen. They are 20 cows at half a mark each, 400 worth £100 (5 shillings each) and 100 worth £40 (8 shillings each). These are what accusers said, not sales.',
+		cites: [
+			ORMOND(2, 46, 'robbed Matthew de Loundres of twenty cows, each worth a half mark'),
+			ORMOND(2, 49, 'four hundred cows worth 100l.')
+		]
+	},
+	{
+		years: [1402, 1404],
+		grams: 80 * PENNY_G[1351],
+		low: 40 * PENNY_G[1351],
+		high: 80 * PENNY_G[1351],
+		tier: 'D',
+		source: 'ormond-deeds',
+		how: 'A cow in the Earl of Ormond’s lands, 1402–1404: half a mark, 6s 8d, in five of seven entries in his courts and leases. A lease of 1404 has nine cows at 40 pence, the low figure. One entry has three cows at 20 shillings each, which is left out of the range. Most are what jurors said of stolen cattle.',
+		cites: [
+			ORMOND(2, 258, 'robbed Henry Smyth of 16 cows, each worth half a mark'),
+			ORMOND(2, 275, 'robbed William son of Peter le Botiller of one cow worth 6s. 8d.'),
+			ORMOND(2, 272, 'nine cows, each worth 40d.')
+		]
+	},
+	{
+		years: [1428, 1428],
+		grams: 60 * PENNY_G[1412],
+		tier: 'D',
+		source: 'ormond-deeds',
+		how: `A cow in the Earl of Ormond’s court, 1428: 5 shillings each for sixty said to be stolen, ${(60 * PENNY_G[1412]).toFixed(0)} g of silver (derived). One entry. The penny had lost a sixth of its silver in 1412.`,
+		cites: [ORMOND(3, 63, 'of sixty cows each worth 5s.')]
+	},
+	{
+		years: [1452, 1452],
+		grams: 80 * PENNY_G[1412],
+		tier: 'D',
+		source: 'ormond-deeds',
+		how: `A cow in a contract of the Earl of Ormond, February 1452: 228 cows, at 6s 8d each if paid in money, ${(80 * PENNY_G[1412]).toFixed(0)} g of silver (derived).`,
+		cites: [ORMOND(3, 169, '228 kine, the price of every cow 6s. 8d., or the sum thereof in money')]
+	},
+	{
+		years: [1460, 1483],
+		// 60 Irish pence, 1¼ to the sterling penny in 1460 and 1475: the two years' silver, in the middle.
+		grams: (60 / 1.25) * Math.sqrt(PENNY_G[1460] * PENNY_G[1475]),
+		low: (40 / 1.5) * PENNY_G[1475],
+		high: (80 / 1.25) * PENNY_G[1460],
+		tier: 'D',
 		source: 'dublin-wills-1898',
-		how: 'A cow in the wills and inventories of the diocese of Dublin: most often 5 shillings of Irish money, and in most of 44 entries between 3s 4d and 5s (derived). Irish coins lost silver in these years, so what 5 shillings weighed changed from one year to the next.',
+		how: `${DUBLIN_WILLS_HOW} In silver, at the Irish pound’s rates of 1460 and 1475, 1¼ to the pound sterling: 43 g and 35 g, here the middle (derived). Irish coins lost silver in these years, so what 5 shillings weighed changed from one year to the next.`,
 		cites: [DUBLIN_WILL]
+	},
+	{
+		years: [1537, 1540],
+		grams: (120 / 1.5) * PENNY_G[1537],
+		low: (120 / 1.5) * PENNY_G[1537],
+		high: (120 / (4 / 3)) * PENNY_G[1537],
+		tier: 'D',
+		source: 'st-marys-dublin',
+		how: 'A fat cow in leases of the abbey’s churches in Meath, 1537–1540: 28 for £14, or 17 or £8 10s, 10 shillings each of Irish money. In silver at 1½ Irish to the pound sterling, the rate of 1487; at 1⅓, that of 1561, the high figure (derived).',
+		cites: [
+			ST_MARYS(2, 88, 'xxviii. vaccas pingues et habiles, precii xiiii. li.'),
+			ST_MARYS(2, 88, 'reddendo per annum xvii. vaccas vel viii. li. x. s.')
+		]
 	}
-].map(({ years: [from, to], hub, pence, low, high, tier, source, how, cites }) => {
-	checked(`IRISH_COW ${from}–${to}`, cites);
-	return {
-		year: (from + to) / 2,
-		span: (to - from) / 2,
-		// Cows to the pound.
-		value: 240 / pence,
-		low: 240 / high,
-		high: 240 / low,
-		hub,
-		tier,
-		source,
-		alone: true,
-		note: `${how} ${cites.map(citeText).join(' ')}`
-	};
-});
+];
+/** The wills' price in the Irish money they state it in, for conversions to that money alone. */
+const IRISH_COW_IN_IRISH_MONEY: AncientAnchor = {
+	year: 1471.5,
+	span: 11.5,
+	// Cows to the pound.
+	value: 240 / 60,
+	low: 240 / 80,
+	high: 240 / 40,
+	hub: 'X-IEO',
+	ownHub: true,
+	tier: 'D',
+	source: 'dublin-wills-1898',
+	note: `${DUBLIN_WILLS_HOW} ${citeText(DUBLIN_WILL)}`
+};
 const IRISH_COW: Standard[] = [
 	{
 		years: [600, 1105],
@@ -17891,8 +18063,10 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{
 		id: 'X-IEB',
 		hub: 'XAG',
-		reach: REACH,
-		anchors: [...anchorsOf(IRISH_COW), ...IRISH_COW_PRICES]
+		// Up to 200 years between two values, in silver (R-187, the user's decision): tested on England's oxen, it is
+		// typically 22% out and nine times in ten within 1.72. The one gap over a century is 1107–1259.
+		reach: 200,
+		anchors: [...anchorsOf([...IRISH_COW, ...IRISH_COW_PRICES]), IRISH_COW_IN_IRISH_MONEY]
 	},
 	{ id: 'X-XOX', hub: 'XAG', reach: 0, anchors: anchorsOf(ATHENS_OX) },
 	{ id: 'X-HUD', hub: 'XAU', reach: REACH, anchors: anchorsOf(HUNGARY_GOLD_STANDARDS) },

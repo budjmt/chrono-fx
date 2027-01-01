@@ -6015,7 +6015,6 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 			(0.75 * 432 * 0.06479891) / 31.1034768,
 			1e-5
 		);
-		expect(run(1, 'X-IEB', 1200, 'XAG', 1200, 'cti').ok).toBe(false);
 	});
 
 	it('prices cattle in Babylonia, Delos and Roman Egypt, and not between (R-187)', () => {
@@ -6029,26 +6028,55 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 			expect(run(1, 'X-XCT', year, 'XAG', year, 'cti').ok, `${year}`).toBe(false);
 	});
 
-	it('values the Irish milch cow at 5 shillings in 1295–1314 and 1460–1483, and not between (R-187)', () => {
-		for (const year of [1295, 1305, 1314]) {
-			const r = run(1, 'X-IEB', year, 'GBP', year, 'cti');
-			near(amount(r), 0.25, 1e-5);
-			expect(r).toMatchObject({ tier: 'C' });
+	it('values the Irish cow by its prices from 1260 to 1483 (R-187)', () => {
+		const pence = (year: number, to = 'GBP') => {
+			const r = run(1, 'X-IEB', year, to, year, 'cti');
+			return { d: amount(r) * 240, tier: r.ok && r.tier };
+		};
+		for (const [year, d, tier] of [
+			[1260, 40, 'D'], // Ulster: “the price of each cow being 40d.”
+			[1276, 60, 'C'],
+			[1294, 60, 'C'],
+			[1295, 60, 'C'],
+			[1314, 60, 'C'],
+			[1318, 80, 'D'],
+			[1337, 72, 'D'], // nine tenths of an ox at 80 pence
+			[1356, 80, 'D'], // the Ormond deeds: “twenty cows, each worth a half mark”
+			[1403, 80, 'D'],
+			[1428, 60, 'D'], // “sixty cows each worth 5s.”
+			[1452, 80, 'D'] // “228 kine, the price of every cow 6s. 8d.”
+		] as const) {
+			near(pence(year).d, d, 1e-4);
+			expect(pence(year).tier, `${year}`).toBe(tier);
 		}
-		for (const year of [1460, 1471, 1483]) {
-			const r = run(1, 'X-IEB', year, 'X-IEO', year, 'cti');
-			near(amount(r), 0.25, 1e-5);
-			expect(r).toMatchObject({ tier: 'D' });
-		}
-		for (const year of [1107, 1294, 1315, 1459, 1484])
-			expect(run(1, 'X-IEB', year, 'XAG', year, 'cti').ok, `${year}`).toBe(false);
+		// The wills state it in Irish money, whose silver fell between 1460 and 1475.
+		for (const year of [1460, 1471, 1483]) near(pence(year, 'X-IEO').d, 60, 1e-5);
+		near(pence(1460).d, 48 * Math.sqrt(0.7192 / 0.899), 1e-3);
 	});
 
-	it('values the early Greek ox at Solon’s five drachmas, E, in 594 BCE only (R-089)', () => {
+	it('fills the Irish cow between its known values in silver, rated E, up to 200 years (R-187)', () => {
+		const grams = (year: number) => {
+			const r = run(1, 'X-IEB', year, 'XAG', year, 'cti');
+			expect(r, `${year}`).toMatchObject({ ok: true, tier: 'E' });
+			return amount(r) * 31.1034768;
+		};
+		// Half-way, in ratio, between the annals' 21 g of 1106 and Ulster's 54 g of 1260.
+		near(grams(1183), Math.sqrt(0.75 * 432 * 0.06479891 * 40 * 1.3506), 1e-4);
+		for (const year of [
+			1107, 1259, 1262, 1275, 1316, 1330, 1344, 1380, 1415, 1440, 1459, 1484, 1500
+		]) {
+			expect(grams(year)).toBeGreaterThan(20);
+			expect(grams(year)).toBeLessThan(107);
+		}
+	});
+
+	it('values the early Greek ox at Solon’s five drachmas, E, in 594 BCE and 50 years before (R-089, R-187)', () => {
 		const r = run(1, 'X-XOX', -593, 'XAG', -593, 'cti');
 		near(amount(r), (5 * 4.31) / 31.1034768, 1e-5);
 		expect(r).toMatchObject({ tier: 'E' });
-		for (const year of [-749, -620, -594, -592])
+		for (const year of [-594, -643])
+			near(amount(run(1, 'X-XOX', year, 'XAG', year, 'cti')), amount(r), 1e-6);
+		for (const year of [-749, -644, -592])
 			expect(run(1, 'X-XOX', year, 'XAG', year, 'cti').ok, `${year}`).toBe(false);
 	});
 
@@ -6083,12 +6111,19 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		const go = run(1, 'X-INX', -250, 'XAG', -250, 'cti');
 		near(amount(go) * OZ, 12 * 3.3, 1e-5);
 		expect(go).toMatchObject({ tier: 'E' });
-		expect(run(1, 'X-INX', 500, 'XAG', 500, 'cti').ok).toBe(false);
-		expect(run(1, 'X-INX', -900, 'XAG', -900, 'cti').ok).toBe(false);
+		// Carried 50 years at each end, and no further (R-187).
+		for (const year of [-349, 450])
+			near(amount(run(1, 'X-INX', year, 'XAG', year, 'cti')) * OZ, 39.6, 1e-5);
+		for (const year of [-900, -350, 451])
+			expect(run(1, 'X-INX', year, 'XAG', year, 'cti').ok, `${year}`).toBe(false);
 		// The Vendidad's commentary: 12 stērs of 4 drachms.
 		near(amount(run(1, 'X-IRO', 600, 'X-XSN', 600, 'cti')), 48, 1e-5);
 		expect(run(1, 'X-IRO', 600, 'X-XSN', 600, 'cti')).toMatchObject({ tier: 'D' });
-		expect(run(1, 'X-IRO', 300, 'X-XSN', 300, 'cti').ok).toBe(false);
+		const carried = run(1, 'X-IRO', 451, 'X-XSN', 451, 'cti');
+		near(amount(carried), 48, 1e-5);
+		expect(carried).toMatchObject({ tier: 'E' });
+		for (const year of [300, 450])
+			expect(run(1, 'X-IRO', year, 'X-XSN', year, 'cti').ok, `${year}`).toBe(false);
 		// The Saxon solidus of 797, a year-old ox or 12 pence; a grown one counted for two.
 		near(amount(run(1, 'X-DEY', 800, 'X-XFD', 800, 'cti')), 12, 1e-5);
 		near(amount(run(2, 'X-DEY', 800, 'X-XCT', 800, 'cattle')), 1, 1e-6);

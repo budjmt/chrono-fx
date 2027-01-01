@@ -6668,10 +6668,26 @@ Asked for by the user. The [report](investigations/R-187-cattle-worth/REPORT.md)
 | Cow, Roman Egypt  | 124–128 CE    | 87 drachmas, mean of three        | D    | [P.Sarap. 10](https://aquila.zaw.uni-heidelberg.de/hgv/17024) and [11](https://aquila.zaw.uni-heidelberg.de/hgv/17025)                                                                                         |
 
 - **Wales and Scotland hold.** A cow at Ruthin in 1295 was 5 shillings, the law's 60 pence. The king of Scots sold 40 at 60 pence and took 20 at 36 in 1264–66, around the law's 48.
-- **Two irregular gaps stay in Ireland:** 1461–1474 and 1476–1483 have a value in Irish money only, as the app rates that money against sterling in 1460 and 1475 alone.
 - **Weight:** today's animal gives about twice the meat of an English ox of 1548, and “in cattle” now says so.
 
-**Proposed, not built:** fill between two values of one society up to 200 years apart, and carry the first or last up to 50 years, in silver, at E. Tested on England, filling is typically 22% off over 200 years and at worst 2.5 times. The user decides.
+**Ireland's gaps, filled from its own records (same day).** The user asked for real prices before any rule. In silver, at the sterling penny's own (derived):
+
+| Years     | A cow                                | Silver  | Tier | Source                                                                                                                                                     |
+| --------- | ------------------------------------ | ------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1260–1261 | 40 pence                             | 54 g    | D    | [Ulster's pipe roll](https://archive.org/details/jstor-20608757), 1855, p. 158                                                                             |
+| 1276–1294 | 60 pence, median of nine             | 80 g    | C    | [36th](https://archive.org/details/op1255031-1001) and [37th](https://archive.org/details/op1255032-1001) Reports of the Deputy Keeper; Sweetman II and IV |
+| 1318      | 80 pence, to 120                     | 107 g   | D    | [St Mary's Abbey I](https://archive.org/details/chartulariesofst0001john), pp. 261–262                                                                     |
+| 1337–1343 | 72 pence, nine tenths of an ox at 80 | 96 g    | D    | [Holy Trinity](https://archive.org/details/accountrollofpri00holy), pp. 22–23, 35–36                                                                       |
+| 1356–1358 | 80 pence                             | 86 g    | D    | [Ormond Deeds II](https://www.irishmanuscripts.ie/product/ormond-deeds-2/), pp. 46, 49                                                                     |
+| 1402–1404 | 80 pence, five of seven              | 86 g    | D    | The same, pp. 256–258, 272, 275                                                                                                                            |
+| 1428      | 60 pence                             | 54 g    | D    | [Ormond Deeds III](https://www.irishmanuscripts.ie/product/ormond-deeds-3/), p. 63                                                                         |
+| 1452      | 80 pence                             | 72 g    | D    | The same, p. 169                                                                                                                                           |
+| 1537–1540 | 120 pence Irish                      | 51–58 g | D    | [St Mary's Abbey II](https://archive.org/details/chartulariesofst0002john), pp. 82, 88                                                                     |
+
+- **The rest is filled, at E (the user, 2027-01-01):** between two values of one society up to 200 years apart, in silver. On Ireland's own prices of 1356–1452 it would have been 1.01 to 1.75 times out.
+- **First and last values are carried 50 years, at E:** Greece 644–595 BCE, Iran 451–500, India 350–301 BCE and 401–450. No price was found there.
+- **The Sasanian ox is the lowest of three grades:** 12, 14 or 30 stērs (Gignoux, [Dirham i](https://www.iranicaonline.org/articles/dirham/dirham-i-in-pre-islamic-iran/)). 120 drachms is now the high figure.
+- **Licence:** the _Calendar of Ormond Deeds_ is the Irish Manuscripts Commission's, free to read. Only figures and short quotations are used.
 
 ### Georgia's coupon and its rouble of 1921 (2027-01-01, R-174)
 

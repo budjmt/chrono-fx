@@ -225,7 +225,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-184](#r-184) | Phoenician shekels of Tyre and Sidon, and links from coin standards              | P3  | done       | Claude Code |                                              |
 | [R-185](#r-185) | Dutch prices, 1800–1899: the guilder against British prices                      | P2  | done       | Claude Code | R-179                                        |
 | [R-186](#r-186) | Late antique wheat, 300–700: thin years, and prices outside Egypt                | P2  | done       | Claude Code |                                              |
-| [R-187](#r-187) | How a cow's worth changed within each society                                    | P2  | claimed    | Claude Code | R-181, R-186                                 |
+| [R-187](#r-187) | How a cow's worth changed within each society                                    | P2  | done       | Claude Code | R-181, R-186                                 |
 | [R-188](#r-188) | Context lines for three quotations: Sibir, Luxembourg, the Dzungars              | P3  | done       | Claude Code | R-180                                        |
 | [R-189](#r-189) | Cotton cloth as small change in the Dzungar Khanate                              | P3  | done       | Claude Code | R-175, R-180                                 |
 
@@ -8381,12 +8381,14 @@ A cow or ox used as money has a value in metal in one year, or a few, of the cen
 - **Then propose** how to carry each unit's value to its years without one, with limits and tiers drawn from that evidence. The user decides before anything is built.
 - **Agreed:** a note, wherever cattle link two eras, that today's animal gives more meat: about twice that of an English ox in 1548.
 
-**Researched 2027-01-01** ([report](investigations/R-187-cattle-worth/REPORT.md)):
+**Done 2027-01-01** (the commits named R-187; [report](investigations/R-187-cattle-worth/REPORT.md)):
 
 - **Two values were wrong, and are corrected:** Ireland's link of 1497 and India's price of a cow.
 - **Six dated values are added:** the Irish cow in 1295–1314 and 1460–1483, and cattle in Babylonia (two), on Delos and in Roman Egypt.
 - **The note on weight is in.**
-- **The rule waits for the user:** fill between two values of one society up to 200 years apart, and carry the first or last up to 50 years, in silver, at E.
+- **The user's answer, the same day:** look for real prices in the gaps first; the rule is fine for what is left.
+- **Ireland:** nine more dated values, 1260–1540. Every year from 600 to 1500 now has one, or is filled between two (E).
+- **Greece, Iran, India:** no further price found. The first or last is carried 50 years (E).
 
 **What would improve it:** the books named at the end of the report. Most are for loan or download, and the user decides on those.
 

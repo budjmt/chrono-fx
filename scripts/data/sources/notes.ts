@@ -208,7 +208,7 @@ export const NOTES: Note[] = [
 	// Cattle as money: why each is a currency of its own, and how they are tied together (R-181).
 	{
 		id: 'X-XOX',
-		text: 'Only 594 BCE has a value in metal. Homer and Draco count worth in oxen but give no price for one. The years begin about 750 BCE, a usual date for Homer; the custom may be older. “In cattle” works in every year, with one ox as one head, but that counts animals, not worth. For what an ox cost later, when Athens used coins, see Cattle (a head).',
+		text: 'Only 594 BCE has a value in metal. It is carried back 50 years, rated E; before that there is none. Homer and Draco count worth in oxen but give no price for one. The years begin about 750 BCE, a usual date for Homer; the custom may be older. “In cattle” works in every year, with one ox as one head, but that counts animals, not worth. For what an ox cost later, when Athens used coins, see Cattle (a head).',
 		cites: [
 			doc('ridgeway-1892', 'in Homer, all values are expressed in so many oxen'),
 			doc(
@@ -264,7 +264,7 @@ export const NOTES: Note[] = [
 	},
 	{
 		id: 'X-IEB',
-		text: 'Its value comes from three places: the law texts and annals up to 1106, the English courts from 1295 to 1314, and the wills of Dublin from 1460 to 1483. A cow was worth about three times as much silver in 1295 as in the law texts. No value is known for the years between, so they have none here. In the famine of 1497 a milch cow went for two cows in calf and a shilling or more, which is not a usual price.',
+		text: 'Its value comes from the law texts and annals up to 1106, and from the king’s accounts, courts, leases and wills after 1260. A cow was worth about three times as much silver around 1300 as in the law texts. Between two known values, the years are filled in and rated E: 1107–1259 is the longest such gap. In the famine of 1497 a milch cow went for two cows in calf and a shilling or more, which is not a usual price.',
 		cites: [IRISH_FAMINE]
 	},
 	{
@@ -284,12 +284,12 @@ export const NOTES: Note[] = [
 	},
 	{
 		id: 'X-INX',
-		text: 'The Vedas give few prices, and where no unit is named it was probably the cow. Later Vedic texts also name a weight of gold. Later law books still counted some gifts and penances in cows. The one price known is for two oxen, in a Buddhist birth story, so only 300 BCE – 400 CE has a value in silver. That’s when the stories are dated. The years begin about 1000 BCE, by when most scholars think that the Rigveda was complete. Other estimates are earlier, and the custom may be older.',
+		text: 'The Vedas give few prices, and where no unit is named it was probably the cow. Later Vedic texts also name a weight of gold. Later law books still counted some gifts and penances in cows. The one price known is for two oxen, in a Buddhist birth story, so only 300 BCE – 400 CE has a value in silver. That’s when the stories are dated. It is carried 50 years further at each end. The years begin about 1000 BCE, by when most scholars think that the Rigveda was complete. Other estimates are earlier, and the custom may be older.',
 		cites: [...CATTLE_MONEY_QUOTES['X-INX']!, RIGVEDA_DATE]
 	},
 	{
 		id: 'X-IRO',
-		text: 'The Vendidad, the Avesta’s book of law, sets some pledges by the worth of a sheep or an ox, and the fees of healers and of priests who cleansed people in livestock, or another reward if that couldn’t be paid. The text is older than the Sasanian empire, and how much older is disputed. The years here are the empire’s. Its value comes from a commentary that counts in drachms and may be later than the empire.',
+		text: 'The Vendidad, the Avesta’s book of law, sets some pledges by the worth of a sheep or an ox, and the fees of healers and of priests who cleansed people in livestock, or another reward if that couldn’t be paid. The text is older than the Sasanian empire, and how much older is disputed. The years here are the empire’s. Its value comes from a commentary that counts in drachms and may be later than the empire. It is used for the empire’s last 150 years, and carried back to 451.',
 		cites: CATTLE_MONEY_QUOTES['X-IRO']!
 	},
 	{

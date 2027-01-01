@@ -268,6 +268,11 @@ const OX_ISTIRS = VENDIDAD('35, notes 2 and 3, from the Pahlavi commentary', [
 	'To the amount of 12 istîrs (=48 dirhems)',
 	'An istîr (στατήρ) is as much as 4 dirhems (δραχμή).'
 ]);
+const OX_GRADES = read(
+	'Gignoux, P. (1995). Dirham i. In Pre-Islamic Iran. Encyclopædia Iranica, VII/4, pp. 424–428',
+	'https://www.iranicaonline.org/articles/dirham/dirham-i-in-pre-islamic-iran/',
+	'a cow 12, 14, or 30 stērs, depending on whether it was of inferior, medium, or superior quality (Vd. 7.41)'
+);
 const HEALER = VENDIDAD(
 	'85',
 	'he shall heal the master of a house for the value of an ox of low value; he shall heal the lord of a borough for the value of an ox of average value; he shall heal the lord of a town for the value of an ox of high value'
@@ -352,6 +357,19 @@ interface Value {
 /** Grams in a Roman pound, and the bronze that a pound of silver bought. */
 const ROMAN_POUND = 322.8;
 const BRONZE_TO_SILVER = 120;
+/**
+ * A society's first or last value, carried up to 50 years beyond its own years where none is known: the user's
+ * decision of 2027-01-01 (R-187), always E. At the pace of Athens's ox after 594 BCE, a value is
+ * nearly 2 times out after 50 years (the report).
+ */
+const JATAKA_CARRIED = (way: 'back' | 'on'): Omit<Value, 'years'> => ({
+	each: (12 * KAHAPANA) / TROY_OUNCE,
+	hub: 'XAG',
+	tier: 'E',
+	source: 'jataka-257',
+	how: `No price of a cow or an ox is known for these years. This is the birth story’s, carried ${way} up to 50 years: 12 kahāpaṇas, ${(12 * KAHAPANA).toFixed(0)} g of silver (derived). The story doesn’t name the coin’s metal.`,
+	cites: [JATAKA_OXEN, JATAKA_KAHAPANA]
+});
 const OX_OF_ROME = (100 * ROMAN_POUND) / BRONZE_TO_SILVER;
 
 /** Grams of silver in a punch-marked kārṣāpaṇa (KARSHAPANA_STANDARDS, ancient.ts); kahāpaṇa is its name in Pali. */
@@ -446,16 +464,31 @@ const VALUES: Record<CurrencyId, Value[]> = {
 			source: 'jataka-257',
 			how: `An ox in a Buddhist birth story, where a king orders 24 kahāpaṇas paid for two: 12 each, ${(12 * KAHAPANA).toFixed(0)} g of silver by the punch-marked coin’s 3.3 g (derived). The stories are dated between 300 BCE and 400 CE. The story doesn’t name the metal. C. Rhys Davids thought the common coin was bronze, but 12 of those would be worth only about a gram of silver.`,
 			cites: [JATAKA_OXEN, JATAKA_KAHAPANA, JATAKA_DATE]
-		}
+		},
+		{ ...JATAKA_CARRIED('back'), years: [-349, -300] },
+		{ ...JATAKA_CARRIED('on'), years: [401, 450] }
 	],
 	'X-IRO': [
 		{
 			years: [501, 651],
 			each: 48,
+			low: 48,
+			high: 120,
 			hub: 'X-XSN',
 			tier: 'D',
 			source: 'vendidad-1880',
-			how: 'An ox in the Vendidad, the Avesta’s book of law: 12 stērs, or 48 drachms, by the commentary in Middle Persian. The commentary isn’t dated and may be later than the Sasanian empire. It doesn’t say whose drachms these are; the last Sasanian ones are used.',
+			how: 'An ox in the Vendidad, the Avesta’s book of law: 12 stērs, or 48 drachms, by the commentary in Middle Persian. The commentary isn’t dated and may be later than the Sasanian empire. It doesn’t say whose drachms these are; the last Sasanian ones are used. This is an ox of low value: another passage has a cow at 12, 14 or 30 stērs, and 30 is the high figure.',
+			cites: [OX_ISTIRS, OX_GRADES]
+		},
+		{
+			years: [451, 500],
+			each: 48,
+			low: 48,
+			high: 120,
+			hub: 'X-XSN',
+			tier: 'E',
+			source: 'vendidad-1880',
+			how: 'No price of an ox is known for these years. This is the Vendidad commentary’s, carried back up to 50 years from 501: 12 stērs, or 48 drachms. The commentary isn’t dated.',
 			cites: [OX_ISTIRS]
 		}
 	],

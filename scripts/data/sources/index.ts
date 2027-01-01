@@ -11768,6 +11768,90 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://celt.ucc.ie/published/T100001A.html'
 		}
 	},
+	'ulster-exchequer-1260': {
+		id: 'ulster-exchequer-1260',
+		name: 'Ulster in the Irish pipe rolls, 1260–1262',
+		url: 'https://archive.org/details/jstor-20608757',
+		license: 'Public domain (1855)',
+		ref: {
+			type: 'article',
+			author: 'Ferguson, J. F. (transcriber and translator)',
+			date: '1855',
+			title: 'Ancient Exchequer Accounts of Ulster, A.D. 1260–62',
+			detail: 'vol. 3, p. 158',
+			publisher: 'Ulster Journal of Archaeology',
+			url: 'https://archive.org/details/jstor-20608757',
+			retrieved: '2027-01-01'
+		}
+	},
+	'irish-pipe-rolls': {
+		id: 'irish-pipe-rolls',
+		name: 'The king’s accounts for Ireland: cows bought and sold, 1276–1294',
+		url: 'https://archive.org/details/op1255031-1001',
+		license:
+			'Public domain (1877–1905); the scans are shared for non-commercial use, and only short quotes are taken',
+		ref: {
+			type: 'book',
+			author: 'Public Record Office of Ireland',
+			date: '1904',
+			title:
+				'Thirty-sixth Report of the Deputy Keeper of the Public Records in Ireland: catalogue of accounts in the pipe rolls',
+			detail:
+				'p. 53; thirty-seventh report (1905), pp. 27, 30 and 55; Sweetman, Calendar of Documents Relating to Ireland, vol. 2, pp. 258 and 460, and vol. 4, p. 66',
+			publisher: 'Stationery Office, Dublin',
+			url: 'https://archive.org/details/op1255031-1001',
+			retrieved: '2027-01-01'
+		}
+	},
+	'st-marys-dublin': {
+		id: 'st-marys-dublin',
+		name: 'Chartularies of St. Mary’s Abbey, Dublin: cows in 1318 and 1537–1540',
+		url: 'https://archive.org/details/chartulariesofst0001john',
+		license: 'Public domain (1884)',
+		ref: {
+			type: 'book',
+			author: 'Gilbert, J. T. (Ed.)',
+			date: '1884',
+			title: 'Chartularies of St. Mary’s Abbey, Dublin',
+			detail: 'vol. 1, pp. 261–262; vol. 2, pp. 82 and 88',
+			publisher: 'Longman, London',
+			url: 'https://archive.org/details/chartulariesofst0001john',
+			retrieved: '2027-01-01'
+		}
+	},
+	'holy-trinity-dublin': {
+		id: 'holy-trinity-dublin',
+		name: 'Account roll of Holy Trinity Priory, Dublin, 1337–1346',
+		url: 'https://archive.org/details/accountrollofpri00holy',
+		license: 'Public domain (1891)',
+		ref: {
+			type: 'book',
+			author: 'Mills, J. (Ed.)',
+			date: '1891',
+			title: 'Account Roll of the Priory of the Holy Trinity, Dublin, 1337–1346',
+			detail: 'pp. 22–23, 35–36',
+			publisher: 'Royal Society of Antiquaries of Ireland',
+			url: 'https://archive.org/details/accountrollofpri00holy',
+			retrieved: '2027-01-01'
+		}
+	},
+	'ormond-deeds': {
+		id: 'ormond-deeds',
+		name: 'Calendar of Ormond Deeds: what cows were worth, 1356–1452',
+		url: 'https://www.irishmanuscripts.ie/product/ormond-deeds-2/',
+		license:
+			'Irish Manuscripts Commission, free to read; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Curtis, E. (Ed.)',
+			date: '1934',
+			title: 'Calendar of Ormond Deeds, vol. 2, 1350–1413',
+			detail: 'pp. 46, 49, 256–258, 272 and 275; vol. 3, 1413–1509 (1935), pp. 63 and 169',
+			publisher: 'Stationery Office for the Irish Manuscripts Commission, Dublin',
+			url: 'https://www.irishmanuscripts.ie/product/ormond-deeds-2/',
+			retrieved: '2027-01-01'
+		}
+	},
 	'irish-justiciary-rolls': {
 		id: 'irish-justiciary-rolls',
 		name: 'Calendar of the Justiciary Rolls of Ireland: what cows were worth, 1295–1314',
@@ -11779,7 +11863,7 @@ export const SOURCES: Record<string, Source> = {
 			author: 'Mills, J. (Ed.)',
 			date: '1905',
 			title: 'Calendar of the Justiciary Rolls of Ireland',
-			detail: 'vol. 1, p. 8; vol. 2 (1914), p. 20; third volume (Edward II), p. 301',
+			detail: 'vol. 1, p. 8; vol. 2 (1914), pp. 20 and 236; third volume (Edward II), p. 301',
 			publisher: 'Stationery Office, Dublin',
 			url: 'https://archive.org/details/calendarofjustic01irel',
 			retrieved: '2027-01-01'
