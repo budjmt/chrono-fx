@@ -6319,3 +6319,41 @@ Texts: [Gong 2026](https://doi.org/10.5281/zenodo.24329683), a preprint, pp. 11�
 - **Zhu Fenghan's paper:** searched in Chinese and English. Only the reports of the 2021 conference came up.
 - **Zhou Xiang 2019**, on the Qiu Wei he and the Kang ding: the [free page](https://m.fx361.com/news/2019/0404/11515621.html) stops after the first inscription.
 - **Sites that refused:** Zhihu asks for a check, so it was left. Scribd has a copy of Li that its publisher didn't put there, and it wasn't opened.
+**Not read:** van Riel, [Commodity, product and factor prices in the Netherlands, 1800–1913](https://doi.org/10.24416/UU01-DTZOGY) (Utrecht, 2021; CC BY 4.0). It is newer, by the author of the prices that
+Smits and the others used, and may fill 1800–1814. Its files are behind a bot check.
+
+## The Kyrgyz and their sheep (2027-01-01, R-180)
+
+Added: **Sheep (Kyrgyz)**, `X-KGK`, 1856–1857, 18 g of silver, D. The horse and the lambskin were left out.
+
+**That it was a unit of account.** Two people who were there say so, apart from each other:
+
+- **Valikhanov, among the Bugu of Issyk-Kul in 1856** ([_Записки о киргизах_](https://silkadv.com/en/content/zapiski-o-kirgizah), “Мена и торговля”; an unpaged web text). For a sheep, "который принимается за единицу" (which is taken as the unit), traders gave 4 arshins of velveteen or 10 of nankeen. A robe was 4 sheep, a cauldron of 11 spans 8, an axe a young sheep, a bull 6.
+- **Semenov-Tyan-Shansky, July 1857** ([_Путешествие в Тянь-Шань_](<https://ru.wikisource.org/wiki/Путешествие_в_Тянь-Шань_в_1856-1857_годах_(Семёнов-Тян-Шанский)>); p. 311 of the edition of 1947, by Ploskikh's reference). The Bugu and the Sarybagysh were to settle what each owed the other by customary law: the losses were turned into sheep, "служивших в то время как бы монетной единицей при денежных расчётах".
+- **Ploskikh**, [_Киргизы и Кокандское ханство_](https://www.krsu.kg/upload/iblock/1d5/aibzt0pnimfekh70exzjvd1ao7becex9/KyrgyzKokandskoe%20Hanstvo%20Tom%20II.pdf) (2nd ed., 2014), pp. 101–103, follows Semenov. He adds that coins were used too, mostly Kokand's, and that few of them reached the Kyrgyz.
+
+**Which people.** Both write of the "дикокаменные киргизы" or "каракиргизы", today's Kyrgyz, and call the Kazakhs "кайсаки" or "киргиз-кайсаки".
+
+**What it was worth:**
+
+| Source                         | A sheep                                      | In silver roubles (derived)   |
+| ------------------------------ | -------------------------------------------- | ----------------------------- |
+| Valikhanov, in the Kyrgyz auls | "баран принимается за 1 р. сер."             | 1.00, used                    |
+| Valikhanov, at Kashgar         | 8 tenga on average, 5 to 10; 6 to the rouble | 1.33; the range, 0.83 to 1.67 |
+| Valikhanov, and Radloff p. 533 | 3 sheep to a gold tilla (taxes)              | 1.27, at 3.80 to the tilla    |
+| Velyaminov-Zernov (1856)       | 8 tanga in the Khanate of Kokand             | 1.60, at 20 kopecks           |
+
+Radloff's and Velyaminov-Zernov's figures were read in Ploskikh, pp. 135 and 103, and so was the value of the tilla and the tanga (p. 103). The rouble held 18 g of silver. A lamb was 50 kopecks.
+
+**The years** are those of the two accounts. Early in the century Siberian merchants traded with the Kyrgyz by the fox skin (Ploskikh, p. 101), so the sheep isn't carried back. No account after 1857 was found that calls it a unit. Schuyler, at Tokmak in 1873, has a single Kyrgyz judge hear cases of up to "one hundred rubles, five horses, or fifty sheep" ([_Turkistan_ II](https://archive.org/details/turkistannotes02schu), p. 140): 2 roubles a sheep and 20 a horse (derived). That is a limit set under Russian rule, not a unit of trade, so it is only a lead for later years.
+
+**Left out:**
+
+- **The horse.** Nothing read shows prices or payments counted in horses. They were given in bride-gifts, fines and prizes, among other things. Those aren't prices, and none is used here. Schuyler's five horses, above, are a judge's limit.
+- **The lambskin.** Nothing read says that it was used as change. Valikhanov has 12 sheepskins to a sheep, as a rate for goods.
+- **Davies's and Einzig's "Kirghiz".** Einzig has them on p. 107 of the edition of 1966, by [a post of 1996](https://unauthorised.org/anthropology/sci.anthropology/october-1996/0019.html). The page wasn't read: the Internet Archive lends the book, and its search and Google's refuse scripts. So his source, and whether he means the Kazakhs, aren't known.
+- **Golubev (1867)**: "единицей ценности служил баран и соответствовал 1 рублю серебром" ([reprint](https://silkadv.com/ru/node/12869)). He writes of the Kazakhs. It agrees with Valikhanov's rouble, but isn't used for the Kyrgyz.
+- **Radloff's prices**, 1 to 3 roubles by age, are for the steppe between Semipalatinsk and Verny, so the Kazakhs' too (_Aus Sibirien_, 1884).
+- **The yearly surveys of Semirechye, 1882–84**, searched by OCR: no price of a sheep was found.
+
+**Map:** dotted over today's Kyrgyzstan, as the map has no borders for the Kyrgyz then. **Picture:** sheep on the southern shore of Issyk-Kul, 2009 (Commons, CC BY-SA 2.0).

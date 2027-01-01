@@ -4378,6 +4378,18 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://vostlit.narod.ru/Texts/Dokumenty/M.Asien/XIX/1820-1840/Levschin/text18.htm'
 		}
 	},
+	'valikhanov-1856': {
+		id: 'valikhanov-1856',
+		name: 'Valikhanov: what a sheep was worth among the Kyrgyz in 1856',
+		url: 'https://silkadv.com/en/content/zapiski-o-kirgizah',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Валиханов, Ч. Ч.',
+			title: 'Записки о киргизах',
+			url: 'https://silkadv.com/en/content/zapiski-o-kirgizah'
+		}
+	},
 	'qing-pul': {
 		id: 'qing-pul',
 		name: 'Shaanxi Provincial Library: the pul and silver in 1759',

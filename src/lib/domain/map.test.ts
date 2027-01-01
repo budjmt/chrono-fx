@@ -515,6 +515,7 @@ it('draws a unit of account over the countries that shared it', () => {
 	expect(names('X-TRR', 1977)).toHaveLength(10);
 	expect(Object.keys(map.notes).sort()).toEqual([
 		'X-EUA',
+		'X-KGK',
 		'X-TRR',
 		'X-XHO',
 		'X-XOV',
@@ -522,6 +523,11 @@ it('draws a unit of account over the countries that shared it', () => {
 		'XDR',
 		'XEU'
 	]);
+});
+
+it('draws the Kyrgyz sheep over today’s Kyrgyzstan in 1856–57 alone (R-180)', () => {
+	for (const year of [1856, 1857]) expect(refs('X-KGK', year)).toEqual(['t:KG']);
+	for (const year of [1855, 1858]) expect(refs('X-KGK', year)).toEqual([]);
 });
 
 it('draws the SDR over the IMF’s members in the scheme', () => {

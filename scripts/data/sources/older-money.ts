@@ -526,6 +526,19 @@ export const OLDER_MONEY: Currency[] = [
 		metal: 'XAG'
 	},
 	{
+		id: 'X-KGK',
+		name: 'Sheep (Kyrgyz)',
+		aliases: ['sheep', 'баран', 'овца', 'кой', 'Kyrgyz', 'Issyk-Kul'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// The two years in which travellers saw it used: Valikhanov in 1856 and Semenov in 1857 (R-180).
+		validFrom: 1856,
+		validTo: 1857,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
 		id: 'X-XYP',
 		name: 'Yarkand pul',
 		aliases: [
@@ -1213,6 +1226,20 @@ export const LISTED = {
 			'по средней цене минувшего 1827 года, именно по 6 руб. 50 коп.'
 		]
 	),
+	KGK: read(
+		'Ch. Ch. Valikhanov, Записки о киргизах, “Мена и торговля”, on the Kyrgyz of Issyk-Kul in 1856',
+		'https://silkadv.com/en/content/zapiski-o-kirgizah',
+		[
+			'В торговле баран принимается за 1 р. сер., барашек за 50 коп. сер.',
+			'Баран же в Кашгаре стоит от 5 до 10 тенга *68, вообще средняя цена барану 8 тенег.',
+			'6 тенга составляют наш целковый'
+		]
+	),
+	KGKs: read(
+		'P. P. Semenov-Tyan-Shansky, Путешествие в Тянь-Шань в 1856–1857 годах, on settling a feud between two Kyrgyz tribes, July 1857',
+		'https://ru.wikisource.org/wiki/Путешествие_в_Тянь-Шань_в_1856-1857_годах_(Семёнов-Тян-Шанский)',
+		'Все эти потери переводятся на число баранов, служивших в то время как бы монетной единицей при денежных расчётах.'
+	),
 	XYP: read(
 		'Shaanxi Provincial Library, 清朝统一新疆后新疆铸造和流通的货币',
 		'https://www.sxlib.org.cn/dfzy/sczl/wwgjp/qt_5799/201808/t20180806_929563.html',
@@ -1678,6 +1705,28 @@ const XKS_POINTS: Point[] = [
 		cites: [LISTED.XKS]
 	}
 ];
+/**
+ * R-180. The silver rouble held 18 g. The bounds are a sheep's prices at Kashgar, 5 to 10 tenga at 6 to the
+ * rouble, where traders took the sheep to sell. D and not E: the traveller names the rouble and the year.
+ */
+const KGK_POINTS: Point[] = [
+	{
+		years: [1856, 1857],
+		grams: 18,
+		low: 15,
+		high: 30,
+		tier: 'D',
+		source: 'valikhanov-1856',
+		how: 'One sheep: traders among the Kyrgyz of Issyk-Kul took it at 1 silver rouble in 1856, 18 g of silver (derived). At Kashgar a sheep fetched 5 to 10 tenga, 15–30 g, and 8 on average, 24 g (derived). The rate of 1856 is used for 1857 too.',
+		cites: [
+			LISTED.KGK,
+			doc(
+				'ruwiki-rublevik',
+				'с 1764 года и до реформ Советской власти содержание серебра всегда (кроме короткого периода денежной реформы Павла I) оставалось на уровне 18 граммов'
+			)
+		]
+	}
+];
 const XYP_POINTS: Point[] = [
 	{
 		years: [1700, 1756],
@@ -2079,6 +2128,7 @@ export const OLDER_SERIES: AncientSeries[] = [
 	{ id: 'X-XBD', hub: 'XAG', reach: 0, anchors: points('X-XBD', XBD_POINTS) },
 	{ id: 'X-XSB', hub: 'XAG', reach: 0, anchors: points('X-XSB', XSB_POINTS) },
 	{ id: 'X-XKS', hub: 'XAG', reach: 0, anchors: points('X-XKS', XKS_POINTS) },
+	{ id: 'X-KGK', hub: 'XAG', reach: 0, anchors: points('X-KGK', KGK_POINTS) },
 	{ id: 'X-XYP', hub: 'XAG', reach: 0, anchors: points('X-XYP', XYP_POINTS) },
 	{ id: 'X-XDF', hub: 'XAG', reach: 0, anchors: points('X-XDF', XDF_POINTS) },
 	{ id: 'X-XBR', hub: 'XAG', reach: 0, anchors: points('X-XBR', XBR_POINTS) },
@@ -2485,6 +2535,18 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		])
 	],
 	[
+		'X-KGK',
+		read(LISTED.KGK.citation, LISTED.KGK.url, [
+			'Торговые караваны из России, Кашгара и Средней Азии приезжают в Орду на лето или зиму.',
+			'Все эти товары с большою выгодою вымениваются на баранов. Лучший халат из яркенского тимпа, из бумажного армяка продается здесь па 4 барана.',
+			'Сукно, стоящее в Ирбитской ярмарке 1 р. аршин, они выменивают на 2 барана; на барана, … который принимается за единицу, дают 4 аршина верверету, 10 аршин нанки, 10 аршин саржи, 8 аршин ситцу и миткаля',
+			'За большие котлы платится баранами по числу четвертей окружности без трех; так, за котел, в окружности имеющий 11 четвертей, платят 8 баранов. Топор стоит молодого барана',
+			'12 бараньих кож считают за одного барана. Лисий мех берут за барана, куницу - за два барана; два козленка (серкечь) равняются одному барану, а 6 баранов вымениваются на быка.',
+			'В торговле баран принимается за 1 р. сер., барашек за 50 коп. сер.'
+		]),
+		LISTED.KGKs
+	],
+	[
 		'X-XYP',
 		wiki(
 			'Xinjiang coins',
@@ -2693,6 +2755,7 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 export const OLDER_LANGUAGES: Record<string, string> = {
 	'X-CNO': 'zh',
 	'X-XKS': 'ru',
+	'X-KGK': 'ru',
 	'X-XYP': 'zh',
 	'X-XDF': 'fr',
 	'X-XCO': 'es'

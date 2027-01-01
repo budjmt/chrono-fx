@@ -218,7 +218,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-177](#r-177) | Morocco's copper falus as a currency of its own                                  | P3  | done       | Claude Code |                                              |
 | [R-178](#r-178) | What a string of Zhou cowries was worth in metal                                 | P3  | blocked    | Claude Code |                                              |
 | [R-179](#r-179) | Wheat, gold and silver to today: hand over to a price index                      | P2  | done       | Claude Code |                                              |
-| [R-180](#r-180) | Kyrgyz sheep, horses and lambskins as money                                      | P3  | claimed    | Claude Code |                                              |
+| [R-180](#r-180) | Kyrgyz sheep, horses and lambskins as money                                      | P3  | done       | Claude Code |                                              |
 | [R-181](#r-181) | Cattle as money: what is left to check                                           | P3  | claimed    | Claude Code |                                              |
 | [R-182](#r-182) | Coins of the Persian governors, and Croesus's silver                             | P3  | done       | Claude Code |                                              |
 | [R-183](#r-183) | Rates and prices for 2026, now that it has ended                                 | P1  | claimed    | Claude Code |                                              |
@@ -8238,15 +8238,14 @@ index begins in 1209 (spec §4.2, `handover.ts`). "In wheat" and "by weight of m
 
 ### R-180 · Kyrgyz sheep, horses and lambskins as money
 
-P3 · Suited to: any · Origin: user question of 2026-12-31 · No brief · Claimed 2027-01-01 (Claude Code)
+P3 · Suited to: any · Origin: user question of 2026-12-31 · No brief
 
-Wikipedia's "Numismatics" says that the Kyrgyz used horses as their main currency unit and gave small change in lambskins. The app has only the Kazakh steppe's sheep (`X-XKS`). The claim was never looked into before.
+Wikipedia's "Numismatics" says that the Kyrgyz used horses as their main currency unit and gave small change in lambskins.
 
-- **Where it comes from:** Glyn Davies, _A History of Money_, on "the Kirghiz of the Russian steppes", with no date or rate. In Russian sources of the time "Kirghiz" mostly means the Kazakhs. Davies says he owes much to Einzig, _Primitive Money_ (1949), which has not been read.
-- **Better ground, for a sheep:** Valikhanov, among the Kyrgyz of Issyk-Kul in 1856 ([_Notes on the Kirghiz_](https://silkadv.com/en/content/zapiski-o-kirgizah)): "В торговле баран принимается за 1 р. сер.", and a lamb for 50 kopecks; 6 sheep to a bull, 2 kids or 12 sheepskins to a sheep. Read in part, through a page-fetching tool.
-- **For the horse:** bride price and blood money were counted in 47 horses ([AKIpress](https://culture.akipress.org/news:2548119), on a traveller's account of about 1900; search extract only).
-- **Lambskins:** nothing found beyond Davies.
-- **To settle:** Einzig's page and his source; the rest of Valikhanov; the years; then whether to add a Kyrgyz sheep at a silver rouble in 1856.
+**Done 2027-01-01 (Claude Code):** the Kyrgyz sheep (`X-KGK`), 1856–1857, at 1 silver rouble, 18 g of silver, D. Valikhanov (1856) and Semenov-Tyan-Shansky (1857) both call it the unit. [The evidence](m0-data-sources.md#the-kyrgyz-and-their-sheep-2027-01-01-r-180) has the other prices and what was left out. Nothing was found for the horse or the lambskin as money.
+
+- **By hand, if anyone has the book:** Einzig, _Primitive Money_ (1966), p. 107: his source, and whether his "Kirghiz" are the Kazakhs. The Internet Archive [lends it](https://archive.org/details/primitivemoneyin0000einz).
+- **Would strengthen it:** an account after 1857 (Schuyler's judges of 1873 are a lead), or Zagryazhsky on the customary law of Tokmak (1876), which wasn't found online.
 
 ### R-181 · Cattle as money: what is left to check
 

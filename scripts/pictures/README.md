@@ -1185,6 +1185,7 @@ Eleven gained an icon; Darfur's cloth has a picture in its gallery only.
   Its first two lines read "ὠρόχαλκος, ᾧ χρῶνται πρὸς κόσμον καὶ εἰς συγκοπὴν ἀντὶ νομίσματος".
 - **Uganda's cowries (X-UGC):** figures 81 and 38 of John Roscoe's _The Baganda_ (1911), Buganda's own cowries.
 - **Kazakh sheep (X-XKS):** Prokudin-Gorskii's photograph of fat-tailed sheep in the Golodnaya Steppe, 1905–15 (Library of Congress, "No known restrictions on publication").
+- **Kyrgyz sheep (X-KGK, 2027-01-01):** sheep driven home on the southern shore of Issyk-Kul, 2009 (Commons, CC BY-SA 2.0), where Valikhanov saw them counted as money.
 - **Nearer still, later that day:**
   - Ganza's icon is now a piece of lump lead money (Temple's fig. 14, full size), in place of Phayre's plate, which stays in the gallery. Temple bought it in Mandalay in 1888
     from a woman who said she had kept it for forty years, and believed it was "genuine currency" (Indian Antiquary 48, 1919, p. 109). He writes: "It was under the name of

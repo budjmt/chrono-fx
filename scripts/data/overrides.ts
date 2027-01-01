@@ -924,6 +924,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-XBD': ['MN', 'CN'],
 	'X-XSB': ['RU'],
 	'X-XKS': ['KZ'],
+	'X-KGK': ['KG'],
 	'X-XYP': ['CN'],
 	'X-XDF': ['SD'],
 	'X-XBR': ['ET', 'ER'],
@@ -8277,6 +8278,13 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		crop: { x: 0.12, y: 0.2, width: 0.75, height: 0.72 },
 		trim: false,
 		alt: 'Fat-tailed sheep, the kind kept on the steppe, at a livestock market near Chiroqchi, Uzbekistan, 2008'
+	},
+	'X-KGK': {
+		file: 'Bringing the sheep home, on the southern shore of Issyk-Kul (3968109583).jpg',
+		shape: 'object',
+		crop: { x: 0.28, y: 0.56, width: 0.4, height: 0.19 },
+		trim: false,
+		alt: 'A flock of sheep brought home on the southern shore of Issyk-Kul, Kyrgyzstan, 2009'
 	},
 	'X-XBR': {
 		file: 'Lingotti in oricalco, da contrada bulala , 550-500 ac ca. (gela, museo arch. regionale).jpg',
@@ -18917,6 +18925,7 @@ export const PICTOGRAPHS: Record<string, string> = {
 	'X-XBD': '🐄',
 	'X-XDF': '🧵',
 	'X-XKS': '🐑',
+	'X-KGK': '🐑',
 	'X-XSB': '🐾'
 };
 

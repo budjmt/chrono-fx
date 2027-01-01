@@ -5385,6 +5385,12 @@ export const CONTEXT: Record<
 		context:
 			'The average price of the sheep that Kazakhs sold to Russians in 1827. The source doesn’t say which rouble it means: paper roubles are assumed, and in silver ones a sheep would be worth nearly four times as much.'
 	},
+	'valikhanov-1856': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What traders counted a sheep as among the Kyrgyz of Issyk-Kul in 1856, in silver roubles. It is one traveller’s account, and the traders set the rate; a sheep sold for a third more at Kashgar.'
+	},
 	'qing-pul': {
 		group: 'fx',
 		tier: 'D',

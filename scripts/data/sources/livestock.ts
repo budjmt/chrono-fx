@@ -387,6 +387,18 @@ const SHEEP: Price[] = [
 		cites: [LISTED.XKS]
 	},
 	{
+		years: [1856, 1856],
+		each: 1,
+		low: 5 / 6,
+		high: 10 / 6,
+		own: true,
+		hub: 'X-RUE',
+		tier: 'D',
+		source: 'valikhanov-1856',
+		how: 'A sheep among the Kyrgyz of Issyk-Kul in 1856: 1 silver rouble, as traders took it. At Kashgar one fetched 0.83 to 1.67 roubles, and 1.33 on average (derived).',
+		cites: [LISTED.KGK]
+	},
+	{
 		years: [1882, 1882],
 		each: 3.5,
 		own: true,
@@ -616,6 +628,13 @@ const SAME_SHEEP: SameAnimal[] = [
 		source: 'levshin-1832',
 		how: 'A sheep of the Kazakh steppe, the measure of worth there, taken as a sheep.',
 		cites: [LISTED.XKS]
+	},
+	{
+		id: 'X-KGK',
+		years: [1856, 1857],
+		source: 'valikhanov-1856',
+		how: 'A sheep of the Kyrgyz, the unit of trade there, taken as a sheep.',
+		cites: [LISTED.KGK]
 	}
 ];
 

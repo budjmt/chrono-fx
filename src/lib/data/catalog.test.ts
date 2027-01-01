@@ -904,6 +904,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-XBD': '🐄',
 			'X-XDF': '🧵',
 			'X-XKS': '🐑',
+			'X-KGK': '🐑',
 			'X-XSB': '🐾'
 		}))
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'emoji' });

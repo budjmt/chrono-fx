@@ -1119,6 +1119,8 @@ export const ALSO: Record<
 		['h:Khalkha Mongols', 1636, 1695, true]
 	],
 	'X-XKS': [['h:Kazakh Khanate', 1700, 1847, true]],
+	// The Kyrgyz had no state of their own on the map then, so today's Kyrgyzstan stands for their lands.
+	'X-KGK': [['t:KG', 1856, 1857, true]],
 	// A tax to the khans, and tribute from them; not known as money ("Sibir, and Tibet again" and "The Kipchaks,
 	// and furs in Sibir" in docs/research/m0-data-sources.md)
 	'X-XSB': [['h:Khanate of Sibir', 1429, 1587, true]],
@@ -1832,6 +1834,12 @@ export const MEMBERS: Record<
 
 /** What an area stands for, said beside the map, for a currency that isn't shared as those are. */
 export const AREA_NOTES: Record<CurrencyId, MapNote> = {
+	'X-KGK': {
+		text: 'Shown over today’s Kyrgyzstan, as the map has no borders for the Kyrgyz of the 1850s. Travellers around Issyk-Kul and to its east saw goods priced in sheep, and the losses of a feud, people among them, reckoned in sheep. Coins were used a little, mostly those of Kokand.',
+		source:
+			'Ploskikh, Киргизы и Кокандское ханство, pp. 101–103, and Semenov-Tyan-Shansky (in Russian)',
+		url: 'https://www.krsu.kg/upload/iblock/1d5/aibzt0pnimfekh70exzjvd1ao7becex9/KyrgyzKokandskoe%20Hanstvo%20Tom%20II.pdf'
+	},
 	'X-XOV': {
 		text: 'Shown over peoples of the steppe who paid taxes, tribute, bride-prices or fines in livestock, or traded it for goods. Historians disagree on whether the Xiongnu taxed their own herders. The Xianbei took most of the Xiongnu’s land after 91, though the borders here change in 106. China paid the Xianbei in coins, but they aren’t known to have used them as money. The Nogais of the 16th century reckoned sums in sheep too. Of the others that isn’t known.',
 		source: 'Hou Han shu, ch. 90 (in Chinese)',
@@ -2267,6 +2275,7 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 	'X-XBD': (['MN', 'CN'] as const).map((c) => [`t:${c}`, 1571, null]),
 	'X-XSB': [['t:RU', 1429, null]],
 	'X-XKS': [['t:KZ', 1700, null]],
+	'X-KGK': [['t:KG', 1856, null]],
 	'X-XYP': [['t:CN', 1635, null]],
 	'X-XDF': [['t:SD', 1793, null]],
 	'X-XBR': (['ET', 'ER'] as const).map((c) => [`t:${c}`, 1, null]),

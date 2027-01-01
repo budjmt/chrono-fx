@@ -6067,6 +6067,18 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(run(25, 'X-XEP', 930, 'X-XCT', 930, 'cti')), 1, 1e-5);
 	});
 
+	it('takes a Kyrgyz sheep at a silver rouble in 1856–57, from Valikhanov (R-180)', () => {
+		for (const year of [1856, 1857]) {
+			const r = run(1, 'X-KGK', year, 'X-RUE', year, 'cti');
+			expect(r).toMatchObject({ ok: true, tier: 'D' });
+			near(amount(r), 1, 0.15);
+			near(amount(run(1, 'X-KGK', year, 'X-XOV', year, 'sheep')), 1, 1e-6);
+		}
+		// Neither the years before nor those after have a price, and the Kazakhs’ sheep doesn’t stand in.
+		for (const year of [1850, 1865])
+			expect(run(1, 'X-KGK', year, 'XAG', year, 'cti')).toMatchObject({ ok: false });
+	});
+
 	it('values the Yunnan cowrie in silver from Peng: 80 to a string of 0.12 ounce at the start of Yuan (R-024)', () => {
 		const r = run(80, 'X-CNB', 1275, 'XAG', 1275, 'cti');
 		expect(r.ok).toBe(true);
@@ -6640,6 +6652,8 @@ describe('golden: old money for the map (R-166)', () => {
 		['X-XIG', -100, 'XAG', 2.45],
 		['X-INZ', 650, 'XAG', 1.879168],
 		['X-XKS', 1827, 'XAG', 31],
+		['X-KGK', 1856, 'XAG', 18],
+		['X-KGK', 1857, 'XAG', 18],
 		['X-XYP', 1728, 'XAG', 0.75],
 		['X-XDF', 1807, 'XAG', 6.06],
 		['X-XBR', 135, 'XAG', 5.5],
