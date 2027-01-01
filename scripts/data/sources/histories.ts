@@ -11047,6 +11047,89 @@ export const HISTORIES: History[] = [
 		]
 	},
 	{
+		id: 'GBP',
+		excerpts: [
+			en(
+				read(
+					'The Anglo-Saxon Chronicle, year 1124, translated by J. Ingram (Project Gutenberg)',
+					'https://www.gutenberg.org/ebooks/657',
+					[
+						'between Christmas and Candlemas men sold the acre-seed of wheat, that is two seedlips, for six shillings',
+						'That was because that corn was scarce; and the penny was so adulterated, that a man who had a pound at a market could not exchange twelve pence thereof for anything.'
+					]
+				)
+			),
+			en(
+				read(
+					'Macaulay, T. B. (1855). The History of England from the Accession of James II, vol. IV, ch. 21 (Project Gutenberg)',
+					'https://www.gutenberg.org/ebooks/2613',
+					[
+						'Fresh waggon loads of choice money still came forth from the mill; and still they vanished as fast as they appeared. Great masses were melted down; great masses exported; great masses hoarded; but scarcely one new piece was to be found in the till of a shop, or in the leathern bag which the farmer carried home from the cattle fair.',
+						'At every session that was held at the Old Bailey terrible examples were made. Hurdles, with four, five, six wretches convicted of counterfeiting or mutilating the money of the realm, were dragged month after month up Holborn Hill. On one morning seven men were hanged and a woman burned for clipping; But all was vain.',
+						'An honest Quaker, who lived in one of these districts, recorded, in some notes which are still extant, the amazement with which, when he travelled southward, shopkeepers and innkeepers stared at the broad and heavy halfcrowns with which he paid his way. They asked whence he came, and where such money was to be found.'
+					]
+				)
+			),
+			en(
+				wiki('Pound sterling', [
+					'Historically almost every British coin had a widely recognised nickname, such as "tanner" for the sixpence and "bob" for the shilling. Since decimalisation these have mostly fallen out of use except as parts of proverbs.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-SUB',
+		excerpts: [
+			en(
+				wiki('Soviet ruble', [
+					'The Soviet currency had its own name in all the languages of the Soviet Union, often different from its Russian designation. All banknotes had the currency name and their nominal printed in the languages of every Soviet Republic.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-SUL',
+		excerpts: [
+			en(
+				wiki('Soviet ruble', [
+					'Following World War II, the Soviet government implemented a confiscatory redenomination of its currency (decreed on December 14, 1947) to reduce the amount of money in circulation. The main purpose of this change was to prevent peasants who had accumulated cash by selling food at wartime prices from using this to buy consumer goods as the postwar recovery took hold. Old rubles were revalued at one tenth of their face value.'
+				])
+			)
+		]
+	},
+	{
+		id: 'VND',
+		excerpts: [
+			en(
+				wiki('Vietnamese đồng', [
+					'On 14 September 1985, the dong was revalued again, with one new dong worth 10 old dong. At that time, Vietnamese economists believed that revaluing the currency would increase its value, but it turned out to have the opposite effect: savings of many people were wiped out, the currency experienced unprecedentedly heavy inflation that peaked at 700% in September 1986 and prices skyrocketed.'
+				])
+			),
+			en(
+				wiki('Vietnamese đồng', [
+					'The State Bank of Vietnam resumed issuing coins on 17 December 2003.',
+					'Prior to its reintroduction, Vietnamese consumers had to exchange banknotes for tokens with a clerk before purchasing goods from vending machines.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-CNW',
+		excerpts: [
+			en(
+				book('peng-1994', 233, [
+					'Lu Bao had no particular point to make on monetary theory, but was merely displaying his disgust at the power of money.'
+				])
+			),
+			en(
+				book('peng-1994', 234, [
+					'If you lose it, you are poor and weak. If you gain it, you are prosperous and strong. Without wings, it flies. Without legs, it walks. It displays a solemn countenance. It unloosens a mouth hard to open. Those with more money are placed in front; those with less money stand behind.',
+					'there is no distance it does not go, no gorge into which it does not penetrate.'
+				])
+			)
+		]
+	},
+	{
 		id: 'GNS',
 		excerpts: [
 			fr(
@@ -12420,6 +12503,11 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-CNQ',
 		excerpts: [
+			en(
+				book('peng-1994', 370, [
+					'Within the borders of Sichuan, use is made of iron cash. Ten strings of the small cash weigh 65 catties, and large cash weigh 12 catties per string. To buy or sell goods on the streets or in the markets for as much as 3 to 5 strings, the money is hard to carry. Originally, the method of using Exchange Notes was and for long remained a convenience for the people.'
+				])
+			),
 			en(
 				wiki('Jiaozi (currency)', [
 					'In 1024, the first series of standard government notes was issued',

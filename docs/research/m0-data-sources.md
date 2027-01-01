@@ -6439,3 +6439,7 @@ The World Bank's GDP deflator stood in for both places' prices, with a note that
 - **St Helena and Tobago:** Chalmers (1893). **Malaya's occupation dollar:** Huff (2020).
 - **From their own articles, past the opening:** Colombia's paper peso, Curaçao's guilder, Armenia's two roubles and
   the occupation's Oceanian pound. Better sources for these five are still wanted.
+- **Large currencies with little of their own:** the pound (the Anglo-Saxon Chronicle on 1124, Macaulay on clipping),
+  Chinese cash (Lu Bao's satire, in Peng) and the Sichuan notes (the memorial that made them official, in Peng); the
+  Soviet rouble's reform of 1947 and the đồng's of 1985 from their articles. **To do:** the US dollar; the Mint's page
+  with the act of 1792 refuses automated reading (403), and Wikisource answered 503.
