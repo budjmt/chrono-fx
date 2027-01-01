@@ -3504,6 +3504,24 @@ export const HISTORIES: History[] = [
 		id: 'GEK',
 		excerpts: [
 			en(
+				read(
+					'Curtis, G. E. (ed.) (1995). Georgia: A Country Study. Washington: Library of Congress, as reproduced by countrystudies.us',
+					'https://countrystudies.us/georgia/40.htm',
+					[
+						'Rubles and United States dollars continued to circulate widely, however, especially in large transactions. After the National Bank of Georgia had been establishing weekly exchange rates for two months, the coupon’s exchange rate against the United States dollar inflated from 5,569 to 12,629. In September all salaries were doubled, setting off a new round of inflation. By October the rate had reached 42,000 coupons to the dollar.'
+					]
+				)
+			),
+			en(
+				read(
+					'Moscow Times, “Georgia Coupon Falls”, 11 August 1994',
+					'https://www.themoscowtimes.com/archive/georgia-coupon-falls',
+					[
+						'Georgia’s coupon currency lost half its value on the Tbilisi Interbank Currency Exchange on Wednesday, tumbling to 1.51 million to the dollar from 1.00 million last week. Bankers said expectations of a vast injection of cash in circulation were behind the collapse of the coupon, which is used in state shops and to pay rent and bills for fuel and services. Rubles and dollars are used to buy other goods.'
+					]
+				)
+			),
+			en(
 				doc(
 					'enwiki-georgian-kuponi',
 					'The kuponi (Georgian: კუპონი k’up’oni, "coupon"; ISO 4217: GEK) was the currency of Georgia. It was introduced on 5 April 1993, replacing the Russian ruble at par. This currency was temporary, with no coins nor subdivisions. It also suffered from hyperinflation.'
@@ -4399,6 +4417,13 @@ export const HISTORIES: History[] = [
 					'Bulgarian lev',
 					'In 1952, following wartime inflation, a new lev replaced the original lev at a rate of 1 "new" lev = 100 "old" leva. However the rate for banking accounts was different, ranging from 100:3 to 200:1. Prices for goods were replaced at a rate of 25:1. The new lev was pegged to the U.S. dollar at a rate of 6.8 leva = 1 dollar, falling to 9.52 leva on July 29, 1957.'
 				)
+			),
+			en(
+				book('csii-2023', 241, [
+					'it seized wealth from the few remaining private enterprises and the richer households.',
+					'For individuals’ cash, the ratio of 100:1 was used. For personal bank deposits, the conversion rates followed a steep scale and effectively played the role of progressive taxation.',
+					'A rough estimate shows that the quantity of money dropped abruptly (by approximately 50%) within a week in May 1952.'
+				])
 			)
 		]
 	},
@@ -6353,6 +6378,15 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-VNQ',
 		excerpts: [
+			en(
+				read(
+					'Shortland, J. R. (1875). The Persecutions of Annam. London: Burns and Oates, p. 224 (a missionary held in the dungeons of Huế about 1841)',
+					'https://archive.org/details/persecutionsofan00shoriala',
+					[
+						'The next day two men were sent at his instance to inquire how I was, and to ask if I could travel; and they assured me that the most ample precautions had been taken by the mandarin to lessen the fatigues of the journey, and that, in this view, he had paid from money of his own as much as six ligatures, or about twelve shillings.'
+					]
+				)
+			),
 			fr(
 				sapequesPress(
 					'L’Éveil économique de l’Indochine, 5 February 1933',
@@ -6936,7 +6970,17 @@ export const HISTORIES: History[] = [
 					'Only the 1 and 5 ryal were put in circulation; for the 1⁄4, 1⁄2, and 2+1⁄2 ryal only patterns were struck.'
 				])
 			),
-			en(doc('syb-1896', 'The dollar has a fixed value of 2 rupees 2 annas'))
+			en(doc('syb-1896', 'The dollar has a fixed value of 2 rupees 2 annas')),
+			en(
+				read(
+					'Newman, H. S. (1898). Banani: The Transition from Slavery to Freedom in Zanzibar and Pemba. London: Headley, pp. 36 and 67',
+					'https://archive.org/details/bananitransition00newm',
+					[
+						'They worked four days for their masters, and two days on their own account. On ordinary days they would earn about sixteen pice, which they had to take home and give to their masters. On their own days (Thursday and Friday) they earned as much as twenty-five to thirty pice a day',
+						'the rupee coinage of India was introduced by our Government as the coinage of Zanzibar'
+					]
+				)
+			)
 		]
 	},
 	{
@@ -11153,6 +11197,25 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-CWG',
 		excerpts: [
+			nl(
+				read(
+					'Teenstra, M. D. (1836). De Nederlandsche West-Indische eilanden, vol. 1, pp. 205–206 (read on the page images)',
+					'https://archive.org/details/bub_gb_GOU0AAAAIAAJ',
+					[
+						'Sedert den aanvang van het jaar 1827, is, volgens koninklijk besluit van 10 Mei 1826, het Nedelandsch muntstelsel op Curaçao ingevoerd geworden, zoodat tegenwoordig de gulden de standpenning is; echter rekent men nog veelal naar de oude muntspeciën. Ook zijn de gekapte daalders of driekantjes nog in wezen'
+					]
+				)
+			),
+			nl(
+				read(
+					'van Dissel, S. (1857). Curaçao: Herinneringen en schetsen. Leiden: Sythoff, p. 113',
+					'https://archive.org/details/curaaoherinneri00dissgoog',
+					[
+						'Geen huis bijna treedt men binnen, en dat zelfs niet het armoedigste, of men ziet de gezamenlijke bewoonsters doch ook de bewoners, hoedjes maken, van eene zekere soort van buigzaam stroo',
+						'Daarmede wordt menige gulden gewonnen, en indien deze tak van nijverheid onder de geringe klasse niet bestond, zou er nog meer gebrek geleden worden dan thans.'
+					]
+				)
+			),
 			en(
 				wiki('Netherlands Antillean guilder', [
 					'The Dutch guilder was reintroduced in 1828, and some 1 guilder coins were cut into quarters and stamped with a "C" in 1838 to produce 1⁄4-guilder coins.',
@@ -11172,12 +11235,43 @@ export const HISTORIES: History[] = [
 		]
 	},
 	{
+		id: 'X-GEA',
+		excerpts: [
+			en(
+				book('arnold-1937', 144, [
+					'Armenia, Georgia, and Azerbaijan in Transcaucasia',
+					'used no Russian paper money, but printed their own. In Tiflis, however, it was the Turkish lira and the prerevolutionary Russian gold coins that were most important.'
+				])
+			),
+			en(
+				read(
+					'Buxton, H. (1926). Trans-Caucasia. London: Faith Press, pp. 38 and 43',
+					'https://archive.org/details/transcaucasia00buxtuoft',
+					[
+						'The Georgian exchange was 800,000 roubles to the pound sterling (in December, 1921), but it rapidly went from bad to worse during the winter months.',
+						'The windows of our rooms looked out on the most active street of the city. There being no “Stock Exchange” officially recognised or allowed, this street was daily used as such by a large crowd of people.',
+						'the authorities used now and then suddenly to surround the square with troops and drag everybody off to the Tcheka buildings in order to search their pockets.'
+					]
+				)
+			)
+		]
+	},
+	{
 		id: 'X-AMS',
 		excerpts: [
 			en(
 				wiki('Armenian ruble', [
 					'The Armenian SSR issued denominations between 5,000, 10,000, 25,000, 100,000, 500,000, 1,000,000, and 5,000,000 rubles. These notes bore Armenian and Russian texts together with communist slogans in various languages on the reverses.'
 				])
+			),
+			en(
+				read(
+					'Elliott, M. E. (1924). Beginning Again at Ararat. New York: Revell, p. 284',
+					'https://archive.org/details/beginningagainat001962mbp',
+					[
+						'There are villages among the crags of Zangazour, I am told, where, to this day, the guests sing at marriage feasts, while the musicians are playing and Soviet paper roubles are showered on the heads of the dancers, the old song: A shower of gold fell on the marriage of Ardashes, And pearls rained down on the wedding of Satinig.'
+					]
+				)
 			)
 		]
 	},
@@ -12243,6 +12337,17 @@ export const HISTORIES: History[] = [
 		id: 'X-PTL',
 		excerpts: [
 			en(
+				book('henriques-2008', 69, [
+					'In the very first of the articles of 1371, the municipal representatives declared that no substitution of coinage could ever be performed without their consent.'
+				])
+			),
+			en(
+				book('henriques-2008', 70, [
+					'price inflation had widened liability to non-noble military service which, as in England, was graduated according to annual income expressed in nominal, not metallic, terms.',
+					'had to render mounted service, even if the sum was insufficient to buy a horse.'
+				])
+			),
+			en(
 				book(
 					'henriques-2008',
 					184,
@@ -12277,6 +12382,17 @@ export const HISTORIES: History[] = [
 				doc(
 					'anj-1978',
 					'The Armenian national coinage was modelled instead on the Islamic dirham, adopting its traditional weight and fineness, but achieving a higher standard of reliability'
+				)
+			),
+			fr(
+				read(
+					'Langlois, V. (1863). Le trésor des chartes d’Arménie. Venice, introduction, pp. 95 and 98 (read in the scan’s text)',
+					'https://archive.org/details/bub_gb__VilW2tnqyMC',
+					[
+						'droit d’ancrage de 2 dirhem ou tram par mât (privilège de 1288)',
+						'droit imposé sur les taverniers et qui était fixé à un tacolin par semaine',
+						'Si l’on s’en rapporte au témoignage de Pegolotti qui, en sa qualité de facteur des Bardi en Chypre et en Arménie, mania beaucoup de numéraire arménien, le byzant de Constantinople représentait 10 tacolins d’argent'
+					]
 				)
 			)
 		]

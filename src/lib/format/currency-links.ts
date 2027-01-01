@@ -253,6 +253,8 @@ const ON_PAGE: Record<CurrencyId, Record<string, CurrencyId>> = {
 	'X-XBL': { gur: 'X-XBL', GUR: 'X-XBL' },
 	// Its notes were French Equatorial Africa's, overprinted.
 	'X-PMF': { 'cfa franc': 'XAF' },
+	// The lira that passed in Tiflis about 1921.
+	'X-GEA': { 'turkish lira': 'X-OTL' },
 	// What the first yuan was based on: the earliest of them here.
 	'X-XSD': { 'chinese yuan': 'X-CNU' },
 	MXP: { 'chinese yuan': 'X-CNU' },

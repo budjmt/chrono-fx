@@ -6478,6 +6478,17 @@ The World Bank's GDP deflator stood in for both places' prices, with a note that
   Yugoslav dinar of 1992 use later parts of their Wikipedia articles. **Left out:** Grierson's p. 37 gives a gift of
   1374 to "Alexius II" of Trebizond, but Alexios III reigned then; and the article's claim that Aksum's was the
   first cross on any coin has no support here.
+- **Nine more (2027-01-01):** Georgia's coupon (the Library of Congress country study, and the _Moscow Times_ of
+  11 August 1994); the Georgian rouble (Arnold 1937, p. 144; Buxton 1926, pp. 38 and 43); Armenia's Soviet rouble
+  (Elliott 1924, p. 284); Curaçao's guilder (Teenstra 1836, pp. 205–206; van Dissel 1857, p. 113); the Cilician tram
+  (Langlois 1863, pp. 95 and 98); Zanzibar's ryal (Newman 1898, pp. 36 and 67); the quan (Shortland 1875, p. 224);
+  the lev of 1952 (Simeonova-Ganeva et al. 2023, p. 241); the Portuguese libra (Henriques 2008, pp. 69–70).
+  **Left out:** Bechhofer's _In Denikin's Russia and the Caucasus_ (1921) has a good account of Batum's money, but
+  the Internet Archive's free copies are a modern retyping with changed wording; the 1971 reprint can only be
+  borrowed.
+  **Rates in these, not used yet:** 800,000 Georgian roubles to the pound in December 1921 (Buxton, p. 38); the
+  coupon at 5,569, then 12,629 and 42,000 to the dollar by October 1993 (country study), and 1.51 million on
+  10 August 1994 (_Moscow Times_).
   **Not read:** van Riel, [Commodity, product and factor prices in the Netherlands, 1800–1913](https://doi.org/10.24416/UU01-DTZOGY) (Utrecht, 2021; CC BY 4.0). It is newer, by the author of the prices that
   Smits and the others used, and may fill 1800–1814. Its files are behind a bot check.
 
