@@ -163,9 +163,9 @@ For the shell string:
   ([_Anales de la Universidad Central_ 18, no. 127, May 1903, p. 80](https://revistadigital.uce.edu.ec/index.php/anales/article/download/6888/8578/38462)).
   They were white, red and green, strung on palm fibre in masses of "muchas libras", and lay only in chiefs' graves (pp. 80–81). But he calls it a conjecture. He takes both these beads
   and the Quijos' money for clay, and argues from the one to the other, citing Ortegón, whose report says bone.
-- Marine shell did still come at the time. Cárdenas Arroyo found both _Spondylus_ and _Strombus_ at Maridíaz, in today's city of Pasto, "en tumbas quillacinga fechadas por 14C entre los siglos XVI y XVII"
-  ([_Revista Colombiana de Antropología_ 29, 1992, p. 71, note 3](https://revistas.icanh.gov.co/index.php/rca/article/view/1844)). But these are the Pastos' neighbours, and the note doesn't say
-  whether the shell was made into beads. The full report, by Cárdenas and Cadavid (1990), was not seen.
+- Cárdenas-Arroyo's report on Maridíaz, the Quillacingas' cemetery in today's city of Pasto, calls the small round _Spondylus_ beads from its graves "chaquiras" (pp. 42 and 103). It finds them the same as those of Pupiales and El Ángel,
+  in the Pastos' country (p. 109), and says that _chaquiras_ were among the goods the Pastos and Quillacingas owed in tribute (p. 217). Pandiaco, the town by the cemetery, paid in them too (p. 21). But it doesn't say that the beads of the
+  tribute were of shell, and it nowhere speaks of money (_Arqueología del valle de Atríz_, Alzani, 2020, read from a copy in the user's cache).
 
 Against it:
 
@@ -175,7 +175,11 @@ Against it:
   (["Pastos y protopastos", _Maguaré_ 3, 1986, pp. 37 and 44](https://revistas.unal.edu.co/index.php/maguare/article/view/33-46)). Her first paper says the same:
   shell beads come from the older graves, Capulí and Piartal, and the tie with the lowlands "se va debilitando con el transcurso del tiempo"
   ([_Revista Colombiana de Antropología_ 20, 1976, p. 17](https://revistas.icanh.gov.co/index.php/rca/article/view/1752)). So the string may well be centuries older than the
-  money priced here, which is of 1570–1616. Cárdenas's graves, above, show that this isn't certain.
+  money priced here, which is of 1570–1616.
+- **No grave with marine shell is known to be of the money's time.** Of the Maridíaz graves with a date, one has _Spondylus_ beads, 16 of them with 53 of seed, and it is of 1324–1440 (Cárdenas-Arroyo 2020, pp. 69–70). The two dated nearest the
+  conquest are listed without beads (p. 70). One with a cow's horn must be later than 1536, and no beads are mentioned in it (pp. 120 and 243). The other graves with shell have no date. They could be late, as the cemetery was used into the 17th century (p. 120).
+  The author had earlier put the _Spondylus_ "en tumbas quillacinga fechadas por 14C entre los siglos XVI y XVII"
+  ([_Revista Colombiana de Antropología_ 29, 1992, p. 71, note 3](https://revistas.icanh.gov.co/index.php/rca/article/view/1844)). This report used to cite that for shell still coming at the time. The book's dates don't bear it out.
 - The string has no date of its own.
 - The National Museum of the American Indian lists 27 lots of beads and bead blanks from El Ángel: shell, stone, seed, glass and brass, and none of bone (Smithsonian Open Access, read 2027-01-01).
 
@@ -200,7 +204,11 @@ les mêmes raisons" (p. 250), so the lack of bone beads proves little.
   ([_Intento de delimitación del territorio de los grupos étnicos Pastos y Quillacingas_, 1991, p. 89](https://babel.banrepcultural.org/digital/collection/p17054coll5/id/14)). Charcoal from the heap is 1,450 ± 100 years old (p. 129), which they put at about the 6th century (p. 93).
   None of the book's figures shows it. At La Esperanza, a Tuza heap dated to 1410 ± 80, the 32 worked bones were mostly awls and chisels, and no bead is mentioned (p. 86).
 - **Not read:** Bray, ["Temporal Plurality and Temporal Transgressions"](https://doi.org/10.1007/s10761-018-0487-9) (2019), on an early colonial tomb at Shanshipampa, south of the Pastos' country. It isn't
-  free to read. A search engine's summary speaks of Spanish glass beads there. Nor was Cárdenas-Arroyo's _Arqueología del Valle de Atríz_ (Alzani, 2020), the fullest report on Maridíaz, found free to read.
+  free to read. A search engine's summary speaks of Spanish glass beads there.
+- **Bone beads at Maridíaz, named but not described.** Cárdenas-Arroyo's list of finds from the 92 graves opened in 1987 has "cuentas de collar de diferentes tipos (concha, semilla, hueso)" (2020, p. 27). These are the best lead so far:
+  the cemetery was in use from the 14th century to the 17th (p. 120), and lies by the Pastos' country. But the book gives no grave, date or picture for them. The table of animal remains (pp. 243–247) has no bone bead, and the only bone objects
+  described are snuff spoons. Many pieces noted in 1987 are no longer in the collection (p. 27). The author can be asked ([OUTREACH](../../OUTREACH.md) 39).
+- **Its photographs aren't used.** Fig. 6.3 d (p. 113) shows three round shell beads from grave 14. All rights are reserved (p. iv), the grave has no date, and the doubt about shell is the same.
 
 **A shell string shown in the gallery since 2027-01-01.** The Museo del Oro's online catalogue (read 2027-01-01) has 28 objects of late highland Nariño ("Nariño Tardío", 600–1700), and none is of bone. Two are necklaces of shell.
 Clark Manuel Rodríguez's photographs of them are under CC BY-NC-ND 4.0, so they may be shown, but only whole.
@@ -212,7 +220,8 @@ Clark Manuel Rodríguez's photographs of them are under CC BY-NC-ND 4.0, so they
 Both are probably from graves. This is inferred, as such beads are known from graves there (Calero, p. 39; Uribe, above); the records don't say so. Neither has a closer date.
 K01110's record names no people, only highland Nariño, where the Quillacingas lived too. Of the two it is the nearer to the Spanish records, which speak of red or white beads. But it doesn't settle whether the money was of bone or shell.
 The bank's own encyclopaedia speaks of such necklaces as dress: "collares de caracoles marinos del género Spondylus" were part of the attire of one group of chief lords, and the traders brought
-_Spondylus_ beads as luxuries for the _caciques_ ([_Nariño_](https://enciclopedia.banrepcultural.org/Nari%C3%B1o)). Nothing was found on where K01110 came from. So it isn't reasonably certain to be the money.
+_Spondylus_ beads as luxuries for the _caciques_ ([_Nariño_](https://enciclopedia.banrepcultural.org/Nari%C3%B1o)). Nothing was found on where K01110 came from. Its pendant has the shape of the _Spondylus_ pendants from grave 9 at Maridíaz
+(Cárdenas-Arroyo 2020, fig. 6.3 b–c, p. 113; compared by eye), which supports the museum's attribution, but says nothing of money. So it isn't reasonably certain to be the money.
 The user decided on 2027-01-01 that it may be shown, but not as the main picture unless it is shown to be the money. Its caption says that it isn't known to be.
 
 **The Quijos (`X-ECQ`): bone beads from their country, shown since 2027-01-01.** The Musée du quai Branly has two strings of small bone beads, from rays' tails, with a few of glass, from
