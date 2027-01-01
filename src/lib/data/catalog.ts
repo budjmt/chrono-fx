@@ -32,6 +32,25 @@ export function normalize(s: string): string {
 		.trim();
 }
 
+/**
+ * Search key of a currency symbol: also without full stops, spaces, the Hebrew and plain double quotes
+ * and marks of direction, which people leave out or type differently ("Mk" = "Mk.", "رس" = "ر.س.").
+ */
+export function symbolKey(s: string): string {
+	return normalize(s).replace(/[.\s"״\u200e\u200f\u061c]/g, '');
+}
+
+/** Every way a currency's amounts are or were marked: its symbol, a new sign, those before. */
+function symbolsOf(c: Currency): string[] {
+	return [
+		c.symbol,
+		c.sign?.char,
+		...(c.symbolsBefore ?? []).map((s) => s.symbol),
+		c.notation?.plural,
+		c.notation?.lead
+	].filter((s) => s !== undefined);
+}
+
 /** Code to show: namespaced pre-ISO ids lose their "X-" prefix (X-DER → DER). */
 export function displayCode(id: CurrencyId): string {
 	return id.startsWith('X-') ? id.slice(2) : id;
@@ -80,22 +99,35 @@ interface Indexed {
 	name: string;
 	words: string[];
 	aliases: string[];
-	symbol?: string;
+	/** As written: its own and its earlier codes'. */
+	symbols: string[];
+	/** Their keys; none for an asset's, which is matched exactly. */
+	symbolKeys: string[];
+	/** Keys of what is written before its amounts in sub-units ("l." for a pound, "mrk. b."). */
+	prefixKeys: string[];
 }
 
-/** Score a single currency against a normalized query. 0 = no match; higher is better. */
-function score(entry: Indexed, q: string, raw: string): number {
+/** The lowest score of a whole symbol. */
+const SYMBOL = 90;
+
+/**
+ * Score a single currency against a query: normalized, its key as a symbol, and as typed.
+ * 0 = no match; higher is better.
+ */
+function score(entry: Indexed, q: string, key: string, raw: string): number {
 	if (entry.code === q || entry.id === q) return 100;
 	// As typed first: Ł is Litecoin's before it is an L.
-	if (entry.symbol && entry.symbol === raw.trim()) return 91;
-	if (entry.symbol && entry.symbol === q) return 90;
+	if (entry.symbols.includes(raw.trim())) return SYMBOL + 1;
+	if (entry.symbolKeys.includes(key)) return SYMBOL;
 	if (entry.name === q) return 85;
 	if (entry.code.startsWith(q)) return 80;
 	if (entry.name.startsWith(q)) return 70;
 	if (entry.words.some((w) => w.startsWith(q))) return 60;
 	if (entry.aliases.some((a) => a === q)) return 55;
+	if (entry.prefixKeys.includes(key)) return 50;
 	if (entry.aliases.some((a) => a.startsWith(q) || a.split(/\s+/).some((w) => w.startsWith(q))))
 		return 45;
+	if (key && entry.symbolKeys.some((s) => s.startsWith(key))) return 40;
 	if (entry.name.includes(q)) return 30;
 	if (entry.aliases.some((a) => a.includes(q))) return 20;
 	return 0;
@@ -109,13 +141,18 @@ export class CurrencyIndex {
 
 	constructor(currencies: readonly Currency[]) {
 		this.#byId = new Map(currencies.map((c) => [c.id, c]));
-		// An earlier code of a currency known by several is found through its entry (aliases).
+		// An earlier code of a currency known by several is found through its entry: by its code and
+		// name (aliases) and its symbols.
+		const earlier = new Map<CurrencyId, Currency[]>();
+		for (const c of currencies)
+			if (c.familyOf) earlier.set(c.familyOf, [...(earlier.get(c.familyOf) ?? []), c]);
 		this.#entries = currencies
 			.filter((c) => !c.familyOf)
 			.map((c) => {
 				const name = normalize(c.name);
 				const code = normalize(displayCode(c.id));
 				const id = normalize(c.id);
+				const symbols = [c, ...(earlier.get(c.id) ?? [])].flatMap(symbolsOf);
 				return {
 					currency: c,
 					code,
@@ -123,8 +160,13 @@ export class CurrencyIndex {
 					name,
 					words: name.split(/[\s()–-]+/).filter(Boolean),
 					aliases: c.aliases.map(normalize),
-					// An asset's exactly: folded, Litecoin's Ł would put it first for "l".
-					symbol: c.symbol && (c.asset ? c.symbol : normalize(c.symbol))
+					symbols,
+					// Not an asset's: folded, Litecoin's Ł would put it first for "l".
+					symbolKeys: c.asset ? [] : symbols.map(symbolKey).filter(Boolean),
+					prefixKeys: (c.preDecimal ?? [])
+						.flatMap((p) => p.prefixes ?? [])
+						.map(symbolKey)
+						.filter(Boolean)
 				};
 			});
 	}
@@ -145,10 +187,12 @@ export class CurrencyIndex {
 
 	/**
 	 * Search by code, name, issuer/country or symbol (S1).
-	 * Ties are broken by current-before-historical, then name.
+	 * Ties are broken by current-before-historical, then name; for a whole symbol, which many
+	 * may share ("$"), the most looked for come first.
 	 */
 	search(query: string, filter?: (c: Currency) => boolean): Currency[] {
 		const q = normalize(query);
+		const key = symbolKey(query);
 		if (!q) {
 			this.#sorted ??= this.all.sort(byStatusThenName);
 			return filter ? this.#sorted.filter(filter) : [...this.#sorted];
@@ -156,12 +200,19 @@ export class CurrencyIndex {
 		const candidates = filter ? this.#entries.filter((e) => filter(e.currency)) : this.#entries;
 
 		return candidates
-			.map((e) => ({ e, s: score(e, q, query) }))
+			.map((e) => ({ e, s: score(e, q, key, query) }))
 			.filter((x) => x.s > 0)
-			.sort((a, b) => b.s - a.s || byStatusThenName(a.e.currency, b.e.currency))
+			.sort(
+				(a, b) =>
+					b.s - a.s ||
+					(a.s >= SYMBOL && a.s < 100 ? commonRank(a.e.currency) - commonRank(b.e.currency) : 0) ||
+					byStatusThenName(a.e.currency, b.e.currency)
+			)
 			.map((x) => x.e.currency);
 	}
 }
+
+const commonRank = (c: Currency) => COMMON.indexOf(c.id) + 1 || COMMON.length + 1;
 
 export function byStatusThenName(a: Currency, b: Currency): number {
 	const sa = isCurrent(a) ? 0 : 1;

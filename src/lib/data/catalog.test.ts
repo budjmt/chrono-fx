@@ -75,6 +75,50 @@ describe('CurrencyIndex.search (S1)', () => {
 		expect(index.search(q).map((c) => c.id)).toContain(id);
 	});
 
+	it('finds every currency by each of its symbols, with or without full stops and spaces', () => {
+		const found = new Map<string, Set<string>>();
+		const finds = (q: string, id: string) => {
+			if (!found.has(q)) found.set(q, new Set(index.search(q).map((c) => c.id)));
+			return found.get(q)!.has(id);
+		};
+		const missed = catalog.currencies
+			// An asset's symbol only as written: Litecoin's Ł is not an l.
+			.filter((c) => !c.asset)
+			.flatMap((c) =>
+				[
+					c.symbol,
+					c.sign?.char,
+					...(c.symbolsBefore ?? []).map((s) => s.symbol),
+					c.notation?.plural,
+					...(c.preDecimal ?? []).flatMap((p) => p.prefixes ?? [])
+				]
+					.filter((s) => s !== undefined)
+					.flatMap((s) => [s, s.replace(/[.\s]/g, '').toLowerCase()])
+					.filter((q) => !finds(q, c.familyOf ?? c.id))
+					.map((q) => `${c.id}: ${q}`)
+			);
+		expect(missed).toEqual([]);
+	});
+
+	it.each([
+		['Mk', 'X-DEL'], // Mk.
+		['ptas', 'ESP'], // ptas.
+		['pta', 'ESP'],
+		['TL', 'TRY'], // before ₺
+		['⃁', 'SAR'],
+		['رس', 'SAR'], // ر.س.
+		['mrk b', 'X-DEH']
+	])('finds the symbol %s, however it is typed (%s)', (q, id) => {
+		expect(index.search(q).map((c) => c.id)).toContain(id);
+	});
+
+	it('puts the most looked for first for a symbol many share', () => {
+		expect(index.search('$').slice(0, 3)).toEqual(['USD', 'CAD', 'AUD'].map((c) => index.get(c)));
+		expect(top('£')).toBe('GBP');
+		expect(top('Rs')).toBe('INR'); // before ₹
+		expect(top('₤')).toBe('ITL');
+	});
+
 	it('finds DEM by partial name among the top results', () => {
 		expect(
 			index
