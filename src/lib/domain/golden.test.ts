@@ -10775,7 +10775,12 @@ describe('golden: currencies named in other currencies’ articles (2026-12-21)'
 	});
 
 	it('uses the second legal rates of 1968–78, and the black market in Guinea (R-174)', () => {
-		near(rate('EGP', 'USD', 1974), 0.59674, 1e-4); // was the official 0.391
+		near(rate('EGP', 'USD', 1975), 0.391304, 1e-5); // official: nearly all trade was still done at it
+		expect(
+			history.notes![
+				history.fx.EGP!.segments.find((s) => s[0] <= 1975 && s[1] >= 1975)![4] as number
+			]
+		).toContain('about 0.597');
 		near(rate('EGP', 'USD', 1976), 0.67091, 1e-4); // four rates, by days
 		near(rate('EGP', 'USD', 1977), 0.707, 1e-4);
 		near(rate('EGP', 'USD', 1979), 0.7, 1e-4); // one rate again

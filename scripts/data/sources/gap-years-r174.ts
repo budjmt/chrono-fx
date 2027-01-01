@@ -1924,13 +1924,6 @@ export const EGYPT_PARALLEL = [
 	(0.7 + 0.714) / 2
 ] as const;
 const EGYPT_YEARS: [year: number, rate: number, how: string, share: string, cites: Citation[]][] = [
-	...([1974, 1975] as const).map((year): [number, number, string, string, Citation[]] => [
-		year,
-		EGYPT_PARALLEL[0],
-		'midway between buying and selling',
-		`That rate still covered over nine tenths of imports of goods, but ${year === 1974 ? '28.5' : '45'}% of export and service earnings came through this market`,
-		[EGYPT_1976_RATES, EGYPT_SHARES, EGYPT_OPENED]
-	]),
 	[
 		1976,
 		byDays([
@@ -1958,15 +1951,28 @@ const EGYPT_YEARS: [year: number, rate: number, how: string, share: string, cite
 		[EGYPT_1977_RATES, EGYPT_KEPT]
 	]
 ];
-const EGYPT_70S: CrossRate[] = EGYPT_YEARS.map(([year, ratio, how, share, cites]) => ({
-	id: 'EGP',
-	to: 'USD',
-	year,
-	ratio,
-	tier: 'C',
-	source: 'imf-restrictions-1977',
-	note: `The legal parallel market’s rate, for tourists, money sent home and private payments abroad: ${how} (derived). The official rate was 0.391. ${share}. ${cited(...cites)}`
-}));
+/** The World Bank's own figure; nearly all trade was still done at it in 1974–75 (the user's decision, 2027-01-01). */
+const EGYPT_OFFICIAL = 0.391304;
+const EGYPT_70S: CrossRate[] = [
+	...([1974, 1975] as const).map((year): CrossRate => ({
+		id: 'EGP',
+		to: 'USD',
+		year,
+		ratio: EGYPT_OFFICIAL,
+		tier: 'C',
+		source: 'wb-fx',
+		note: `The official rate, for over nine tenths of imports of goods. A legal parallel market charged about ${EGYPT_PARALLEL[0].toFixed(3)}, midway between buying and selling (derived). Tourists and people sending money home used it. It handled ${year === 1974 ? '28.5' : '45'}% of export and service earnings. ${cited(EGYPT_SHARES, EGYPT_OPENED, EGYPT_1976_RATES)}`
+	})),
+	...EGYPT_YEARS.map(([year, ratio, how, share, cites]): CrossRate => ({
+		id: 'EGP',
+		to: 'USD',
+		year,
+		ratio,
+		tier: 'C',
+		source: 'imf-restrictions-1977',
+		note: `The legal parallel market’s rate, for tourists, money sent home and private payments abroad: ${how} (derived). The official rate was 0.391. ${share}. ${cited(...cites)}`
+	}))
+];
 
 const CERTIFICATES = book('wb-sri-lanka-1978', 2, [
 	'Rs 10.56 (65% FEEC)',

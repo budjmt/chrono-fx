@@ -6874,7 +6874,7 @@ So 1948–49 and 1952–58 agree within about 2%. In 1950, the year after sterli
 
 From the IMF's Annual Reports on Exchange Restrictions of [1977](https://archive.org/details/annualreportonex0000inte_s0k2) and [1978](https://archive.org/details/annualreportonex0000inte_n7e8), read in the user's borrowed copies, and World Bank reports. Egypt's rates, Jamaica's rules and rates at the end of 1977, and Sri Lanka's table were read on the page images; the rest is from the text layer.
 
-**The Egyptian pound (`EGP`), 1974–78 (C): the legal parallel market, in place of the official 0.391.** It opened in September 1973.
+**The Egyptian pound (`EGP`), 1976–78 (C): the legal parallel market, in place of the official 0.391.** It opened in September 1973. 1974–75 keep the official rate (C), with the market's 0.597 in the note.
 
 | Dates                 | Buying   | Selling  |
 | --------------------- | -------- | -------- |
@@ -6884,8 +6884,8 @@ From the IMF's Annual Reports on Exchange Restrictions of [1977](https://archive
 | From 27 November 1976 | 0.700    | 0.714    |
 | From 3 January 1978   | 0.700    | 0.707    |
 
-- **Values:** midway between buying and selling, with 1976 weighted by days (derived): 0.597, 0.597, 0.671, 0.707 and 0.7035. 1973 stays official, as the market had only four months of it.
-- **Who used it:** tourists, people sending money home and private payments abroad. Its share of imports of goods was 5.5% in 1974, 5.8% in 1975, 42.4% in 1976 and 71.3% in the budget for 1977 ([World Bank 1977](https://documents.worldbank.org/curated/en/260081468248085882/pdf/multi-page.pdf), table 1.7, PDF p. 21). So in 1974–75 most trade was still official, and these two years rest on what private people could use, as 1985–90 do.
+- **Values:** midway between buying and selling, with 1976 weighted by days (derived): 0.671, 0.707 and 0.7035.
+- **Who used it:** tourists, people sending money home and private payments abroad. Its share of imports of goods was 5.5% in 1974, 5.8% in 1975, 42.4% in 1976 and 71.3% in the budget for 1977 ([World Bank 1977](https://documents.worldbank.org/curated/en/260081468248085882/pdf/multi-page.pdf), table 1.7, PDF p. 21). So in 1974–75 nearly all trade was still official. They first had the market's rate, like 1985–90, and went back to the official one the same day by the user's decision.
 - **A slip in that report:** it dates the change of February 1976 to 1975. The IMF and the World Bank's report of 1978 have 1976.
 
 **The Sri Lankan rupee (`LKR`), 1968–77 (C): with exchange certificates, in place of the official rate.** From 6 May 1968 most imports and payments abroad needed a certificate, which added 44%, then 55% from June 1969 and 65% by 1973. It "applied to about 35% of current receipts of foreign exchange and 60% of current payments" ([World Bank 1978](https://documents.worldbank.org/curated/en/590361468308384082/pdf/multi0page.pdf), PDF p. 2). Tea, rubber and coconut exports, and imports of food and fertiliser, stayed at the official rate.
