@@ -6501,8 +6501,6 @@ The World Bank's GDP deflator stood in for both places' prices, with a note that
   **Rates in these, not used yet:** 800,000 Georgian roubles to the pound in December 1921 (Buxton, p. 38); the
   coupon at 5,569, then 12,629 and 42,000 to the dollar by October 1993 (country study), and 1.51 million on
   10 August 1994 (_Moscow Times_).
-  **Not read:** van Riel, [Commodity, product and factor prices in the Netherlands, 1800–1913](https://doi.org/10.24416/UU01-DTZOGY) (Utrecht, 2021; CC BY 4.0). It is newer, by the author of the prices that
-  Smits and the others used, and may fill 1800–1814. Its files are behind a bot check.
 
 ## Where digital assets were allowed, and seizures (2027-01-01, R-176)
 
