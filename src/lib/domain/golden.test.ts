@@ -7335,6 +7335,27 @@ describe('golden: wheat in Ptolemaic Egypt, 271–61 BCE, from the papyri (R-088
 	});
 });
 
+describe('golden: Harper’s late prices by the years of their papyri (R-186)', () => {
+	it('takes “7C” prices for 600–624 too, and leaves out the clothing rate of 609', () => {
+		const at = (year: number) => history.fx['X-XWT']!.anchors!.find((a) => a.year === year)!;
+		const grams = (v: number) => (31.1034768 / v) * 14.4;
+		// Six papyri of the 7th century and one of 582–602, 7.84 to 16.7 g: the median is 12.37.
+		near(grams(at(612).value), 12.37, 1e-3);
+		near(grams(at(612).high!), 7.84, 1e-3); // not CPR X 1's 5.8
+		near(grams(at(612).low!), 16.7, 1e-3);
+		near(at(662).value, at(612).value, 1e-6);
+		// C needs three prices dated within 50 years.
+		for (const [year, tier] of [
+			[412, 'D'],
+			[512, 'C'],
+			[587, 'C'],
+			[612, 'D'],
+			[662, 'D']
+		] as const)
+			expect(at(year).tier).toBe(tier);
+	});
+});
+
 describe('golden: wheat in Egypt where Harper has no price, 475–698 CE (R-090)', () => {
 	it('takes the middle of the normal range in artabas a solidus (D)', () => {
 		for (const [y, artabas] of [

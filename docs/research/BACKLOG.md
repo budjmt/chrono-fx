@@ -224,8 +224,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-183](#r-183) | Rates and prices for 2026, now that it has ended                                 | P1  | claimed    | Claude Code |                                              |
 | [R-184](#r-184) | Phoenician shekels of Tyre and Sidon, and links from coin standards              | P3  | done       | Claude Code |                                              |
 | [R-185](#r-185) | Dutch prices, 1800–1899: the guilder against British prices                      | P2  | done       | Claude Code | R-179                                        |
+| [R-186](#r-186) | Late antique wheat, 300–700: thin years, and prices outside Egypt                | P2  | done       | Claude Code |                                              |
 
-Next free ID: **R-186**.
+Next free ID: **R-187**.
 
 ---
 
@@ -8351,3 +8352,14 @@ P2 · Suited to: Claude Code · Origin: R-179, and a user request of 2027-01-01 
 joined at 1900. Earlier years are rescaled to it. [Evidence, figures and licence](m0-data-sources.md#dutch-prices-18001899-2027-01-01-r-185).
 
 - **Left open:** Clio Infra's Dutch rates for 1499–1799, which are unchecked. Van Zanden's index for 1450–1800 would test them.
+
+<a id="r-186"></a>
+
+### R-186 · Late antique wheat, 300–700: thin years, and prices outside Egypt
+
+P2 · Suited to: Claude Code · Origin: R-181, and a user request of 2027-01-01 · No brief
+
+**Done 2027-01-01** (the commits named R-186). The price of 609 is a clothing allowance turned into wheat, and is out. Harper's prices from 375 now count for every quarter-century their papyri's dates
+reach. No usable price was found for Sasanian Iraq or for India. [Evidence and figures](m0-data-sources.md#late-antique-wheat-300700-2027-01-01-r-186).
+
+- **Left open:** Sasanian Iraq needs a sourced size for the _griva_; the Talmud's one market price is recorded. India needs a grain price in coin, 300–600. Bread at Constantinople in 618 (Chronicon Paschale) is an unread lead.

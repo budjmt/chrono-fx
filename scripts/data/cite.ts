@@ -1590,6 +1590,13 @@ export const DOCS: Record<
 		text: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Suetonius/12Caesars/Julius*.html',
 		html: true
 	},
+	'cpr-10-1': {
+		citation:
+			'CPR X 1, 22 July 609, in the Duke Databank of Documentary Papyri (papyri.info, CC BY 3.0)',
+		url: 'https://papyri.info/ddbdp/cpr;10;1',
+		text: 'https://raw.githubusercontent.com/papyri/idp.data/master/DDbDP/20/20838.xml',
+		html: true
+	},
 	'ddbdp-p-mich-1-28': {
 		citation:
 			'P.Mich. I 28 (Aphroditopolis, 256 BCE), Duke Databank of Documentary Papyri, papyri.info (CC BY 3.0)',

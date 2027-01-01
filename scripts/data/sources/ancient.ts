@@ -3187,26 +3187,81 @@ export async function harperWheat(): Promise<AncientAnchor[]> {
 	const sheet = sheets.find((s) => s[0]?.B === 'Silver_grams_per_hectoliter');
 	if (!sheet) throw new Error('Harper: no sheet of silver grams per hectolitre');
 	// His solidus-era sheet states its conversion in its header: undone, its groups are in gold.
-	if (!sheets.some((s) => s[0]?.F === HARPER_SOLIDUS_HEADER))
-		throw new Error('Harper: the solidus sheet no longer states its conversion');
-	return quarterCenturies(
-		sheet.slice(1).map((r) => [Number(r.A), Number(r.B)]),
+	const solidus = sheets.find((s) => s[0]?.F === HARPER_SOLIDUS_HEADER);
+	if (!solidus) throw new Error('Harper: the solidus sheet no longer states its conversion');
+	const before = quarterCenturies(
+		sheet
+			.slice(1)
+			.map((r): [number, number] => [Number(r.A), Number(r.B)])
+			.filter(([year]) => year < HARPER_SOLIDUS_FROM),
 		(g) =>
 			`Wheat in Roman Egypt, ${g.from}–${g.to} CE: the median of ${g.n === 1 ? 'one price' : `${g.n} prices`}, ${g.median.toFixed(1)} g of silver a hectolitre${g.n > 1 ? ` (from ${g.lo.toFixed(1)} to ${g.hi.toFixed(1)} g)` : ''}, from Harper’s database. Egypt’s prices stand for the empire’s.${g.to < 200 ? WHEAT_ELSEWHERE : ''}`
-	).map((a) =>
-		a.year - a.span < HARPER_SOLIDUS_FROM
-			? a
-			: {
-					...a,
-					value: a.value * HARPER_GOLD_SILVER,
-					...(a.low !== undefined && a.high !== undefined
-						? { low: a.low * HARPER_GOLD_SILVER, high: a.high * HARPER_GOLD_SILVER }
-						: {}),
-					note: `${a.note} His prices of these years are in gold, artabas a solidus, which he states in silver at a solidus of 4.51 g and gold at 14.4 times silver; undone, here in gold (derived), so they join the caliphs’ dinar prices.`,
-					hub: 'XAU'
-				}
 	);
+	return [...before, ...harperSolidusWheat(solidus)];
 }
+
+/**
+ * His prices from 375, by the years he gives for each papyrus and not by the one year he puts it at: "7C" stands at
+ * 650 in his series but says as much of 600–624 (R-186). A quarter-century takes every price whose years
+ * reach into it. Only quarters in which he puts a price are filled; R-090 has the rest. C needs three prices
+ * dated within 50 years, as a price known only to its century says little of one quarter of it.
+ */
+function harperSolidusWheat(rows: Record<string, unknown>[]): AncientAnchor[] {
+	const head = rows[0]!;
+	if (head.B !== 'Date_earliest' || head.C !== 'Date_latest' || head.I !== 'Source')
+		throw new Error('Harper: the solidus sheet’s columns have moved');
+	const prices = rows
+		.slice(1)
+		// Column L holds the artabas of the prices he uses; those he marks "DNU" have none.
+		.filter((r) => Number(r.L) > 0 && Number(r.O) > 0)
+		.map((r) => {
+			const at = Number(r.K);
+			const from = Number(r.B) || at;
+			return {
+				at,
+				from,
+				to: Math.max(from, Number(r.C) || at),
+				grams: Number(r.O),
+				papyrus: String(r.I)
+			};
+		});
+	if (!prices.some((p) => p.papyrus === HARPER_NOT_A_PRICE))
+		throw new Error(`Harper: no ${HARPER_NOT_A_PRICE}`);
+	const quarters = [...new Set(prices.map((p) => Math.floor(p.at / WHEAT_BIN) * WHEAT_BIN))]
+		.filter((q) => q >= HARPER_SOLIDUS_FROM)
+		.sort((x, y) => x - y);
+	return quarters.map((q) => {
+		const end = q + WHEAT_BIN - 1;
+		const group = prices.filter(
+			(p) =>
+				p.papyrus !== HARPER_NOT_A_PRICE &&
+				p.from <= end &&
+				// "575–600" is the sixth century's last quarter, not the seventh's first.
+				(p.from === p.to ? p.to >= q : p.to > q)
+		);
+		const grams = group.map((p) => p.grams).sort((x, y) => x - y);
+		const n = grams.length;
+		const median = grams[Math.floor(n / 2)]!;
+		const close = group.filter((p) => p.to - p.from <= 50).length;
+		const perOunce = (g: number) => (TROY_OUNCE / g) * HARPER_GOLD_SILVER;
+		return {
+			year: q + Math.floor(WHEAT_BIN / 2),
+			span: Math.floor(WHEAT_BIN / 2),
+			value: perOunce(median),
+			...(n > 1 ? { low: perOunce(grams.at(-1)!), high: perOunce(grams[0]!) } : {}),
+			tier: close >= WHEAT_FEW ? 'C' : 'D',
+			source: 'harper-2016',
+			hub: 'XAU',
+			note: `Wheat in Roman Egypt, ${q}–${end} CE: the median of ${n === 1 ? 'one price' : `${n} prices`} whose dates reach into these years${n > close ? ` (${n - close} known only to the century)` : ''}, ${median.toFixed(1)} g of silver a hectolitre${n > 1 ? ` (from ${grams[0]!.toFixed(1)} to ${grams.at(-1)!.toFixed(1)} g)` : ''}, from Harper’s database. Egypt’s prices stand for the empire’s. His prices of these years are in gold, artabas a solidus, which he states in silver at a solidus of 4.51 g and gold at 14.4 times silver; undone, here in gold (derived), so they join the caliphs’ dinar prices.${q === 600 ? ` ${HARPER_NOT_A_PRICE} of 609, 5.8 g, is left out: it gives servants wheat in place of a clothing allowance at a set rate, which is not a market price. ${citeText(CPR_10_1)}` : ''}`
+		};
+	});
+}
+/**
+ * CPR X 1 (22 July 609): an order to a collector to give six servants 12 artabas of wheat each "for 10 carats"
+ * of clothing still owed to them. A rate for pay in kind, 28.8 artabas a solidus, where the cheapest other is 21.3.
+ */
+const HARPER_NOT_A_PRICE = 'CPR 10.1';
+const CPR_10_1 = doc('cpr-10-1', 'ὑπὲρ λοιπῶν βεστίων τῆς παρελθούσης');
 /**
  * Harper's prices from 370 are in gold (his sheet "4", artabas a solidus), converted to silver at
  * the ratio its header gives; groups from 375 hold only those, and are stated in gold again
@@ -18320,6 +18375,7 @@ export const ANCIENT_CITES = [
 		cite
 	})),
 	...PTOLEMAIC_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 271–61 BCE (Egypt)', cite })),
+	{ label: 'ANCIENT X-XWT 600–624 CE (a papyrus left out)', cite: CPR_10_1 },
 	...EGYPT_NORMAL_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 475–698 CE (Egypt)', cite })),
 	...PTOLEMAIC_WHEAT.flatMap(([, , , payments]) => payments.map(([, , cite]) => cite)).map(
 		(cite) => ({ label: 'ANCIENT X-XWT 271–99 BCE (Egypt, papyri)', cite })
