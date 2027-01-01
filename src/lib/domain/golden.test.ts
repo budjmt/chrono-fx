@@ -2467,6 +2467,30 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(v(1950) / v(1913), (2212 * 175.43) / 416 / 100, 1e-5);
 	});
 
+	it('takes the Netherlands’ prices for 1807–1899 from its national accounts (R-185)', () => {
+		// Smits, Horlings and van Zanden, Table E.1 on 1913 = 100: 133 in 1807, 88 in 1850, 83 in 1900.
+		const nl = history.cpi.NL!;
+		const v = (y: number) => nl.values[y - nl.start]!;
+		near(v(1807) / v(1900), 133 / 83, 1e-4);
+		near(v(1850) / v(1900), 88 / 83, 1e-4);
+		near(v(1863) / v(1862), 107 / 110, 1e-4); // Clio Infra has a rise of 44%
+		// The years it leaves out meet it at both ends; 1500 then stands where England's prices do.
+		near(v(1815) / v(1808), 122 / 129, 1e-4);
+		expect(v(1811)).toBeGreaterThan(v(1815) * 0.9);
+		expect(v(1811)).toBeLessThan(v(1808) * 1.1);
+		const gb = history.cpi.GB!;
+		const g = (y: number) => gb.values[y - gb.start]!;
+		near(v(1500) / v(1913), g(1500) / g(1913), 0.05);
+		for (const [year, tier] of [
+			[1806, 'C'],
+			[1808, 'C'],
+			[1811, 'C'],
+			[1815, 'B'],
+			[1899, 'B']
+		] as const)
+			expect(tierAt(nl, year)).toBe(tier);
+	});
+
 	it('takes Spain’s prices for 1501–1800 from New Castile’s, in vellón (R-152)', () => {
 		const es = history.cpi.ES!;
 		const v = (y: number) => es.values[y - es.start]!;

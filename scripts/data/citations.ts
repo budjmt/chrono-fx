@@ -78,6 +78,7 @@ import { VENICE_CITES } from './sources/venice-prices.js';
 import { REDATED_CITES } from './sources/clio-redated.js';
 import { TR_PRICE_CITES } from './sources/turkey-prices.js';
 import { ES_PRICE_CITES } from './sources/spain-prices.js';
+import { NL_PRICE_CITES } from './sources/dutch-prices.js';
 import { MY_OCC_CITES } from './sources/malaya-occupation.js';
 import { MM_OCC_CITES } from './sources/burma-occupation.js';
 import { HK_OCC_CITES } from './sources/hongkong-occupation.js';
@@ -263,6 +264,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...PH_OCC_CITES,
 		...CH_PRICE_CITES,
 		...ES_PRICE_CITES,
+		...NL_PRICE_CITES,
 		...CASTILE_CITES,
 		...TR_PRICE_CITES,
 		...REDATED_CITES,

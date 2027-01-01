@@ -223,6 +223,7 @@ import { RU_PRICES, RU_PRICES_1885, SOVIET_FX } from './sources/soviet.js';
 import { CH_PRICES_BEFORE_1914 } from './sources/swiss-prices.js';
 import { CASTILE_TO, castilePrices } from './sources/castile-prices.js';
 import { ES_PRICES } from './sources/spain-prices.js';
+import { NL_BEFORE_NOTE, NL_BETWEEN_NOTE, NL_JOIN, NL_PRICES } from './sources/dutch-prices.js';
 import { VALENCIA, VALENCIA_PRICES } from './sources/valencia-prices.js';
 import {
 	VENICE,
@@ -3269,6 +3270,28 @@ async function main() {
 			for (const y of [...base.keys()]) if (y < 1914) base.delete(y);
 			for (const { year, index, tier, note } of CH_PRICES_BEFORE_1914)
 				base.set(year, { value: (y1914 * index) / 100, source: 'bfs-hsso', tier, note });
+		}
+		// The Netherlands 1807–1899 (R-185): the national accounts' index of what households spent, joined at
+		// 1900, in place of Clio's rates. 1809–1814, which it leaves out, keep Clio's rates corrected to meet
+		// it at both ends; the years before 1807 keep them, rescaled to the new 1807.
+		if (e === 'NL') {
+			const old = new Map([...base].map(([y, p]) => [y, p.value]));
+			const join = old.get(NL_JOIN)! / NL_PRICES.find((p) => p.year === NL_JOIN)!.index;
+			for (const { year, index, tier, note } of NL_PRICES)
+				if (year < NL_JOIN)
+					base.set(year, { value: index * join, source: 'smits-2000', tier, note });
+			const factor = (y: number) => base.get(y)!.value / old.get(y)!;
+			const [first, from, to] = [factor(1807), factor(1808), factor(1815)];
+			for (const [y, p] of base) {
+				if (y < 1807)
+					base.set(y, { ...p, value: p.value * first, note: `${p.note} ${NL_BEFORE_NOTE}` });
+				else if (y > 1808 && y < 1815)
+					base.set(y, {
+						...p,
+						value: p.value * from * (to / from) ** ((y - 1808) / 7),
+						note: NL_BETWEEN_NOTE
+					});
+			}
 		}
 		// Spain 1830–1953 (R-103): Maluquer de Motes's index, joined at 1954, in place of Clio's
 		// rates; the years before 1830 keep Clio's rates, rescaled to the new 1830.

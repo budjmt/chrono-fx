@@ -2120,6 +2120,23 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-24'
 		}
 	},
+	'smits-2000': {
+		id: 'smits-2000',
+		name: 'Smits, Horlings and van Zanden, prices of Dutch household spending, 1807–1913',
+		url: 'https://nationalaccounts.niwi.knaw.nl/',
+		license:
+			'Free PDF; no licence stated (checked 2027-01-01); figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Smits, J.-P., Horlings, E. & van Zanden, J. L.',
+			date: '2000',
+			title: 'Dutch GNP and its Components, 1800–1913',
+			detail: 'Table E.1 (pp. 160–162), private consumer expenditure, price index',
+			container: 'Groningen',
+			url: 'https://nationalaccounts.niwi.knaw.nl/pdf/newgnp1.pdf',
+			retrieved: '2027-01-01'
+		}
+	},
 	'maluquer-2013': {
 		id: 'maluquer-2013',
 		name: 'Maluquer de Motes, a consumer price index for Spain, 1830–2012 (Banco de España, 2013)',
