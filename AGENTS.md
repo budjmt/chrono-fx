@@ -99,10 +99,45 @@ Requires Node 26+ (`.nvmrc`) and pnpm 10; `pnpm install` first.
 | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `pnpm test`, `pnpm check`, `pnpm lint`, `pnpm data:validate`, `pnpm data:citations`, `pnpm data:macrohistory` (fill the gitignored `.cache/`) | `pnpm data` and every `data:*` builder (`catalog`, `history`, `household`, `map`, `rates`, `assets`, `summary`, `details`, `grades`), `pnpm fonts:derived`, `pnpm format` |
 
+"Safe" is about what they write, not what they cost: see "Full checks and landing" for who runs the heavy ones.
+
 To test a proposal, a research agent may run a builder, but must not commit what
 it writes: restore it (`git checkout -- static/data docs/research/doc-grades.md`) before committing, and report
 the effect in the handoff instead. The data and app read the committed `static/data/`, so the result can also be
 checked by reading `static/data/core/history.json` directly (`node`, `python3`).
+
+## Full checks and landing
+
+Every session works on one machine, which can't carry several full runs at once. So one Claude Code session, the
+**CI session**, runs the full checks for everybody and lands what passes on the local `main`.
+`scripts/dev/ci.sh status` names it and shows the queue.
+
+**Run yourself** what is light: the test files of what you changed (`pnpm vitest run <files>`), Prettier and ESLint
+on your own files, `pnpm data:validate`, and the data builders you need, one at a time. **Leave to the CI
+session** the whole of `pnpm test`, `pnpm check`, `pnpm lint`, `pnpm build` and `pnpm test:e2e`. For a change to
+the interface you may run the one browser test file it concerns, while no full run is under way.
+
+**To have a change checked and landed:**
+
+1. Commit it in a worktree of your own, on a recent `main`. Don't move `main` yourself.
+2. `scripts/dev/ci.sh request <commit> "what it touches, what you tested"`.
+3. Message the CI session with the commit, the same note, whether `static/data/` needs rebuilding, and any commit it
+   depends on. Then carry on with other work. To change a commit that is waiting, `withdraw` it and ask again.
+
+The CI session waits until the oldest request is 2 minutes old, puts all that are waiting on `main` in one batch,
+rebuilds the data once, and runs the checks. A request that comes early in a run may join it: the remaining checks
+then cover it, and those already done are repeated as far as it could change their result. Otherwise it goes in the
+next batch. A commit that conflicts or fails goes back to its session, and the others go on. When the repair needs
+knowledge of the subject, the session that wrote the change makes it; the CI session doesn't guess at a figure, a
+source or a tier. It reports each commit's new hash, since landing may change it.
+
+**Tell the user**, in your own conversation, if the CI session isn't running (`ListAgents` doesn't show it), or if
+`ci.sh status` says `STUCK`: requests have waited over 2 minutes and nobody is running anything. Don't start a full
+run in its place unless the user says so.
+
+Commits that change only documents (a task claim, a report) may go straight to `main` once Prettier passes. An agent
+that can't message the CI session still makes the request, and the user passes it on. Nobody pushes unless the user
+asks.
 
 ## Conventions
 
@@ -121,5 +156,5 @@ checked by reading `static/data/core/history.json` directly (`node`, `python3`).
   source supports.
 - **Ratios:** lineage ratios are old units per new unit. Exchange rates are units of the currency per US dollar
   unless a series' `hub` says otherwise.
-- **Git:** work on `main`; there are no task branches. Commit messages start with the task ID. Don't rewrite
+- **Git:** work on `main`; there are no task branches. The CI session lands changes to code and data (above). Commit messages start with the task ID. Don't rewrite
   history that has been shared.

@@ -35,6 +35,7 @@ pnpm dev
 | `pnpm perf:budget` | Checks the first page's scripts and data against the budget (spec N1), after `pnpm build` |
 | `pnpm build:file` | One self-contained `build-file/index.html` that opens from disk |
 | `pnpm preview:with <cmd>` | Run `<cmd>` against a temporary preview server (`PREVIEW_URL` is set) |
+| `scripts/dev/ci.sh` | The queue for the full checks, when several agents share one machine ([AGENTS.md](AGENTS.md#full-checks-and-landing)) |
 | `pnpm preview:stop` | Stop any preview servers started from this project |
 
 ### Data pipeline

@@ -333,10 +333,11 @@ pnpm data:history   # and data:catalog, data:summary, data:details as relevant
 pnpm data:validate  # coverage, ranges, lineage, plausibility, every source described
 pnpm data:citations # fetches cited articles and checks new or changed quotes (--all: every quote)
 pnpm data:macrohistory # prices against the Macrohistory database (18 economies), drift over 25% fails
-pnpm vitest run
-pnpm check && pnpm lint
-E2E_PORT=4273 pnpm test:e2e   # a port of your own, if another session may be running tests
+pnpm vitest run <files>        # the tests of what you changed, src/lib/domain/golden.test.ts among them
 ```
+
+The CI session runs the rest, for every session's changes together: all the tests, `pnpm check`, `pnpm lint` and the
+browser tests. Ask it as [AGENTS.md](../../AGENTS.md#full-checks-and-landing) describes.
 
 Read the build's own report too: its lists of rated-D years, unexplained moves, source disagreements
 over 5%, and dropped Clio series often show the next problem. The debug page's sample values ($1 in
