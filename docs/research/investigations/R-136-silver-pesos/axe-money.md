@@ -99,6 +99,7 @@ a copy in the user's cache.
 | from the 1550s | half a fathom or one a year from each tributary to his lord, and as much to the _encomendero_ | Salomon, p. 362 |
 | 1570 | petates (mats) sold "por oro y chaquira" | a settler's evidence, in Salomon, p. 361 (AGI, Quito 60:2, ff. 206v–207r) |
 | 1570 | **a fathom was worth two tomines of gold** | a price list, in Salomon, p. 362 (the same book, f. 217v) |
+| 1570 | in the valley of Sibundoy, east of the city of Pasto, the tributaries owed their lord 250 fathoms, "que cabe a cada yndio media vara de chaquira en cada un año" | the judge Valverde, in [Romoli, _Revista Colombiana de Antropología_ 21, 1977–78, p. 27](https://revistas.icanh.gov.co/index.php/rca/article/view/1890) |
 | 1570 | at Gualmatán each man owed a gold peso, a cloth, a chicken and half a fathom, "2 pesos 5 reales" in all | Calero (1997), pp. 74–76, from ff. 285–295 |
 | 1570 | forced workers were paid six to eight gold pesos a year | Calero, p. 70 |
 | 1616 | an inspector, Luis de Quiñones, "abolished payment in _cháquira_" | Calero, p. 140 |
@@ -130,10 +131,11 @@ chilli. The lists of tribute themselves give amounts and no values (a thesis of 
 - The beads were of bone, red or white, "intercambiables por bienes de todas clases" (Salomon, p. 174) and "cuasi-monetarios" (p. 361). He
   thinks the Quijos' strings and these too much alike for chance, but takes them for two things.
 - **Calero disagrees on the material:** "seeds and seashells used for beads" (p. 74), without a source. Verneau and Rivet's digs in Carchi fit both:
-  one bone bead, many of shell, and seed beads in a tomb ([below](#pictures-of-the-beads)). The note gives both views. Calero too finds that the beads had "a quasi-monetary value" (p. 33).
+  one bone bead, many of shell, and seed beads in a tomb ([below](#pictures-of-the-beads)). Groot and Hooykaas name both, "cuentas de hueso y concha" (1991, p. 76), also without a source. The note gives both views. Calero too finds that the beads had "a quasi-monetary value" (p. 33).
 - After the assessment of 1570 the beads went to the lords of the towns (_caciques_), and no longer to Spaniards (Calero, p. 74).
 
-**Not known:** how many beads made a fathom. Calero takes a _braza_ as 1.6 metres (p. 202, n. 34).
+**Not known:** how many beads made a fathom. Calero takes a _braza_ as 1.6 metres (p. 202, n. 34). That is about two _varas_. Sibundoy had 1,371 tributaries (Romoli, p. 26).
+Half a _vara_ from each would make its 250 fathoms 2.7 _varas_ long (derived), so the half _vara_ seems to be a round figure.
 
 ## Pictures of the beads
 
@@ -152,6 +154,8 @@ For the shell string:
 
 - Calero takes the beads of the tribute lists and those in Pasto graves for one thing: their "wide association with burial places may suggest its use as currency"
   (p. 39), and seashell was one of their materials (p. 74). No source is given for the material.
+- Groot and Hooykaas say that the goods exchanged in the markets were "chaquiras (sartas de cuentas de hueso y concha)" and gold buttons
+  ([1991, p. 76](https://babel.banrepcultural.org/digital/collection/p17054coll5/id/14)). They give no source for the materials.
 - The excavators believed that such shell beads were "une véritable monnaie" before the conquest ([p. 262](https://archive.org/details/ethnographieanci00vern/page/262)). They
   argue from other peoples, and not from Pasto records.
 - The string is of _Spondylus_ (the plate's legend). The coast's _chaquira_ was of white and red shell (p. 46), and the Pastos' was white or red too (Salomon, p. 174).
@@ -182,16 +186,21 @@ les mêmes raisons" (p. 250), so the lack of bone beads proves little.
 
 **Bone beads looked for again, later on 2027-01-01.** None was found that is from the Pastos' country and of the right time.
 
-- **A lead: a necklace from a Carchi grave.** Berkeley's Hearst Museum has one, 16-13951, which Alice Enderton Francisco dug up in 1967–68 in niche 2, grave 2, of site OCr2-13. A large tomb at
-  that site held both Piartal and Tuza pots ([_Archaeometry_, 2026, p. 2](https://doi.org/10.1111/arcm.70219)), and Tuza is the Pastos' last style before the conquest. The list of results gives no
-  material and shows no picture. The museum's site then asked for proof of a human visitor, so its full record wasn't read ([OUTREACH](../../OUTREACH.md) 38).
+- **A shell necklace from a Carchi grave, without a photograph.** Berkeley's Hearst Museum has 16-13951 (ark:/21549/hm21160013951), "5 strands of shell beads", which Alice Enderton Francisco
+  dug up in 1967–68 in niche 2, grave 2, of site OCr2-13. The record was read from the user's screenshot. Its only images are two scans of the old catalogue card, which gives the material as shell
+  and has nothing under "Photos". So the beads aren't bone, and there is no picture to use. A large tomb at that site held both Piartal and Tuza pots
+  ([_Archaeometry_, 2026, p. 2](https://doi.org/10.1111/arcm.70219)), and Tuza is the Pastos' last style before the conquest. The date of this grave isn't known. The card cites Francisco's
+  thesis, _An Archaeological Sequence from Carchi, Ecuador_ (Berkeley, 1969), which was not found free to read. The museum can be asked for a photograph and the date ([OUTREACH](../../OUTREACH.md) 38).
 - **Graves of the right time, without bone beads.** One at Consacá, in the Guáitara's canyon, dated by its excavators to 1595–1615, held only "pequeñas cuentas de collar hechas de piedras"
   ([Bernal and Cárdenas, _Investigaciones arqueológicas en Nariño_, 2019, pp. 215–216](https://publicaciones.icanh.gov.co/index.php/picanh/catalog/download/21/388/5769?inline=1)). The same book has one
   llama's tooth, pierced perhaps for a necklace, from a rubbish heap (pp. 78 and 82).
 - **Bone hardly lasts in these graves.** At Miraflores, near Pupiales, all the bone found in nine tombs was human, and most of it was "en avanzado estado de desintegración"
   ([Uribe and Lleras, _Revista Colombiana de Antropología_ 24, 1982–83, p. 343](https://revistas.icanh.gov.co/index.php/rca/article/view/1521)). So the lack of bone beads says little against bone money.
-- **Not read:** Groot and Hooykaas, _Intento de delimitación del territorio de los grupos étnicos Pastos y Quillacingas_ (1991), on both peoples at the conquest. The
-  [Banco de la República](https://babel.banrepcultural.org/digital/collection/p17054coll5/id/14) offers it free, as a PDF without searchable text on its page. It is the best lead left that is open to read.
+- **A bone bead a thousand years too old.** Groot and Hooykaas found one, "una cuenta tubular", in a rubbish heap at Jongovito, near the city of Pasto
+  ([_Intento de delimitación del territorio de los grupos étnicos Pastos y Quillacingas_, 1991, p. 89](https://babel.banrepcultural.org/digital/collection/p17054coll5/id/14)). Charcoal from the heap is 1,450 ± 100 years old (p. 129), which they put at about the 6th century (p. 93).
+  None of the book's figures shows it. At La Esperanza, a Tuza heap dated to 1410 ± 80, the 32 worked bones were mostly awls and chisels, and no bead is mentioned (p. 86).
+- **Not read:** Bray, ["Temporal Plurality and Temporal Transgressions"](https://doi.org/10.1007/s10761-018-0487-9) (2019), on an early colonial tomb at Shanshipampa, south of the Pastos' country. It isn't
+  free to read. A search engine's summary speaks of Spanish glass beads there.
 
 **The Quijos (`X-ECQ`): bone beads from their country, shown since 2027-01-01.** The Musée du quai Branly has two strings of small bone beads, from rays' tails, with a few of glass, from
 "villages de Loreto et Avila" on the upper Napo: 71.1930.39.43 and 71.1930.39.44, given by Robert de Wavrin in 1930. Ávila was one of the Spaniards' towns among the Quijos. Oberem (1980, p. 145)

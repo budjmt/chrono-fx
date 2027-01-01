@@ -3633,7 +3633,7 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   2027-01-01: Oberem's _Los Quijos_ (1980) and Gutiérrez Marín's _Baeza_ (2002) searched for the beads. Oberem confirms the tomín and the week's pay, for carrying firewood and fodder. The strings
   given in 1604 went towards what officials called a loan to the king; historians call it tribute or a special tax. `X-COQ` still has no picture, as the beads from graves can't
   be tied to the money with reasonable certainty. No rate changed. Leads left: Landázuri (1989) and the archive's papers.
-  2027-01-01: bead pictures searched again. `X-ECQ` shows a string of bone beads from the Quijos' country (Paris, as fair use, the user's decision). `X-COQ`: still none; lead, a necklace from a Carchi grave in Berkeley (OUTREACH 38).
+  2027-01-01: bead pictures searched again. `X-ECQ` shows a string of bone beads from the Quijos' country (Paris, as fair use, the user's decision). `X-COQ`: still none. Berkeley's necklace from a Carchi grave is of shell and has no photograph (OUTREACH 38); Groot and Hooykaas (1991) have one bone bead, of about the 6th century.
   <a id="r-044"></a>
 
 **Closed 2026-12-24 by Claude Code** (commit `R-037, …: …`). A verdict for each chain the question names:
