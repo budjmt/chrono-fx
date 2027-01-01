@@ -3607,6 +3607,16 @@ export const HISTORIES: History[] = [
 					'Lao kip',
 					'On 16 December 1979, the former Pathet Lao "liberation kip" was replaced by the new Lao kip at a rate of 100 to 1.'
 				)
+			),
+			en(
+				read(
+					'Savada, A. M. (ed.) (1995). Laos: A Country Study. Washington: Library of Congress, pp. 186–187',
+					'https://archive.org/details/laoscountrystudy00sava',
+					[
+						'In June 1976, the "liberation kip" replaced the old kip at a rate of twenty to one. Three years later, following a massive collapse of the value of the currency, a "new kip," or National Bank kip, was introduced, worth 100 liberation kip, and the official exchange rate was fixed at thirty-five new kip to one United States dollar.',
+						'In September 1990, Decree 53 ordered that all transactions within the country be conducted exclusively in kip; in practice, however, foreign currencies remain in daily use because consumers do not have enough confidence in their own currency. The kip, Thai baht, and United States dollar are used interchangeably.'
+					]
+				)
 			)
 		]
 	},
@@ -4214,6 +4224,16 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Yugoslav dinar',
 					'This was the last dinar that bore the coat of arms and the name of the "Socialist Federal Republic of Yugoslavia" in multiple languages.'
+				)
+			),
+			en(
+				read(
+					'Curtis, G. E. (ed.) (1992). Yugoslavia: A Country Study. Washington: Library of Congress, p. 156',
+					'https://archive.org/details/yugoslaviacountr00curt_0',
+					[
+						'After massive devaluations in the dinar in 1989, that currency was pegged to the West German deutsche mark and declared convertible in January 1990. Set at seven dinars to the deutsche mark, the dinar was to move parallel with the DM against other Western currencies. This provision allowed citizens as well as enterprises to convert dinars to Western currency upon demand.',
+						'in the early stages of the reform, the "new" dinar proved more stable than most economists had expected.'
+					]
 				)
 			)
 		]
@@ -5387,6 +5407,16 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Brazilian cruzeiro (1967–1986)',
 					'It was introduced as cruzeiro novo, with symbol NCr$, and remained with that denomination between 1967 and 1970 in the transition from the previous standard banknotes issued by American Bank Note Company and Thomas de la Rue to the new banknotes and coins issued mainly by Casa da Moeda do Brasil. It was introduced due to inflation and financial instability in the country, and had a conversion rate of 1 cruzeiro novo = 1000 "old" cruzeiros.'
+				)
+			),
+			pt(
+				read(
+					'Banco Central do Brasil, Resolução nº 47, 8 February 1967, items III and IV',
+					'https://www.bcb.gov.br/pre/normativos/res/1967/pdf/res_0047_v3_L.pdf',
+					[
+						'10.000 cruzeiros equivalem a 10 cruzeiros novos; 5.000 cruzeiros equivalem a 5 cruzeiros novos; 1.000 cruzeiros equivalem a 1 cruzeiro novo; 500 cruzeiros equivalem a 50 centavos',
+						'As cédulas de 10.000, 5.000, 1.000, 500, 100, 50 e 10 cruzeiros serão, paulatinamente, e a partir da data a que se refere o item I da presente Resolução, substituídas por outras que conservarão as mesmas características, porém com impressão sobreposta, na metade direita do anverso e em forma circular, dos dizeres "Banco Central" e os relativos ao novo valor'
+					]
 				)
 			)
 		]
@@ -8409,6 +8439,19 @@ export const HISTORIES: History[] = [
 					'enwiki-samoan-tala',
 					"The tālā was introduced on 10 July 1967, following the country's political independence from New Zealand in 1962. Until that time, Samoa had used the pound, with coins from New Zealand and its own banknotes. The tālā replaced the pound at a rate of 2 tālā = 1 pound and was, therefore, equal to the New Zealand dollar. The tālā remained equal to the New Zealand dollar until 1975."
 				)
+			),
+			en(
+				read(
+					'Tuimaleali’ifano, M. (2006). “Matai Titles and Modern Corruption in Samoa”, in Globalisation and Governance in the Pacific Islands. Canberra: ANU Press, ch. 19 (the giving of titles at Salelologa, told by a member of the family paying for it)',
+					'https://press-files.anu.edu.au/downloads/press/p55871/mobile/ch19.html',
+					[
+						'One thousand tala ($1,000) was given to another sister’s husband whose uncle was installed in Satupa’itea',
+						'The total amount for installations came to $8,500 (about $A4,000), in addition to about $100 customary contributions for each new titleholder for the Sunday lunches. Almost all of this money was derived from the modest wages of primary schoolteachers and factory workers.',
+						'After the speech and drinking of ’ava, the assembly of clan heads moved to the open space outside for refreshments and in anticipation of receiving customary gifts.',
+						'As they received their gifts of cash and fine mats, some orators shamelessly demanded more and publicly stated, ‘Fa’aatoa mai le fia … tala o la’u lafo’ (Give me some more dollars to make up the rest of my entitlement.)',
+						'When our party, the sponsoring party, tried to appease them, some begrudgingly sat down only after being promised more cash.'
+					]
+				)
 			)
 		]
 	},
@@ -11261,6 +11304,22 @@ export const HISTORIES: History[] = [
 		]
 	},
 	{
+		id: 'MXV',
+		excerpts: [
+			es(
+				read(
+					'Castro Márquez, M. B. and Sánchez García, L. (1996). Evaluación de las unidades de inversión en la industria inmobiliaria mexicana (thesis). Mexico City: UNAM, p. 28',
+					'https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000236721/3/0236721.pdf',
+					[
+						'Las UDI no han logrado obtener la confianza de los deudores de la banca. Cuando se puso en marcha el proyecto en el mes de abril la falta de conocimientos de los empleados bancarios y empresarios sobre la forma en que operan, contribuyó a aumentar la duda sobre su eficiencia',
+						'En un principio cuando se visitaba un banco para pedir información sobre estos instrumentos, lo único que los empleados podían proporcionar eran folletos porque desconocían como funcionaban.',
+						'En general un gran número de deudores opinan que las UDI solo difieren el problema de cartera vencida del corto al largo plazo.'
+					]
+				)
+			)
+		]
+	},
+	{
 		id: 'X-AMS',
 		excerpts: [
 			en(
@@ -13306,6 +13365,15 @@ export const HISTORIES: History[] = [
 						'la UP variará diariamente hasta acumular la misma variación que haya acumulado el Índice Medio de Salarios Nominales durante el mes inmediato anterior'
 					]
 				)
+			),
+			es(
+				read(
+					'Uruguay, Ministerio de Economía y Finanzas (2019). Exposición de Motivos, § 2.1',
+					'https://www.gub.uy/ministerio-economia-finanzas/node/1564',
+					[
+						'Con la oferta de títulos públicos denominados en UP de mediana y larga madurez, junto a los cambios normativos en materia actuarial y paramétrica dispuestos por el Banco Central, las compañías aseguradoras públicas y privadas de fondos previsionales (que operan en el mercado de rentas vitalicias), las cajas paraestatales (que tienen a su cargo el pago de las jubilaciones y pensiones profesionales) y el Fideicomiso de la Seguridad Social, cuentan ahora con instrumentos de mercado más idóneos para el calce de monedas y plazos entre sus activos y obligaciones.'
+					]
+				)
 			)
 		]
 	},
@@ -13360,6 +13428,17 @@ export const HISTORIES: History[] = [
 	{
 		id: 'COU',
 		excerpts: [
+			es(
+				read(
+					'Corte Constitucional de Colombia, Sentencia C-383 de 1999 (27 May 1999), §§ 4.7–4.8, as quoted in Sentencia C-700 de 1999 (on the UPAC, the unit that the UVR replaced)',
+					'https://www.corteconstitucional.gov.co/relatoria/1999/c-700-99.htm',
+					[
+						'al incluír como factor de la actualización del valor de la deuda el de la variación de las tasas de interés en la economía, se incurre en un desbordamiento de la obligación inicial',
+						'Semejante sistema para la financiación de vivienda, no resulta a juicio de la Corte adecuado para permitir la adquisición y conservación de la misma',
+						'sobre todo si se tiene en cuenta que los reajustes periódicos de los ingresos de los trabajadores y de las capas medias de la población no se realizan conforme a la variación de las tasas de interés en la economía, sino bajo otros criterios'
+					]
+				)
+			),
 			es(
 				read(
 					'Colombia, Ley 546 de 1999, art. 3',

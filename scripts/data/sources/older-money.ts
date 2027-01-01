@@ -2235,7 +2235,17 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			"It was first minted in 708 CE on order of Empress Genmei, Japan's 43rd Imperial ruler.",
 			'The Kōchōsen Japanese system of coinage became strongly debased, with its metallic content and value decreasing.',
 			'By the end of the 10th century, compounded with weaknesses in the political system, this led to the abandonment of the national currency, with the return to rice as a currency medium.'
-		])
+		]),
+		read(
+			'Munro, N. G. (1904). Coins of Japan. Yokohama, pp. 36–38 and 46 (read in the scan’s text)',
+			'https://archive.org/details/coinsofjapan00munr_1',
+			[
+				'In the 4th year of Wado, the price of rice, or its ratio to copper, was fixed by government edict. Six “sho” or sixty “go” of rice could then be had for one cash or sen',
+				'an order appeared offering various grades of official rank to those who had amassed certain amounts of cash, the lowest being five thousand mon, a comfortable fortune in those days. Severe penalties were imposed upon those who borrowed money for this purpose.',
+				'This latter object was also furthered by an edict in the 5th year, ordering travellers to use sen instead of commodities to defray the cost of travelling',
+				'In the eighth month of the 3rd year of Hoki, A.D. 772, it was further decreed that the value of all old and new coins would henceforth be the same, as it was found that the people kept the old ones and used only those recently made.'
+			]
+		)
 	],
 	[
 		'X-YER',
