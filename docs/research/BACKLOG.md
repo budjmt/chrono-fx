@@ -8250,7 +8250,7 @@ Wikipedia's "Numismatics" says that the Kyrgyz used horses as their main currenc
 
 **Done 2027-01-01 (Claude Code):** the Kyrgyz sheep (`X-KGK`), 1856–1857, at 1 silver rouble, 18 g of silver, D. Valikhanov (1856) and Semenov-Tyan-Shansky (1857) both call it the unit. [The evidence](m0-data-sources.md#the-kyrgyz-and-their-sheep-2027-01-01-r-180) has the other prices and what was left out. Nothing was found for the horse or the lambskin as money.
 
-- **By hand, if anyone has the book:** Einzig, _Primitive Money_ (1966), p. 107: his source, and whether his "Kirghiz" are the Kazakhs. The Internet Archive [lends it](https://archive.org/details/primitivemoneyin0000einz).
+- **Einzig, _Primitive Money_ (1966), p. 107:** read 2027-01-01. His "Kirghiz" are the Kazakhs, by his sources, and the original is Pallas (1771), I, p. 390: see the [notes](m0-data-sources.md). Unread: Sykes, _The Quest for Cathay_ (1936), p. 103, on wages counted in sheep on the Pamirs.
 - **Would strengthen it:** an account after 1857 (Schuyler's judges of 1873 are a lead), or Zagryazhsky on the customary law of Tokmak (1876), which wasn't found online.
 
 ### R-181 · Cattle as money: what is left to check
