@@ -5355,6 +5355,18 @@ export const BOOKS = {
 		file: '.cache/books/stryker-1990.pdf',
 		offset: 14
 	},
+	'buxton-1926': {
+		citation: 'Buxton, H. (1926). Trans-Caucasia. London: The Faith Press',
+		url: 'https://archive.org/details/transcaucasia00buxtuoft',
+		// No offset: unnumbered plates shift it, by 22 at p. 38 and 30 at p. 79.
+		file: '.cache/books/buxton-1926.pdf'
+	},
+	'wb-fsu-handbook-1995': {
+		citation: 'World Bank (1995). Statistical Handbook 1995: States of the Former USSR',
+		url: 'https://documents.worldbank.org/en/publication/documents-reports/documentdetail/271611468757191932',
+		file: '.cache/books/wb-fsu-handbook-1995.pdf',
+		offset: 22
+	},
 	'mc-projet-loi-777': {
 		citation:
 			'Gouvernement de Monaco, Projet de loi no. 777 modifiant la loi no. 739 du 16 mars 1963 sur le salaire, 2004',

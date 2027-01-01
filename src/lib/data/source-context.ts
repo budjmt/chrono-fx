@@ -613,6 +613,18 @@ export const CONTEXT: Record<
 		context:
 			'The bazaar’s rate for the rouble in the Caucasus in August 1919, as put to the Secretary of State for War.'
 	},
+	'buxton-1926': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'A traveller’s figure for the Georgian rouble in December 1921, when it was losing value fast.'
+	},
+	'wb-fsu-1995': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The National Bank of Georgia’s official rates for the coupon in 1993 and 1994, as printed by the World Bank: a rate for each year, and one for the first day of each quarter.'
+	},
 	'statesmans-1921': {
 		group: 'fx',
 		tier: 'D',

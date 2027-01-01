@@ -8293,6 +8293,22 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://api.parliament.uk/historic-hansard/commons/1919/aug/18/caucasus-rate-of-exchange'
 		}
 	},
+	'buxton-1926': {
+		id: 'buxton-1926',
+		name: 'Buxton, Trans-Caucasia (1926): the Georgian rouble',
+		url: 'https://archive.org/details/transcaucasia00buxtuoft',
+		license: 'Book of 1926; facts cited',
+		ref: {
+			type: 'book',
+			author: 'Buxton, H.',
+			date: '1926',
+			title: 'Trans-Caucasia',
+			detail: 'p. 38',
+			publisher: 'The Faith Press',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/transcaucasia00buxtuoft'
+		}
+	},
 	'statesmans-1921': {
 		id: 'statesmans-1921',
 		name: 'The Statesman’s Year-Book 1921: the Georgian rouble',
@@ -9965,6 +9981,20 @@ export const SOURCES: Record<string, Source> = {
 			title: 'Bosnia and Herzegovina: Recent economic developments',
 			detail: 'IMF Staff Country Report No. 96/104, table 15, p. 86',
 			url: 'https://www.elibrary.imf.org/view/journals/002/1996/104/article-A001-en.xml'
+		}
+	},
+	'wb-fsu-1995': {
+		id: 'wb-fsu-1995',
+		name: 'World Bank, Statistical Handbook 1995: States of the Former USSR, table 3-2 for Georgia, p. 205',
+		url: 'https://documents.worldbank.org/en/publication/documents-reports/documentdetail/271611468757191932',
+		license: '© 1995 World Bank, publicly disclosed; facts cited',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '1995',
+			title: 'Statistical Handbook 1995: States of the Former USSR',
+			detail: 'Georgia, table 3-2, p. 205',
+			url: 'https://documents.worldbank.org/en/publication/documents-reports/documentdetail/271611468757191932'
 		}
 	},
 	'wb-arm-1996': {

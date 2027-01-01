@@ -577,6 +577,26 @@ describe('properties: months', () => {
 	});
 });
 
+describe('Georgia’s coupon by the month (R-174)', () => {
+	const at = (year: number, month: number) =>
+		monthPointAt(monthly.fx.GEK, monthAt(monthNumber(year, month)));
+	it('has the National Bank’s rate at each quarter’s end, and steady steps between', () => {
+		for (const [year, month, rate] of [
+			[1993, 6, 1079],
+			[1993, 7, 5690],
+			[1993, 9, 12_629],
+			[1993, 12, 102_300],
+			[1994, 3, 384_000],
+			[1994, 6, 790_000],
+			[1994, 9, 2_300_000]
+		] as const) {
+			near(at(year, month)!.value, rate, 1e-4);
+			expect(at(year, month)!.tier).toBe('D');
+		}
+		near(at(1993, 11)!.value / at(1993, 10)!.value, (102_300 / 12_629) ** (1 / 3), 1e-3);
+	});
+});
+
 describe('Ghana’s black market by the month (R-174)', () => {
 	it('has the workbook’s months, which average to the yearly rates', () => {
 		for (const [year, january, december] of [

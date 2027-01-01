@@ -5642,7 +5642,11 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 			['X-RUV', 'GBP', 1919, 700, 'E'],
 			['X-RUV', 'GBP', 1920, 26_400, 'E'],
 			['X-XTR', 'GBP', 1919, 400, 'D'],
-			['X-GEA', 'GBP', 1920, 1150, 'D']
+			['X-GEA', 'GBP', 1920, 1150, 'D'],
+			['X-GEA', 'GBP', 1921, 800_000, 'E'],
+			// Georgia's coupon: the National Bank's rates for the year (R-174).
+			['GEK', 'USD', 1993, 12_280.4, 'D'],
+			['GEK', 'USD', 1994, 1_073_327, 'D']
 		];
 		for (const [id, to, y, value, tier] of cases) {
 			near(rate(id, to, y), value, 1e-4);

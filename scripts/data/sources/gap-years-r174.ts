@@ -2321,7 +2321,70 @@ export const R174_PEGS: Peg[] = [
 	}
 ];
 
+// ── Georgia's coupon, 1993–94 ─────────────────────────────────────────────────
+const GEORGIA_COUPON = book(
+	'wb-fsu-handbook-1995',
+	227,
+	'Data are from National bank of Georgia. An official exchange rates up to April, 1, 1993, are in rubles, after that - in coupons.'
+);
+const GEORGIA_AUGUST_1993 = read(
+	'FactCheck Georgia, “When he was the President of the National Bank of Georgia, Nodar Javakhishvili fought for the stability of our national currency”',
+	'https://factcheck.ge/en/story/18224-when-he-was-the-president-of-the-national-bank-of-georgia-nodar-javakhishvili-fought-for-the-stability-of-our-national-currency-and-he-managed-to-achieve-it',
+	'the value of USD 1 amounted to 5,690 coupons on 7 August 1993'
+);
+const steadily = (a: number, b: number, share: number) => a * (b / a) ** share;
+/**
+ * April 1993 to September 1994, at month ends. Read: the official rates of 1 July and 1 October 1993 and
+ * of 1 January, April, July and October 1994 (handbook, table 3-2, p. 205, page image), each for the month
+ * before, and 7 August 1993 for July. Between them, steady growth (derived); April and May 1993 from the
+ * rouble’s 684 on 1 April.
+ */
+export const COUPON_MONTHS: number[] = [
+	steadily(684, 1079, 1 / 3),
+	steadily(684, 1079, 2 / 3),
+	1079,
+	5690,
+	steadily(5690, 12_629, 1 / 2),
+	12_629,
+	steadily(12_629, 102_300, 1 / 3),
+	steadily(12_629, 102_300, 2 / 3),
+	102_300,
+	steadily(102_300, 384_000, 1 / 3),
+	steadily(102_300, 384_000, 2 / 3),
+	384_000,
+	steadily(384_000, 790_000, 1 / 3),
+	steadily(384_000, 790_000, 2 / 3),
+	790_000,
+	steadily(790_000, 2_300_000, 1 / 3),
+	steadily(790_000, 2_300_000, 2 / 3),
+	2_300_000
+];
+export const COUPON_MONTHS_NOTE = `The National Bank’s official rate at the end of the month. It is known for each quarter’s end and for 7 August 1993, used for July; the months between are filled in at a steady pace (derived). Market rates in early 1994 were up to three times as high, by the World Bank’s rounded figures. ${[GEORGIA_COUPON, GEORGIA_AUGUST_1993].map(citeText).join(' ')}`;
+const COUPON: CrossRate[] = (
+	[
+		[
+			1993,
+			12_280.4,
+			'The National Bank’s official rate for the year. It rose from 414.5 roubles on 1 January to 102,300 coupons a year later, so the coupon was worth far more than this in spring and far less in December.'
+		],
+		[
+			1994,
+			1_073_327,
+			'The National Bank’s official rate for the year. It rose from 102,300 on 1 January to 2.3 million on 1 October. Market rates from January to July were up to three times as high, by the World Bank’s rounded figures.'
+		]
+	] as const
+).map(([year, ratio, note]) => ({
+	id: 'GEK',
+	to: 'USD',
+	year,
+	ratio,
+	tier: 'D',
+	source: 'wb-fsu-1995',
+	note: `${note} ${citeText(GEORGIA_COUPON)}`
+}));
+
 export const R174_CROSS: CrossRate[] = [
+	...COUPON,
 	...BOLIVIA_KOREA.filter(isEarlyWon),
 	...SIAM,
 	...SAUDI,
@@ -2519,6 +2582,7 @@ export const R174_CITES: { label: string; cite: Citation }[] = [
 	})),
 	...[AFEM, NIGERIA_1995, NIGERIA_1996].map((cite) => ({ label: 'NGN 1995–98', cite })),
 	...[TREASURY_BASIS, GUATEMALA_1985, BANGUAT].map((cite) => ({ label: 'GTQ 1985–86', cite })),
+	...[GEORGIA_COUPON, GEORGIA_AUGUST_1993].map((cite) => ({ label: 'GEK 1993–94', cite })),
 	{ label: 'SVC 1985', cite: SALVADOR_1985 },
 	...[HAITI_1990, HAITI_1991].map((cite) => ({ label: 'HTG 1990–91', cite })),
 	...[GHANA_LICENCES, GHANA_COCOA, GHANA_OWN_DOLLARS, GHANA_PARALLEL, GHANA_CHITS].map((cite) => ({

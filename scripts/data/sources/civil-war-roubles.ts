@@ -10,7 +10,7 @@
  * far-east-roubles.ts.
  */
 import type { Tier } from '../../../src/lib/domain/types.js';
-import { citeText, doc, read, type Citation } from '../cite.js';
+import { book, citeText, doc, read, type Citation } from '../cite.js';
 import type { AncientSeries } from './ancient.js';
 import { pogrebetsky } from './far-east-roubles.js';
 import { run, type CuratedRates } from './older-inflations.js';
@@ -217,6 +217,31 @@ const GEORGIA_1920 = read(
 	'The Georgian rouble steadily fell in value throughout 1920, and now stands at about 1,100-1,200 to the pound sterling'
 );
 
+/** A traveller’s figure, of the winter of 1921–22. */
+const GEORGIA_1921 = book(
+	'buxton-1926',
+	38,
+	'800,000 roubles to the pound sterling (in December, 1921), but it rapidly went from bad to worse during the winter'
+);
+/** Dated, with a range: only an anchored series can be rated E. */
+export const GEORGIA_COLLAPSE: AncientSeries = {
+	id: 'X-GEA',
+	hub: 'GBP',
+	reach: 0,
+	anchors: [
+		{
+			year: 1921,
+			span: 0,
+			value: 800_000,
+			low: 1150,
+			high: 800_000,
+			tier: 'E',
+			source: 'buxton-1926',
+			note: `December’s rate, not the year’s average: a pound had cost about 1,150 roubles at the end of 1920, so earlier in the year the rouble was worth far more than this. ${citeText(GEORGIA_1921)}`
+		}
+	]
+};
+
 interface Point {
 	id: string;
 	to: string;
@@ -284,6 +309,7 @@ const CITES: Citation[] = [
 	PRIMORYE_1920,
 	PRIMORYE_YEAR,
 	PRIMORYE_AUTUMN,
-	GEORGIA_1920
+	GEORGIA_1920,
+	GEORGIA_1921
 ];
 export const CIVIL_WAR_CITES = CITES.map((cite, i) => ({ label: `Civil-war rouble ${i}`, cite }));

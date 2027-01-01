@@ -62,7 +62,7 @@ import {
 	paperDiscounts,
 	westIndiesSeries
 } from './mccusker.js';
-import { PRIMORYE, SOUTH_RUSSIA, UKRAINE_1919 } from './civil-war-roubles.js';
+import { GEORGIA_COLLAPSE, PRIMORYE, SOUTH_RUSSIA, UKRAINE_1919 } from './civil-war-roubles.js';
 import { BIAFRA } from './biafra.js';
 import { FAR_EAST_SERIES } from './far-east-roubles.js';
 import { GUADELOUPE_CARRIED } from './guadeloupe-carried.js';
@@ -17782,6 +17782,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	SOUTH_RUSSIA,
 	PRIMORYE,
 	UKRAINE_1919,
+	GEORGIA_COLLAPSE,
 	...FAR_EAST_SERIES,
 	BIAFRA,
 	GUADELOUPE_CARRIED,

@@ -6673,6 +6673,21 @@ Asked for by the user. The [report](investigations/R-187-cattle-worth/REPORT.md)
 
 **Proposed, not built:** fill between two values of one society up to 200 years apart, and carry the first or last up to 50 years, in silver, at E. Tested on England, filling is typically 22% off over 200 years and at worst 2.5 times. The user decides.
 
+### Georgia's coupon and its rouble of 1921 (2027-01-01, R-174)
+
+From leads found in R-128.
+
+**`GEK`, 1993–94 (D).** The National Bank of Georgia's rates, in the World Bank's [Statistical Handbook 1995](https://documents.worldbank.org/en/publication/documents-reports/documentdetail/271611468757191932), table 3-2, p. 205 (page image): 12,280.4 to the dollar for 1993 and 1,073,327 for 1994.
+
+- **Quarters, 1 January, April, July and October:** 414.5, 684, 1,079 and 12,629 in 1993 (roubles to April); 102,300, 384,000, 790,000 and 2,300,000 in 1994.
+- **Months, April 1993 to September 1994:** each quarter day's rate stands for the end of the month before. July 1993 is [5,690 on 7 August](https://factcheck.ge/en/story/18224-when-he-was-the-president-of-the-national-bank-of-georgia-nodar-javakhishvili-fought-for-the-stability-of-our-national-currency-and-he-managed-to-achieve-it). The rest are filled in at a steady pace (derived). No figure was found for October 1994 to 1995 by the month.
+- **The market asked more.** The World Bank's [project report of 1994](https://documents1.worldbank.org/curated/en/799711468032946620/pdf/multi-page.pdf), PDF p. 2, has average rates of 120,000 in December 1993, and 200,000, 1,200,000 and 1,500,000 in January, April and July 1994. They are rounded, with no source named, so too few for a year. Tbilisi's interbank exchange had 1.00 million, then 1.51 million on 10 August 1994 ([Moscow Times](https://www.themoscowtimes.com/archive/georgia-coupon-falls)), near the official path.
+- **Not read:** IMF Working Paper 99/65, which probably has a monthly series. The IMF's site refused the download.
+
+**`X-GEA` 1921 (E).** Buxton, [Trans-Caucasia](https://archive.org/details/transcaucasia00buxtuoft) (1926), p. 38 (page image): 800,000 Georgian roubles to the pound in December 1921. One date in a collapse, so an order of magnitude, with a range from the 1,150 of a year before.
+
+**`X-AZR` 1922 unchanged.** The same book (p. 79, page image; the scan's text says "44") has about 4½ million Azerbaijani roubles to the pound in Baku, on a journey of the winter of 1921–22. That is about 1 million to the dollar, half the lowest figure in R-171's range for 1922 and six times its rate to the pound for 1921. It fits between them, at the turn of the year, and doesn't change either.
+
 ### Bermuda before 1961, Monaco's rents and who got Ghana's official dollars (2027-01-01, R-174)
 
 At the user's request: can we assemble Bermuda's 1960 index, or adjust France's for Monaco's rents, ourselves; is there academic work; and what happened in Ghana in 1977–80.

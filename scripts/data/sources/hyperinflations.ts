@@ -31,7 +31,12 @@ import {
 	run
 } from './older-inflations.js';
 import { AT_1919_RATES, EE_1919_RATES, HU_1919_RATES } from './gap-years-fx.js';
-import { BOLIVIANO_MONTHS, CEDI_1983 } from './gap-years-r174.js';
+import {
+	BOLIVIANO_MONTHS,
+	CEDI_1983,
+	COUPON_MONTHS,
+	COUPON_MONTHS_NOTE
+} from './gap-years-r174.js';
 import { RU_MONTHLY_PRICES, RU_MONTHLY_RATES } from './soviet.js';
 import { PRIMORYE_MONTHLY } from './civil-war-roubles.js';
 import { CHITA_MONTHLY, FER_MONTHLY } from './far-east-roubles.js';
@@ -424,6 +429,20 @@ export const HYPERINFLATIONS: Hyperinflation[] = [
 				tier: 'C',
 				market: true,
 				note: 'The legal free market’s rate. The official one was 60, then 190 from 14 May 1953 until December 1956.'
+			}
+		]
+	},
+	{
+		// Georgia's coupon; no database has its months (R-174).
+		economy: 'GE',
+		years: [1993, 1995],
+		rates: [
+			{
+				currency: 'GEK',
+				source: 'wb-fsu-1995',
+				values: run(1993, 4, COUPON_MONTHS),
+				tier: 'D',
+				note: COUPON_MONTHS_NOTE
 			}
 		]
 	},
