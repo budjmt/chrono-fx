@@ -219,7 +219,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-178](#r-178) | What a string of Zhou cowries was worth in metal                                 | P3  | claimed    | Claude Code |                                              |
 | [R-179](#r-179) | Wheat, gold and silver to today: hand over to a price index                      | P2  | done       | Claude Code |                                              |
 | [R-180](#r-180) | Kyrgyz sheep, horses and lambskins as money                                      | P3  | claimed    | Claude Code |                                              |
-| [R-181](#r-181) | Cattle as money: what is left to check                                           | P3  | open       |             |                                              |
+| [R-181](#r-181) | Cattle as money: what is left to check                                           | P3  | claimed    | Claude Code |                                              |
 | [R-182](#r-182) | Coins of the Persian governors, and Croesus's silver                             | P3  | claimed    | Claude Code |                                              |
 | [R-183](#r-183) | Rates and prices for 2026, now that it has ended                                 | P1  | claimed    | Claude Code |                                              |
 | [R-184](#r-184) | Phoenician shekels of Tyre and Sidon, and links from coin standards              | P3  | claimed    | Claude Code |                                              |
@@ -8230,7 +8230,7 @@ Wikipedia's "Numismatics" says that the Kyrgyz used horses as their main currenc
 
 ### R-181 · Cattle as money: what is left to check
 
-P3 · Suited to: any · Origin: user request of 2026-12-31 · No brief
+P3 · Suited to: any · Origin: user request of 2026-12-31 · No brief · Claimed 2027-01-01 by Claude Code
 
 Rome, Wales, Scotland and Iceland were added on 2026-12-31 ([evidence and reasons](m0-data-sources.md#cattle-as-money-2026-12-31-r-181)). Left:
 
