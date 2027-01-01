@@ -78,7 +78,7 @@ England's series is one kind of animal from one kind of record. Elsewhere a law 
 
 ## The rule
 
-The user agreed to it on 2027-01-01, on the condition that real prices were looked for first. For a cattle money in a year without a value, at tier E and in silver:
+On 2027-01-01 the user agreed in principle to carrying a value 50 years (2), if nothing better was found. On filling between two values (1), the user asked for real prices first, and has not yet said whether what is left may be filled up to 200 years. It is built that way, and waits for the user's word. For a cattle money in a year without a value, at tier E and in silver:
 
 1. **Fill between two values of the same society, up to 200 years apart.** Only Ireland needs it. Its longest gap is 1107–1259.
 2. **Carry its first or last value up to 50 years beyond.** Greece 644–595 BCE, Iran 451–500, India 350–301 BCE and 401–450. Ireland no longer needs this, as its values now run past 1500.
