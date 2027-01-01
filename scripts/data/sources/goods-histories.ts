@@ -236,12 +236,14 @@ export const GOODS_HISTORIES: Record<CurrencyId, Passage[]> = {
 				'По этим урочным ценам платят истцам за украденный скот вместо поличного, когда воры будут простые свободные люди, которые платят за воровство пеню князю.'
 			])
 		),
-		ru(
-			read(LISTED.XKS.citation, LISTED.XKS.url, [
+		ru({
+			...read(LISTED.XKS.citation, LISTED.XKS.url, [
 				'Выгоды, получаемые киргизом от овцы, чрезвычайно важны: он питается мясом ее, он укрывается от холода шубою, выделанною из ее кожи, покрывает жилище свое войлоками из ее шерсти',
 				'Овца служит ему для определения цены вещам вместо денег, и наконец, она же составляет главнейший предмет торговли его со всеми соседними народами'
-			])
-		)
+			]),
+			context:
+				'“Киргизы” here are the Kazakhs, whom Russian writers of the time called by that name.'
+		})
 	],
 	'X-XCT': [
 		en(
@@ -294,11 +296,13 @@ export const GOODS_HISTORIES: Record<CurrencyId, Passage[]> = {
 		en(
 			TAN_HORSES('64 and 68–69', 'fifty bolts of ribbed-weave silk tabby in exchange for one horse')
 		),
-		en(
-			TAN_HORSES('64 and 68–69', [
+		en({
+			...TAN_HORSES('64 and 68–69', [
 				'But when the Uighur troops bring the horses in, For one thousand li along the road not one blade of grass can remain. Horses sicken as grasses are used up and fountains exhausted; The stamps of “flying” and “dragon” are branded on skin and bones.'
-			])
-		),
+			]),
+			context:
+				'The second passage is from a poem by Bai Juyi, a Chinese writer of the Tang, and gives one side’s view of the trade.'
+		}),
 		en(
 			CURTLER(
 				'In the time of Athelstan a horse was worth 120d., an ox 30d., a cow 20d., a sheep 5d., a hog 8d.'
@@ -551,12 +555,14 @@ export const GOODS_HISTORIES: Record<CurrencyId, Passage[]> = {
 		)
 	],
 	'X-BRP': [
-		pt(
-			read(VIEIRA.citation, VIEIRA.url, [
+		pt({
+			...read(VIEIRA.citation, VIEIRA.url, [
 				'Só resta saber qual será o preço destes',
 				'que chamamos meio cativos ou meio livres, com que se lhes pagará o trabalho do seu serviço. É matéria de que se rirá qualquer outra nação do mundo e só nesta terra não se admira. O dinheiro desta terra é pano de algodão e o preço ordinário porque servem os índios e servirão cada mês são duas varas deste pano, que valem dois tostões, onde se segue que por menos de sete réis de cobre, servirá um índio cada dia, coisa que é indigna de se dizer'
-			])
-		),
+			]),
+			context:
+				'The price asked about is the pay for Indigenous people’s work, not a price for the people themselves.'
+		}),
 		pt(
 			LIMA_CLOTH('51, 106 and 132–134', [
 				'Segundo a lei de 1688, um novelo de fio de algodão deveria valer 2 tostões (200 réis), como se fosse em moeda de prata ou em qualquer outra moeda, e o rolo de pano de algodão de cem varas deveria correr por 20$000 réis da mesma forma.',

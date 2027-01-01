@@ -179,7 +179,7 @@ const CRO = read(
 const INNES = read(
 	'Scotland in the Middle Ages, ch. VI, “Vestiges of Ancient Law” (Electric Scotland)',
 	'https://electricscotland.com/history/middleages/chapter6.htm',
-	"The estimation, or appraising as we should say in vulgar parlance, of the king of Scots, was a thousand cows, or three thousand of the coin called ores, each of which was equal to sixteen pennies. The king's son, or an earl, was estimated at seven score cows and ten. An earl's son, or a thane, at a hundred cows."
+	"The system of compensation prescribed in it, commences at the top of society. The estimation, or appraising as we should say in vulgar parlance, of the king of Scots, was a thousand cows, or three thousand of the coin called ores, each of which was equal to sixteen pennies. The king's son, or an earl, was estimated at seven score cows and ten. An earl's son, or a thane, at a hundred cows."
 );
 /** The king of Scots' accounts of 1264–66, read on the page images, 2027-01-01 (R-187). */
 const EXCHEQUER = (page: number, quote: string) =>
@@ -313,10 +313,23 @@ export const CATTLE_MONEY_QUOTES: Record<CurrencyId, Citation[]> = {
 export const CATTLE_MONEY_PASSAGES: Record<CurrencyId, Citation[]> = {
 	'X-XRB': [GELLIUS, FRANK],
 	'X-GBB': [
-		read(GALANAS.citation, GALANAS.url!, [GALANAS.quote as string, WELSH_COW.quote as string]),
-		WELSH_POUNDS
+		{
+			...read(GALANAS.citation, GALANAS.url!, [GALANAS.quote as string, WELSH_COW.quote as string]),
+			context:
+				'Galanas was the compensation owed for killing a person, set by rank; this sum is for fifteen officers and servants of the royal court, and is not a sale price.'
+		},
+		{
+			...WELSH_POUNDS,
+			context:
+				'Galanas was the compensation owed for killing a person, set by rank; it was not a sale price.'
+		}
 	],
-	'X-GBK': [INNES],
+	'X-GBK': [
+		{
+			...INNES,
+			context: 'These sums were compensation set by law according to rank, not sale prices.'
+		}
+	],
 	'X-ISG': [SIGURDSON, MCCOOEY_USE],
 	'X-INX': [VEDIC_INDEX, KANE_COWS],
 	'X-IRO': [OX_CONTRACT, HEALER, CLEANSER],

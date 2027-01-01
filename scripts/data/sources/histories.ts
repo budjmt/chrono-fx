@@ -161,6 +161,7 @@ const FUNDING_ACT = en(
 
 /** A passage's language, by its script where that tells: one page may quote Russian and English. */
 export const olderLanguage = (id: string, cite: Citation): string | undefined => {
+	if (cite.lang) return cite.lang;
 	if (cite.article) return undefined;
 	const words = [cite.quote ?? ''].flat().join(' ');
 	if (/\p{Script=Cyrillic}/u.test(words)) return 'ru';
@@ -2887,12 +2888,14 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-IEB',
 		excerpts: [
-			en(
-				doc('joyce-1913-2-cattle', [
+			en({
+				...doc('joyce-1913-2-cattle', [
 					'A full-grown cow, or ox, was in ancient times a very general standard of value, not only in Ireland, but all over the civilised world',
 					'a cow was in Ireland generally called a sed [shade]. Cows or seds were very often used both in actual payments and in estimating amounts. Next above the sed was the cumal, which was originally applied to a bondmaid : but the word came to be used very generally to signify the'
-				])
-			),
+				]),
+				context:
+					'Cumal was the word for an enslaved woman (a “bondmaid”) before it became the name of a sum worth three cows.'
+			}),
 			{
 				...en(doc('joyce-1913-2-cattle', 'value of a bondmaid, which was counted as three seds.')),
 				follows: true
@@ -2951,7 +2954,7 @@ export const HISTORIES: History[] = [
 			en(
 				doc('bowrey-1905', [
 					'Cowries',
-					'(all the moneys knowne to the ignorant Ourias) are Small Shells, brought from the Islands of Malldiva',
+					'Small Shells, brought from the Islands of Malldiva',
 					'A great quantitie passe for one Rupee, not lesse then 3200, as shall be shewed more largely in the moneys of this Kingdome.'
 				])
 			),
@@ -3793,10 +3796,10 @@ export const HISTORIES: History[] = [
 				])
 			),
 			en(
-				wiki(
-					'Shekel',
-					'When used to pay labourers, recorded wages in the ancient world range widely. The Code of Hammurabi (circa 1800 BC) sets the value of unskilled labour at approximately ten shekels per year of work, confirmed in Israelite law by comparing Deut 15:18 with Exod 21:32. Later, records within the Achaemenid Empire (539–333 BC) give ranges from a minimum of two shekels per month for unskilled labour, to as high as seven to ten shekels per month in some records.'
-				)
+				wiki('Shekel', [
+					'When used to pay labourers, recorded wages in the ancient world range widely. The Code of Hammurabi (circa 1800 BC) sets the value of unskilled labour at approximately ten shekels per year of work',
+					'Later, records within the Achaemenid Empire (539–333 BC) give ranges from a minimum of two shekels per month for unskilled labour, to as high as seven to ten shekels per month in some records.'
+				])
 			),
 			en(
 				wiki(

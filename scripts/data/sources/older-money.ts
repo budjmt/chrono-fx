@@ -2526,13 +2526,27 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	],
 	[
 		'X-XKS',
-		read(LISTED.XKS.citation, LISTED.XKS.url, [
-			'Стада овец изумляют здесь многочисленностию своею.',
-			'Богатейшие из киргизов имеют оных тысяч по двадцати.',
-			'он питается мясом ее, он укрывается от холода шубою, выделанною из ее кожи, покрывает жилище свое войлоками из ее шерсти, получает от нее молоко и любимый свой курт. Овца служит ему для определения цены вещам вместо денег, и наконец, она же составляет главнейший предмет торговли его со всеми соседними народами',
-			'променивают и продают в течение всего года товары,большею частию российских фабрик, и хлеб, а от киргизов выменивают и покупают до 100 000 баранов',
-			'по средней цене минувшего 1827 года, именно по 6 руб. 50 коп.'
-		])
+		{
+			...read(
+				'P. S. Pallas, Reise durch verschiedene Provinzen des Rußischen Reichs, vol. 1 (St Petersburg, 1771), p. 390, August 1769',
+				'https://archive.org/details/11450093bsb/page/390',
+				'Alle solche feine Kleinigkeiten und viele andre Waaren erhandeln sie in Orenburg und andern Gränzplätzen. Weil sie keine Münzen unter sich haben, so schätzen sie alles nach Pferden oder Schaafen; ihre Scheidemünzen aber sind Wölfe, Korsaken und endlich Lämmerfelle.'
+			),
+			lang: 'de',
+			context:
+				'Pallas is writing of the Kazakhs of the Junior (Little) Zhuz, near Orenburg, whom he calls “Kirgisen”.'
+		},
+		{
+			...read(LISTED.XKS.citation, LISTED.XKS.url, [
+				'Стада овец изумляют здесь многочисленностию своею.',
+				'Богатейшие из киргизов имеют оных тысяч по двадцати.',
+				'он питается мясом ее, он укрывается от холода шубою, выделанною из ее кожи, покрывает жилище свое войлоками из ее шерсти, получает от нее молоко и любимый свой курт. Овца служит ему для определения цены вещам вместо денег, и наконец, она же составляет главнейший предмет торговли его со всеми соседними народами',
+				'променивают и продают в течение всего года товары,большею частию российских фабрик, и хлеб, а от киргизов выменивают и покупают до 100 000 баранов',
+				'по средней цене минувшего 1827 года, именно по 6 руб. 50 коп.'
+			]),
+			context:
+				'“Киргизы” here are the Kazakhs, whom Russian writers of the time called by that name.'
+		}
 	],
 	[
 		'X-KGK',
@@ -2624,10 +2638,9 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	[
 		'X-XBR',
 		read(
-			'The Periplus of the Erythraean Sea, chs 5 and 6, translated by W. H. Schoff (1912)',
+			'The Periplus of the Erythraean Sea, ch. 6, translated by W. H. Schoff (1912)',
 			'https://sourcebooks.fordham.edu/ancient/periplus.asp',
 			[
-				'These places, from the Calf-Eaters to the other Berber country, are governed by Zoscales; who is miserly in his ways and always striving for more, but otherwise upright, and acquainted with Greek literature.',
 				'brass, which is used for ornament and in cut pieces instead of coin; sheets of soft copper, used for cooking-utensils and cut up for bracelets and anklets for the women; iron, which is made into spears used against the elephants and other wild beasts, and in their wars.',
 				'a little coin for those coming to the market'
 			]

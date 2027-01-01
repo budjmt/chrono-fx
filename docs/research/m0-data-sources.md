@@ -6428,9 +6428,9 @@ Radloff's and Velyaminov-Zernov's figures were read in Ploskikh, pp. 135 and 103
 
 - **The horse.** Nothing read shows prices or payments counted in horses. They were given in bride-gifts, fines and prizes, among other things. Those aren't prices, and none is used here. Schuyler's five horses, above, are a judge's limit.
 - **The lambskin.** Nothing read says that it was used as change. Valikhanov has 12 sheepskins to a sheep, as a rate for goods.
-- **Davies's and Einzig's "Kirghiz".** Davies's source wasn't checked. Einzig's was ([_Primitive Money_](https://archive.org/details/primitivemoneyin0000einz), 1966, read 2027-01-01 in a borrowed copy). On p. 107: "Until recently, horses and sheep were the money of the Kirghiz. Wolf and lamb skins were used as small change." By his sources these are the Kazakhs (inferred, below), so nothing here changes the Kyrgyz sheep:
+- **Davies's and Einzig's "Kirghiz".** Davies's source wasn't checked. Einzig's was ([_Primitive Money_](https://archive.org/details/primitivemoneyin0000einz), 1966, read 2027-01-01 in a borrowed copy). On p. 107: "Until recently, horses and sheep were the money of the Kirghiz. Wolf and lamb skins were used as small change." By his sources these are the Kazakhs, so nothing here changes the Kyrgyz sheep:
   - His note gives Haxthausen, _Studien_ II, p. 371, by way of Roscher. That is a slip: [that page](https://archive.org/details/studienberdiei02haxt/page/371) is about the Nogais, who reckoned in cows. [Roscher](https://www.gutenberg.org/ebooks/27698) gives Pallas for the Kirghiz, and Haxthausen for the sentence after it.
-  - **Pallas**, [_Reise_ I (1771), p. 390](https://archive.org/details/11450093bsb/page/390), 17 August 1769: "Weil sie keine Münzen unter sich haben, so schätzen sie alles nach Pferden oder Schaafen; ihre Scheidemünzen aber sind Wölfe, Korsaken und endlich Lämmerfelle." They had no coins, valued everything in horses or sheep, and used wolf, corsac fox and lamb skins as change. He writes of the "Kirgisen" who trade at Orenburg and gather madder on the Yaik. That they are the Kazakhs is inferred from the place. He gives no value there. It is evidence for the Kazakh sheep (`X-XKS`), which doesn't cite it yet.
+  - **Pallas**, [_Reise_ I (1771), p. 390](https://archive.org/details/11450093bsb/page/390), 17 August 1769: "Weil sie keine Münzen unter sich haben, so schätzen sie alles nach Pferden oder Schaafen; ihre Scheidemünzen aber sind Wölfe, Korsaken und endlich Lämmerfelle." They had no coins, valued everything in horses or sheep, and used wolf, corsac fox and lamb skins as change. He gives no value there. His "Kirgisen" are the Kazakhs of the Junior (Little) Zhuz: on p. 395 he names "die hier gränzende kleine Kirgisische Horde", with its khan appointed from the Russian side. The passage is now on the page of the Kazakh sheep (`X-XKS`).
   - Einzig's other notes point the same way: Levchine's book is on the "Khirgies-Kazaks", and Ratzel's Kirghiz are on the upper Irtysh.
   - On p. 274 are Kirghiz of the Pamirs, of whom one hunter "counted his wages as representing so many sheep". Einzig's text gives this to Rubruck, but his note to Sykes, _The Quest for Cathay_ (1936), p. 103, which wasn't read. These may be Kyrgyz. It is a lead for later years, with no value for a sheep.
 - **Golubev (1867)**: "единицей ценности служил баран и соответствовал 1 рублю серебром" ([reprint](https://silkadv.com/ru/node/12869)). He writes of the Kazakhs. It agrees with Valikhanov's rouble, but isn't used for the Kyrgyz.
@@ -6503,6 +6503,25 @@ The World Bank's GDP deflator stood in for both places' prices, with a note that
   **Rates in these, not used yet:** 800,000 Georgian roubles to the pound in December 1921 (Buxton, p. 38); the
   coupon at 5,569, then 12,629 and 42,000 to the dollar by October 1993 (country study), and 1.51 million on
   10 August 1994 (_Moscow Times_).
+
+### Who used lambskins as money (2027-01-01, R-180)
+
+**The Kazakhs of the Junior (Little) Zhuz, near Orenburg, in 1769.** One traveller who was there says so, and the later books that were read repeat him:
+
+- **Pallas, _Reise_ I (1771), p. 390** (above): wolf, corsac fox "und endlich Lämmerfelle" (and lastly lambskins) were the small change, below the horse and the sheep.
+- **Pallas, [p. 235](https://archive.org/details/11450093bsb/page/235), July 1769**, on the price of a hunting eagle at the Orenburg exchange: a Kazakh may give a good horse for one, and for another not even a sheep "oder ein Korsakenfell, welches bey ihnen eine der geringsten Scheidemünzen ist". So the corsac skin was among the smallest change too.
+- **Roscher** cites Pallas, and **Einzig** follows Roscher, with the wrong note. Neither is a second witness.
+
+**Others checked, who have lambskins as goods, not as money:**
+
+- **Georgi**, [_Rußland_ I (1783)](https://archive.org/details/10691431bsb), in the chapter on the Kazakhs (pp. 218–221): they bring "Lämmerfelle (Merluschki)" to the Russian exchanges with horses, cattle and sheep.
+- **Pallas, p. 150**: Tatar dealers get lambskins on the Yaik from Kazakhs and Kalmyks by barter, and Christian Kalmyks at Samara tan them and sew them into furs. He doesn't say that the Kalmyks used them as change.
+- **Valikhanov** on the Kyrgyz, in 1856: 12 sheepskins to a sheep, a rate for goods.
+- **Levshin** (1832), pp. 375–376: the Kazakhs price things in sheep. The chapters read (the site's texts 16 to 19) have no word of lambskins as change.
+
+**Not read:** Falk's _Beyträge_ (1785–86), on the same steppe in the same years. The scans' text is unusable and the page images weren't read. Searches in Russian and English found no other witness.
+
+**No lambskin is added.** No source gives its value as change, or says how many went to a sheep. Pallas is evidence for the Kazakh sheep's page only.
 
 ## Where digital assets were allowed, and seizures (2027-01-01, R-176)
 

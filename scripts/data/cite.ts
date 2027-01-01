@@ -38,6 +38,8 @@ export interface Citation {
 	page?: number;
 	/** What a reader needs to know of the passage, in the app's words: shown under it where it is quoted, only. */
 	context?: string;
+	/** BCP 47 language of the passage, where its list (OLDER_HISTORIES) has others in another. */
+	lang?: string;
 }
 
 /**
