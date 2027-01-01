@@ -399,8 +399,11 @@ test.describe('time dimension (M2)', () => {
 		await expect(page.locator('.sources .context', { hasText: 'founding members' })).toBeVisible();
 		// Sources carry their confidence level.
 		await search.fill('Frankfurter');
+		// The live rates; the yearly averages (R-183) are a source of their own.
 		await expect(
-			page.locator('.sources .cite', { hasText: 'Frankfurter' }).getByRole('button')
+			page
+				.locator('.sources .cite')
+				.getByRole('button', { name: 'reliability of Frankfurter (central bank blend)' })
 		).toHaveAccessibleName(/^A Official/);
 		await search.fill('zzzz-no-match');
 		await expect(page.getByText(/No sources match/)).toBeVisible();
