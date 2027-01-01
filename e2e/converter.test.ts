@@ -354,16 +354,16 @@ test.describe('time dimension (M2)', () => {
 
 	test('shades each year by its own side’s data (U2)', async ({ page }) => {
 		// A year with prices but no exchange rate: fine when converting to today...
-		const { currency, year } = pricesWithoutRate();
+		const { currency, year, label } = pricesWithoutRate();
 		const from = `/?from=${currency}&fromYear=${year}&to=USD&amount=100`;
 		await page.goto(from);
-		await expect(page.locator('#from-pin-range')).toContainText(`Uncertain data for ${year}`);
+		await expect(page.locator('#from-pin-range')).toContainText(`${label} data for ${year}`);
 		await expect(page.locator('.summary')).toContainText('USD at today’s prices');
 		// ...but not when the other side is also pinned to that year, which needs that rate. Each
 		// slider is shaded by its own side's data, so the source's shading doesn't change; the
 		// result says what is missing.
 		await page.goto(`${from}&toYear=${year}`);
-		await expect(page.locator('#from-pin-range')).toContainText(`Uncertain data for ${year}`);
+		await expect(page.locator('#from-pin-range')).toContainText(`${label} data for ${year}`);
 		await expect(page.locator('.result')).toContainText(`No ${year} exchange rate`);
 	});
 

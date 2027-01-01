@@ -61,35 +61,41 @@ const core = <T>(file: string) =>
 	JSON.parse(readFileSync(new URL(`../static/data/core/${file}`, import.meta.url), 'utf8')) as T;
 
 /**
- * A currency of today and a year with uncertain (C) prices, unbroken and no worse since, but no exchange rate.
- * The US dollar, the test's other side, was in use that year.
- * Read from the data, because research keeps filling the gap a fixed example relies on.
+ * A currency of today and a year with prices, unbroken since, but no exchange rate; and what the app
+ * calls its data. The US dollar, the test's other side, was in use that year.
+ * Read from the data, because research keeps filling the gap a fixed example relies on: uncertain
+ * (C) prices if there are any such, otherwise rough (D) or secondary ones (B).
  */
-export function pricesWithoutRate(): { currency: string; year: number } {
+export function pricesWithoutRate(): { currency: string; year: number; label: string } {
 	const { cpi, fx } = core<History>('history.json');
 	const { currencies } = core<Catalog>('catalog.json');
 	const dollar = currencies.find((c) => c.id === 'USD')!.validFrom!;
-	for (const c of currencies) {
-		const prices = cpi[c.economy ?? ''];
-		const rates = fx[c.id];
-		if (c.kind !== 'national' || c.validTo || !prices || !rates) continue;
-		// The app rates a year by the weakest prices between it and today, so start after any D or E.
-		const rough = prices.segments.filter(([, , , tier]) => tier > 'C').map(([, to]) => to + 1);
-		const gap = prices.start + prices.values.findLastIndex((v) => v === null) + 1;
-		const first = Math.max(gap, ...rough);
-		for (
-			let year = Math.max(first, dollar, (c.validFrom ?? first) + 1);
-			year < rates.start + rates.values.length;
-			year++
-		)
-			if (
-				(rates.values[year - rates.start] ?? null) === null &&
-				prices.segments.some(([from, to, , tier]) => from <= year && year <= to && tier === 'C')
-			)
-				return { currency: c.id, year };
-	}
+	for (const [wanted, label] of [
+		['C', 'Uncertain'],
+		['D', 'Rough'],
+		['B', 'Secondary']
+	] as const)
+		for (const c of currencies) {
+			const prices = cpi[c.economy ?? ''];
+			const rates = fx[c.id];
+			if (c.kind !== 'national' || c.validTo || !prices || !rates) continue;
+			const first = prices.start + prices.values.findLastIndex((v) => v === null) + 1;
+			for (
+				let year = Math.max(first, dollar, (c.validFrom ?? first) + 1);
+				year < rates.start + rates.values.length;
+				year++
+			) {
+				if ((rates.values[year - rates.start] ?? null) !== null) continue;
+				// The app rates a year by the weakest prices from it to today. Years only passed over may
+				// have a rating of their own for that (domain/inflation.ts).
+				const since = prices.segments
+					.filter(([, to]) => to >= year)
+					.map(([from, , , tier, , inside]) => (from > year && inside ? inside[0] : tier));
+				if (since.toSorted().at(-1) === wanted) return { currency: c.id, year, label };
+			}
+		}
 	throw new Error(
-		'No currency has C prices and no exchange rate in any year: give this test another case'
+		'No currency has B, C or D prices and no exchange rate in any year: give this test another case'
 	);
 }
 
