@@ -6527,7 +6527,7 @@ Searches in Russian and English found no other witness.
 
 ## Where digital assets were allowed, and seizures (2027-01-01, R-176)
 
-The digital assets' map (spec §4.6) is made by `pnpm data:asset-map` from R-176's tables, the one copy of the facts: [status.csv](investigations/R-176-digital-asset-legal-status/data/status.csv) (112 rows, 57 places),
+The digital assets' map (spec §4.6) is made by `pnpm data:asset-map` from R-176's tables, the one copy of the facts: [status.csv](investigations/R-176-digital-asset-legal-status/data/status.csv) (164 rows, 80 places),
 [stablecoins.csv](investigations/R-176-digital-asset-legal-status/data/stablecoins.csv), [seizures.csv](investigations/R-176-digital-asset-legal-status/data/seizures.csv) (54), [named.csv](investigations/R-176-digital-asset-legal-status/data/named.csv) and
 [areas.csv](investigations/R-176-digital-asset-legal-status/data/areas.csv). To correct a rule, change its row there and build again.
 

@@ -8217,6 +8217,9 @@ Still open: countries in neither ban list (Canada, Brazil, Australia and South K
 **Claimed 2027-01-01 by Claude Code**, for the fourth part, at the user's word: the large countries still blank. First Canada, Brazil, Australia, South Korea and Ukraine; then Argentina, Mexico, Chile, Colombia, Peru,
 Venezuela, South Africa, Ethiopia, Angola, Kenya, Sudan, Iran, Mongolia, Uzbekistan, Belarus, the Philippines, Malaysia and New Zealand.
 
+**Fourth part done, 2027-01-01** ([report](investigations/R-176-digital-asset-legal-status/REPORT.md#fourth-part-2027-01-01)). All 23 are on the map: 164 rows for 80 places, and 101 countries and territories known for Bitcoin in 2026. Sudan and Ethiopia ban use and trade.
+Ukraine's new law applies only from July 2027. Regions that Russia and Ukraine each hold in part now show both rules. Still open: smaller countries, gaps before the first licensing laws, and more seizures.
+
 - **Question:** in which countries, and between which dates, was each of the eight digital assets legal tender, legal, restricted or banned? Is that well enough dated for the map?
 - **Why this:** it asks what the map asks of any money, where it could be used and when, and it rests on published law. Holders by country are only surveyed or modelled (R-173).
 - **The user's requirement (2026-12-31):** a ban and what is legal must be very clear on the map. The brief sets eight statuses and ten rules for the drawing. “No ban found” is never shown as legal, nor a restriction as a ban.

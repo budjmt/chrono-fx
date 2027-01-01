@@ -328,7 +328,7 @@ The user decided: show the rule enforced in a disputed place, and assume that wh
 | --- | --- | --- |
 | Crimea | Russia, since 2014 | Russia's rule |
 | Donetsk and Luhansk, the parts held since 2014 | Russia | Russia's rule from 2023, when the app's map has the rouble alone; before that _not known_ |
-| The rest of Donetsk and Luhansk, with Zaporizhzhia and Kherson | Russia and Ukraine, each a part | Bands from 2022. Ukraine's own rule is _not known_ |
+| The rest of Donetsk and Luhansk, with Zaporizhzhia and Kherson | Russia and Ukraine, each a part | Both rules from 2022, with bands where they differ; Ukraine's before that (changed in the [fourth part](#fourth-part-2027-01-01)) |
 | Golan Heights | Israel | Israel's rule |
 | Western Sahara, west of the sand wall | Morocco | Morocco's ban |
 | Western Sahara, east of the wall; the north of Cyprus; Abkhazia; South Ossetia | Themselves | _Not known:_ no rule of their own on holding or dealing was found |
@@ -341,3 +341,68 @@ Kashmir, the southern Kurils, the Halayib Triangle and the others already follow
 - **Transnistria:** _restricted_ from 2026-10-12 (tier C). Firms may not own digital currency and nobody may pay with it. The body that licenses exchanges had not been named. It rests on one press report, and the date is the signature's.
 
 **Abkhazia** has banned mining since 2018, with gaps. That isn't a rule on holding or dealing, so it doesn't count here. A wider bill passed its first reading on 16 December 2024. No later vote was found.
+
+# Fourth part, 2027-01-01
+
+The large countries that were still blank, at the user's word. I read Canada, Brazil, Australia, South Korea and Ukraine; three helpers (Claude Code subagents) read 18 others, and I checked their rows. A script matched 49 of the 51 quotations to the saved sources. The other two, Kenya's and Sudan's circulars, are scans, and I read both pages.
+
+The table now has **164 rows for 80 places**. For Bitcoin, the countries and territories with a known status on 1 July are 41 in 2018, 60 in 2021 and 101 in 2026 (they were 25, 42 and 78).
+
+## Findings
+
+| Country | Course | Tier at the end |
+| --- | --- | --- |
+| Angola | No ban found 2021; **restricted** from 2024-07-04 | B |
+| Argentina | No ban found 2014–2021; restricted from 2022-05-05 (banks); **legal** from 2025-04-28 | A |
+| Australia | No ban found 2018; **legal** from 2021-10-29 | A |
+| Belarus | **Legal** from 2018-03-28; since 2024-09-20 only through High-Tech Park firms | B |
+| Brazil | No ban found 2018–2021; **legal** from 2023-06-20 | A |
+| Canada | No ban found 2017; **legal** from 2020-08-07 | A |
+| Chile | No ban found 2018–2021; **legal** from 2024-02-03 | A |
+| Colombia | **Restricted** from 2014-03-26 (supervised firms) | A |
+| Ethiopia | Restricted June 2022; unclear from 2022-08-24; restricted from 2026-02-27; **banned to use or trade** from 2026-07-23 | B |
+| Iran | **Restricted** from 2018-04-22 (banks), and from 2019-08-04 (payments) | B |
+| Kenya | Restricted from 2015-12-18 (banks); **legal** from 2025-11-04 | A |
+| Malaysia | No ban found 2014–2018; **legal** from 2019-01-15 | A |
+| Mexico | **Restricted** from 2014-03-10 (regulated firms) | A |
+| Mongolia | **Legal** from 2022-02-25 | A |
+| New Zealand | **No ban found** 2017 to October 2026 | B |
+| Peru | **No ban found** 2022 to October 2026 | B |
+| Philippines | **Legal** from 2017-02-21 | B |
+| South Africa | No ban found 2014; **legal** from 2022-10-19 | A |
+| South Korea | Restricted from 2018-01-30; **legal** from 2021-03-25 | A |
+| Sudan | **Banned to use or trade** from 2022-12-12 | B |
+| Ukraine | Restricted from 2014-11-10 (payments, Bitcoin named); no ban found 2017–2021; **restricted** from 2022-04-21 (card purchases) | A |
+| Uzbekistan | **Legal** from 2019-01-23; residents could only sell from 2019-12-20 to 2021-11-21 | A |
+| Venezuela | No ban found 2017; legal from 2018-04-09; restricted from 2023-03-24; not known from 2024-06-28; **legal** from 2026-01-02 | B |
+
+- **Ukraine's new law doesn't count yet.** No. 5085-IX, signed on 23 December 2026, applies from 1 July 2027. The law of 2022 (No. 2074-IX) never took effect. What binds people is the central bank's limit on paying by card, which stands in Resolution No. 18 as amended to 24 December 2026.
+- **Iran caps stablecoins:** a person may buy 5,000 dollars' worth a year and hold 10,000 (September 2025). The central bank's deputy governor named Tether. Both coins have a row of their own in `stablecoins.csv`; USDC's is tier C, since no source names it.
+
+## Decided on review
+
+- **An authority's advice isn't a rule.** Canada's consumer agency told people that they could buy and sell, and Mexico's central bank writes that exchanges may go on. Neither is a law or rule, so Canada before August 2020 is _no ban found_, and Mexico stays _restricted_.
+- **South Korea, 2018 to 2021, is _restricted_ and not _legal_.** Trading was allowed through named accounts only, and the regulator wrote that this was not meant to recognise the exchanges.
+- **Iran stays _restricted_ to the end of 2026.** The central bank invited applications for licences on 30 December. A helper proposed _legal_ for the last two days; nobody is known to have a licence.
+- **Sudan is tier B, not A.** The circular forbids dealing to "any natural or legal person". The copy is on the site of the company that built the central bank's own, and isn't on the bank's.
+- **Kenya is _legal_ from the Act,** as Jordan is: it names who licenses, and firms at work had a year to comply. No licence was known by 17 November 2026.
+- **Angola is _restricted_:** its law is one on money laundering, and no way to get a licence was found.
+
+## The regions held in part by Russia and in part by Ukraine
+
+Ukraine's rule was not known when the map was built, so bands there showed Russia's rule and _not known_. The map now shows both rules, each named, with bands only where the two differ. Before 2022 it shows Ukraine's. On 1 July of 2022 to 2026 both were _restricted_, for different reasons, so no bands are seen in those years.
+
+## Weakest rows
+
+- **Venezuela, 2023–2024:** one lawyer's word that the exchanges were ordered shut. The decree of 2019 was never repealed.
+- **Ethiopia, 2022:** press reports only. The notice of July 2026 is known from a law firm and a newspaper, and may restate an older ban.
+- **Iran, 2019:** the decision forbids use in _mobadelat_ inside the country. I take this as payments, because the same paragraph says that people use them at their own risk. If it means all dealing, this is a ban.
+- **Philippines:** the start is the earliest day possible, derived.
+
+## Still open
+
+- **Gaps on the map:** Brazil from December 2021 to June 2023, Argentina to May 2022, Chile to February 2024, Ukraine to April 2022. No source was read for them.
+- **Not read:** Belarus's Edict No. 367, Ethiopia's Proclamation 1359/2025 (a scan of 84 pages), the chapters of Sudan's Banking Act of 2026, and the Philippine circulars of 2025.
+- **Sites that refused:** the parliament of Ukraine's law database, ASIC (read in the web archive), New Zealand's FMA, Belarus's legal portals, CriptoNoticias, and the central bank of Peru.
+- **Still blank, by size:** Greenland, Mauritania, Mozambique, Zambia, Afghanistan, Myanmar, Somalia, South Sudan, Madagascar, Botswana, Norway, Yemen and Papua New Guinea. Libya and Saudi Arabia have rows, but no settled status for 2026.
+- **A lead on seizures,** not checked: an Israeli order of 2026 on 187 addresses, reported as 1.5 billion dollars in Tether. That may be what passed through them.

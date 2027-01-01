@@ -5,6 +5,7 @@
 	import { DIGITAL_ASSETS } from '#lib/data/assets.js';
 	import { loadAssetMap } from '#lib/data/loader.js';
 	import {
+		bandsIn,
 		dayText,
 		firstMapYear,
 		midYear,
@@ -228,7 +229,7 @@
 									{#if p.also.length}
 										<small>
 											Also shown in {p.also
-												.map((d) => (d.partly ? `part of ${d.name}` : d.name))
+												.map((d) => (d.rest ? `part of ${d.name}` : d.name))
 												.join('; ')}.
 										</small>
 									{/if}
@@ -301,10 +302,10 @@
 								<span><b>{STATUS_INFO[s].name}</b>: {STATUS_INFO[s].means}</span>
 							</li>
 						{/each}
-						{#if data.disputed.some((d) => d.partly && d.from! <= midYear(year))}
+						{#if bandsIn(data, asset, midYear(year)).length}
 							<li>
 								<i class="bands" aria-hidden="true"></i>
-								<span><b>Bands</b>: two authorities each hold a part</span>
+								<span><b>Bands</b>: two authorities each hold a part, and their rules differ</span>
 							</li>
 						{/if}
 					{:else}
@@ -314,7 +315,7 @@
 				<p class="hint">
 					Read to {dayText(data.through)}.
 					{#if shows === 'rules'}
-						Most countries haven’t been read yet and are “not known”. The work began from a survey’s
+						Many countries haven’t been read yet and are “not known”. The work began from a survey’s
 						lists of bans, so bans are more complete here than permissions. It isn’t legal advice.
 					{:else}
 						A country without symbols has none on record here, which isn’t the same as none seized.

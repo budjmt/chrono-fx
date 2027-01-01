@@ -38,4 +38,4 @@ Answered for 55 places. **Recommendation: a map, from 2018 on, with two layers:*
 ## Not checked
 
 - **Terms of reuse,** country by country. The tables hold facts and one short quotation a row.
-- **Countries in neither ban list,** apart from the EU, US, UK, Russia and Japan. Canada, Brazil, Australia, South Korea and others stay _not known_.
+- **Countries in neither ban list.** The large ones were read on 2027-01-01 ([fourth part](REPORT.md#fourth-part-2027-01-01)): 80 places in all. Smaller ones stay _not known_.

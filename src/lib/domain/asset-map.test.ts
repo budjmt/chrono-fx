@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import file from '../../../static/data/packs/asset-map.json' with { type: 'json' };
 import {
-	disputedRule,
+	bandsIn,
+	disputedRules,
 	firstMapYear,
 	midYear,
 	ruleAt,
@@ -23,13 +24,14 @@ const among = (asset: string, year: number, status: AssetStatus) =>
 describe('where an asset was allowed (R-176)', () => {
 	it('keeps a ban on holding apart from one on use or trade', () => {
 		expect(among('BTC', 2026, 'hold')).toEqual(['DZ', 'NP']);
-		expect(among('BTC', 2026, 'use')).toEqual(['BD', 'CD', 'CN', 'EG', 'KW', 'MA']);
+		expect(among('BTC', 2026, 'use')).toEqual(['BD', 'CD', 'CN', 'EG', 'KW', 'MA', 'SD']);
 		// Nepal's reached holding in April 2024.
 		expect([at('BTC', 'NP', 2023), at('BTC', 'NP', 2024)]).toEqual(['use', 'hold']);
 	});
 
 	it('fills in nothing: no source is “not known”, never legal', () => {
-		expect(at('BTC', 'BR', 2026)).toBeUndefined();
+		expect(at('BTC', 'GL', 2026)).toBeUndefined();
+		expect([at('BTC', 'BR', 2017), at('BTC', 'BR', 2022)]).toEqual([undefined, undefined]);
 		expect(at('BTC', 'DZ', 2015)).toBeUndefined();
 		expect(at('BTC', 'IN', 2026)).toBe('nofound');
 		expect(STATUS_INFO.nofound.means).toBe('not the same as legal');
@@ -39,6 +41,21 @@ describe('where an asset was allowed (R-176)', () => {
 		const found = data.rules.find((r) => r.place === 'SV' && r.status === 'nofound')!;
 		expect(found.to).toBe(found.from);
 		expect(at('BTC', 'SV', 2019)).toBeUndefined();
+	});
+
+	it('dates the changes in the large countries read last', () => {
+		const course = (place: string, ...years: number[]) => years.map((y) => at('BTC', place, y));
+		expect(course('CA', 2019, 2021)).toEqual(['nofound', 'legal']);
+		expect(course('AU', 2021, 2022)).toEqual(['nofound', 'legal']);
+		expect(course('BR', 2021, 2023)).toEqual(['nofound', 'legal']);
+		expect(course('KR', 2020, 2021)).toEqual(['restricted', 'legal']);
+		// Uzbekistan let residents only sell for a time.
+		expect(course('UZ', 2019, 2021, 2022)).toEqual(['legal', 'restricted', 'legal']);
+		// Banks and payments alone, which isn't a ban.
+		for (const place of ['IR', 'MX', 'CO', 'UA']) expect(at('BTC', place, 2026)).toBe('restricted');
+		expect(course('SD', 2022, 2023)).toEqual([undefined, 'use']);
+		const ethiopia = [...statusesIn(data, 'BTC', 2026).values()].flat();
+		expect(ethiopia.find((p) => p.place === 'ET')?.later?.status).toBe('use');
 	});
 
 	it('keeps rules on Bitcoin alone to Bitcoin', () => {
@@ -57,7 +74,7 @@ describe('where an asset was allowed (R-176)', () => {
 		expect([at('USDC', 'CA', 2026), at('USDT', 'CA', 2026), at('BTC', 'CA', 2026)]).toEqual([
 			'legal',
 			'restricted',
-			undefined
+			'legal'
 		]);
 		expect(ruleAt(data, 'BTC', 'FR', midYear(2026))!.place).toBe('EU');
 	});
@@ -65,7 +82,7 @@ describe('where an asset was allowed (R-176)', () => {
 	it('shows the administrator’s rule in a place in dispute, and from when it was that', () => {
 		const place = (name: string) => data.disputed.find((d) => d.name === name)!;
 		const shown = (name: string, year: number) =>
-			disputedRule(data, 'BTC', place(name), midYear(year));
+			disputedRules(data, 'BTC', place(name), midYear(year))[0]?.rule;
 		expect(shown('Crimea', 2022)).toBe(ruleAt(data, 'BTC', 'RU', midYear(2022)));
 		expect(shown('Golan Heights', 2026)?.place).toBe('IL');
 		expect(shown('Western Sahara, west of the sand wall', 2026)?.status).toBe('use');
@@ -74,7 +91,20 @@ describe('where an asset was allowed (R-176)', () => {
 			expect(shown(name, 2026), name).toBeUndefined();
 		const donetsk = 'Donetsk region (part held since 2014)';
 		expect([shown(donetsk, 2022), shown(donetsk, 2023)?.place]).toEqual([undefined, 'RU']);
-		expect(place('Kherson region').partly).toBe(true);
+	});
+
+	it('shows both rules where two hold a part each, and the country’s own before that', () => {
+		const kherson = data.disputed.find((d) => d.name === 'Kherson region')!;
+		const held = (year: number) =>
+			disputedRules(data, 'BTC', kherson, midYear(year)).map((h) => [h.by, h.rule?.status]);
+		expect(held(2015)).toEqual([['UA', 'restricted']]);
+		expect(held(2023)).toEqual([
+			['RU', 'restricted'],
+			['UA', 'restricted']
+		]);
+		// Bands only where the two differ: Russia allowed trading from September 2026.
+		expect(bandsIn(data, 'BTC', midYear(2023))).toEqual([]);
+		expect(bandsIn(data, 'BTC', '2026-12-31')).toEqual([['legal', 'restricted']]);
 	});
 
 	it('says what changed later in the year shown', () => {

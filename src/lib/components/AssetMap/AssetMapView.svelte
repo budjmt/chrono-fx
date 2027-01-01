@@ -3,7 +3,8 @@
 	import { zoom, zoomIdentity, type D3ZoomEvent, type ZoomTransform } from 'd3-zoom';
 	import type { Snippet } from 'svelte';
 	import {
-		disputedRule,
+		bandsIn,
+		disputedRules,
 		midYear,
 		ruleAt,
 		seizedBy,
@@ -89,10 +90,17 @@
 	const rules = $derived(
 		new Map(Object.keys(data.shapes).map((c) => [c, ruleAt(data, asset, c, day)]))
 	);
-	const fill = (rule: AssetRule | undefined, partly = false) =>
-		shows === 'seizures'
-			? 'var(--land)'
-			: `url(#asset-map-${partly && rule ? 'bands-' : ''}${rule?.status ?? 'unknown'})`;
+	const fill = (rule: AssetRule | undefined) =>
+		shows === 'seizures' ? 'var(--land)' : `url(#asset-map-${rule?.status ?? 'unknown'})`;
+	/** Bands where two hold a part each and their rules differ. */
+	const fillOf = (d: DisputedPlace) => {
+		const [a, b] = disputedRules(data, asset, d, day);
+		const [one, other] = [a?.rule?.status ?? 'unknown', b?.rule?.status ?? 'unknown'];
+		return b && one !== other && shows === 'rules'
+			? `url(#asset-map-bands-${one}-${other})`
+			: fill(a?.rule);
+	};
+	const bands = $derived(bandsIn(data, asset, day));
 
 	const blocks = $derived.by(() => {
 		if (shows === 'rules' || !width) return [];
@@ -158,7 +166,7 @@
 
 {#snippet ruling(rule: AssetRule | undefined, whose?: string)}
 	<p>
-		<strong>{STATUS_INFO[rule?.status ?? 'unknown'].name}</strong>{#if rule && whose}: {whose}{/if}
+		<strong>{STATUS_INFO[rule?.status ?? 'unknown'].name}</strong>{#if whose}: {whose}{/if}
 	</p>
 	{#if rule}<p>{rule.what}</p>{/if}
 {/snippet}
@@ -175,15 +183,17 @@
 		<defs>
 			{#each STATUSES as s (s)}
 				{@render pattern(`asset-map-${s}`, s, 1 / scale)}
+			{/each}
+			{#each bands as [one, other] (`${one}-${other}`)}
 				<pattern
-					id="asset-map-bands-{s}"
+					id="asset-map-bands-{one}-{other}"
 					width="8"
 					height="8"
 					patternUnits="userSpaceOnUse"
 					patternTransform="scale({1 / scale}) rotate(45)"
 				>
-					<rect width="8" height="8" style:fill="var(--unknown)" />
-					<rect width="4" height="8" style:fill="var(--{s})" />
+					<rect width="8" height="8" style:fill="var(--{other})" />
+					<rect width="4" height="8" style:fill="var(--{one})" />
 				</pattern>
 			{/each}
 		</defs>
@@ -210,7 +220,7 @@
 					d={d.path}
 					class="disputed"
 					data-disputed={d.name}
-					style:fill={fill(disputedRule(data, asset, d, day), d.partly)}
+					style:fill={fillOf(d)}
 					{...point({ kind: 'disputed', place: d })}
 				/>
 			{/each}
@@ -277,15 +287,17 @@
 				{#if shows === 'rules'}{@render ruling(rules.get(here.code))}{/if}
 			{:else if here.kind === 'disputed'}
 				{@const d = here.place}
-				{@const rule = disputedRule(data, asset, d, day)}
+				{@const held = disputedRules(data, asset, d, day)}
 				{@const since = !d.from || d.from <= day}
 				<p><strong>{d.name}</strong></p>
 				<p class="note">{sentence(since ? d.note : (d.before ?? d.note))}</p>
 				{#if shows === 'rules'}
-					{@render ruling(
-						rule,
-						d.by && `${possessive(place(d.by))} rule${d.partly ? ', in the part it holds' : ''}`
-					)}
+					{#each held as { by, rule } (by)}
+						{@render ruling(
+							rule,
+							`${possessive(place(by))} rule${held.length > 1 ? ', in the part it holds' : ''}`
+						)}
+					{:else}{@render ruling(undefined)}{/each}
 					{#if !d.by}<p class="note">No rule of its own was found.</p>{/if}
 				{/if}
 			{:else}

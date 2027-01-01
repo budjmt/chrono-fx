@@ -107,8 +107,11 @@ export interface DisputedPlace {
 	/** Whose rules are shown, from when; none: it administers itself. */
 	by?: PlaceCode;
 	from?: string;
-	/** It is held in part only, and the line between the parts isn't on the map. */
-	partly?: true;
+	/**
+	 * Who holds the rest, where the line between the parts isn't on the map. Before `from` it held all
+	 * of it, and its rule is shown.
+	 */
+	rest?: PlaceCode;
 	/** Too small to be named in the list. */
 	small?: true;
 }
@@ -166,16 +169,34 @@ export function ruleAt(
 	return find(place, true) ?? find(union, true) ?? find(place, false) ?? find(union, false);
 }
 
-/** The rule shown in a place in dispute: its administrator's, from when it was that. */
-export function disputedRule(
+/** Who administers a place in dispute on a day: two, where each holds a part; none: itself. */
+export const holdersOf = ({ by, from, rest }: DisputedPlace, day: string): PlaceCode[] =>
+	(!from || from <= day ? [by, rest] : [rest]).filter((p) => p !== undefined);
+
+/** The rules shown in a place in dispute: of whoever administers it that day. */
+export const disputedRules = (
 	data: AssetMapData,
 	asset: CurrencyId,
 	place: DisputedPlace,
 	day: string
-): AssetRule | undefined {
-	return place.by && (!place.from || place.from <= day)
-		? ruleAt(data, asset, place.by, day)
-		: undefined;
+): { by: PlaceCode; rule?: AssetRule }[] =>
+	holdersOf(place, day).map((by) => {
+		const rule = ruleAt(data, asset, by, day);
+		return { by, ...(rule && { rule }) };
+	});
+
+/** The pairs of statuses in places that two administer under different rules. */
+export function bandsIn(
+	data: AssetMapData,
+	asset: CurrencyId,
+	day: string
+): [AssetStatus, AssetStatus][] {
+	const pairs = new Map<string, [AssetStatus, AssetStatus]>();
+	for (const d of data.disputed) {
+		const [a, b] = disputedRules(data, asset, d, day).map((h) => h.rule?.status ?? 'unknown');
+		if (a && b && a !== b) pairs.set(`${a}-${b}`, [a, b]);
+	}
+	return [...pairs.values()];
 }
 
 export interface PlaceStatus {
@@ -206,9 +227,12 @@ export function statusesIn(
 			found.set(place, { place, ...(rule && { rule }), ...(later && { later }), also: [] });
 	}
 	for (const d of data.disputed) {
-		const rule = d.small ? undefined : disputedRule(data, asset, d, day);
-		const shown = rule && [...found.values()].find((p) => p.rule === rule);
-		shown?.also.push(d);
+		// Before it was in dispute it is the country itself, and needs no mention.
+		if (d.small || (d.from && d.from > day)) continue;
+		for (const { rule } of disputedRules(data, asset, d, day)) {
+			const shown = rule && [...found.values()].find((p) => p.rule === rule);
+			shown?.also.push(d);
+		}
 	}
 	return Map.groupBy(found.values(), (p) => p.rule?.status ?? 'unknown');
 }
