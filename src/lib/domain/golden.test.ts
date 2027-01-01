@@ -6085,6 +6085,7 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 			near(amount(r), 1847, 1e-3);
 			expect(r, id).toMatchObject({ tier: 'E' });
 			expect(JSON.stringify(r), id).toContain('This counts animals, not worth');
+			expect(JSON.stringify(r), id).toContain('gave about 398 kg of meat in 2025');
 		}
 		near(amount(run(1, 'X-XKS', 1750, 'X-XOV', 1750, 'sheep')), 1, 1e-6);
 		// Other money still buys cattle at its price of the year: an English penny of 924–939, 1/25.

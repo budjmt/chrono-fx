@@ -5,7 +5,7 @@
  * evidence, and the prices left out, are in docs/research/m0-data-sources.md, "Livestock as a measure".
  */
 import type { Currency, Tier, Year } from '../../../src/lib/domain/types.js';
-import { citeText, doc, read, type Citation } from '../cite.js';
+import { book, citeText, doc, read, type Citation } from '../cite.js';
 import { ATHENS_CATTLE, ATHENS_CATTLE_SOURCE } from './athens-cattle.js';
 import { RIPUARIAN_OX, SAME_CATTLE, type SameAnimal } from './cattle-money.js';
 import type { AncientAnchor, AncientSeries } from './ancient.js';
@@ -619,7 +619,7 @@ const HORSE: Price[] = [
  * It counts animals and doesn't say what one was worth, so it is E: a cow was 14 days' work in Ireland
  * in 1000 and about 60 in England in 1275, and today buys many times the wheat (R-181).
  */
-const same = (list: SameAnimal[]): Price[] =>
+const same = (list: SameAnimal[], heavier = ''): Price[] =>
 	list.map(({ id, years, each = 1, source, how, cites }) => ({
 		years,
 		each,
@@ -627,9 +627,12 @@ const same = (list: SameAnimal[]): Price[] =>
 		hub: id,
 		tier: 'E',
 		source,
-		how: `${how} This counts animals, not worth: what one was worth differed between societies, and from today.`,
+		how: `${how} This counts animals, not worth: what one was worth differed between societies, and from today.${heavier}`,
 		cites
 	}));
+/** The beef of one, in pounds: 878, federally inspected, 2025; 3 cwt 3 qrs 20½ lb, the navy's 483 oxen, 1548. */
+const HEAVIER =
+	' Today’s are also heavier: an American one gave about 398 kg of meat in 2025 (Department of Agriculture), English oxen of 1548 about 200 kg (Rogers 1882).';
 const SAME_SHEEP: SameAnimal[] = [
 	{
 		id: 'X-XKS',
@@ -672,7 +675,7 @@ export const LIVESTOCK_SERIES: AncientSeries[] = [
 		id: 'X-XCT',
 		hub: 'XAG',
 		reach: 0,
-		anchors: points('X-XCT', [...CATTLE, ...same(SAME_CATTLE)])
+		anchors: points('X-XCT', [...CATTLE, ...same(SAME_CATTLE, HEAVIER)])
 	},
 	{ id: 'X-XOV', hub: 'XAG', reach: 0, anchors: points('X-XOV', [...SHEEP, ...same(SAME_SHEEP)]) },
 	{ id: 'X-XHO', hub: 'XAG', reach: 0, anchors: points('X-XHO', HORSE) }
@@ -720,7 +723,23 @@ CITES.push(
 	{ label: 'LIVESTOCK US 1985–2016', cite: TAMU },
 	{ label: 'LIVESTOCK US 2004–2005', cite: NASS_2005 },
 	{ label: 'LIVESTOCK US 2025', cite: NASS_SHEEP },
-	{ label: 'LIVESTOCK US 2025, cattle', cite: NASS_CATTLE }
+	{ label: 'LIVESTOCK US 2025, cattle', cite: NASS_CATTLE },
+	{
+		label: 'LIVESTOCK weight of cattle, US 2025',
+		cite: read(
+			'USDA, Livestock Slaughter, 2025 Summary (April 2026): average dressed weight, federally inspected',
+			'https://esmis.nal.usda.gov/sites/default/release-files/795870/lsan0426.txt',
+			'Cattle .............   :  869      880      889      894      896      878      852'
+		)
+	},
+	{
+		label: 'LIVESTOCK weight of oxen, England 1548',
+		cite: book(
+			'rogers-1882',
+			332,
+			'In the next year 483 oxen are bought in London, the beef of which is valued at'
+		)
+	}
 );
 
 const inDollars = (

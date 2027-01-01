@@ -8377,4 +8377,4 @@ A cow or ox used as money has a value in metal in one year, or a few, of the cen
 
 - **Find:** dated values of cattle in money, and in grain or wages at the same place and date: Greece and Rome, Mesopotamia and Iran, Ireland, Wales and Scotland, Iceland, India.
 - **Then propose** how to carry each unit's value to its years without one, with limits and tiers drawn from that evidence. The user decides before anything is built.
-- **Agreed:** a note, wherever cattle link two eras, that today's animal carries two to three times the meat.
+- **Agreed:** a note, wherever cattle link two eras, that today's animal gives more meat: about twice that of an English ox in 1548.
