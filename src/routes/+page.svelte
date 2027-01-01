@@ -55,7 +55,8 @@
 		isIsoCode,
 		moneyOf,
 		codeNote,
-		subunitNote
+		subunitNote,
+		symbolLang
 	} from '#lib/format/currency.js';
 	import { failureLater } from '#lib/format/failure-later.svelte.js';
 	import { multipleNote, multipleYears, unvaluedMultiple } from '#lib/format/multiples.js';
@@ -866,12 +867,14 @@
 				</span>&nbsp;{/if}{m.value.number}<span
 				class="sym"
 				class:drawn-sign={m.drawn}
+				lang={symbolLang(m)}
 				class:arabic={ARABIC.test(m.value.symbol)}
 			>
 				{m.value.symbol}
 			</span>{m.value.fraction}{:else}{#if m.value.symbol && m.value.before}<span
 					class="sym"
 					class:drawn-sign={m.drawn}
+					lang={symbolLang(m)}
 					class:arabic={ARABIC.test(m.value.symbol)}
 				>
 					{m.value.symbol}
@@ -879,6 +882,7 @@
 					.gap}<span
 					class="sym"
 					class:drawn-sign={m.drawn}
+					lang={symbolLang(m)}
 					class:arabic={ARABIC.test(m.value.symbol)}
 				>
 					{m.value.symbol}

@@ -2,7 +2,7 @@
 	import { onMount, type Snippet } from 'svelte';
 	import { colourOf } from '#lib/domain/currency-colour.js';
 	import type { Currency, Year } from '#lib/domain/types.js';
-	import { currencySymbol, type AmountStyle } from '#lib/format/currency.js';
+	import { currencySymbol, symbolLang, type AmountStyle } from '#lib/format/currency.js';
 	import { symbolSide } from '#lib/format/number.js';
 	import { subunitsOf } from '#lib/format/subunits.js';
 
@@ -95,6 +95,7 @@
 		{#if symbol}<span
 				class="symbol"
 				class:drawn-sign={!!currency?.drawn}
+				lang={symbolLang(currency)}
 				class:after={symbolAfter}
 				aria-hidden="true"
 				bind:offsetWidth={symbolWidth}

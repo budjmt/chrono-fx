@@ -4694,6 +4694,21 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
     "Mrk. B." from the volume of 1784. The app's Noto Sans already has the sign, in the printed form.
     Swedish print: nothing found. One page of the trading company's contract of 1625 (`swerigesrijkesge00usse` n12) counts in "Daler", in
     words; the listing has no Swedish arithmetic from before 1779, and X-SEM ends in 1533, so its sign would have to come from manuscripts.
+  - **The lev's letters** (2027-01-01, the user: general shapes before 1962, and see how the 20th century printed it). `лв.` can
+    have the general shapes, as in Russian, or Bulgarian ones: a pointed `л` and a tall `в`. Read on page images at archive.org:
+    - General: books of 1963 (`instrumentoznanie` n74, "Цена 0.36 лв."), 1968 (`2_20260510_20260510_2109` n135), 1979
+      (`3_20260804` n277), 1980 (`6_20260806` n335), 1982 (`1_20241224_20241224_1702` n510) and 1989 (`ao94_mecw-bulgarian-49`
+      n540); the state gazette of 1992 (`88-1992` n29) and 1996 (`2-1996_202511` n0, "Цена 20 лв."); a magazine of 1993
+      (`games-music-1` n22).
+    - Bulgarian: the covers of a magazine in April, June and September 1998 (`master-games-01`, `-03` and `-05` n0, "Цена:2990
+      лв."). In capitals, `ЛВ.` has the pointed `Л` in 1994 (`computer-games-bg-1994-n1` n18), but not in a later issue of 1995.
+    - Mixed since 1999: general on a cover of January 2002 (`pc-mania-bg-045` n0); both in one bank's advertisement of 2015
+      (`bulgaria-air-on-air-2015-01` n6), the Bulgarian in its small print.
+
+    So BGN has the Bulgarian shapes (`symbolLang`), and BGL, BGM and BGO the general ones. The sample is small, and for 1998 it
+    is one magazine. Two scans, of books of 1977 and 1997, are texts set again in a modern font, and don't count. Type.today's article on
+    Bulgarian Cyrillic dates the shapes to after the Second World War, with posters and stamps from 1963 on.
+
   - **Leads:** X-MMS: Mindon's coin (1852) may read `ကျပ်`; not read with confidence. X-IDG: the Batavia Society's _Verhandelingen_
     print "Rds." for the rixdollar; no guilder sum was found in four volumes. X-RUF: a Chita paper of 1922
     (`dalnie-vostochnyj-put---dvr----nnn`) prints "руб.", but for silver money, after the paper rouble.

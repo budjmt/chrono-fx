@@ -9,6 +9,7 @@ import {
 	shortSymbol,
 	subdivisionNotes,
 	subunitNote,
+	symbolLang,
 	type AmountStyle
 } from './currency.js';
 import { formatMoney } from './number.js';
@@ -43,6 +44,15 @@ describe('currency labels', () => {
 	it('shows short symbols only', () => {
 		expect(currencySymbol(c('EUR', { symbol: '€' }))).toBe('€');
 		expect(currencySymbol(c('CHF', { symbol: 'CHF' }))).toBeUndefined();
+	});
+});
+
+describe('symbolLang', () => {
+	it('gives only the modern lev Bulgarian letter shapes', () => {
+		expect(symbolLang({ id: 'BGN' })).toBe('bg');
+		for (const id of ['BGL', 'BGM', 'BGO', 'KGS', 'RUB'])
+			expect(symbolLang({ id })).toBeUndefined();
+		expect(symbolLang(undefined)).toBeUndefined();
 	});
 });
 

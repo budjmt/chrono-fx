@@ -16,7 +16,13 @@
 	import { refFor, reference, workKey } from '#lib/format/citation.js';
 	import { territoryName } from '#lib/format/coverage.js';
 	import { denominationHeading } from '#lib/format/denominations.js';
-	import { dividedInto, codeNote, isIsoCode, subdivisionNotes } from '#lib/format/currency.js';
+	import {
+		dividedInto,
+		codeNote,
+		isIsoCode,
+		subdivisionNotes,
+		symbolLang
+	} from '#lib/format/currency.js';
 	import { lineageOf, sourceRuns, type SourceRun } from '#lib/format/details.js';
 	import CurrencyIcon from '#lib/components/primitives/CurrencyIcon.svelte';
 	import { colourOf } from '#lib/domain/currency-colour.js';
@@ -285,7 +291,11 @@
 					<span class="code" class:non-iso={!isIsoCode(c)} title={codeNote(c)}>
 						{code}
 					</span>
-					{#if c.symbol && c.symbol !== code}<span class="symbol" class:drawn-sign={!!c.drawn}>
+					{#if c.symbol && c.symbol !== code}<span
+							class="symbol"
+							class:drawn-sign={!!c.drawn}
+							lang={symbolLang(c)}
+						>
 							{c.symbol}
 						</span>{/if}
 				</p>

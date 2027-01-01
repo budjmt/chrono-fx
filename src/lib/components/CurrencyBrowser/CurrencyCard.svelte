@@ -63,7 +63,7 @@
 <script lang="ts">
 	import { displayCode, listName } from '#lib/data/catalog.js';
 	import type { CurrencyId, CurrencySummary } from '#lib/domain/types.js';
-	import { codeNote, isIsoCode } from '#lib/format/currency.js';
+	import { codeNote, isIsoCode, symbolLang } from '#lib/format/currency.js';
 	import { territoryName } from '#lib/format/coverage.js';
 	import CoverageLines, { coverageLines } from './CoverageLines.svelte';
 	import CurrencyIcon from '#lib/components/primitives/CurrencyIcon.svelte';
@@ -145,7 +145,11 @@
 			<span class="code" class:non-iso={!isIsoCode(c)} title={codeNote(c)}>
 				{code}
 			</span>
-			{#if c.symbol && c.symbol !== code}<span class="symbol" class:drawn-sign={!!c.drawn}>
+			{#if c.symbol && c.symbol !== code}<span
+					class="symbol"
+					class:drawn-sign={!!c.drawn}
+					lang={symbolLang(c)}
+				>
 					{c.symbol}
 				</span>{/if}
 		</div>

@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import { shortSymbol } from '#lib/format/currency.js';
+	import { shortSymbol, symbolLang } from '#lib/format/currency.js';
 
 	export { hueFor } from '#lib/domain/currency-colour.js';
 	import { colourOf } from '#lib/domain/currency-colour.js';
@@ -65,9 +65,11 @@
 		text: string,
 		mono: boolean,
 		round = false,
-		drawn = false
+		drawn = false,
+		/** The symbol's language, whose shapes of its letters are measured (`symbolLang`). */
+		lang = ''
 	): Fit | undefined {
-		const key = `${mono ? 'm' : 's'}${round ? 'r' : ''}${drawn ? 'd' : ''}:${text}`;
+		const key = `${mono ? 'm' : 's'}${round ? 'r' : ''}${drawn ? 'd' : ''}${lang}:${text}`;
 		const at = epoch;
 		const hit = fits.get(key);
 		if (hit?.at === at) return hit.fit;
@@ -80,6 +82,7 @@
 			family = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 			families.set(name, family);
 		}
+		ctx.canvas.lang = lang;
 		const font = `${mono ? 500 : round ? 700 : 600} 100px ${drawn ? `${DRAWN_FAMILY}, ` : ''}${family || 'sans-serif'}`;
 		ctx.font = font;
 		ctx.textAlign = 'left';
@@ -164,7 +167,8 @@
 	const text = $derived(compact && isCode ? '' : glyph.text);
 	// Its sign drawn by the app's font ($ as the cifrão), not for a code in its place.
 	const drawn = $derived(!!currency.drawn && !isCode);
-	const fit = $derived(text ? fitGlyph(text, isCode, compact, drawn) : undefined);
+	const lang = $derived(isCode ? undefined : symbolLang(currency));
+	const fit = $derived(text ? fitGlyph(text, isCode, compact, drawn, lang) : undefined);
 </script>
 
 <!-- A compact badge with no symbol to show is left out: an empty dot says nothing.
@@ -185,6 +189,7 @@
 		style:--x={fit?.x}
 		style:--y={fit?.y}
 		data-glyph={text}
+		{lang}
 		aria-hidden="true"
 	></span>
 {/if}

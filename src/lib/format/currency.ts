@@ -29,6 +29,15 @@ export function currencySymbol(c: Currency | undefined, year?: Year): string | u
 }
 
 /**
+ * The language a currency's symbol is marked with (`lang`), where the font has other shapes of its
+ * letters for it. Only the lev of 1999–2025 (BGN): Bulgarian print of its time may have лв. with
+ * the pointed л and the tall в. The levs before it keep the general shapes: books and the state
+ * gazette had those up to 1996 at least (R-057).
+ */
+export const symbolLang = (c: { id: string } | undefined): string | undefined =>
+	c?.id === 'BGN' ? 'bg' : undefined;
+
+/**
  * The symbol written beside amounts in `year`, with its own space rule where it has one: each
  * symbol keeps its own (Dh5 before 2025, the dirham sign's ⃃ 5 after). `space` absent: the
  * currency's notation decides.
