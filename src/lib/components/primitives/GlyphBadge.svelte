@@ -237,7 +237,7 @@
 	.compact.measured::before {
 		text-shadow: 0 8px 8px rgb(0 0 0 / 0.3);
 	}
-	/* The cifrão as drawn for this size (derived-glyphs.ts), its strokes kept sharp. */
+	/* The cifrão and the load of cacao as drawn for this size (derived-glyphs.ts), kept sharp. */
 	.compact.measured.drawn-sign::before {
 		font-feature-settings: 'ss01';
 		text-shadow: none;

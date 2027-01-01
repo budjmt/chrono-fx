@@ -4477,6 +4477,11 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   (public-domain photograph on Commons), as the user found the first drawing unlike the Aztec glyph: a bale with rounded
   ends, two bands and herringbone weave, with the bean on its middle drawn as the Matrícula draws it, an oval split by
   three strokes. B. E. Dahlgren's Cacao (Field Museum, 1923), fig. 1, redraws the same glyph from that book.
+  **Traced from that drawing on 2027-01-01**, as the user asked for a bundle true to its strokes (`scripts/data/cacao-bale.ts`). The app's
+  glyph had two bands, a bean of three strokes and a few chevrons; the drawing has three ropes, a crossed bean and its own weave. Every stroke
+  of the bale is kept in place. The pennants (the number, 80) and the flower, which Dahlgren's caption says was added "to the usual glyph",
+  are left out. The outline, ropes and bean are heavier, as the drawing's lines all fade to grey under about 60 px, and the small badge has
+  them without the weave.
 
   The deben (X-EGB, X-EGG) took the pictograph ⚖ and then, at the user's request the same day, its hieroglyphic
   spelling 𓄲𓈖 (dbn: the intestine, Gardiner F 46, over water, N 35), from the Old Kingdom weight Berlin ÄM 8032

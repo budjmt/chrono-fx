@@ -18772,14 +18772,14 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		'https://commons.wikimedia.org/wiki/File:1_Escudo_(1959).jpg',
 		'1$00'
 	),
-	// Unicode has no Aztec glyphs: the tribute lists' load of cacao, drawn by the app (2026-12-21).
+	// Unicode has no Aztec glyphs: the tribute lists' load of cacao, traced for the app (cacao-bale.ts).
 	'X-MXC': {
 		drawn:
-			'a load of cacao as the Aztec tribute lists draw it, a bale tied with two bands and woven in herringbone, with the cacao bean (an oval split by three strokes) on its middle; drawn for this app after the Matrícula de Tributos, sheet 25 (the text is 🫘, beans)',
+			'a load of cacao as the Aztec tribute list, the Matrícula de Tributos, draws it: a woven bale tied with three ropes, with the sign for cacao beans, a crossed oval, on it. Traced from a line drawing of 1923, without the pennants for the number 80 and the flower its painter added, and with the outline, ropes and bean made heavier (the text is 🫘, beans)',
 		cite: read(
-			'Matrícula de Tributos (Mexico, about 1520), sheet 25, a load of cacao glossed in Spanish; the manuscript of Mexico’s Instituto Nacional de Antropología e Historia through the World Digital Library, on Wikimedia Commons (public domain)',
-			'https://commons.wikimedia.org/wiki/File:Matr%C3%ADcula_de_tributos_-_25.tif',
-			'Carga de Cacao'
+			'B. E. Dahlgren, Cacao (Chicago: Field Museum of Natural History, 1923), p. 2, fig. 1, after the “Book of Tributes” (Libro de Tributos, in the Boturini collection)',
+			'https://archive.org/details/cacao04dahl/page/n9',
+			'The oval figure on the bale is the sign for cacao beans.'
 		)
 	},
 	// The joiner stacks dbn's two signs, which no font in use lays out, so the app draws the group.
