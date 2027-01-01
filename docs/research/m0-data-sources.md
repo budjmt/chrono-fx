@@ -6816,6 +6816,7 @@ coin is probably the double budju (an inference). The sentence is left out of th
 
 Not found: a passage on Dominica's own money in Atwood (1791), or on Armenia's own notes in Elliott (1924) and Buxton.
 Temple (1830) on the Potosí mint says little of Bolivia's own coin.
+
 ### Chile, Bolivia and Suriname at the rates people paid (2027-01-01, R-174)
 
 The last of the official rates that were far too strong. The evidence for each, and for those kept, is in
