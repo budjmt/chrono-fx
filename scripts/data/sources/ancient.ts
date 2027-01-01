@@ -14598,6 +14598,13 @@ const SIGLOS = wiki('Achaemenid coinage', [
 	'The Siglos was 5.40-5.60 grams each',
 	'Purity was at first issue 97-98% but by the middle 4th century was 94-95%.'
 ]);
+/** Read in the user's copy (2027-01-01): the published text, Numismatic Chronicle 171, pp. 1–5. */
+const PETAC = (page: number, quote: string | string[]) =>
+	read(
+		`Petac, E., Niculescu, G., & Georgescu, M. (2011). The Fineness of Persian Silver Coins. Numismatic Chronicle, 171, p. ${page}`,
+		'https://www.academia.edu/2556710/XRF_analysis_on_Persian_sigloi',
+		quote
+	);
 const SIGLOS_STANDARDS: Standard[] = [
 	{
 		years: [-499, -400],
@@ -14610,14 +14617,41 @@ const SIGLOS_STANDARDS: Standard[] = [
 		source: 'wiki-achaemenid'
 	},
 	{
-		years: [-399, -329],
-		grams: 5.5 * 0.945,
-		low: 5.4 * 0.94,
+		years: [-399, -360],
+		grams: 5.5 * 0.901,
+		low: 5.39 * 0.7825,
 		high: 5.6 * 0.95,
 		tier: 'D',
-		how: `The siglos at 94–95% silver by the middle of the 4th century: ${(5.5 * 0.945).toFixed(2)} g of silver (derived). When in the century the silver fell is not given, so D.`,
-		cites: [SIGLOS],
-		source: 'wiki-achaemenid'
+		how: `The siglos with less silver: five coins had 94, 93, 90.1, 88.4 and 78.25%. The middle one, 90.1%: ${(5.5 * 0.901).toFixed(2)} g of silver (derived). Four were assayed in the 1870s and not described, and their years are the authors’ estimate.`,
+		cites: [
+			SIGLOS,
+			PETAC(1, [
+				'with silver content measured as respectively 90,10% and 88,40%',
+				'who reported silver content of 94% and 93%'
+			]),
+			PETAC(4, [
+				'through the period c.400-385 BC (88-94%), to c.370 BC (78%)',
+				'the Persian silver coins analyzed by von Bibra and Lenormant were probably struck around 400 BC or in the first decades of the 4th century'
+			])
+		],
+		source: 'petac-2011'
+	},
+	{
+		years: [-359, -329],
+		grams: 5.5 * 0.925,
+		low: 5.39 * 0.92,
+		high: 5.6 * 0.95,
+		tier: 'D',
+		how: `Better silver again: one siglos of about 350–340 BCE, perhaps a governor’s, had 92.48%, and the governors’ coins 92–94%. At 92.5%: ${(5.5 * 0.925).toFixed(2)} g of silver (derived). Wikipedia has 94–95%.`,
+		cites: [
+			SIGLOS,
+			PETAC(3, '92,48% silver for the first piece (satrapal coin from Ionia, c.350-340 BC)'),
+			PETAC(
+				4,
+				'For the satrapal issues between 360/350-334 BC there is a recovery to 92-94% silver'
+			)
+		],
+		source: 'petac-2011'
 	}
 ];
 
@@ -14674,6 +14708,10 @@ const tarsus = (
 			'Cilicia. Persisch. Satrap. Av. Behelmt. K. Rv. Sitz. Jupiter … 942',
 			'Cilicia. Tarsus. Av. Sitz. Jup. Rv. Löwe Stier zerreissend … 934'
 		]),
+		PETAC(
+			1,
+			'we can today identify them as of the satraps Pharnabazos (379-374; 94,2% silver) and Mazaios (361-334; 93,4% silver)'
+		),
 		SIGLOS
 	],
 	source: 'tarsus-staters'

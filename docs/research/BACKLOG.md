@@ -8284,10 +8284,11 @@ P3 · Suited to: any · Origin: user questions of 2026-12-31 · No brief
 - **The assayed coin of Mazaeus** was struck at Tarsus (von Rauch 1874, p. 38). A coin of Pharnabazus's kind was assayed with it, so his value is now C.
 - **Pictures:** all are chosen, the Lydian silver stater's too (`6bd3ddb7`). An earlier line here said it had none; that was out of date.
 
+- **Rezakhani (2013), Petac and others (2011) and Sheedy (2022)** were read in copies the user supplied; the quotations are right. Petac's figures also [lowered the later siglos's silver](m0-data-sources.md#three-papers-and-the-later-sigloss-silver-2027-01-01-r-182) (`X-XPS`, 400–330 BCE).
+
 **Dead ends, and what would settle each:**
 
 - **Caria and Lycia:** weights and years, but no measured silver, so no currency. An analysis of any of these coins; Kraay and Emeleus (1962) wasn't read.
-- **Rezakhani (2013), Petac and others, and Sheedy (2022)** are on Academia.edu, which shows a check for robots. Someone has to open them in a browser. Nothing rests on Petac any more.
 
 ### R-183 · Rates and prices for 2026, now that it has ended
 

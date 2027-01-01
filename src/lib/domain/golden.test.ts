@@ -6184,7 +6184,11 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 			expect(run(1, id, year, 'XAG', year, 'cti').ok, `${id} ${year}`).toBe(false);
 		near(g('X-XPS', -450, 'XAG'), 5.5 * 0.975, 1e-5);
 		expect(run(1, 'X-XPS', -450, 'XAG', -450, 'cti')).toMatchObject({ tier: 'C' });
-		near(g('X-XPS', -350, 'XAG'), 5.5 * 0.945, 1e-5);
+		// Less silver early in the 4th century, and better again by its middle (Petac and others 2011).
+		near(g('X-XPS', -380, 'XAG'), 5.5 * 0.901, 1e-5);
+		near(g('X-XPS', -350, 'XAG'), 5.5 * 0.925, 1e-5);
+		for (const year of [-380, -350])
+			expect(run(1, 'X-XPS', year, 'XAG', year, 'cti')).toMatchObject({ tier: 'D' });
 		near(g('X-XSE', -250, 'XAG'), 4.31, 1e-5);
 		// The Parthian drachm's silver by reign (R-184), from coins measured one by one.
 		for (const [year, grams, tier] of [

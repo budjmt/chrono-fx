@@ -6187,9 +6187,29 @@ The open parts of both tasks. Two currencies were added and three values changed
 
 - **When Tyre's silver fell.** Duyrat and Ponting's chart (p. 12, Fig. 13) has 39 coins in order without dates: seven good ones, four at about 9–19% copper and lead (one of them at 56%), eight mostly at 27–34%, three at 6–15%, then nearly pure ones. So it fell in steps, but the years aren't there. Elayi and others (2008), _Numismatic Chronicle_ 168, p. 20, Table I, would settle it. It is on JSTOR, for a fee. The values stay.
 - **Parthian silver before Mithridates I.** The one assay, 94.6%, is von Rauch's no. 22 (p. 37), a coin he gives to Arsaces I. Caley says “the correctness of this attribution is very much in doubt”. Its price, 7²⁄₁₀ Silbergroschen, comes to about 4.0 g of silver (derived), near the value used. [Khademi Nadooshan and others (2009)](https://eijh.modares.ac.ir/) start with Mithridates I, at 90.9–96.3%. Analyses of Sellwood's types 1–7 would settle it. The value stays D.
-- **Quotations on Academia.edu.** The site shows a check for robots, so these weren't read there: [Rezakhani (2013)](https://www.academia.edu/3983852), [Petac and others](https://www.academia.edu/2556710/XRF_analysis_on_Persian_sigloi) and [Sheedy (2022)](https://www.academia.edu/83853003/). A person with a browser can check them. Nothing rests on Petac any more. Sheedy's words support the link from the Tarsus stater to Alexander's coins, and Rezakhani's the account of the drachm's design.
+- **Quotations on Academia.edu:** checked later the same day, in copies the user supplied; [see below](#three-papers-and-the-later-sigloss-silver-2027-01-01-r-182).
 
 **Pictures:** Arwad's and Byblos's are coins in the Bibliothèque nationale de France, in the public domain, from Commons.
+
+## Three papers, and the later siglos's silver (2027-01-01, R-182)
+
+The user supplied the three papers that Academia.edu keeps behind a check for robots. Each was read on the page.
+
+- **The quotations are right.** Rezakhani (2013), pp. 766–767, has both borrowings by the Parthian drachm: the soft cap from Tiribazus, the seated figure with a bow from Datames. Sheedy's words on Tarsus are on p. 465 of a chapter in _Byzantium to China_ (Brill, 2022), pp. 461–482. Petac, Niculescu and Georgescu is _Numismatic Chronicle_ 171 (2011), pp. 1–5.
+- **Von Rauch's two coins.** Petac and others (p. 1) also give them to Pharnabazus, 94.2%, and Mazaeus, 93.4%. That confirms the tiers above.
+- **The Persian siglos, 400–330 BCE, held less silver than the app had.** It was 94.5% throughout, from Wikipedia. Petac and others list six measured coins:
+
+  | Measured by      | Silver, %  | Years they give (BCE)     |
+  | ---------------- | ---------- | ------------------------- |
+  | Lenormant, 1870s | 94; 93     | About 400, or soon after  |
+  | Von Bibra, 1873  | 90.1; 88.4 | The same                  |
+  | Petac and others | 78.25      | About 370                 |
+  | Petac and others | 92.48      | About 350–340, from Ionia |
+
+  So 400–361 BCE now has the middle of the first five, 90.1%: 4.96 g of silver. 360–330 has 92.5%: 5.09 g. Both stay D. The authors themselves call the evidence “extremely limited in scope”. Before 400 nothing changes: the Persian coins they list have 96.1–98.1%, and the app 97.5%.
+
+- **The Ionian coin isn't a currency of its own here.** It weighs 5.39 g and has a map on its back. The authors say it is a royal issue or a governor's, and that its mint is disputed. It is a siglos either way.
+- **Links:** a siglos was worth 1.18 Attic drachmas at the end, not 1.21.
 
 ## The yearly rebuild (2027-01-01, R-183)
 

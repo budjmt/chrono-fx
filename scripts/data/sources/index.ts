@@ -6924,6 +6924,23 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2027-01-01'
 		}
 	},
+	'petac-2011': {
+		id: 'petac-2011',
+		name: 'Petac, Niculescu and Georgescu (2011): the fineness of Persian silver coins',
+		url: 'https://www.academia.edu/2556710/XRF_analysis_on_Persian_sigloi',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Petac, E., Niculescu, G., & Georgescu, M.',
+			date: '2011',
+			title: 'The Fineness of Persian Silver Coins',
+			container: 'Numismatic Chronicle',
+			volume: '171',
+			pages: '1–5',
+			url: 'https://www.academia.edu/2556710/XRF_analysis_on_Persian_sigloi',
+			retrieved: '2027-01-01'
+		}
+	},
 	'tarsus-staters': {
 		id: 'tarsus-staters',
 		name: 'Dismounting Rider (P. Veselý): weights of the Persian governors’ staters of Tarsus',

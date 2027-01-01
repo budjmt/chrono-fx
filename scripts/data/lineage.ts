@@ -651,17 +651,18 @@ const TARSUS_DOUBLE_REF: Reference = {
 };
 /** Read in a search engine's copy, as its page is behind a check for robots. */
 const TARSUS_TAKEN = read(
-	'Sheedy, K. (2022). Following the Persians: Alexander the Great, his mints at Tarsus and Babylon',
+	'Sheedy, K. A. (2022). Following the Persians: Alexander the Great, his Mints at Tarsus and Babylon. In G. B. Mikkelsen & K. Parry (Eds.), Byzantium to China. Leiden: Brill, p. 465',
 	'https://www.academia.edu/83853003/Following_the_Persians_Alexander_the_Great_his_mints_at_Tarsus_and_Babylon_and_the_Minting_Practices_of_Persian_and_Greek_Satraps',
 	'He took over the mint at Tarsus and used its die engravers and facilities to produce first silver tetradrachms'
 );
 const TARSUS_TAKEN_REF: Reference = {
-	type: 'webpage',
-	author: 'Sheedy, K.',
+	type: 'chapter',
+	author: 'Sheedy, K. A.',
 	date: '2022',
 	title:
-		'Following the Persians: Alexander the Great, his mints at Tarsus and Babylon, and the Minting Practices of Persian and Greek Satraps',
-	container: 'Academia.edu',
+		'Following the Persians: Alexander the Great, his Mints at Tarsus and Babylon, and the Minting Practices of Persian and Greek Satraps',
+	container: 'Byzantium to China: Religion, History and Culture on the Silk Roads',
+	pages: '461–482',
 	url: TARSUS_TAKEN.url!,
 	retrieved: '2027-01-01'
 };
@@ -6162,10 +6163,10 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: '“On the Macedonian conquest Aradus abandoned its ancient standard of weight for the Attic, and struck gold staters and silver tetradrachms with Alexandrine types”. By silver, 4.31 g against about 10.0 g, 0.43 of a shekel to his drachma (derived). Each converts by its own silver, not through this link.'
 	}),
-	link('X-XPS', 'X-XAR', '-0329', 1.21, 'D', {
+	link('X-XPS', 'X-XAR', '-0329', 1.18, 'D', {
 		...WIKI('Daric', '2026-12-15'),
 		informational: true,
-		note: 'Alexander’s coinage, on the Attic standard, took over from the Persian. By silver a siglos of about 5.2 g was 1.21 Attic drachmas of 4.31 g (derived). Each converts by its own silver, not through this link.'
+		note: 'Alexander’s coinage, on the Attic standard, took over from the Persian. By silver a siglos of about 5.1 g was 1.18 Attic drachmas of 4.31 g (derived). Each converts by its own silver, not through this link.'
 	}),
 	link('X-XAR', 'X-XSE', '-0311', 1, 'C', {
 		...WIKI('Tetradrachm', '2026-12-15'),

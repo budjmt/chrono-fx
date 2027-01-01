@@ -2149,6 +2149,12 @@ export const CONTEXT: Record<
 		context:
 			'The coins Tyre, Sidon, Byblos and Arwad struck under Persian rule, by median weight and measured silver. Sidon’s double shekel, 435–333 BCE: C, and D for 372–366, when it was debased, in the end to 74.2%. Tyre’s shekel, 450–333 BCE: C from about 357, when it became lighter and nearly pure; D before, as its silver fell to 65.9% at a pace that isn’t known. Byblos’s shekel, 450–333 BCE: C from 400, when it was of more than 99% silver; D before. Arwad’s, 440–333 BCE: C from 410, D before.'
 	},
+	'petac-2011': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The silver of the later Persian siglos, 400–330 BCE, from six coins: about 90% until 361, when one had only 78%, and 92.5% after. D, as the coins are few and their years are estimates. It also names the governors whose coins were assayed in 1874, for the Tarsus stater.'
+	},
 	'tarsus-staters': {
 		group: 'fx',
 		tier: 'D',
