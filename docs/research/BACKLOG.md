@@ -221,7 +221,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-180](#r-180) | Kyrgyz sheep, horses and lambskins as money                                      | P3  | claimed    | Claude Code |                                              |
 | [R-181](#r-181) | Cattle as money: what is left to check                                           | P3  | open       |             |                                              |
 | [R-182](#r-182) | Coins of the Persian governors, and Croesus's silver                             | P3  | open       |             |                                              |
-| [R-183](#r-183) | Rates and prices for 2026, now that it has ended                                 | P1  | open       |             |                                              |
+| [R-183](#r-183) | Rates and prices for 2026, now that it has ended                                 | P1  | claimed    | Claude Code |                                              |
 | [R-184](#r-184) | Phoenician shekels of Tyre and Sidon, and links from coin standards              | P3  | open       |             |                                              |
 
 Next free ID: **R-185**.
@@ -8254,6 +8254,8 @@ P3 · Suited to: any · Origin: user questions of 2026-12-31 · No brief
 ### R-183 · Rates and prices for 2026, now that it has ended
 
 P1 · Suited to: Claude Code · Origin: found on 2027-01-01 · No brief
+
+Claimed 2027-01-01 by Claude Code: the 2026 rates, the BIS files, South Sudan's 2026 and Cuba before 2020.
 
 **Progress, 2027-01-01** (commit `R-183: The yearly data rebuild…`): the yearly files were downloaded again. None has a whole 2026 yet. Prices for 2025 were added by hand for Gambia, Somalia, South Sudan and Cuba, and Cuba's from 2021 now follow household spending ([m0](m0-data-sources.md), "The yearly rebuild"). Still to do: the 2026 figures; the four `bis-*` files, as the BIS's service was down; South Sudan's 2026 from market surveys; Cuba's household prices before 2020.
 
