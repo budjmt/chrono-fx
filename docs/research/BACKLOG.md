@@ -8405,7 +8405,7 @@ P3 · Suited to: Claude Code · Origin: the sensitivity review of all quotations
 
 **Done 2027-01-01** (the commits named R-188). Each passage has a line of context under it, in the app's words. [The sources](m0-data-sources.md#context-lines-for-three-quotations-2027-01-01-r-188).
 
-- **Left open:** who set Luxembourg's rate of 4 francs in May 1940, and on what day. The line doesn't say. The military administration's own ordinances would settle it. Perdue's book itself was not read, only a review that quotes it.
+- **Left open:** who set Luxembourg's rate of 4 francs in May 1940, and on what day. The line doesn't say. The military administration's own ordinances would settle it. Perdue's book has since been read, and bears the Yarkand line out.
 
 <a id="r-189"></a>
 

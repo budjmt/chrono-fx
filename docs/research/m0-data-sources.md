@@ -6608,10 +6608,11 @@ Each line stands under its passage without a link, so its sources are here. All 
 
 **`X-XYP`, the pul's “reclamation”.** “The Qing were replacing the money of the Dzungar (Junggar) Khanate, which they had just conquered; in that conquest most of the Dzungars were killed by the Qing army or died of smallpox.”
 
-- **The deaths:** "A contemporary official history estimated the total Zunghar population at 600,000: 40% died of smallpox, 20% fled to Russia and Kazakh lands, 30% were killed by the Qing army" ([Upshur's review of Perdue, _China Marches West_](https://www.miwsr.com/2009/downloads/20091105.pdf), _Michigan War Studies Review_ 2009.11.05, p. 4). Killed or dead of smallpox: 70% (derived).
-- **The conquest:** Perdue, pp. 284–85, as quoted there (p. 3): "The Zunghars disappeared as a state and a people and the Zungharian steppe was almost completely depopulated".
-- **The replacing** is in the passage itself (Klimeš 2004).
-- **Not read:** Perdue's book. It is on loan only at archive.org, whose search inside it refused. The wording follows the user's decision of 2026-12-28, with "by the Qing army" added by their decision of 2027-01-01.
+- **The deaths:** Perdue, _China Marches West_ (2005), p. 285, puts the Zunghars at 600,000 from Wei Yuan's _Shengwuji_ and quotes him: "Of several hundred thousand households, 40 percent died of smallpox, 20 percent fled to the Russians and Kazakhs, and 30 percent were killed by the Great Army." Killed or dead of smallpox: 70% (derived). All rests on Wei Yuan's estimate, made "after the Zunghars had vanished as a people" (p. 48).
+- **The conquest:** "The Zunghars disappeared as a state and as a people, and the Zungharian steppe was almost completely depopulated" (p. 285). The emperor "ordered the massacre of all Zungharian captives" (p. 283); Perdue writes of a "deliberate use of massacre" (p. 284).
+- **The replacing** is in the passage itself (Klimeš 2004), and in Perdue, p. 393: the Zunghars had been "trying to collect all pul in circulation, melting it down, and replacing it with new coin. The Qing followed Zunghar practice in 1759, starting up the mint in Yarkand and creating a new coin".
+- **How it was read:** in the book, from the user's library, on 2027-01-01, after the line had landed. [Upshur's review](https://www.miwsr.com/2009/downloads/20091105.pdf), used at first, calls Wei Yuan's book "a contemporary official history"; Perdue doesn't.
+- **The wording** follows the user's decision of 2026-12-28, with "by the Qing army" added by their decision of 2027-01-01.
 
 ### Bermuda's first index, Monaco from 1960 and Ghana's 1980 (2027-01-01, R-174)
 
