@@ -18,4 +18,11 @@ declare global {
 	}
 }
 
+// Svelte's list of event attributes leaves this one out.
+declare module 'svelte/elements' {
+	interface DOMAttributes<T extends EventTarget> {
+		onanimationcancel?: AnimationEventHandler<T> | undefined | null;
+	}
+}
+
 export {};
