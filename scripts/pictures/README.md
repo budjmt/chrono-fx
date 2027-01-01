@@ -1246,6 +1246,10 @@ Currencies catalogued since the last pass (R-128).
 - **Commons:** both sides of the Khalili Collections' Rasulid dirham (X-YER, arc.mx 0061, CC BY-SA 3.0 IGO). Its page says "It has been suggested" that the coin was struck at Mina for al-Mansur Umar, and the caption keeps the doubt.
 - **iNaturalist:** a money cowrie from Thailand, both sides (X-THC, observation 379658619, CC0, Al Kordesch).
 - **Ethnologisches Museum, Berlin:** a necklace of glass beads and monkeys' teeth from the Napo, given by Wilh. Schroeter in 1907 (X-ECQ, V A 61299, CC BY-NC-SA 4.0). **A stand-in, and its caption says so:** the money was strings of small bone beads.
+  - **Closer, but not free (found 2027-01-01):** Musée du quai Branly, 71.1930.39.43 and 71.1930.39.44, strings of small bone beads (rays' tails) with a few of glass, from Loreto and Ávila in the Quijos' country, given in 1930.
+    "© Musée du quai Branly - Jacques Chirac" (OUTREACH 37).
+  - **Not used:** Harvard's Peabody Museum, 38-60-30/1736, a fringe of bone tubes from the Payamino river; not freely licensed, and not beads. Sweden's National Museums of World Culture have necklaces from eastern Ecuador (CC BY), but none from the Quijos'
+    country, and those with bone mix it with teeth, seeds or glass.
 - **Not used:** Commons's `Bia value cowry shell.png`, a spotted shell that isn't the money cowrie.
 
 **The Pastos' beads (`X-COQ`), added the same day (R-136): no picture.**
@@ -1253,6 +1257,10 @@ Currencies catalogued since the last pass (R-128).
 - **Found, and not used (2027-01-01):** Verneau and Rivet, _Ethnographie ancienne de l'Équateur_ (1912), on the Internet Archive. Plate XVII, fig. 30 (`n444`), is a string of shell beads, and plate XVI, fig. 11 (`n440`), a bone bead.
   Both were found at El Ángel, Carchi, in Pasto country, very likely in graves. It isn't reasonably certain that either is the money, so the rule above leaves them out. The evidence on both sides is in
   [axe-money.md](../../docs/research/investigations/R-136-silver-pesos/axe-money.md#pictures-of-the-beads).
+- **Searched again the same day, without a find:** the Musée du quai Branly, which has a shell string (71.1908.22.852, probably that same one) and a tin of seed beads (71.1908.22.1492), both from El Ángel, and no bone beads from Carchi or Nariño;
+  the Banco de la República (bone necklaces, Nariño); Sweden's museums (Carchi, Nariño; its shell strings are from Chimborazo); Uhle's report on the graves of Cuasmal (_Anales de la Universidad Central_ 40, 1928), which has no bone beads;
+  a survey of Pupiales (1974); and the National Museum of the American Indian, whose 27 lots from El Ángel have none of bone, and whose pictures of them are "withheld, pending review".
+  Not seen: the plates of González Suárez's _Los aborígenes de Imbabura y del Carchi_ (1910), of which no open copy was found, and Madrid's CER.es, which answered "Too Many Requests".
 - **Searched without a find:** Commons's categories for the Nariño and Tuza cultures and for the Nariño and Carchi artefacts in the Museo de América, and ten text searches there; the Metropolitan Museum's seven open pictures from Nariño;
   Berlin's museums (Carchi); the British Museum (beads from Carchi, Nariño and Ecuador); and the National Museum of the American Indian (Pasto beads).
 - **Baltimore Museum of Art:** necklaces from Carchi of carnelian (1984.361) and rock crystal (1984.360), and clay beads (1984.353). It shows no photographs of them.

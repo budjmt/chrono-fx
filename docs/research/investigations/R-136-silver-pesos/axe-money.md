@@ -155,17 +155,30 @@ For the shell string:
 - The excavators believed that such shell beads were "une véritable monnaie" before the conquest ([p. 262](https://archive.org/details/ethnographieanci00vern/page/262)). They
   argue from other peoples, and not from Pasto records.
 - The string is of _Spondylus_ (the plate's legend). The coast's _chaquira_ was of white and red shell (p. 46), and the Pastos' was white or red too (Salomon, p. 174).
+- González Suárez, an early historian of Carchi's graves, says it outright of the beads from El Ángel's: "Estos granos eran la moneda de los aborígenes"
+  ([_Anales de la Universidad Central_ 18, no. 127, May 1903, p. 80](https://revistadigital.uce.edu.ec/index.php/anales/article/download/6888/8578/38462)).
+  They were white, red and green, strung on palm fibre in masses of "muchas libras", and lay only in chiefs' graves (pp. 80–81). But he calls it a conjecture. He takes both these beads
+  and the Quijos' money for clay, and argues from the one to the other, citing Ortegón, whose report says bone.
 
 Against it:
 
 - Salomon, who gives the price used here, finds the records unanimous for bone (p. 174). He holds it "casi imposible" that the metal, bone and shell beads were one thing, and
   says that hardly any observer would take shell for bone (p. 175). In his account the red and white shell beads, _mullu_, belong to the coast.
-- The string has no date.
+- Uribe, who dug in the Pasto country, finds _Spondylus_ beads in chiefs' graves of the 9th to 13th centuries. By the centuries before the conquest "los Pasto ya no importan … las cuentas de concha Spondylus"
+  (["Pastos y protopastos", _Maguaré_ 3, 1986, pp. 37 and 44](https://revistas.unal.edu.co/index.php/maguare/article/view/33-46)). So such a string is probably centuries older than the
+  money priced here, which is of 1570–1616.
+- The string has no date of its own.
+- The National Museum of the American Indian lists 27 lots of beads and bead blanks from El Ángel: shell, stone, seed, glass and brass, and none of bone (Smithsonian Open Access, read 2027-01-01).
 
 The bone bead is of the right material, but it is a single undated ring, and the book says nothing of its use (p. 250). Bone is rare in those graves, like wood, "sans doute pour
 les mêmes raisons" (p. 250), so the lack of bone beads proves little.
 
-**What would settle it:** a bead identified as money by an archaeologist of the Pasto country, or a description of the tribute beads in the book of 1570–71 (AGI, Quito 60:2).
+**What would settle it:** bone beads from a Pasto grave of the 15th or 16th century, or a description of the tribute beads in the book of 1570–71 (AGI, Quito 60:2).
+
+**A closer picture for the Quijos (`X-ECQ`), found 2027-01-01 and not used yet.** The Musée du quai Branly has two strings of small bone beads, from rays' tails, with a few of glass, from
+"villages de Loreto et Avila" on the upper Napo: 71.1930.39.43 and 71.1930.39.44, given by Robert de Wavrin in 1930. Ávila was one of the Spaniards' towns among the Quijos. Oberem (1980, p. 145)
+says that the money was "pequeños pedazos de hueso", but not of which animal. The strings were made for wear some 350 years later, and the museum gives their people as "Shuar - Achuar", who live further south.
+They come closer than the glass beads and monkeys' teeth shown now. The photographs need the museum's leave ([OUTREACH](../../OUTREACH.md) 37), or an exception by the user.
 
 The other searches are in the [picture log](../../../../scripts/pictures/README.md#six-more-currencies-without-a-picture-2026-12-31).
 
