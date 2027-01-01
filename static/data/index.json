@@ -5,12 +5,12 @@
 			"bytes": 1755073
 		},
 		"core/details.json": {
-			"version": "details-75324bada64c",
-			"bytes": 1417432
+			"version": "details-5acd39f363d5",
+			"bytes": 1417625
 		},
 		"core/history.json": {
-			"version": "history-1939780ee755",
-			"bytes": 8114045
+			"version": "history-7f9830be54d1",
+			"bytes": 8127290
 		},
 		"core/household.json": {
 			"version": "household-e4e8f5b8e305",
@@ -21,8 +21,8 @@
 			"bytes": 192709
 		},
 		"core/summary.json": {
-			"version": "summary-38dff8b5acd8",
-			"bytes": 302383
+			"version": "summary-29056124b67e",
+			"bytes": 303177
 		},
 		"map/1500.json": {
 			"version": "map-381e4dd7d5f5",
