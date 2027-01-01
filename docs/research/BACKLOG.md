@@ -225,8 +225,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-184](#r-184) | Phoenician shekels of Tyre and Sidon, and links from coin standards              | P3  | done       | Claude Code |                                              |
 | [R-185](#r-185) | Dutch prices, 1800–1899: the guilder against British prices                      | P2  | done       | Claude Code | R-179                                        |
 | [R-186](#r-186) | Late antique wheat, 300–700: thin years, and prices outside Egypt                | P2  | done       | Claude Code |                                              |
+| [R-187](#r-187) | How a cow's worth changed within each society                                    | P2  | claimed    | Claude Code | R-181, R-186                                 |
 
-Next free ID: **R-187**.
+Next free ID: **R-188**.
 
 ---
 
@@ -8364,3 +8365,15 @@ P2 · Suited to: Claude Code · Origin: R-181, and a user request of 2027-01-01 
 reach. No usable price was found for Sasanian Iraq or for India. [Evidence and figures](m0-data-sources.md#late-antique-wheat-300700-2027-01-01-r-186).
 
 - **Left open:** Sasanian Iraq needs a settled size for the _se'ah_, which the _griva_ equals; the Talmud's one market price is recorded. India needs a grain price in coin, 300–600; two gifts to feed monks agree with Egypt's wheat to the order of magnitude. Bread at Constantinople in 626 needs the loaf's weight.
+
+<a id="r-187"></a>
+
+### R-187 · How a cow's worth changed within each society
+
+P2 · Suited to: Claude Code · Origin: user request of 2027-01-01, after R-181 · No brief
+
+A cow or ox used as money has a value in metal in one year, or a few, of the centuries it was counted in. To convert it in other years, the app needs to know how its worth moved in its own society. Borrowing England's or America's drift isn't good enough (the user).
+
+- **Find:** dated values of cattle in money, and in grain or wages at the same place and date: Greece and Rome, Mesopotamia and Iran, Ireland, Wales and Scotland, Iceland, India.
+- **Then propose** how to carry each unit's value to its years without one, with limits and tiers drawn from that evidence. The user decides before anything is built.
+- **Agreed:** a note, wherever cattle link two eras, that today's animal carries two to three times the meat.
