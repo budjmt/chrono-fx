@@ -1,6 +1,6 @@
 # R-176: Where digital assets were legal, restricted or banned (research report, 2026-12-31)
 
-For ChronoFX, task R-176 from [BACKLOG.md](../../BACKLOG.md#r-176). First part: both Library of Congress surveys and ten countries. The [second part](#second-part-2026-12-31) adds Bangladesh, the surveys' absolute bans, stablecoins and seizures. The [third](#third-part-2026-12-31) adds the implicit bans and four large places, and changes Bolivia. A later part replaces an earlier one where they differ.
+For ChronoFX, task R-176 from [BACKLOG.md](../../BACKLOG.md#r-176). First part: both Library of Congress surveys and ten countries. The [second part](#second-part-2026-12-31) adds Bangladesh, the surveys' absolute bans, stablecoins and seizures. The [third](#third-part-2026-12-31) adds the implicit bans and four large places, and changes Bolivia. The [audit](#audit-2027-01-01) corrects all three. **A later part replaces an earlier one where they differ,** and the tables in `data/` hold only the corrected rows.
 Researched by: Claude Code (Claude Opus 5.6).
 
 Conventions: tiers as the app's. **Derived** marks arithmetic of mine. The first part uses six statuses; the [brief](TASK.md#the-statuses) now has eight.
@@ -101,7 +101,7 @@ The user asked for five things: settle Bangladesh, make a ban on holding a level
 2. **Of the nine "absolute bans" in the 2021 survey, one forbids even holding: Algeria.** Five are bans on using or trading, two are restrictions on banks or payments, and one isn't settled.
 3. **Stablecoin rules separate USDC from USDT.** In the EU and Canada, USDC is legal and USDT is restricted.
 4. **Seizures differ most from one asset to the next,** but only Bitcoin has more than four governments on record.
-5. **No confirmed return of coins to victims was found.** One was ordered (Bitfinex, 94,643 BTC).
+5. **No confirmed return of coins to victims was found.** ~~One was ordered (Bitfinex, 94,643 BTC).~~ **Wrong:** the court awarded Bitfinex $0, and two small returns are confirmed. See the [audit](#audit-2027-01-01).
 6. **Recommendation:** two layers, the law and the coins taken, once the other countries have been read. The [sample](preview.html) shows both.
 
 The tables now hold 24 changes of status in 17 places (the EU counted as one). A status is known for 132 of 306 place-years.
@@ -130,7 +130,7 @@ The circular of 2022 doesn't name holding. The notices of 2014, 2017 and 2021 we
 | China | Banned to use or trade | 2021-09-15 | All business in them; holding isn't named |
 | Egypt | Banned to use or trade | 2020-09-16 (derived) | Forbidden without a licence. Commentators say that none has been given |
 | Morocco | Banned to use or trade | 2017-11-20 | Transactions break the exchange rules |
-| Nepal | Banned to use or trade | 2017-08-13 | Law firms say that holding is covered. The notices were not read (tier C) |
+| Nepal | Banned to use or trade (since corrected: even to hold, from 2024-04-12) | 2017-08-13 | Law firms say that holding is covered. The notices were not read (tier C) |
 | Iraq | Restricted | 2022-03-30 | Cards and electronic wallets. The notice of November 2021 only warns |
 | Qatar | Restricted | 2018-02-08 | An order to banks |
 | Tunisia | Not known | | The notice was not read, and the summaries disagree |
@@ -158,7 +158,7 @@ The circular of 2022 doesn't name holding. The notices of 2014, 2017 and 2021 we
 
 | Asset | Governments | Sold, or ordered sold or returned |
 | --- | --- | --- |
-| BTC | 9 | Sold: US, Saxony, Finland, France, South Korea, Lithuania. Return ordered: US |
+| BTC | 9 | Sold: US, Saxony, Finland, France, South Korea, Lithuania. ~~Return ordered: US~~ (wrong; see the audit) |
 | ETH | 4 | Sold: Lithuania |
 | USDT | 4 | Sold: Ukraine. Sale ordered: US |
 | LTC | 2 | Sold: US (150 LTC) |
@@ -204,7 +204,7 @@ A script found each quotation in its saved source, apart from three read by eye 
 1. **Only one of the 42 implicit bans was a ban on everyone when the survey was made: Kazakhstan.** Nineteen were restrictions on banks, payments or firms. In eleven a source found no ban, three were already legal, one was unclear and seven aren't known.
 2. **Two have become bans since:** Kuwait (2023) and DR Congo (2025). Kazakhstan's ended.
 3. **Fourteen of the 42 are legal now.** Most changed between 2023 and 2026.
-4. **Only Algeria forbids holding,** of all the places read.
+4. **Only Algeria forbids holding,** of all the places read. (Since corrected: Nepal does too.)
 5. **"Legal" often still bars paying with them,** as in Indonesia, Turkey, Vietnam and Russia. The words beside the colour say so.
 6. **A map is sound from 2018 on.** It would have a known status for 35 countries on 1 July 2018, 50 in 2021 and 79 in 2026. Before 2018 there are eight or fewer.
 
@@ -256,3 +256,67 @@ The three large places: the United States is _legal_ from 2020-07-22 and the Uni
 ## Rules due after 2026
 
 Moldova's licensing law (17 March 2027), the US stablecoin law (expected 18 January 2027), Russia's rule that residents use licensed firms (1 July 2027), and the UK's full licensing (25 October 2027). The table would need another pass then.
+
+# Audit, 2027-01-01
+
+Five reviewers (Claude Code subagents) checked every row: three read the law, one the seizures and stablecoins, and one the contested places and wording. They were asked not to read this report; two saw the gatherers' notes.
+I read the sources behind the main findings before changing anything. Of 38 new quotations, a script found 33 in the saved sources; I read the other five from page images.
+
+## Errors found
+
+| Where | It said | Now | Evidence |
+| --- | --- | --- | --- |
+| Nepal | Banned to use or trade | **Banned, even to hold,** from 2024-04-12 | Penal Code s. 262A, by a law firm and the central bank's intelligence unit |
+| Bitfinex, 94,643 BTC | A court ordered their return | Removed | The court's order of 4 April 2025 "awards $0 in restitution to Bitfinex" |
+| Pakistan | Legal from 2026-03-05 | From 2025-07-08 | The ordinance of 2025 |
+| Senegal | From the vote, 2024-02-02 | From 2024-02-14, when signed | The official gazette |
+| Iraq | From 2022-03-30, cards and wallets | From 2021-11-11, all banks and financial firms | The central bank's own summary |
+| Tanzania | Unclear from 2019 | Banned to use or trade to 2024-12-12, then unclear | Two notices; the High Court's ruling |
+| Qatar | Banks only | From 2019-12-26, all firms offering services | The press, on the FATF's report |
+| Nigeria | Restricted to December 2023 | Legal from the end of May 2022 | The securities regulator's rules |
+| Namibia, August 2022 | Restricted | Legal | The bank's paper lets shops accept them and providers in |
+| West African union; Tajikistan; Oman | No ban found | Not known for most years | The 2021 survey marks an implicit ban, which my rows left out |
+| Guyana | The bar on licences had run out | It was extended | Guyana Times |
+| USDT in Japan | Not known | Restricted (derived) | The regulator's register |
+| US, USDT and USDC | A dollar value; a wrong date | 225,364,961 USDT; 27 October 2023 | The complaints |
+
+- **Added to the seizures:** nine rows, among them the 69,370 BTC seized in the US in 2020, a sale of 24,518 BTC in Australia, and **two confirmed returns to victims:** 27.66 BTC (US, 2019) and 4.8 BTC (South Korea, 2024).
+- **Better sources:** China 2013, Egypt, Bolivia and Kazakhstan now rest on the authorities' own texts.
+- **The sample map** left out Crimea and the Golan Heights, showed EU law in the north of Cyprus and Georgia's in Abkhazia and South Ossetia, and had notes that read as their opposite. Each entry is now a full sentence, and those places are drawn apart as _not known_.
+
+## Rules now written down
+
+1. **Licences.** A law that lets firms deal with a licence is _legal_ if it names who can give one. If nobody can yet, it is _restricted_.
+2. **Both at once.** A rule that allows dealing outranks a narrower ban, such as one on banks or payments. The words say what is still barred.
+3. **Services.** A ban on firms' services alone is _restricted_. _Banned to use or trade_ needs words that reach everyone's own dealing.
+
+## Where I didn't follow the reviewers
+
+- **Libya** stays _not known_. A reviewer leaned to a ban. The press and the US survey disagree on whom it binds, and the notice wasn't found.
+- **Nepal, August 2022,** stays a ban on dealing. The notice names "taking ownership", which is acquiring, not keeping.
+- **Jordan** stays _legal_ from September 2025, by rule 1. The words say that no licence could be applied for until early 2026.
+- **The West African union and Oman** are _not known_, not _unclear_: no two authorities contradicted each other.
+
+## Results after the audit
+
+110 rows for 55 places, and 54 seizure rows. Counts of countries with a known status for Bitcoin on 1 July: 25 in 2018, 41 in 2021, 77 in 2026.
+
+| Status on 31 December 2026 | Places |
+| --- | --- |
+| Banned, even to hold | Algeria, Nepal |
+| Banned to use or trade | Bangladesh, China, DR Congo, Egypt, Kuwait, Morocco |
+| Restricted | Benin, Burkina Faso, the Central African union, Côte d'Ivoire, Ecuador, Guyana, Iraq, Lebanon, Macao, Maldives, Mali, Moldova, Palau, Qatar, Senegal |
+| Unclear | Tajikistan, Tanzania |
+| No ban found | The West African union's other members |
+| Legal | Bahrain, Bolivia, Central African Republic, European Union, Georgia, Germany, Indonesia, Japan, Jordan, Kazakhstan, Namibia, Nigeria, Pakistan, Russia, Turkey, Turkmenistan, UAE, UK, US, Vietnam, Zimbabwe |
+| Legal tender | El Salvador |
+| Not known | Burundi, Libya, Tunisia; and, for want of a source that late, India, Lesotho, Oman, Saudi Arabia |
+
+Of the 42 implicit bans, two were bans on everyone in November 2021 (Kazakhstan and Tanzania), 19 were restrictions, three were legal, in three a source found no ban, and 15 aren't known.
+
+## Still open
+
+- **Whose law to show in disputed places:** the user's decision ([handoff](HANDOFF.md#decisions-needed)).
+- **Not read:** Nepal's gazette, DR Congo's law, Kuwait's rulings, the FATF's report on Qatar, and Libya's and Tunisia's notices.
+- **Leads for more seizures,** not checked: the reviewer lists the Qakbot case's BTC and USDT, Hydra, Colonial Pipeline, and five smaller US auctions.
+- **Gaps that show on a map:** the US from December 2015 to July 2020, and the UK from December 2021 to October 2023.

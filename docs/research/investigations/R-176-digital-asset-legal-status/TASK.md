@@ -35,6 +35,8 @@ One for each country and period. _Banned_ was split in two on 2026-12-31, at the
 | Unclear | The authorities contradicted each other, and no order settles it. | What each said, with its date. |
 | Not known | No source for that place and year. | What was searched. |
 
+**Three rules, from the audit of 2027-01-01.** A licensing law is _legal_ if it names who can give a licence, and _restricted_ while nobody can. A rule that allows dealing outranks a narrower ban, and the words say what is still barred. A ban on firms' services alone is _restricted_.
+
 A warning by a central bank isn't a ban. Nor is "not legal tender", which is true of most money almost everywhere. Tax and money-laundering rules show that it is dealt in, but are not by themselves a law that allows it.
 
 ## How it must look

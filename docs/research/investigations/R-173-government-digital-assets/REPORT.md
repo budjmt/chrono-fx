@@ -89,7 +89,7 @@ The court lists the coins seized from seven defendants. The totals are derived: 
 These are examples, not a full list. **They can't be added up to a holding:** some coins were returned or sold, some cases are
 undecided, and many smaller cases are missing. Smaller BTC entries are in the table of data.
 
-- **Bitfinex:** the government asked the court to order the coins' return. Reports of the order and the transfers disagree on dates.
+- **Bitfinex:** the government asked the court to order the coins' return. The court refused on 4 April 2025, awarding $0 in restitution, and left the coins to a separate proceeding (corrected 2027-01-01, from doc. 299; earlier this said only that reports disagreed).
 - **Prince Group:** in US custody when the complaint was filed, with the claim to them undecided.
 
 ## United States: the official totals

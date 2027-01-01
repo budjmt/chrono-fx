@@ -157,10 +157,10 @@ Central African Republic,2019,Not known,,
 Central African Republic,2020,Not known,,
 Central African Republic,2021,Restricted,2020-10-23,2022-04-21
 Central African Republic,2022,Legal tender,2022-04-22,2023-04-05
-Central African Republic,2023,Legal,2023-04-06,2023-10-11
-Central African Republic,2024,Not known,,
-Central African Republic,2025,Not known,,
-Central African Republic,2026,Not known,,
+Central African Republic,2023,Legal,2023-04-06,
+Central African Republic,2024,Legal,2023-04-06,
+Central African Republic,2025,Legal,2023-04-06,
+Central African Republic,2026,Legal,2023-04-06,
 China,2009,Not known,,
 China,2010,Not known,,
 China,2011,Not known,,
@@ -358,7 +358,7 @@ India,2022,Not known,,
 India,2023,Not known,,
 India,2024,Not known,,
 India,2025,Not known,,
-India,2026,Not known,,
+India,2026,No ban found,2026-02-05,2026-12-29
 Indonesia,2009,Not known,,
 Indonesia,2010,Not known,,
 Indonesia,2011,Not known,,
@@ -367,7 +367,7 @@ Indonesia,2013,Not known,,
 Indonesia,2014,Not known,,
 Indonesia,2015,Not known,,
 Indonesia,2016,Not known,,
-Indonesia,2017,Not known,,
+Indonesia,2017,Restricted,2016-11-09,2018-01-12
 Indonesia,2018,Restricted,2018-01-13,2019-02-07
 Indonesia,2019,Legal,2019-02-08,2025-01-09
 Indonesia,2020,Legal,2019-02-08,2025-01-09
@@ -386,15 +386,15 @@ Iraq,2014,Not known,,
 Iraq,2015,Not known,,
 Iraq,2016,Not known,,
 Iraq,2017,Not known,,
-Iraq,2018,Not known,,
-Iraq,2019,Not known,,
-Iraq,2020,Not known,,
-Iraq,2021,Not known,,
-Iraq,2022,Restricted,2022-03-30,
-Iraq,2023,Restricted,2022-03-30,
-Iraq,2024,Restricted,2022-03-30,
-Iraq,2025,Restricted,2022-03-30,
-Iraq,2026,Restricted,2022-03-30,
+Iraq,2018,Not known,2017-12-03,2021-11-10
+Iraq,2019,Not known,2017-12-03,2021-11-10
+Iraq,2020,Not known,2017-12-03,2021-11-10
+Iraq,2021,Not known,2017-12-03,2021-11-10
+Iraq,2022,Restricted,2021-11-11,
+Iraq,2023,Restricted,2021-11-11,
+Iraq,2024,Restricted,2021-11-11,
+Iraq,2025,Restricted,2021-11-11,
+Iraq,2026,Restricted,2021-11-11,
 Japan,2009,Not known,,
 Japan,2010,Not known,,
 Japan,2011,Not known,,
@@ -494,15 +494,15 @@ Lesotho,2014,Not known,,
 Lesotho,2015,Not known,,
 Lesotho,2016,Not known,,
 Lesotho,2017,Not known,,
-Lesotho,2018,No ban found,2017-11-09,
-Lesotho,2019,No ban found,2017-11-09,
-Lesotho,2020,No ban found,2017-11-09,
-Lesotho,2021,No ban found,2017-11-09,
-Lesotho,2022,No ban found,2017-11-09,
-Lesotho,2023,No ban found,2017-11-09,
-Lesotho,2024,No ban found,2017-11-09,
-Lesotho,2025,No ban found,2017-11-09,
-Lesotho,2026,No ban found,2017-11-09,
+Lesotho,2018,No ban found,2017-11-09,2025-12-31
+Lesotho,2019,No ban found,2017-11-09,2025-12-31
+Lesotho,2020,No ban found,2017-11-09,2025-12-31
+Lesotho,2021,No ban found,2017-11-09,2025-12-31
+Lesotho,2022,No ban found,2017-11-09,2025-12-31
+Lesotho,2023,No ban found,2017-11-09,2025-12-31
+Lesotho,2024,No ban found,2017-11-09,2025-12-31
+Lesotho,2025,No ban found,2017-11-09,2025-12-31
+Lesotho,2026,Not known,,
 Libya,2009,Not known,,
 Libya,2010,Not known,,
 Libya,2011,Not known,,
@@ -625,7 +625,7 @@ Namibia,2019,Restricted,2018-05-01,2022-07-31
 Namibia,2020,Restricted,2018-05-01,2022-07-31
 Namibia,2021,Restricted,2018-05-01,2022-07-31
 Namibia,2022,Restricted,2018-05-01,2022-07-31
-Namibia,2023,Restricted,2022-08-01,2023-07-24
+Namibia,2023,Legal,2022-08-01,2023-07-24
 Namibia,2024,Legal,2023-07-25,
 Namibia,2025,Legal,2023-07-25,
 Namibia,2026,Legal,2023-07-25,
@@ -638,15 +638,15 @@ Nepal,2014,Not known,,
 Nepal,2015,Not known,,
 Nepal,2016,Not known,,
 Nepal,2017,Not known,,
-Nepal,2018,Banned to use or trade,2017-08-13,
-Nepal,2019,Banned to use or trade,2017-08-13,
-Nepal,2020,Banned to use or trade,2017-08-13,
-Nepal,2021,Banned to use or trade,2017-08-13,
-Nepal,2022,Banned to use or trade,2017-08-13,
-Nepal,2023,Banned to use or trade,2017-08-13,
-Nepal,2024,Banned to use or trade,2017-08-13,
-Nepal,2025,Banned to use or trade,2017-08-13,
-Nepal,2026,Banned to use or trade,2017-08-13,
+Nepal,2018,Banned to use or trade,2017-08-13,2021-09-08
+Nepal,2019,Banned to use or trade,2017-08-13,2021-09-08
+Nepal,2020,Banned to use or trade,2017-08-13,2021-09-08
+Nepal,2021,Banned to use or trade,2017-08-13,2021-09-08
+Nepal,2022,Banned to use or trade,2021-09-09,2024-04-11
+Nepal,2023,Banned to use or trade,2021-09-09,2024-04-11
+Nepal,2024,"Banned, even to hold",2024-04-12,
+Nepal,2025,"Banned, even to hold",2024-04-12,
+Nepal,2026,"Banned, even to hold",2024-04-12,
 Nigeria,2009,Not known,,
 Nigeria,2010,Not known,,
 Nigeria,2011,Not known,,
@@ -659,9 +659,9 @@ Nigeria,2017,Restricted,2017-01-12,2021-02-04
 Nigeria,2018,Restricted,2017-01-12,2021-02-04
 Nigeria,2019,Restricted,2017-01-12,2021-02-04
 Nigeria,2020,Restricted,2017-01-12,2021-02-04
-Nigeria,2021,Restricted,2021-02-05,2023-12-21
-Nigeria,2022,Restricted,2021-02-05,2023-12-21
-Nigeria,2023,Restricted,2021-02-05,2023-12-21
+Nigeria,2021,Restricted,2021-02-05,2022-05-30
+Nigeria,2022,Legal,2022-05-31,2023-12-21
+Nigeria,2023,Legal,2022-05-31,2023-12-21
 Nigeria,2024,Legal,2023-12-22,
 Nigeria,2025,Legal,2023-12-22,
 Nigeria,2026,Legal,2023-12-22,
@@ -674,9 +674,9 @@ Oman,2014,Not known,,
 Oman,2015,Not known,,
 Oman,2016,Not known,,
 Oman,2017,Not known,,
-Oman,2018,No ban found,2017-12-12,2020-10-05
-Oman,2019,No ban found,2017-12-12,2020-10-05
-Oman,2020,No ban found,2017-12-12,2020-10-05
+Oman,2018,Not known,2017-12-12,2020-10-04
+Oman,2019,Not known,2017-12-12,2020-10-04
+Oman,2020,Not known,2017-12-12,2020-10-04
 Oman,2021,Not known,,
 Oman,2022,Not known,,
 Oman,2023,No ban found,2023-06-06,2025-01-16
@@ -692,14 +692,14 @@ Pakistan,2014,Not known,,
 Pakistan,2015,Not known,,
 Pakistan,2016,Not known,,
 Pakistan,2017,Not known,,
-Pakistan,2018,Restricted,2018-04-06,2026-03-04
-Pakistan,2019,Restricted,2018-04-06,2026-03-04
-Pakistan,2020,Restricted,2018-04-06,2026-03-04
-Pakistan,2021,Restricted,2018-04-06,2026-03-04
-Pakistan,2022,Restricted,2018-04-06,2026-03-04
-Pakistan,2023,Restricted,2018-04-06,2026-03-04
-Pakistan,2024,Restricted,2018-04-06,2026-03-04
-Pakistan,2025,Restricted,2018-04-06,2026-03-04
+Pakistan,2018,Restricted,2018-04-06,2025-07-07
+Pakistan,2019,Restricted,2018-04-06,2025-07-07
+Pakistan,2020,Restricted,2018-04-06,2025-07-07
+Pakistan,2021,Restricted,2018-04-06,2025-07-07
+Pakistan,2022,Restricted,2018-04-06,2025-07-07
+Pakistan,2023,Restricted,2018-04-06,2025-07-07
+Pakistan,2024,Restricted,2018-04-06,2025-07-07
+Pakistan,2025,Restricted,2018-04-06,2025-07-07
 Pakistan,2026,Legal,2026-03-05,
 Palau,2009,Not known,,
 Palau,2010,Not known,,
@@ -728,15 +728,15 @@ Qatar,2014,Not known,,
 Qatar,2015,Not known,,
 Qatar,2016,Not known,,
 Qatar,2017,Not known,,
-Qatar,2018,Restricted,2018-02-08,
-Qatar,2019,Restricted,2018-02-08,
-Qatar,2020,Restricted,2018-02-08,
-Qatar,2021,Restricted,2018-02-08,
-Qatar,2022,Restricted,2018-02-08,
-Qatar,2023,Restricted,2018-02-08,
-Qatar,2024,Restricted,2018-02-08,
-Qatar,2025,Restricted,2018-02-08,
-Qatar,2026,Restricted,2018-02-08,
+Qatar,2018,Restricted,2018-02-08,2019-12-25
+Qatar,2019,Restricted,2018-02-08,2019-12-25
+Qatar,2020,Restricted,2019-12-26,
+Qatar,2021,Restricted,2019-12-26,
+Qatar,2022,Restricted,2019-12-26,
+Qatar,2023,Restricted,2019-12-26,
+Qatar,2024,Restricted,2019-12-26,
+Qatar,2025,Restricted,2019-12-26,
+Qatar,2026,Restricted,2019-12-26,
 Russia,2009,Not known,,
 Russia,2010,Not known,,
 Russia,2011,Not known,,
@@ -788,9 +788,9 @@ Senegal,2020,Not known,,
 Senegal,2021,Not known,,
 Senegal,2022,Not known,,
 Senegal,2023,Not known,,
-Senegal,2024,Restricted,2024-02-02,
-Senegal,2025,Restricted,2024-02-02,
-Senegal,2026,Restricted,2024-02-02,
+Senegal,2024,Restricted,2024-02-14,
+Senegal,2025,Restricted,2024-02-14,
+Senegal,2026,Restricted,2024-02-14,
 Tajikistan,2009,Not known,,
 Tajikistan,2010,Not known,,
 Tajikistan,2011,Not known,,
@@ -800,15 +800,15 @@ Tajikistan,2014,Not known,,
 Tajikistan,2015,Not known,,
 Tajikistan,2016,Not known,,
 Tajikistan,2017,Not known,,
-Tajikistan,2018,No ban found,2018-01-15,2026-02-06
-Tajikistan,2019,No ban found,2018-01-15,2026-02-06
-Tajikistan,2020,No ban found,2018-01-15,2026-02-06
-Tajikistan,2021,No ban found,2018-01-15,2026-02-06
-Tajikistan,2022,No ban found,2018-01-15,2026-02-06
-Tajikistan,2023,No ban found,2018-01-15,2026-02-06
-Tajikistan,2024,No ban found,2018-01-15,2026-02-06
-Tajikistan,2025,No ban found,2018-01-15,2026-02-06
-Tajikistan,2026,Not known,,
+Tajikistan,2018,Not known,2018-01-15,2026-02-05
+Tajikistan,2019,Not known,2018-01-15,2026-02-05
+Tajikistan,2020,Not known,2018-01-15,2026-02-05
+Tajikistan,2021,Not known,2018-01-15,2026-02-05
+Tajikistan,2022,Not known,2018-01-15,2026-02-05
+Tajikistan,2023,Not known,2018-01-15,2026-02-05
+Tajikistan,2024,Not known,2018-01-15,2026-02-05
+Tajikistan,2025,Not known,2018-01-15,2026-02-05
+Tajikistan,2026,Unclear,2026-02-06,
 Tanzania,2009,Not known,,
 Tanzania,2010,Not known,,
 Tanzania,2011,Not known,,
@@ -820,13 +820,13 @@ Tanzania,2016,Not known,,
 Tanzania,2017,Not known,,
 Tanzania,2018,Not known,,
 Tanzania,2019,Not known,,
-Tanzania,2020,Unclear,2019-11-12,
-Tanzania,2021,Unclear,2019-11-12,
-Tanzania,2022,Unclear,2019-11-12,
-Tanzania,2023,Unclear,2019-11-12,
-Tanzania,2024,Unclear,2019-11-12,
-Tanzania,2025,Unclear,2019-11-12,
-Tanzania,2026,Unclear,2019-11-12,
+Tanzania,2020,Banned to use or trade,2019-11-12,2024-12-12
+Tanzania,2021,Banned to use or trade,2019-11-12,2024-12-12
+Tanzania,2022,Banned to use or trade,2019-11-12,2024-12-12
+Tanzania,2023,Banned to use or trade,2019-11-12,2024-12-12
+Tanzania,2024,Banned to use or trade,2019-11-12,2024-12-12
+Tanzania,2025,Unclear,2024-12-13,
+Tanzania,2026,Unclear,2024-12-13,
 Tunisia,2009,Not known,,
 Tunisia,2010,Not known,,
 Tunisia,2011,Not known,,
@@ -962,15 +962,15 @@ WAEMU (BCEAO states),2014,Not known,,
 WAEMU (BCEAO states),2015,Not known,,
 WAEMU (BCEAO states),2016,Not known,,
 WAEMU (BCEAO states),2017,Not known,,
-WAEMU (BCEAO states),2018,No ban found,2018-03-01,
-WAEMU (BCEAO states),2019,No ban found,2018-03-01,
-WAEMU (BCEAO states),2020,No ban found,2018-03-01,
-WAEMU (BCEAO states),2021,No ban found,2018-03-01,
-WAEMU (BCEAO states),2022,No ban found,2018-03-01,
-WAEMU (BCEAO states),2023,No ban found,2018-03-01,
-WAEMU (BCEAO states),2024,No ban found,2018-03-01,
-WAEMU (BCEAO states),2025,No ban found,2018-03-01,
-WAEMU (BCEAO states),2026,No ban found,2018-03-01,
+WAEMU (BCEAO states),2018,Not known,2018-03-01,2026-08-25
+WAEMU (BCEAO states),2019,Not known,2018-03-01,2026-08-25
+WAEMU (BCEAO states),2020,Not known,2018-03-01,2026-08-25
+WAEMU (BCEAO states),2021,Not known,2018-03-01,2026-08-25
+WAEMU (BCEAO states),2022,Not known,2018-03-01,2026-08-25
+WAEMU (BCEAO states),2023,Not known,2018-03-01,2026-08-25
+WAEMU (BCEAO states),2024,Not known,2018-03-01,2026-08-25
+WAEMU (BCEAO states),2025,Not known,2018-03-01,2026-08-25
+WAEMU (BCEAO states),2026,Not known,2018-03-01,2026-08-25
 Zimbabwe,2009,Not known,,
 Zimbabwe,2010,Not known,,
 Zimbabwe,2011,Not known,,
