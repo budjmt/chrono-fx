@@ -1957,6 +1957,12 @@ export const CONTEXT: Record<
 		context:
 			'Ireland, 1106: Cellach’s levy of a cow for every six people or half an ounce of silver for every four, which makes a cow three-quarters of an ounce (derived).'
 	},
+	'annals-of-ulster-1161': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'Ireland, 1161: a church’s tribute of 140 oxen from Ossory, paid as 420 ounces of silver, three ounces an ox. A cow’s worth is worked out from the ox’s.'
+	},
 	'irish-pipe-roll-1211': {
 		group: 'fx',
 		tier: 'C',

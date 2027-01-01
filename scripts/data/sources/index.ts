@@ -11828,6 +11828,22 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://celt.ucc.ie/published/T100001A.html'
 		}
 	},
+	'annals-of-ulster-1161': {
+		id: 'annals-of-ulster-1161',
+		name: 'The Annals of Ulster, 1161: an ox at three ounces of silver',
+		url: 'https://archive.org/details/annalauladhannal02magu',
+		license: 'Public domain (1893)',
+		ref: {
+			type: 'book',
+			author: 'Mac Carthy, B. (ed. and trans.)',
+			date: '1893',
+			title: 'Annala Uladh: Annals of Ulster, vol. II',
+			detail: 'pp. 138–139, under 1161',
+			publisher: 'H.M. Stationery Office, Dublin',
+			url: 'https://archive.org/details/annalauladhannal02magu',
+			retrieved: '2027-01-01'
+		}
+	},
 	'irish-pipe-roll-1211': {
 		id: 'irish-pipe-roll-1211',
 		name: 'The Irish Pipe Roll of 1211–1212: cows bought and sold',

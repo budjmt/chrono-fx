@@ -1516,7 +1516,7 @@ export const ANCIENT: Currency[] = [
 		issuers: [],
 		region: 'europe',
 		// The law texts of the 7th–8th centuries (Kelly); still a currency "long after the Norman
-		// invasion" (Kelly, p. 587). Valued by the laws and annals to 1106, then by prices from 1210 on: the
+		// invasion" (Kelly, p. 587). Valued by the laws and annals to 1161, then by prices from 1210 on: the
 		// king's accounts, the courts, leases and wills (R-187).
 		validFrom: 600,
 		validTo: 1500,
@@ -12050,6 +12050,28 @@ const IRISH_COW: Standard[] = [
 			JOYCE_OUNCE
 		],
 		source: 'celt-au'
+	},
+	{
+		years: [1161, 1161],
+		grams: IRISH_OUNCE_G * 3 * 0.9,
+		low: IRISH_OUNCE_G * 2,
+		high: IRISH_OUNCE_G * 3,
+		tier: 'E',
+		how: `Worked out from an ox (derived). In 1161 the head of St Columba’s monasteries took 420 ounces of silver from Ossory in place of a tribute of 140 oxen: 3 ounces each. A cow is put at nine tenths of an ox, as in Irish records of 1305–1318: 2.7 ounces, ${(IRISH_OUNCE_G * 2.7).toFixed(0)} g. In 1210–1212 cows went for between two thirds of an ox and a whole one, which gives the range.`,
+		cites: [
+			read(
+				'Mac Carthy, B. (Ed. & Trans.) (1893). Annals of Ulster (Vol. 2). Dublin: H.M. Stationery Office, p. 139',
+				'https://archive.org/details/annalauladhannal02magu',
+				'four hundred and twenty ounces of pure silver: to wit, three ounces for every ox'
+			),
+			read(
+				'O’Donovan, J. (Ed. & Trans.) (1856). Annals of the Kingdom of Ireland, by the Four Masters (2nd ed., Vol. 2). Dublin: Hodges, Smith, p. 1143',
+				'https://archive.org/details/annalsofkingdomo02ocleuoft',
+				'the tribute due to him was seven score oxen, but he selected, as a substitute for these, four hundred and twenty ounces of pure silver'
+			),
+			JOYCE_OUNCE
+		],
+		source: 'annals-of-ulster-1161'
 	}
 ];
 /**
@@ -18091,9 +18113,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{
 		id: 'X-IEB',
 		hub: 'XAG',
-		// The longest gap, 1107–1209, is filled over the 104 years between its two values, where other moneys' points
-		// join over 100 at most (R-187). Tested on England's oxen, filling over 100 years is typically 16% out.
-		reach: 104,
+		reach: REACH,
 		anchors: [...anchorsOf([...IRISH_COW, ...IRISH_COW_PRICES]), IRISH_COW_IN_IRISH_MONEY]
 	},
 	{ id: 'X-XOX', hub: 'XAG', reach: 0, anchors: anchorsOf(ATHENS_OX) },

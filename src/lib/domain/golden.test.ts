@@ -6062,8 +6062,12 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 			expect(r, `${year}`).toMatchObject({ ok: true, tier: 'E' });
 			return amount(r) * 31.1034768;
 		};
-		// Half-way, in ratio, between the annals' 21 g of 1106 and King John's 54 g of 1210.
-		near(grams(1158), Math.sqrt(0.75 * 432 * 0.06479891 * 40 * 1.3506), 1e-4);
+		// 1161: an ox at three ounces, and a cow at nine tenths of it.
+		const ounce = 432 * 0.06479891;
+		near(grams(1161), 2.7 * ounce, 1e-5);
+		// In equal steps, in ratio, from the annals' ¾ ounce of 1106 and on to King John's 54 g of 1210.
+		near(grams(1133), 0.75 * ounce * (2.7 / 0.75) ** (27 / 55), 1e-4);
+		near(grams(1186), 2.7 * ounce * ((40 * 1.3506) / (2.7 * ounce)) ** (25 / 49), 1e-4);
 		for (const year of [
 			1107, 1209, 1213, 1237, 1259, 1262, 1275, 1316, 1330, 1344, 1380, 1415, 1440, 1459, 1484, 1500
 		]) {
