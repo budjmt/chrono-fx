@@ -3,7 +3,7 @@
  * rate, shown in its details (Details.notes).
  */
 import { GORDUS } from './ancient.js';
-import { CATTLE_MONEY_QUOTES } from './cattle-money.js';
+import { CATTLE_MONEY_QUOTES, RIGVEDA_DATE, SAXON_WARS } from './cattle-money.js';
 import type { CurrencyId, CurrencyNote } from '../../../src/lib/domain/types.js';
 import { book, doc, read, wiki, type Citation } from '../cite.js';
 import {
@@ -265,8 +265,23 @@ export const NOTES: Note[] = [
 	},
 	{
 		id: 'X-ISG',
-		text: 'Icelanders counted in cow-values beside cloth. For two centuries the cow-value equalled 120 ells of cloth, but it could move: about 1200 it was less. So it has its own entry, not one as a multiple of the ell.',
+		text: 'Icelanders counted in cow-values beside cloth. The cow-value was fixed at 120 ells of cloth in the first half of the 14th century. Before that, the districts’ spring assemblies are thought to have set it, and the sources run from 72 to 198 ells. So it has its own entry, not one as a multiple of the ell.',
 		cites: CATTLE_MONEY_QUOTES['X-ISG']!
+	},
+	{
+		id: 'X-INX',
+		text: 'The Vedas give few prices, and where no unit is named it was probably the cow. Later Vedic texts also name a weight of gold. Later law books still counted some gifts and penances in cows, and let their price be given instead. Only that later price is known, so 301–600 is the one period with a value in silver. The years begin about 1000 BCE, by when most scholars think that the Rigveda was complete. Other estimates are earlier, and the custom may be older.',
+		cites: [...CATTLE_MONEY_QUOTES['X-INX']!, RIGVEDA_DATE]
+	},
+	{
+		id: 'X-IRO',
+		text: 'The Vendidad, the Avesta’s book of law, sets some pledges by the worth of a sheep or an ox, and the fees of healers and of priests who cleansed people in livestock, or another reward if that couldn’t be paid. The text is older than the Sasanian empire, and how much older is disputed. The years here are the empire’s. Its value comes from a commentary that counts in drachms and may be later than the empire.',
+		cites: CATTLE_MONEY_QUOTES['X-IRO']!
+	},
+	{
+		id: 'X-DEY',
+		text: 'In 797, as Charlemagne was conquering the Saxons, his law said what their solidus was: a year-old ox, so much grain or honey, or 12 pence of silver. So a sum in solidi could be paid in cattle. The Saxons’ own law knew two solidi, a year-old ox and one of 16 months. The years are those of the two laws. Their land was in the north-west of today’s Germany, not in the state of Saxony.',
+		cites: [...CATTLE_MONEY_QUOTES['X-DEY']!, SAXON_WARS]
 	},
 	{
 		id: 'MXP',

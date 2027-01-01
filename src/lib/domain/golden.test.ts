@@ -6040,7 +6040,25 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(run(1, 'X-GBB', 1250, 'GBP', 1250, 'cti')), 0.25, 1e-5);
 		near(amount(run(1, 'X-GBK', 1200, 'X-XEP', 1200, 'cti')), 48, 1e-5);
 		near(amount(run(1, 'X-GBK', 1250, 'X-GBS', 1250, 'cti')), 0.2, 1e-5);
-		near(amount(run(1, 'X-ISG', 1300, 'X-ISV', 1300, 'cti')), 120, 1e-5);
+		// Iceland's was fixed in the early 14th century; before, the assemblies set it (72 to 198 ells).
+		near(amount(run(1, 'X-ISG', 1200, 'X-ISV', 1200, 'cti')), 120, 1e-5);
+		expect(run(1, 'X-ISG', 1200, 'X-ISV', 1200, 'cti')).toMatchObject({ tier: 'D' });
+		near(amount(run(1, 'X-ISG', 1450, 'X-ISV', 1450, 'cti')), 120, 1e-5);
+		expect(run(1, 'X-ISG', 1450, 'X-ISV', 1450, 'cti')).toMatchObject({ tier: 'C' });
+		// India's from the law books' price for a gift of a cow: 2 purāṇas of 57.6 grains. None for the Vedas.
+		const go = run(1, 'X-INX', 500, 'XAG', 500, 'cti');
+		near(amount(go) * OZ, 2 * 57.6 * 0.06479891, 1e-5);
+		expect(go).toMatchObject({ tier: 'E' });
+		expect(run(1, 'X-INX', -900, 'XAG', -900, 'cti').ok).toBe(false);
+		// The Vendidad's commentary: 12 stērs of 4 drachms.
+		near(amount(run(1, 'X-IRO', 600, 'X-XSN', 600, 'cti')), 48, 1e-5);
+		expect(run(1, 'X-IRO', 600, 'X-XSN', 600, 'cti')).toMatchObject({ tier: 'D' });
+		expect(run(1, 'X-IRO', 300, 'X-XSN', 300, 'cti').ok).toBe(false);
+		// The Saxon solidus of 797, a year-old ox or 12 pence; a grown one counted for two.
+		near(amount(run(1, 'X-DEY', 800, 'X-XFD', 800, 'cti')), 12, 1e-5);
+		near(amount(run(2, 'X-DEY', 800, 'X-XCT', 800, 'cattle')), 1, 1e-6);
+		// Among the Ripuarian Franks an ox was only priced, in solidi: under Cattle, not a unit.
+		near(amount(run(1, 'X-XCT', 650, 'X-XMS', 650, 'cti')), 2, 1e-5);
 		for (const id of ['X-GBB', 'X-GBK'])
 			expect(run(1, id, 1200, 'XAG', 1200, 'cti'), id).toMatchObject({ tier: 'D' });
 	});
@@ -6053,7 +6071,9 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 			['X-IEB', 1300],
 			['X-GBB', 1000],
 			['X-GBK', 1300],
-			['X-ISG', 1450]
+			['X-ISG', 1450],
+			['X-INX', -900],
+			['X-IRO', 300]
 		] as const) {
 			near(amount(run(1, id, year, 'X-XCT', year, 'cattle')), 1, 1e-6);
 			// To a dollar of 2025, at what a head costs there; E, as it counts animals and not their worth.

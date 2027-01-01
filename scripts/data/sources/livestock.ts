@@ -7,7 +7,7 @@
 import type { Currency, Tier, Year } from '../../../src/lib/domain/types.js';
 import { citeText, doc, read, type Citation } from '../cite.js';
 import { ATHENS_CATTLE, ATHENS_CATTLE_SOURCE } from './athens-cattle.js';
-import { SAME_CATTLE, type SameAnimal } from './cattle-money.js';
+import { RIPUARIAN_OX, SAME_CATTLE, type SameAnimal } from './cattle-money.js';
 import type { AncientAnchor, AncientSeries } from './ancient.js';
 import { TROY_OUNCE, type BullionRatio } from './bullion.js';
 import { LISTED } from './older-money.js';
@@ -455,6 +455,15 @@ const CATTLE: Price[] = [
 		cites: [EDICT('Cow, best quality 2.000', 'Best oxen 1 pair 10.000')]
 	},
 	{
+		years: [630, 675],
+		each: 2,
+		hub: 'X-XMS',
+		tier: 'D',
+		source: 'lex-ribuaria',
+		how: 'An ox among the Ripuarian Franks, about Cologne: 2 gold solidi, in an addition to their law, which is usually put about 630. It is what a sound, horned ox counted for when compensation was paid in goods. The sum itself was reckoned in solidi.',
+		cites: [RIPUARIAN_OX]
+	},
+	{
 		years: [924, 939],
 		each: 25,
 		low: 20,
@@ -611,9 +620,9 @@ const HORSE: Price[] = [
  * in 1000 and about 60 in England in 1275, and today buys many times the wheat (R-181).
  */
 const same = (list: SameAnimal[]): Price[] =>
-	list.map(({ id, years, source, how, cites }) => ({
+	list.map(({ id, years, each = 1, source, how, cites }) => ({
 		years,
-		each: 1,
+		each,
 		own: true,
 		hub: id,
 		tier: 'E',

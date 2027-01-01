@@ -430,6 +430,7 @@ export const REGIONS: Record<CurrencyId, string[]> = {
 	'X-XSI': ['LB-JA'],
 	'X-XBY': ['LB-JL'], // R-184: Byblos is today's Jubayl, and Arwad an island off Tartus
 	'X-XAW': ['SY-TA'],
+	'X-DEY': ['DE-NI', 'DE-NW', 'DE-ST'], // R-181: about the old Saxons' land, most of it
 	'X-XCI': [CILICIA], // R-182: how far beyond Tarsus the governors' coin went isn't known
 	'X-PYH': ['AR-W'], // Corrientes, with all Paraguay (ALSO)
 	'X-VER': ['VE-A', 'VE-X', 'VE-M', 'VE-O'], // Caracas and Margarita
@@ -986,6 +987,7 @@ export const ALSO: Record<
 		['h:Kingdom of Alba', 1124, 1293, true],
 		['h:Kingdom of Scotland', 1294, 1304, true]
 	],
+	'X-IRO': [['h:Sasanian Empire', 224, 643, true]],
 	// Medieval money ("Medieval money for the map" there). Solid under Timur; later, copper took the
 	// tanga's place in Transoxania and eastern Khorasan. Kebek's reform was for a land mostly of nomads,
 	// and the balish was for large sums only. Every mint of the Empire had pfennigs of its own.
@@ -2227,6 +2229,7 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 		['h:Kingdom of Powys', 947, 959]
 	],
 	'X-GBK': [['t:GB', 1124, null]],
+	'X-IRO': [['t:IR', 224, 643]], // as the empire fell, over today's Iran
 	'X-XIS': (['AF', 'IN', 'PK'] as const).map((c) => [`t:${c}`, -57, null]),
 	'X-XWS': (['IN', 'PK'] as const).map((c) => [`t:${c}`, 43, null]),
 	'X-XTT': (['AF', 'IR', 'TJ', 'TM', 'UZ'] as const).map((c) => [`t:${c}`, 1392, null]),
@@ -2325,6 +2328,8 @@ export const SOMEWHERE_IN: Record<CurrencyId, true | string[]> = {
 	JOD: ['PS'],
 	MAD: ['EH'], // Western Sahara: the part Morocco holds
 	'X-ITJ': true, // Fiume, a town
+	'X-INX': true, // R-181: the texts don't say how far counting in cows went
+	'X-DEY': true, // the old Saxons' borders aren't those of today's states
 	'X-IDJ': true,
 	'X-MBV': true,
 	// Portugal held little of the inland, and cowries went beside sterling, marks and gold dust (Chalmers 1893,

@@ -977,6 +977,9 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-GBB': ['GB'], // Welsh law's cow (R-181)
 	'X-GBK': ['GB'], // the laws of the Brets and Scots (R-181)
 	'X-ISG': ['IS'], // Iceland's cow-value (R-181)
+	'X-INX': ['IN', 'PK'], // the Vedas' and the law books' cow (R-181)
+	'X-IRO': ['IR'], // the Vendidad's ox, under the Sasanians (R-181)
+	'X-DEY': ['DE'], // the Saxons' year-old ox (R-181)
 	'X-HUD': ['HU', 'SK', 'RO', 'HR'], // the kingdom of Hungary
 	'X-IRT': ['IR'], // Safavid, Afsharid, Zand and Qajar Iran
 	'X-EGB': ['EG'], // pharaonic Egypt
@@ -1234,6 +1237,8 @@ export const PLACES: Record<string, string[]> = {
 	'X-XRB': ['Rome', 'Latium'],
 	'X-GBB': ['Wales', 'Gwynedd'],
 	'X-GBK': ['Scotland', 'Alba'],
+	'X-IRO': ['Persia', 'Sasanian Empire'],
+	'X-DEY': ['Saxony', 'Westphalia', 'Eastphalia', 'Angria'],
 	'X-TNC': ['Carthage'],
 	'X-MXC': ['Mesoamerica'],
 	'X-USW': ['New England', 'New Netherland', 'New York'],
@@ -2778,6 +2783,15 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		licenseUrl: 'https://www.flickr.com/commons/usage/',
 		author: 'Robert French, Lawrence Collection, National Library of Ireland',
 		via: 'The Commons on Flickr'
+	},
+	// On Commons as "No restrictions".
+	'Father and son, Highland cattle, 1890–1900 (Library of Congress, ppmsc.09099)': {
+		image: 'https://live.staticflickr.com/8746/16615444570_0156d97f64_b.jpg',
+		page: 'https://www.flickr.com/photos/library_of_congress/16615444570/',
+		license: 'Public domain (no known copyright restrictions)',
+		licenseUrl: 'https://www.flickr.com/commons/usage/',
+		author: 'Detroit Publishing Company',
+		via: 'the Library of Congress, Photochrom Print Collection'
 	},
 	'Rosa Bonheur, The Horse Fair (Met 87.25)': {
 		image: 'https://images.metmuseum.org/CRDImages/ep/original/DP-23550-001.jpg',
@@ -7980,6 +7994,55 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		trim: false,
 		alt: 'A bronze bull of the Geometric period, a votive offering of a kind common at Olympia (Walters Art Museum)'
 	},
+	// Cattle as money (R-181), each from its own country
+	'X-XRB': {
+		file: 'As signatus Gallica 23096 face A.jpg',
+		shape: 'object',
+		trim: false,
+		alt: 'A cast bronze bar from Rome with an ox or a cow on it, about 400 BCE, 1,376 g (Bibliothèque nationale de France)'
+	},
+	'X-GBB': {
+		file: '1975 autumn show and sale of the Welsh Black Cattle Society at Dolgellau (1526668).jpg',
+		shape: 'object',
+		crop: { x: 0.35, y: 0.36, width: 0.41, height: 0.44 },
+		trim: false,
+		alt: 'A Welsh Black at the breed society’s autumn sale, Dolgellau, 1975 (photograph by Geoff Charles)'
+	},
+	'X-GBK': {
+		file: 'Father and son, Highland cattle, 1890–1900 (Library of Congress, ppmsc.09099)',
+		shape: 'object',
+		crop: { x: 0.42, y: 0.27, width: 0.47, height: 0.47 },
+		trim: false,
+		alt: 'Highland cattle in Scotland, about 1890–1900 (Library of Congress)'
+	},
+	'X-ISG': {
+		file: "Are YOU Talkin' To Me? (3000791044).jpg",
+		shape: 'object',
+		crop: { x: 0.1, y: 0.1, width: 0.48, height: 0.72 },
+		trim: false,
+		alt: 'A cow in Iceland, 2008'
+	},
+	'X-INX': {
+		file: 'Krishna Mandapam Cowherd Milking Cow-Mahabalipuram-Tamil-Nadu-India.jpg',
+		shape: 'object',
+		crop: { x: 0.17, y: 0.43, width: 0.31, height: 0.35 },
+		trim: false,
+		alt: 'A cowherd milks a cow that licks its calf: a relief of the 7th century in the Krishna Mandapam, Mahabalipuram, Tamil Nadu'
+	},
+	'X-IRO': {
+		file: 'کشاورز ایرانی.jpg',
+		shape: 'object',
+		drawing: true,
+		trim: false,
+		alt: 'A man ploughing with humped oxen, drawn from a Persian cylinder seal of the 5th century BCE, long before the Sasanians'
+	},
+	'X-DEY': {
+		file: 'NSG Hemmeker Bruch Rotes Höhenvieh.JPG',
+		shape: 'object',
+		crop: { x: 0.38, y: 0.42, width: 0.29, height: 0.36 },
+		trim: false,
+		alt: 'Red upland cattle, an old breed of the German hills, at Menden in Westphalia, once Saxon land'
+	},
 	'X-IEB': {
 		file: 'O de Penne Vache Kerry.jpg',
 		shape: 'object',
@@ -8586,6 +8649,22 @@ export const PICTURE_YEARS: Record<string, number> = {
  * like the rest.
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
+	'X-GBB': [
+		{
+			file: 'Laws of Hywel Dda (f.1.v) King Hywel.jpg',
+			shape: 'object',
+			icon: false,
+			alt: 'King Hywel Dda in a Latin copy of the Welsh laws, about 1250 (National Library of Wales, Peniarth MS 28)'
+		}
+	],
+	'X-ISG': [
+		{
+			file: 'Skarðsbók Jónsbókar.jpg',
+			shape: 'object',
+			icon: false,
+			alt: 'A page of Jónsbók, the law book that says which cow is good for a payment, in a copy of 1363 (Árni Magnússon Institute)'
+		}
+	],
 	'X-XCI': [
 		{
 			file: 'Persia - satrap Mazaios - 361-328 BC - silver stater - Baaltars - lion attacking bull over city walls - München SMS.jpg',

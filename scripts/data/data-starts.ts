@@ -10,6 +10,8 @@ export const DATA_STARTS: ReadonlySet<string> = new Set([
 	// Homer is only the first to count in oxen, and a charter of 1186 the first cow-value found (R-089, R-181).
 	'X-XOX', // the ox of early Greece
 	'X-ISG', // Iceland's cow-value
+	'X-INX', // ancient India's cow: the Rigveda is only the first text
+	'X-IRO', // the Vendidad is older than the Sasanians
 	// The first rating known; the pound of account is probably older (R-129).
 	'X-CWP', // Curaçao peso: the first rating of the dollar (R-136)
 	'X-AUC', // New South Wales currency: the first table of coins; its notes were older

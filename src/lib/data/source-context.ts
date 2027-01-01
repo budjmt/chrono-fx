@@ -5262,7 +5262,45 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'Iceland’s cow-value, 120 ells of cloth in the 13th and 14th centuries. The district assemblies set it, and it was lower about 1200.'
+			'That Iceland’s cow-value came to equal 120 ells of cloth. It ties the cow-value to cattle, head for head, and supports the figures by date.'
+	},
+	'mccooey-2017': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Iceland’s cow-value in ells of cloth, by date, from a thesis that read the church charters, the laws and the price lists. It was fixed at 120 ells in the first half of the 14th century.',
+		tierNote:
+			'before 1301 it is rated D: district assemblies set the value, and the sources run from 72 to 198 ells.'
+	},
+	'vedic-index': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'That prices in the Vedas were probably counted in cows where no unit is named. It gives no value for one, so it only ties the cow of ancient India to cattle, head for head.'
+	},
+	'kane-dharmasastra': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'What could be paid in place of a cow owed as a penance in India’s law books. The prices come from medieval writers, who differ by three times. One quotes Kātyāyana, a name usually put in the 4th to 6th century.'
+	},
+	'vendidad-1880': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'An ox in the Vendidad, the Avesta’s book of law, by its commentary in Middle Persian: 48 drachms. The commentary isn’t dated and may be later than the Sasanian empire, whose last drachms are used.'
+	},
+	'capitulare-saxonicum': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The year-old ox that was the Saxons’ solidus, at 12 pence of silver, from Charlemagne’s capitulary of 797. The law set the value.'
+	},
+	'lex-ribuaria': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What an ox counted for among the Ripuarian Franks when compensation was paid in goods: 2 gold solidi. The law set the value.'
 	},
 	'ridgeway-1892': {
 		group: 'fx',

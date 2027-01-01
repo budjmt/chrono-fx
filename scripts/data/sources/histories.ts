@@ -2908,7 +2908,7 @@ export const HISTORIES: History[] = [
 			)
 		]
 	},
-	...['X-XRB', 'X-GBB', 'X-GBK', 'X-ISG'].map((id) => ({
+	...['X-XRB', 'X-GBB', 'X-GBK', 'X-ISG', 'X-INX', 'X-IRO', 'X-DEY'].map((id) => ({
 		id,
 		excerpts: CATTLE_MONEY_PASSAGES[id]!.map((c) => en(c))
 	})),

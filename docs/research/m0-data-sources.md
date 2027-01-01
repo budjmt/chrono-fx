@@ -5985,7 +5985,7 @@ Asked for by the user: other early uses of cattle that deserve a currency, why e
 | Ireland `X-IEB`      | 600–1500    | Fines, rents, honour prices | 1 ounce of silver; D                           | Kelly 1997 (R-089)                                                                                                                                                                                                              |
 | Wales `X-GBB`        | 945–1284    | The price of a life         | 60 pence, 3 ounces; D                          | [The laws](https://www.maryjones.us/ctexts/laws_hywel_dda.html); [Seebohm 1902](https://www.gutenberg.org/ebooks/56145)                                                                                                         |
 | Scotland `X-GBK`     | 1124–1304   | The price of a life         | 3 ores, 48 pence; D                            | Seebohm 1902, the Old French text; [_Scotland in the Middle Ages_](https://electricscotland.com/history/middleages/chapter6.htm), ch. VI, for 16 pennies an ore                                                                 |
-| Iceland `X-ISG`      | 1186–1500   | Tithes, leases, sales       | 120 ells of cloth; D                           | [_Lexicon of Medieval Nordic Law_](https://books.openbookpublishers.com/10.11647/obp.0188/appendixD1.xhtml); [Sigurdson 2011](https://etheses.whiterose.ac.uk/id/eprint/2610/1/Erika_Sigurdson_Thesis_2011.pdf), search extract |
+| Iceland `X-ISG`      | 1186–1500   | Tithes, leases, sales       | 120 ells of cloth; D, C from 1301              | [_Lexicon of Medieval Nordic Law_](https://books.openbookpublishers.com/10.11647/obp.0188/appendixD1.xhtml); [Sigurdson 2011](https://etheses.whiterose.ac.uk/id/eprint/2610/1/Erika_Sigurdson_Thesis_2011.pdf), search extract |
 
 **All are local, and can't be one currency.** Each law set its own value: a Welsh cow was three Irish ones, and a Scottish cow 48 pence to the Welsh 60. One "cow" for all would have no single value.
 
@@ -6005,12 +6005,52 @@ Asked for by the user: other early uses of cattle that deserve a currency, why e
 
 - **Rome's** pound of 322.8 g and 120 to 1 are of later centuries. Festus and others differ on which law set the values; either gives the same figure.
 - **Scotland's** date is argued over: some put the laws before David I, and [one study](https://www.researchgate.net/publication/326625223) links them to Galloway.
-- **Iceland's** value was 72 to 90 ells about 1200 and 120 in a charter of 1186 (search extract). McCooey's thesis, the best study, is behind a bot check and has to be read by hand.
-- **The Welsh law text** was read in part, and some quotations come from search extracts of it. They need checking against a printed edition.
-- **Not added: Vedic India.** The Rigveda (4.24.10) has ten cows as a price for an image of Indra, and Panini is said to know goods bought with cows. No value in metal was found.
-- **Not looked at:** the Germanic laws, which set an ox in solidi, and the Avesta's fees in cattle.
-- **Pictures:** the four new currencies have none yet, as Wikimedia Commons can't be reached from here.
+- **Left that day, and done on 2027-01-01** ([below](#cattle-as-money-the-rest-2027-01-01-r-181)): Iceland's value by date, the Welsh quotations, India, the Germanic laws, the Avesta and the pictures.
 - **The map's** new areas and places were worked out from the original borders (Cliopatria 0.2.2, Natural Earth 5.1.2). The same code gave 247 of 248 countries' rows exactly as the full build has them.
+
+## Cattle as money: the rest (2027-01-01, R-181)
+
+What the first pass left. The test is the same: people counted or paid in cattle, and a source says so. Three more places pass.
+
+| Currency                       | Years          | What was reckoned in it                                                              | One animal                                         | Tier |
+| ------------------------------ | -------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------- | ---- |
+| Ancient India `X-INX`          | 1000 BCE – 600 | Prices where no unit is named, “probably the cow”; gifts and penances                | 2 silver purāṇas, 7.5 g (derived), in 301–600 only | E    |
+| Sasanian Iran `X-IRO`          | 224–651        | The “ox-contract”; healers' fees by the worth of an ox; cleansers' fees in livestock | 12 istīrs, 48 drachms, in 501–651 only             | D    |
+| Old Saxony `X-DEY`, a yearling | 797–803        | The Saxons' solidus: a year-old ox, or grain, honey or 12 pence                      | 12 Frankish pence                                  | C    |
+
+**Iceland, by date.** McCooey (2017), _Farming practices in pre-modern Iceland_, [University of Birmingham](https://etheses.bham.ac.uk/id/eprint/7371/), pp. 80–83. Copyright: read from a copy in the cache, for figures and short quotations.
+
+- The cow-value “became fixed at this value”, 120 ells, in the first half of the 14th century. So 1301–1500 is 120 ells, C.
+- Before, charters have 72 to 120 ells, and the Árnes assembly's list of about 1200 has 33 ounces, or 198 ells at 6 to the ounce (derived). So 1186–1300 is 120 with 72 to 198 as its range, D.
+- It was a unit of account: a man in _Sturlunga saga_ has “a hundred kúgildi” invested, and “this does not mean that the character had under his control 100 cows”.
+
+**Wales.** Both quotations stand, and were read on the page images of [_Welsh Medieval Law_](https://archive.org/details/welshmedievallaw00howeuoft) (1909): p. 168 (six kine and six score kine) and p. 218 (three score pence).
+
+**India.**
+
+- [_Vedic Index_](https://archive.org/details/vedicindexofname01macduoft) I (1912), p. 196: ten cows for an image of Indra, and “the unit was probably the cow”.
+- Kane, _History of Dharmaśāstra_ IV, pp. 128–129: cows could be given in place of a penance, and their price in place of cows. His page also gives 360 cows for the penance for the gravest sins, killing a Brahmin first among them. That is in effect a sum for a killing, so it isn't used or quoted. Kātyāyana has 32 paṇas a cow, and 16 paṇas are a purāṇa. Another rule has 1 purāṇa for a cow and 3 for one in milk, which is the range.
+- Kane III, p. 121, note 162: a purāṇa of about 57.6 grains. Kane dates the jurist Kātyāyana to the 4th to 6th century (vol. I, read as a text on the web), and says that “several works were ascribed to Kātyāyana, though they were composed by different persons”.
+- **Not certain:** that the verse on the price, known from a later writer's quotation, is by that Kātyāyana. So E. Kane himself turns the 32 paṇas into about 26 tolas of copper; the silver here is by his 16 paṇas to a purāṇa.
+- The passages in vols. III and IV and the _Vedic Index_ were read on page images.
+
+**The Avesta.** _The Vendîdâd_, [Sacred Books of the East IV](https://archive.org/details/MullerSacredBooksOfTheEastVolIV1880TheZendAvesta) (1880), pp. 35, 85 and 129, on page images.
+
+- The Avestan text has the contracts and fees. The value, 12 istīrs or 48 dirhems, is in the Pahlavi commentary.
+- **The commentary's date** is put between the 6th and the 9th century. That comes from a search extract of the Encyclopaedia Iranica, whose site refused the request. The page itself would settle it.
+- The years are the Sasanian empire's. The text is older, by how much is disputed.
+
+**The Germanic laws.** From Seebohm (1902), chs. VI and VII, with the Latin.
+
+- **Saxony counted in cattle.** The capitulary of 797 and the Law of the Saxons define the solidus as the animal, so it is a unit. A list added to the law has a year-old calf at one solidus, a four-year-old ox at two and a good ox at three, so two yearlings are taken as a head.
+- **The Ripuarian Franks only priced them.** Title XXXVI lists what may be given for a sum in solidi owed for a killing: an ox is 2. So it is a price, under Cattle, for 630–675, D.
+- **The Alamans only priced them too:** 5 tremisses for the best ox. Not added, as it gives the best ox only.
+
+**No price of a person is used.** These laws set cattle beside compensation for a killing, and the Vendidad has a contract “to the amount of a man”. None of those sums is a rate here, and they aren't quoted for the three.
+
+**Pictures** come from each currency's own country, all free: an ox on cast bronze (Rome), a Welsh Black at Dolgellau, Highland cattle, a cow in Iceland, a relief at Mahabalipuram, a Persian seal, and red upland cattle in Westphalia. The seal is 700 years older than the Sasanians, and its caption says so. The Metropolitan Museum's service no longer answers, so no Sasanian seal was found.
+
+**The map:** `X-IRO` takes the empire's borders to 643, then today's Iran, as the empire fell. `X-INX` is in no exact place.
 
 ## The Persian governors' stater of Tarsus (2027-01-01, R-182)
 

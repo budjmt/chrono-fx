@@ -1,6 +1,7 @@
 /**
- * Cattle as a measure of worth in four more places (R-181; agreed by the user on 2026-12-31): Rome, Wales,
- * Scotland and Iceland, beside the ox of early Greece (`X-XOX`) and the milch cow of Ireland (`X-IEB`).
+ * Cattle as a measure of worth in seven more places (R-181): Rome, Wales, Scotland and Iceland (agreed by the
+ * user on 2026-12-31), and ancient India, Sasanian Iran and Old Saxony (2027-01-01), beside the ox of early Greece
+ * (`X-XOX`) and the milch cow of Ireland (`X-IEB`).
  *
  * Each is a currency of its own, as its law set its own value: a cow was an ounce of silver in Ireland,
  * three in Wales, three ores in Scotland and 120 ells of cloth in Iceland. One for all would have no value.
@@ -10,7 +11,7 @@
  * The evidence, and what was left out, are in docs/research/m0-data-sources.md, "Cattle as money".
  */
 import type { Currency, CurrencyId, Tier, Year } from '../../../src/lib/domain/types.js';
-import { citeText, doc, read, type Citation } from '../cite.js';
+import { book, citeText, doc, read, type Citation } from '../cite.js';
 import type { AncientAnchor, AncientSeries } from './ancient.js';
 import { TROY_OUNCE } from './bullion.js';
 
@@ -66,6 +67,59 @@ export const CATTLE_MONEY: Currency[] = [
 		// From a church charter of 1186 to the 15th century; leases counted in it later still
 		validFrom: 1186,
 		validTo: 1500
+	},
+	{
+		...cow,
+		id: 'X-INX', // go
+		name: 'Cow (ancient India)',
+		issuers: [],
+		region: 'asia',
+		aliases: ['cow', 'cows', 'go', 'dhenu', 'cattle', 'Vedic', 'Rigveda', 'India', 'dakshina'],
+		// By the Rigveda's latest usual date, to the latest date Kane gives Kātyāyana, whose price is used
+		validFrom: -999,
+		validTo: 600
+	},
+	{
+		...cow,
+		id: 'X-IRO', // ox
+		name: 'Ox (Sasanian Iran)',
+		symbol: '🐂',
+		issuers: [],
+		region: 'asia',
+		aliases: [
+			'ox',
+			'oxen',
+			'staora',
+			'cattle',
+			'Avesta',
+			'Vendidad',
+			'Videvdad',
+			'Sasanian',
+			'Zoroastrian'
+		],
+		// The Sasanian empire's years: its Avesta had the Vendidad among its books of law. The text is older.
+		validFrom: 224,
+		validTo: 651
+	},
+	{
+		...cow,
+		id: 'X-DEY', // a yearling
+		name: 'Yearling ox (Old Saxony)',
+		symbol: '🐂',
+		issuers: [],
+		aliases: [
+			'ox',
+			'bullock',
+			'yearling',
+			'bos anniculus',
+			'solidus',
+			'cattle',
+			'Saxons',
+			'Saxony'
+		],
+		// From Charlemagne's capitulary of 797 to the Law of the Saxons, about 803
+		validFrom: 797,
+		validTo: 803
 	}
 ];
 
@@ -87,22 +141,25 @@ const FRANK = read(
 		'A pound of silver was considered worth about 120 pounds of bronze'
 	]
 );
-const SEEBOHM = (quote: string) =>
+const SEEBOHM = (quote: string | string[]) =>
 	read(
 		'Seebohm, F. (1902). Tribal Custom in Anglo-Saxon Law. London: Longmans, Green',
 		'https://www.gutenberg.org/ebooks/56145',
 		quote
 	);
-const WELSH_LAW = (quote: string) =>
+// Both passages read on the page images, 2027-01-01.
+const WELSH_LAW = (page: number, quote: string) =>
 	read(
-		'The Laws of Howel the Good, from Harleian MS 4353, about 1285, in Welsh Medieval Law, translated by A. W. Wade-Evans (1909)',
-		'https://www.maryjones.us/ctexts/laws_hywel_dda.html',
+		`The Laws of Howel the Good, from Harleian MS 4353, about 1285, in Welsh Medieval Law, translated by A. W. Wade-Evans (Oxford, 1909), p. ${page}`,
+		'https://archive.org/details/welshmedievallaw00howeuoft',
 		quote
 	);
 const GALANAS = WELSH_LAW(
+	168,
 	'The galanas of each of them is paid with six kine and six score kine with three augmentations.'
 );
 const WELSH_COW = WELSH_LAW(
+	218,
 	'two pence for the season and four legal pence for the second calf bearing, and so it is three score pence in value'
 );
 const WELSH_POUNDS = SEEBOHM(
@@ -131,13 +188,107 @@ const SIGURDSON = read(
 		'in the fourteenth century these two units were equal'
 	]
 );
+const MCCOOEY = book('mccooey-2017', 83, [
+	'a kúgildi became fixed at this value in the first half of the fourteenth century',
+	'a kúgildi could fluctuate in value between 72 álnir (12 aurar) and 120 álnir (20 aurar), based on máldagar evidence',
+	'the Árnes price-list shows that a kúgildi could have been valued as high as 33 aurar'
+]);
+const MCCOOEY_USE = book('mccooey-2017', 83, [
+	'Sometimes in the sagas, the value of property might be given in kúgildi, as in Sturlunga saga, when it records that an individual had investments worth a hundred kúgildi in addition to ten estates.',
+	'This does not mean that the character had under his control 100 cows, but that it was the value assigned to his rents, which made him a wealthy individual.'
+]);
+const VEDIC_INDEX = read(
+	'Macdonell, A. A., & Keith, A. B. (1912). Vedic Index of Names and Subjects, vol. I. London: John Murray, p. 196',
+	'https://archive.org/details/vedicindexofname01macduoft',
+	[
+		'Sale appears to have regularly consisted in barter in the Rigveda',
+		'There is little evidence of a standard of value in currency having been adopted. When no specific mention is made of the standard, the unit was probably the cow.'
+	]
+);
+const KANE = (volume: number, page: string, quote: string | string[]) =>
+	read(
+		`Kane, P. V. (1930–1962). History of Dharmaśāstra, vol. ${volume}. Poona: Bhandarkar Oriental Research Institute, p. ${page}`,
+		`https://archive.org/details/HistoryOfDharmasastraancientAndMediaevalReligiousAndCivilLawV.${volume}`,
+		quote
+	);
+const KANE_COWS = KANE(
+	4,
+	'128',
+	'one should substitute the gift of one cow for Prājāpatya penance, of two cows for Sāntapana, of three cows for Parāka, Tapta-kṛcchra and Ati-kṛcchra and eight for Cāndrāyaṇa'
+);
+const KANE_PRICE = KANE(4, '129', [
+	'the price of a milch cow (payasvinī) was 3 purāṇas, that of an ordinary cow (go) one purāṇa and that of a bull was five purāṇas',
+	'quotes Kātyāyana to the effect that the price of a cow (go) is 32 paṇas',
+	'16 paṇas were equal to one purāṇa'
+]);
+const KANE_WEIGHT = KANE(
+	3,
+	'121, note 162',
+	'a silver dharaṇa or purāṇa (of 32 raktikās) should weigh about 57.6 grains'
+);
+const KANE_DATE = read(
+	'Kane, P. V. (1930). History of Dharmaśāstra, vol. I. Poona: Bhandarkar Oriental Research Institute, on Kātyāyana (a copy of the text)',
+	'https://vishvasa.github.io/kalpAntaram/dharmaH/nibandhaH/en/kANe/history/v1p1/38_kAtyAyana',
+	[
+		'Kātyāyana flourished between the 4th and 6th century A. D.',
+		'several works were ascribed to Kātyāyana, though they were composed by different persons'
+	]
+);
+const VENDIDAD = (page: string, quote: string | string[]) =>
+	read(
+		`The Zend-Avesta, part I: The Vendîdâd, translated by J. Darmesteter (Sacred Books of the East IV, Oxford, 1880), p. ${page}`,
+		'https://archive.org/details/MullerSacredBooksOfTheEastVolIV1880TheZendAvesta',
+		quote
+	);
+const OX_CONTRACT = VENDIDAD('35', [
+	'the third is the contract to the amount of a sheep; the fourth is the contract to the amount of an ox',
+	'he shall give in pledge the amount of the ox-contract'
+]);
+const OX_ISTIRS = VENDIDAD('35, notes 2 and 3, from the Pahlavi commentary', [
+	'To the amount of 12 istîrs (=48 dirhems)',
+	'An istîr (στατήρ) is as much as 4 dirhems (δραχμή).'
+]);
+const HEALER = VENDIDAD(
+	'85',
+	'he shall heal the master of a house for the value of an ox of low value; he shall heal the lord of a borough for the value of an ox of average value; he shall heal the lord of a town for the value of an ox of high value'
+);
+const CLEANSER = VENDIDAD(
+	'129',
+	'These are the different cattle that the worshippers of Mazda shall give to him who has cleansed them, if they can afford it; if they cannot afford it, they shall give him any other reward'
+);
+const SAXON = SEEBOHM([
+	'Moreover, it is to be noted what the solidi of the Saxons ought to be',
+	'The one-year-old bullock of either sex in autumn, as it is sent into the stable, for 1 solidus. Likewise in spring, when it leaves the stable, and afterwards as it grows in age, so its price increases.',
+	'In silver let them make twelve pence the solidus.'
+]);
+const SAXON_LAW = SEEBOHM([
+	'The solidus is of two kinds; one has two tremisses, which is the one-year-old bullock, or a sheep with lamb.',
+	'The other solidus, three tremisses: that is, the ox of sixteen months.'
+]);
+const SAXON_GROWN = SEEBOHM(['The four-year-old ox, two solidi.', 'Year-old calf, one solidus.']);
+/** What an ox stood for when a debt of blood was paid in the Ripuarian Franks' law: a price, for Cattle. */
+export const RIPUARIAN_OX = SEEBOHM('The ox, horned, seeing, and sound, for 2 solidi');
+
+export const RIGVEDA_DATE = read(
+	'Wikipedia, “Rigveda”',
+	'https://en.wikipedia.org/wiki/Rigveda',
+	'most likely between c. 1500 and 1000 BCE, although a wider approximation of c. 1900–1200 BCE has also been given'
+);
+export const SAXON_WARS = read(
+	'Wikipedia, “Saxon Wars”',
+	'https://en.wikipedia.org/wiki/Saxon_Wars',
+	'32 years of campaigns and insurrections from 772, when Charlemagne first entered Saxony with the intent to conquer, to 804'
+);
 
 /** All that a page's note rests on, and what the page quotes: the passages that say most. */
 export const CATTLE_MONEY_QUOTES: Record<CurrencyId, Citation[]> = {
 	'X-XRB': [GELLIUS, FRANK],
 	'X-GBB': [GALANAS, WELSH_COW, WELSH_POUNDS],
 	'X-GBK': [CRO, INNES],
-	'X-ISG': [SIGURDSON, KUGILDI]
+	'X-ISG': [SIGURDSON, KUGILDI, MCCOOEY],
+	'X-INX': [VEDIC_INDEX, KANE_COWS, KANE_PRICE, KANE_WEIGHT],
+	'X-IRO': [OX_CONTRACT, OX_ISTIRS, HEALER, CLEANSER],
+	'X-DEY': [SAXON, SAXON_LAW]
 };
 export const CATTLE_MONEY_PASSAGES: Record<CurrencyId, Citation[]> = {
 	'X-XRB': [GELLIUS, FRANK],
@@ -146,7 +297,10 @@ export const CATTLE_MONEY_PASSAGES: Record<CurrencyId, Citation[]> = {
 		WELSH_POUNDS
 	],
 	'X-GBK': [INNES],
-	'X-ISG': [SIGURDSON]
+	'X-ISG': [SIGURDSON, MCCOOEY_USE],
+	'X-INX': [VEDIC_INDEX, KANE_COWS],
+	'X-IRO': [OX_CONTRACT, HEALER, CLEANSER],
+	'X-DEY': [SAXON, SAXON_LAW]
 };
 
 interface Value {
@@ -167,10 +321,13 @@ const ROMAN_POUND = 322.8;
 const BRONZE_TO_SILVER = 120;
 const OX_OF_ROME = (100 * ROMAN_POUND) / BRONZE_TO_SILVER;
 
+/** Two purāṇas of 57.6 grains. */
+const PURANA = 57.6 * 0.06479891;
+
 const WALES =
 	'A cow in Welsh law: three score pence, a quarter of a pound of silver. The law sets it, in a manuscript of about 1285, and tradition gives the laws to Hywel Dda, who died about 950.';
 const SCOTLAND =
-	'A cow in the laws of the Brets and Scots: 3 ores, of 16 pennies each, so 48 pence or a fifth of a pound (derived). The laws are usually put under David I, from 1124, and Edward I banned them in 1305. A sum set by law, not a price.';
+	'A cow in the laws of the Brets and Scots: 3 ores, of 16 pennies each, so 48 pence or a fifth of a pound (derived). The laws are usually put under David I, from 1124, and Edward I of England, who then held Scotland, banned them in 1305. A sum set by law, not a price.';
 const VALUES: Record<CurrencyId, Value[]> = {
 	'X-XRB': [
 		{
@@ -225,15 +382,59 @@ const VALUES: Record<CurrencyId, Value[]> = {
 	],
 	'X-ISG': [
 		{
-			years: [1201, 1400],
+			years: [1186, 1300],
 			each: 120,
-			low: 90,
-			high: 120,
+			low: 72,
+			high: 33 * 6,
 			hub: 'X-ISV',
 			tier: 'D',
-			source: 'kugildi',
-			how: 'The cow-value, kúgildi, in Iceland: 120 ells of cloth in the 13th and 14th centuries. About 1200 it was as low as 90 ells, or less.',
-			cites: [KUGILDI, SIGURDSON]
+			source: 'mccooey-2017',
+			how: 'The cow-value, kúgildi, in Iceland before it was fixed: 120 ells of cloth, or 20 ounces of 6 ells, is the usual figure. Church charters have from 72 to 120, and the Árnes assembly’s list of about 1200 has 33 ounces, 198 ells (derived).',
+			cites: [MCCOOEY, KUGILDI]
+		},
+		{
+			years: [1301, 1500],
+			each: 120,
+			hub: 'X-ISV',
+			tier: 'C',
+			source: 'mccooey-2017',
+			how: 'The cow-value, kúgildi, in Iceland: 120 ells of cloth, a value fixed in the first half of the 14th century. The year isn’t known.',
+			cites: [MCCOOEY, SIGURDSON]
+		}
+	],
+	'X-INX': [
+		{
+			years: [301, 600],
+			each: (2 * PURANA) / TROY_OUNCE,
+			low: PURANA / TROY_OUNCE,
+			high: (3 * PURANA) / TROY_OUNCE,
+			hub: 'XAG',
+			tier: 'E',
+			source: 'kane-dharmasastra',
+			how: `A cow in India’s law books: 32 paṇas, or 2 silver purāṇas, ${(2 * PURANA).toFixed(1)} g of silver (derived). It is what could be given in place of a cow owed as a penance. A later writer gives the price as Kātyāyana’s. Kane puts the jurist of that name in the 4th to 6th century, but other works went under it too, so the date is a guess. Kane turns the paṇas into copper. A medieval writer has 1 purāṇa for a cow and 3 for one in milk.`,
+			cites: [KANE_PRICE, KANE_WEIGHT, KANE_DATE]
+		}
+	],
+	'X-IRO': [
+		{
+			years: [501, 651],
+			each: 48,
+			hub: 'X-XSN',
+			tier: 'D',
+			source: 'vendidad-1880',
+			how: 'An ox in the Vendidad, the Avesta’s book of law: 12 stērs, or 48 drachms, by the commentary in Middle Persian. The commentary isn’t dated and may be later than the Sasanian empire. It doesn’t say whose drachms these are; the last Sasanian ones are used.',
+			cites: [OX_ISTIRS]
+		}
+	],
+	'X-DEY': [
+		{
+			years: [797, 803],
+			each: 12,
+			hub: 'X-XFD',
+			tier: 'C',
+			source: 'capitulare-saxonicum',
+			how: 'A year-old ox in Saxony: one solidus, or 12 pence of silver, by Charlemagne’s capitulary of 797. The law set it, so what one sold for may have differed.',
+			cites: [SAXON]
 		}
 	]
 };
@@ -268,6 +469,8 @@ export const CATTLE_MONEY_SERIES: AncientSeries[] = Object.entries(VALUES).map((
 export interface SameAnimal {
 	id: CurrencyId;
 	years: [Year, Year];
+	/** How many of it made a grown head, where it was a younger animal. */
+	each?: number;
 	source: string;
 	how: string;
 	cites: Citation[];
@@ -326,5 +529,27 @@ export const SAME_CATTLE: SameAnimal[] = [
 		source: 'kugildi',
 		how: 'Iceland’s cow-value, taken as a head of cattle.',
 		cites: [SIGURDSON]
+	},
+	{
+		id: 'X-INX',
+		years: [-999, 600],
+		source: 'vedic-index',
+		how: 'A cow of ancient India’s prices, fees and penances, taken as a head of cattle.',
+		cites: [VEDIC_INDEX]
+	},
+	{
+		id: 'X-IRO',
+		years: [224, 651],
+		source: 'vendidad-1880',
+		how: 'An ox of the Vendidad’s pledges and fees, taken as a head of cattle.',
+		cites: [OX_CONTRACT]
+	},
+	{
+		id: 'X-DEY',
+		years: [797, 803],
+		each: 2,
+		source: 'capitulare-saxonicum',
+		how: 'Saxony’s year-old ox, taken as half a head of cattle: a list added to the Saxons’ law has a year-old calf at one solidus and a four-year-old ox at two. A good ox was three.',
+		cites: [SAXON_GROWN]
 	}
 ];

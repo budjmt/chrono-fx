@@ -4793,6 +4793,14 @@ export const BOOKS = {
 		offset: 3,
 		fixes: [['1 crown =:RM 0.10', '1 crown = RM 0.10']]
 	},
+	// R-181: under copyright, so only short passages; printed page 83 is PDF page 91.
+	'mccooey-2017': {
+		citation:
+			'McCooey, B. (2017). Farming practices in pre-modern Iceland (PhD thesis, University of Birmingham)',
+		url: 'https://etheses.bham.ac.uk/id/eprint/7371/',
+		file: '.cache/books/mccooey-2017.pdf',
+		offset: 8
+	},
 	'hanke-kwok-2009': {
 		citation:
 			'Hanke, S. H., & Kwok, A. K. F. (2009). On the measurement of Zimbabwe’s hyperinflation',

@@ -4128,6 +4128,102 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-31'
 		}
 	},
+	'mccooey-2017': {
+		id: 'mccooey-2017',
+		name: 'McCooey: Iceland’s cow-value (kúgildi) in ells of cloth, before and after it was fixed',
+		url: 'https://etheses.bham.ac.uk/id/eprint/7371/',
+		license: 'All rights reserved (thesis, University of Birmingham); figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'McCooey, B.',
+			date: '2017',
+			title: 'Farming Practices in Pre-modern Iceland',
+			detail: 'PhD thesis, pp. 80–83',
+			publisher: 'University of Birmingham',
+			url: 'https://etheses.bham.ac.uk/id/eprint/7371/',
+			retrieved: '2027-01-01'
+		}
+	},
+	'vedic-index': {
+		id: 'vedic-index',
+		name: 'Vedic Index: the cow as the unit of price in the Vedas',
+		url: 'https://archive.org/details/vedicindexofname01macduoft',
+		license: 'Public domain (1912)',
+		ref: {
+			type: 'book',
+			author: 'Macdonell, A. A.; Keith, A. B.',
+			date: '1912',
+			title: 'Vedic Index of Names and Subjects',
+			detail: 'vol. I, p. 196',
+			publisher: 'John Murray',
+			url: 'https://archive.org/details/vedicindexofname01macduoft',
+			retrieved: '2027-01-01'
+		}
+	},
+	'kane-dharmasastra': {
+		id: 'kane-dharmasastra',
+		name: 'Kane: the price of a cow given in place of a penance, and the weight of the purāṇa',
+		url: 'https://archive.org/details/HistoryOfDharmasastraancientAndMediaevalReligiousAndCivilLawV.4',
+		license: 'Marked public domain by its uploader to the Internet Archive, which isn’t confirmed; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Kane, P. V.',
+			date: '1953',
+			title: 'History of Dharmaśāstra',
+			detail: 'vol. IV, pp. 128–129; vol. III (1946), p. 121',
+			publisher: 'Bhandarkar Oriental Research Institute',
+			url: 'https://archive.org/details/HistoryOfDharmasastraancientAndMediaevalReligiousAndCivilLawV.4',
+			retrieved: '2027-01-01'
+		}
+	},
+	'vendidad-1880': {
+		id: 'vendidad-1880',
+		name: 'The Vendidad: pledges and fees in oxen, and the commentary’s 12 stērs for one',
+		url: 'https://archive.org/details/MullerSacredBooksOfTheEastVolIV1880TheZendAvesta',
+		license: 'Public domain (1880)',
+		ref: {
+			type: 'book',
+			author: 'Darmesteter, J. (trans.)',
+			date: '1880',
+			title: 'The Zend-Avesta, part I: The Vendîdâd',
+			detail: 'Sacred Books of the East IV, pp. 35, 85 and 129',
+			publisher: 'Clarendon Press',
+			url: 'https://archive.org/details/MullerSacredBooksOfTheEastVolIV1880TheZendAvesta',
+			retrieved: '2027-01-01'
+		}
+	},
+	'capitulare-saxonicum': {
+		id: 'capitulare-saxonicum',
+		name: 'The Saxon capitulary of 797 and the Law of the Saxons: the solidus as a year-old ox',
+		url: 'https://www.gutenberg.org/ebooks/56145',
+		license: 'Public domain (Seebohm 1902)',
+		ref: {
+			type: 'book',
+			author: 'Seebohm, F.',
+			date: '1902',
+			title: 'Tribal Custom in Anglo-Saxon Law',
+			detail: 'ch. VII, section III, The Lex Saxonum',
+			publisher: 'Longmans, Green',
+			url: 'https://www.gutenberg.org/ebooks/56145',
+			retrieved: '2027-01-01'
+		}
+	},
+	'lex-ribuaria': {
+		id: 'lex-ribuaria',
+		name: 'The Ripuarian Franks’ law: what an ox counted for in solidi',
+		url: 'https://www.gutenberg.org/ebooks/56145',
+		license: 'Public domain (Seebohm 1902)',
+		ref: {
+			type: 'book',
+			author: 'Seebohm, F.',
+			date: '1902',
+			title: 'Tribal Custom in Anglo-Saxon Law',
+			detail: 'ch. VI, section IV, on Title XXXVI',
+			publisher: 'Longmans, Green',
+			url: 'https://www.gutenberg.org/ebooks/56145',
+			retrieved: '2027-01-01'
+		}
+	},
 	'ridgeway-1892': {
 		id: 'ridgeway-1892',
 		name: 'Ridgeway: the ox as the measure of worth in Homer and Draco',

@@ -177,11 +177,15 @@ describe('checkContinuity', () => {
 			).toEqual(['continuity: no currency converts to today in 29 BCE–94']);
 			// The Sasanian drachm and Aksumite gold cover the solidus's years too; without all three, the
 			// Gupta dinar (to 467) and Merovingian gold (575–674, R-050) still leave 468–574. The nummus,
-			// a part of the solidus, Krishnaraja's rupaka (550–711) and the Pyu coin (500–832, R-175) are left out too.
+			// a part of the solidus, Krishnaraja's rupaka (550–711) and the Pyu coin (500–832, R-175) are left out too,
+			// and so are India's cow (301–600) and Sasanian Iran's ox (501–651, R-181).
 			expect(checkContinuity(without('X-XRS'), history)).toEqual([]);
 			expect(checkContinuity(without('X-XRS', 'X-XSN'), history)).toEqual([]);
 			expect(
-				checkContinuity(without('X-XRS', 'X-XSN', 'X-ETA', 'X-XRN', 'X-INZ', 'X-MMP'), history)
+				checkContinuity(
+					without('X-XRS', 'X-XSN', 'X-ETA', 'X-XRN', 'X-INZ', 'X-MMP', 'X-INX', 'X-IRO'),
+					history
+				)
 			).toEqual(['continuity: no currency converts to today in 468–574']);
 			// The hyperpyron covers 1093–1208 too, Chinese cash the Song (960–1249), and the Venetian
 			// lira from 1200, the grivna of silver 1001–1399, the Fatimid dinar 910–1171 and the mithqal

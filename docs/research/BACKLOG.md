@@ -219,7 +219,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-178](#r-178) | What a string of Zhou cowries was worth in metal                                 | P3  | blocked    | Claude Code |                                              |
 | [R-179](#r-179) | Wheat, gold and silver to today: hand over to a price index                      | P2  | done       | Claude Code |                                              |
 | [R-180](#r-180) | Kyrgyz sheep, horses and lambskins as money                                      | P3  | done       | Claude Code |                                              |
-| [R-181](#r-181) | Cattle as money: what is left to check                                           | P3  | claimed    | Claude Code |                                              |
+| [R-181](#r-181) | Cattle as money: what is left to check                                           | P3  | done       | Claude Code |                                              |
 | [R-182](#r-182) | Coins of the Persian governors, and Croesus's silver                             | P3  | done       | Claude Code |                                              |
 | [R-183](#r-183) | Rates and prices for 2026, now that it has ended                                 | P1  | claimed    | Claude Code |                                              |
 | [R-184](#r-184) | Phoenician shekels of Tyre and Sidon, and links from coin standards              | P3  | done       | Claude Code |                                              |
@@ -8249,14 +8249,22 @@ Wikipedia's "Numismatics" says that the Kyrgyz used horses as their main currenc
 
 ### R-181 · Cattle as money: what is left to check
 
-P3 · Suited to: any · Origin: user request of 2026-12-31 · No brief · Claimed 2027-01-01 by Claude Code
+P3 · Suited to: any · Origin: user request of 2026-12-31 · No brief
 
-Rome, Wales, Scotland and Iceland were added on 2026-12-31 ([evidence and reasons](m0-data-sources.md#cattle-as-money-2026-12-31-r-181)). Left:
+Rome, Wales, Scotland and Iceland were added on 2026-12-31 ([evidence and reasons](m0-data-sources.md#cattle-as-money-2026-12-31-r-181)).
 
-- **By hand:** McCooey's thesis on [farming in Iceland](https://etheses.bham.ac.uk/id/eprint/7371/), for the cow-value in ells by date; the Welsh quotations against _Welsh Medieval Law_ (1909).
-- **Vedic India:** a value in metal for the cow, from the law books' substitutes for a gift of cows.
-- **The Germanic laws** (an ox in solidi) and **the Avesta** (a physician's fees in cattle): whether they reckoned in cattle or only priced them.
-- **Pictures** for the four, from their own countries.
+**Done 2027-01-01** (the commit named R-181; [evidence](m0-data-sources.md#cattle-as-money-the-rest-2027-01-01-r-181)):
+
+- **Iceland:** the cow-value by date, from McCooey's thesis. It is fixed at 120 ells from 1301 (C), and ranges from 72 to 198 before (D).
+- **Wales:** both quotations checked on the page in _Welsh Medieval Law_ (1909).
+- **Three units added:** the cow of ancient India (`X-INX`), the ox of Sasanian Iran (`X-IRO`) and Old Saxony's year-old ox (`X-DEY`).
+- **Priced, not counted:** the Ripuarian law's ox, 2 solidi, is a price under Cattle. The Alamannic law's is not used.
+- **Pictures** for all seven, from their own countries.
+
+**What would improve it:**
+
+- **Sasanian Iran's ox:** a date for the Pahlavi commentary, from the Encyclopaedia Iranica's page, which refused the request.
+- **India:** an edition of Kātyāyana's verses, to show that the price of a cow is his.
 
 ### R-182 · Coins of the Persian governors, and Croesus's silver
 
