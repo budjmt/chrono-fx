@@ -1,7 +1,7 @@
 # R-136: axe-money and bead money, a second search
 
 Claude Code, 2026-12-31, with Ortegón's report and Salomon's book added later the same day. A second audit moved the gold of `X-COQ` from 22½ carats to 19¾.
-Calero's book was read last, and carried `X-COQ` on to 1616. Part of [R-136](../../BACKLOG.md#r-136). Sections 35 to 39 of [REPORT.md](REPORT.md) hold the
+Calero's book was read next, and carried `X-COQ` on to 1616. On 2027-01-01 Oberem's _Los Quijos_ and Gutiérrez Marín's _Baeza_ were searched for the Quijos' beads. Part of [R-136](../../BACKLOG.md#r-136). Sections 35 to 39 of [REPORT.md](REPORT.md) hold the
 first searches.
 
 ## Result
@@ -23,8 +23,8 @@ sources call the unit a _carato_: a string of 24 small bone beads.
 | 1577 | a day's work | Diego de Ortegón's report of 1 February 1577, f. 3, printed whole in Oberem (1958), [p. 235](https://digi.evifa.de/viewer/image/1552306660907/245/): "tienen veynte y cuatro quentezuelas e se alquylan entre ellos por un dia para trabajar e dan sus comydas e rresgates por ello" |
 | about 1595 | one tomín | Diego Lobato de Sosa's memorial, f. 1v, in Oberem (1974), [p. 348](https://books.google.com/books?id=KTr7DwAAQBAJ&pg=PA348) with [note 7, p. 357](https://books.google.com/books?id=KTr7DwAAQBAJ&pg=PA357): "one of these strings was worth one tomín" |
 | about 1595 | one tomín | the same memorial, in Hartmann (1971), _Archiv für Völkerkunde_ 25, [p. 44, n. 8](https://books.google.com/books?id=DncLAAAAIAAJ&q=mitayos): "correspondía al valor de un tomín (= un real)" |
-| about 1595 | a week's pay | the same memorial, from Oberem (1971), quoted in Salomon's first edition (1980), [p. 148](https://books.google.com/books?id=HvIKAQAAIAAJ&q=%22pagaban+un+impuesto+especial%22): "Un collar por valor de un Tomín . . . era remuneración semanal" |
-| 1604 | still paid as tribute | Salomon (2011), p. 174, from Oberem (1971, I, pp. 171–72): "en 1604 algunos quijos pagaron su tributo en carato" |
+| about 1595 | one tomín, and a week's pay | the same memorial, in Oberem (1980), [_Los Quijos_](https://www.ioaotavalo.com.ec/download/pendoneros_n16/), p. 203: "Un collar por valor de un tomin […] era la remuneración semanal —desde luego muy baja— de un indio que tenía que acarrear leña y comida para los caballos" |
+| 1604 | given towards what officials called a loan to the king | Rumazo González (1946), p. 240, in Gutiérrez Marín (2002), [_Baeza_](https://digitalrepository.unm.edu/abya_yala/535/), p. 92: "que dieron parte de esto en chaquira, que es moneda de la tierra" |
 
 Ortegón's report was read on the page image. It says nothing of the strings' worth in coin. It doesn't say how many strings
 paid for a day: one is Oberem's reading, and Salomon's.
@@ -38,11 +38,10 @@ Hartmann follow Oberem at least in part, so the three are one witness.
 - 1595: 8 strings to the Spanish dollar (derived: 8 reales to the dollar, one real a string), with a range of 3.9 to 8.9. D, as the
   memorial was read only through historians.
 - 1577–94: the same rate, carried back across the rising of 1578. E.
-- 1596–1604: the same rate, carried on to the tribute paid in strings. E.
-- A day's work: one string, D in 1577 and E in 1578–1604, carried on. D, not C, as it is one Spanish official's account. The memorial of
-  1595 says that strings paid _mitayos_, Indigenous people forced to work for Spaniards, and that one was a week's pay. That the week's pay
-  was the _mitayos_' is inferred, as two historians each give one half. So the range from 1595 goes down to a sixth of a string a day, for
-  six days' work (derived).
+- 1596–1604: the same rate, carried on to the strings given in 1604. E.
+- A day's work: one string, D in 1577 and E in 1578–1604, carried on. D, not C, as it is one Spanish official's account. By the memorial of
+  1595 a string was a week's pay for an Indigenous worker who had to carry firewood and fodder for horses. Oberem reports from it that carriers were badly paid or not paid (p. 95). So the range from 1595 goes down to a sixth of
+  a string a day, for six days' work (derived). Hartmann adds that strings paid _mitayos_, Indigenous people forced to work for Spaniards.
 - Outside these years: no value. Oberem says that the old forms of trade there are not found after the seventeenth century (p. 356).
 - Area: Napo province (`EC-N`). The colonial province also reached Ávila, in today's Orellana, but the bead money is reported
   for Hatunquijos, about Baeza.
@@ -71,11 +70,15 @@ Viejo is undated there. The volumes are the _Relaciones geográficas de Indias: 
 
 **Doubts**
 
-- **Two kinds of work, two rates.** Among themselves the Quijos paid a string for a day (1577). Spaniards paid one for a week of forced
-  work (about 1595). At Quito, _mitayos_ were paid "á peso y dos tomines" a month (III, p. 25), about 2½ tomines a week (derived), so a
-  tomín a week was low, but not out of line. Salomon's quotation leaves words out, so the whole sentence should still be read.
-- **The date of the memorial.** 1595 is Oberem's, and Ospina's (pp. 16 and 19). Another article of Oberem's cites a memorial by the same priest
-  under 1591–92. It looks like a different document (inferred).
+- **Two kinds of work, two rates.** Among themselves the Quijos paid a string for a day (1577). About 1595 one was the pay for a week of
+  carrying firewood and fodder, which Oberem calls very low. At Quito, _mitayos_ were paid "á peso y dos tomines" a month (III, p. 25), about 2½ tomines a week (derived), so a
+  tomín a week was low, but not out of line.
+- **The date of the memorial.** It bears none: 1595 is Oberem's estimate (1980, p. 126, n. 137), and Ospina's (pp. 16 and 19). The memorial of 1591–92 by the
+  same priest is another document (AGI, Quito 83, by Oberem's list of sources).
+- **1604: tribute or loan?** Salomon says that some Quijos paid "su tributo" in strings (2011, p. 174), and Oberem "un impuesto especial" (1980, p. 203). Rumazo González, whom
+  Oberem cites, has the Audiencia raising a loan ("préstamo y servicio gracioso") for the king. Baeza's settlers and Indigenous people gave 208 pesos 6 tomines, part of it in
+  beads. Gutiérrez Marín calls it tribute, and is sure that it was given under pressure. The app gives both names.
+- **Bone or shell?** Gutiérrez Marín calls the _carato_ shell ("concha", pp. 21 and 23), but gives Ortegón's words, which say bone. The app keeps bone.
 - **Hartmann's article title** was not confirmed, so the citation gives the journal and page.
 
 **Left out:** Ortegón's report also claims payment for sex with Indigenous women, which later works repeat, and the sale of enslaved
@@ -135,13 +138,35 @@ chilli. The lists of tribute themselves give amounts and no values (a thesis of 
 ## Pictures of the beads
 
 Verneau and Rivet, _Ethnographie ancienne de l'Équateur_ (Paris, 1912), shows beads dug up at El Ángel, in Carchi, which it calls Pasto country.
-It is out of copyright: the authors died in 1938 and 1958, and the Biodiversity Heritage Library marks its copy so.
+Published in 1912, it is out of copyright in the United States, and the Biodiversity Heritage Library marks its copy so. In France it may be protected to the end of 2028, as Rivet died in 1958.
 
 - [Plate XVI, fig. 11](https://archive.org/details/ethnographieanci00vern/page/n440): the only bone bead they found anywhere, a plain ring (p. 250).
 - [Plate XVII, fig. 30](https://archive.org/details/ethnographieanci00vern/page/n444): a string of shell beads, the inner one. The outer, fig. 31, comes from Monay, in the south, and is not Pasto.
 
-**Not added.** They are very likely from graves: the authors say that they collected such shell beads in Carchi's (p. 260), though not where they found these. The Pastos are a
-people of today, and the app shows no cloth from Muisca graves for that reason. The user is to decide.
+They are very likely from graves: the authors say that they collected such shell beads in Carchi's (p. 260), though not where they found these.
+
+**Neither is shown.** The user decided on 2027-01-01 that beads from graves may be shown if it is reasonably certain that they are the same as those used as money.
+It isn't, as the historians disagree.
+
+For the shell string:
+
+- Calero takes the beads of the tribute lists and those in Pasto graves for one thing: their "wide association with burial places may suggest its use as currency"
+  (p. 39), and seashell was one of their materials (p. 74). No source is given for the material.
+- The excavators believed that such shell beads were "une véritable monnaie" before the conquest ([p. 262](https://archive.org/details/ethnographieanci00vern/page/262)). They
+  argue from other peoples, and not from Pasto records.
+- The string is of _Spondylus_ (the plate's legend). The coast's _chaquira_ was of white and red shell (p. 46), and the Pastos' was white or red too (Salomon, p. 174).
+
+Against it:
+
+- Salomon, who gives the price used here, finds the records unanimous for bone (p. 174). He holds it "casi imposible" that the metal, bone and shell beads were one thing, and
+  says that hardly any observer would take shell for bone (p. 175). In his account the red and white shell beads, _mullu_, belong to the coast.
+- The string has no date.
+
+The bone bead is of the right material, but it is a single undated ring, and the book says nothing of its use (p. 250). Bone is rare in those graves, like wood, "sans doute pour
+les mêmes raisons" (p. 250), so the lack of bone beads proves little.
+
+**What would settle it:** a bead identified as money by an archaeologist of the Pasto country, or a description of the tribute beads in the book of 1570–71 (AGI, Quito 60:2).
+
 The other searches are in the [picture log](../../../../scripts/pictures/README.md#six-more-currencies-without-a-picture-2026-12-31).
 
 ## Axe-money in the Andes: what was read
@@ -212,13 +237,13 @@ fullest study since, give no other.
 
 ## What could not be read
 
-- **Lobato de Sosa's memorial of about 1595 (`X-ECQ`).** The original is in Seville (AGI, Quito 25, by a
-  [biographical dictionary](https://rodolfoperezpimentel.com/lovato-de-sosa-diego/)). The archives' website, PARES, refused the search as "too many requests", so it isn't known whether it is scanned.
+- **Lobato de Sosa's memorial of about 1595 (`X-ECQ`).** The original is in Seville (AGI, Quito 25, by Oberem's
+  list of sources and a [biographical dictionary](https://rodolfoperezpimentel.com/lovato-de-sosa-diego/)). The archives' website, PARES, refused the search as "too many requests", so it isn't known whether it is scanned.
   - **In print:** Landázuri (ed.), _La Gobernación de los Quijos_ (Iquitos, 1989). Ospina cites it at pp. 384–88. The beads are on its first leaf, so perhaps before p. 384.
-  - **The best next step:** Oberem, _Los Quijos_ (Otavalo, 1980), the book that the others quote. Its publisher offers it
-    [free](https://www.ioaotavalo.com.ec/download/pendoneros_n16/) (10.71 MB). It hasn't been downloaded or read. The German edition (1971) has the passage at I, pp. 171–72.
+  - **Searched, and read at every mention of the beads (2027-01-01):** Oberem, _Los Quijos_ (Otavalo, 1980), the book that the others quote, [free](https://www.ioaotavalo.com.ec/download/pendoneros_n16/) from its
+    publisher. It reports the memorial at pp. 95 and 203 and doesn't print it. It says that the beads and the markets seem to have been given up early (p. 204).
   - **Read, without the memorial or the beads:** an article of 2020 with almost Landázuri's title (Uribe Taborda and others, _Universitas_ 32).
-  - **Not read:** Gutiérrez Marín, _Baeza, la ciudad de los Quijos_ (2002), [free](https://digitalrepository.unm.edu/abya_yala/535/) (1.7 MB), which may quote it.
+  - **Searched, without the memorial's words:** Gutiérrez Marín, _Baeza, la ciudad de los Quijos_ (2002), [free](https://digitalrepository.unm.edu/abya_yala/535/). It reports the memorial from others (p. 83), and has the loan of 1604 (p. 92).
 - **The best next step for `X-COQ`:** the price list of 1570 itself (AGI, Quito 60:2, f. 217v), which may also give the gold's fineness. Calero (1997),
   read from a copy in the user's cache, uses the same book but gives no price for the beads and no fineness. Padilla Altamirano and others, _La encomienda en Popayán_ (1977), was not read.
 - Salomon (1987) in full; Szászdi (1980); Holm (1966–80). Not found free to read.

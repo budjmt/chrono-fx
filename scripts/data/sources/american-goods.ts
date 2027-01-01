@@ -238,7 +238,7 @@ export const AXES_IXTLILXOCHITL = read(
 // ── The Quijos' bone beads ────────────────────────────────────────────────────
 // Diego de Ortegón's report of 1577 is in print whole (Oberem 1958), read on the page image. Diego Lobato
 // de Sosa's memorial of about 1595 (f. 1v) wasn't seen: Oberem, Hartmann and Salomon report it, the last
-// two after Oberem at least in part.
+// two after Oberem at least in part. Oberem's book (1980) gives it most fully.
 /** The same page has a claim about payment for sex, which isn't used or quoted (docs/sensitivities.md). */
 const ORTEGON = (quote: string) =>
 	read(
@@ -258,6 +258,13 @@ const OBEREM = (page: number, quote: string | string[]) =>
 		`https://books.google.com/books?id=KTr7DwAAQBAJ&pg=PA${page}`,
 		quote
 	);
+/** Page 203 repeats Ortegón's claim about payment for sex, which isn't used or quoted. */
+const LOS_QUIJOS = (page: number, quote: string | string[]) =>
+	read(
+		`Oberem, U. (1980). Los Quijos: Historia de la transculturación de un grupo indígena en el Oriente Ecuatoriano. Otavalo: Instituto Otavaleño de Antropología, p. ${page}`,
+		'https://www.ioaotavalo.com.ec/download/pendoneros_n16/',
+		quote
+	);
 const HARTMANN = (quote: string | string[]) =>
 	read(
 		`Hartmann, R. (1971), in Archiv für Völkerkunde 25, p. 44`,
@@ -275,16 +282,39 @@ export const CARATO_WORTH = HARTMANN([TOMIN, MITAYOS]);
 export const CARATO_UNIT = ORTEGON(
 	'tienen una manera de rresgate que llaman carato que son unos hilillos de quentas pequeñas de huesso como abalorio que tienen veynte y cuatro quentezuelas e se alquylan entre ellos por un dia para trabajar e dan sus comydas e rresgates por ello'
 );
-export const CARATO_1604 = SALOMON(174, [
-	'Hacia 1595, Diego Lobato de Sosa informó sobre su equivalencia en moneda, avaluando la sarta en un tomín',
-	'en 1604 algunos quijos pagaron su tributo en carato'
-]);
-/** Oberem's account of the memorial, as Salomon's first edition quotes it: a string was a week's pay. */
-export const CARATO_WEEK = read(
-	'Oberem, U. (1971), quoted in Salomon, F. (1980). Los señores étnicos de Quito en la época de los Incas. Otavalo: Instituto Otavaleño de Antropología, p. 148',
-	'https://books.google.com/books?id=HvIKAQAAIAAJ&q=%22pagaban+un+impuesto+especial%22',
-	'Un collar por valor de un Tomín . . . era remuneración semanal'
+const CARATO_VALUED = SALOMON(
+	174,
+	'Hacia 1595, Diego Lobato de Sosa informó sobre su equivalencia en moneda, avaluando la sarta en un tomín'
 );
+/**
+ * The strings given in 1604, in the words nearest the record. Officials called it a loan to the king; Salomon and
+ * Gutiérrez Marín call it tribute, and Oberem a special tax.
+ */
+export const CARATO_1604 = read(
+	'Gutiérrez Marín, W. (2002). Baeza, la ciudad de los Quijos: su historia desde el siglo XVI al siglo XIX. Quito: Abya-Yala, p. 92, the first two quotes from Rumazo González, La Región Amazónica del Ecuador en el Siglo XVI, p. 240',
+	'https://digitalrepository.unm.edu/abya_yala/535/',
+	[
+		'En 1604 la Audiencia hacía una recolección de fondos para un préstamo a su majestad',
+		'que dieron parte de esto en chaquira, que es moneda de la tierra',
+		'Estamos seguros que este tributo realizado por los naturales al Rey fue bajo presión'
+	]
+);
+export const CARATO_TAX = LOS_QUIJOS(
+	203,
+	'en parte los Quijos pagaban un impuesto especial con estos collares'
+);
+export const CARATO_TRIBUTE = SALOMON(174, 'en 1604 algunos quijos pagaron su tributo en carato');
+/** From the same memorial. */
+export const CARATO_CARRIERS = LOS_QUIJOS(
+	95,
+	'les exigen servicios de cargadores mal pagados o sin pago'
+);
+/** Oberem's account of the memorial: a string was worth a tomín, and was a week's pay. */
+export const CARATO_WEEK = LOS_QUIJOS(203, [
+	'Un collar por valor de un tomin',
+	'era la remuneración semanal —desde luego muy baja—',
+	'de un indio que tenía que acarrear leña y comida para los caballos'
+]);
 export const CARATO_END = OBEREM(
 	356,
 	'The old forms of trade reported to us, especially from Hatunquijos, are not found after the 17th century.'
@@ -329,10 +359,11 @@ const GOOD_GOLD_TOMIN = 556 / 8 / 34;
 const TOMIN_RANGE =
 	'By reports of 1576 and about 1582, a tomín at Quito could be worth from nine tenths of a real, in the low gold of its markets, to about two, in good gold: 8.9 to 3.9 strings to the dollar (derived).';
 const CARATO_RATE = [
+	CARATO_WEEK,
 	OBEREM(348, 'one of these strings was worth one tomín'),
 	OBEREM(357, 'The tomín is an old silver coin (= 1 real = 1/8 peso)'),
 	CARATO_TOMIN,
-	CARATO_1604,
+	CARATO_VALUED,
 	...QUITO_TOMIN
 ];
 export const CARATOS: Point[] = [
@@ -342,7 +373,7 @@ export const CARATOS: Point[] = [
 		low: 8 / GOOD_GOLD_TOMIN,
 		high: 8 / LOW_GOLD_TOMIN,
 		tier: 'E',
-		source: 'oberem-1974',
+		source: 'oberem-1980',
 		how: `An estimate: the rate reported about 1595, one silver real a string, carried back to 1577, across the Quijos’ rising of 1578. ${TOMIN_RANGE}`,
 		cites: CARATO_RATE
 	},
@@ -352,7 +383,7 @@ export const CARATOS: Point[] = [
 		low: 8 / GOOD_GOLD_TOMIN,
 		high: 8 / LOW_GOLD_TOMIN,
 		tier: 'D',
-		source: 'oberem-1974',
+		source: 'oberem-1980',
 		how: `One tomín a string between Spaniards and Indigenous people, by Diego Lobato de Sosa’s report of about 1595, as historians give it, the later ones after the first at least in part. They take the tomín as a silver real, an eighth of the Spanish dollar. ${TOMIN_RANGE}`,
 		cites: CARATO_RATE
 	},
@@ -362,9 +393,9 @@ export const CARATOS: Point[] = [
 		low: 8 / GOOD_GOLD_TOMIN,
 		high: 8 / LOW_GOLD_TOMIN,
 		tier: 'E',
-		source: 'oberem-1974',
-		how: `An estimate: the rate reported about 1595, one silver real a string, carried on to 1604, when some Quijos paid their tribute in strings. ${TOMIN_RANGE}`,
-		cites: CARATO_RATE
+		source: 'oberem-1980',
+		how: `An estimate: the rate reported about 1595, one silver real a string, carried on to 1604, when Indigenous people at Baeza gave strings towards what officials called a loan to the king, under pressure by one historian’s account. ${TOMIN_RANGE}`,
+		cites: [...CARATO_RATE, CARATO_1604]
 	}
 ];
 
@@ -660,6 +691,11 @@ export const CHAQUIRA_QUASI = CALERO(
 	33,
 	'The conspicuous use of ropes of beads (cháquira) as an item of tribute to the Spaniards and as a item of wealth in burial places suggests that these beads had a quasi-monetary value.'
 );
+/** The beads of the tribute lists and those found in graves, as one thing. */
+export const CHAQUIRA_GRAVES = CALERO(
+	39,
+	'The persistence of the latter item in all tribute lists and its wide association with burial places may suggest its use as currency'
+);
 export const CHAQUIRA_ENDED = CALERO(140, [
 	'In 1616, Oidor Luis de Quiñones paid the first comprehensive seventeenth-century visit to the district of Pasto.',
 	'He abolished payment in cháquira, a change that suggests that cash had taken over as the means of exchange.'
@@ -691,6 +727,10 @@ const RED_OR_WHITE = [
 	'Igual que el oro, eran intercambiables por bienes de todas clases. Las fuentes son unánimes al decir que eran de hueso, y de color rojo o blanco.'
 ];
 export const CHAQUIRA_MONEY = SALOMON(174, RED_OR_WHITE);
+export const CHAQUIRA_NOT_SHELL = SALOMON(
+	175,
+	'Difícilmente uno puede suponer que cualquier observador, mucho menos todos ellos, confundiera concha con hueso'
+);
 /** The first of his passages on their page, which cites them all together. */
 export const CHAQUIRA_FIRST = SALOMON('174 and 361–62', RED_OR_WHITE);
 /** A settler's evidence of 1570, on the Pastos' markets. */
@@ -1157,8 +1197,8 @@ export const AMERICAN_WAGES: AncientAnchor[] = [
 		1,
 		'E',
 		'oberem-1958',
-		'A day’s work among the Quijos: the string of beads reported in 1577, carried on as an estimate. Forced work paid far less. By a report of about 1595, a string was a week’s pay, and strings paid mitayos, Indigenous people forced to work for Spaniards. So the range goes down to a sixth of a string, for a week of six days (derived).',
-		[CARATO_UNIT, OBEREM(348, 'worth a day’s work'), CARATO_WEEK, CARATO_MITAYOS],
+		'A day’s work among the Quijos: the string of beads reported in 1577, carried on as an estimate. Work that Indigenous people were made to do paid far less. By a report of about 1595, a string was a week’s pay, very low in one historian’s view, for an Indigenous worker who had to carry firewood and fodder for horses. So the range goes down to a sixth of a string a day, for a week of six days (derived).',
+		[CARATO_UNIT, OBEREM(348, 'worth a day’s work'), CARATO_WEEK],
 		[1 / 6, 1]
 	),
 	// Six to eight gold pesos a year, at two tomines a fathom, over 250 to 360 days: the middle of the range.

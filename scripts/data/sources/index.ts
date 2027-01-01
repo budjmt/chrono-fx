@@ -4943,18 +4943,19 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://bhroberts.org/records/dMTmWh-0Lgse7/dorothy_hosler_discusses_metal_production_in_postclassic_mesoamerica'
 		}
 	},
-	'oberem-1974': {
-		id: 'oberem-1974',
-		name: 'Oberem, Trade in the Ecuadorian Montaña (1974): the Quijos’ bone beads, about 1595',
-		url: 'https://books.google.com/books?id=KTr7DwAAQBAJ&pg=PA348',
+	'oberem-1980': {
+		id: 'oberem-1980',
+		name: 'Oberem, Los Quijos (1980): the Quijos’ bone beads, about 1595',
+		url: 'https://www.ioaotavalo.com.ec/download/pendoneros_n16/',
 		license: 'Copyright; figures cited as facts, with short quotes',
 		ref: {
 			type: 'book',
 			author: 'Oberem, U.',
-			date: '1974',
-			title: 'Trade and Trade Goods in the Ecuadorian Montaña',
-			detail: 'In P. J. Lyon (ed.), Native South Americans, pp. 348 and 356–57',
-			url: 'https://books.google.com/books?id=KTr7DwAAQBAJ&pg=PA348'
+			date: '1980',
+			title:
+				'Los Quijos: Historia de la transculturación de un grupo indígena en el Oriente Ecuatoriano',
+			detail: 'Pendoneros, 16. Otavalo: Instituto Otavaleño de Antropología, pp. 95 and 203',
+			url: 'https://www.ioaotavalo.com.ec/download/pendoneros_n16/'
 		}
 	},
 	'oberem-1958': {
@@ -4983,7 +4984,7 @@ export const SOURCES: Record<string, Source> = {
 			date: '2011',
 			title: 'Los señores étnicos de Quito en la época de los incas',
 			detail:
-				'2nd ed. Quito: Instituto Metropolitano de Patrimonio and Universidad Andina Simón Bolívar, pp. 174, 361–62 and 386',
+				'2nd ed. Quito: Instituto Metropolitano de Patrimonio and Universidad Andina Simón Bolívar, pp. 174–75, 361–62 and 386',
 			url: 'https://openlibrary.org/books/OL31294730M'
 		}
 	},
@@ -4998,7 +4999,7 @@ export const SOURCES: Record<string, Source> = {
 			date: '1997',
 			title:
 				'Chiefdoms under Siege: Spain’s Rule and Native Adaptation in the Southern Colombian Andes, 1535–1700',
-			detail: 'Albuquerque: University of New Mexico Press, pp. 33, 70, 74–76, 140 and 199',
+			detail: 'Albuquerque: University of New Mexico Press, pp. 33, 39, 70, 74–76, 140 and 199',
 			url: 'https://openlibrary.org/books/OL987283M'
 		}
 	},

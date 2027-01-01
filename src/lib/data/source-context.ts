@@ -1448,7 +1448,7 @@ export const CONTEXT: Record<
 		tier: 'D',
 		context: 'The copper axe-money of Oaxaca in Spanish reales, from one letter of about 1548.'
 	},
-	'oberem-1974': {
+	'oberem-1980': {
 		group: 'fx',
 		tier: 'D',
 		tierNote: 'E for 1577–94 and 1596–1604.',

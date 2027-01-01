@@ -5197,12 +5197,12 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		for (const y of [1577, 1595, 1604]) near(amount(work(y)), 3, 1e-5);
 		expect(work(1577)).toMatchObject({ ok: true, tier: 'D' });
 		expect(work(1595)).toMatchObject({ ok: true, tier: 'E' }); // carried on
-		// About 1595 a string was a week's pay for forced work: six days at most.
+		// About 1595 a string was a week's pay for carrying firewood and fodder: six days at most.
 		const forced = history.fx['X-XWG']!.anchors!.find(
 			(a) => a.hub === 'X-ECQ' && a.year === 1599.5
 		)!;
 		near(forced.high!, 6, 1e-5);
-		// Strings were still paid as tribute in 1604: carried on.
+		// Strings were still given towards a loan to the king in 1604: carried on.
 		near(amount(at(1604)), 1 / 8, 1e-5);
 		expect(at(1604)).toMatchObject({ ok: true, tier: 'E' });
 		// No record speaks of earlier or later years.

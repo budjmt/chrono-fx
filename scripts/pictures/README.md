@@ -29,6 +29,8 @@ response cache live in `.cache/pictures/` (gitignored).
 **A currency's only picture comes from its own region** (the user, 2026-12-31). A picture from elsewhere is not used as a stand-in, whatever its caption says.
 Where no free picture of the money itself is found, show the good, what it was made of, or people making it, from the same place. If that fails too, leave the currency without a picture and record the search.
 
+**Beads from graves may be shown if it is reasonably certain that they are the same as those used as money** (the user, 2027-01-01, for `X-COQ`). The caption says that they are from a grave, or very likely so.
+
 `CURRENCY_IMAGES` and `GALLERY_IMAGES` in `scripts/data/overrides.ts` hold pictures chosen by hand,
 mostly for retired currencies that the harvest found nothing for.
 
@@ -1245,10 +1247,11 @@ Currencies catalogued since the last pass (R-128).
 - **Ethnologisches Museum, Berlin:** a necklace of glass beads and monkeys' teeth from the Napo, given by Wilh. Schroeter in 1907 (X-ECQ, V A 61299, CC BY-NC-SA 4.0). **A stand-in, and its caption says so:** the money was strings of small bone beads.
 - **Not used:** Commons's `Bia value cowry shell.png`, a spotted shell that isn't the money cowrie.
 
-**The Pastos' beads (`X-COQ`), added the same day (R-136): no picture yet.**
+**The Pastos' beads (`X-COQ`), added the same day (R-136): no picture.**
 
-- **Found, and waiting for the user:** Verneau and Rivet, _Ethnographie ancienne de l'Équateur_ (1912), public domain, on the Internet Archive. Plate XVI, fig. 11 (`n440`), is a bone bead, and plate XVII, fig. 30 (`n444`), a string of shell beads.
-  Both were dug up at El Ángel, Carchi, in Pasto country. They are very likely from graves (p. 260), and no cloth from Muisca graves is shown for that reason (`X-COT`).
+- **Found, and not used (2027-01-01):** Verneau and Rivet, _Ethnographie ancienne de l'Équateur_ (1912), on the Internet Archive. Plate XVII, fig. 30 (`n444`), is a string of shell beads, and plate XVI, fig. 11 (`n440`), a bone bead.
+  Both were found at El Ángel, Carchi, in Pasto country, very likely in graves. It isn't reasonably certain that either is the money, so the rule above leaves them out. The evidence on both sides is in
+  [axe-money.md](../../docs/research/investigations/R-136-silver-pesos/axe-money.md#pictures-of-the-beads).
 - **Searched without a find:** Commons's categories for the Nariño and Tuza cultures and for the Nariño and Carchi artefacts in the Museo de América, and ten text searches there; the Metropolitan Museum's seven open pictures from Nariño;
   Berlin's museums (Carchi); the British Museum (beads from Carchi, Nariño and Ecuador); and the National Museum of the American Indian (Pasto beads).
 - **Baltimore Museum of Art:** necklaces from Carchi of carnelian (1984.361) and rock crystal (1984.360), and clay beads (1984.353). It shows no photographs of them.

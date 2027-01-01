@@ -3625,6 +3625,9 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   1989, to p. 388), and the price list of 1570 itself (AGI, Quito 60:2, f. 217v).
   2026-12-31: Calero 1997 read. `X-COQ` carried on to 1616, when payment in beads was ended (E), with a day's work in it (E). `X-ECQ`: a
   string was a week's pay for forced work about 1595, now in the range of its day's work. Leads: Oberem's _Los Quijos_ (1980), free from its publisher, for the memorial.
+  2027-01-01: Oberem's _Los Quijos_ (1980) and Gutiérrez Marín's _Baeza_ (2002) searched for the beads. Oberem confirms the tomín and the week's pay, for carrying firewood and fodder. The strings
+  given in 1604 went towards what officials called a loan to the king; historians call it tribute or a special tax. `X-COQ` still has no picture, as the beads from graves can't
+  be tied to the money with reasonable certainty. No rate changed. Leads left: Landázuri (1989) and the archive's papers.
   <a id="r-044"></a>
 
 **Closed 2026-12-24 by Claude Code** (commit `R-037, …: …`). A verdict for each chain the question names:
