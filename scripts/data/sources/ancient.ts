@@ -1940,6 +1940,30 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Croeseid'
 	},
 	{
+		id: 'X-XLS',
+		name: 'Lydian silver stater',
+		aliases: [
+			'stater',
+			'siglos',
+			'sigloi',
+			'half-stater',
+			'Croeseid',
+			'silver Croeseid',
+			'Croesus',
+			'Lydia',
+			'Lydian',
+			'Sardis'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// Croesus's silver, beside his gold (X-XLY), from about 550 BCE; replaced by the Persian siglos.
+		validFrom: -549,
+		validTo: -500,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
 		id: 'X-XPS',
 		name: 'Persian siglos',
 		aliases: [
@@ -14324,6 +14348,11 @@ const SASANIAN_STANDARDS: Standard[] = [
  */
 const ELECTRUM = (quote: string | string[]) => wiki('Electrum', quote);
 const CROESEID = (quote: string | string[]) => wiki('Croeseid', quote);
+export const ANU_SIGLOS = read(
+	'ANU Classics Museum, “Siglos of Kroisos (Croesus) of Lydia”, 1968.11',
+	'https://slll.cass.anu.edu.au/classics-museum/catalogue/objects/siglos-kroisos-croesus-lydia-196811',
+	'Twenty silver sigloi were equivalent to one gold stater, giving a ratio of gold to silver of 1: 13.5, which lasted with minor variations down to the time of Alexander the Great.'
+);
 /** Croesus's gold:silver ratio, used to count the electrum stater's silver in gold (derived). */
 const LYDIAN_RATIO = 13.3;
 const electrum = (gold: number) => 14.1 * gold + (14.1 * (1 - gold)) / LYDIAN_RATIO;
@@ -14366,6 +14395,25 @@ const LYDIAN_STANDARDS: Standard[] = [
 				'Soon after however, the gold coins were struck in a lighter standard of 8.1 grams.',
 				'continued to strike gold and silver coins at Sardis according to the model of the Croeseid until around 520 BC'
 			])
+		],
+		source: 'wiki-croeseid'
+	}
+];
+/** Croesus's silver stater, and its half, which numismatists call the siglos (R-182). */
+const LYDIAN_SILVER: Standard[] = [
+	{
+		years: [-549, -500],
+		grams: 10.7,
+		tier: 'D',
+		how: 'Croesus’s silver stater of 10.7 g, taken as fine, from about 550 BCE: ten to the gold stater of 8.1 g. Under the Persians its half, the siglos of 5.35 g, was the usual coin, struck until about 520–515 BCE.',
+		cites: [
+			CROESEID([
+				'The silver coins also were issued in 10.7 grams, together with many smaller denominations, from 1/3 to 1/48.',
+				'1 gold stater of 8.1 grams corresponded precisely in value to 10 silver staters of 10.7 grams',
+				'20 silver coins of 5.35 grams (weight of the future Achaemenid Siglos)',
+				'according to the model of the Croeseid until around 520 BC'
+			]),
+			ANU_SIGLOS
 		],
 		source: 'wiki-croeseid'
 	}
@@ -17080,6 +17128,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-USW', hub: 'XAG', reach: REACH, anchors: anchorsOf(WAMPUM_STANDARDS) },
 	{ id: 'X-XSN', hub: 'XAG', reach: REACH, anchors: anchorsOf(SASANIAN_STANDARDS) },
 	{ id: 'X-XLY', hub: 'XAU', reach: 0, anchors: anchorsOf(LYDIAN_STANDARDS) },
+	{ id: 'X-XLS', hub: 'XAG', reach: 0, anchors: anchorsOf(LYDIAN_SILVER) },
 	{ id: 'X-XPS', hub: 'XAG', reach: 0, anchors: anchorsOf(SIGLOS_STANDARDS) },
 	{ id: 'X-XSE', hub: 'XAG', reach: 0, anchors: anchorsOf(SELEUCID_STANDARDS) },
 	{ id: 'X-XPA', hub: 'XAG', reach: 0, anchors: anchorsOf(PARTHIAN_STANDARDS) },

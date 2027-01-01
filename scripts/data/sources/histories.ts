@@ -5,6 +5,7 @@
  * against the source by `pnpm data:citations`. Parts of one excerpt are shown joined by "[…]",
  * where a footnote mark or some words are left out.
  */
+import { ANU_SIGLOS } from './ancient.js';
 import { CATTLE_MONEY_PASSAGES } from './cattle-money.js';
 import { cigManchuria, slatin } from './collector-currencies.js';
 import { bechhofer, NORTH_NOTES, NORTH_OLD } from './civil-war-roubles.js';
@@ -2324,6 +2325,19 @@ export const HISTORIES: History[] = [
 					'Under Darius I, the minting of Croeseids in Sardis was progressively replaced by the minting of Darics and Sigloi.'
 				])
 			)
+		]
+	},
+	{
+		id: 'X-XLS',
+		excerpts: [
+			en(
+				wiki('Croeseid', [
+					'The silver coins also were issued in 10.7 grams, together with many smaller denominations, from 1/3 to 1/48.',
+					'1 gold stater of 8.1 grams corresponded precisely in value to 10 silver staters of 10.7 grams',
+					'20 silver coins of 5.35 grams (weight of the future Achaemenid Siglos)'
+				])
+			),
+			en(ANU_SIGLOS)
 		]
 	},
 	{

@@ -1100,6 +1100,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-XPD': ['IR', 'TR', 'IQ', 'EG'], // the Achaemenid empire, Persia at its heart
 	'X-XSN': ['IR', 'IQ'], // the Sasanian empire
 	'X-XLY': ['TR'], // Lydia, in western Anatolia
+	'X-XLS': ['TR'], // its silver (R-182)
 	'X-XPS': ['IR', 'TR', 'IQ', 'EG'], // the Achaemenid empire, as the daric
 	'X-XSE': ['SY', 'IQ', 'IR', 'TR', 'LB'], // the Seleucid empire
 	'X-XPA': ['IR', 'IQ', 'TM'], // the Parthian empire
@@ -1280,6 +1281,7 @@ export const PLACES: Record<string, string[]> = {
 	'X-XPD': ['Persia'],
 	'X-XPS': ['Persia'],
 	'X-XLY': ['Lydia'],
+	'X-XLS': ['Lydia'],
 	'X-XPA': ['Parthia'],
 	'X-INA': ['Ganges'],
 	'X-XFF': ['Florence'],

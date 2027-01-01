@@ -220,8 +220,10 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-179](#r-179) | Wheat, gold and silver to today: hand over to a price index                      | P2  | done       | Claude Code |                                              |
 | [R-180](#r-180) | Kyrgyz sheep, horses and lambskins as money                                      | P3  | open       |             |                                              |
 | [R-181](#r-181) | Cattle as money: what is left to check                                           | P3  | open       |             |                                              |
+| [R-182](#r-182) | Coins of the Persian governors, and Croesus's silver                             | P3  | open       |             |                                              |
+| [R-183](#r-183) | Rates and prices for 2026, now that it has ended                                 | P1  | open       |             |                                              |
 
-Next free ID: **R-182**.
+Next free ID: **R-184**.
 
 ---
 
@@ -8231,3 +8233,24 @@ Rome, Wales, Scotland and Iceland were added on 2026-12-31 ([evidence and reason
 - **Vedic India:** a value in metal for the cow, from the law books' substitutes for a gift of cows.
 - **The Germanic laws** (an ox in solidi) and **the Avesta** (a physician's fees in cattle): whether they reckoned in cattle or only priced them.
 - **Pictures** for the four, from their own countries.
+
+### R-182 · Coins of the Persian governors, and Croesus's silver
+
+P3 · Suited to: any · Origin: user questions of 2026-12-31 · No brief
+
+**Done 2027-01-01 (Claude Code):** the Lydian silver stater (`X-XLS`), 550–501 BCE, 10.7 g of silver, D, from [Wikipedia, "Croeseid"](https://en.wikipedia.org/wiki/Croeseid). Its half, 5.35 g, is what numismatists call the siglos: [the ANU Classics Museum](https://slll.cass.anu.edu.au/classics-museum/catalogue/objects/siglos-kroisos-croesus-lydia-196811) has twenty to the gold stater. Wikipedia's "0.5 Lydian Siglos of 10.73–10.92 grams" means the full stater. It has no picture yet.
+
+**Open:** the Persian empire's governors (satraps) struck silver in their own names, which the Parthian drachm's page mentions. The app has only the Great King's siglos.
+
+- **Leads, search extracts only:** staters of Tarsus at 10.75 g, median, "double siglos", Persian standard, Pharnabazus, 385–383 BCE ([SILVER, KBR](<https://silver.kbr.be/Tarsus_(Pharnabazus),_silver,_double_sigloi_(Heracles/Ares)_(385-375_BCE)>)); 10.65 g, Pharnabazus ([Ashmolean](https://www.cabinet.ox.ac.uk/node/5263)); 10.7 g, Datames ([Willamette](https://willamette.edu/cla/classics/resources/hfma/coininfo/008.html)); 10.86 g, Mazaeus ([Ashmolean](https://www.cabinet.ox.ac.uk/node/5270)).
+- **To settle:** whether one entry for Cilicia's stater, about 385–333 BCE, is right, or one for each standard; the years; an assay; and where else governors struck (Caria, Lycia and Phoenicia had their own).
+
+### R-183 · Rates and prices for 2026, now that it has ended
+
+P1 · Suited to: Claude Code · Origin: found on 2027-01-01 · No brief
+
+Until 31 December 2026 a side set to 2026 meant "now". Since then it is a past year, and the yearly rates and prices stop at 2025, so a conversion to or from 2026 has no result. 2027 works, as it is "now".
+
+- **Rates:** the year's averages, from the sources the full build reads, which needs a place where they can be reached.
+- **Prices:** most countries' 2026 indices come out during 2027.
+- **To decide with the user:** what a year that has just ended shows until then. For example, the latest rates and prices, as before, with a note that the year's own aren't out.

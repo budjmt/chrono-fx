@@ -462,6 +462,24 @@ describe('currencies named in text', () => {
 		expect(found('En los siglos XVII y XVIII', [], 'X-CLT')).toEqual([]);
 	});
 
+	it('reads a name cut short before a coinage it shares, and nowhere else', () => {
+		const text =
+			'Design-wise, Parthian coinage was based on Seleucid and Achaemenid satrapal coinage.';
+		// Satrapal coins have no entry: not the Great King's siglos.
+		expect(found(text, [], 'X-XPA')).toEqual(['Seleucid=X-XSE']);
+		for (const other of [
+			'The Parthians gradually challenged Seleucid rule over Iran',
+			'the Seleucid and Parthian empires',
+			'Seleucid and Parthian kings. Their coinage',
+			'Seleucid, Parthian and Bactrian kings struck coinage',
+			'Roman and Byzantine coinage'
+		])
+			expect(found(other, [], 'X-XPA'), other).toEqual([]);
+		expect(found('based on the 0.5 Lydian Siglos of 10.73-10.92 grams', [], 'X-XPS')).toEqual([
+			'Lydian Siglos=X-XLS'
+		]);
+	});
+
 	it('leaves out the currency whose own text it is, by any of its codes', () => {
 		expect(found('AFA became AFN, worth one euro', [], 'AFN')).toEqual(['euro=EUR']);
 	});

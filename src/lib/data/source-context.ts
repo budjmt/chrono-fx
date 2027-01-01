@@ -2141,7 +2141,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'The Lydian stater by its gold: the electrum stater of about 14.1 g, 45–55% gold (E), from about 650 BCE; Croesus’s gold stater of 10.7 g from about 550 BCE, then 8.1 g, struck until about 520 BCE (D).'
+			'The Lydian stater by its gold: the electrum stater of about 14.1 g, 45–55% gold (E), from about 650 BCE; Croesus’s gold stater of 10.7 g from about 550 BCE, then 8.1 g, struck until about 520 BCE (D). Also his silver stater of 10.7 g, ten to the gold one (D).'
 	},
 	'wiki-parthian': {
 		group: 'fx',

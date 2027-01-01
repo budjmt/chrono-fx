@@ -752,6 +752,7 @@ export const ALSO: Record<
 		['h:Satavahana Dynasty', 125, 196, true]
 	],
 	'X-XLY': [['h:Achaemenid Empire', -545, -500, true]],
+	'X-XLS': [['h:Achaemenid Empire', -545, -500, true]],
 	'X-INM': [
 		['h:Maratha Empire', 1718, 1819, true],
 		['h:British East India Company', 1757, 1834, true]

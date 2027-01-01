@@ -11,6 +11,7 @@ import { book, doc, read, wiki, type Citation } from './cite.js';
 import { HARIGAMI, HSUS } from './sources/crop-units.js';
 import { GUINEA } from './sources/bullion.js';
 import { GUYER_PALLAVER } from './sources/africa-money.js';
+import { ANU_SIGLOS } from './sources/ancient.js';
 
 export interface CuratedMultiple {
 	name: string;
@@ -1549,6 +1550,15 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 					'sale of a Gallic slave girl called Fortunata for 600 denarii, equal to 2,400 sestertii'
 				])
 			)
+		}
+	],
+	// Twenty sigloi, or ten staters, to the gold stater (R-182).
+	'X-XLS': [
+		{
+			name: 'siglos',
+			plural: 'sigloi',
+			also: ['half-stater', 'half-staters', 'half stater', 'half staters'],
+			values: always(0.5, 'B', 'half a silver stater', ANU_SIGLOS)
 		}
 	],
 	// 60 minae of 100 drachmae (derived: 6,000 / 60) to the talent.

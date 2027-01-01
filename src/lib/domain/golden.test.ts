@@ -6070,6 +6070,11 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(g('X-XLY', -600, 'XAU'), 14.1 * 0.5 + (14.1 * 0.5) / 13.3, 1e-5);
 		expect(run(1, 'X-XLY', -600, 'XAU', -600, 'cti')).toMatchObject({ tier: 'E' });
 		near(g('X-XLY', -530, 'XAU'), 8.1, 1e-5);
+		// Croesus's silver (R-182): 10.7 g, and about ten to his gold stater, by the metals' prices.
+		near(g('X-XLS', -530, 'XAG'), 10.7, 1e-5);
+		expect(run(1, 'X-XLS', -530, 'XAG', -530, 'cti')).toMatchObject({ tier: 'D' });
+		near(amount(run(1, 'X-XLY', -530, 'X-XLS', -530, 'cti')), 10, 0.05);
+		expect(run(1, 'X-XLS', -551, 'XAG', -551, 'cti').ok).toBe(false);
 		near(g('X-XPS', -450, 'XAG'), 5.5 * 0.975, 1e-5);
 		expect(run(1, 'X-XPS', -450, 'XAG', -450, 'cti')).toMatchObject({ tier: 'C' });
 		near(g('X-XPS', -350, 'XAG'), 5.5 * 0.945, 1e-5);

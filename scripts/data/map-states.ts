@@ -171,6 +171,7 @@ export const STATES: Record<CurrencyId, string[]> = {
 	'X-XBT': ['Byzantine Empire'],
 	'X-TNC': ['Carthage'],
 	'X-XLY': ['Lydia'],
+	'X-XLS': ['Lydia'],
 	'X-XPD': ['Achaemenid Empire'],
 	'X-XPS': ['Achaemenid Empire'],
 	'X-XSE': ['Seleucid Empire'],

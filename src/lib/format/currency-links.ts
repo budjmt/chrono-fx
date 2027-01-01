@@ -24,6 +24,8 @@ const NAMES: Record<CurrencyId, string[]> = {
 	],
 	'X-RUA': ['assignat ruble', 'assignation ruble'],
 	GBP: ['English pound', 'English pound sterling'],
+	// The full unit, of which the later Persian siglos was half.
+	'X-XLS': ['Lydian siglos', 'Lydian silver'],
 	MXP: ['Mexico dollar', 'Mexican silver dollar', 'Mexican silver peso'],
 	// The peso of 8 soles, Bolivia's silver coin before the boliviano.
 	'X-BOS': ['Bolivian silver peso'],
@@ -380,6 +382,11 @@ const OWNED = new RegExp(
 	String.raw`(?:^|([\p{L}.,;:]+)\s+)(\p{Lu}[\p{L}\p{M}-]*(?:\s+(?:of\s+)?\p{Lu}[\p{L}\p{M}-]*){0,3})(?:['’]s|(?<=s)['’])\s+(${ADJECTIVES})$`,
 	'u'
 );
+/**
+ * After a word: "Seleucid and Achaemenid satrapal coinage" is "Seleucid coinage and …". Only where the
+ * sentence itself goes on to the coinage, up to four words later and with nothing between but words.
+ */
+const AND_COINAGE = /^\s+(?:and|or)\s+(?:[\p{L}\p{M}-]+\s+){1,4}coinage\b/u;
 /** Capitals that are no part of the owner's name: "What Colombia's peso". */
 const NOT_OWNER = /^(?:What|The|Also|Between|In|When|While|Until|And|But|By|Of|From|To)\s+/;
 /** "The old ", "10,000 old ", "the previous gold " before a unit, and "new ". */
@@ -1128,6 +1135,11 @@ export class CurrencyNames {
 				.map((w) => w.key)
 				.join(' ');
 			const unit = end === i ? this.#unit(key) : undefined;
+			const cut =
+				end === i && /^\p{Lu}/u.test(words[i]!.raw) && AND_COINAGE.test(text.slice(words[i]!.end))
+					? this.#names.get(`${key} coinage`)
+					: undefined;
+			if (cut?.size === 1) return { id: [...cut.keys()][0]!, count: 1 };
 			if (unit !== undefined) {
 				const start = words[i]!.start;
 				const told = text.slice(Math.max(0, start - 90), start);

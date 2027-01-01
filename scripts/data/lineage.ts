@@ -538,6 +538,7 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 		'Argentine peso moneda nacional',
 		'The peso moneda nacional replaced the Argentine real at a rate of one to eight.'
 	],
+	['Croeseid', '20 silver coins of 5.35 grams (weight of the future Achaemenid Siglos)'],
 	[
 		'Croeseid',
 		'Under Darius I, the minting of Croeseid in Sardis was then replaced by the minting of Darics and Sigloi, probably around 515 BC.'
@@ -5995,6 +5996,11 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Croeseid', '2026-12-15'),
 		informational: true,
 		note: 'The daric replaced the light gold stater of 8.1 g with about 8.05 g of gold, so about one for one (derived). The catalogue starts the daric in 500 BCE. Each converts by its own gold, not through this link.'
+	}),
+	link('X-XLS', 'X-XPS', '-0499', 0.501, 'D', {
+		...WIKI('Croeseid', '2027-01-01'),
+		informational: true,
+		note: 'Darius’s siglos kept the weight of the Lydian half-stater: “20 silver coins of 5.35 grams (weight of the future Achaemenid Siglos)”. By silver, 10.7 g against about 5.36 g, half a stater to the siglos (derived). The catalogue starts the Persian siglos in 500 BCE. Each converts by its own silver, not through this link.'
 	}),
 	link('X-XPS', 'X-XAR', '-0329', 1.21, 'D', {
 		...WIKI('Daric', '2026-12-15'),
