@@ -4665,9 +4665,9 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
     its flourish has a straight bar and sharp diagonals, where the print's is two round loops and a curl. No font was found with the print's form: the
     Initiative's database lists the character ("marked small letter m sign") only in Cardo (a plain "m"), Junicode and Palemonas (both with the bar).
     Its site, mufi.info, checks for bots, so it was read in the user's browser after the user had passed the check.
-    **Redrawn the same day** in pen strokes, as the user asked: the trace of the averaged ink had made the "m" a blob and lost the thick and thin.
-    Each stroke now runs down the middle of the printed line with its width there, after the sharpest two of the five prints: heavy, pointed
-    downstrokes and hairlines for the "m", and the swoop as a stylised S in one stroke.
+    **Redrawn the same day** by hand over the sharpest two of the five prints, as the user asked: the trace of the averaged ink had made the "m" a
+    blob and lost the thick and thin. The "m" is as a flat nib writes it, with straight downstrokes, slanting feet and hairlines that run on from the
+    cut of each foot. The swoop is a stylised S in one line, its spine unbroken from the top of the loop into the hook.
     **The text under it is "Marck"**, a ligature as Lübeck's "Mk." is. The same book prints the word (n213, "Tal / Daler / Marck / Skilling"). No
     shorter form in letters was found in Danish print before 1713: the OCR of about 20 books was searched (arithmetics of 1552–99, recesses and
     ordinances of 1551–90, the war articles of 1678, Huitfeldt's chronicle of 1652, which has "Marck" about 230 times), but that of the

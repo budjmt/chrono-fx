@@ -4,114 +4,90 @@
  * same piece of type five times. The five were laid over each other and averaged, which takes out the
  * blots and the paper's grain.
  *
- * It is drawn as a pen writes it, each stroke a path down the middle of the printed line with the width the
- * line has there. An outline of the averaged ink lost that: the clots at the joins made the "m" a blob. In
- * the sharpest of the five its downstrokes are heavy and end in points, with hairlines rising between
- * them. The swoop is read as a looped S in one stroke: up from the "m", over the top loop, down the spine,
- * round the lower bowl and out in a curl (the user's choices, 2027-01-01).
+ * It is drawn by hand over the two sharpest of the five, since an outline of the averaged ink blurs the
+ * strokes together. The "m" is as a flat nib writes it: straight downstrokes with slanting feet, and
+ * hairlines that run on from the cut of each foot to the next peak. The swoop is read as an S in one
+ * line, with the spine unbroken from the top of the loop into the hook (the user's choices, 2027-01-01).
  *
  * All in the scan's pixels, y down.
  */
 import clipper from 'clipper-lib';
 import opentype, { type Path } from 'opentype.js';
 
-/** The strokes: points of the middle of each, and its width there. */
-const STROKES: Pen[][] = [
-	// The first downstroke, from its curled head.
-	[
-		[17.5, 79, 7],
-		[19.5, 74, 13],
-		[25, 74.5, 16],
-		[28.3, 84, 16],
-		[30, 97, 16],
-		[31, 110, 15],
-		[31.3, 121, 11.5],
-		[31.2, 129, 7],
-		[31, 134, 2.5]
-	],
-	// Hairline up.
-	[
-		[33, 121, 5],
-		[39.5, 109.5, 4.8],
-		[47, 96, 4.5],
-		[54, 82.5, 4],
-		[59, 72, 2.5]
-	],
-	// The second downstroke.
-	[
-		[60, 60, 2.2],
-		[59.8, 67, 7],
-		[60.3, 77, 11.5],
-		[61.8, 90, 14],
-		[63.8, 103, 14],
-		[65.8, 114, 11],
-		[67.2, 121.5, 6.5],
-		[67.6, 126.5, 2.5]
-	],
-	// Hairline up.
-	[
-		[68.5, 117, 5],
-		[74.5, 105, 4.8],
-		[80, 94, 4.5],
-		[85, 82.5, 4],
-		[87.5, 75.5, 2.5]
-	],
-	// The third, slanting into the swoop.
-	[
-		[85.8, 71, 2.2],
-		[86.8, 76, 7.5],
-		[90, 82.5, 14],
-		[96, 91, 17.5],
-		[102.5, 99.5, 16.5],
-		[108, 108, 12],
-		[111.5, 114.5, 8],
-		[112.5, 118, 6]
-	],
-	// The swoop.
-	[
-		[110, 107, 5],
-		[116, 98, 5.5],
-		[126, 84.5, 5.3],
-		[138, 74, 7.5],
-		[148, 63, 11],
-		[152.5, 50, 12.5],
-		[148.5, 38.5, 10.5],
-		[139, 31.5, 7.5],
-		[127, 29.5, 6.5],
-		[114.5, 33, 7.5],
-		[106, 42, 8],
-		[104, 53, 7],
-		[109, 64, 5.5],
-		[117, 75, 5],
-		[126, 83, 5.5],
-		[138, 88.5, 6],
-		[150, 94, 8],
-		[157.5, 101.5, 11],
-		[159.5, 110.5, 12],
-		[156, 119, 9.5],
-		[147, 124, 6.5],
-		[135, 123.5, 5.5],
-		[123, 120, 5.5],
-		[113.5, 118, 6.5],
-		[106.5, 121.5, 8.5],
-		[101.5, 130, 11],
-		[100, 143, 12.5],
-		[103, 156, 11],
-		[110.5, 165.5, 8.5],
-		[121, 171, 7],
-		[133, 171, 7],
-		[143, 167, 6.5],
-		[149.5, 161.5, 4.5]
-	]
+/** The "m", as an outline in SVG's commands. */
+const LETTER = `
+	M13.4 86.4
+	C11.4 81 12.2 74.5 16.2 70.4
+	C19.6 66.6 25.6 65 30 67.2
+	C34 69.2 35.6 74 36.3 79.5
+	Q37.6 91 39.6 103.6
+	Q48.5 83.5 60.6 58.6
+	L64 60.4
+	Q66.6 80 71.6 99
+	Q77 84.5 84 67.8
+	L87.2 69.4
+	Q97.5 83.5 110.5 98.5
+	L116 102
+	L109 118
+	L104.2 118
+	Q93.5 107.5 82.4 97.4
+	Q76.6 110.5 67.6 127
+	L63.4 126.4
+	Q59.6 109.5 55 91.6
+	Q43.6 110.5 33 135.6
+	L28.4 135.4
+	Q23.4 112 21.6 90
+	C21.4 85.4 20.8 81.6 19.2 81
+	C17.6 80.6 16.6 83.4 16.4 87.2
+	Z
+`;
+
+/**
+ * The swoop, as one stroke: points of its middle, and its width there. From the spine round the bowl, up
+ * through the crossing and over the loop, then down through the crossing again into the hook.
+ */
+const SWOOP: Pen[] = [
+	[108, 117, 6],
+	[122, 120.3, 6.2],
+	[135, 123.8, 6.2],
+	[147, 124.2, 7.2],
+	[155.8, 119, 9.5],
+	[159.5, 110.5, 11.5],
+	[157.5, 101.5, 10.8],
+	[150, 94, 8],
+	[138, 88.5, 6.2],
+	[126, 83, 5.8],
+	[117, 75, 5.6],
+	[109, 64, 6],
+	[104, 53, 7.2],
+	[106, 42, 8.2],
+	[114.5, 33, 7.5],
+	[127, 29.5, 7],
+	[139, 31.5, 8.2],
+	[148.7, 38.8, 10.8],
+	[152.8, 50.3, 12.6],
+	[148.6, 62.8, 11.2],
+	[138, 74.2, 8.6],
+	[126, 84.8, 7.6],
+	[115.3, 96.3, 8],
+	[107.4, 109, 9],
+	[102, 123, 10.6],
+	[99.4, 138, 12.2],
+	[101, 152, 11.5],
+	[107.8, 163.8, 9.8],
+	[118.8, 170.6, 8.2],
+	[131, 171.2, 7.6],
+	[142, 167.2, 7.2],
+	[149.5, 162, 5.5]
 ];
 
 /** Where the sign begins and ends, and the line its first foot stands on. */
-const [LEFT, RIGHT, BASELINE] = [12.6, 165.5, 133];
+const [LEFT, RIGHT, BASELINE] = [12.2, 164.5, 133];
 /** So that the sign stands as high as the figures beside it. */
 const SCALE = 6.5;
 const SIDE = 40;
 /** Corners where strokes join are rounded off by this much. */
-const SOFT = 0.45;
+const SOFT = 0.35;
 /** Clipper counts in whole numbers. */
 const UNIT = 100;
 
@@ -143,6 +119,56 @@ function smooth(pens: Pen[], n = 14): Pen[] {
 	return [...out, pens.at(-1)!];
 }
 
+/** The corners and curves of an outline in M, L, Q and C commands, as points. */
+function points(outline: string, n = 12): [number, number][] {
+	const out: [number, number][] = [];
+	for (const [, command, rest] of outline.matchAll(/([MLQC])([^MLQCZ]*)/g)) {
+		const xs = rest!.trim().split(/\s+/).map(Number);
+		const given = xs.flatMap((x, i): [number, number][] => (i % 2 ? [] : [[x, xs[i + 1]!]]));
+		if (command === 'M' || command === 'L') {
+			out.push(...given);
+			continue;
+		}
+		const all = [out.at(-1)!, ...given];
+		for (let step = 1; step <= n; step++) {
+			const t = step / n;
+			// De Casteljau: points between, until one is left.
+			let level = all;
+			while (level.length > 1)
+				level = level
+					.slice(1)
+					.map(([x, y], i) => [level[i]![0] * (1 - t) + x * t, level[i]![1] * (1 - t) + y * t]);
+			out.push(level[0]!);
+		}
+	}
+	return out;
+}
+
+/** The round nib at one place. */
+const disc = ([x, y, width]: Pen, n = 48) =>
+	Array.from({ length: n }, (_, k) => {
+		const turn = (k / n) * 2 * Math.PI;
+		return at(x + (width / 2) * Math.cos(turn), y + (width / 2) * Math.sin(turn));
+	});
+
+/** The smallest outline with no hollows around `ring`'s points. */
+function around(ring: Ring): Ring {
+	const sorted = ring.toSorted((a, b) => a.X - b.X || a.Y - b.Y);
+	const half = (points: Ring) => {
+		const out: Ring = [];
+		for (const p of points) {
+			for (let n = out.length; n > 1; n = out.length) {
+				const [a, b] = [out[n - 2]!, out[n - 1]!];
+				if ((b.X - a.X) * (p.Y - a.Y) - (b.Y - a.Y) * (p.X - a.X) > 0) break;
+				out.pop();
+			}
+			out.push(p);
+		}
+		return out.slice(0, -1);
+	};
+	return [...half(sorted), ...half(sorted.toReversed())];
+}
+
 /** Each ring moved out (or in) by `by`. */
 function offset(rings: Ring[], by: number): Ring[] {
 	const mover = new ClipperOffset(2, 2);
@@ -156,26 +182,10 @@ export function danishMark(): { path: Path; advance: number } {
 	const all = new Clipper();
 	const add = (ring: Ring) =>
 		all.AddPaths([Clipper.Area(ring) >= 0 ? ring : ring.reverse()], PolyType.ptSubject, true);
-	for (const pens of STROKES.map((stroke) => smooth(stroke)))
-		pens.forEach(([x, y, width], i) => {
-			add(
-				Array.from({ length: 32 }, (_, k) => {
-					const turn = (k / 16) * Math.PI;
-					return at(x + (width / 2) * Math.cos(turn), y + (width / 2) * Math.sin(turn));
-				})
-			);
-			const next = pens[i + 1];
-			if (!next) return;
-			const [dx, dy] = [next[0] - x, next[1] - y];
-			const far = Math.hypot(dx, dy);
-			const [nx, ny] = [-dy / far / 2, dx / far / 2];
-			add([
-				at(x + nx * width, y + ny * width),
-				at(next[0] + nx * next[2], next[1] + ny * next[2]),
-				at(next[0] - nx * next[2], next[1] - ny * next[2]),
-				at(x - nx * width, y - ny * width)
-			]);
-		});
+	add(points(LETTER).map(([x, y]) => at(x, y)));
+	// A round nib from each point to the next: the outline around both of its places.
+	const pens = smooth(SWOOP);
+	pens.slice(1).forEach((to, i) => add(around([...disc(pens[i]!), ...disc(to)])));
 	const joined: Ring[] = [];
 	all.Execute(ClipType.ctUnion, joined, PolyFillType.pftNonZero, PolyFillType.pftNonZero);
 	// Out, in past where it was, and out again: notches fill and burrs go, and the rest stays.
