@@ -200,7 +200,17 @@ les mêmes raisons" (p. 250), so the lack of bone beads proves little.
   ([_Intento de delimitación del territorio de los grupos étnicos Pastos y Quillacingas_, 1991, p. 89](https://babel.banrepcultural.org/digital/collection/p17054coll5/id/14)). Charcoal from the heap is 1,450 ± 100 years old (p. 129), which they put at about the 6th century (p. 93).
   None of the book's figures shows it. At La Esperanza, a Tuza heap dated to 1410 ± 80, the 32 worked bones were mostly awls and chisels, and no bead is mentioned (p. 86).
 - **Not read:** Bray, ["Temporal Plurality and Temporal Transgressions"](https://doi.org/10.1007/s10761-018-0487-9) (2019), on an early colonial tomb at Shanshipampa, south of the Pastos' country. It isn't
-  free to read. A search engine's summary speaks of Spanish glass beads there.
+  free to read. A search engine's summary speaks of Spanish glass beads there. Nor was Cárdenas-Arroyo's _Arqueología del Valle de Atríz_ (Alzani, 2020), the fullest report on Maridíaz, found free to read.
+
+**Two shell necklaces that could be shown.** The Museo del Oro's online catalogue (read 2027-01-01) has 28 objects of late highland Nariño ("Nariño Tardío", 600–1700), and none is of bone. Two are necklaces of shell.
+Clark Manuel Rodríguez's photographs of them are under CC BY-NC-ND 4.0, so they may be shown, but only whole.
+
+- [K01110](https://colecciones.banrepcultural.org/es/documento/collar-de-cuentas-cilindricas-con-colgante/63a069045d96b8790f2878e2): a long string of red and white beads, of _Spondylus_ and other shell, with a pendant. The museum sets beside it
+  Oviedo's words of 1526 on the strings called _chaquira_. It gives the find place only as Colombia.
+- [K00401](https://colecciones.banrepcultural.org/es/documento/collar-de-cuentas-cilindricas/63a069045d96b8790f285f84): strands of small shell beads, 0.4 cm wide, with gold ones between them, from La Cruz, in Nariño.
+
+Both are probably from graves (inferred), and neither has a closer date. K01110 is the nearer to the records, which speak of red or white beads. But it doesn't settle whether the money was of bone or shell,
+so it isn't reasonably certain to be the money. Showing it is for the user to decide.
 
 **The Quijos (`X-ECQ`): bone beads from their country, shown since 2027-01-01.** The Musée du quai Branly has two strings of small bone beads, from rays' tails, with a few of glass, from
 "villages de Loreto et Avila" on the upper Napo: 71.1930.39.43 and 71.1930.39.44, given by Robert de Wavrin in 1930. Ávila was one of the Spaniards' towns among the Quijos. Oberem (1980, p. 145)
