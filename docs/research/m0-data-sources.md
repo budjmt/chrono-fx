@@ -6280,3 +6280,42 @@ Prices rise 79% from 1997 to 2020; the GDP deflator had 112%. All were read in t
   indiction.
 - **Not reached:** Masaki (2025) answered 429, Dansk Mønt's page on Galster is gone, and Wikipedia's API refused after
   four articles, so those pages keep what they had or use the cached copies.
+## A string of Zhou cowries in bronze (2027-01-01, R-178)
+
+**Result:** no rate. Nothing that could be read gives a string (朋, _peng_) in bronze, grain or any other money, so `X-CNS` stays unvalued. This doesn't show that specialists give none: three papers that may were not reached (below).
+
+**The vessels that bear on it**
+
+| Vessel                  | Date                                       | What it says                                                                            | Why it gives no rate                                                       |
+| ----------------------- | ------------------------------------------ | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Kang ding 亢鼎          | Early Western Zhou                         | A jade for 50 strings; the seller then gives the messenger 2 _jun_ of bronze (“金二匀”) | The bronze is a guest's gift to the messenger, not the price of the shells |
+| Ren ding 任鼎           | Early or middle                            | The king “buys” (買) all that was offered, and gives meat, drink and herbs              | No cowries or bronze are counted                                           |
+| Geng Ji zun 庚姬尊      | Early                                      | 30 strings and 20 _lüe_ of another thing, given together                                | Two gifts side by side, not one for the other                              |
+| Ju Bo Huan gui 遽伯睘簋 | King Cheng, or the end of the Western Zhou | “用貝十朋又四朋”, 14 strings used for the vessel                                        | Includes the work as well as the metal, and may not be ancient (below)     |
+| Qiu Wei he 裘衛盉       | King Gong, year 3                          | Goods at 80 and 20 strings; 10 and 3 fields given                                       | The size of a field isn't known. **Derived:** 8 and 6.7 strings a field    |
+| Hu ding 曶鼎            | Middle or late                             | Five people for 100 _lüe_                                                               | A price of people, and from another reign than any price in cowries        |
+
+Texts: [Gong 2026](https://doi.org/10.5281/zenodo.24329683), a preprint, pp. 11–12, 19 and 21–25; [Chinese Wikipedia, 朋](<https://zh.wikipedia.org/wiki/朋_(貨幣單位)>) for the Geng Ji zun and the Ju Bo Huan gui.
+
+- **The Ju Bo Huan gui** is the only text that sets cowries against something of bronze.
+  - Li Xueqin reads the 14 strings as what it cost ([a copy of an article](https://kknews.cc/zh-cn/culture/5vgzzn8.html): “李学勤先生认为‘用贝十朋又四朋’是记录了这件簋的造价”). Tang Lan has them pay for “铸器所用原料等费用”, the materials and other costs ([Liu Yuan](https://news.qq.com/rain/a/20230328A06TZH00)).
+  - Li Yung-ti says it “is almost certainly not ancient; it is an archaistic bronze” (2003, seen only as a search engine's extract). A post on Toutiao says that tests have since shown it genuine, with no source.
+  - Guo Moruo dates it to “西周末年”, the end of the Western Zhou ([text](http://guomoruo.cssn.cn/gmr/gmr_zxyd/zxyd_sxwzxd/201610/t20161028_3254791.shtml)). Others say King Cheng. So no weight of it was used to work out a rate.
+- **The weight of the _lüe_** ranges too widely to use. [ChinaKnowledge](http://www.chinaknowledge.de/History/Zhou/zhou-econ-currency.html) gives 7.5 g “in the Yellow River plain and in the southern Zhou empire”, 104 g in the north, about 1,280 g under the Warring States, and about 1,400 g in another paragraph.
+- **Shells on a string.** Ten is the usual view, after Wang Guowei; 2, 5 and 200 have been argued.
+  - Kakinuma finds no fixed number: “编成一朋的宝贝种类、数量都很不规则” ([Ōnishi 2025](https://ccj.pku.edu.cn/Article/DownLoad?id=670640169799749&type=ArticleFile), p. 9). A [report of his talk](https://www.xianqin.org/blog/archives/1960.html) says the finds show no rule. The note in the app now says so.
+- **Was it money?** Liu Yuan has cowries used in exchange as a measure of worth, but Zhou gifts of them not simply as money. Kakinuma has them priced and exchanged without being true money (Ōnishi, p. 9). A [review of von Glahn's history](https://www.cuhk.edu.hk/ics/journal/articles/v66p220.pdf) (p. 223) has them as “a measure of value”, not “a means of exchange”.
+
+**Rates met and not used**
+
+- **1 _lüe_ = 1½ strings:** [a blog](https://www.jianshu.com/p/d3b7cfc1f5bc), with no source, and with five shells to the string.
+- **1 _lüe_ = 1 string:** the collectors' article already ruled out. It joins two reigns and rests on prices of people.
+- **9.49 shells to a _jin_ of bronze:** an answer on Zhihu, from the Ju Bo Huan gui's weight; seen only in search results.
+
+**Not reached**
+
+- **Cai Yunzhang 1989**, on what Western Zhou money bought. [Li's references](https://www.academia.edu/16211440/Art_and_Archaeology_of_the_Sichuan_Basin) and Gong cite it. By its abstract, seen in search results, it rests on the Ju Bo Huan gui, the Qiu Wei he, the Ge Bo gui and the Hu ding.
+- **Yang Chong 2022.** [Abstract](https://openurl.ebsco.com/contentitem/gcd:157826341): a set of farm tools held 1,250 g of bronze, worth over three months of a slave's net income by “the bronze prices provided by the inscriptions”. In which money isn't said.
+- **Zhu Fenghan's paper:** searched in Chinese and English. Only the reports of the 2021 conference came up.
+- **Zhou Xiang 2019**, on the Qiu Wei he and the Kang ding: the [free page](https://m.fx361.com/news/2019/0404/11515621.html) stops after the first inscription.
+- **Sites that refused:** Zhihu asks for a check, so it was left. Scribd has a copy of Li that its publisher didn't put there, and it wasn't opened.

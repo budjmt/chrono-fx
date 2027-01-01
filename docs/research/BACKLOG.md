@@ -216,7 +216,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-175](#r-175) | Blank places on the map, also those a note explains                              | P3  | open       | Claude Code |                                              |
 | [R-176](#r-176) | Where digital assets were legal, restricted or banned, by year                   | P3  | handed-off | Claude Code |                                              |
 | [R-177](#r-177) | Morocco's copper falus as a currency of its own                                  | P3  | done       | Claude Code |                                              |
-| [R-178](#r-178) | What a string of Zhou cowries was worth in metal                                 | P3  | claimed    | Claude Code |                                              |
+| [R-178](#r-178) | What a string of Zhou cowries was worth in metal                                 | P3  | blocked    | Claude Code |                                              |
 | [R-179](#r-179) | Wheat, gold and silver to today: hand over to a price index                      | P2  | done       | Claude Code |                                              |
 | [R-180](#r-180) | Kyrgyz sheep, horses and lambskins as money                                      | P3  | claimed    | Claude Code |                                              |
 | [R-181](#r-181) | Cattle as money: what is left to check                                           | P3  | claimed    | Claude Code |                                              |
@@ -8202,16 +8202,18 @@ _Archives marocaines_ XI (1907), which Beyda follows and which was not found onl
 
 P3 · Suited to: Deep Research · Origin: user request of 2026-12-31 · No brief
 
-**Claimed 2027-01-01** by Claude Code, in its own worktree.
+**Blocked 2027-01-01 (Claude Code):** no rate was found in anything that could be read, and `X-CNS` stays unvalued. Three papers may give one and need a library. [The evidence](m0-data-sources.md#a-string-of-zhou-cowries-in-bronze-2027-01-01-r-178) has the vessels, the weights of the _lüe_ and what was read.
+
+- **To get first:** 蔡运章 (Cai Yunzhang), 西周货币购买力浅论, _中国钱币_ 1989/1, pp. 31–37 (also in his 甲骨金文与古史新探, 1996). It is about what Western Zhou money bought.
+- **Then:** 杨冲 (Yang Chong), 西周青铜农具普及状况刍议, _农业考古_ 2022/3, pp. 124–127, which takes a price of bronze from the inscriptions; and 朱凤瀚 (Zhu Fenghan)'s paper, 由亢鼎、任鼎谈到“買”, of which only a report was found.
+- **Before using a rate from them:** see whether it rests on the Hu ding (the price of five people) or on the Ju Bo Huan gui (perhaps not ancient). If on the first, it is for the user to decide.
 
 `X-CNS`, the cowrie of the Western Zhou (1042–900 BCE), is in the catalogue with no value, by the user's decision of 2026-12-31. It is marked `unvalued`, so nothing
 converts to or from it and the app says why. Remove the mark once a rate is found.
 
 - **Question:** what was a string (朋, _peng_) of cowries worth in bronze by weight (寽, _lüe_), grain, or any other money? How many shells were on a string?
-- **Best lead:** 朱凤瀚 (Zhu Fenghan) explored the conversion of 貝 to 寽 in a paper on the Kang ding and the Ren ding. The
-  [National Museum's report](https://www.chnmuseum.cn/yj/kydt/202110/t20211021_251801.shtml) (2021) prints no figure, and the paper itself was not found.
 - **Not usable:** 1 _peng_ = 1 _lüe_, in a collectors' article (coin.shouxi.com, 2015). It joins the price of a slave under King Cheng to one on the Hu ding, from another reign. The weight of the _lüe_ is disputed too.
-- **Not read:** Yung-ti Li (2003) beyond its abstract; Ma Chengyuan (2000), who published the Kang ding; Huang Xiquan; Yang Bin; Kakinuma; Cook and Goldin (2016), pp. 88–89.
+- **Still not read:** Yung-ti Li (2003), beyond its abstract, its references and sentences in a search engine; Ma Chengyuan (2000); Zhou Xiang (2019), beyond its opening; Huang Xiquan, beyond an abstract; Yang Bin; Kakinuma, except through others; Cook and Goldin (2016), pp. 88–89.
 - **The Shang, left out:** no price or purchase in cowries was found. The inscriptions read record gifts (Heji 29694 and 40073, the Xiaochen Yi jia). Li's abstract puts their use as a standard of value in the
   middle Western Zhou, and Peng Xinwei puts their use as money at the change from Shang to Zhou. Huang Xiquan infers that they were money under the Shang. A Shang inscription with a price would change this;
   its sign would be the oracle-bone form.
