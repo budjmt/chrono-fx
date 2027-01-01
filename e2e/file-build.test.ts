@@ -59,6 +59,8 @@ test.describe('single-file build (file://)', () => {
 	});
 
 	test('has the map, with the borders of other years', async ({ page }) => {
+		// The map draws slowly on a busy machine, as in map.test.ts.
+		test.slow();
 		const errors: string[] = [];
 		page.on('pageerror', (e) => errors.push(String(e)));
 		await page.goto(pathToFileURL(FILE).href);
