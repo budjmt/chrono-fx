@@ -312,6 +312,9 @@
 	const labelOf = (t: Tier | null) => (t ? TIER_INFO[t].label : 'No data');
 	/** The tiers on this track, in order, for the legend. Not "months only": too few years to see. */
 	const present = $derived(TIERS.filter((t) => bands.some((b) => b.tier === t)));
+	/** Some years have no data: no level, so the legend has it with the marks, if there are any. */
+	const blank = $derived(bands.some((b) => b.tier === null));
+	const hasMarks = $derived(shown.length > 0 || shownSpans.length > 0);
 
 	const valueText = (y: Year | undefined) => {
 		if (y === undefined) return undefined;
@@ -335,6 +338,30 @@
 			class="span-key"
 			class:by-month={detail === 'month'}
 		></i>{/if}
+{/snippet}
+
+{#snippet levelKey(t: Tier | null)}
+	{@const label = labelOf(t)}
+	<Flyout label="{label}: which years, and why" title="{label}: which years, and why?" class="key">
+		{#snippet trigger()}
+			<i class="swatch tier-fill-{t ?? 'none'}"></i>{label}
+		{/snippet}
+		<p class="fly-head">
+			<i class="swatch tier-fill-{t ?? 'none'}"></i>
+			<strong>{t ? `${t} · ${label}` : label}</strong>
+		</p>
+		{#if t}<p class="fly-desc">{TIER_INFO[t].description}</p>{/if}
+		<ul class="ranges">
+			{#each explain?.(t) ?? [] as r (r.from)}
+				<li>
+					<span class="years">{formatYears(r.from, r.to)}</span>
+					{#if t}<WhyList reasons={r.reasons} />{:else}<span class="muted">
+							No exchange rate or price data for these years.
+						</span>{/if}
+				</li>
+			{/each}
+		</ul>
+	</Flyout>
 {/snippet}
 
 {#if year !== undefined}
@@ -477,40 +504,16 @@
 				{/if}
 			</div>
 		</div>
-		{#if present.length > 1 || bands.some((b) => b.tier === null) || shown.length || shownSpans.length}
+		{#if present.length > 1 || blank || hasMarks}
 			<!-- Each level explains, on click, which years have it and why. Screen readers also get
 			     each year's level from aria-valuetext. -->
 			<div class="legend">
-				<div class="legend-row">
-					{#each [...present, ...(bands.some((b) => b.tier === null) ? [null] : [])] as t (t)}
-						{@const label = labelOf(t)}
-						<Flyout
-							label="{label}: which years, and why"
-							title="{label}: which years, and why?"
-							class="key"
-						>
-							{#snippet trigger()}
-								<i class="swatch tier-fill-{t ?? 'none'}"></i>{label}
-							{/snippet}
-							<p class="fly-head">
-								<i class="swatch tier-fill-{t ?? 'none'}"></i>
-								<strong>{t ? `${t} · ${label}` : label}</strong>
-							</p>
-							{#if t}<p class="fly-desc">{TIER_INFO[t].description}</p>{/if}
-							<ul class="ranges">
-								{#each explain?.(t) ?? [] as r (r.from)}
-									<li>
-										<span class="years">{formatYears(r.from, r.to)}</span>
-										{#if t}<WhyList reasons={r.reasons} />{:else}<span class="muted">
-												No exchange rate or price data for these years.
-											</span>{/if}
-									</li>
-								{/each}
-							</ul>
-						</Flyout>
-					{/each}
-				</div>
-				{#if shown.length || shownSpans.length}<div class="legend-row">
+				{#if present.length || !hasMarks}<div class="legend-row">
+						{#each present as t (t)}{@render levelKey(t)}{/each}
+						{#if blank && !hasMarks}{@render levelKey(null)}{/if}
+					</div>{/if}
+				{#if hasMarks}<div class="legend-row">
+						{#if blank}{@render levelKey(null)}{/if}
 						{#each MARK_KINDS as k (k.kind)}
 							{@const list = shown.filter((m) => m.kind === k.kind)}
 							{#if list.length}
@@ -890,7 +893,7 @@
 		border-radius: 0;
 		background: var(--surface);
 	}
-	/* Tiers, then marks, each from a new line; each wraps when its line is full. */
+	/* Tiers, then “No data” and the marks, each from a new line; each wraps when its line is full. */
 	.legend {
 		display: flex;
 		flex-direction: column;

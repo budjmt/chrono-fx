@@ -126,13 +126,17 @@ test('enlarged text doesn’t push a pinned side out of the panel', async ({ pag
 });
 
 test('the legend has the levels on one line and the marks on the next', async ({ page }) => {
-	// A new year has no data at first, and “No data” makes a fifth level, which doesn't fit.
-	await page.clock.setFixedTime(new Date('2026-12-28T12:00:00Z'));
 	await ready(page, PINNED);
 	const rows = page.locator('#to-pin-year').locator('xpath=ancestor::*[@role="group"]');
 	await expect(rows.locator('.legend-row')).toHaveCount(2);
 	const [levels, marks] = await rows.locator('.legend-row').all();
+	// A year that has just ended has no data yet: that is no level, so it is with the marks.
+	await expect(
+		marks!.getByRole('button', { name: /^(Monthly data|No data)/ }).first()
+	).toBeVisible();
+	await expect(levels!.getByRole('button', { name: /^No data/ })).toHaveCount(0);
 	await onOneLine(levels!.locator('button'));
+	await onOneLine(marks!.locator('button, i'));
 	const a = (await levels!.boundingBox())!;
 	const b = (await marks!.boundingBox())!;
 	expect(b.y).toBeGreaterThanOrEqual(a.y + a.height);
