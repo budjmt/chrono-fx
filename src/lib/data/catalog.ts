@@ -40,6 +40,28 @@ export function symbolKey(s: string): string {
 	return normalize(s).replace(/[.\s"״\u200e\u200f\u061c]/g, '');
 }
 
+/** Cyrillic letters that look like Latin ones, as small letters or capitals (в as В). */
+const LOOKS: Record<string, string> = {
+	а: 'a',
+	в: 'b',
+	с: 'c',
+	е: 'e',
+	н: 'h',
+	і: 'i',
+	ј: 'j',
+	к: 'k',
+	м: 'm',
+	о: 'o',
+	р: 'p',
+	ѕ: 's',
+	т: 't',
+	х: 'x',
+	у: 'y'
+};
+
+/** A symbol's key by its looks: the som's Cyrillic "сом" is the same as a Latin "com". */
+const looksOf = (key: string) => key.replace(/\p{Script=Cyrillic}/gu, (ch) => LOOKS[ch] ?? ch);
+
 /** Every way a currency's amounts are or were marked: its symbol, a new sign, those before. */
 function symbolsOf(c: Currency): string[] {
 	return [
@@ -103,6 +125,8 @@ interface Indexed {
 	symbols: string[];
 	/** Their keys; none for an asset's, which is matched exactly. */
 	symbolKeys: string[];
+	/** Those keys by their looks. */
+	looks: string[];
 	/** Keys of what is written before its amounts in sub-units ("l." for a pound, "mrk. b."). */
 	prefixKeys: string[];
 }
@@ -121,6 +145,7 @@ function score(entry: Indexed, q: string, key: string, raw: string): number {
 	if (entry.symbolKeys.includes(key)) return SYMBOL;
 	if (entry.name === q) return 85;
 	if (entry.code.startsWith(q)) return 80;
+	if (key && entry.looks.includes(looksOf(key))) return 75;
 	if (entry.name.startsWith(q)) return 70;
 	if (entry.words.some((w) => w.startsWith(q))) return 60;
 	if (entry.aliases.some((a) => a === q)) return 55;
@@ -153,6 +178,8 @@ export class CurrencyIndex {
 				const code = normalize(displayCode(c.id));
 				const id = normalize(c.id);
 				const symbols = [c, ...(earlier.get(c.id) ?? [])].flatMap(symbolsOf);
+				// Not an asset's: folded, Litecoin's Ł would put it first for "l".
+				const symbolKeys = c.asset ? [] : symbols.map(symbolKey).filter(Boolean);
 				return {
 					currency: c,
 					code,
@@ -161,8 +188,8 @@ export class CurrencyIndex {
 					words: name.split(/[\s()–-]+/).filter(Boolean),
 					aliases: c.aliases.map(normalize),
 					symbols,
-					// Not an asset's: folded, Litecoin's Ł would put it first for "l".
-					symbolKeys: c.asset ? [] : symbols.map(symbolKey).filter(Boolean),
+					symbolKeys,
+					looks: symbolKeys.map(looksOf),
 					prefixKeys: (c.preDecimal ?? [])
 						.flatMap((p) => p.prefixes ?? [])
 						.map(symbolKey)

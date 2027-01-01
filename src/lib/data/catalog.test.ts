@@ -112,6 +112,12 @@ describe('CurrencyIndex.search (S1)', () => {
 		expect(index.search(q).map((c) => c.id)).toContain(id);
 	});
 
+	it('takes letters that look alike for each other: Latin "com" for the Cyrillic "сом"', () => {
+		expect(top('com')).toBe('KGS');
+		expect(index.search('c').map((c) => c.id)).toContain('TJS'); // с.
+		expect(top('\u041a\u041c')).toBe('BAM'); // KM, typed in Cyrillic
+	});
+
 	it('puts the most looked for first for a symbol many share', () => {
 		expect(index.search('$').slice(0, 3)).toEqual(['USD', 'CAD', 'AUD'].map((c) => index.get(c)));
 		expect(top('£')).toBe('GBP');
