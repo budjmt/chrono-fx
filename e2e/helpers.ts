@@ -30,6 +30,16 @@ export async function stubLiveRates(page: Page, omit: string[] = []) {
 	});
 }
 
+/**
+ * The page opens in the year of its own rates, and live ones move it to today's: after a new year
+ * every slider then gets a year longer, and is drawn again. Wait for it before measuring one.
+ */
+export async function yearSettled(page: Page) {
+	const year = String(new Date().getUTCFullYear());
+	for (const slider of await page.locator('.pin input[type="range"]').all())
+		await expect(slider).toHaveAttribute('max', year);
+}
+
 /** U4: the URL changes only when the link is copied. */
 export async function copyLink(page: Page) {
 	await page.getByRole('button', { name: 'Copy link' }).click();
