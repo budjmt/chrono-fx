@@ -6058,3 +6058,25 @@ Each value is the median, over a reign's coins, of weight times silver (derived)
 - **Links** that compare silver were worked out again: Babylonian shekel, Seleucid drachm and Sasanian drachm. The Sasanian held about 1.7 times the last Parthian.
 
 **Pictures** of the Tarsus stater, both Phoenician coins and the Lydian silver stater (R-182) now show on their pages, from Commons. Their small icons need the full build.
+
+## The yearly rebuild (2027-01-01, R-183)
+
+The full build, run twice: first on the cache as it was, then with the yearly files downloaded again.
+
+- **First run:** every historical rate and price came out as committed, with the entries added without a full build (`X-XLS`, `X-XRB`, `X-GBB`, `X-GBK`, `X-ISG`, and `X-XOX`'s new name). The siglos gained the colour it lacked, and a few lists their usual order.
+- **No yearly figure for 2026 came with it.** The IMF has 2026's months to October for most countries and November for some, and the ONS to November. None has the whole year.
+- **New for 2025:** the deflators of Bermuda and Monaco.
+- **Restated by the World Bank:** Lebanon 2020–23 (its conversion factor; 27,309 to 30,477 pounds to the dollar in 2022), Iran 2025 (742,604 to 718,243 rials), and Monaco's deflator, 2016–24, by up to 0.3%. Tanzania, Mauritania, Bosnia, Gambia and Vanuatu 2025 by less than 0.2%.
+- **Syria's conversion factors** are now in the pound of 2026 for every year, a hundredth of before. The build read them as the old pound, so `UNIT_FIXES` names the unit. Its rates are as they were.
+- **Kept from before:**
+  - `wb-FP.CPI.TOTL.json`, of 2026-11-29. The newer file still lacks Nepal 2017–2025 and Libya 2025, and its Equatorial Guinea 2021–23 averages months that jump by 9% in July 2021 ([R-115](investigations/R-115-yearly-prices/2026-12-18-recent-years.md)).
+  - The four `bis-*` files, of 2026-11-29 and 2026-12-03: the BIS's service answered 503 for over half an hour. **To do:** try them again.
+- **Prices for 2025, added by hand** (the user's decision), as the databases end in 2024 and conversions to today would be rated D:
+  - **Gambia:** +7.8%. The IMF's months to October, then the statistics office's [178.00 for December](https://www.gbosdata.org/downloads/117-cpi-2023) and 177.28 for November (Trading Economics; the office's own 6.9% for the year to November agrees).
+  - **Somalia:** +3.7%, [the office's average for 2025](https://nbs.gov.so/wp-content/uploads/2026/02/CPI-December-2025.pdf). The IMF's outlook has the same.
+  - **South Sudan:** +107.1%, D. The official index stops in May 2025: the World Bank says “CPI publication stopped due to lack of resources” ([2025 report](https://documents1.worldbank.org/curated/en/099707205122633739/pdf/IDU-ba6a66c4-a6d0-429e-8505-d3a52dff27df.pdf)). June to December follow REACH's basket (median, SSP): May 640,551, then 678,767, 674,571, 677,527, 730,484, 616,072, 603,490 and 568,294. From August 2024 to May 2025 it rose 83%, the official index 89%. The IMF's outlook has +98% for 2025, WFP's prices matched by item and market +100%, and the World Bank's food index +114%. REACH's general terms reserve all rights, so only these figures are cited.
+  - **Cuba, 2021–24:** household consumption at current prices over the same at 1997 prices (ONEI, _Anuario 2024_, table 5.2), C, in place of the GDP deflator: 54,345 / 30,364 in 2020, then 286,781 / 29,556, 391,842 / 30,166, 672,820 / 31,083 and 985,863 / 31,125 million pesos. 2021 is +442%, as in [Vidal and Luis](https://doi.org/10.1017/lar.2023.59). Prices rise 17.7 times from 2020 to 2024; the GDP deflator has 10.1 and the consumer index about 3.
+  - **Cuba, 2025:** +17.1%, D, the yearly average of ONEI's consumer index, from its bulletins and press reports of them. Pavel Vidal puts the real rise at about 70%.
+  - **The note** on Cuba, Bermuda and Monaco said that no consumer price index was found. Cuba and Bermuda publish one, so it no longer says so.
+  - **To do:** Cuba's household deflator before 2020 from older yearbooks, and South Sudan's 2026 (REACH has +22%, WFP +34% to November).
+- **A test:** the check that the last year and today are on one basis (R-008) compared nothing once today's rates were of 2027. It now goes by the newest year with yearly rates.

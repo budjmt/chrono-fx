@@ -59,7 +59,7 @@ The data in `static/data/` is committed. Regenerate it by hand and review the di
 
 There is no scheduled refresh (spec N5, §8). Yearly series gain a year at most once a year, so do this by hand, two or three times a year, or when a source publishes something wanted:
 
-1. In `.cache/sources/`, move aside the files of the sources that publish new years: `wb-*` (World Bank), `bis-*` (BIS), `eurostat-*`, `imf-cpi-monthly.csv`, `imf-er-monthly.csv`, `imf-weo-pcpi.csv` and `ons-d7bt.csv`. A file that isn't there is downloaded again. Leave the rest: many were saved by hand, from sites that refuse scripts, and `--refresh`, which downloads them all again, stops at the first such site.
+1. In `.cache/sources/`, move aside the files of the sources that publish new years: `wb-*` (World Bank), `bis-*` (BIS), `eurostat-*`, `imf-cpi-monthly.csv`, `imf-er-monthly.csv`, `imf-weo-pcpi.csv` and `ons-d7bt.csv`. Leave `wb-FP.CPI.TOTL.json` where it is until the World Bank restores Nepal's prices for 2017–2025, which its newer file lacks (R-115). A file that isn't there is downloaded again. Leave the rest: many were saved by hand, from sites that refuse scripts, and `--refresh`, which downloads them all again, stops at the first such site.
 2. Run `pnpm data`. It fetches the current rates, rebuilds what changed and validates it. If a source won't download, put its file back.
 3. Read the diff of `static/data/` and the build's output, looking for past years that changed: a source may have restated them. Run `pnpm test`: a golden test that fails names a figure that moved. Find out why before changing the test.
 4. Record the pass, with its date, in `docs/research/m0-data-sources.md`, and commit the data with it.

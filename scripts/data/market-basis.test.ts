@@ -31,7 +31,8 @@ const SAYS_BASIS = /official|market/i;
 function unexplained(rates: Record<string, CurrentRate>, market: Record<string, CurrentRate> = {}) {
 	return Object.entries(rates).flatMap(([id, now]) => {
 		const then = yearly(id);
-		if (!then || then.year < Number(latest.date.slice(0, 4)) - 1) return [];
+		// The newest year with yearly rates: in January that isn't last year, whose figures aren't out.
+		if (!then || then.year < yearly('EUR')!.year) return [];
 		const marketNow = now.source === RATE_SUDAN.id || market[id]?.source === now.source;
 		const marketThen = isMarketRate(id, then.year, then.source);
 		if (marketNow === marketThen) return [];

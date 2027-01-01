@@ -8253,6 +8253,8 @@ P3 · Suited to: any · Origin: user questions of 2026-12-31 · No brief
 
 P1 · Suited to: Claude Code · Origin: found on 2027-01-01 · No brief
 
+**Progress, 2027-01-01** (commit `R-183: The yearly data rebuild…`): the yearly files were downloaded again. None has a whole 2026 yet. Prices for 2025 were added by hand for Gambia, Somalia, South Sudan and Cuba, and Cuba's from 2021 now follow household spending ([m0](m0-data-sources.md), "The yearly rebuild"). Still to do: the 2026 figures; the four `bis-*` files, as the BIS's service was down; South Sudan's 2026 from market surveys; Cuba's household prices before 2020.
+
 **Rule settled 2027-01-01 by the user, and built by Claude Code** (commit `R-183: …`): until 2026's own figures are out, 2026 uses the latest rates and prices, with a note ([spec §4.2](../spec.md#42-calculation-model), "The year just ended"). It applies to any year just ended, so it needs no change next January. Still open: the 2026 figures themselves, below. Bread, rice, electricity and digital assets have no result for the whole of 2026 until then.
 
 Until 31 December 2026 a side set to 2026 meant "now". Since then it is a past year, and the yearly rates and prices stop at 2025, so a conversion to or from 2026 had no result until the rule above. 2027 works, as it is "now".

@@ -9,9 +9,21 @@ import {
 	SYDNEY_PRICES
 } from './clio-redated.js';
 
+type TailSource =
+	| 'faostat-cp'
+	| 'sy-psc-2026'
+	| 'wb-mpo-er'
+	| 'gbos-cpi-2025'
+	| 'snbs-cpi-2025'
+	| 'reach-jmmi-ssd'
+	| 'onei-hogares-2024'
+	| 'onei-ipc-2025';
+
 /** Indices that stop early in the World Bank's data, carried on from another source (R-009). Each starts at the join year. */
 export interface CpiTail {
-	source: 'faostat-cp' | 'sy-psc-2026' | 'wb-mpo-er';
+	source: TailSource;
+	/** A year taken from another source than the rest. */
+	sourceOf?: (y: number) => TailSource | undefined;
 	values: Record<number, number>;
 	tier: (y: number) => Tier;
 	note: (y: number) => string | undefined;
@@ -101,6 +113,49 @@ export const CPI_TAILS: Record<string, CpiTail> = {
 		tier: (y) => (y < 2022 ? 'C' : 'D'),
 		note: (y) =>
 			`World Bank staff’s inflation rates, to one decimal, for Asmara only.${y < 2022 ? '' : ' From 2022 they repeat or build on its forecasts of October 2022.'}`
+	},
+	// The next four: R-183, the user's decision of 2027-01-01. Drop each once its database has 2025.
+	GM: {
+		source: 'gbos-cpi-2025',
+		values: { 2024: 100, 2025: 107.82 },
+		tier: () => 'B',
+		lead: 'The World Bank’s index stops in 2024.',
+		note: () =>
+			'2025 is the average of its months: the IMF’s to October, then the statistics office’s for November and December.'
+	},
+	SO: {
+		source: 'snbs-cpi-2025',
+		values: { 2024: 100, 2025: 103.7 },
+		tier: () => 'B',
+		lead: 'The IMF’s index stops in 2024.',
+		note: () => 'Prices rose 3.7% on average in 2025, by Somalia’s statistics office.'
+	},
+	SS: {
+		source: 'reach-jmmi-ssd',
+		values: { 2024: 100, 2025: 207.1 },
+		tier: () => 'D',
+		lead: 'South Sudan’s official index stops in May 2025, for lack of funds.',
+		note: () =>
+			'The later months follow the cost of a basic household basket, mostly food, in REACH’s monthly market survey. Other estimates for 2025 run from 98% to 114%; this is about 107%.'
+	},
+	// Household spending at current prices over the same at 1997 prices; 2025 by the consumer index's yearly average.
+	CU: {
+		source: 'onei-hogares-2024',
+		sourceOf: (y) => (y === 2025 ? 'onei-ipc-2025' : undefined),
+		values: {
+			2020: 178.98,
+			2021: 970.3,
+			2022: 1298.95,
+			2023: 2164.59,
+			2024: 3167.43,
+			2025: 3709.06
+		},
+		tier: (y) => (y < 2025 ? 'C' : 'D'),
+		lead: 'From 2021, the prices of what households buy in every market, from Cuba’s national accounts.',
+		note: (y) =>
+			y < 2025
+				? 'The official consumer index rises far less: it mostly measures state shops.'
+				: 'The accounts for 2025 aren’t out, so 2025 takes the official consumer index’s rise, 17%. It mostly measures state shops: one economist puts the real rise at about 70%.'
 	},
 	// Shipped with attribution, by the user’s decision of 2026-12-17.
 	SY: {

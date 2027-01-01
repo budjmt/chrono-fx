@@ -8912,6 +8912,80 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://thedocs.worldbank.org/en/doc/bae48ff2fefc5a869546775b3f010735-0500062021/related/mpo-eri.pdf'
 		}
 	},
+	'gbos-cpi-2025': {
+		id: 'gbos-cpi-2025',
+		name: 'Gambia Bureau of Statistics, consumer price index, November and December 2025',
+		url: 'https://www.gbosdata.org/downloads/117-cpi-2023',
+		license: 'No licence stated. Two figures cited',
+		ref: {
+			type: 'report',
+			author: 'Gambia Bureau of Statistics',
+			date: '2026',
+			title: 'Consumer Price Index',
+			detail:
+				'January 2020 = 100; 178.00 in December 2025, and 177.28 in November as Trading Economics gives it',
+			url: 'https://www.gbosdata.org/downloads/117-cpi-2023'
+		}
+	},
+	'snbs-cpi-2025': {
+		id: 'snbs-cpi-2025',
+		name: 'Somalia National Bureau of Statistics, Consumer Price Index, December 2025',
+		url: 'https://nbs.gov.so/wp-content/uploads/2026/02/CPI-December-2025.pdf',
+		license: 'No licence stated. One figure cited',
+		ref: {
+			type: 'report',
+			author: 'Somalia National Bureau of Statistics',
+			date: '2026',
+			title: 'Consumer Price Index, December 2025',
+			detail: 'average inflation for 2025',
+			url: 'https://nbs.gov.so/wp-content/uploads/2026/02/CPI-December-2025.pdf'
+		}
+	},
+	'reach-jmmi-ssd': {
+		id: 'reach-jmmi-ssd',
+		name: 'REACH, South Sudan Joint Market Monitoring Initiative, factsheets for May to December 2025',
+		url: 'https://repository.impact-initiatives.org/document/impact/8a17b046/REACH_SSD_Factsheet_JMMI_Novemeber_2025.pdf',
+		license: '© IMPACT Initiatives, all rights reserved; figures cited as facts',
+		ref: {
+			type: 'report',
+			author: 'REACH',
+			date: '2025',
+			title: 'South Sudan Joint Market Monitoring Initiative (JMMI)',
+			detail:
+				'median cost of the survival minimum expenditure basket; the yearly average is ChronoFX’s',
+			url: 'https://repository.impact-initiatives.org/document/impact/8a17b046/REACH_SSD_Factsheet_JMMI_Novemeber_2025.pdf'
+		}
+	},
+	'onei-hogares-2024': {
+		id: 'onei-hogares-2024',
+		name: 'ONEI, Anuario Estadístico de Cuba 2024, chapter 5, table 5.2',
+		url: 'https://www.onei.gob.cu/sites/default/files/publicaciones/2025-09/05-cuentas-nacionales_aec2024.pdf',
+		license: 'No licence stated; figures cited as facts',
+		ref: {
+			type: 'report',
+			author: 'Oficina Nacional de Estadística e Información (Cuba)',
+			date: '2025',
+			title: 'Anuario Estadístico de Cuba 2024: Cuentas Nacionales',
+			detail:
+				'table 5.2, household consumption at current and at 1997 prices; the ratio is ChronoFX’s. Read in the Internet Archive’s copy of 27 October 2025',
+			url: 'https://www.onei.gob.cu/sites/default/files/publicaciones/2025-09/05-cuentas-nacionales_aec2024.pdf'
+		}
+	},
+	'onei-ipc-2025': {
+		id: 'onei-ipc-2025',
+		name: 'ONEI, Índice de Precios al Consumidor, monthly bulletins for 2025',
+		url: 'https://onei.gob.cu/sites/default/files/publicaciones/2025-11/ipc-octubre-2025.pdf',
+		license: 'No licence stated; figures cited as facts',
+		ref: {
+			type: 'report',
+			author: 'Oficina Nacional de Estadística e Información (Cuba)',
+			date: '2025',
+			title: 'Índice de Precios al Consumidor',
+			detail:
+				'December 2010 = 100; some months from press reports of the bulletins; the yearly average is ChronoFX’s',
+			url: 'https://onei.gob.cu/sites/default/files/publicaciones/2025-11/ipc-octubre-2025.pdf'
+		}
+	},
 	'sy-psc-2026': {
 		id: 'sy-psc-2026',
 		name: 'Syrian Planning and Statistics Commission, study of inflation in Syria 2010–2025 (2026)',

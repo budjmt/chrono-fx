@@ -3965,6 +3965,35 @@ export const CONTEXT: Record<
 		tier: 'C',
 		context: 'Eritrea’s inflation from 2020, as the World Bank’s staff estimate it for Asmara.'
 	},
+	'gbos-cpi-2025': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Gambia’s consumer prices for the last two months of 2025, which the IMF’s index lacks.'
+	},
+	'snbs-cpi-2025': {
+		group: 'prices',
+		tier: 'B',
+		context: 'Somalia’s average inflation in 2025, from its statistics office.'
+	},
+	'reach-jmmi-ssd': {
+		group: 'prices',
+		tier: 'D',
+		context:
+			'What a basic household basket cost on South Sudan’s markets from May to December 2025. Used because the official index stopped in May 2025.'
+	},
+	'onei-hogares-2024': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'What Cuban households spent in 2020–2024, at the prices of the day and at those of 1997. The ratio gives the rise in prices in every market, where the official consumer index mostly measures state shops.'
+	},
+	'onei-ipc-2025': {
+		group: 'prices',
+		tier: 'D',
+		context:
+			'Cuba’s official consumer price index, used for 2025 alone, as the national accounts aren’t out. It rises less than independent estimates do.'
+	},
 	'sy-psc-2026': {
 		group: 'prices',
 		tier: 'B',

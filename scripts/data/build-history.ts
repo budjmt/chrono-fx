@@ -536,6 +536,11 @@ const SHORT: Record<string, string> = {
 	'faostat-cp': 'FAOSTAT',
 	'sy-psc-2026': 'Syria’s statistics commission',
 	'wb-mpo-er': 'the World Bank’s Macro Poverty Outlook',
+	'gbos-cpi-2025': 'the Gambia Bureau of Statistics',
+	'snbs-cpi-2025': 'Somalia’s National Bureau of Statistics',
+	'reach-jmmi-ssd': 'REACH',
+	'onei-hogares-2024': 'Cuba’s statistics office',
+	'onei-ipc-2025': 'Cuba’s statistics office',
 	'china-handbook-1950': 'the China Handbook 1950',
 	'lon-syb-1931-32': 'the League of Nations Statistical Year-Book 1931/32',
 	'lon-syb-1934-35': 'the League of Nations Statistical Year-Book 1934/35',
@@ -802,7 +807,7 @@ interface Transition {
 const STEADY_GAP = 4;
 const STEADY_YEARS = [1935, 1971] as const;
 const STEADY_MOVE = 1.02;
-/** Economies whose prices are the World Bank's GDP deflator, because no source has a consumer index. */
+/** Economies whose prices are the World Bank's GDP deflator, as no database here has a consumer index. Cuba's from 2021 are in CPI_TAILS. */
 const DEFLATOR_ONLY = new Set<EconomyId>(['BM', 'CU', 'MC']);
 /** Not where the gap is Japan’s occupation, which brought its own money. */
 const OCCUPIED = new Set(['HKD', 'PHP', 'X-ICP', 'X-MYD', 'X-MMR']);
@@ -878,7 +883,9 @@ const UNIT_FIXES: Record<string, Record<string, CurrencyId>> = {
 	'bis-fx': { SL: 'SLE', SY: 'X-SYL' },
 	// WB's Turkmenistan series (1996–2001) is in TMM, not restated into TMT like most.
 	// Its Venezuelan series stops in 2017, still in VEF.
-	'wb-fx': { TM: 'TMM', VE: 'VEF' }
+	'wb-fx': { TM: 'TMM', VE: 'VEF' },
+	// WB's conversion factors for Syria are in the pound of 2026 since its file of December 2026.
+	'wb-dec-fx': { SY: 'SYP' }
 };
 
 /**
@@ -2873,7 +2880,7 @@ async function main() {
 					value,
 					source: 'wb-deflator',
 					tier: 'C',
-					note: 'No consumer price index was found. These are the prices of everything the economy produces (the GDP deflator), which can move differently from what households pay.'
+					note: 'Not a consumer price index: these are the prices of everything the economy produces (the GDP deflator), which can move differently from what households pay.'
 				});
 		const printed = CLIO_REPLACED[e] ?? [];
 		const { rates: withUN, blank } = withPrinted(clioC.get(e), printed);
@@ -3058,7 +3065,7 @@ async function main() {
 				if (y > at)
 					base.set(y, {
 						value: (v * from.value) / tail.values[at]!,
-						source: tail.source,
+						source: tail.sourceOf?.(y) ?? tail.source,
 						tier: tail.tier(y),
 						note: [
 							tail.lead ??

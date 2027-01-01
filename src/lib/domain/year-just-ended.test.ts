@@ -73,9 +73,9 @@ describe('a year just ended, its own figures not out', () => {
 		// The same gap a year later is no longer the year just ended.
 		const later = { ...ctx, snapshot: { ...ctx.snapshot, date: `${ended + 2}-01-01` } };
 		expect(run(side('GBP', ended), side('USD', ended), 'itc', later).ok).toBe(false);
-		// South Sudan's prices of 2025 were left out for cause: others' are out, so it stays a gap.
+		// Saint Helena's prices end before 2025, when others' are out, so it stays a gap.
 		const early = { ...ctx, snapshot: { ...ctx.snapshot, date: '2026-06-01' } };
-		expect(run(side('SSP', 2024), side('SSP', 2025), 'itc', early).ok).toBe(false);
+		expect(run(side('SHP', 2023), side('SHP', 2025), 'itc', early).ok).toBe(false);
 	});
 
 	it('fills in no product’s price, and no year of a coverage line', () => {

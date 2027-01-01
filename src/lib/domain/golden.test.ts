@@ -9513,6 +9513,21 @@ describe('golden: gold in silver before the daric and in Rome’s gaps (R-033)',
 	});
 });
 
+describe('golden: prices for 2025 where the databases end in 2024 (R-183)', () => {
+	it('South Sudan, Gambia, Somalia and Cuba', () => {
+		near(amount(run(100, 'SSP', 2024, 'SSP', 2025)), 207.1, 0.001);
+		near(amount(run(100, 'GMD', 2024, 'GMD', 2025)), 107.82, 0.001);
+		near(amount(run(100, 'SOS', 2024, 'SOS', 2025)), 103.7, 0.001);
+		near(amount(run(100, 'CUP', 2024, 'CUP', 2025)), 117.1, 0.001);
+		const s = run(100, 'SSP', 2024, 'SSP', 2025);
+		expect(s.ok && s.tier).toBe('D');
+	});
+	it('Cuba from 2021 by what households buy, not the GDP deflator', () => {
+		near(amount(run(1, 'CUP', 2020, 'CUP', 2024)), 985863 / 31125 / (54345 / 30364), 0.001); // was 10.1
+		near(amount(run(1, 'CUP', 2020, 'CUP', 2021)), 5.42, 0.001); // +442%, as Vidal and Luis have it
+	});
+});
+
 describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)', () => {
 	const tierAt = (s: { segments: [number, number, number, string, ...unknown[]][] }, y: number) =>
 		s.segments.find(([from, to]) => from <= y && y <= to)?.[3];
@@ -9526,8 +9541,7 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		near(amount(run(1000, 'LAK', 1985, 'LAK', 1986)), 1350, 0.001); // was unavailable
 		const r = run(1000, 'MNT', 1994, 'MNT', 2025);
 		expect(r.ok && r.tier).toBe('B');
-		// Neither index is shown right, so these stay unavailable.
-		expect(run(100, 'SSP', 2024, 'SSP', 2025).ok).toBe(false);
+		// Neither index is shown right, so this stays unavailable.
 		expect(run(1000, 'YER', 2014, 'YER', 2025).ok).toBe(false);
 	});
 
