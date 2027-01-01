@@ -453,6 +453,15 @@ describe('currencies named in text', () => {
 			expect(found(text), text).toEqual([]);
 	});
 
+	it('knows the siglos by its plural, and not Spanish centuries', () => {
+		expect(found('the minting of Darics and Sigloi', [], 'X-XLY')).toEqual([
+			'Darics=X-XPD',
+			'Sigloi=X-XPS'
+		]);
+		expect(found('1 Daric = 20 Siglos', [], 'X-XPD')).toEqual(['Siglos=X-XPS']);
+		expect(found('En los siglos XVII y XVIII', [], 'X-CLT')).toEqual([]);
+	});
+
 	it('leaves out the currency whose own text it is, by any of its codes', () => {
 		expect(found('AFA became AFN, worth one euro', [], 'AFN')).toEqual(['euro=EUR']);
 	});

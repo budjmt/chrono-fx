@@ -206,6 +206,8 @@ const UNITS: Record<string, CurrencyId> = {
 	rand: 'ZAR',
 	ringgit: 'MYR',
 	schilling: 'ATS',
+	// Not its singular, siglos: in Spanish titles that is "centuries".
+	sigloi: 'X-XPS',
 	somoni: 'TJS',
 	syli: 'GNS',
 	taka: 'BDT',
@@ -231,6 +233,8 @@ const FUERTE: Record<string, CurrencyId> = {
 
 /** What a shared name means in a text about the currency given, where other sources settle it. */
 const ON_PAGE: Record<CurrencyId, Record<string, CurrencyId>> = {
+	// "1 Daric = 20 Siglos".
+	'X-XPD': { siglos: 'X-XPS' },
 	// Its notes were French Equatorial Africa's, overprinted.
 	'X-PMF': { 'cfa franc': 'XAF' },
 	// What the first yuan was based on: the earliest of them here.
