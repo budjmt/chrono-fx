@@ -98,7 +98,7 @@ describe('quotations', () => {
 			/in that conquest most of the Dzungars were killed by the Qing army or died of smallpox/
 		);
 		expect(contexts('X-XZD')[3]).toMatch(/was tribute to the Dzungar ruler/);
-		expect(contexts('X-XYP')[2]).toMatch(
+		expect(contexts('X-XYP')[3]).toMatch(
 			/in that conquest most of the Dzungars were killed by the Qing army or died of smallpox/
 		);
 		// The two Luxembourg francs quote the same passage, so they carry the same line.

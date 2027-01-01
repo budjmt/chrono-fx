@@ -5542,11 +5542,11 @@ export const CONTEXT: Record<
 		context:
 			'What traders counted a sheep as among the Kyrgyz of Issyk-Kul in 1856, in silver roubles. It is one traveller’s account, and the traders set the rate; a sheep sold for a third more at Kashgar.'
 	},
-	'qing-pul': {
+	'millward-pul': {
 		group: 'fx',
 		tier: 'D',
 		context:
-			'The rate of the old copper pul to silver that a Qing general reported to the emperor in 1759. It is one rate, from the end of the coin’s time.'
+			'What a tael of silver fetched in copper pul on the market in 1760, as two Qing officials reported. It is one rate, from just after the Dzungar Khanate’s end.'
 	},
 	'kostomarov-sable': {
 		group: 'fx',

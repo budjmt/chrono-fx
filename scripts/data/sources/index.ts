@@ -4532,15 +4532,19 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://silkadv.com/en/content/zapiski-o-kirgizah'
 		}
 	},
-	'qing-pul': {
-		id: 'qing-pul',
-		name: 'Shaanxi Provincial Library: the pul and silver in 1759',
-		url: 'https://www.sxlib.org.cn/dfzy/sczl/wwgjp/qt_5799/201808/t20180806_929563.html',
-		license: 'Figures cited as facts, with short quotes',
+	'millward-pul': {
+		id: 'millward-pul',
+		name: 'Millward: the pul and silver in 1760',
+		url: 'https://openlibrary.org/works/OL2715632W',
+		license: 'Copyright; figures cited as facts, with short quotes',
 		ref: {
-			type: 'webpage',
-			title: '清朝统一新疆后新疆铸造和流通的货币',
-			url: 'https://www.sxlib.org.cn/dfzy/sczl/wwgjp/qt_5799/201808/t20180806_929563.html'
+			type: 'book',
+			author: 'Millward, J. A.',
+			date: '1998',
+			title: 'Beyond the Pass: Economy, Ethnicity, and Empire in Qing Central Asia, 1759–1864',
+			detail: 'Pp. 66 and 72',
+			publisher: 'Stanford University Press',
+			url: 'https://openlibrary.org/works/OL2715632W'
 		}
 	},
 	'kostomarov-sable': {

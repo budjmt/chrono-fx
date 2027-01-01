@@ -1268,6 +1268,11 @@ export const LISTED = {
 		'https://www.sxlib.org.cn/dfzy/sczl/wwgjp/qt_5799/201808/t20180806_929563.html',
 		['初以五十普尔为一腾格', '以钱五十文合银一两']
 	),
+	XYPm: read(
+		'J. A. Millward, Beyond the Pass: Economy, Ethnicity, and Empire in Qing Central Asia, 1759–1864 (Stanford, 1998), p. 66',
+		'https://openlibrary.org/works/OL2715632W',
+		'a tael of silver fetched a market price of 100–110 pul, as opposed to the 50:1 official rate'
+	),
 	XSB: read(
 		'N. I. Kostomarov, Очерк торговли Московского государства в XVI и XVII столетиях (1857), on furs, after the Trade Book',
 		'https://ru.wikisource.org/wiki/Очерк_торговли_Московского_государства_в_XVI_и_XVII_столетиях_(Костомаров)',
@@ -1778,11 +1783,12 @@ const KGK_POINTS: Point[] = [
 const XYP_POINTS: Point[] = [
 	{
 		years: [1700, 1756],
-		grams: 0.75,
+		// 37.3 g / 105, the middle of 100 to 110.
+		grams: 0.355,
 		tier: 'D',
-		source: 'qing-pul',
-		how: 'One pul: fifty made a tenge, and a tenge was worth a tael of silver, 37.3 g: 0.75 g (derived). The rate was reported in 1759, of the coins in use until then. The khans of Yarkand’s own, before 1700, have no value.',
-		cites: [LISTED.XYP]
+		source: 'millward-pul',
+		how: 'One pul: in 1760 a tael of silver, 37.3 g, fetched 100 to 110 pul on the market: 0.34 to 0.37 g, so 0.355 g (derived). The Qing had set 50 to the tael in 1759, because fifty made a tenge; that was twice what the market gave. The rate is from just after the khanate’s end, carried back. The khans of Yarkand’s own coins, before 1700, have no value.',
+		cites: [LISTED.XYPm, LISTED.XYP]
 	}
 ];
 const XSB_POINTS: Point[] = [
@@ -1805,7 +1811,7 @@ const XZD_POINTS: Point[] = [
 		grams: 2.07,
 		tier: 'D',
 		source: 'muller-cloth',
-		how: 'One mata, the small zenden: reckoned at 10 kopecks at the khan’s camp, at 20.74 g of silver to the ruble: 2.07 g (derived). Müller, who was in Siberia from 1733 to 1743, gives the figure, and Falk’s, published later, is the same. It is one round figure for the whole span. The prices of 1723 don’t say whether they are in the small zenden or the large, which was worth two.',
+		how: 'One mata, the small zenden: reckoned at 10 kopecks at the khan’s camp, at 20.74 g of silver to the ruble: 2.07 g (derived). Müller, who was in Siberia from 1733 to 1743, gives the figure, and Falk’s, published later, is the same. It is one round figure for the whole span. At Yarkand in 1762, just after the conquest, the Qing bought cloth at 38 pul a bolt, about 13 g (derived): several times as much, but the size of that bolt isn’t known. The prices of 1723 don’t say whether they are in the small zenden or the large, which was worth two.',
 		cites: [LISTED.XZDm, LISTED.XZD, LISTED.XZDu]
 	}
 ];
@@ -2641,6 +2647,7 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			'In the Tarim Basin, (in present-day Xinjiang), Islamic, Arabic-language coins were struck under the Kara-Khanid Khanate, Chagatai Khanate, Sayyidiya (Yarkand or Moghul Khanate), and even by the Buddhist Dzungar Khanate. The Dzungars minted pūl (a red copper coin).'
 		),
 		LISTED.XYP,
+		LISTED.XYPm,
 		{
 			...read(
 				'O. Klimeš, on the Xinjiang cast cash in the Náprstek Museum, Annals of the Náprstek Museum (2004), pp. 111, 112 and 121',

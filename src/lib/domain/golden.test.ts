@@ -6749,7 +6749,7 @@ describe('golden: old money for the map (R-166)', () => {
 		['X-XKS', 1827, 'XAG', 31],
 		['X-KGK', 1856, 'XAG', 18],
 		['X-KGK', 1857, 'XAG', 18],
-		['X-XYP', 1728, 'XAG', 0.75],
+		['X-XYP', 1728, 'XAG', 0.355], // 105 pul to the tael, the market of 1760; the official 50 would give 0.75
 		['X-XZD', 1723, 'XAG', 2.07], // 10 kopecks at 20.74 g a ruble; tier D
 		['X-XDF', 1807, 'XAG', 6.06],
 		['X-XBR', 135, 'XAG', 5.5],
