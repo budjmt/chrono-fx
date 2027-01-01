@@ -603,7 +603,7 @@ test(
 		// A stand-in, which only its caption says. The copy is stored, so nothing comes from Commons.
 		const dialog = await details(page, 'X-ECQ', /^Details of Quijos/);
 		const picture = dialog.getByRole('region', { name: 'Picture', exact: true });
-		await expect(picture).toContainText('No picture was found of the Quijos’ own strings');
+		await expect(picture).toContainText('of which no picture was found');
 		const large = picture.locator('.large img');
 		await expect
 			.poll(() => large.evaluate((e: HTMLImageElement) => e.naturalWidth))
