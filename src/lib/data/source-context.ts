@@ -3324,12 +3324,11 @@ export const CONTEXT: Record<
 		context:
 			'Spain’s prices from 1501 to 1800, from New Castile: Hamilton’s prices of grain, meat, fish, cheese, wine, oil, fuel and cloth, as an index weighted by what households spent. The authors divided it by the premium on silver, so it is put back in vellón, the money people paid in, by the maravedí’s silver in Allen and Unger’s database. Valencia, Aragon and Navarre had their own money and prices, which it doesn’t cover.'
 	},
-	'smits-2000': {
+	'van-riel-2021': {
 		group: 'prices',
 		tier: 'B',
-		tierNote: 'C before 1815, as the index has no figures for 1809–1814.',
 		context:
-			'Dutch prices from 1807 to 1899, from the national accounts that Smits, Horlings and van Zanden built for 1800–1913 (2000). The index weighs the retail prices of food, clothing and other goods, rent and services by what households spent on them, and changes the weights every few decades. It is joined at 1900 to the later series.'
+			'Dutch prices from 1800 to 1899, from Arthur van Riel’s database (Utrecht University, 2021), built largely from the accounts of welfare institutions and the price lists of shops. The index follows what working families paid, weighed by household budgets of 1853–63, 1886–97 and 1910–11; before 1853 the weights stay the same. His index for all households, richer ones too, stands up to about a quarter higher, in the 1820s. It is joined at 1900 to the later series.'
 	},
 	'maluquer-2013': {
 		group: 'prices',

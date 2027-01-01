@@ -6173,41 +6173,41 @@ The full build, run twice: first on the cache as it was, then with the yearly fi
   - Cuba before 2020 and South Sudan's 2026 are [below](#rates-and-prices-for-2026-2027-01-01-r-183).
 - **A test:** the check that the last year and today are on one basis (R-008) compared nothing once today's rates were of 2027. It now goes by the newest year with yearly rates.
 
-## Dutch prices, 1807–1899 (2027-01-01, R-185)
+## Dutch prices, 1800–1899 (2027-01-01, R-185)
 
 The guilder gave a third of what British prices did (R-179). Its exchange rate was not at fault: it stays at 11.0–12.7 to the pound over 1795–1915. Its
-price index was. Clio Infra's yearly rates for 1807–1899 have Dutch prices falling to a quarter (0.25). British prices fall to 0.79 over the same years.
+price index was. Clio Infra's yearly rates for 1800–1899 have Dutch prices falling to 0.24. British prices fall to 0.66 over the same years.
 
-- **The index now used:** Smits, Horlings and van Zanden, [Dutch GNP and its Components, 1800–1913](https://nationalaccounts.niwi.knaw.nl/pdf/newgnp1.pdf) (Groningen, 2000), Table E.1 (pp. 160–162): the
-  price index of private consumer expenditure, 1913 = 100. The authors call it "a comprehensive cost-of-living index" (p. 62). It weighs retail prices by what was consumed, with rent and services.
-- **The reading was checked:** current divided by constant prices gives the printed index within 0.7 in every year with an index.
-- **How it is joined:** at 1900 to the BIS's index, B for 1815–1899 and C for 1807–1808. The table has no index for 1809–1814. Clio Infra's rates are kept there, with the same
-  correction each year so that they meet the index at 1808 and 1815 (**derived**, C). Before 1807 Clio Infra's rates are kept too, rescaled to the new 1807 (C).
+- **The index now used:** van Riel, [Commodity, product and factor prices in the Netherlands, 1800–1913](https://doi.org/10.24416/UU01-DTZOGY) (Utrecht University, 2021; CC BY 4.0), "consumer price indices.csv",
+  1913 = 100. It has every year from 1800. The file agrees with the printed appendix table F.9 (pp. 708–709) in all 114 years.
+- **Which of his indices:** "adaptive manual worker", which he calls his standard (p. 691): retail prices, weighed by what working families' budgets show they spent in 1853–63, 1886–97 and 1910–11. Before 1853 the weights stay the same.
+  His index for all households ("macro-expenditure") stands higher, joined the same way: 5% in 1800, 27% in 1824 and 11% in 1850 (**derived**).
+- **How it is joined:** at 1900 to the BIS's index (B). Before 1800 Clio Infra's rates are kept, rescaled to the new 1800 (C).
 
-| Change in prices | Clio Infra | Table E.1 | Britain |
-| ---------------- | ---------- | --------- | ------- |
-| 1825–1838        | 0.77       | 0.95      | 0.94    |
-| 1838–1850        | 0.60       | 0.94      | 0.89    |
-| 1850–1862        | 1.11       | 1.25      | 1.20    |
-| 1862–1863        | 1.44       | 0.97      | 0.95    |
-| 1870–1880        | 0.85       | 1.04      | 0.96    |
-| 1807–1899        | 0.25       | 0.59      | 0.79    |
+| Change in prices | Clio Infra | Smits and others | Van Riel | Britain |
+| ---------------- | ---------- | ---------------- | -------- | ------- |
+| 1825–1838        | 0.77       | 0.95             | 1.12     | 0.94    |
+| 1838–1850        | 0.60       | 0.94             | 0.94     | 0.89    |
+| 1850–1862        | 1.11       | 1.25             | 1.15     | 1.20    |
+| 1862–1863        | 1.44       | 0.97             | 0.93     | 0.95    |
+| 1870–1880        | 0.85       | 1.04             | 1.05     | 0.96    |
+| 1800–1899        | 0.24       |                  | 0.56     | 0.66    |
+
+**An older index, used for a few hours on 2027-01-01 and replaced:** Smits, Horlings and van Zanden, [Dutch GNP and its Components, 1800–1913](https://nationalaccounts.niwi.knaw.nl/pdf/newgnp1.pdf) (Groningen, 2000), Table E.1. It has no
+figure for 1809–1814 and states no licence. Van Riel collected the prices it is made from. He says it used "a preliminary selection of wholesale price series" from his study (p. 670). The book itself speaks of retail prices (p. 62).
 
 **Other evidence, used as checks only:**
 
 - The food prices of Statistics Netherlands ([table 80345ned](https://opendata.cbs.nl/statline/#/CBS/nl/dataset/80345ned/table), CC BY 4.0). From 1830 to 1850, in five-year averages, coffee keeps 0.93 of its price, bread 0.98,
-  butter 1.00 and cheese 1.08. Sugar (0.67) falls most of the eight foods compared. Clio Infra has all prices falling to 0.53, and Table E.1 to 0.87.
-- The Macrohistory database has 97.5 for 1870 (1913 = 100). The app had 116 and now has 100.
-- Dutch prices of 1500 are now 11.6 (1913 = 100), against England's 11.9. They were 26.1.
+  butter 1.00 and cheese 1.08. Sugar (0.67) falls most of the eight foods compared. Clio Infra has all prices falling to 0.53, and van Riel to 0.87.
+- Dutch prices of 1500 are now 12.0 (1913 = 100), against England's 11.9. They were 26.1.
+- **Not independent:** the Macrohistory database's Dutch prices for 1870–1899 are those of Smits and others: the two differ by less than 1 in every year. Its agreement says nothing more about them.
 
-**What it changes:** a guilder of 1505–1785 comes to 2.2 times as much in today's money. British prices now give 1.36 times the guilder's own result, where they gave 3.06 (**derived**).
+**What it changes:** a guilder of 1505–1785 comes to 2.2 times as much in today's money. British prices now give 1.41 times the guilder's own result, where they gave 3.06 (**derived**).
 
-**Licence:** the PDF is free and states no licence, so its figures are cited as facts. The files of the same project at [DANS](https://doi.org/10.17026/DANS-22P-JX8M) are restricted and were not used.
+**Getting the files:** the dataset's site checks for bots, so scripts can't download it. They were downloaded in the user's own browser, where the check clears by itself. The copies are in `.cache/books/van-riel-2021/`.
 
-**Not checked:** Clio Infra's Dutch rates for 1499–1806. Van Zanden's own index for those years was on the IISH's site, which is now closed.
-
-**Not read:** van Riel, [Commodity, product and factor prices in the Netherlands, 1800–1913](https://doi.org/10.24416/UU01-DTZOGY) (Utrecht, 2021; CC BY 4.0). It is newer, by the author of the prices that
-Smits and the others used, and may fill 1800–1814. Its files are behind a bot check.
+**Not checked:** Clio Infra's Dutch rates for 1499–1799. Van Zanden's own index for those years was on the IISH's site, which is now closed.
 
 ## Rates and prices for 2026 (2027-01-01, R-183)
 

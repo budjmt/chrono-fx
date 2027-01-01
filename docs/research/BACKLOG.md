@@ -223,7 +223,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-182](#r-182) | Coins of the Persian governors, and Croesus's silver                             | P3  | done       | Claude Code |                                              |
 | [R-183](#r-183) | Rates and prices for 2026, now that it has ended                                 | P1  | claimed    | Claude Code |                                              |
 | [R-184](#r-184) | Phoenician shekels of Tyre and Sidon, and links from coin standards              | P3  | done       | Claude Code |                                              |
-| [R-185](#r-185) | Dutch prices, 1807–1899: the guilder against British prices                      | P2  | done       | Claude Code | R-179                                        |
+| [R-185](#r-185) | Dutch prices, 1800–1899: the guilder against British prices                      | P2  | done       | Claude Code | R-179                                        |
 
 Next free ID: **R-186**.
 
@@ -8233,7 +8233,7 @@ index begins in 1209 (spec §4.2, `handover.ts`). "In wheat" and "by weight of m
   Gold and silver are instead exchanged at once, for wheat or pounds of the same year.
 - **Check on other countries, 1695–1785 (France and the Netherlands 1505–1785):** each money against its own price index. British prices give 1.41 times the French result, 1.05 the Portuguese, 1.13 the
   Ottoman, 1.09 the American and 3.06 the Dutch. Metal kept to 2024 gives 0.47, 2.84, 0.54, 0.52 and 1.01.
-- **Settled 2027-01-01 ([R-185](#r-185)):** the guilder alone came to a third of the British result because Clio Infra's Dutch prices fall far too much over the 19th century. With a better index it is 1.36.
+- **Settled 2027-01-01 ([R-185](#r-185)):** the guilder alone came to a third of the British result because Clio Infra's Dutch prices fall far too much over the 19th century. With a better index it is 1.41.
 - **Open:** Babylonian years with barley prices and no wheat still keep barley until today, which makes them look too small. They need a price of barley against wheat, or in England about 1270.
 
 ### R-180 · Kyrgyz sheep, horses and lambskins as money
@@ -8333,12 +8333,11 @@ P3 · Suited to: any · Origin: user questions of 2027-01-01 · No brief
 
 <a id="r-185"></a>
 
-### R-185 · Dutch prices, 1807–1899: the guilder against British prices
+### R-185 · Dutch prices, 1800–1899: the guilder against British prices
 
 P2 · Suited to: Claude Code · Origin: R-179, and a user request of 2027-01-01 · No brief
 
-**Done 2027-01-01** (the commit named R-185). The guilder's exchange rate was right and its price index wrong. Clio Infra's rates for 1807–1899 gave way to the cost-of-living index in the Dutch national accounts
-(Smits, Horlings and van Zanden, 2000), joined at 1900. Earlier years are rescaled to it. [Evidence, figures and licence](m0-data-sources.md#dutch-prices-18071899-2027-01-01-r-185).
+**Done 2027-01-01** (the commits named R-185). The guilder's exchange rate was right and its price index wrong. Clio Infra's rates for 1800–1899 gave way to van Riel's index of what working families paid (2021, CC BY 4.0),
+joined at 1900. Earlier years are rescaled to it. [Evidence, figures and licence](m0-data-sources.md#dutch-prices-18001899-2027-01-01-r-185).
 
-- **Left open:** Clio Infra's Dutch rates for 1499–1806, which are unchecked. Van Zanden's index for 1450–1800 would test them.
-- **Left open:** van Riel's data (2021, CC BY 4.0), which may fill 1800–1814. Someone has to download it in a browser, as its site checks for bots.
+- **Left open:** Clio Infra's Dutch rates for 1499–1799, which are unchecked. Van Zanden's index for 1450–1800 would test them.

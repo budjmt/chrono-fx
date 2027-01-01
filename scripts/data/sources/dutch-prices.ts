@@ -1,57 +1,61 @@
 /**
- * The Netherlands' consumer prices, 1807–1899 (R-185), from Smits, Horlings and van Zanden, Dutch GNP
- * and its Components, 1800–1913 (Groningen, 2000): Table E.1 (pp. 160–162), the price index of private
- * consumer expenditure, 1913 = 100, in whole numbers. It weighs retail prices by what was consumed, with
- * rent and services, and has no figure for 1809–1814. Read from a copy of the free PDF in the user's cache.
+ * The Netherlands' consumer prices, 1800–1899 (R-185), from van Riel, Commodity, product and factor
+ * prices in the Netherlands, 1800–1913 (Utrecht University, 2021; CC BY 4.0): "consumer price
+ * indices.csv", 1913 = 100, the same as appendix table F.9 (pp. 708–709). Of its indices, this is the
+ * author's standard one, "adaptive manual worker": retail prices weighed by what working families' budgets
+ * show they spent, the weights changing as the budgets do.
  *
- * Clio Infra's Dutch rates, used before, have prices falling to a quarter over 1807–1899, where this
- * index falls to 0.59. They rise 44% in 1863 alone, when this one falls 3%.
+ * It takes the place of Clio Infra's Dutch rates, which have prices falling to 0.24 over 1800–1899, where
+ * this index falls to 0.56. The index of Smits, Horlings and van Zanden (2000) is not used: van Riel, who
+ * collected the prices it is made from, says it used an early selection of wholesale ones (p. 670).
  */
 import type { Tier, Year } from '../../../src/lib/domain/types.js';
 import { book, citeText } from '../cite.js';
 
-/** Table E.1, private, price index, 1913 = 100. */
-const BEFORE_1809: Record<Year, number> = { 1807: 133, 1808: 129 };
-/** The same, 1815–1900. */
-const FROM_1815: number[] = [
-	122, 129, 136, 124, 112, 108, 101, 99, 105, 94, 99, 96, 98, 97, 98, 101, 104, 100, 92, 92, 91, 92,
-	92, 94, 99, 96, 95, 93, 89, 87, 90, 96, 103, 89, 85, 88, 87, 91, 95, 106, 106, 107, 105, 96, 95,
-	97, 102, 110, 107, 111, 109, 114, 102, 102, 101, 97, 107, 119, 122, 122, 108, 106, 110, 105, 100,
-	101, 103, 103, 96, 91, 86, 82, 84, 84, 87, 88, 90, 83, 81, 81, 76, 77, 77, 77, 78, 83
+/** "Adaptive manual worker", 1913 = 100, 1800–1900. */
+const ADAPTIVE: number[] = [
+	137.1, 139.9, 132.4, 131.7, 124.4, 138.8, 134.2, 126.6, 127.7, 125.5, 127, 124.3, 141.6, 131.5,
+	119.2, 124.9, 134.1, 149.8, 131.8, 115.3, 103.9, 98.7, 93.4, 92.6, 82.1, 83, 84.6, 91.6, 90.1,
+	96.5, 99.8, 102.8, 97.4, 90.8, 87.7, 88.7, 90.3, 89.1, 93.2, 99, 95.7, 95.7, 97.9, 91.8, 86.3,
+	97.8, 107.1, 114, 93.5, 88.2, 87.3, 88.4, 92.1, 99.7, 109.3, 115.9, 109, 100.1, 95.2, 92.5, 99.2,
+	105.9, 100.5, 93, 91.7, 91.5, 97.8, 100.1, 97.9, 92.1, 94.2, 98.3, 100.2, 101.1, 102.3, 95.2,
+	99.9, 102.9, 101.2, 100.3, 98.8, 97, 94.2, 90.5, 86.9, 83.1, 80.4, 80.5, 80.9, 82.2, 86, 89, 83.8,
+	78.1, 76.7, 76.5, 75.7, 77.1, 78.1, 76.2, 78.8
 ];
+const FIRST = 1800;
 
 /** The year the index is joined to the later series. */
 export const NL_JOIN = 1900;
 
-const TABLE = book('smits-2000', 160, 'Consumer Expenditure, 1800-1913');
-const METHOD = book(
-	'smits-2000',
-	62,
-	'The final step in the estimates is the construction of a comprehensive cost-of-living index'
+const TABLE = book(
+	'van-riel-2021',
+	708,
+	'Dutch cost of living indices using different weighting procedures, 1800-1913'
+);
+const STANDARD = book(
+	'van-riel-2021',
+	691,
+	'traces the standard cost of living series (‘adaptive manual worker’)'
+);
+const OLDER = book(
+	'van-riel-2021',
+	670,
+	'using a preliminary selection of wholesale price series from the present study'
 );
 
-const NOTE = `The price index of what Dutch households spent, from Smits, Horlings and van Zanden (Table E.1), joined to the later series at ${NL_JOIN}. Clio Infra's Dutch rates, used before, have prices falling to a quarter over 1807–1899, where this index falls to 0.59 (R-185). ${citeText(TABLE)}`;
+const NOTE = `Van Riel's index of what Dutch working families paid, from shop prices and household budgets ("adaptive manual worker", 1913 = 100), joined to the later series at ${NL_JOIN}. Clio Infra's Dutch rates, used before, have prices falling to 0.24 over 1800–1899, where this index falls to 0.56 (R-185). ${citeText(TABLE)}`;
 
 /** Index on 1913 = 100, to be joined to the economy's level in `NL_JOIN`. */
-export const NL_PRICES: { year: Year; index: number; tier: Tier; note: string }[] = [
-	// C: the years between them and 1815 have no figure.
-	...Object.entries(BEFORE_1809).map(([year, index]) => ({
-		year: Number(year),
-		index,
-		tier: 'C' as Tier,
-		note: NOTE
-	})),
-	...FROM_1815.map((index, i) => ({ year: 1815 + i, index, tier: 'B' as Tier, note: NOTE }))
-];
+export const NL_PRICES: { year: Year; index: number; tier: Tier; note: string }[] = ADAPTIVE.map(
+	(index, i) => ({ year: FIRST + i, index, tier: 'B', note: NOTE })
+);
 
-/** 1809–1814, which the index leaves out. */
-export const NL_BETWEEN_NOTE =
-	'The index of Smits, Horlings and van Zanden has no figure for 1809–1814. Clio Infra’s yearly rates are used, with the same small correction each year so that they meet the index at 1808 and 1815 (derived, R-185).';
-/** Before 1807. */
+/** Before 1800. */
 export const NL_BEFORE_NOTE =
-	'Joined at 1807 to the index of Smits, Horlings and van Zanden, which has prices falling much less over the 19th century than Clio Infra does (R-185).';
+	'Joined at 1800 to van Riel’s index, which has prices falling much less over the 19th century than Clio Infra does (R-185).';
 
 export const NL_PRICE_CITES = [
-	{ label: 'Dutch prices 1807–1899', cite: TABLE },
-	{ label: 'Dutch prices: how the index was made', cite: METHOD }
+	{ label: 'Dutch prices 1800–1899', cite: TABLE },
+	{ label: 'Dutch prices: the standard index', cite: STANDARD },
+	{ label: 'Dutch prices: the older index', cite: OLDER }
 ];

@@ -4674,12 +4674,13 @@ export const BOOKS = {
 	// R-095: Beijing's and Shanghai's wholesale prices, 1941–1945. Open access (CC BY 4.0).
 	// R-095: Huff's history of the Japanese occupation of South-East Asia; under copyright, figures
 	// and short quotes. Read from a copy in the user's cache. Printed pages.
-	'smits-2000': {
+	// Appendix F of the dataset's methodology; printed pages.
+	'van-riel-2021': {
 		citation:
-			'Smits, J.-P., Horlings, E. & van Zanden, J. L. (2000). Dutch GNP and its Components, 1800–1913. Groningen',
-		url: 'https://nationalaccounts.niwi.knaw.nl/pdf/newgnp1.pdf',
-		file: '.cache/books/smits-horlings-vanzanden-2000.pdf',
-		offset: 13
+			'van Riel, A. (2021). Commodity, product and factor prices in the Netherlands, 1800-1913. Data appendix F, Consumer prices and regional price gaps. Utrecht University',
+		url: 'https://doi.org/10.24416/UU01-DTZOGY',
+		file: '.cache/books/van-riel-2021/appendix-f.pdf',
+		offset: -666
 	},
 	'maluquer-2013': {
 		citation:

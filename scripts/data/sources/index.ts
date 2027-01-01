@@ -2120,20 +2120,20 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-24'
 		}
 	},
-	'smits-2000': {
-		id: 'smits-2000',
-		name: 'Smits, Horlings and van Zanden, prices of Dutch household spending, 1807–1913',
-		url: 'https://nationalaccounts.niwi.knaw.nl/',
-		license:
-			'Free PDF; no licence stated (checked 2027-01-01); figures cited as facts, with short quotes',
+	'van-riel-2021': {
+		id: 'van-riel-2021',
+		name: 'Van Riel, commodity, product and factor prices in the Netherlands, 1800–1913 (Utrecht University)',
+		url: 'https://doi.org/10.24416/UU01-DTZOGY',
+		license: 'CC BY 4.0',
 		ref: {
-			type: 'book',
-			author: 'Smits, J.-P., Horlings, E. & van Zanden, J. L.',
-			date: '2000',
-			title: 'Dutch GNP and its Components, 1800–1913',
-			detail: 'Table E.1 (pp. 160–162), private consumer expenditure, price index',
-			container: 'Groningen',
-			url: 'https://nationalaccounts.niwi.knaw.nl/pdf/newgnp1.pdf',
+			type: 'dataset',
+			author: 'van Riel, A.',
+			date: '2021',
+			title: 'Commodity, product and factor prices in the Netherlands, 1800-1913',
+			detail:
+				'Consumer price indices.csv, “adaptive manual worker” (appendix table F.9, pp. 708–709)',
+			container: 'Utrecht University',
+			url: 'https://doi.org/10.24416/UU01-DTZOGY',
 			retrieved: '2027-01-01'
 		}
 	},
