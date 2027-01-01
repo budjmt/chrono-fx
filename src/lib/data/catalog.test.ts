@@ -903,6 +903,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-VER': '🦪',
 			'X-XBD': '🐄',
 			'X-XDF': '🧵',
+			'X-XZD': '🧵',
 			'X-XKS': '🐑',
 			'X-KGK': '🐑',
 			'X-XSB': '🐾'

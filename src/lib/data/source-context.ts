@@ -5506,6 +5506,12 @@ export const CONTEXT: Record<
 		context:
 			'What sable skins cost at Perm at the end of the 16th century, by a historian of 1857 from a merchants’ handbook. Skins varied widely in price, and none is known from inside the khanate of Sibir.'
 	},
+	'falk-cloth': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What a piece of cotton cloth passed for at the Dzungar khan’s camp, in kopecks. A Swedish traveller had it in about 1770 from people who had known the khanate. One round figure.'
+	},
 	'tounsy-darfour': {
 		group: 'fx',
 		tier: 'D',

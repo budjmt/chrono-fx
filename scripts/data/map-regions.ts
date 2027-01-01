@@ -1174,6 +1174,10 @@ export const ALSO: Record<
 		['h:Eastern Moghulistan', 1635, 1686, true],
 		['h:Dzungar Khanate', 1687, 1756, true]
 	],
+	'X-XZD': [
+		// Prices at the khan's camp, and tribute from the Tarim's towns (R-189)
+		['h:Dzungar Khanate', 1723, 1756, true]
+	],
 	'X-XDF': [['h:Sultanate of Darfur', 1793, 1876, true]],
 	'X-XBR': [['h:Kingdom of Axum', 1, 269, true]],
 	'X-NVD': [['h:Novgorod Republic', 1420, 1478]],
@@ -2297,6 +2301,7 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 	'X-XKS': [['t:KZ', 1700, null]],
 	'X-KGK': [['t:KG', 1856, null]],
 	'X-XYP': [['t:CN', 1635, null]],
+	'X-XZD': [['t:CN', 1723, null]],
 	'X-XDF': [['t:SD', 1793, null]],
 	'X-XBR': (['ET', 'ER'] as const).map((c) => [`t:${c}`, 1, null]),
 	'X-XGZ': [['t:MM', 1569, null]],

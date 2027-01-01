@@ -926,6 +926,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-XKS': ['KZ'],
 	'X-KGK': ['KG'],
 	'X-XYP': ['CN'],
+	'X-XZD': ['CN', 'KZ', 'KG'],
 	'X-XDF': ['SD'],
 	'X-XBR': ['ET', 'ER'],
 	'X-XCO': ['ES', 'PT'],
@@ -19010,6 +19011,7 @@ export const PICTOGRAPHS: Record<string, string> = {
 	'X-VER': '🦪',
 	'X-XBD': '🐄',
 	'X-XDF': '🧵',
+	'X-XZD': '🧵',
 	'X-XKS': '🐑',
 	'X-KGK': '🐑',
 	'X-XSB': '🐾'

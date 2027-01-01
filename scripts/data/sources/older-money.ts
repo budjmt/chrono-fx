@@ -563,6 +563,29 @@ export const OLDER_MONEY: Currency[] = [
 		kind: 'national'
 	},
 	{
+		id: 'X-XZD',
+		name: 'Dzungar cotton cloth',
+		aliases: [
+			'kitschik bojak',
+			'zenden',
+			'zendens',
+			'sendin',
+			'зендень',
+			'mata',
+			'cloth',
+			'Dzungar Khanate',
+			'Junggar',
+			'Zunghar'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// The first prices in it that were found, to the khanate's end; cloth was still counted in Qing treasuries after it.
+		validFrom: 1723,
+		validTo: 1756,
+		kind: 'national'
+	},
+	{
 		id: 'X-XDF',
 		name: 'Darfur cotton cloth (toukkiyeh)',
 		aliases: [
@@ -1255,6 +1278,23 @@ export const LISTED = {
 		'https://drevlit.ru/docs/russia/XVI/1560-1580/Ivan_IV/1/text.php',
 		'давати государю со всякого чёрного человека по соболю, да дороге государеву по белке с человека'
 	),
+	// Read on the page images (R-189); the scan's own text is too poor to check against.
+	XZD: read(
+		'J. P. Falk, Beyträge zur topographischen Kenntniss des Russischen Reichs, vol. 3 (St Petersburg, 1786), pp. 506–507',
+		'https://archive.org/details/falkjpbeytragezurtopographischenkenntn54',
+		[
+			'Ein Stück oder Mata ist 8 Ellen lang ½ Elle breit. Es ward nicht nur in der Bucharey, sondern auch in der Urga oder dem Hoflager des Soongorischen Chans als Scheidemünze, das Stück ohngefähr einem Rußischen Grieven (10 Kop. 3 Gl. 4 Pf.) gleich, genutzet.'
+		]
+	),
+	XZDu: read(
+		'I. Unkovsky’s journal of his embassy to the Dzungar ruler, 1722–24, ed. N. I. Veselovsky (St Petersburg, 1887), pp. 73, 78 and 79, March 1723',
+		'https://archive.org/details/1722-1724',
+		[
+			'за юфть кожъ по 36 зенденей и выбоекъ, за одного бобра по тому жъ, за выдру—по 31 зендени и выбоекъ.',
+			'наши торговые и служилые покупали верблюда по 150 и по 160 зенденей.',
+			'Еще мы наняли на три переѣзда 10 верблюдовъ, да 5 лошадей, а заплатили 75 зенденей.'
+		]
+	),
 	XDF: read(
 		'Mohammed ibn-Omar El-Tounsy, Voyage au Darfour (1845), ch. IX',
 		'https://www.gutenberg.org/ebooks/79165',
@@ -1750,6 +1790,17 @@ const XSB_POINTS: Point[] = [
 		cites: [LISTED.XSB]
 	}
 ];
+const XZD_POINTS: Point[] = [
+	{
+		years: [1723, 1756],
+		// 10 kopecks of the ruble of 1718–63: 409.51 g / 14.4 * 70/96 / 10.
+		grams: 2.07,
+		tier: 'D',
+		source: 'falk-cloth',
+		how: 'One piece of the cheapest cloth, 8 ells by ½: about 10 kopecks, at 20.74 g of silver to the ruble: 2.07 g (derived). The year of Falk’s figure isn’t given; he collected it in about 1770, after the khanate had fallen. Prices of 1723 agree roughly: a pair of hides that cost 2.25 rubles in Moscow fetched 36 pieces at the khan’s camp, 6 kopecks each before any cost of carriage (derived).',
+		cites: [LISTED.XZD, LISTED.XZDu]
+	}
+];
 const XDF_POINTS: Point[] = [
 	{
 		years: [1803, 1811],
@@ -2130,6 +2181,7 @@ export const OLDER_SERIES: AncientSeries[] = [
 	{ id: 'X-XKS', hub: 'XAG', reach: 0, anchors: points('X-XKS', XKS_POINTS) },
 	{ id: 'X-KGK', hub: 'XAG', reach: 0, anchors: points('X-KGK', KGK_POINTS) },
 	{ id: 'X-XYP', hub: 'XAG', reach: 0, anchors: points('X-XYP', XYP_POINTS) },
+	{ id: 'X-XZD', hub: 'XAG', reach: 0, anchors: points('X-XZD', XZD_POINTS) },
 	{ id: 'X-XDF', hub: 'XAG', reach: 0, anchors: points('X-XDF', XDF_POINTS) },
 	{ id: 'X-XBR', hub: 'XAG', reach: 0, anchors: points('X-XBR', XBR_POINTS) },
 	{ id: 'X-XCO', hub: 'XAG', reach: 0, anchors: points('X-XCO', XCO_POINTS) },
@@ -2589,6 +2641,36 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			'Because pūl coins were usually around 98% copper, they tended to be very red in colour',
 			'As the official mint of the Dzungar Khanate was in the city of Yarkent, the Qing used this mint to cast the new "red cash coins"'
 		])
+	],
+	[
+		'X-XZD',
+		{
+			...read(LISTED.XZD.citation, LISTED.XZD.url, [
+				...[LISTED.XZD.quote ?? []].flat(),
+				'In der Soongorischen Urga und nachher in den Chinesischen Tributkassen wurde ein Stück Kitschik Basma wie 3 Stück Kitschik Bojak oder 30 Kop. gerechnet.'
+			]),
+			lang: 'de',
+			context:
+				'Falk travelled after the Qing had conquered the Dzungar Khanate; in that conquest most of the Dzungars were killed by the Qing army or died of smallpox. Among those he asked was a Kalmyk who had grown up at the khan’s camp. The “Chinesische Tributkassen” are the treasuries of Qing rule.'
+		},
+		{
+			...LISTED.XZDu,
+			context:
+				'A zenden was a piece of cotton cloth from the towns of the Tarim, and a vyboika a printed one; these are prices, and a hire, in the Russian embassy’s dealings with the Dzungars and the Tarim’s merchants.'
+		},
+		{
+			...read(
+				'Major L. Ugrimov’s report on the Dzungar Khanate, 1732–33, in the same volume, pp. 234–235',
+				// Its own page, so that it isn't put under the journal's citation.
+				`${LISTED.XZDu.url}/page/n287/mode/1up`,
+				[
+					'Оную платитъ зюнгорамъ самородною мѣдью, которую его жители находятъ въ землѣ близъ ихъ сего городка, такожде и нѣсколько зенденми',
+					'Сіи три города Еркень, Гашгаръ и Хотони-Хотонъ собственную платятъ зюнгорскому владѣльцу сверхъ золота дань хамами, басмами … и зенденми нѣкую сумму.'
+				]
+			),
+			context:
+				'Aksu, in the first passage, and Yarkand, Kashgar and Khotan, in the second, were towns of the Tarim under Dzungar rule: this copper and cloth was tribute to the Dzungar ruler, not trade.'
+		}
 	],
 	[
 		'X-XDF',

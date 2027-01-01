@@ -227,7 +227,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-186](#r-186) | Late antique wheat, 300–700: thin years, and prices outside Egypt                | P2  | done       | Claude Code |                                              |
 | [R-187](#r-187) | How a cow's worth changed within each society                                    | P2  | claimed    | Claude Code | R-181, R-186                                 |
 | [R-188](#r-188) | Context lines for three quotations: Sibir, Luxembourg, the Dzungars              | P3  | done       | Claude Code | R-180                                        |
-| [R-189](#r-189) | Cotton cloth as small change in the Dzungar Khanate                              | P3  | open       |             | R-175, R-180                                 |
+| [R-189](#r-189) | Cotton cloth as small change in the Dzungar Khanate                              | P3  | done       | Claude Code | R-175, R-180                                 |
 
 Next free ID: **R-190**.
 
@@ -8406,11 +8406,7 @@ P3 · Suited to: Claude Code · Origin: the sensitivity review of all quotations
 
 P3 · Suited to: any · Origin: Falk, read for R-180 on 2027-01-01 · No brief
 
-- **Question:** was a piece of cotton cloth money in the Dzungar Khanate (to 1755–58), at what value, and in which years?
-- **Known:** Falk, [_Beyträge_ III (1786)](https://archive.org/details/falkjpbeytragezurtopographischenkenntn54), pp. 506–507, read on the page images. He lists the cotton cloths of "Bucharey", with pieces from Aksu, Kucha, Yarkand and Kashgar among them. Of the cheapest, _Kitschik Bojak_, 8 ells by ½: "Es ward nicht nur in der Bucharey, sondern auch in der Urga oder dem Hoflager des Soongorischen Chans als Scheidemünze, das Stück ohngefähr einem Rußischen Grieven (10 Kop. 3 Gl. 4 Pf.) gleich, genutzet." It was small change in "Bucharey" and at the khan's camp, at about 10 kopecks a piece.
-  - Other cloths had fixed values in it: _Kitschik Basma_ and _Schang Basma_ 3 pieces, at the camp "und nachher in den Chinesischen Tributkassen"; _Orda Cham_ 6 pieces, or 60 kopecks.
-  - _Schang_ "genau dem Kopfgelde eines Menschen gleicht und dafür genommen wird": one piece was taken for one person's poll tax. At first hand it cost 20 kopecks.
-  - In Siberia the same piece of _Kitschik Bojak_ sold for 20 to 25 kopecks.
-- **To find out:** Falk travelled in 1768–73, after the khanate fell, so who told him, and for which years? Is there a second witness (Unkovsky's embassy of 1722–24, the Siberian merchants' reports, the Qing records on cloth taxes in the Tarim)? Which rouble, and how much silver, are his 10 kopecks? How does the cloth stand to Yarkand's pul (`X-XYP`)?
-- **Mind:** the register's rows on the Dzungars and the Tarim in [sensitivities.md](../sensitivities.md).
+**Done 2027-01-01** (the commit named R-189). Yes: added as `X-XZD`, 2.07 g of silver, D, 1723–1756 ([evidence](m0-data-sources.md#cotton-cloth-in-the-dzungar-khanate-2027-01-01-r-189)).
+
+- **Would strengthen it:** a witness from before 1723; the rate of cloth to pul at Yarkand; which cloth Unkovsky's _zenden_ was; a picture of such a cloth from the Tarim.
 - **Acceptance:** S1–S3; a currency with a value, years, tier and map area, or the reason for none.

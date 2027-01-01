@@ -4556,6 +4556,19 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://ru.wikisource.org/wiki/Очерк_торговли_Московского_государства_в_XVI_и_XVII_столетиях_(Костомаров)'
 		}
 	},
+	'falk-cloth': {
+		id: 'falk-cloth',
+		name: 'Falk: cotton cloth as small change among the Dzungars',
+		url: 'https://archive.org/details/falkjpbeytragezurtopographischenkenntn54',
+		license: 'Public domain (1786)',
+		ref: {
+			type: 'book',
+			author: 'Falk, J. P.',
+			title: 'Beyträge zur topographischen Kenntniss des Russischen Reichs, vol. 3',
+			date: '1786',
+			url: 'https://archive.org/details/falkjpbeytragezurtopographischenkenntn54'
+		}
+	},
 	'tounsy-darfour': {
 		id: 'tounsy-darfour',
 		name: 'El-Tounsy: cloth and the dollar in Darfur',

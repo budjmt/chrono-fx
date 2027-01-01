@@ -6722,3 +6722,19 @@ With the foods' 98.3–99.1, all are within about 1%. The deflator stays: it is 
 - **For the black market's:** official dollars went by licence and favour. Stryker (p. 107) has chits that "provided access to foreign exchange, import licenses", with the goods sold on "for at least five times the controlled price" by 1976. In each year the black market was nearer, by ratio, to the middle of the range that kept pace with prices. That matters most here, since the app compares what money bought.
 - **Against both:** the truth for prices lies between them. 40,000 to 50,000 tonnes of cocoa a year were thought to be smuggled out in 1976/77–1978/79, against 265,000 to 320,000 recorded (May, table 5, p. 69, guesses by officials and traders).
 - **1980 confirmed:** May's quarters (table B1, from Pick's) average 16.70, the corrected figure. Stryker prints 15.87, with the misprint.
+
+### Cotton cloth in the Dzungar Khanate (2027-01-01, R-189)
+
+Added as `X-XZD`, “Dzungar cotton cloth”: 2.07 g of silver, D, 1723–1756, dotted over the khanate. All passages were read on the page images.
+
+- **Small change:** Falk, [_Beyträge_ III (1786)](https://archive.org/details/falkjpbeytragezurtopographischenkenntn54), pp. 506–507, on _Kitschik Bojak_, the cheapest cloth, 8 ells by ½: "Es ward nicht nur in der Bucharey, sondern auch in der Urga oder dem Hoflager des Soongorischen Chans als Scheidemünze, das Stück ohngefähr einem Rußischen Grieven (10 Kop. 3 Gl. 4 Pf.) gleich, genutzet." Other cloths were counted in it: _Kitschik Basma_ and _Schang Basma_ at 3 pieces, _Orda Cham_ at 6.
+- **Who told him:** he travelled in about 1770, after the khanate's end. The editor's preface to vol. 1 ([2nd scan](https://archive.org/details/falkjpbeytragezurtopographischenkenntn19), p. 360, OCR text only) names his informants: among them a baptised Kalmyk who grew up at the camp, and the smith Titow, who had seen herds there under "Galdan Tscherin" (vol. 3, p. 293, OCR text only), so in 1727–45.
+- **Prices and a hire, March 1723:** Unkovsky's [journal](https://archive.org/details/1722-1724) (ed. Veselovsky, 1887). P. 73: a pair of hides or a beaver at 36 _zenden_ and printed cloths, an otter at 31. P. 78: a camel at 150 and 160 _zenden_, which he calls very dear. P. 79: ten camels and five horses hired for three stages, "а заплатили 75 зенденей".
+- **Tribute, 1732–33:** Ugrimov, in the same volume, pp. 234–235: Yarkand, Kashgar and Khotan paid the Dzungar ruler in cloths besides gold; Aksu in copper and some _zenden_.
+- **The value:** 10 kopecks at the rouble of 1718–63, 20.74 g of silver: 2.07 g (derived). At 18 g, the rouble of Falk's own day, it would be 1.8 g.
+- **A check from 1722:** the embassy's goods cost, in Moscow, 2.25 roubles for a pair of hides, 1.80 and 2.10 for a beaver, 1.10 and 1.40 for an otter (p. XXIV). Divided by the prices of p. 73, a piece comes to 6.3, 5.0–5.8 and 3.5–4.5 kopecks (derived). Carriage to the Ili would raise that.
+- **A check that disagrees:** Falk has a camel among the Kazakhs at 40 to 60 roubles (p. 545). Against 150–160 pieces that makes 25 to 40 kopecks a piece (derived), but it is another people, some 47 years later.
+- **Is a _zenden_ Falk's piece?** He says that Siberians wrongly called _Kitschik Bojak_ "Maloi (klein) Sendin", and the better _Schang_ "Bolschoi Sendin" (big). Unkovsky doesn't say which he means. A _Schang_ was 2 to 3 pieces. Hence D.
+- **Years:** from the first prices found to the conquest. The use is surely older; no earlier text was found.
+- **Not settled:** how cloth stood to Yarkand's pul (`X-XYP`, 0.75 g): 2.8 pul by these values (derived), which no source states. Searched: Pochekaev 2019 and Beishenaliev 1990, which have taxes in cloth or in _tanga_, and no cloth as money.
+- **No picture:** none was looked for with success. Wikimedia Commons' search was too busy to answer on 2027-01-01, so the question is open.
