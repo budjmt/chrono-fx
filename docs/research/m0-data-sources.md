@@ -6615,6 +6615,7 @@ Asked for by the user. The [report](investigations/R-187-cattle-worth/REPORT.md)
 - **Weight:** today's animal gives about twice the meat of an English ox of 1548, and “in cattle” now says so.
 
 **Proposed, not built:** fill between two values of one society up to 200 years apart, and carry the first or last up to 50 years, in silver, at E. Tested on England, filling is typically 22% off over 200 years and at worst 2.5 times. The user decides.
+
 ### Bermuda before 1961, Monaco's rents and who got Ghana's official dollars (2027-01-01, R-174)
 
 At the user's request: can we assemble Bermuda's 1960 index, or adjust France's for Monaco's rents, ourselves; is there academic work; and what happened in Ghana in 1977–80.
