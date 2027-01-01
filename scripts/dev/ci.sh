@@ -9,7 +9,7 @@
 # For the CI session alone:
 #   scripts/dev/ci.sh say <state> <minutes> [note]       what it is doing, and for how long at most
 #   scripts/dev/ci.sh window                             wait until the oldest request is 2 minutes old
-#   scripts/dev/ci.sh run <folder for logs> [stage ...]  the checks, in this worktree
+#   scripts/dev/ci.sh run <folder for logs> [stage ...]  the checks, in this worktree; a+b side by side
 #
 # Everything is in the main checkout's .cache/ci/, which every worktree finds through git.
 set -uo pipefail
@@ -55,6 +55,12 @@ status)
 		IFS=$'\t' read -r state since _ _ note <"$ci/status"
 		echo "State: $state for $(($(now) - since)) s${note:+ ($note)}"
 	fi
+	# Overloaded: half as many again wanting a processor as there are, or under 2 GB to spare.
+	awk -v cpus="$(nproc)" -v run="$(cut -d' ' -f1 /proc/loadavg)" '/MemAvailable/ {
+		gb = $2 / 1e6
+		printf "Machine: %s (load %s on %d processors, %.1f GB free)\n",
+			(run > 1.5 * cpus || gb < 2) ? "OVERLOADED" : "calm", run, cpus, gb
+	}' /proc/meminfo
 	for f in "$ci/queue/"*.txt; do
 		[ -f "$f" ] || continue
 		t=$(basename "$f" | cut -d- -f1)
@@ -73,16 +79,14 @@ window)
 run)
 	out=$(realpath -m "${2:?a folder for the logs}")
 	shift 2
-	[ $# -gt 0 ] || set -- data lint check test e2e budget
+	[ $# -gt 0 ] || set -- data+lint check+test e2e budget
 	mkdir -p "$out"
 	say waiting 0 'for the lock' $$
 	exec 9>"$lock"
 	flock 9
 	failed=0
-	for stage in "$@"; do
-		# Between two stages the CI session may add a commit: it makes `hold`, and removes it when done.
-		while [ -e "$out/hold" ]; do say holding 0 "before $stage" $$; sleep 1; done
-		say testing 0 "$stage" $$
+	one() { # a stage, and a line of results.tsv
+		local stage=$1 tree began code=0 a b c p
 		tree=$(git rev-parse HEAD)
 		began=$(now)
 		case $stage in
@@ -90,20 +94,33 @@ run)
 			pnpm -s data:validate >"$out/validate.log" 2>&1 & a=$!
 			pnpm -s data:citations >"$out/citations.log" 2>&1 & b=$!
 			pnpm -s data:macrohistory >"$out/macrohistory.log" 2>&1 & c=$!
-			code=0
-			for p in $a $b $c; do wait $p || code=1; done
+			for p in $a $b $c; do wait "$p" || code=1; done
 			;;
-		lint) pnpm -s lint >"$out/lint.log" 2>&1; code=$? ;;
-		check) pnpm -s check >"$out/check.log" 2>&1; code=$? ;;
-		test) pnpm -s test >"$out/test.log" 2>&1; code=$? ;;
-		# Makes both builds itself (playwright.config.ts).
-		e2e) E2E_PORT=4273 pnpm -s test:e2e --reporter=line >"$out/e2e.log" 2>&1; code=$? ;;
+		lint) pnpm -s lint >"$out/lint.log" 2>&1 || code=$? ;;
+		check) pnpm -s check >"$out/check.log" 2>&1 || code=$? ;;
+		test) pnpm -s test >"$out/test.log" 2>&1 || code=$? ;;
+		# Makes both builds itself, and takes as many browsers as there is memory for (playwright.config.ts).
+		e2e) E2E_PORT=4273 pnpm -s test:e2e --reporter=line >"$out/e2e.log" 2>&1 || code=$? ;;
 		# Measures the build that e2e left.
-		budget) pnpm -s perf:budget >"$out/budget.log" 2>&1; code=$? ;;
+		budget) pnpm -s perf:budget >"$out/budget.log" 2>&1 || code=$? ;;
 		*) echo "no stage $stage" >&2; code=2 ;;
-		esac 9>&-
-		[ $code = 0 ] || failed=1
+		esac
 		printf '%s\t%s\t%s\t%ss\n' "$stage" "$([ $code = 0 ] && echo pass || echo "FAIL $code")" "${tree:0:8}" $(($(now) - began)) | tee -a "$out/results.tsv"
+		return $code
+	}
+	for group in "$@"; do
+		# Between two groups the CI session may add a commit: it makes `hold`, and removes it when done.
+		while [ -e "$out/hold" ]; do say holding 0 "before $group" $$; sleep 1; done
+		say testing 0 "$group" $$
+		stages=(${group//+/ })
+		# Side by side only with memory for it: a machine that swaps is slower than one that waits.
+		if [ ${#stages[@]} -gt 1 ] && [ "$(awk '/MemAvailable/ { print int($2 / 1e6) }' /proc/meminfo)" -ge 4 ]; then
+			pids=()
+			for stage in "${stages[@]}"; do one "$stage" 9>&- & pids+=($!); done
+			for p in "${pids[@]}"; do wait "$p" || failed=1; done
+		else
+			for stage in "${stages[@]}"; do one "$stage" 9>&- || failed=1; done
+		fi
 	done
 	say deciding 300
 	exit $failed

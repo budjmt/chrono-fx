@@ -122,7 +122,7 @@ the interface you may run the one browser test file it concerns, while no full r
 1. Commit it in a worktree of your own, on a recent `main`. Don't move `main` yourself.
 2. `scripts/dev/ci.sh request <commit> "what it touches, what you tested"`.
 3. Message the CI session with the commit, the same note, whether `static/data/` needs rebuilding, and any commit it
-   depends on. Then carry on with other work. To change a commit that is waiting, `withdraw` it and ask again.
+   depends on. To change a commit that is waiting, `withdraw` it and ask again.
 
 The CI session waits until the oldest request is 2 minutes old, puts all that are waiting on `main` in one batch,
 rebuilds the data once, and runs the checks. A request that comes early in a run may join it: the remaining checks
@@ -130,6 +130,11 @@ then cover it, and those already done are repeated as far as it could change the
 next batch. A commit that conflicts or fails goes back to its session, and the others go on. When the repair needs
 knowledge of the subject, the session that wrote the change makes it; the CI session doesn't guess at a figure, a
 source or a tier. It reports each commit's new hash, since landing may change it.
+
+**While you wait**, carry on with open research that bears on your session's subject: the next question in your task,
+or a related one in [BACKLOG.md](docs/research/BACKLOG.md) that nobody has claimed. Do so only while `ci.sh status`
+calls the machine calm. When it says `OVERLOADED`, keep to reading and writing, and start no builder, OCR, crawl or
+subagent until it is calm again.
 
 **Tell the user**, in your own conversation, if the CI session isn't running (`ListAgents` doesn't show it), or if
 `ci.sh status` says `STUCK`: requests have waited over 2 minutes and nobody is running anything. Don't start a full
