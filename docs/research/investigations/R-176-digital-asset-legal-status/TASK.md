@@ -52,7 +52,7 @@ For the handoff's proposal. The map's present rules are W1–W10 in [the spec](.
 7. **The title asks the question,** such as "Was Bitcoin allowed here in 2021?". The key says that a ban doesn't mean that nobody used it.
 8. **A change within a year** shows the status on 1 July, as borders do, with the date of the change in words.
 
-9. **Colour coding** (the user, 2026-12-31): one colour a status, the same for every asset. The blues are what is legal, the reds are bans, and amber is a restriction. The values are in the [sample](preview.html).
+9. **Colour coding** (the user, 2026-12-31): one colour a status, the same for every asset. The blues are what is legal, the reds are bans, and amber is a restriction. The user, 2027-01-01: dark red for _banned, even to hold_, and regular red for _banned to use or trade_. The lines over each are a shade of the same red. The values are in the [sample](preview.html).
 10. **A second layer, of coins taken by governments** (the user, 2026-12-31), with what was sold or returned. The user, the same day: not one circle a country, but a group of symbols in different colours. Shape and colour say what happened (taken, made state property, held, sold, sale or return ordered). No size: every symbol is alike and stands for a set number of coins, which is fixed for each asset and written above the map. A pale symbol is less than half that number. A star marks a regulator that names the coin. No symbol is a total or a present balance.
 
 ## Scope
@@ -79,7 +79,7 @@ Only the first was opened, on 2026-12-31. The rest are from search results and a
 
 - **Reuse:** the surveys are by the staff of a US government library. Check for a rights statement, and the laws' own terms by country.
 - **Between two dated sources:** a status is carried forward only from a law known to be in force. Otherwise the years between are "not known".
-- **Sensitive subjects:** whose law is shown for a contested place (Crimea, Taiwan, Kosovo, Western Sahara). List them for [sensitivities.md](../../../sensitivities.md). A ban is stated, not judged.
+- **Sensitive subjects:** whose law is shown for a contested place (Crimea, Taiwan, Kosovo, Western Sahara). List them for [sensitivities.md](../../../sensitivities.md). The user, 2027-01-01: show the administrator's rules, and assume that it enforces them there. A ban is stated, not judged.
 - **Not legal advice:** the app would have to say so, and give the date its information ends.
 
 ## Deliverables
@@ -87,6 +87,7 @@ Only the first was opened, on 2026-12-31. The rest are from search results and a
 - `REPORT.md` and `HANDOFF.md`.
 - `data/status.csv`: place, asset or group named, status, what is forbidden or allowed, from, to, source, article or page, quotation, translation, licence, tier, reason.
 - `data/stablecoins.csv`, `data/named.csv` and `data/seizures.csv`: rules for one stablecoin, coins a regulator names, and coins taken, sold or returned.
+- `data/areas.csv`: the disputed places, who administers each, and whose rule is shown.
 - `data/coverage.csv`: for each place, the years with a status and those not known.
 
 ## Acceptance criteria

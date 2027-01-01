@@ -8173,7 +8173,8 @@ Seizures: 47 rows, with sales where found. Left: the 42 "implicit" bans, the han
 In the sample, each seizure symbol stands for a set number of coins (the user, 2026-12-31). Left: the user's decision on the app, an independent audit, and terms of reuse.
 
 **Audited 2027-01-01,** at the user's word ([report](investigations/R-176-digital-asset-legal-status/REPORT.md#audit-2027-01-01)). Nepal has forbidden even holding since April 2024. A US court did not order coins returned to Bitfinex, as the second part said.
-Now 110 rows for 55 places and 54 seizure rows. Left: the user's decisions on the app and on whose law to show in disputed places, and terms of reuse.
+Now 110 rows for 55 places and 54 seizure rows. The user, 2027-01-01: disputed places show their administrator's rules; dark red for a ban on holding, regular red for a ban on use or trade.
+Both are in the sample, with Israel and Transnistria added (112 rows, 57 places). Left: the user's decision on the app, and terms of reuse.
 
 - **Question:** in which countries, and between which dates, was each of the eight digital assets legal tender, legal, restricted or banned? Is that well enough dated for the map?
 - **Why this:** it asks what the map asks of any money, where it could be used and when, and it rests on published law. Holders by country are only surveyed or modelled (R-173).

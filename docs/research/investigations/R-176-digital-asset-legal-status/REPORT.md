@@ -192,7 +192,7 @@ The sample was looked at in light, dark, greyscale and a simulation of green-bli
 - **Countries in neither ban list.** The 42 implicit bans are in the [third part](#third-part-2026-12-31).
 - **Not read:** Nepal's and Tunisia's notices, and Egypt's Arabic text.
 - **Before anything ships:** terms of reuse, an independent audit, and the user's decision on scope (spec §2 and D8). See the [handoff](HANDOFF.md).
-- **Contested places:** the EU's and Morocco's shapes are the app's own. Whose law is shown in Western Sahara, Crimea and Taiwan is still to be listed.
+- **Contested places:** the EU's and Morocco's shapes are the app's own. Whose law is shown was settled [later](#disputed-places-2027-01-01).
 
 # Third part, 2026-12-31
 
@@ -316,7 +316,28 @@ Of the 42 implicit bans, two were bans on everyone in November 2021 (Kazakhstan 
 
 ## Still open
 
-- **Whose law to show in disputed places:** the user's decision ([handoff](HANDOFF.md#decisions-needed)).
 - **Not read:** Nepal's gazette, DR Congo's law, Kuwait's rulings, the FATF's report on Qatar, and Libya's and Tunisia's notices.
 - **Leads for more seizures,** not checked: the reviewer lists the Qakbot case's BTC and USDT, Hydra, Colonial Pipeline, and five smaller US auctions.
 - **Gaps that show on a map:** the US from December 2015 to July 2020, and the UK from December 2021 to October 2023.
+
+# Disputed places, 2027-01-01
+
+The user decided: show the rule enforced in a disputed place, and assume that whoever administers it enforces its rules there. That assumption is the user's, and no source was sought for each place. Who administers what is from the app's own map.
+
+| Place | Administered by | Shown |
+| --- | --- | --- |
+| Crimea | Russia, since 2014 | Russia's rule |
+| Donetsk and Luhansk, the parts held since 2014 | Russia | Russia's rule from 2023, when the app's map has the rouble alone; before that _not known_ |
+| The rest of Donetsk and Luhansk, with Zaporizhzhia and Kherson | Russia and Ukraine, each a part | Bands from 2022. Ukraine's own rule is _not known_ |
+| Golan Heights | Israel | Israel's rule |
+| Western Sahara, west of the sand wall | Morocco | Morocco's ban |
+| Western Sahara, east of the wall; the north of Cyprus; Abkhazia; South Ossetia | Themselves | _Not known:_ no rule of their own on holding or dealing was found |
+
+Kashmir, the southern Kurils, the Halayib Triangle and the others already follow their administrator, as the country shapes do. Small islands do too. Taiwan and Kosovo have shapes of their own.
+
+**Two places added to the table.** It now has 112 rows for 57 places. For Bitcoin, the countries with a known status on 1 July are 25 in 2018, 42 in 2021, 78 in 2026.
+
+- **Israel:** _legal_ from 2018-10-01 (tier B). Firms need a licence. Two law firms and the survey of 2018 say so; the law was not read.
+- **Transnistria:** _restricted_ from 2026-10-12 (tier C). Firms may not own digital currency and nobody may pay with it. The body that licenses exchanges had not been named. It rests on one press report, and the date is the signature's.
+
+**Abkhazia** has banned mining since 2018, with gaps. That isn't a rule on holding or dealing, so it doesn't count here. A wider bill passed its first reading on 16 December 2024. No later vote was found.

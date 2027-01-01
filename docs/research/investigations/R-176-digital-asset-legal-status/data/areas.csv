@@ -1,0 +1,11 @@
+area,map_ids,administered_by,from,rule_shown,basis
+Crimea,UA-43 UA-40,RU,2014-03-18,Russia’s,"The user, 2027-01-01: assume that the administrator enforces its rules there"
+Donetsk region (part held since 2014),X-DONETSK,RU,2023,Russia’s,"The user, 2027-01-01: assume that the administrator enforces its rules there. Before this it was run by its own authorities, whose rule was not found. The year is the app’s map’s, which has the rouble alone here from 2023 (spec)"
+Luhansk region (part held since 2014),X-LUHANSK,RU,2023,Russia’s,"The user, 2027-01-01: assume that the administrator enforces its rules there. As for Donetsk"
+"Donetsk, Luhansk, Zaporizhzhia and Kherson regions (the rest)",UA-14 UA-09 UA-23 UA-65,RU UA,2022,Bands of Russia’s and Ukraine’s,"The user, 2027-01-01: assume that the administrator enforces its rules there. Russia has held a part since 2022 (spec), and the app’s map has no line between the parts"
+Golan Heights,X-GOLAN,IL,1967-06,Israel’s,"The user, 2027-01-01: assume that the administrator enforces its rules there"
+"Western Sahara, west of the sand wall",X-SAHARA-W,MA,1976-02-27,Morocco’s,"The user, 2027-01-01: assume that the administrator enforces its rules there"
+"Western Sahara, east of the sand wall",X-SAHARA-E,,1976-02-27,Not known,Administers itself. No rule found
+Cyprus (northern part),X-CYPRUS-N,,1974-07-20,Not known,"Administers itself. No rule found. EU law is suspended here (Protocol 10, art. 1)"
+Abkhazia,X-ABKHAZIA,,1992-07-23,Not known,"Administers itself. Its bans since 2018 are on mining (Interfax, 24 December 2024); no rule on holding or trading was found"
+South Ossetia,X-OSSETIA-S,,1990-09-20,Not known,Administers itself. No rule found
