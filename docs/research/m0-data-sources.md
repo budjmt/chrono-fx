@@ -6587,6 +6587,30 @@ So Egypt's wheat is of the right order for India, and nothing closer can be said
   as s, and "fs" as ß. **Not read:** the Sachsenspiegel's article on recalled pennies (II 26, p. 150 of the 1848
   edition): its text layer is garbled and the page image answered 502.
 
+### Context lines for three quotations (2027-01-01, R-188)
+
+Each line stands under its passage without a link, so its sources are here. All were read on 2027-01-01.
+
+**`X-XSB`, the embassy of 1555.** “This is Moscow’s own account of an embassy from the Khanate of Sibir; the “black people” (чёрные люди) were the khanate’s ordinary taxpayers.”
+
+- **The word, for Sibir itself:** "Основную массу населения составляли «чёрные люди» (кара халк), обязанные платить хану ежегодный ясак (главным образом пушниной) и поставлять воинов для феодального ополчения" ([Mukhamedyarov, "Сибирское ханство"](https://www.booksite.ru/fulltext/1/001/008/101/862.htm), an encyclopaedia article, no page). The mass of the people were "black people" (_kara khalk_), who owed the khan a yearly tax, chiefly in furs.
+- **Whose account:** in the later 1550s the Nikon Chronicle, compiled under Moscow's metropolitan, "был соединён с материалами официальной историографии", was joined to the official histories ([Wikipedia](https://ru.wikipedia.org/wiki/Никоновская_летопись)). The Great Russian Encyclopedia's article refused the download.
+- **The misreading is real:** a web page found in the search turns the phrase into "с каждого темноволосого человека", from each dark-haired person. It was seen in a search result only.
+
+**`LUF` and `X-LUR`, 1940–41.** “Germany invaded Luxembourg on 10 May 1940; it was the German occupiers who made the Reichsmark legal tender there, at 10 francs, and then the only money.”
+
+- **The date:** "German troops crossed the border on 10 May 1940" ([Luxembourg's government](https://luxembourg.public.lu/en/society-and-culture/history/second-world-war.html)).
+- **Who did it:** "one of the first measures they put into effect was the exchange of the Luxembourg money at the rate of 10 Luxembourg francs to 1 mark. This was the subject of the ordinance of 26 August 1940"; "by the Ordinance of 29 January 1941, the Reichsmark was introduced as the only legal tender" ([Nuremberg trial, vol. 6, 22 January 1946](https://avalon.law.yale.edu/imt/01-22-46.asp), pp. 17–18, the French prosecution).
+- **The sources differ:** Wikipedia has 20 January 1941 for the last step. The line gives no date for it.
+- **Not found:** who set the 4 francs of May 1940, or its day. So the line names only the later measures. Lemkin (1944) could not be searched on archive.org, and Google Books asked for a bot check.
+
+**`X-XYP`, the pul's “reclamation”.** “The Qing were replacing the money of the Dzungar (Junggar) Khanate, which they had just conquered; in that conquest most of the Dzungars were killed or died of smallpox.”
+
+- **The deaths:** "A contemporary official history estimated the total Zunghar population at 600,000: 40% died of smallpox, 20% fled to Russia and Kazakh lands, 30% were killed by the Qing army" ([Upshur's review of Perdue, _China Marches West_](https://www.miwsr.com/2009/downloads/20091105.pdf), _Michigan War Studies Review_ 2009.11.05, p. 4). Killed or dead of smallpox: 70% (derived).
+- **The conquest:** Perdue, pp. 284–85, as quoted there (p. 3): "The Zunghars disappeared as a state and a people and the Zungharian steppe was almost completely depopulated".
+- **The replacing** is in the passage itself (Klimeš 2004).
+- **Not read:** Perdue's book. It is on loan only at archive.org, whose search inside it refused. The wording follows the user's decision of 2026-12-28. A reviewer would say "killed by the Qing army", which the source supports; the line keeps to the words decided.
+
 ### Bermuda's first index, Monaco from 1960 and Ghana's 1980 (2027-01-01, R-174)
 
 At the user's request: fix Bermuda's 1960, and improve Monaco and Ghana where possible.

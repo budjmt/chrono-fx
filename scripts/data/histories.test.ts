@@ -87,6 +87,20 @@ describe('quotations', () => {
 		expect(quotes[1]!.source.citation).toMatch(/July 1857$/);
 	});
 
+	it('say who acted, and what a word means, where a passage doesn’t (R-188)', () => {
+		const contexts = (id: string) =>
+			quotations(HISTORIES.find((h) => h.id === id)!).map((q) => q.context);
+		expect(contexts('X-XSB')[1]).toMatch(
+			/“black people” \(чёрные люди\) were the khanate’s ordinary taxpayers/
+		);
+		expect(contexts('X-XYP')[2]).toMatch(
+			/in that conquest most of the Dzungars were killed or died of smallpox/
+		);
+		// The two Luxembourg francs quote the same passage, so they carry the same line.
+		expect(contexts('LUF')[0]).toMatch(/^Germany invaded Luxembourg on 10 May 1940/);
+		expect(contexts('X-LUR')).toEqual(contexts('LUF'));
+	});
+
 	it('put passages next to each other from one work together, with all their pages', () => {
 		const [mero] = quotations(HISTORIES.find((h) => h.id === 'X-XMS')!);
 		expect(quotations(HISTORIES.find((h) => h.id === 'X-XMS')!)).toHaveLength(1);

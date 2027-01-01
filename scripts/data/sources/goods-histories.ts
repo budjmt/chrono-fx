@@ -333,12 +333,14 @@ export const GOODS_HISTORIES: Record<CurrencyId, Passage[]> = {
 				'Those who go there do not know whom they are trading with or whether they be jinn or men, for they never see anyone.'
 			])
 		),
-		ru(
-			read(LISTED.XSBt.citation, LISTED.XSBt.url, [
+		ru({
+			...read(LISTED.XSBt.citation, LISTED.XSBt.url, [
 				'били челом государю ото князя Едигера и ото всей земли, чтобы государь их князя и всю землю Сибирскую взял во своё имя и от сторон ото всех заступил и дань свою на них наложил',
 				'давати государю со всякого чёрного человека по соболю, да дороге государеву по белке с человека, а чёрных у собя людей сказали 30 тысящь семьсот'
-			])
-		),
+			]),
+			context:
+				'This is Moscow’s own account of an embassy from the Khanate of Sibir; the “black people” (чёрные люди) were the khanate’s ordinary taxpayers.'
+		}),
 		ru(
 			read(
 				LISTED.XSB.citation,

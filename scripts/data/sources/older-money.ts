@@ -2571,16 +2571,20 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			'In the Tarim Basin, (in present-day Xinjiang), Islamic, Arabic-language coins were struck under the Kara-Khanid Khanate, Chagatai Khanate, Sayyidiya (Yarkand or Moghul Khanate), and even by the Buddhist Dzungar Khanate. The Dzungars minted pūl (a red copper coin).'
 		),
 		LISTED.XYP,
-		read(
-			'O. Klimeš, on the Xinjiang cast cash in the Náprstek Museum, Annals of the Náprstek Museum (2004), pp. 111, 112 and 121',
-			'https://publikace.nm.cz/file/a89f5fe0b6dd468a93e70057760f0c04/29696/ANpM_2004_7_Klimes_ocred.pdf',
-			[
-				'Junggar pul circulated chiefly in southern Xinjiang since the initiation of their manufacture, ie. 1700 roughly, till 1768, when the Qing authorities completed their reclamation and started recasting them into the new red cash.',
-				'General Zhao Hui in his petition to Qianlong Emperor in July 1759 proposed reclaiming the pul from local population, melting it and using the scrap pul copper for casting new Qing cash.',
-				'Besides recasting pul the mint also used a lesser amount of Qing military equipment, such as cannons.',
-				'In 1760-1762, the reclamation rate of pul for red cash was set at 2:1. In this period, the Qing government managed to reclaim 6 300 000 pul'
-			]
-		),
+		{
+			...read(
+				'O. Klimeš, on the Xinjiang cast cash in the Náprstek Museum, Annals of the Náprstek Museum (2004), pp. 111, 112 and 121',
+				'https://publikace.nm.cz/file/a89f5fe0b6dd468a93e70057760f0c04/29696/ANpM_2004_7_Klimes_ocred.pdf',
+				[
+					'Junggar pul circulated chiefly in southern Xinjiang since the initiation of their manufacture, ie. 1700 roughly, till 1768, when the Qing authorities completed their reclamation and started recasting them into the new red cash.',
+					'General Zhao Hui in his petition to Qianlong Emperor in July 1759 proposed reclaiming the pul from local population, melting it and using the scrap pul copper for casting new Qing cash.',
+					'Besides recasting pul the mint also used a lesser amount of Qing military equipment, such as cannons.',
+					'In 1760-1762, the reclamation rate of pul for red cash was set at 2:1. In this period, the Qing government managed to reclaim 6 300 000 pul'
+				]
+			),
+			context:
+				'The Qing were replacing the money of the Dzungar (Junggar) Khanate, which they had just conquered; in that conquest most of the Dzungars were killed or died of smallpox.'
+		},
 		wiki('Red cash', [
 			'Because pūl coins were usually around 98% copper, they tended to be very red in colour',
 			'As the official mint of the Dzungar Khanate was in the city of Yarkent, the Qing used this mint to cast the new "red cash coins"'

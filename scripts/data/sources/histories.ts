@@ -176,6 +176,17 @@ const GHANA_BANK = (quote: string) =>
 		quote
 	);
 
+/** The article's passives leave out who did it (R-188). Who set the 4 francs of May 1940
+ * wasn't found. Wikipedia has 20 January 1941 for the last step, the Nuremberg record 29 January. */
+const LUXEMBOURG_1940: Citation = {
+	...wiki(
+		'Luxembourg franc',
+		'In May 1940, the franc was pegged to the German Reichsmark at a rate of 4 francs = 1 Reichsmark. This was changed to 10 F = 1 Reichsmark in July 1940. On 26 August 1940, the Reichsmark was declared legal tender in Luxembourg and on 20 January 1941, the Reichsmark was declared the only legal tender, and the franc was abolished. The Luxembourg franc was reestablished in 1944, once more tied to the Belgian franc at par.'
+	),
+	context:
+		'Germany invaded Luxembourg on 10 May 1940; it was the German occupiers who made the Reichsmark legal tender there, at 10 francs, and then the only money.'
+};
+
 export const HISTORIES: History[] = [
 	// R-138
 	{
@@ -4659,12 +4670,7 @@ export const HISTORIES: History[] = [
 	{
 		id: 'LUF',
 		excerpts: [
-			en(
-				wiki(
-					'Luxembourg franc',
-					'In May 1940, the franc was pegged to the German Reichsmark at a rate of 4 francs = 1 Reichsmark. This was changed to 10 F = 1 Reichsmark in July 1940. On 26 August 1940, the Reichsmark was declared legal tender in Luxembourg and on 20 January 1941, the Reichsmark was declared the only legal tender, and the franc was abolished. The Luxembourg franc was reestablished in 1944, once more tied to the Belgian franc at par.'
-				)
-			),
+			en(LUXEMBOURG_1940),
 			en(
 				wiki(
 					'Luxembourg franc',
@@ -6099,12 +6105,7 @@ export const HISTORIES: History[] = [
 					'In 1854, Luxembourg began issuing its own franc, at par with the Belgian franc (BF/FB). The Luxembourg franc followed the Belgian franc into the Latin Monetary Union in 1865. In 1926, Belgium withdrew from the Latin Monetary Union. However, the 1921 monetary union of Belgium and Luxembourg survived, forming the basis for the full Belgium-Luxembourg Economic Union in 1932. In 1935, the link between the Luxembourg and Belgian francs was revised, with 1 F = 1+1⁄4 BF.'
 				)
 			),
-			en(
-				wiki(
-					'Luxembourg franc',
-					'In May 1940, the franc was pegged to the German Reichsmark at a rate of 4 francs = 1 Reichsmark. This was changed to 10 F = 1 Reichsmark in July 1940. On 26 August 1940, the Reichsmark was declared legal tender in Luxembourg and on 20 January 1941, the Reichsmark was declared the only legal tender, and the franc was abolished. The Luxembourg franc was reestablished in 1944, once more tied to the Belgian franc at par.'
-				)
-			)
+			en(LUXEMBOURG_1940)
 		]
 	},
 	{

@@ -226,8 +226,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-185](#r-185) | Dutch prices, 1800–1899: the guilder against British prices                      | P2  | done       | Claude Code | R-179                                        |
 | [R-186](#r-186) | Late antique wheat, 300–700: thin years, and prices outside Egypt                | P2  | done       | Claude Code |                                              |
 | [R-187](#r-187) | How a cow's worth changed within each society                                    | P2  | claimed    | Claude Code | R-181, R-186                                 |
+| [R-188](#r-188) | Context lines for three quotations: Sibir, Luxembourg, the Dzungars              | P3  | done       | Claude Code | R-180                                        |
 
-Next free ID: **R-188**.
+Next free ID: **R-189**.
 
 ---
 
@@ -8387,3 +8388,13 @@ A cow or ox used as money has a value in metal in one year, or a few, of the cen
 - **The rule waits for the user:** fill between two values of one society up to 200 years apart, and carry the first or last up to 50 years, in silver, at E.
 
 **What would improve it:** the books named at the end of the report. Most are for loan or download, and the user decides on those.
+
+<a id="r-188"></a>
+
+### R-188 · Context lines for three quotations: Sibir, Luxembourg, the Dzungars
+
+P3 · Suited to: Claude Code · Origin: the sensitivity review of all quotations, 2027-01-01 · No brief
+
+**Done 2027-01-01** (the commits named R-188). Each passage has a line of context under it, in the app's words. [The sources](m0-data-sources.md#context-lines-for-three-quotations-2027-01-01-r-188).
+
+- **Left open:** who set Luxembourg's rate of 4 francs in May 1940, and on what day. The line doesn't say. The military administration's own ordinances would settle it. Perdue's book itself was not read, only a review that quotes it.
