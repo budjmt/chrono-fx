@@ -1299,6 +1299,11 @@ export const LISTED = {
 			'Nach Rußischem Gelde wird eine Mata auf 10 Copeken gerechnet.'
 		]
 	),
+	XZDq: read(
+		'平定準噶爾方略, the Qing’s official history of the Dzungar campaigns, 續編 ch. 18, 1762',
+		'https://zh.wikisource.org/wiki/平定準噶爾方略_(四庫全書本)/續編卷18',
+		'葉爾羌布每疋二丈計値銀四錢一二分'
+	),
 	XZDu: read(
 		'I. Unkovsky’s journal of his embassy to the Dzungar ruler, 1722–24, ed. N. I. Veselovsky (St Petersburg, 1887), pp. 73, 78 and 79, March 1723',
 		'https://archive.org/details/1722-1724',
@@ -1811,8 +1816,8 @@ const XZD_POINTS: Point[] = [
 		grams: 2.07,
 		tier: 'D',
 		source: 'muller-cloth',
-		how: 'One mata, the small zenden: reckoned at 10 kopecks at the khan’s camp, at 20.74 g of silver to the ruble: 2.07 g (derived). Müller, who was in Siberia from 1733 to 1743, gives the figure, and Falk’s, published later, is the same. It is one round figure for the whole span. At Yarkand in 1762, just after the conquest, the Qing bought cloth at 38 pul a bolt, about 13 g (derived): several times as much, but the size of that bolt isn’t known. The prices of 1723 don’t say whether they are in the small zenden or the large, which was worth two.',
-		cites: [LISTED.XZDm, LISTED.XZD, LISTED.XZDu]
+		how: 'One mata, the small zenden: reckoned at 10 kopecks at the khan’s camp, at 20.74 g of silver to the ruble: 2.07 g (derived). Müller, who was in Siberia from 1733 to 1743, gives the figure, and Falk’s, published later, is the same. It is one round figure for the whole span. In 1762, just after the conquest, Qing officials put Yarkand cloth of about the same length at 0.41 to 0.42 tael, 15.5 g (derived): seven times as much. Whether it was wider or better, or the war had raised prices, isn’t known. The prices of 1723 don’t say whether they are in the small zenden or the large, which was worth two.',
+		cites: [LISTED.XZDm, LISTED.XZD, LISTED.XZDu, LISTED.XZDq]
 	}
 ];
 const XDF_POINTS: Point[] = [

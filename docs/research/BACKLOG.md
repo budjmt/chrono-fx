@@ -8412,5 +8412,5 @@ P3 · Suited to: any · Origin: Falk, read for R-180 on 2027-01-01 · No brief
 
 - **Strengthened the same day:** pictures of such cloth, and Müller's account of 1758, which gives the same 10 kopecks while the khanate stood.
 - **Yarkand's pul corrected with it** (`X-XYP`, 0.75 g to 0.355 g): Millward (1998) shows the 50 to a tael was an official rate at half silver's market value.
-- **Would strengthen it further:** a witness from inside the khanate before 1723; which _zenden_ Unkovsky's prices are in; and the size of the bolt that cost 38 pul at Yarkand in 1762, which would tie cloth to pul. Leads not read: Wang Xi and Lin Yongkuang (_新疆社会科学_ 1987/5), Wang Kejie (_清史研究_ 2020/1), Kim, _Borderland Capitalism_ (2016).
+- **Would strengthen it further:** a witness from inside the khanate before 1723; which _zenden_ Unkovsky's prices are in; and why Yarkand cloth as long as Müller's small _zenden_ was worth 7.5 times as much silver in 1762 (its width would help). Leads not read: Wang Xi and Lin Yongkuang (_新疆社会科学_ 1987/5), Wang Kejie (_清史研究_ 2020/1), Kim, _Borderland Capitalism_ (2016).
 - **Acceptance:** S1–S3; a currency with a value, years, tier and map area, or the reason for none.
