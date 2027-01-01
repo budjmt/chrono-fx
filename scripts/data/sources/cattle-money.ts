@@ -358,8 +358,8 @@ interface Value {
 const ROMAN_POUND = 322.8;
 const BRONZE_TO_SILVER = 120;
 /**
- * A society's first or last value, carried up to 50 years beyond its own years where none is known: the user's
- * decision of 2027-01-01 (R-187), always E. At the pace of Athens's ox after 594 BCE, a value is
+ * A society's first or last value, carried up to 50 years beyond its own years where none is known, always E. The
+ * user agreed to this in principle on 2027-01-01 (R-187). At the pace of Athens's ox after 594 BCE, a value is
  * nearly 2 times out after 50 years (the report).
  */
 const JATAKA_CARRIED = (way: 'back' | 'on'): Omit<Value, 'years'> => ({

@@ -124,7 +124,7 @@ As wheat and barley do, this links two moneys through a good, where neither grai
 
 Money that was itself an animal (the ox of early Greece, Rome and Sasanian Iran, the cow of ancient India, Ireland, Wales, Scotland and Iceland, the Kazakh sheep) is one head of its kind, and Old Saxony's year-old ox half a head, as its law put a grown ox at two, in every year it was used, with a price or without (R-181). That counts animals and doesn't say what one was worth, which differed between societies and from today, so it is E, and the step says so.
 
-What one was worth in silver comes from its own society's prices alone (R-187). Between two of them up to 200 years apart the years are filled in, where other moneys' points join over 100 at most; the first or last is carried up to 50 years beyond; both are E. Further out there is no value, only the count of animals.
+What one was worth in silver comes from its own society's prices alone (R-187). Between two of them the years are filled in, as for other moneys, up to 100 years apart (104 for Ireland, from 1106 to 1210); the first or last is carried up to 50 years beyond; both are E. Further out there is no value, only the count of animals.
 
 **Digital assets** (R-148, D8)
 

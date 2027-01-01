@@ -264,7 +264,7 @@ export const NOTES: Note[] = [
 	},
 	{
 		id: 'X-IEB',
-		text: 'Its value comes from the law texts and annals up to 1106, and from the king’s accounts, courts, leases and wills after 1260. A cow was worth about three times as much silver around 1300 as in the law texts. Between two known values, the years are filled in and rated E: 1107–1259 is the longest such gap. In the famine of 1497 a milch cow went for two cows in calf and a shilling or more, which is not a usual price.',
+		text: 'Its value comes from the law texts and annals up to 1106, and from the king’s accounts, courts, leases and wills from 1210. A cow was worth about three times as much silver around 1300 as in the law texts. Between two known values, the years are filled in and rated E: 1107–1209 is the longest such gap. In the famine of 1497 a milch cow went for two cows in calf and a shilling or more, which is not a usual price.',
 		cites: [IRISH_FAMINE]
 	},
 	{

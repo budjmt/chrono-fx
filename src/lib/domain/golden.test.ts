@@ -6028,12 +6028,14 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 			expect(run(1, 'X-XCT', year, 'XAG', year, 'cti').ok, `${year}`).toBe(false);
 	});
 
-	it('values the Irish cow by its prices from 1260 to 1483 (R-187)', () => {
+	it('values the Irish cow by its prices from 1210 to 1483 (R-187)', () => {
 		const pence = (year: number, to = 'GBP') => {
 			const r = run(1, 'X-IEB', year, to, year, 'cti');
 			return { d: amount(r) * 240, tier: r.ok && r.tier };
 		};
 		for (const [year, d, tier] of [
+			[1210, 40, 'C'], // “272 cows sold for £45. 6s. 8d.”
+			[1212, 40, 'C'],
 			[1260, 40, 'D'], // Ulster: “the price of each cow being 40d.”
 			[1276, 60, 'C'],
 			[1294, 60, 'C'],
@@ -6054,16 +6056,16 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(pence(1460).d, 48 * Math.sqrt(0.7192 / 0.899), 1e-3);
 	});
 
-	it('fills the Irish cow between its known values in silver, rated E, up to 200 years (R-187)', () => {
+	it('fills the Irish cow between its known values in silver, rated E (R-187)', () => {
 		const grams = (year: number) => {
 			const r = run(1, 'X-IEB', year, 'XAG', year, 'cti');
 			expect(r, `${year}`).toMatchObject({ ok: true, tier: 'E' });
 			return amount(r) * 31.1034768;
 		};
-		// Half-way, in ratio, between the annals' 21 g of 1106 and Ulster's 54 g of 1260.
-		near(grams(1183), Math.sqrt(0.75 * 432 * 0.06479891 * 40 * 1.3506), 1e-4);
+		// Half-way, in ratio, between the annals' 21 g of 1106 and King John's 54 g of 1210.
+		near(grams(1158), Math.sqrt(0.75 * 432 * 0.06479891 * 40 * 1.3506), 1e-4);
 		for (const year of [
-			1107, 1259, 1262, 1275, 1316, 1330, 1344, 1380, 1415, 1440, 1459, 1484, 1500
+			1107, 1209, 1213, 1237, 1259, 1262, 1275, 1316, 1330, 1344, 1380, 1415, 1440, 1459, 1484, 1500
 		]) {
 			expect(grams(year)).toBeGreaterThan(20);
 			expect(grams(year)).toBeLessThan(107);

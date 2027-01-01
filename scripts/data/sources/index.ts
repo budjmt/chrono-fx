@@ -11813,6 +11813,23 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://celt.ucc.ie/published/T100001A.html'
 		}
 	},
+	'irish-pipe-roll-1211': {
+		id: 'irish-pipe-roll-1211',
+		name: 'The Irish Pipe Roll of 1211–1212: cows bought and sold',
+		url: 'https://www.jstor.org/stable/20608697',
+		license:
+			'Copyright (Ulster Archaeological Society, 1941); read on JSTOR, with only figures and short quotes taken',
+		ref: {
+			type: 'article',
+			author: 'Davies, O. and Quinn, D. B. (eds and trans.)',
+			date: '1941',
+			title: 'The Irish Pipe Roll of 14 John, 1211–1212',
+			detail: '3rd series, vol. 4, supplement, pp. 17, 39, 55, 65 and 71',
+			publisher: 'Ulster Journal of Archaeology',
+			url: 'https://www.jstor.org/stable/20608697',
+			retrieved: '2027-01-01'
+		}
+	},
 	'ulster-exchequer-1260': {
 		id: 'ulster-exchequer-1260',
 		name: 'Ulster in the Irish pipe rolls, 1260–1262',

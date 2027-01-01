@@ -6674,6 +6674,7 @@ Asked for by the user. The [report](investigations/R-187-cattle-worth/REPORT.md)
 
 | Years     | A cow                                | Silver  | Tier | Source                                                                                                                                                     |
 | --------- | ------------------------------------ | ------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1210–1212 | 40 pence, median of seven            | 54 g    | C    | [Irish Pipe Roll of 14 John](https://www.jstor.org/stable/20608697), 1941, pp. 17, 39, 55, 65 and 71                                                       |
 | 1260–1261 | 40 pence                             | 54 g    | D    | [Ulster's pipe roll](https://archive.org/details/jstor-20608757), 1855, p. 158                                                                             |
 | 1276–1294 | 60 pence, median of nine             | 80 g    | C    | [36th](https://archive.org/details/op1255031-1001) and [37th](https://archive.org/details/op1255032-1001) Reports of the Deputy Keeper; Sweetman II and IV |
 | 1318      | 80 pence, to 120                     | 107 g   | D    | [St Mary's Abbey I](https://archive.org/details/chartulariesofst0001john), pp. 261–262                                                                     |
@@ -6684,8 +6685,9 @@ Asked for by the user. The [report](investigations/R-187-cattle-worth/REPORT.md)
 | 1452      | 80 pence                             | 72 g    | D    | The same, p. 169                                                                                                                                           |
 | 1537–1540 | 120 pence Irish                      | 51–58 g | D    | [St Mary's Abbey II](https://archive.org/details/chartulariesofst0002john), pp. 82, 88                                                                     |
 
-- **The rest is filled, at E (built, but the user has still to confirm the 200 years):** between two values of one society up to 200 years apart, in silver. On Ireland's own prices of 1356–1452 it would have been 1.01 to 1.75 times out.
-- **1107–1259 has no price of its own:** the _Calendar of Ormond Deeds_ I (1172–1350) prices no cow, and a royal settlement of 1237 for 600 cows is no price (the report).
+- **The rest is filled, at E:** between two values of one society, in silver, as for other moneys. The longest gap is 1107–1209, filled over 104 years, where other moneys' points join over 100 at most. On Ireland's own prices of 1356–1452 it would have been 1.01 to 1.75 times out.
+- **1107–1209 has no price of its own.** The _Calendar of Ormond Deeds_ I (1172–1350) prices no cow, and a royal settlement of 1237 for 600 cows is no price (the report).
+- **The Pipe Roll of 1211–1212** is under copyright and was read online on JSTOR. Only figures and short quotations are used.
 - **First and last values are carried 50 years, at E:** Greece 644–595 BCE, Iran 451–500, India 350–301 BCE and 401–450. No price was found there.
 - **The Sasanian ox is the lowest of three grades:** 12, 14 or 30 stērs (Gignoux, [Dirham i](https://www.iranicaonline.org/articles/dirham/dirham-i-in-pre-islamic-iran/)). 120 drachms is now the high figure.
 - **Licence:** the _Calendar of Ormond Deeds_ is the Irish Manuscripts Commission's, free to read. Only figures and short quotations are used.

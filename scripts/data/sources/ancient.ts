@@ -1516,8 +1516,8 @@ export const ANCIENT: Currency[] = [
 		issuers: [],
 		region: 'europe',
 		// The law texts of the 7th–8th centuries (Kelly); still a currency "long after the Norman
-		// invasion" (Kelly, p. 587). Valued by the laws to 1106, then by what cows were worth in the English
-		// courts (1295–1314) and the wills of Dublin (1460–1483). No value is known for 1107–1294 (R-187).
+		// invasion" (Kelly, p. 587). Valued by the laws and annals to 1106, then by prices from 1210 on: the
+		// king's accounts, the courts, leases and wills (R-187).
 		validFrom: 600,
 		validTo: 1500,
 		kind: 'national',
@@ -7443,7 +7443,7 @@ const ATHENS_OX: Standard[] = [
 		source: 'perrin-solon'
 	},
 	{
-		// The user's decision of 2027-01-01 (R-187): a first or last value is carried up to 50 years, at E.
+		// A first or last value is carried up to 50 years, at E, as the user agreed in principle (R-187).
 		years: [-643, -594],
 		grams: 5 * ATTIC_DRACHMA_G,
 		tier: 'E',
@@ -11781,16 +11781,16 @@ const JOYCE_OUNCE = doc(
 	'The unga or ounce (576 grains of wheat or about 432 grains Troy) was the standard used in weighing metals.'
 );
 /**
- * What a cow was worth in Ireland from 1260 to 1540 (R-187, 2027-01-01), from sales, the king's
+ * What a cow was worth in Ireland from 1210 to 1540 (R-187, 2027-01-01), from sales, the king's
  * accounts, courts, wills and leases. The pages quoted were read on their images. The entries behind each median
  * are in docs/research/investigations/R-187-cattle-worth/data/irish-cow-prices.csv; most of the justiciary rolls'
  * and the wills' were read only in the search text.
  *
  * Stated in silver, at the sterling penny's silver in each year as the app has it (Allen–Unger), so that the years
- * between two values are filled in silver, rated E (`reach`, the user's decision of 2027-01-01). Irish money was at
- * par with sterling until 1460.
+ * between two values are filled in silver, rated E (`reach`). Irish money was at par with sterling until 1460.
  */
 const PENNY_G = {
+	1210: 1.3506,
 	1260: 1.3506,
 	1276: 1.3318,
 	1351: 1.0774,
@@ -11831,6 +11831,13 @@ const HOLY_TRINITY = (page: number, quote: string) =>
 		'https://archive.org/details/accountrollofpri00holy',
 		quote
 	);
+/** The roll of 14 John, in the editors' translation (the Latin is on the facing page). Read on JSTOR's page images. */
+const PIPE_ROLL_1211 = (page: number, quote: string) =>
+	read(
+		`Davies, O., & Quinn, D. B. (Eds.) (1941). The Irish Pipe Roll of 14 John, 1211–1212. Ulster Journal of Archaeology, 3rd series, 4, supplement, p. ${page}`,
+		'https://www.jstor.org/stable/20608697',
+		quote
+	);
 const ULSTER_1260 = read(
 	'Ancient Exchequer Accounts of Ulster, A.D. 1260–62. (1855). Ulster Journal of Archaeology, 3, p. 158',
 	'https://archive.org/details/jstor-20608757',
@@ -11850,6 +11857,27 @@ const DUBLIN_WILL = read(
 const DUBLIN_WILLS_HOW =
 	'A cow in the wills and inventories of the diocese of Dublin: most often 5 shillings of Irish money, and in most of 44 entries between 3s 4d and 5s (derived).';
 const IRISH_COW_PRICES: Standard[] = [
+	{
+		years: [1210, 1212],
+		grams: 40 * PENNY_G[1210],
+		low: 36 * PENNY_G[1210],
+		high: 40 * PENNY_G[1210],
+		tier: 'C',
+		source: 'irish-pipe-roll-1211',
+		how: `A cow in King John’s accounts for Ireland, 1210–1212: 40 pence, ${(40 * PENNY_G[1210]).toFixed(0)} g of silver, the median of seven entries for 1,093 cows (derived). Four herds sold in Meath, Ulster and Louth made 40 pence a head. In Munster, 500 cows were bought for the army at 3 shillings each, the low figure.`,
+		cites: [
+			PIPE_ROLL_1211(
+				39,
+				'And 272 cows sold for £45. 6s. 8d., of which he rendered an account in the roll of the thirteenth year Easter term.'
+			),
+			PIPE_ROLL_1211(55, 'And of £18. 10s. from the sale of 111 cows.'),
+			PIPE_ROLL_1211(65, 'And of £11. 13s. 4d. from the sale of 70 cows.'),
+			PIPE_ROLL_1211(
+				71,
+				'And for the purchase of 440 cows sent to the army of Clones and of 60 cows sent to the army of Ormond, at a cow for 3s.'
+			)
+		]
+	},
 	{
 		years: [1260, 1261],
 		grams: 40 * PENNY_G[1260],
@@ -18063,9 +18091,9 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{
 		id: 'X-IEB',
 		hub: 'XAG',
-		// Up to 200 years between two values, in silver (R-187, the user's decision): tested on England's oxen, it is
-		// typically 22% out and nine times in ten within 1.72. The one gap over a century is 1107–1259.
-		reach: 200,
+		// The longest gap, 1107–1209, is filled over the 104 years between its two values, where other moneys' points
+		// join over 100 at most (R-187). Tested on England's oxen, filling over 100 years is typically 16% out.
+		reach: 104,
 		anchors: [...anchorsOf([...IRISH_COW, ...IRISH_COW_PRICES]), IRISH_COW_IN_IRISH_MONEY]
 	},
 	{ id: 'X-XOX', hub: 'XAG', reach: 0, anchors: anchorsOf(ATHENS_OX) },

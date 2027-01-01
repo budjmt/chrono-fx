@@ -8386,8 +8386,8 @@ A cow or ox used as money has a value in metal in one year, or a few, of the cen
 - **Two values were wrong, and are corrected:** Ireland's link of 1497 and India's price of a cow.
 - **Six dated values are added:** the Irish cow in 1295–1314 and 1460–1483, and cattle in Babylonia (two), on Delos and in Roman Egypt.
 - **The note on weight is in.**
-- **The user's answer, the same day:** look for real prices in the gaps first; carrying 50 years is fine in principle, if nothing better is found. **Still to confirm:** filling what is left between two values, up to 200 years apart.
-- **Ireland:** nine more dated values, 1260–1540. Every year from 600 to 1500 now has one, or is filled between two (E).
+- **The user's answer, the same day:** look for real prices in the gaps first; carrying 50 years is fine in principle, if nothing better is found. No gap needs the 200 years first proposed: the longest, 1107–1209, is filled over 104 years, where other moneys' points join over 100 at most.
+- **Ireland:** ten more dated values, 1210–1540. Every year from 600 to 1500 now has one, or is filled between two (E).
 - **Greece, Iran, India:** no further price found. The first or last is carried 50 years (E).
 
 **What would improve it:** the books named at the end of the report. Most are for loan or download, and the user decides on those.

@@ -1957,6 +1957,12 @@ export const CONTEXT: Record<
 		context:
 			'Ireland, 1106: Cellach’s levy of a cow for every six people or half an ounce of silver for every four, which makes a cow three-quarters of an ounce (derived).'
 	},
+	'irish-pipe-roll-1211': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What cows fetched in King John’s accounts for Ireland, 1210–1212: 40 pence, the median of seven entries for 1,093 cows. The original is lost, and this is printed from a copy made in the 1660s.'
+	},
 	'ulster-exchequer-1260': {
 		group: 'fx',
 		tier: 'D',
