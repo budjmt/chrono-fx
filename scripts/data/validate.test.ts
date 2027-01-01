@@ -212,6 +212,9 @@ describe('checkContinuity', () => {
 						'X-XAK',
 						'X-ISV',
 						'X-HUA',
+						'X-GBB',
+						'X-GBK',
+						'X-ISG',
 						'X-PKJ',
 						'X-INU',
 						'X-KRC'

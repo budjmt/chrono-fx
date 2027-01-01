@@ -5990,12 +5990,61 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1, 'X-IEB', 1200, 'XAG', 1200, 'cti').ok).toBe(false);
 	});
 
-	it('values Athens’s ox at Solon’s five drachmas, E, in 594 BCE only (R-089)', () => {
+	it('values the early Greek ox at Solon’s five drachmas, E, in 594 BCE only (R-089)', () => {
 		const r = run(1, 'X-XOX', -593, 'XAG', -593, 'cti');
 		near(amount(r), (5 * 4.31) / 31.1034768, 1e-5);
 		expect(r).toMatchObject({ tier: 'E' });
-		for (const year of [-620, -594, -592])
+		for (const year of [-749, -620, -594, -592])
 			expect(run(1, 'X-XOX', year, 'XAG', year, 'cti').ok, `${year}`).toBe(false);
+	});
+
+	it('prices cattle at Athens by its inscriptions, and not between them (R-089)', () => {
+		for (const [year, drachmas] of [
+			[-439, 45], // Thorikos, 40 to 50
+			[-399, 45],
+			[-376, 8419 / 109], // 109 head for the festival on Delos
+			[-349, 8419 / 109]
+		] as const)
+			near(amount(run(1, 'X-XCT', year, 'XAG', year, 'cti')) * 31.1034768, drachmas * 4.31, 1e-5);
+		// Not the 400 drachmas of Eleusis's shortage in 329/8 BCE.
+		for (const year of [-500, -440, -390, -328])
+			expect(run(1, 'X-XCT', year, 'XAG', year, 'cti').ok, `${year}`).toBe(false);
+	});
+
+	it('values the cow of each law by its own law (R-181)', () => {
+		const OZ = 31.1034768;
+		const ox = run(1, 'X-XRB', -449, 'XAG', -449, 'cti');
+		near(amount(ox) * OZ, (100 * 322.8) / 120, 1e-5);
+		expect(ox).toMatchObject({ tier: 'E' });
+		near(amount(run(1, 'X-GBB', 1100, 'X-XEP', 1100, 'cti')), 60, 1e-5);
+		near(amount(run(1, 'X-GBB', 1250, 'GBP', 1250, 'cti')), 0.25, 1e-5);
+		near(amount(run(1, 'X-GBK', 1200, 'X-XEP', 1200, 'cti')), 48, 1e-5);
+		near(amount(run(1, 'X-GBK', 1250, 'X-GBS', 1250, 'cti')), 0.2, 1e-5);
+		near(amount(run(1, 'X-ISG', 1300, 'X-ISV', 1300, 'cti')), 120, 1e-5);
+		for (const id of ['X-GBB', 'X-GBK'])
+			expect(run(1, id, 1200, 'XAG', 1200, 'cti'), id).toMatchObject({ tier: 'D' });
+	});
+
+	it('keeps an animal that was money as one head of its kind, with a price or without (R-181)', () => {
+		for (const [id, year] of [
+			['X-XOX', -749],
+			['X-XOX', -593],
+			['X-XRB', -440],
+			['X-IEB', 1300],
+			['X-GBB', 1000],
+			['X-GBK', 1300],
+			['X-ISG', 1450]
+		] as const) {
+			near(amount(run(1, id, year, 'X-XCT', year, 'cattle')), 1, 1e-6);
+			// To a dollar of 2025, at what a head costs there; E, as it counts animals and not their worth.
+			const r = run(1, id, year, 'USD', 2025, 'cattle');
+			near(amount(r), 1847, 1e-3);
+			expect(r, id).toMatchObject({ tier: 'E' });
+			expect(JSON.stringify(r), id).toContain('This counts animals, not worth');
+		}
+		near(amount(run(1, 'X-XKS', 1750, 'X-XOV', 1750, 'sheep')), 1, 1e-6);
+		// Other money still buys cattle at its price of the year: an English penny of 924–939, 1/25.
+		near(amount(run(25, 'X-XEP', 930, 'X-XCT', 930, 'cti')), 1, 1e-5);
 	});
 
 	it('values the Yunnan cowrie in silver from Peng: 80 to a string of 0.12 ounce at the start of Yuan (R-024)', () => {

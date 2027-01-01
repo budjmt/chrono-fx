@@ -77,7 +77,9 @@ const PORTUGAL = ['Kingdom of Portugal'];
 export const BORDERS_OF: Record<CurrencyId, string[]> = {
 	// Roman Egypt, by the kingdom it was made from in 30 BCE.
 	'X-EGR': ['Ptolemaic Kingdom'],
-	EGP: ['Khedivate of Egypt']
+	EGP: ['Khedivate of Egypt'],
+	// The Welsh kingdoms, for 1094–98, when the source has the Normans over all of Wales.
+	'X-GBB': ['Kingdom of Gwynedd', 'Kingdom of Powys']
 };
 
 export const STATES: Record<CurrencyId, string[]> = {

@@ -5006,6 +5006,7 @@ Agreed by the user: conversion through livestock, beside grain and the metals. T
 | ------------------------------- | ------------------------ | -------------------------------- | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Hittite laws, 1650–1500 BCE     | 1 shekel                 | 7–12 shekels                     | 14 shekels        | [DergiPark](https://dergipark.org.tr/en/download/article-file/782107), at 12.4 g; [Fordham](https://sourcebooks.web.fordham.edu/ancient/1650nesilim.asp); D                                                                                                                                                                                                                                                                                                                 |
 | Athens, 594 BCE                 | 1 drachma                | 5 drachmas                       |                   | Plutarch, _Solon_ 23; E                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Athens, 440–400 and 377–350 BCE |                          | 40–50; 70–90 drachmas            |                   | [Attic Inscriptions Online](#the-ox-at-athens-in-its-inscriptions-2026-12-31-r-089); D and C                                                                                                                                                                                                                                                                                                                                                                                |
 | Han frontier, 1st century BCE   |                          |                                  | 4,000 coins       | [essay on the slips](https://www.jianshu.com/p/2dffb3a89d20); E                                                                                                                                                                                                                                                                                                                                                                                                             |
 | Roman Empire, 301               | 400 denarii              | 2,000, and 10,000 a pair of oxen |                   | [the edict](https://kark.uib.no/antikk/dias/priceedict.pdf), at 6,000 to the pound of silver; E                                                                                                                                                                                                                                                                                                                                                                             |
 | Dunhuang and Turfan, 742–755    |                          |                                  | 6,900–9,200 coins | [Ding Juntao](https://www.sohu.com/a/618783254_121124715); D                                                                                                                                                                                                                                                                                                                                                                                                                |
@@ -5908,3 +5909,64 @@ The user's rule for quotations and Wikipedia extracts alike; it is in the [sourc
 - **1690–1790, new:** Beyda (about 1700 and 1767), Windus (the ordinary ducat of ten ounces at 6s. 8d.), Chénier and Lempriere. 1722–66 stays empty.
 - **1837–45:** al-Nasiri has 16 ounces in 1842 and 1845, so the rate now holds to 1845 instead of rising on a line from 1837.
 - **The changeover to the rial (1882)** is 10 mithqals, tier C, from Erckmann, where it had been 5.25 taken from 1879, with a note that no source gave one.
+
+## The ox at Athens, in its inscriptions (2026-12-31, R-089)
+
+The user asked why the ox (`X-XOX`) had one year, and for firmer ground. It rested on Plutarch alone. Athens's own inscriptions give what cattle for sacrifice cost, read in S. D. Lambert's translations through a page-fetching tool.
+
+| Date (BCE)        | What                                                                                                                | Drachmas a head           | Used                    |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------- | ----------------------- |
+| 440–400 (?)       | [Thorikos's calendar](https://atticinscriptions.com/inscription/OR/146), twice                                      | 40–50                     | 45, D                   |
+| 410/9             | [Payments of Athena's treasury](https://www.atticinscriptions.com/inscription/AIO5/pp-1-11): 5,114 for the hekatomb | 51, if 100 head (derived) | In the note, as a check |
+| 377/6–374/3       | [109 head for the festival on Delos](https://atticinscriptions.com/papers/aiuk-3), 1 talent 2,419                   | 77.2 (derived)            | C, for 377–350          |
+| 363/2             | [The Salaminioi](https://atticinscriptions.com/inscription/RO/37)                                                   | 70                        | Its low                 |
+| about 375–350 (?) | [Marathon's calendar](https://atticinscriptions.com/inscription/AIO1/2), several times                              | 90                        | Its high                |
+| 329/8             | [Eleusis](https://epigraphy.packhum.org/text/3897), l. 290: three at 400 each                                       | 400                       | No: a shortage          |
+
+- **Silver:** at the drachma's 4.31 g, 194 g and 333 g (derived).
+- **Between them, nothing:** 593–441 and 399–378 BCE stay empty, and no point is joined to another.
+- **Limits:** animals fit for a god, so perhaps dearer than others. Thorikos's date is disputed; some put it at 385–370. Where the Delos cattle were bought isn't said. The shortage of 329/8 is [Bubelis's reading](https://classicalstudies.org/annual-meeting/144/473bubelis).
+- **Not used:** 90 to 100 drachmas in the later 4th century BCE, an estimate of the editors of [CGRN 92](http://cgrn.ulg.ac.be/file/92/); Athens's own calendar, whose prices can't be matched to its animals; and "about 50" in a book on cavalry, which gives no better ground.
+- **Under Cattle (`X-XCT`), not the ox.** The user asked whether the two should be one. The ox was a measure of worth before Athens had coins; these are prices in coins. The Greek _bous_ is a cow or an ox.
+- **The ox's own years** now begin in 750 BCE, for Homer, with Draco about 621 (Ridgeway 1892; [Semenova 2011](https://www.researchgate.net/publication/227371073), search extract, puts the poems in the 9th–8th centuries). No price in metal was found before Solon's.
+- **How the data was written:** the full build needs sites that this workspace can't reach. The points were written with the builder's own code into `history.json`, `catalog.json` and `details.json`, and the summary was built as usual. The next full build may put the new notes and source in another order.
+
+## Cattle as money (2026-12-31, R-181)
+
+Asked for by the user: other early uses of cattle that deserve a currency, why each is one, and whether they can be unified.
+
+**What makes one a currency here:** people reckoned debts or payments in it; the source says so; and it has its own value, place and years. A price of a cow isn't enough: that goes under Cattle.
+
+| Currency             | Years       | What was reckoned in it     | One animal                                     | Sources                                                                                                                                                                                                                         |
+| -------------------- | ----------- | --------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Early Greece `X-XOX` | 750–594 BCE | Worth of goods; fines       | 21.5 g of silver in 594; E                     | Above                                                                                                                                                                                                                           |
+| Early Rome `X-XRB`   | 454–430 BCE | Fines                       | 100 lb of bronze, 269 g of silver (derived); E | [Gellius 11.1](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Gellius/11*.html); [Frank 1923](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/secondary/FRAAHR/5*.html) for 120 to 1                                     |
+| Ireland `X-IEB`      | 600–1500    | Fines, rents, honour prices | 1 ounce of silver; D                           | Kelly 1997 (R-089)                                                                                                                                                                                                              |
+| Wales `X-GBB`        | 945–1284    | The price of a life         | 60 pence, 3 ounces; D                          | [The laws](https://www.maryjones.us/ctexts/laws_hywel_dda.html); [Seebohm 1902](https://www.gutenberg.org/ebooks/56145)                                                                                                         |
+| Scotland `X-GBK`     | 1124–1304   | The price of a life         | 3 ores, 48 pence; D                            | Seebohm 1902, the Old French text; [_Scotland in the Middle Ages_](https://electricscotland.com/history/middleages/chapter6.htm), ch. VI, for 16 pennies an ore                                                                 |
+| Iceland `X-ISG`      | 1186–1500   | Tithes, leases, sales       | 120 ells of cloth; D                           | [_Lexicon of Medieval Nordic Law_](https://books.openbookpublishers.com/10.11647/obp.0188/appendixD1.xhtml); [Sigurdson 2011](https://etheses.whiterose.ac.uk/id/eprint/2610/1/Erika_Sigurdson_Thesis_2011.pdf), search extract |
+
+**All are local, and can't be one currency.** Each law set its own value: a Welsh cow was three Irish ones, and a Scottish cow 48 pence to the Welsh 60. One "cow" for all would have no single value.
+
+**What unites them is the animal.** One of each is now one head of the good Cattle, for conversions "in cattle" only (`SAME_CATTLE`, by `ownHub`), and the Kazakh sheep one head of Sheep. So an ox of Homer's, which has no price, can be followed to today. Other money's prices of cattle are untouched.
+
+**One head for one head isn't equal worth** (the user's point, 2026-12-31). So the link is E, says that it counts animals, and is used only when chosen. What one cow or ox came to, by the app's own data (derived; some places use another's wages or wheat):
+
+| Place               | Days of unskilled work | Hectolitres of wheat |
+| ------------------- | ---------------------- | -------------------- |
+| Ireland, 1000       | 14                     | 1.2                  |
+| Scotland, 1275      | 24                     | 2.2                  |
+| Wales, 1275         | 30                     | 2.8                  |
+| Iceland, 1300       | 34                     | 3.3                  |
+| Athens, 363 BCE     | 52                     | 7.7                  |
+| England, 1275       | 61                     | 5.6                  |
+| United States, 2025 | 14                     | 98                   |
+
+- **Rome's** pound of 322.8 g and 120 to 1 are of later centuries. Festus and others differ on which law set the values; either gives the same figure.
+- **Scotland's** date is argued over: some put the laws before David I, and [one study](https://www.researchgate.net/publication/326625223) links them to Galloway.
+- **Iceland's** value was 72 to 90 ells about 1200 and 120 in a charter of 1186 (search extract). McCooey's thesis, the best study, is behind a bot check and has to be read by hand.
+- **The Welsh law text** was read in part, and some quotations come from search extracts of it. They need checking against a printed edition.
+- **Not added: Vedic India.** The Rigveda (4.24.10) has ten cows as a price for an image of Indra, and Panini is said to know goods bought with cows. No value in metal was found.
+- **Not looked at:** the Germanic laws, which set an ox in solidi, and the Avesta's fees in cattle.
+- **Pictures:** the four new currencies have none yet, as Wikimedia Commons can't be reached from here.
+- **The map's** new areas and places were worked out from the original borders (Cliopatria 0.2.2, Natural Earth 5.1.2). The same code gave 247 of 248 countries' rows exactly as the full build has them.

@@ -4,6 +4,7 @@
  * the whole of their text. Each says who used the good, for what and when, in order of time. The
  * quote that proves a rate is seldom enough: see docs/research/sourcing-guide.md, "Quoted histories".
  */
+import { DELIA_CITE } from './athens-cattle.js';
 import type { CurrencyId } from '../../../src/lib/domain/types.js';
 import { book, doc, read, wiki, type Citation } from '../cite.js';
 import { ACOSTA, CLOAK_MONEY, ROJAS, URBINA, VANEGAS_THESIS } from './american-goods.js';
@@ -255,6 +256,7 @@ export const GOODS_HISTORIES: Record<CurrencyId, Passage[]> = {
 				'cows formed one of the principal articles of wealth of the inhabitants of this country ; they were in fact the standard of value, as money is at the present day ; and prices, wages, and marriage portions were estimated in cows by our ancestors'
 			)
 		),
+		en(DELIA_CITE),
 		ru(PRAVDA('за вола — гривну (50 кун)')),
 		en(
 			book(

@@ -4037,6 +4037,99 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://dokumen.pub/the-precious-summary-a-history-of-the-mongols-from-chinggis-khan-to-the-qing-dynasty-9780231556736.html'
 		}
 	},
+	'gellius-frank': {
+		id: 'gellius-frank',
+		name: 'Gellius and Tenney Frank: the ox and the sheep in early Rome’s fines, and bronze against silver',
+		url: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Gellius/11*.html',
+		license: 'Public domain (Frank 1923; the Loeb Gellius of 1927); short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'LacusCurtius',
+			title: 'Aulus Gellius, Attic Nights 11.1; T. Frank, A History of Rome (1923), ch. V',
+			url: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Gellius/11*.html',
+			retrieved: '2026-12-31'
+		}
+	},
+	'welsh-law': {
+		id: 'welsh-law',
+		name: 'The Laws of Howel the Good, and Seebohm on the Welsh cow',
+		url: 'https://www.gutenberg.org/ebooks/56145',
+		license: 'Public domain (Wade-Evans 1909; Seebohm 1902)',
+		ref: {
+			type: 'book',
+			author: 'Seebohm, F.; Wade-Evans, A. W. (trans.)',
+			date: '1902',
+			title: 'Tribal Custom in Anglo-Saxon Law',
+			detail: 'with Welsh Medieval Law (1909), from Harleian MS 4353',
+			publisher: 'Longmans, Green',
+			url: 'https://www.gutenberg.org/ebooks/56145',
+			retrieved: '2026-12-31'
+		}
+	},
+	'brets-and-scots': {
+		id: 'brets-and-scots',
+		name: 'The laws of the Brets and Scots: a cow at three ores',
+		url: 'https://www.gutenberg.org/ebooks/56145',
+		license: 'Public domain (Seebohm 1902)',
+		ref: {
+			type: 'book',
+			author: 'Seebohm, F.',
+			date: '1902',
+			title: 'Tribal Custom in Anglo-Saxon Law',
+			detail: 'Leges inter Brettos et Scottos',
+			publisher: 'Longmans, Green',
+			url: 'https://www.gutenberg.org/ebooks/56145',
+			retrieved: '2026-12-31'
+		}
+	},
+	kugildi: {
+		id: 'kugildi',
+		name: 'A Lexicon of Medieval Nordic Law: the cow-value (kúgildi) in ells of cloth',
+		url: 'https://books.openbookpublishers.com/10.11647/obp.0188/appendixD1.xhtml',
+		license: 'CC BY 4.0',
+		ref: {
+			type: 'book',
+			author: 'Love, J.; Larsson, I.; Djärv, U.; Peel, C.; Simensen, E.',
+			date: '2020',
+			title: 'A Lexicon of Medieval Nordic Law',
+			detail: 'appendix D1',
+			publisher: 'Open Book Publishers',
+			url: 'https://doi.org/10.11647/OBP.0188',
+			retrieved: '2026-12-31'
+		}
+	},
+	'ridgeway-1892': {
+		id: 'ridgeway-1892',
+		name: 'Ridgeway: the ox as the measure of worth in Homer and Draco',
+		url: 'https://www.gutenberg.org/ebooks/66160',
+		license: 'Public domain (1892)',
+		ref: {
+			type: 'book',
+			author: 'Ridgeway, W.',
+			date: '1892',
+			title: 'The Origin of Metallic Currency and Weight Standards',
+			detail: 'ch. I',
+			publisher: 'Cambridge University Press',
+			url: 'https://www.gutenberg.org/ebooks/66160',
+			retrieved: '2026-12-31'
+		}
+	},
+	'aio-cattle': {
+		id: 'aio-cattle',
+		name: 'Attic Inscriptions Online: what cattle cost at Athens, about 440–350 BCE',
+		url: 'https://atticinscriptions.com/papers/aiuk-3',
+		license:
+			'CC BY-SA 3.0 (the translations online) and CC BY-NC-SA 4.0 (Attic Inscriptions in UK Collections); short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Lambert, S. D. (ed. and trans.)',
+			title: 'Attic Inscriptions Online',
+			detail:
+				'Thorikos (OR 146), the treasury of Athena in 410/9 BCE (IG I³ 375), Delos in 377–373 BCE (AIUK 3), the Salaminioi (RO 37) and Marathon (SEG 50.168)',
+			url: 'https://atticinscriptions.com/',
+			retrieved: '2026-12-31'
+		}
+	},
 	'hittite-prices': {
 		id: 'hittite-prices',
 		name: 'Hittite prices, from the laws',

@@ -8,6 +8,7 @@
  * between two points no more than `REACH` apart are joined, rated E. Where the source gives a
  * range ("greater than 90% silver"), the point carries it.
  */
+import { CATTLE_MONEY, CATTLE_MONEY_CITES, CATTLE_MONEY_SERIES } from './cattle-money.js';
 import {
 	clarkWheat,
 	englishWheat,
@@ -160,6 +161,7 @@ export const ANCIENT: Currency[] = [
 	...COLLECTOR_CURRENCIES,
 	...OLDER_MONEY,
 	...LIVESTOCK,
+	...CATTLE_MONEY,
 	...TRANSNISTRIAN_CURRENCIES,
 	SOMALILAND_CURRENCY,
 	{
@@ -1523,7 +1525,7 @@ export const ANCIENT: Currency[] = [
 	},
 	{
 		id: 'X-XOX',
-		name: 'Ox (Athens)',
+		name: 'Ox (early Greece)',
 		// No sign of its own: an ox (Noto Emoji; drawn by the app's font).
 		symbol: '🐂',
 		symbolSource: 'emoji',
@@ -1531,8 +1533,10 @@ export const ANCIENT: Currency[] = [
 		minorUnits: 0,
 		issuers: [],
 		region: 'europe',
-		// Only the year of Solon's laws (594 BCE) has a value in metal (R-089).
-		validFrom: -593,
+		// Homer counts worth in oxen, his poems usually put in the 8th century BCE; Draco's laws did too, about
+		// 621. Only the year of Solon's (594 BCE) has a value in metal (R-089). Later prices are cattle's
+		// (athens-cattle.ts): by then coins were the money, and an ox was a thing bought with them.
+		validFrom: -749,
 		validTo: -593,
 		kind: 'national',
 		metal: 'XAG'
@@ -17319,6 +17323,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	...COLLECTOR_SERIES,
 	...OLDER_SERIES,
 	...LIVESTOCK_SERIES,
+	...CATTLE_MONEY_SERIES,
 	{
 		id: 'XAU',
 		hub: 'XAG',
@@ -17347,6 +17352,7 @@ export const ANCIENT_CITES = [
 	...COLLECTOR_CITES,
 	...OLDER_CITES,
 	...LIVESTOCK_CITES,
+	...CATTLE_MONEY_CITES,
 	...CONTINENTAL_CITES.map((cite, i) => ({
 		label: `ANCIENT X-USC (Phillips, Bullock) ${i}`,
 		cite

@@ -940,7 +940,21 @@ export const ALSO: Record<
 		['h:Antigonid Dynasty', -290, -277, true],
 		['h:Antigonid Macedonia', -276, -242, true]
 	],
-	'X-XOX': [['h:Greek City-States', -593, -593, true]],
+	'X-XOX': [['h:Greek City-States', -749, -593, true]],
+	// Cattle as money (R-181): the laws' own countries. The south of Wales has no borders of its own after 1055.
+	'X-XRB': [['h:Roman Republic', -453, -429, true]],
+	'X-GBB': [
+		['h:Kingdom of Gwynedd', 960, 1284, true],
+		['h:Kingdom of Powys', 945, 1168, true],
+		['h:Kingdom of Morgannwg', 945, 1055, true],
+		['h:Kingdom of Deheubarth', 945, 959, true],
+		['h:Kingdom of Powys Wenwynwyn', 1169, 1209, true],
+		['h:Kingdom of Powys Fadog', 1169, 1215, true]
+	],
+	'X-GBK': [
+		['h:Kingdom of Alba', 1124, 1293, true],
+		['h:Kingdom of Scotland', 1294, 1304, true]
+	],
 	// Medieval money ("Medieval money for the map" there). Solid under Timur; later, copper took the
 	// tanga's place in Transoxania and eastern Khorasan. Kebek's reform was for a land mostly of nomads,
 	// and the balish was for large sums only. Every mint of the Empire had pfennigs of its own.
@@ -2128,7 +2142,15 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 		['t:GR', -322, -315],
 		['t:GR', -300, null]
 	],
-	'X-XOX': [['t:GR', -593, null]],
+	'X-XOX': [['t:GR', -749, null]],
+	'X-XRB': [['t:IT', -453, null]],
+	'X-GBB': [
+		['t:GB', 945, null],
+		// Under Hywel Dda and his sons they were Deheubarth's
+		['h:Kingdom of Gwynedd', 945, 959],
+		['h:Kingdom of Powys', 947, 959]
+	],
+	'X-GBK': [['t:GB', 1124, null]],
 	'X-XIS': (['AF', 'IN', 'PK'] as const).map((c) => [`t:${c}`, -57, null]),
 	'X-XWS': (['IN', 'PK'] as const).map((c) => [`t:${c}`, 43, null]),
 	'X-XTT': (['AF', 'IR', 'TJ', 'TM', 'UZ'] as const).map((c) => [`t:${c}`, 1392, null]),

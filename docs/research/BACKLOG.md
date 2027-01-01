@@ -218,8 +218,10 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-177](#r-177) | Morocco's copper falus as a currency of its own                                  | P3  | done       | Claude Code |                                              |
 | [R-178](#r-178) | What a string of Zhou cowries was worth in metal                                 | P3  | open       |             |                                              |
 | [R-179](#r-179) | Wheat, gold and silver to today: hand over to a price index                      | P2  | done       | Claude Code |                                              |
+| [R-180](#r-180) | Kyrgyz sheep, horses and lambskins as money                                      | P3  | open       |             |                                              |
+| [R-181](#r-181) | Cattle as money: what is left to check                                           | P3  | open       |             |                                              |
 
-Next free ID: **R-180**.
+Next free ID: **R-182**.
 
 ---
 
@@ -6249,6 +6251,9 @@ P3 · Suited to: Deep Research or Codex · Origin: the user's request of 2026-12
   according to Demetrius the Phalerian, was the price of an ox". Plutarch wrote some 700 years later, through Demetrius, and the drachma's weight before Athens
   had coins is assumed. Homer's oxen (Il. VI 236) and Draco's "price of twenty kine" have no value in metal; Ridgeway's ox of 130
   grains of gold is his conjecture, and Delos's two drachmas for an ox a customary sum; neither is used.
+- **Done 2026-12-31 (Claude Code, asked for by the user):** the ox (`X-XOX`), now "Ox (early Greece)", runs from 750 BCE, for Homer and Draco, with a value in 594 only. What cattle
+  cost at Athens later, from its inscriptions, is under Cattle (`X-XCT`): 45 drachmas about 440–400 BCE (D) and 77 in 377–350 BCE (C)
+  ([evidence](m0-data-sources.md#the-ox-at-athens-in-its-inscriptions-2026-12-31-r-089)).
 - **Dropped 2026-12-24: the cattle money of south-west China.** Peng (1994, pp. 556–557) says that peoples of the south-west used cattle as a medium of
   exchange and a measure of value, but gives no price of an ox in metal, and a search in Chinese found none.
 
@@ -8203,3 +8208,26 @@ index begins in 1209 (spec §4.2, `handover.ts`). "In wheat" and "by weight of m
 - **Open:** why the guilder alone comes to a third of the British result. The gap arises in 1785–1900, when Dutch prices and the guilder's rate give 0.37 (1785–1850) and 0.69 (1850–1900) of what British prices do.
   Before and after, the stretches lie between 0.90 and 1.52. The index (Clio Infra, 1499–1899), its joins or the guilder's rate of 1785 may be at fault.
 - **Open:** Babylonian years with barley prices and no wheat still keep barley until today, which makes them look too small. They need a price of barley against wheat, or in England about 1270.
+
+### R-180 · Kyrgyz sheep, horses and lambskins as money
+
+P3 · Suited to: any · Origin: user question of 2026-12-31 · No brief
+
+Wikipedia's "Numismatics" says that the Kyrgyz used horses as their main currency unit and gave small change in lambskins. The app has only the Kazakh steppe's sheep (`X-XKS`). The claim was never looked into before.
+
+- **Where it comes from:** Glyn Davies, _A History of Money_, on "the Kirghiz of the Russian steppes", with no date or rate. In Russian sources of the time "Kirghiz" mostly means the Kazakhs. Davies says he owes much to Einzig, _Primitive Money_ (1949), which has not been read.
+- **Better ground, for a sheep:** Valikhanov, among the Kyrgyz of Issyk-Kul in 1856 ([_Notes on the Kirghiz_](https://silkadv.com/en/content/zapiski-o-kirgizah)): "В торговле баран принимается за 1 р. сер.", and a lamb for 50 kopecks; 6 sheep to a bull, 2 kids or 12 sheepskins to a sheep. Read in part, through a page-fetching tool.
+- **For the horse:** bride price and blood money were counted in 47 horses ([AKIpress](https://culture.akipress.org/news:2548119), on a traveller's account of about 1900; search extract only).
+- **Lambskins:** nothing found beyond Davies.
+- **To settle:** Einzig's page and his source; the rest of Valikhanov; the years; then whether to add a Kyrgyz sheep at a silver rouble in 1856.
+
+### R-181 · Cattle as money: what is left to check
+
+P3 · Suited to: any · Origin: user request of 2026-12-31 · No brief
+
+Rome, Wales, Scotland and Iceland were added on 2026-12-31 ([evidence and reasons](m0-data-sources.md#cattle-as-money-2026-12-31-r-181)). Left:
+
+- **By hand:** McCooey's thesis on [farming in Iceland](https://etheses.bham.ac.uk/id/eprint/7371/), for the cow-value in ells by date; the Welsh quotations against _Welsh Medieval Law_ (1909).
+- **Vedic India:** a value in metal for the cow, from the law books' substitutes for a gift of cows.
+- **The Germanic laws** (an ox in solidi) and **the Avesta** (a physician's fees in cattle): whether they reckoned in cattle or only priced them.
+- **Pictures** for the four, from their own countries.

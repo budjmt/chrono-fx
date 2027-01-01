@@ -112,6 +112,8 @@ This answers "what did the same quantity of this product cost?", not what money 
 
 As wheat and barley do, this links two moneys through a good, where neither grain nor a rate may reach. Each price keeps to its own place and years: none is interpolated, joined to another or carried forward, as an animal's price differed several times over from one country to the next, and animals have grown much heavier. So it is D at best, an order of magnitude. Where two places have a price in one year, the lesser known is read only for its own money (Delhi's sheep for its tanka, England's for the rest). "Now" is the US average for 1 January 2025. Horses range too far, from a plough beast to a warhorse, so they have no price of today, and link old moneys to each other only.
 
+Money that was itself an animal (the ox of early Greece and Rome, the cow of Ireland, Wales, Scotland and Iceland, the Kazakh sheep) is one head of its kind, in every year it was used, with a price or without (R-181). That counts animals and doesn't say what one was worth, which differed between societies and from today, so it is E, and the step says so.
+
 **Digital assets** (R-148, D8)
 
 No economy's prices are set in a digital asset, so it has no price index, lineage or high-inflation episode. Its price is a price, and a fall in it isn't inflation. The two methods ask two questions:

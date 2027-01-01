@@ -5120,6 +5120,44 @@ export const CONTEXT: Record<
 		context:
 			'What the Ming paid the Tümed for horses at one fair in 1571. It is a price at the border, partly paid in goods set above their worth, and a horse stands for any head of large livestock.'
 	},
+	'gellius-frank': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'What an ox was worth in early Rome’s fines, 100 pounds of bronze, from Gellius, who wrote six centuries later. Silver at 120 times bronze is a rate of the 3rd century BCE, so the value in silver is an order of magnitude.'
+	},
+	'welsh-law': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The worth of a cow in medieval Welsh law, 60 pence. The law sets it, and the manuscripts are later than the laws, so what a cow sold for may have differed.'
+	},
+	'brets-and-scots': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The worth of a cow in Scotland’s oldest laws, three ores of 16 pennies, from the scale of blood prices. Only a fragment survives, and its date is argued over.'
+	},
+	kugildi: {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Iceland’s cow-value, 120 ells of cloth in the 13th and 14th centuries. The district assemblies set it, and it was lower about 1200.'
+	},
+	'ridgeway-1892': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'That Homer and Draco counted worth in oxen. It gives no price for one, so it only ties the ox of early Greece to cattle, head for head.'
+	},
+	'aio-cattle': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What cattle for sacrifice cost at Athens and in its villages, from inscriptions of the time: 40 to 50 drachmas about 440–400 BCE, 77 on average for 109 head in 377–373 BCE, and 70 and 90 in two lists of the 4th century BCE. These were animals fit for a god, so an ordinary one may have cost less.',
+		tierNote:
+			'the prices of about 440–400 BCE are rated D: they are a range set by one village, whose date is uncertain.'
+	},
 	'hittite-prices': {
 		group: 'fx',
 		tier: 'E',

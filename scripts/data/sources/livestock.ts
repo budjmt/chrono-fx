@@ -6,6 +6,8 @@
  */
 import type { Currency, Tier, Year } from '../../../src/lib/domain/types.js';
 import { citeText, doc, read, type Citation } from '../cite.js';
+import { ATHENS_CATTLE, ATHENS_CATTLE_SOURCE } from './athens-cattle.js';
+import { SAME_CATTLE, type SameAnimal } from './cattle-money.js';
 import type { AncientAnchor, AncientSeries } from './ancient.js';
 import { TROY_OUNCE, type BullionRatio } from './bullion.js';
 import { LISTED } from './older-money.js';
@@ -420,6 +422,16 @@ const CATTLE: Price[] = [
 			)
 		]
 	},
+	...ATHENS_CATTLE.map((c): Price => ({
+		years: c.years,
+		each: c.drachmas * 4.31,
+		low: c.low * 4.31,
+		high: c.high * 4.31,
+		tier: c.tier,
+		source: ATHENS_CATTLE_SOURCE,
+		how: `${c.how} The drachma is taken at 4.31 g of silver.`,
+		cites: c.cites
+	})),
 	{
 		years: [301, 301],
 		each: (3500 / 6000) * ROMAN_POUND,
@@ -579,6 +591,34 @@ const HORSE: Price[] = [
 	}
 ];
 
+/**
+ * A money that is itself the animal: one of it is one head, in every year it was used, whatever its
+ * price. Read only between the two, so other money's prices are untouched (SeriesAnchor.ownHub).
+ *
+ * It counts animals and doesn't say what one was worth, so it is E: a cow was 14 days' work in Ireland
+ * in 1000 and about 60 in England in 1275, and today buys many times the wheat (R-181).
+ */
+const same = (list: SameAnimal[]): Price[] =>
+	list.map(({ id, years, source, how, cites }) => ({
+		years,
+		each: 1,
+		own: true,
+		hub: id,
+		tier: 'E',
+		source,
+		how: `${how} This counts animals, not worth: what one was worth differed between societies, and from today.`,
+		cites
+	}));
+const SAME_SHEEP: SameAnimal[] = [
+	{
+		id: 'X-XKS',
+		years: [1700, 1847],
+		source: 'levshin-1832',
+		how: 'A sheep of the Kazakh steppe, the measure of worth there, taken as a sheep.',
+		cites: [LISTED.XKS]
+	}
+];
+
 const CITES: { label: string; cite: Citation }[] = [];
 /** Heads to the hub's unit, from the units one costs, so the bounds change places. */
 const points = (id: string, list: Price[]): AncientAnchor[] =>
@@ -600,8 +640,13 @@ const points = (id: string, list: Price[]): AncientAnchor[] =>
 	});
 
 export const LIVESTOCK_SERIES: AncientSeries[] = [
-	{ id: 'X-XCT', hub: 'XAG', reach: 0, anchors: points('X-XCT', CATTLE) },
-	{ id: 'X-XOV', hub: 'XAG', reach: 0, anchors: points('X-XOV', SHEEP) },
+	{
+		id: 'X-XCT',
+		hub: 'XAG',
+		reach: 0,
+		anchors: points('X-XCT', [...CATTLE, ...same(SAME_CATTLE)])
+	},
+	{ id: 'X-XOV', hub: 'XAG', reach: 0, anchors: points('X-XOV', [...SHEEP, ...same(SAME_SHEEP)]) },
 	{ id: 'X-XHO', hub: 'XAG', reach: 0, anchors: points('X-XHO', HORSE) }
 ];
 

@@ -5,6 +5,7 @@
  * against the source by `pnpm data:citations`. Parts of one excerpt are shown joined by "[…]",
  * where a footnote mark or some words are left out.
  */
+import { CATTLE_MONEY_PASSAGES } from './cattle-money.js';
 import { cigManchuria, slatin } from './collector-currencies.js';
 import { bechhofer, NORTH_NOTES, NORTH_OLD } from './civil-war-roubles.js';
 import { SYMES_END, SYMES_ISSUE, SYMES_PAR } from './biafra.js';
@@ -2822,6 +2823,10 @@ export const HISTORIES: History[] = [
 			)
 		]
 	},
+	...['X-XRB', 'X-GBB', 'X-GBK', 'X-ISG'].map((id) => ({
+		id,
+		excerpts: CATTLE_MONEY_PASSAGES[id]!.map((c) => en(c))
+	})),
 	{
 		id: 'X-INW',
 		excerpts: [

@@ -970,7 +970,11 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-TRR': ['SU'], // Comecon's bank was in Moscow (R-145)
 	'X-INW': ['IN', 'BD'], // Bengal and Orissa's cowries (R-089)
 	'X-IEB': ['IE', 'GB'], // early Irish cattle money, Ireland and Northern Ireland (R-089)
-	'X-XOX': ['GR'], // Athens under Solon (R-089)
+	'X-XOX': ['GR'], // Homer to Solon (R-089)
+	'X-XRB': ['IT'], // early Rome's cattle fines (R-181)
+	'X-GBB': ['GB'], // Welsh law's cow (R-181)
+	'X-GBK': ['GB'], // the laws of the Brets and Scots (R-181)
+	'X-ISG': ['IS'], // Iceland's cow-value (R-181)
 	'X-HUD': ['HU', 'SK', 'RO', 'HR'], // the kingdom of Hungary
 	'X-IRT': ['IR'], // Safavid, Afsharid, Zand and Qajar Iran
 	'X-EGB': ['EG'], // pharaonic Egypt
@@ -1219,6 +1223,9 @@ export const PLACES: Record<string, string[]> = {
 	'X-CNB': ['Yunnan'],
 	'X-INW': ['Bengal', 'Orissa'],
 	'X-XOX': ['Athens', 'Attica'],
+	'X-XRB': ['Rome', 'Latium'],
+	'X-GBB': ['Wales', 'Gwynedd'],
+	'X-GBK': ['Scotland', 'Alba'],
 	'X-TNC': ['Carthage'],
 	'X-MXC': ['Mesoamerica'],
 	'X-USW': ['New England', 'New Netherland', 'New York'],

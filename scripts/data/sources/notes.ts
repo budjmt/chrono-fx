@@ -2,6 +2,7 @@
  * Notes on a currency's data that no single rate carries, such as why its first years have no
  * rate, shown in its details (Details.notes).
  */
+import { CATTLE_MONEY_QUOTES } from './cattle-money.js';
 import type { CurrencyId, CurrencyNote } from '../../../src/lib/domain/types.js';
 import { book, doc, read, wiki, type Citation } from '../cite.js';
 import {
@@ -189,6 +190,38 @@ const MEXICO_DOLLAR_1809 = read(
 );
 
 export const NOTES: Note[] = [
+	// Cattle as money: why each is a currency of its own, and how they are tied together (R-181).
+	{
+		id: 'X-XOX',
+		text: 'Only 594 BCE has a value in metal. Homer and Draco count worth in oxen but give no price for one. The years begin about 750 BCE, a usual date for Homer; the custom may be older. “In cattle” works in every year, with one ox as one head, but that counts animals, not worth. For what an ox cost later, when Athens used coins, see Cattle (a head).',
+		cites: [
+			doc('ridgeway-1892', 'in Homer, all values are expressed in so many oxen'),
+			doc(
+				'ridgeway-1892',
+				'in the laws of Draco there is the expression, to pay back the price of twenty kine'
+			)
+		]
+	},
+	{
+		id: 'X-XRB',
+		text: 'Fines at Rome were set in oxen and sheep. The Aternian law of 454 BCE gave each a value in bronze, and by 430 BCE fines were paid in bronze itself. The years here are those between the two laws; the custom is older.',
+		cites: CATTLE_MONEY_QUOTES['X-XRB']!
+	},
+	{
+		id: 'X-GBB',
+		text: 'Welsh law counted the price of a life in cows. Its cow was worth three ounces of silver, three times the Irish milch cow, so the two are separate here.',
+		cites: CATTLE_MONEY_QUOTES['X-GBB']!
+	},
+	{
+		id: 'X-GBK',
+		text: 'The laws of the Brets and Scots give the price of each rank’s life in cows, and in silver at three ores a cow. The words for it are partly Irish and partly Welsh, but the value is its own.',
+		cites: CATTLE_MONEY_QUOTES['X-GBK']!
+	},
+	{
+		id: 'X-ISG',
+		text: 'Icelanders counted in cow-values beside cloth. For two centuries the cow-value equalled 120 ells of cloth, but it could move: about 1200 it was less. So it has its own entry, not one as a multiple of the ell.',
+		cites: CATTLE_MONEY_QUOTES['X-ISG']!
+	},
 	{
 		id: 'MXP',
 		text: '“Mexican dollar” is an English name for this peso, not for a separate currency before it. Until independence in 1821, the dollars struck at Mexico City were Spanish dollars, though English books sometimes called them Mexico dollars: one of 1809 does. Independent Mexico went on striking the same coin of eight reales, at practically the same weight and fineness. It divided the peso into 100 centavos from 1863.',
