@@ -91,6 +91,8 @@ const NAMES: Record<CurrencyId, string[]> = {
 	'X-XBS': ['Babylonian shekel'],
 	'X-XRS': ['Roman solidus', 'Byzantine solidus'],
 	'X-XSD': [
+		// With the head of Charles III or IV.
+		'Carolus dollar',
 		'Spanish peso',
 		'Spanish-American dollar',
 		'Spanish silver dollar',
@@ -247,6 +249,8 @@ const FUERTE: Record<string, CurrencyId> = {
 
 /** What a shared name means in a text about the currency given, where other sources settle it. */
 const ON_PAGE: Record<CurrencyId, Record<string, CurrencyId>> = {
+	// Until 1925.
+	MNT: { 'chinese dollar': 'X-CNU' },
 	// "1 Daric = 20 Siglos".
 	'X-XPD': { siglos: 'X-XPS' },
 	// Babylon's measure of grain, not the Gulf rupee's code.

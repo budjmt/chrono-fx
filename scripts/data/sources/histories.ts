@@ -1808,6 +1808,15 @@ export const HISTORIES: History[] = [
 					'enwiki-st-real',
 					'In 1897, the Banco National Ultramarino introduced notes for 1000, 2000, 2500, 5000, 10,000 and 20,000 réis. Denominations of 50,000 réis notes were added in 1909.'
 				)
+			),
+			pt(
+				read(
+					'Almada Negreiros (1895). Historia ethnographica da ilha de S. Thomé. Lisbon: Bastos, p. 321, note 2 (read on the page image)',
+					'https://archive.org/details/historiaethnogr00negrgoog',
+					[
+						'E’ curiosa a maneira como o indigena conta o dinheiro, porque aportugueza a designação da moeda, para melhor se fazer comprehender, e então diz — duzentu légi (ou léi) tlêzentu légi, ũa miléi (1$000).'
+					]
+				)
 			)
 		]
 	},
@@ -3669,6 +3678,17 @@ export const HISTORIES: History[] = [
 		id: 'X-CNT',
 		excerpts: [
 			en(
+				read(
+					'Kann, E. (1926). The Currencies of China. Shanghai: Kelly & Walsh, p. 256 (read on the page image)',
+					'https://archive.org/details/currenciesofchin00kann_0',
+					[
+						'We have heard it said that 98 Chauping taels weight of silver will settle an account of 100 Shanghai money taels. Why?—convention, popularly known as “old custom.”',
+						'“Once upon a time, before Shanghai was open to foreign trade, the bean merchants used small, round pieces of sycee, of a value of about one tael, as medium of currency. The quality of the silver making up the grain merchants’ sycee […] is said to have been 2% below the standard of the sycee as assayed by the Kung-ku office.',
+						'Regarding the period of origin of the Shanghai money tael it can be stated with accuracy that this currency was adopted in A.D. 1856. Until that year the banks used to keep books in Carolus dollars.'
+					]
+				)
+			),
+			en(
 				book('morse-1908', 152, [
 					'The proper name for the Shanghai tael is "Convention Currency," referring to the convention, or understanding, by which 98 taels on the scale settle a liability of 100 taels in money of account.',
 					'taels of Shanghai convention currency, then the latter will contain 525 grains of pure silver of Kuping standard.'
@@ -4337,6 +4357,18 @@ export const HISTORIES: History[] = [
 	{
 		id: 'MNT',
 		excerpts: [
+			en(
+				read(
+					'Forbáth, L. (1936). The New Mongolia, as related by J. Geleta. London, pp. 218 and 235',
+					'https://archive.org/details/TheNewMongolia',
+					[
+						'The Chinese dollar went out in 1925, when Parliament sanctioned the establishment of the Mongolian Bank of Trade and Industry',
+						'The Government at first found it extremely difficult to persuade the population to accept the gold standard, as the Mongolians were used to silver as currency and knew gold purely as merchandise.',
+						'Loads of silver had to be carried for thousands of miles by camel or bullock caravan, so that bargains of any importance took many weeks to complete.',
+						'The Mongolian’s standard of value is still, in spite of the introduction of a stabilised national currency, the sheep, bullock or horse, and when he makes a profit on a transaction his concern is not with the number of tugriks he has made but with the number of animals he can buy with the proceeds of the deal.'
+					]
+				)
+			),
 			en(
 				wiki(
 					'Mongolian tögrög',
@@ -5936,6 +5968,16 @@ export const HISTORIES: History[] = [
 					'Bolivian sol',
 					'In 1827, silver 1⁄2, 1, 2, 4 and 8 soles were introduced. These were followed by gold 1 and 8 scudos in 1831 and 1⁄2, 2 and 4 scudos in 1834. Silver 1⁄4 sol coins were issued in 1852 and 1853.'
 				)
+			),
+			es(
+				read(
+					'Aramayo, A. (1871). Apuntes sobre el estado industrial, económico y político de Bolivia. Sucre: España, pp. 34 and 43, on the debased coin still in use after 1869 (p. 43 read on the page image)',
+					'https://archive.org/details/apuntessobreele00aramgoog',
+					[
+						'ni circula en el pais otra moneda que la feble.',
+						'Hay precipitacion de transacciones pecuniarias por una parte, mientras que por otra, nadie quiere vender sus productos, ni sus mercancias, aun cuando tiene necesidad de hacerlo, por no recibir esa maldita moneda que le quema las manos.'
+					]
+				)
 			)
 		]
 	},
@@ -7057,7 +7099,17 @@ export const HISTORIES: History[] = [
 					'In 1908, banknotes were introduced by the government of Zanzibar in denominations of 5, 10, 20, and 100 rupees.'
 				)
 			),
-			en(wiki('Zanzibari rupee', 'All Zanzibari notes were withdrawn in 1936.'))
+			en(wiki('Zanzibari rupee', 'All Zanzibari notes were withdrawn in 1936.')),
+			en(
+				read(
+					'Pearce, F. B. (1920). Zanzibar: The Island Metropolis of Eastern Africa. London: Fisher Unwin, pp. 300–301 (p. 300 read on the page image)',
+					'https://archive.org/details/zanzibarislandme00pearuoft',
+					[
+						'it is still an unsolved problem how to reach the bunches of cloves which grow at the extremities of the thin branches. Formerly, as may be seen from the engraving illustrating clove picking on the Zanzibar Government currency notes, a rough wooden scaffold was employed to reach the clove clusters',
+						'The workers are paid according to the quantity of cloves picked, and an industrious picker can earn as much as two or three rupees daily.'
+					]
+				)
+			)
 		]
 	},
 	{
@@ -11384,6 +11436,18 @@ export const HISTORIES: History[] = [
 						'la "ilusión monetaria" en que el ahorrista tiene la impresión que una póliza de acumulación al 40% es más atractiva, que aquella que un papel paga apenas el 8%, sin diferenciar que en el primer caso es tasa nominal y en el segundo la tasa real (por encima de la inflación)'
 					]
 				)
+			)
+		]
+	},
+	{
+		id: 'X-IDJ',
+		excerpts: [
+			en(
+				book('huff-2020', 87, [
+					'Scrip, literally campaign money given to Japan’s invading forces, was legal tender only in the occupied territory for which it was issued.',
+					'With ‘appropriate’ pictures – banana plants for Malaya and Indonesia, pagodas for Burma – scrip looked markedly different from pre-war notes.',
+					'Japan’s occupation currencies attracted derisive names: ‘banana money’ in Malaya and Indonesia'
+				])
 			)
 		]
 	},

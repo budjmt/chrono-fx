@@ -6955,3 +6955,24 @@ Read on the page images for the baht and Uganda's ministry; the mark's figure is
 - **Uganda:** the planning ministry's [discussion paper of August 1989](https://economics.mit.edu/sites/default/files/inline-files/Discussion%20Paper%201.pdf) (PDF p. 6) says that "only negligible amounts are available for allocation to the private sector" at the official rate. In 1988 licences for imports without official exchange came to $96 million (PDF p. 10). The World Bank's [report of 1987](https://documents1.worldbank.org/curated/en/169341468110057350/pdf/multi-page.pdf) (PDF p. 14) has import prices, petrol apart, "effectively set at the parallel market rate".
 - **Uganda's other years:** 1981–85 and 1990 keep the official rate. The auction of 1982–84 sold dollars to private buyers, and the gap in 1985 and 1990 was 50 to 63%. Exchange bureaus were legal from July 1990. So the rate falls from 599 in 1989 to 429 in 1990. 1973–74 keep it too: no account of those years was found.
 - **Rhodesia 1976–78 keeps the official rate.** [Nyamunda's thesis](https://scholar.ufs.ac.za/bitstreams/670820b0-1f6f-44f5-a156-794607322240/download) (2015) describes importers competing for licences at the official rate, and gives no market rate or share.
+
+## Six more short pages, second batch (R-128, 2027-01-01)
+
+| Page    | Added                                                                                                     | Read                                                       |
+| ------- | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `X-CNT` | The bean merchants' silver behind the 98-for-100 convention; the tael replaces the Carolus dollar in 1856 | Kann (1926), p. 256, page image                            |
+| `MNT`   | Silver carried by camel before the tögrög; herders still counted in animals                               | Forbáth (1936), pp. 218 and 235, the scan's text           |
+| `X-TZZ` | Clove picking on the rupee notes, and a picker's daily pay                                                | Pearce (1920), p. 300, page image; p. 301, the scan's text |
+| `X-BOS` | The debased coin, still in use after 1869, which nobody wanted to take                                    | Aramayo (1871), p. 43, page image; p. 34, the scan's text  |
+| `X-STR` | How islanders counted réis                                                                                | Almada Negreiros (1895), p. 321, page image                |
+| `X-IDJ` | The page's first quote: the notes' pictures, and "banana money"                                           | Huff (2020), p. 87                                         |
+
+Page 322 of Almada Negreiros, which went on with the island's count of money, is missing from the Internet Archive's scan.
+Its catalogue gives the author's dates as 1893–1970, which can't be right for a book of 1895.
+
+Nothing usable: two books on Venice in 1848–49 (Manin, Pepe) speak of gifts in lire without saying which lira;
+Squier (1855) describes Honduras's money, not El Salvador's; Redhouse's translation of al-Khazraji, volume I, doesn't
+describe the Rasulid dirham.
+
+The app attaches a section of the Wikipedia article only while a page is short, so the new quotes dropped those of `X-TZZ` and
+`X-IDJ`. Both are now chosen by name in `SECTION_FOR` (`scripts/data/build-details.ts`).

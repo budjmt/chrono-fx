@@ -145,6 +145,9 @@ export function headingYears(heading: string): [number, number] | undefined {
  */
 export const SECTION_FOR: Partial<Record<string, string>> = {
 	'X-XLP': 'History',
+	// Chosen, since their pages are no longer short enough to get a section unasked (R-128).
+	'X-TZZ': 'History',
+	'X-IDJ': '1944 (ND) Roepiah Issue',
 	'X-HUT': 'Adópengő', // R-141: in the pengő's article
 	'X-IEO': 'First pound',
 	// The article covers all early American money; its own section (R-093).
