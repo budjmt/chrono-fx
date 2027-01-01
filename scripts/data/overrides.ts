@@ -18251,7 +18251,7 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		position: 'after',
 		space: true,
 		drawn:
-			'The sign for the mark in Danish print, an “m” joined to a looped flourish, as the medievalists’ font Junicode has it; in a Copenhagen arithmetic of 1576 the flourish is rounder and ends in a curl. Unicode has no character for it, so the text underneath is “Marck”, the word as the same book prints it',
+			'The sign for the mark in Danish print, an “m” joined to a flourish of two loops and a curl, traced from a Copenhagen arithmetic of 1576, which prints it five times on one page. Unicode has no character for it, so the text underneath is “Marck”, the word as the same book prints it',
 		cite: read(
 			'En ny Regnekonstis Bog (Copenhagen: Gutterwitz and Stöckelmann, 1576), on a merchant’s debt; image 112',
 			'https://archive.org/details/den-kbd-pil-130018166675-001/page/n112',
@@ -22156,6 +22156,11 @@ export const CITED_SYMBOLS: Record<
 				'En ny Regnekonstis Bog (1576), with the sign; image 112',
 				'https://archive.org/details/den-kbd-pil-130018166675-001/page/n112',
 				'2000 [mark sign] skyldig'
+			),
+			read(
+				'En ny Regnekonstis Bog (1576), another copy, which the app’s sign is traced from; image 113',
+				'https://archive.org/details/den-kbd-pil-130018149983-001/page/n113',
+				'faar du 846 [mark sign]. 5 ß. 5 [penning sign]'
 			)
 		],
 		note: 'Danish print of the time writes the mark as the word “Marck”, or with a sign of its own beside “ß” for the skilling. The sign has no character in Unicode, so the app draws it over the word.'

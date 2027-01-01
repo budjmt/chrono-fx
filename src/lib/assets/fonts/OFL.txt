@@ -15,8 +15,6 @@ Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Sour
 Copyright 2013 Google LLC (https://github.com/googlefonts/noto-emoji)
 Copyright 2017 IBM Corp. with Reserved Font Name "Plex": derived.woff2, made from its
   letters S, C, I, M, a, c, k, r and full stop (renamed, as the licence asks).
-Copyright (c) 1998-2026 by Peter S. Baker (https://github.com/psb1558/Junicode-font): Junicode Bold's
-  U+F2F2, scaled, as the Danish mark in derived.woff2.
 
 Subsets of Noto Sans: currency-signs.woff2 (U+20A0-20C0, latin-greek-cyrillic) and
 signs-*.woff2 (one currency sign each, from the script named; signs-armenian.woff2 holds

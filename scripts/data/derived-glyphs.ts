@@ -14,8 +14,8 @@
  * - a sable skin, for 🐾 (U+1F43E, paw prints), as Unicode has no sable (sableSkin);
  * - Lübeck's mark, as a ligature of "Mk." (how the city's printers wrote it in letters), as Unicode has
  *   no character for the city's own joined sign, so the text stays "Mk." when copied (lubeckMark);
- * - the Danish mark, as a ligature of "Marck" (the word as printed in its time), from Junicode, as Unicode
- *   has no character for it (danishMark);
+ * - the Danish mark, as a ligature of "Marck" (the word as printed in its time), traced from a
+ *   Copenhagen book of 1576, as Unicode has no character for it (danish-mark.ts);
  * - the cowrie's character 貝 (U+8C9D) as Western Zhou bronzes write it, from the public-domain drawing on
  *   Wikimedia Commons, "貝-bronze.svg" (zhouCowrie);
  * - Ether's sign, for ⟠ (U+27E0), as Unicode has no character for it (etherSign);
@@ -31,6 +31,7 @@ import clipper from 'clipper-lib';
 import opentype, { type Path } from 'opentype.js';
 import subsetFont from 'subset-font';
 import { CACAO_FILE, cacaoBale } from './cacao-bale.js';
+import { danishMark } from './danish-mark.js';
 import { commonsOriginal } from './sources/wikimedia.js';
 
 const require = createRequire(import.meta.url);
@@ -567,42 +568,6 @@ function pathOf(d: string): Path {
 		}
 	}
 	return path;
-}
-
-/**
- * Junicode Bold's "m" with a looped flourish (version 2.226; SIL Open Font License), the Medieval Unicode
- * Font Initiative's U+F2F2 (private use), in units of a 1000th of the type's size, y up.
- */
-const DANISH_MARK =
-	'M871 -220C978 -220 1067 -58 1092 -11L1409 -10C1432 -10 1473 26 1473 47C1473 50 1471 53 1467 55' +
-	'L1220 211C1244 263 1275 340 1315 441C1316 444 1316 446 1316 448C1316 456 1313 462 1304 462' +
-	'C1284 462 1249 435 1242 415C1226 369 1189 283 1172 241L1004 347C1026 402 1038 438 1038 502' +
-	'C1038 575 970 661 863 661C804 661 725 597 725 516C725 469 759 399 808 368' +
-	'C832 352 871 328 922 296C902 231 856 113 835 68L622 68C614 68 610 71 610 76' +
-	'C610 81 613 91 620 113L667 267C676 298 681 325 681 347C681 393 658 416 612 416' +
-	'C548 416 483 359 417 244L413 246L415 255C428 300 433 332 433 351C433 395 412 416 369 416' +
-	'C305 416 233 337 181 244L176 246L201 330C204 341 206 352 206 363C206 398 191 416 162 416' +
-	'C124 416 80 382 25 320C21 315 24 312 32 303C41 293 46 290 51 296C73 322 86 336 94 336' +
-	'C102 336 105 333 105 324C105 321 104 313 100 300L7 1C4 -8 20 -13 51 -13C82 -13 99 -9 103 -2' +
-	'C140 80 169 145 192 189C219 245 244 279 273 314C294 340 316 363 336 363C344 363 348 357 348 345' +
-	'C348 334 341 307 327 261L247 0C243 -11 267 -16 292 -16C315 -16 340 -11 343 -4' +
-	'C386 104 424 177 447 218C470 259 493 293 516 321C538 348 551 363 574 363C583 363 587 356 587 343' +
-	'C587 330 583 310 575 283L513 82C509 69 507 60 507 43C507 9 522 -13 554 -13L805 -12' +
-	'C791 -52 784 -86 784 -116C784 -171 813 -220 871 -220Z' +
-	'M945 379C831 452 803 492 803 547C803 568 814 588 834 588C898 588 951 537 951 446' +
-	'C951 425 949 403 945 379Z' +
-	'M901 68C925 122 953 194 976 258L1137 159C1118 120 1105 96 1089 68Z' +
-	'M1146 68C1160 89 1170 108 1182 130L1281 68Z' +
-	'M922 -158C880 -158 861 -118 861 -76C861 -58 864 -39 870 -18L1034 -17C1018 -45 952 -158 922 -158Z';
-
-/**
- * The Danish mark's sign, as Junicode has it. A Copenhagen arithmetic of 1576 prints the same sign, an "m"
- * joined to a looped flourish, with a rounder flourish that ends in a curl.
- */
-function danishMark(): { path: Path; advance: number } {
-	// Junicode's figures (663 high) to the height of Plex's (698).
-	const k = 698 / 663;
-	return { path: placed(pathOf(DANISH_MARK), k, 20, 0), advance: 1590 };
 }
 
 /** The cowrie as Western Zhou bronzes draw it: the Commons drawing (y down), scaled to a letter's height. */

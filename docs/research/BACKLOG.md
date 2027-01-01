@@ -4658,8 +4658,11 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
     (1769, `10509315bsb`, about 50 times in the OCR).
   - **The Danish mark's sign**, X-DKM: the sign of 1576 (`den-kbd-pil-130018166675-001` n112, "2000 [mark] skyldig") was compared with `₻` and is
     not it. It is an "m" followed by a looped flourish, built as the Medieval Unicode Font Initiative's U+F2F2 (private use; in Junicode), but
-    rounder. **Drawn on 2027-01-01**, as the user decided, from Junicode Bold's own U+F2F2 (`danishMark` in `derived-glyphs.ts`), not traced from
-    the print: its flourish has a straight bar and sharp diagonals, where the print's is an 8-like loop with a curled tail.
+    rounder. **Traced on 2027-01-01** (`danish-mark.ts`), as the user decided, from the other copy of the same book, whose scan is clearer
+    (`den-kbd-pil-130018149983-001` n113, five times on one page; the five averaged). Junicode Bold's own U+F2F2 was used for a few hours first, but
+    its flourish has a straight bar and sharp diagonals, where the print's is two round loops and a curl. No font was found with the print's form: the
+    Initiative's database lists the character ("marked small letter m sign") only in Cardo (a plain "m"), Junicode and Palemonas (both with the bar).
+    Its site, mufi.info, checks for bots, so it was read in the user's browser after the user had passed the check.
     **The text under it is "Marck"**, a ligature as Lübeck's "Mk." is. The same book prints the word (n213, "Tal / Daler / Marck / Skilling"). No
     shorter form in letters was found in Danish print before 1713: the OCR of about 20 books was searched (arithmetics of 1552–99, recesses and
     ordinances of 1551–90, the war articles of 1678, Huitfeldt's chronicle of 1652, which has "Marck" about 230 times), but that of the
