@@ -8208,11 +8208,10 @@ _Archives marocaines_ XI (1907), which Beyda follows and which was not found onl
 
 P3 · Suited to: Deep Research · Origin: user request of 2026-12-31 · No brief
 
-**Blocked 2027-01-01 (Claude Code):** no rate was found in anything that could be read, and `X-CNS` stays unvalued. Three papers may give one and need a library. [The evidence](m0-data-sources.md#a-string-of-zhou-cowries-in-bronze-2027-01-01-r-178) has the vessels, the weights of the _lüe_ and what was read.
+**Blocked 2027-01-01 (Claude Code), for the user to decide:** Cai Yunzhang gives a rate, one string to one _lüe_ of bronze (2012, p. 288). It isn't used, because it rests on the price of enslaved people and joins two reigns, which this task rules out. [The evidence](m0-data-sources.md#a-string-of-zhou-cowries-in-bronze-2027-01-01-r-178) has his steps.
 
-- **To get first:** 蔡运章 (Cai Yunzhang), 西周货币购买力浅论, _中国钱币_ 1989/1, pp. 31–37 (also in his 甲骨金文与古史新探, 1996). It is about what Western Zhou money bought.
-- **Then:** 杨冲 (Yang Chong), 西周青铜农具普及状况刍议, _农业考古_ 2022/3, pp. 124–127, which takes a price of bronze from the inscriptions; and 朱凤瀚 (Zhu Fenghan)'s paper, 由亢鼎、任鼎谈到“買”, of which only a report was found.
-- **Before using a rate from them:** see whether it rests on the Hu ding (the price of five people) or on the Ju Bo Huan gui (perhaps not ancient). If on the first, it is for the user to decide.
+- **To decide:** leave `X-CNS` unvalued (recommended), or use Cai's rate at tier E, with its basis stated.
+- **Would change this:** a rate that rests on no price of people. 杨冲 (Yang Chong), 西周青铜农具普及状况刍议, _农业考古_ 2022/3, pp. 124–127, is free at ncpssd.cn to those who register, but its abstract uses incomes of slaves and free households. 朱凤瀚 (Zhu Fenghan)'s paper, 由亢鼎、任鼎谈到“買”, is known only from a report.
 
 `X-CNS`, the cowrie of the Western Zhou (1042–900 BCE), is in the catalogue with no value, by the user's decision of 2026-12-31. It is marked `unvalued`, so nothing
 converts to or from it and the app says why. Remove the mark once a rate is found.

@@ -6345,7 +6345,22 @@ Prices rise 79% from 1997 to 2020; the GDP deflator had 112%. All were read in t
 
 ## A string of Zhou cowries in bronze (2027-01-01, R-178)
 
-**Result:** no rate. Nothing that could be read gives a string (朋, _peng_) in bronze, grain or any other money, so `X-CNS` stays unvalued. This doesn't show that specialists give none: three papers that may were not reached (below).
+**Result:** one specialist gives a rate, and it isn't used. Cai Yunzhang makes a string (朋, _peng_) worth one _lüe_ (寽) of bronze, but his sum rests on the price of enslaved people and joins two reigns. `X-CNS` stays unvalued unless the user decides otherwise.
+
+**Cai's rate** (added 2027-01-01, from a copy in the user's cache): 蔡运章, 西周货币购买力浅论, in 甲骨金文与古史新探 (增订本) (Beijing: 科学出版社, 2012), pp. 280–289; first printed in _中国钱币_ 1989/1. Read from the page images.
+
+- **The rate:** “一个奴隶的价格是20朋贝或20寽铜，可见当时一朋贝和一寽铜块的购买力是相同的” (p. 288): a slave cost 20 strings or 20 _lüe_, so a string and a _lüe_ bought the same. He finds a guess by 非斯 (1936), that a string was about a _lüe_, close to right.
+- **In bronze:** the 20 _lüe_ are on the Hu ding, 100 for five people (p. 286). He dates it to King Xiao's first year.
+- **In cowries:** no inscription gives the 20 strings. He works them out in four steps.
+  1. Land, from the Qiu Wei he (King Gong, year 3): a field is taken as 100 _mu_, so a string buys 12.5 or 15 _mu_ (p. 282).
+  2. A horse, from the Ge Bo gui (King Gong): 30 fields for four horses is 750 _mu_ each, or 50 strings at 15 _mu_ (pp. 282–283). **Derived:** at 12.5 _mu_ it would be 60.
+  3. A bundle of silk is taken to be worth a horse, from the order in which gifts are listed. He calls this a conjecture: “如果这种推测不错的话” (p. 285).
+  4. On the Hu ding a horse and a bundle of silk were first offered for the five people: (50 + 50) ÷ 5 = 20 strings (p. 285).
+- **Why it isn't used:** it is a price of people on both sides, and it puts cowrie prices of King Gong's reign beside a bronze price of King Xiao's. **Derived:** at 60 strings a horse, a string would be 0.83 _lüe_.
+- **His _lüe_** is 1.25 kg, from a bronze jar and coins of the Warring States, centuries later (p. 285).
+- **His price in grain:** 4.62 _jin_ a string, or 2.31 modern _jin_ (p. 284). It too uses the price of people, and it is from a famine. The formula prints 60 × 120 where six _shi_ need 6 × 120; the result is right for 6.
+- **Prices that involve no people:** a large turtle at 10 strings, from the _Changes_; the Ju Bo Huan gui at 14; a jade at 80; a field at 8; a good horse at 50 (p. 286). None is metal, grain or another money, except the vessel, which he dates to King Cheng without raising the doubt about it.
+- **Shells on a string:** ten, which he thinks can be taken as settled (p. 281).
 
 **The vessels that bear on it**
 
@@ -6372,18 +6387,15 @@ Texts: [Gong 2026](https://doi.org/10.5281/zenodo.24329683), a preprint, pp. 11�
 **Rates met and not used**
 
 - **1 _lüe_ = 1½ strings:** [a blog](https://www.jianshu.com/p/d3b7cfc1f5bc), with no source, and with five shells to the string.
-- **1 _lüe_ = 1 string:** the collectors' article already ruled out. It joins two reigns and rests on prices of people.
+- **1 _lüe_ = 1 string:** the collectors' article already ruled out. It joins two reigns and rests on prices of people, as Cai's does (above).
 - **9.49 shells to a _jin_ of bronze:** an answer on Zhihu, from the Ju Bo Huan gui's weight; seen only in search results.
 
 **Not reached**
 
-- **Cai Yunzhang 1989**, on what Western Zhou money bought. [Li's references](https://www.academia.edu/16211440/Art_and_Archaeology_of_the_Sichuan_Basin) and Gong cite it. By its abstract, seen in search results, it rests on the Ju Bo Huan gui, the Qiu Wei he, the Ge Bo gui and the Hu ding.
-- **Yang Chong 2022.** [Abstract](https://openurl.ebsco.com/contentitem/gcd:157826341): a set of farm tools held 1,250 g of bronze, worth over three months of a slave's net income by “the bronze prices provided by the inscriptions”. In which money isn't said.
+- **Yang Chong 2022.** [Abstract](https://openurl.ebsco.com/contentitem/gcd:157826341): a set of farm tools held 1,250 g of bronze, worth over three months of a slave's net income by “the bronze prices provided by the inscriptions”. In which money isn't said. The full text is free at the [National Center for Philosophy and Social Sciences Documentation](https://www.ncpssd.cn/) to those who register.
 - **Zhu Fenghan's paper:** searched in Chinese and English. Only the reports of the 2021 conference came up.
 - **Zhou Xiang 2019**, on the Qiu Wei he and the Kang ding: the [free page](https://m.fx361.com/news/2019/0404/11515621.html) stops after the first inscription.
 - **Sites that refused:** Zhihu asks for a check, so it was left. Scribd has a copy of Li that its publisher didn't put there, and it wasn't opened.
-  **Not read:** van Riel, [Commodity, product and factor prices in the Netherlands, 1800–1913](https://doi.org/10.24416/UU01-DTZOGY) (Utrecht, 2021; CC BY 4.0). It is newer, by the author of the prices that
-  Smits and the others used, and may fill 1800–1814. Its files are behind a bot check.
 
 ## The Kyrgyz and their sheep (2027-01-01, R-180)
 

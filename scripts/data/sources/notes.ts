@@ -564,7 +564,7 @@ export const NOTES: Note[] = [
 	},
 	{
 		id: 'X-CNS',
-		text: 'Nothing converts to or from this money: no source that could be read gives its worth in metal, grain or any other money. Two bronze vessels give prices in strings (peng) of cowries. On the Kang ding a jade is bought for 50 strings and the shells are handed over. On the Qiu Wei he goods are valued at 80 and 20 strings, and land is given for them. Historians disagree on whether this makes cowries money or only a measure of value. A string is mostly thought to have been ten shells, but one historian finds no fixed number. The dates are the earliest the first vessel can have and the end of the reign of King Gong, to which the second is dated. Under the Shang, before, cowries were given as gifts and buried with the dead, but no price in them is known.',
+		text: 'Nothing converts to or from this money. One historian makes a string (peng) of cowries worth a lüe of bronze, a unit of weight, but his sum rests on the price of enslaved people and joins inscriptions from two reigns, so it is not used here. Two bronze vessels give prices in strings. On the Kang ding a jade is bought for 50 strings and the shells are handed over. On the Qiu Wei he goods are valued at 80 and 20 strings, and land is given for them. Historians disagree on whether this makes cowries money or only a measure of value. A string is mostly thought to have been ten shells, but one historian finds no fixed number. The dates are the earliest the first vessel can have and the end of the reign of King Gong, to which the second is dated. Under the Shang, before, cowries were given as gifts and buried with the dead, but no price in them is known.',
 		cites: [
 			read(
 				'陈剑 (Chen Jian), on the bronze character for a jade, Fudan University Center for Excavated Documents',
@@ -585,6 +585,11 @@ export const NOTES: Note[] = [
 				'大西克也 (Ōnishi Katsuya), 去声构词在上古汉语语法体系中的地位, 语言学论丛 2025/1, p. 9, on 柿沼阳平 (Kakinuma Yōhei), 中国古代货币经济史研究 (2011)',
 				'https://ccj.pku.edu.cn/Article/DownLoad?id=670640169799749&type=ArticleFile',
 				'编成一朋的宝贝种类、数量都很不规则'
+			),
+			read(
+				'蔡运章 (Cai Yunzhang), 西周货币购买力浅论, in 甲骨金文与古史新探, enlarged edition (Beijing: 科学出版社, 2012), p. 288',
+				'https://catalog.princeton.edu/catalog/SCSB-8139757',
+				'一个奴隶的价格是20朋贝或20寽铜，可见当时一朋贝和一寽铜块的购买力是相同的'
 			),
 			wiki('King Cheng of Zhou', ['the second king of the Zhou dynasty of China from 1042 BCE']),
 			wiki('King Gong of Zhou', ['until his death in 900 BC'])
