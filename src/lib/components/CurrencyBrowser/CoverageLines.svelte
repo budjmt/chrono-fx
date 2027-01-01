@@ -226,6 +226,8 @@
 		if (!panel) return;
 		if (!panel.matches(':popover-open')) panel.showPopover();
 		await tick();
+		// Another stretch's sources are read from their start.
+		panel.scrollTop = 0;
 		place();
 	}
 	function hide(now = false) {
@@ -237,25 +239,34 @@
 		if (now) go();
 		else closing = window.setTimeout(go, 150);
 	}
-	/** Above the stretch, or below it without room; inside the viewport. */
+	/**
+	 * Above the stretch, or below it without room; where it fits neither way, on the roomier side,
+	 * no taller than that, so that all of it can be scrolled to.
+	 */
 	function place() {
 		if (!panel || !anchor) return;
+		panel.style.maxHeight = '';
 		const p = panel.getBoundingClientRect();
 		const { rect, x } = anchor;
-		const gap = 8;
+		// Near enough to cover the next line's reach, which the pointer would cross on its way here.
+		const gap = 5;
 		const margin = 8;
-		const above = rect.top - gap - p.height >= margin;
-		panel.style.top = `${above ? rect.top - gap - p.height : rect.bottom + gap}px`;
+		const over = rect.top - gap - margin;
+		const under = innerHeight - rect.bottom - gap - margin;
+		const above = over >= p.height || (under < p.height && over > under);
+		const height = Math.min(p.height, above ? over : under);
+		if (height < p.height) panel.style.maxHeight = `${height}px`;
+		panel.style.top = `${above ? rect.top - gap - height : rect.bottom + gap}px`;
 		panel.style.left = `${Math.min(Math.max(margin, x - p.width / 2), innerWidth - margin - p.width)}px`;
 	}
 	$effect(() => {
 		if (!active) return;
-		// A tap elsewhere, a scroll or Escape closes it.
+		// A tap elsewhere, a scroll of anything but itself, or Escape closes it.
 		const away = (e: PointerEvent) => {
 			if (!(e.target instanceof Node) || !panel?.contains(e.target)) hide(true);
 		};
 		const key = (e: KeyboardEvent) => e.key === 'Escape' && hide(true);
-		const scrolled = () => hide(true);
+		const scrolled = (e: Event) => e.target !== panel && hide(true);
 		addEventListener('pointerdown', away, { capture: true });
 		addEventListener('keydown', key);
 		addEventListener('scroll', scrolled, { capture: true, passive: true });
@@ -265,6 +276,33 @@
 			removeEventListener('scroll', scrolled, { capture: true });
 		};
 	});
+	// Opened before the sources were in, it has grown since.
+	$effect(() => {
+		const item = active?.[0];
+		const span = item?.spans[0];
+		if (item && span && why?.explain(currency, item.line.series, ...span)) place();
+	});
+	/** Whether the flyout is open with more in it than it shows. */
+	const scrollable = () => !!active && !!panel && panel.scrollHeight > panel.clientHeight;
+	/**
+	 * The wheel over the lines scrolls a flyout with more to read: the page would take it, and
+	 * close the flyout by moving.
+	 */
+	function wheel(e: WheelEvent) {
+		if (e.ctrlKey || !e.deltaY || !scrollable()) return;
+		e.preventDefault();
+		const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? panel!.clientHeight : 1;
+		panel!.scrollTop += e.deltaY * unit;
+	}
+	/** So do the arrow and page keys, from the lines' focus. */
+	function scrollKey(e: KeyboardEvent) {
+		if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || !scrollable()) return;
+		const page = panel!.clientHeight * 0.85;
+		const by = { ArrowDown: 40, ArrowUp: -40, PageDown: page, PageUp: -page }[e.key];
+		if (by === undefined) return;
+		e.preventDefault();
+		panel!.scrollTop += by;
+	}
 	/** How near the pointer a stretch may be, in pixels: a few years on a long line are thinner. */
 	const REACH = 10;
 	/**
@@ -318,7 +356,12 @@
 		tabindex={summaryText ? 0 : -1}
 		aria-label={summaryText ?? (loading ? 'Coverage loading' : 'No coverage')}
 		onfocus={(e) => show(focusItems, e.currentTarget)}
-		onblur={() => hide(true)}
+		onblur={() => {
+			// Not when it goes by a press on the flyout: on its scrollbar, say.
+			if (!panel?.matches(':hover')) hide(true);
+		}}
+		onwheel={wheel}
+		onkeydown={scrollKey}
 	>
 		{#each shown as l (l.label)}
 			<span class="line" style:--key={l.colour}>
@@ -564,6 +607,8 @@
 		max-width: min(24rem, calc(100vw - 16px));
 		max-height: min(22rem, calc(100vh - 16px));
 		overflow: auto;
+		/* At its end, the wheel doesn't go on to the page, which would close it. */
+		overscroll-behavior: contain;
 		padding: 0.6rem 0.8rem;
 		border: 1.5px solid var(--rule);
 		border-radius: var(--radius-sm);

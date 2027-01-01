@@ -551,6 +551,47 @@ test('the details show what a currency with no prices or rates is valued by, ove
 	await expect(flyout.locator('li').first()).toBeVisible();
 });
 
+test('a long flyout over a coverage line scrolls, from the line and inside it, and stays open', async ({
+	page
+}) => {
+	// Low, so the sources of the rouble's rate don't fit.
+	await page.setViewportSize({ width: 1280, height: 420 });
+	const dialog = await details(page, 'TRR', /^Details of Transferable rouble/);
+	const coverage = dialog.locator('.facts .coverage');
+	const line = coverage.locator('.track').last();
+	await line.evaluate((e) => e.scrollIntoView({ block: 'center' }));
+	const band = (await line.locator('.band').first().boundingBox())!;
+	const x = band.x + band.width / 2;
+	await page.mouse.move(x, band.y + band.height / 2);
+	const flyout = page.locator('.coverage .flyout:popover-open');
+	await expect(flyout.locator('li').first()).toBeVisible();
+	await expect(flyout).toContainText('Rate to USD');
+	const room = () => flyout.evaluate((e) => e.scrollHeight - e.clientHeight);
+	expect(await room()).toBeGreaterThan(20);
+	const scrolled = () => flyout.evaluate((e) => e.scrollTop);
+	const lineTop = async () => (await line.boundingBox())!.y;
+	const top = await lineTop();
+
+	// The wheel over the line: the flyout's, not the page's.
+	await page.mouse.wheel(0, 20);
+	await expect.poll(scrolled).toBeGreaterThan(0);
+	expect(await lineTop()).toBe(top);
+
+	// Then over the flyout, reached slowly; past its end, the page stays put and it stays open.
+	const f = (await flyout.boundingBox())!;
+	expect(f.y).toBeGreaterThanOrEqual(0);
+	expect(f.y + f.height).toBeLessThanOrEqual(420);
+	const inside = f.y < top ? f.y + f.height - 20 : f.y + 20;
+	await page.mouse.move(x, inside, { steps: 30 });
+	await expect(flyout).toContainText('Rate to USD');
+	await page.mouse.wheel(0, 3000);
+	await expect.poll(async () => (await room()) - (await scrolled())).toBeLessThanOrEqual(1);
+	await page.mouse.wheel(0, 300);
+	await page.waitForTimeout(300);
+	await expect(flyout).toBeVisible();
+	expect(await lineTop()).toBe(top);
+});
+
 test('a few years of data on a long line can still be hovered', async ({ page }) => {
 	await page.goto('/');
 	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
