@@ -35,9 +35,12 @@ const COMMODITY_COLOURS: Record<string, CurrencyColour> = {
 /**
  * Set by hand. The hryvnia: its flag's yellow, as its line's blue was so near the rouble's that the
  * stripes of the regions with both needed another blue, which neither country had (the user, 2026-12-27).
+ * The Ruanda-Urundi franc: brick red, as its white "f" on its code's blue looked like Facebook's logo
+ * (the user, 2027-01-01).
  */
 const OWN_COLOURS: Record<string, CurrencyColour> = {
-	UAH: { hue: 92, shade: 0.09 }
+	UAH: { hue: 92, shade: 0.09 },
+	'X-XRU': { hue: 40, shade: 0 }
 };
 
 /** Deterministic hue from a currency id: a line of descent's first currency has this one. */

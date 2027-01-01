@@ -49,6 +49,12 @@ it('the commodities are in the colours of what they are', () => {
 	expect(colourOf({ id: 'XAU', colour: { hue: 10, shade: 0 } })).toEqual(gold);
 });
 
+it('the Ruanda-Urundi franc’s "f" is not white on blue, like Facebook’s', () => {
+	expect(colourOf({ id: 'X-XRU' }).hue).toBe(40);
+	// Its line keeps the hue of its code: only its own colour is set by hand.
+	expect(hueFor('X-XRU')).toBe(238);
+});
+
 describe('the goods that were money in the Americas', () => {
 	const colours = new Map(
 		(catalog.currencies as unknown as Currency[]).map((c) => [c.id, colourOf(c)])
