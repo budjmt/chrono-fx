@@ -38,6 +38,8 @@ export interface Settings {
 	showCodes: boolean;
 	/** How the map is drawn; chosen on the map. */
 	mapProjection: MapProjection;
+	/** Whether the map's sidebar is open: its settings and its list of currencies. */
+	mapSidebar: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -47,7 +49,8 @@ export const DEFAULT_SETTINGS: Settings = {
 	amountStyle: 'currency',
 	extremes: 'names',
 	showCodes: true,
-	mapProjection: 'equal-earth'
+	mapProjection: 'equal-earth',
+	mapSidebar: true
 };
 
 export const MAX_RECENTS = 6;
@@ -97,7 +100,8 @@ function readSettings(v: unknown): Settings {
 		),
 		extremes: pick(o.extremes, ['names', 'digits'] as const, DEFAULT_SETTINGS.extremes),
 		showCodes: pick(o.showCodes, [true, false], DEFAULT_SETTINGS.showCodes),
-		mapProjection: pick(o.mapProjection, MAP_PROJECTIONS, DEFAULT_SETTINGS.mapProjection)
+		mapProjection: pick(o.mapProjection, MAP_PROJECTIONS, DEFAULT_SETTINGS.mapProjection),
+		mapSidebar: pick(o.mapSidebar, [true, false], DEFAULT_SETTINGS.mapSidebar)
 	};
 }
 

@@ -554,6 +554,24 @@
 	);
 
 	const projection = $derived(prefs.settings.mapProjection);
+	const sidebar = $derived(prefs.settings.mapSidebar);
+	/** The sidebar slides out of the edge, or back into it: what is beside it has its new width at once. */
+	let sliding = $state<'out' | 'in'>();
+	function fold() {
+		const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (sliding === 'in') sliding = undefined;
+		else if (sidebar && !calm) sliding = 'in';
+		else {
+			sliding = calm ? undefined : 'out';
+			prefs.update({ mapSidebar: !sidebar });
+		}
+	}
+	/** Only then does the map take its place; also if it was cut short, as the map was closed. */
+	function slid(e: AnimationEvent) {
+		if (e.target !== e.currentTarget) return;
+		if (sliding === 'in') prefs.update({ mapSidebar: false });
+		sliding = undefined;
+	}
 	/** The first year with a record of the sea ice. */
 	const ICE_FROM = 1850;
 	/** The years a currency was used in a place without a break, whichever file has its borders. */
@@ -602,7 +620,7 @@
 	{:else if !map || !today}
 		<p class="message" role="status">Loading the map…</p>
 	{:else}
-		<div class="layout" bind:this={panel}>
+		<div class="layout" class:folded={!sidebar} data-sliding={sliding} bind:this={panel}>
 			<div class="views" role="group" aria-label="View">
 				{#each [['map', 'Map'], ['timeline', 'Timeline'], ['list', 'List']] as const as [as, name] (as)}
 					<button type="button" aria-pressed={shownAs === as} onclick={() => show(as)}>
@@ -611,6 +629,19 @@
 				{/each}
 				<span class="hint">{HINTS[shownAs]}</span>
 			</div>
+			<button
+				type="button"
+				class="tab"
+				title={sidebar ? 'Hide the sidebar' : 'Show the sidebar'}
+				aria-expanded={sidebar && sliding !== 'in'}
+				aria-controls="map-sidebar"
+				onclick={fold}
+			>
+				<svg viewBox="0 0 20 20" aria-hidden="true">
+					<path d={sidebar ? 'm7.5 4.5 5.5 5.5-5.5 5.5' : 'M12.5 4.5 7 10l5.5 5.5'} />
+				</svg>
+				<span>{shownAs === 'map' ? 'Settings and currencies' : 'Currencies'}</span>
+			</button>
 			{#if shownAs !== 'map'}
 				<div class="stage">
 					{#if timeline && shownAs === 'list'}
@@ -820,7 +851,12 @@
 				</div>
 			</div>
 
-			<aside>
+			<aside
+				id="map-sidebar"
+				aria-label="Map settings and currencies"
+				onanimationend={slid}
+				onanimationcancel={slid}
+			>
 				<details class="options" hidden={shownAs !== 'map'} bind:open={options}>
 					<summary>Map and borders</summary>
 					<label class="field">
@@ -1050,16 +1086,72 @@
 		padding: 1.5rem;
 	}
 	.layout {
+		--side: 19.5rem;
+		/* The dialog's margin over and under what it has. */
+		--above: 1rem;
 		flex: 1;
 		min-height: 0;
 		display: grid;
 		grid-template:
-			'views views' auto 'stage aside' minmax(0, 1fr) 'time aside' auto 'foot foot' auto / minmax(
-				0,
-				1fr
-			)
-			19rem;
-		gap: 0 0.9rem;
+			'views tab aside' auto 'stage tab aside' minmax(0, 1fr)
+			'time tab aside' auto 'foot tab aside' auto / minmax(0, 1fr)
+			auto var(--side);
+	}
+	/* Without the sidebar, all of the width is the map's. */
+	.layout.folded {
+		grid-template:
+			'views tab' auto 'stage tab' minmax(0, 1fr) 'time tab' auto 'foot tab' auto / minmax(0, 1fr)
+			auto;
+	}
+	.folded aside {
+		display: none;
+	}
+	/* It sticks out of the sidebar, or of the edge of the dialog where that is folded away. */
+	.tab {
+		grid-area: tab;
+		align-self: center;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.5rem;
+		margin-left: 0.6rem;
+		padding: 0.7rem 0.15rem;
+		border: 1.5px solid var(--rule);
+		border-right: 0;
+		border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+		background: var(--surface-2);
+		font-size: 0.875rem;
+		cursor: pointer;
+	}
+	.folded .tab {
+		/* Over the dialog's own margin. */
+		margin-right: -1rem;
+	}
+	.tab:hover {
+		background: var(--ink);
+		color: var(--ink-contrast);
+	}
+	.tab span {
+		writing-mode: vertical-rl;
+		rotate: 180deg;
+	}
+	.tab svg {
+		width: 1.1rem;
+		height: 1.1rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.8;
+	}
+	[data-sliding='out'] :is(aside, .tab) {
+		animation: slide 0.2s ease-out;
+	}
+	[data-sliding='in'] :is(aside, .tab) {
+		animation: slide 0.2s ease-in reverse forwards;
+	}
+	@keyframes slide {
+		from {
+			transform: translateX(calc(var(--side) + 1rem));
+		}
 	}
 	.views {
 		grid-area: views;
@@ -1103,6 +1195,10 @@
 	aside {
 		grid-area: aside;
 		min-height: 0;
+		/* The whole of that side, over the dialog's own margin. */
+		margin: calc(-1 * var(--above)) -1rem calc(-1 * var(--above)) 0;
+		padding: var(--above) 0.8rem 0 0.9rem;
+		border-left: 1.5px solid var(--rule);
 		display: flex;
 		flex-direction: column;
 		gap: 0.75rem;
@@ -1518,7 +1614,10 @@
 	/* A tablet on its side, or a small window: the map before the lists beside it. */
 	@media (max-width: 80rem) {
 		.layout {
-			grid-template-columns: minmax(0, 1fr) 15rem;
+			--side: 15.5rem;
+		}
+		.tab {
+			margin-left: 0.35rem;
 		}
 		.views {
 			padding-bottom: 0.4rem;
@@ -1527,8 +1626,14 @@
 			padding: 0.2rem 0;
 		}
 		footer {
-			gap: 0.15rem 0.8rem;
+			gap: 0.1rem 0.8rem;
+			margin-bottom: -0.5rem;
 			padding-top: 0.25rem;
+		}
+	}
+	@media (max-height: 30rem) {
+		.layout {
+			--above: 0.5rem;
 		}
 	}
 	/* A phone, or a tablet held upright: the map first, then the year, then the lists, all scrolling together. */
@@ -1557,8 +1662,20 @@
 		.track input {
 			height: 2.4rem;
 		}
-		aside {
+		/* There is no side here: what it has is under the map, and scrolls with it. */
+		.tab {
+			display: none;
+		}
+		aside,
+		.folded aside {
+			display: flex;
 			flex: none;
+			margin: 0;
+			padding: 0;
+			border: 0;
+		}
+		footer {
+			margin: 0;
 		}
 		.list {
 			overflow: visible;

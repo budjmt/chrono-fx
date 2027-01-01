@@ -490,6 +490,52 @@ test('the edge of the area pointed at lies outside it, and hides no border', asy
 	expect(found.areaChanged).toBeLessThan(found.area / 200);
 });
 
+test('tiny islands of the chosen area have its edge too, long before they are large', async ({
+	page
+}) => {
+	const { dialog, map } = await openMap(page);
+	await dialog.getByText('Map and borders').click();
+	await changes(map, () => dialog.getByRole('checkbox', { name: 'Names' }).uncheck());
+	// The islands north of Luzon, each a few pixels across here.
+	const north: [number, number] = [121.9, 19.6];
+	const near = await placeOf(map, north);
+	await changes(map, () =>
+		map.evaluate((c, { x, y }) => {
+			const { left, top } = c.getBoundingClientRect();
+			const at = { clientX: left + x, clientY: top + y };
+			c.dispatchEvent(new WheelEvent('wheel', { deltaY: -2000, ...at, cancelable: true }));
+		}, near)
+	);
+	await still(map);
+	await tap(map, [121, 16.9]);
+	await expect(dialog.getByRole('status')).toContainText('Philippines');
+	await still(map);
+	/** Whether the edge's yellow is about a place: as near as it is known, zoomed in so far. */
+	const edged = async (place: [number, number]) =>
+		map.evaluate(
+			(c: HTMLCanvasElement, { x, y }) => {
+				const ratio = c.width / c.clientWidth;
+				const side = Math.round(24 * ratio);
+				const [px, py] = [x, y].map((v) => Math.round(v * ratio) - (side >> 1)) as [number, number];
+				const { data } = c.getContext('2d')!.getImageData(px, py, side, side);
+				let yellow = 0;
+				for (let i = 0; i < data.length; i += 4)
+					if (data[i]! > 200 && data[i + 1]! > 160 && data[i + 2]! < 90) yellow++;
+				return yellow;
+			},
+			await placeOf(map, place)
+		);
+	// Batan, Itbayat, Babuyan and Calayan; and none in the sea between.
+	for (const island of [
+		[121.97, 20.43],
+		[121.84, 20.78],
+		[121.94, 19.53],
+		[121.45, 19.33]
+	] as const)
+		expect(await edged([...island]), `${island}`).toBeGreaterThan(8);
+	expect(await edged([122.6, 19.9])).toBe(0);
+});
+
 test('the edge of the area pointed at lies against its colour, at rest and in every frame of a zoom', async ({
 	page
 }) => {
@@ -590,7 +636,7 @@ test('stripes are all as wide at any zoom', async ({ page }) => {
 	const widths = () =>
 		map.evaluate((c: HTMLCanvasElement, { x, y }) => {
 			const ratio = c.width / c.clientWidth;
-			const wide = Math.round(170 * ratio);
+			const wide = Math.round(140 * ratio);
 			const { data } = c
 				.getContext('2d')!
 				.getImageData(Math.round(x * ratio) - wide / 2, Math.round(y * ratio), wide, 1);
@@ -865,6 +911,56 @@ test('two taps that are not quite at one place zoom in', async ({ page }) => {
 	expect(await scale()).toBe(1);
 	await taps(0, 25);
 	await expect.poll(scale).toBeCloseTo(2, 5);
+});
+
+test('the sidebar folds away, the map has its width, and it is so the next time', async ({
+	page
+}) => {
+	let { dialog, map } = await openMap(page);
+	const settings = () => dialog.getByText('Map and borders');
+	const list = () => dialog.getByRole('heading', { name: /^\d+ currencies in/ });
+	const fold = () => dialog.getByRole('button', { name: /^(Settings and c|C)urrencies$/ });
+	await expect(fold()).toHaveAttribute('aria-expanded', 'true');
+	const before = (await map.boundingBox())!;
+	const side = (await dialog.getByRole('complementary').boundingBox())!;
+	const wide = side.width;
+	// It has the whole of its side: the legend ends where the map does.
+	const [legend, whole] = [
+		(await dialog.locator('footer').boundingBox())!,
+		(await dialog.boundingBox())!
+	];
+	expect(side.y + side.height).toBeGreaterThan(whole.y + whole.height - 6);
+	expect(side.x + side.width).toBeGreaterThan(whole.x + whole.width - 6);
+	expect(legend.x + legend.width).toBeCloseTo(before.x + before.width, -1);
+
+	await changes(map, () => fold().click());
+	await expect(fold()).toHaveAttribute('aria-expanded', 'false');
+	await expect(settings()).toBeHidden();
+	await expect(list()).toBeHidden();
+	const after = (await map.boundingBox())!;
+	expect(after.width).toBeGreaterThan(before.width + wide - 20);
+	// The legend, as wide as the map, needs fewer lines.
+	expect(after.height).toBeGreaterThan(before.height - 1);
+	// The tab is at the dialog's own edge, to open it again.
+	const tab = (await fold().boundingBox())!;
+	expect(tab.x + tab.width).toBeGreaterThan(whole.x + whole.width - 6);
+
+	// In the other views too, and after the page is opened anew.
+	await dialog.getByRole('button', { name: 'List', exact: true }).click();
+	await expect(list()).toBeHidden();
+	({ dialog, map } = await openMap(page));
+	await expect(list()).toBeHidden();
+	await changes(map, () => fold().press('Enter'));
+	await expect(settings()).toBeVisible();
+	await expect(list()).toBeVisible();
+	expect((await map.boundingBox())!.width).toBeCloseTo(before.width, 0);
+
+	// A phone has no side: what the sidebar has is under the map, folded or not.
+	await fold().click();
+	await page.setViewportSize({ width: 390, height: 780 });
+	await expect(fold()).toBeHidden();
+	await expect(settings()).toBeVisible();
+	await expect(list()).toBeVisible();
 });
 
 test('the map has most of a tablet’s screen', async ({ page }) => {

@@ -98,4 +98,14 @@ describe('Preferences', () => {
 		expect([p.favorites, p.recents, p.last]).toEqual([[], [], undefined]);
 		expect(p.settings.minTier).toBe('B');
 	});
+
+	it('remembers whether the map’s sidebar is open, which it is at first', () => {
+		const store = memory();
+		const p = new Preferences().load(store);
+		expect(p.settings.mapSidebar).toBe(true);
+		p.update({ mapSidebar: false });
+		expect(new Preferences().load(store).settings.mapSidebar).toBe(false);
+		const wrong = new Preferences().load(memory({ settings: { mapSidebar: 'no' } }));
+		expect(wrong.settings.mapSidebar).toBe(true);
+	});
 });

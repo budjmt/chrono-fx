@@ -13,12 +13,20 @@ import { vector } from './sphere.js';
 const FAR = 18;
 /** Numbers to an island's corner: its middle, how far it reaches and how large it is, and which corner. */
 const EACH = 7;
-/** Islands this many pixels across have as wide an edge as the rest; a quarter of it, none. */
-const GROWN = 8;
+/**
+ * Islands this many pixels across have as wide an edge as the rest; a quarter of it, none, as they come and go
+ * there. At 8, those north of Luzon were hardly seen to be chosen until far zoomed in (the user, 2027-01-01).
+ */
+const GROWN = 3;
+/** Up to so many, they are marked in their middle too: of one a pixel wide, no more than half a pixel is land. */
+const MARKED = 4;
+
+/** A number as the graphics chip reads it. */
+const f = (n: number) => n.toFixed(4);
 
 const WHOLE = `attribute vec2 corner; varying vec2 v;
 void main() { v = corner; gl_Position = vec4(corner * 2. - 1., 0., 1.); }`;
-/** Its steps smoothed: an outline is filled without half pixels. An islet of one pixel is lost. */
+/** Its steps smoothed: an outline is filled without half pixels. An islet of one pixel would be lost (MARKED). */
 const SMOOTH = `precision highp float;
 uniform sampler2D from; uniform vec2 pixel; varying vec2 v;
 void main() {
@@ -79,20 +87,22 @@ void main() {
 	float light = clamp(d - gap * much + .5, 0., 1.) * clamp(bright * much - d + .5, 0., 1.);
 	gl_FragColor = (inner ? casing : mix(casing, chosen, light)) * cover;
 }`;
-/** Marks where small islands are, with how much of the edge they have. */
+/** Where small islands are, with how much of the edge they have; or, `marks`, a spot of land in their middle. */
 const ISLANDS = `attribute vec3 middle; attribute vec2 large, corner;
-uniform bool globe; uniform mat3 turn; uniform vec2 size, origin; uniform float scale, ratio, grown;
+uniform bool globe, marks; uniform mat3 turn; uniform vec2 size, origin; uniform float scale, ratio, grown;
 varying float much;
 void main() {
 	vec3 at = globe ? turn * middle : middle;
-	much = clamp((large.y * scale / grown - .25) / .75, 0., 1.);
+	float across = large.y * scale;
+	much = clamp((across / grown - .25) / .75, 0., 1.);
 	gl_Position = vec4(2., 2., 0., 1.);
-	if (much >= 1. || at.z < 0.) return;
-	vec2 p = origin + (globe ? vec2(at.x, -at.y) : at.xy) * scale + corner * (large.x * scale + 1.5 / ratio);
+	if (at.z < 0. || (marks ? across < ${f(GROWN / 4)} || across > ${f(MARKED)} : much >= 1.)) return;
+	vec2 p = origin + (globe ? vec2(at.x, -at.y) : at.xy) * scale
+		+ corner * (marks ? 1.25 / ratio : large.x * scale + 1.5 / ratio);
 	gl_Position = vec4(p * vec2(2., -2.) / size + vec2(-1., 1.), 0., 1.);
 }`;
 const MUCH = `precision highp float; varying float much;
-void main() { gl_FragColor = vec4(0., much, 0., 1.); }`;
+void main() { gl_FragColor = vec4(1., much, 0., 1.); }`;
 
 /** The islands among these rings, on a map at a scale of 1: each has six corners. Not those too large to matter. */
 export function islandsIn(kind: MapProjection, rings: Position[][]): Float32Array {
@@ -247,7 +257,8 @@ export function createRim(gl: WebGLRenderingContext) {
 			gl.disable(gl.BLEND);
 			gl.clear(gl.COLOR_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
 		},
-		/** On that: small ones have less of the edge, and it grows with them. `largest`: the area's own largest part. */
+		/** On that: small ones have less of the edge, and it grows with them. The first are the
+		 * area's own, and then those of the land it has. `largest`: its largest part. */
 		islands(all: Islands[], { size, at, ratio }: Placed, largest: number) {
 			gl.useProgram(islands.program);
 			gl.uniform1i(islands.uniform('globe'), at.round ? 1 : 0);
@@ -258,18 +269,24 @@ export function createRim(gl: WebGLRenderingContext) {
 			gl.uniform1f(islands.uniform('ratio'), ratio);
 			// An area of nothing but small islands is still seen to be chosen.
 			gl.uniform1f(islands.uniform('grown'), Math.max(0.01, Math.min(GROWN, largest * at.scale)));
-			gl.colorMask(false, true, false, false);
 			const parts = [
 				[islands.attribute('middle'), 3, 0],
 				[islands.attribute('large'), 2, 12],
 				[islands.attribute('corner'), 2, 20]
 			] as const;
 			for (const [a] of parts) gl.enableVertexAttribArray(a);
-			for (const { buffer, count } of all) {
-				gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-				for (const [a, n, from] of parts)
-					gl.vertexAttribPointer(a, n, gl.FLOAT, false, EACH * 4, from);
-				gl.drawArrays(gl.TRIANGLES, 0, count);
+			for (const marks of [false, true]) {
+				gl.uniform1i(islands.uniform('marks'), marks ? 1 : 0);
+				gl.colorMask(marks, true, false, false);
+				for (const [i, { buffer, count }] of all.entries()) {
+					// A sliver may have no pixel of its own; but another area's has no mark.
+					if (marks && !i) gl.disable(gl.STENCIL_TEST);
+					else gl.enable(gl.STENCIL_TEST);
+					gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+					for (const [a, n, from] of parts)
+						gl.vertexAttribPointer(a, n, gl.FLOAT, false, EACH * 4, from);
+					gl.drawArrays(gl.TRIANGLES, 0, count);
+				}
 			}
 			for (const [a] of parts) gl.disableVertexAttribArray(a);
 			gl.colorMask(true, true, true, true);
