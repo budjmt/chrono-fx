@@ -8249,8 +8249,9 @@ P3 · Suited to: any · Origin: user questions of 2026-12-31 · No brief
 
 P1 · Suited to: Claude Code · Origin: found on 2027-01-01 · No brief
 
-Until 31 December 2026 a side set to 2026 meant "now". Since then it is a past year, and the yearly rates and prices stop at 2025, so a conversion to or from 2026 has no result. 2027 works, as it is "now".
+**Rule settled 2027-01-01 by the user, and built by Claude Code** (commit `R-183: …`): until 2026's own figures are out, 2026 uses the latest rates and prices, with a note ([spec §4.2](../spec.md#42-calculation-model), "The year just ended"). It applies to any year just ended, so it needs no change next January. Still open: the 2026 figures themselves, below. Bread, rice, electricity and digital assets have no result for the whole of 2026 until then.
+
+Until 31 December 2026 a side set to 2026 meant "now". Since then it is a past year, and the yearly rates and prices stop at 2025, so a conversion to or from 2026 had no result until the rule above. 2027 works, as it is "now".
 
 - **Rates:** the year's averages, from the sources the full build reads, which needs a place where they can be reached.
 - **Prices:** most countries' 2026 indices come out during 2027.
-- **To decide with the user:** what a year that has just ended shows until then. For example, the latest rates and prices, as before, with a note that the year's own aren't out.

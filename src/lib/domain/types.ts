@@ -1187,5 +1187,7 @@ export type ConversionResult =
 			tier: Tier;
 			/** A pinned month went by its whole year: no monthly prices there, and no rate taken in it. */
 			monthLost?: boolean;
+			/** The year just ended, whose own figures aren't out: the latest rates and prices stand in. */
+			latestFor?: Year;
 	  }
 	| ({ ok: false } & ConversionFailure);

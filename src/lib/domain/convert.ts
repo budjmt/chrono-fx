@@ -40,6 +40,11 @@ export interface ConversionContext {
 	assets?: AssetPack;
 	/** Needed for method 'household' only, with its code (N1). */
 	household?: HouseholdKit;
+	/**
+	 * Only years with figures of their own: the year just ended has no result until they are out
+	 * (`convert`). For saying which years have data.
+	 */
+	ownFiguresOnly?: boolean;
 }
 
 type Fail = { ok: false } & ConversionFailure;
@@ -54,6 +59,20 @@ const nowYear = (ctx: ConversionContext): Year => isoYear(ctx.snapshot.date);
 export function whenOf(side: ConversionSideInput, ctx: ConversionContext, dated = false): When {
 	if (dated && side.pin?.month) return side.pin;
 	return !side.pin || side.pin.year >= nowYear(ctx) ? 'now' : side.pin;
+}
+
+/**
+ * A whole year just ended: its yearly rates and prices come out in the months after it, and until
+ * then it stands for the latest ones, as it did while it was the current year (R-183).
+ */
+const justEnded = (side: ConversionSideInput, ctx: ConversionContext): boolean =>
+	!!side.pin && !side.pin.month && side.pin.year === nowYear(ctx) - 1;
+
+/** `whenOf` for household purchasing power, whose factors end in a year of their own. */
+export function householdWhen(side: ConversionSideInput, ctx: ConversionContext): When {
+	const last = ctx.household?.data.last;
+	const early = last !== undefined && justEnded(side, ctx) && nowYear(ctx) - 1 > last;
+	return early && !ctx.ownFiguresOnly ? 'now' : whenOf(side, ctx);
 }
 
 /** Where a failure is about a period: its year, and its month and day if it has them. */
@@ -598,8 +617,56 @@ function reprice(
  * Or by household purchasing power ("household"), between two places: see household.ts.
  * A digital asset has no prices of its own to move with: it is kept (`holdAsset`), and exchanged at
  * its price of a day, month or year (`assetRateAt`).
+ *
+ * A side in the year just ended, where a figure of that year is needed and isn't out, goes by the
+ * latest rates and prices, and the result says so (`latestFor`). Not with a digital asset or one
+ * product's price, where nothing is filled in.
  */
 export function convert(req: ConversionRequest, ctx: ConversionContext): ConversionResult {
+	const result = convertDated(req, ctx);
+	if (result.ok || ctx.ownFiguresOnly || !ctx.history) return result;
+	const kind = YEARLY[result.reason];
+	if (!kind || isOut(ctx.history, kind, nowYear(ctx) - 1)) return result;
+	const sides = [req.from, req.to];
+	if (sides.some((s) => isAsset(s.currency)) || !sides.some((s) => justEnded(s, ctx)))
+		return result;
+	const asNow = (s: ConversionSideInput): ConversionSideInput => {
+		if (!justEnded(s, ctx)) return s;
+		const { pin, ...rest } = s;
+		return pin ? rest : s;
+	};
+	const latest = convertDated({ ...req, from: asNow(req.from), to: asNow(req.to) }, ctx);
+	return latest.ok ? { ...latest, latestFor: nowYear(ctx) - 1 } : result;
+}
+
+/** The yearly figures each of these failures is for want of. */
+const YEARLY: Partial<Record<ConversionFailure['reason'], 'fx' | 'cpi'>> = {
+	'no-history-rate': 'fx',
+	'no-price-index': 'cpi'
+};
+
+const outIn = new WeakMap<History, Map<string, boolean>>();
+
+/**
+ * Whether the rates or prices of `year` are out: at least half the series with a figure for the year
+ * before have one. A series without one then has a gap (left out for cause, or ended), which the
+ * latest figures don't fill.
+ */
+function isOut(history: History, kind: 'fx' | 'cpi', year: Year): boolean {
+	const known = outIn.get(history) ?? new Map<string, boolean>();
+	outIn.set(history, known);
+	const key = `${kind}${year}`;
+	let out = known.get(key);
+	if (out === undefined) {
+		const has = (y: Year) =>
+			Object.values(history[kind]).filter((s) => s.values[y - s.start] != null).length;
+		known.set(key, (out = has(year) * 2 >= has(year - 1)));
+	}
+	return out;
+}
+
+/** `convert`, each side at its own time. */
+function convertDated(req: ConversionRequest, ctx: ConversionContext): ConversionResult {
 	if (!Number.isFinite(req.amount)) return { ok: false, reason: 'invalid-amount' };
 	// Digital assets have their own dated prices, and only the two price methods say anything of them:
 	// "inflate then convert" keeps the asset and sells it later, "convert then inflate" sells it at
@@ -616,8 +683,13 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 		return { ok: false, reason: 'no-value', currency: unvalued };
 	// Before anything that takes one currency on both sides for the same money: €100 in Germany
 	// isn't €100 in Portugal.
-	if (req.method === 'household')
-		return ctx.household?.convert(req, ctx, w1, w2) ?? { ok: false, reason: 'history-loading' };
+	if (req.method === 'household') {
+		const [h1, h2] = [householdWhen(req.from, ctx), householdWhen(req.to, ctx)];
+		const r = ctx.household?.convert(req, ctx, h1, h2);
+		if (!r) return { ok: false, reason: 'history-loading' };
+		const early = !sameWhen(w1, h1) || !sameWhen(w2, h2);
+		return r.ok && early ? { ...r, latestFor: nowYear(ctx) - 1 } : r;
+	}
 	if (!asset && !ctx.monthly && [w1, w2].some((w) => w !== 'now' && w.month))
 		return { ok: false, reason: 'history-loading' };
 	if (isQuantity(req.method)) return reprice(req, ctx, req.method, w1, w2);

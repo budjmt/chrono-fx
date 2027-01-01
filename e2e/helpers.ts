@@ -40,6 +40,12 @@ export async function yearSettled(page: Page) {
 		await expect(slider).toHaveAttribute('max', year);
 }
 
+/** The last year the pound has a yearly exchange rate for: the next isn't out yet. */
+export function lastYearly(): number {
+	const s = core<History>('history.json').fx.GBP!;
+	return s.start + s.values.length - 1;
+}
+
 /** U4: the URL changes only when the link is copied. */
 export async function copyLink(page: Page) {
 	await page.getByRole('button', { name: 'Copy link' }).click();

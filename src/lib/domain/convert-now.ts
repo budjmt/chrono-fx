@@ -60,6 +60,8 @@ export function isOneToOne(r: ConversionResult): boolean {
 	// A stablecoin quoted at one dollar is still a price observed, not the same money.
 	return (
 		r.ok &&
+		// The latest figures standing in for another year's are an estimate of it.
+		r.latestFor === undefined &&
 		Math.abs(r.factor - 1) < 1e-9 &&
 		r.steps.every((s) => s.operation !== 'inflate' && !(s.operation === 'fx' && s.quote))
 	);

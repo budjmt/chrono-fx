@@ -1,0 +1,94 @@
+/** A year just ended, before its yearly figures are out (R-183), on the committed data. */
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { seriesResult } from '#lib/data/coverage-series.js';
+import { latestNote } from '#lib/format/summary.js';
+import { convert, isOneToOne, type ConversionContext } from './convert.js';
+import { kitOf, type Household } from './household.js';
+import { Lineage } from './lineage.js';
+import type {
+	Catalog,
+	ConversionMethod,
+	ConversionSideInput,
+	History,
+	RateSnapshot,
+	Year
+} from './types.js';
+
+const read = <T>(p: string) =>
+	JSON.parse(readFileSync(new URL(`../../../static/data/${p}`, import.meta.url), 'utf8')) as T;
+const catalog = read<Catalog>('core/catalog.json');
+const full = read<History>('core/history.json');
+const byId = new Map(catalog.currencies.map((c) => [c.id, c]));
+const household = kitOf(read<Household>('core/household.json'));
+
+/** The last year with yearly rates (the dollar's own rate apart), and the year after: just ended. */
+const last = full.fx.GBP!.start + full.fx.GBP!.values.length - 1;
+const ended = last + 1;
+const ctx: ConversionContext = {
+	snapshot: { ...read<RateSnapshot>('rates/latest.json'), date: `${ended + 1}-01-01` },
+	history: full,
+	lineage: new Lineage(full.lineage, (id) => byId.get(id)),
+	household
+};
+const side = (currency: string, year?: Year, place?: string): ConversionSideInput => ({
+	currency,
+	...(year === undefined ? {} : { pin: { year } }),
+	...(place ? { place } : {})
+});
+const run = (
+	from: ConversionSideInput,
+	to: ConversionSideInput,
+	method: ConversionMethod = 'itc',
+	c = ctx
+) => convert({ amount: 100, from, to, method }, c);
+
+describe('a year just ended, its own figures not out', () => {
+	it.each(['itc', 'cti'] as const)('uses the latest rates and prices (%s)', (method) => {
+		for (const [from, to, asNow] of [
+			[side('GBP', ended), side('USD', ended), [side('GBP'), side('USD')]],
+			[side('GBP', ended), side('USD'), [side('GBP'), side('USD')]],
+			[side('GBP', 1990), side('USD', ended), [side('GBP', 1990), side('USD')]],
+			[side('GBP', ended), side('USD', 1990), [side('GBP'), side('USD', 1990)]]
+		] as const) {
+			const r = run(from, to, method);
+			const now = run(asNow[0], asNow[1], method);
+			expect(now.ok).toBe(true);
+			expect(r).toEqual({ ...now, latestFor: ended });
+			expect(latestNote(r)).toContain(`Yearly figures for ${ended} aren’t out yet`);
+			expect(latestNote(now)).toBeUndefined();
+		}
+	});
+
+	it('is an estimate of the year, not the same money as now', () => {
+		const r = run(side('USD', ended), side('USD'));
+		expect(r.ok && r.factor).toBe(1);
+		expect(isOneToOne(r)).toBe(false);
+		expect(isOneToOne(run(side('USD', ended), side('USD', ended)))).toBe(true);
+	});
+
+	it('leaves the years before it, and later gaps, as they are', () => {
+		const before = run(side('GBP', last), side('USD', last));
+		expect(before.ok && before.latestFor).toBeUndefined();
+		// The same gap a year later is no longer the year just ended.
+		const later = { ...ctx, snapshot: { ...ctx.snapshot, date: `${ended + 2}-01-01` } };
+		expect(run(side('GBP', ended), side('USD', ended), 'itc', later).ok).toBe(false);
+		// South Sudan's prices of 2025 were left out for cause: others' are out, so it stays a gap.
+		const early = { ...ctx, snapshot: { ...ctx.snapshot, date: '2026-06-01' } };
+		expect(run(side('SSP', 2024), side('SSP', 2025), 'itc', early).ok).toBe(false);
+	});
+
+	it('fills in no product’s price, and no year of a coverage line', () => {
+		const bread = run(side('USD', 2024), side('USD', ended), 'bread');
+		expect(!bread.ok && bread.reason).toBe('no-quantity-price');
+		for (const series of ['fx', 'prices'] as const)
+			expect(seriesResult(series, byId.get('GBP')!, ended, ctx).ok).toBe(false);
+	});
+
+	it('compares households by the latest factors', () => {
+		const r = run(side('GBP', ended, 'GB'), side('INR', ended, 'IN'), 'household');
+		const now = run(side('GBP', undefined, 'GB'), side('INR', undefined, 'IN'), 'household');
+		expect(now.ok).toBe(true);
+		expect(r).toEqual({ ...now, latestFor: ended });
+	});
+});

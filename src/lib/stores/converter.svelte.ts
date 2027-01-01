@@ -365,7 +365,7 @@ export class ConverterState {
 		if (!this.byHousehold || !this.household) return [];
 		const ctx = this.#context();
 		const at = this.#sideAt(side, this.pin(side), false);
-		return engine.in ? this.household.placesFor(ctx, at, engine.in.whenOf(at, ctx)) : [];
+		return engine.in ? this.household.placesFor(ctx, at, engine.in.householdWhen(at, ctx)) : [];
 	}
 
 	/** A side's place: the one chosen, or the only one there is. Never picked from several. */
@@ -391,7 +391,7 @@ export class ConverterState {
 		return (
 			engine.in &&
 			this.household?.yearFor(
-				engine.in.whenOf(this.#sideAt(side, this.pin(side), false), this.#context())
+				engine.in.householdWhen(this.#sideAt(side, this.pin(side), false), this.#context())
 			)
 		);
 	}

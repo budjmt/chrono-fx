@@ -63,6 +63,16 @@ The source of truth for scope, behaviour and data rules. Code comments cite it b
 
 When both sides are pinned to different periods, the order of the steps changes the result. Both orders are supported (F9). The default, "most accurate", keeps to "inflate then convert", the closest to what the amount was worth to the person paying it, and turns to the other only where that has no result, or only an order of magnitude (D) when the other does better. "Most supported" picks the one resting on better-rated data, and "inflate then convert" when they tie, so it can answer a different question from one year to the next. Both are deterministic. It isn't configurable, so a link without a method means the same for everyone.
 
+**The year just ended** (R-183)
+
+A year's average rates and prices come out in the months after it. Until then a side in that year goes by the latest rates and prices, as "now" does, and the result says so. Only for a whole year, the one before the current one, where a figure the conversion needs isn't out.
+
+- Rates, or prices, of a year count as out once at least half the series that have the year before have it too. From then on, a currency or country without a figure has a gap, and no result.
+- Household purchasing power goes by the latest factors, until the year has its own.
+- Digital assets and one product's price stay without a result, as nothing is filled in for them.
+- The slider rates the year by those latest figures, and its caption says they stand in. The browse dialog's coverage lines show only years with figures of their own.
+- A conversion between that year and now in one currency gives the same amount back. It is shown with "≈", as an estimate.
+
 **"Inflate then convert"**
 
 1. Start with amount `A` in currency `X` at period `P1`. If `X` was not valid in `P1`, resolve it through `X`'s lineage to the currency valid in `P1` (F6).

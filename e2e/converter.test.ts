@@ -1,5 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
-import { copyLink, pricesWithoutRate, PROVIDERS, stubLiveRates, yearSettled } from './helpers.js';
+import {
+	copyLink,
+	lastYearly,
+	pricesWithoutRate,
+	PROVIDERS,
+	stubLiveRates,
+	yearSettled
+} from './helpers.js';
 
 test.describe('converter (M1)', () => {
 	test.beforeEach(async ({ page }) => stubLiveRates(page));
@@ -553,6 +560,27 @@ test.describe('years with data (U2)', () => {
 			for (const slider of await pins.getByRole('slider').all())
 				await expect(slider).toHaveAttribute('aria-valuetext', /, data /);
 		}
+	});
+
+	test('a year just ended uses the latest rates and prices, and says so (R-183)', async ({
+		page
+	}) => {
+		const ended = lastYearly() + 1;
+		await page.clock.setFixedTime(`${ended + 1}-01-15T12:00:00Z`);
+		await page.goto(`/?from=GBP&fromYear=${ended}&to=USD&toYear=1990&amount=100`);
+		const result = page.locator('.result');
+		await expect(result).toContainText(`Yearly figures for ${ended} aren’t out yet`);
+		await expect(result).toContainText('USD at 1990 prices');
+		const pins = page.getByRole('group', { name: /^Year for the/ });
+		await expect(pins.first()).toContainText(`Latest data, in place of ${ended}’s own`);
+		await expect(pins.first().getByRole('slider')).toHaveAttribute(
+			'aria-valuetext',
+			/latest data in place of its own/
+		);
+		// Two years on, it is a year without figures like any other.
+		await page.clock.setFixedTime(`${ended + 2}-01-15T12:00:00Z`);
+		await page.reload();
+		await expect(pins.first()).toContainText(`No data for ${ended}`);
 	});
 });
 

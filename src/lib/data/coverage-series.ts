@@ -34,8 +34,10 @@ export function seriesResult(
 	series: CoverageSeries,
 	c: Currency,
 	y: Year,
-	ctx: ConversionContext
+	context: ConversionContext
 ): ConversionResult {
+	// A line shows the years with figures: not last year by today's (R-183).
+	const ctx = { ...context, ownFiguresOnly: true };
 	const from = { currency: eraAt(c, y), pin: { year: y } };
 	// The US dollar itself: before 1792 a conversion into it goes through the Spanish dollar it was
 	// defined by (R-093), a silver value, not a rate to the dollar.

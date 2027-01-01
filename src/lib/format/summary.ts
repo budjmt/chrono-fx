@@ -100,3 +100,9 @@ export function staleRatesNotice(codes: string[], date: string): string | undefi
 	const list = new Intl.ListFormat('en', { type: 'conjunction' }).format(codes);
 	return `Live rate unavailable for ${list}; using the ${date} rate.`;
 }
+
+/** That the latest figures stand in for a year just ended, whose own aren't out (R-183). */
+export function latestNote(r: ConversionResult): string | undefined {
+	if (!r.ok || r.latestFor === undefined) return undefined;
+	return `Yearly figures for ${r.latestFor} aren’t out yet, so this uses the latest rates and prices.`;
+}

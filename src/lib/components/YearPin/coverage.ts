@@ -75,6 +75,8 @@ export function sideCoverage(
 		dataMin: range[0],
 		/** Some year has data (otherwise there is nowhere better to move the year to). */
 		covered: !!covered,
+		/** The year just ended, where the latest figures stand in for its own (R-183). */
+		latestFor: sweep.results.flatMap((r) => (r.ok ? (r.latestFor ?? []) : [])).at(-1),
 		/** Which years have `tier`, and why (computed when a legend flyout opens). */
 		explain: (tier: YearData) => {
 			const used = usedTier(side, conv);

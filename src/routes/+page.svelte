@@ -67,7 +67,7 @@
 		formatPercentChange,
 		type MoneyParts
 	} from '#lib/format/number.js';
-	import { comparisonOf, substitutionNotes } from '#lib/format/summary.js';
+	import { comparisonOf, latestNote, substitutionNotes } from '#lib/format/summary.js';
 	import { isAutomatic, type Side } from '#lib/stores/converter.svelte.js';
 	import { inTurn } from '#lib/stores/layers.svelte.js';
 	import { browserStorage, Preferences, type Settings as Prefs } from '#lib/stores/prefs.svelte.js';
@@ -609,8 +609,9 @@
 	);
 
 	/** F6: say when a side was taken as a predecessor or successor. */
-	const substitutions = $derived(
-		fromEra && toEra
+	const substitutions = $derived([
+		...(latestNote(conv.result) ? [latestNote(conv.result)!] : []),
+		...(fromEra && toEra
 			? substitutionNotes(conv.result, {
 					from: fromEra,
 					to: toEra,
@@ -619,8 +620,8 @@
 					inUse: (id, w) => conv.lineage?.inUse(id, w) ?? true,
 					name: (id) => index.get(id)?.name ?? id
 				})
-			: []
-	);
+			: [])
+	]);
 
 	/** Amounts in shillings or annas: how they add up, and changes of code. */
 	const unitNotes = $derived<{ text: string; citation: string; url?: string; drawn?: string }[]>(
@@ -1154,6 +1155,7 @@
 								tiers={placeWanted ? undefined : fromCoverage?.shown}
 								waiting={placeWanted}
 								used={pins.usedTier('from', conv)}
+								latestFor={fromCoverage?.latestFor}
 								within={withinYear('from')}
 								explain={fromCoverage?.explain}
 								marks={fromMarks}
@@ -1255,6 +1257,7 @@
 								tiers={placeWanted ? undefined : toCoverage?.shown}
 								waiting={placeWanted}
 								used={pins.usedTier('to', conv)}
+								latestFor={toCoverage?.latestFor}
 								within={withinYear('to')}
 								explain={toCoverage?.explain}
 								marks={toMarks}

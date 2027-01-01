@@ -4,6 +4,7 @@
  */
 import { displayCode } from '#lib/data/catalog.js';
 import { sourceNotes } from '#lib/data/source-notes.svelte.js';
+import { latestNote } from './summary.js';
 import { formatPeriod, formatYear, formatYears, parsePeriod } from '#lib/domain/period.js';
 import type { ConversionResult, Step, StepBasis, Tier, Year } from '#lib/domain/types.js';
 
@@ -154,7 +155,9 @@ export function resultSummary(
 
 /** One line per distinct reason for a result's rating, without years (for grouping by range). */
 export function ratingKey(r: ConversionResult, ctx: WhyContext): Reason[] {
-	return resultSummary(r, ctx, { years: false });
+	const reasons = resultSummary(r, ctx, { years: false });
+	const latest = latestNote(r);
+	return latest ? [...reasons, { text: latest }] : reasons;
 }
 
 function dedupe(rs: Reason[]): Reason[] {

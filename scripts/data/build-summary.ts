@@ -76,7 +76,7 @@ export function buildSummary(
 ): Omit<Summary, 'version' | 'generatedAt'> {
 	const byId = new Map(catalog.currencies.map((c) => [c.id, c]));
 	const lineage = new Lineage(history.lineage, (id) => byId.get(id));
-	const ctx: ConversionContext = { snapshot, history, lineage };
+	const ctx: ConversionContext = { snapshot, history, lineage, ownFiguresOnly: true };
 	const now = yearOf(snapshot.date);
 
 	// A currency known by several codes converts with each year's (AFA in 1990, AFN today).

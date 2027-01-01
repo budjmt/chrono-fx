@@ -52,6 +52,8 @@
 		waiting?: boolean;
 		/** The result's tier, when it uses the year: it has data, whatever `tiers` says. */
 		used?: Tier;
+		/** The year just ended, where the latest figures stand in for its own. */
+		latestFor?: Year;
 		/** The month or day chosen in the year, and its reliability. */
 		within?: { text: string; tier: Tier | null };
 		/** The years at a level (null: no data) and why, for the legend's flyouts. */
@@ -72,6 +74,7 @@
 		tiers,
 		waiting,
 		used,
+		latestFor,
 		within,
 		explain,
 		marks = [],
@@ -322,9 +325,11 @@
 		const base =
 			t === 'months'
 				? `${formatYear(y)}, data for its months only`
-				: t
-					? `${formatYear(y)}, data ${TIER_INFO[t].label.toLowerCase()}`
-					: `${formatYear(y)}, no data`;
+				: t && y === latestFor
+					? `${formatYear(y)}, latest data in place of its own`
+					: t
+						? `${formatYear(y)}, data ${TIER_INFO[t].label.toLowerCase()}`
+						: `${formatYear(y)}, no data`;
 		const here = [
 			...shown.filter((m) => m.year === y),
 			...shownSpans.filter((s) => s.from <= y && y <= s.to)
@@ -565,6 +570,8 @@
 				Loading coverage…
 			{:else if told.tier === 'months'}
 				Data for the months of {told.text} only
+			{:else if told.tier && year === latestFor}
+				Latest data, in place of {told.text}’s own
 			{:else if told.tier}
 				{TIER_INFO[told.tier].label} data for {told.text}
 			{:else}
