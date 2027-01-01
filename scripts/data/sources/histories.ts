@@ -398,6 +398,12 @@ export const HISTORIES: History[] = [
 				])
 			),
 			en(
+				wiki('Visigothic coinage', [
+					'Following his marriage, Hermenegild abandoned Arianism, rebelling against his father',
+					'The struggle between Liuvigild and Hermenegild is thought to have resulted in the striking of coinage bearing the names of the two claimants to the crown.'
+				])
+			),
+			en(
 				book('yoon-2026', 48, [
 					'At moments of royal attention, they could achieve highly controlled results, but most of the time the standards of weight and fineness were variable and prone to gradual decay.'
 				])
@@ -1253,6 +1259,17 @@ export const HISTORIES: History[] = [
 				doc(
 					'jawiki-chogin',
 					'慶応4年5月（1868年）に、明治維新政府は銀目廃止令の布令を出し、丁銀は豆板銀と共に流通停止となった'
+				)
+			),
+			en(
+				read(
+					'Munro, N. G. (1904). Coins of Japan. Yokohama, pp. 202–204 (read in the scan’s text)',
+					'https://archive.org/details/coinsofjapan00munr_1',
+					[
+						'owing to uncouth form and rough casting, these “Cho Gin” or “Long Silver” pieces frequently fell short of this amount. To correct the deficiency, pieces of silver of various weights',
+						'were added',
+						'they were weighed and corrected to one ryo of silver, then wrapped up and stamped as a guarantee of weight. In this form they could be used as money.'
+					]
 				)
 			)
 		]
@@ -3159,6 +3176,18 @@ export const HISTORIES: History[] = [
 		id: 'X-IRT',
 		excerpts: [
 			en(
+				read(
+					'Chardin, J. (1720). Sir John Chardin’s Travels in Persia, vol. II. London, pp. 325 and 330 (read on the page images; long s modernised)',
+					'https://archive.org/details/bim_eighteenth-century_sir-john-chardins-trave_chardin-john-sir_1720_2',
+					[
+						'Their Money Bags hold fifty Tomans a-Piece,',
+						'those Silver Bags are long and narrow, and made of Leather, for the Conveniency of Carriage; they do not tell their Silver, but weigh it by the Weight of a Toman, worth fifty Abassis,',
+						'I was mightily taken with that Method, because ’tis safe, and saves time, but chiefly, because it prevents taking of bad Money',
+						'They reckon by Dinar Bisty, and Tomans, tho’ they have no Coin so called, they being only Denominations.'
+					]
+				)
+			),
+			en(
 				wiki('Iranian toman', [
 					'Iranian gold coins were denominated in toman, with copper and silver coins denominated in dinar, rial or qiran.',
 					'The last gold toman were issued in 1965, well after the toman had ceased to be an official Iranian currency.'
@@ -3366,6 +3395,14 @@ export const HISTORIES: History[] = [
 					'enwiki-aksumite-currency',
 					'The quality of the Aksumite coins were also closely controlled, usually of high purity. For example, the lowest purity of gold recorded thus far for Aphilas is 90 percent.'
 				)
+			),
+			en(
+				doc('enwiki-aksumite-currency', [
+					'Aksumite coins used a number of mottoes throughout the period in which they were minted, beginning in the early 4th century.',
+					'The coins bore the first example of an Aksumite motto on the reverse',
+					'"may this please the country"',
+					'Similar mottoes were used by other kings.'
+				])
 			)
 		]
 	},
@@ -4157,6 +4194,11 @@ export const HISTORIES: History[] = [
 					'Yugoslav dinar in Serbia and Montenegro',
 					"In the Federal Republic of Yugoslavia, which consisted of the former Yugoslav republics of Serbia and Montenegro, a revaluation took place on 1 July 1992, at a ratio of 10 to 1. Hyperinflation in the country began during this currency's period of circulation."
 				)
+			),
+			en(
+				wiki('Yugoslav dinar in Serbia and Montenegro', [
+					'The sanctions against the Federal Republic of Yugoslavia, instituted over the course of 1992, seriously impacted its economy. People started to use foreign hard currency, such as Deutsche Marks, to mitigate some of the problems of hyperinflation.'
+				])
 			)
 		]
 	},
@@ -4277,6 +4319,13 @@ export const HISTORIES: History[] = [
 					'enwiki-bam',
 					'The convertible mark was established by the 1995 Dayton Agreement. It replaced the Bosnia and Herzegovina dinar, Croatian kuna and Yugoslav novi dinar as the single currency of Bosnia and Herzegovina in 1998. Mark refers to the Deutsche Mark, the currency to which it was pegged at par.'
 				)
+			),
+			en(
+				doc('enwiki-bam', [
+					'The three official languages of Bosnia and Herzegovina, Bosnian, Serbian and Croatian, have adopted the German nouns Mark and Pfennig as loanwords marka and pfenig.',
+					'Most, however, consider the "pf" cluster in "pfenig" to be nigh unpronounceable, so the pronunciation was practically immediately reduced to "fenig", which eventually gave rise to the "fening" misspelling.',
+					'The misspelling fening/фенинг has never been corrected, and it took such a hold that it was officially adopted and not recognised as incorrect.'
+				])
 			)
 		]
 	},
@@ -4497,6 +4546,11 @@ export const HISTORIES: History[] = [
 					'Portuguese Guinean escudo',
 					'In 1914, notes were issued by the Banco Nacional Ultramarino in denominations of 10, 20 and 50 centavos. In 1921, larger denominations, from 1 escudo up to 100 escudos, were introduced. 500 escudos notes were first issued in 1945, with 1000 escudos notes introduced in 1964.'
 				)
+			),
+			en(
+				doc('symes-guinea-bissau', [
+					'The new Guinean peso was exchanged at par with the escudo. At the time of the exchange it was estimated that there were 340 million escudos circulating in Guinea-Bissau, of which more than 300 million were in bank notes. The coins remained unchanged and continued to be legal tender.'
+				])
 			)
 		]
 	},
@@ -5914,6 +5968,12 @@ export const HISTORIES: History[] = [
 					'South African pound',
 					'The pound sterling became the standard currency of the Cape of Good Hope colony in 1825 following an imperial order-in-council that was issued for the purpose of introducing sterling coinage into all British colonies. British coins then replaced the Dutch currency. Before a unified South Africa, many authorities issued coins and banknotes in values equivalent to sterling.'
 				)
+			),
+			en(
+				CHALMERS(235, [
+					'Local effect was given to the Imperial legislation of 1825 by the passing of an Ordinance by the Governor in Council on 6th June 1825, which came into operation on 1st January 1826, and introduced sterling denominations of money into the public accounts. There was a great outcry against the valuation of the paper rix-dollar',
+					'The only coins in circulation from 1825 onwards were British. Spanish dollars had ceased to be of practical importance for the purposes of currency, and were shipped off to Mauritius and elsewhere as soon as they were received in the colony from passing ships.'
+				])
 			)
 		]
 	},
@@ -6369,6 +6429,18 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-UZQ',
 		excerpts: [
+			fr(
+				read(
+					'Nalivkine, V. P. (1889). Histoire du khanat de Khokand, translated by A. Dozon. Paris: Leroux, pp. 136 and 205',
+					'https://archive.org/details/histoiredukhanat00nali',
+					[
+						'Cette entrée fut triomphale, on jeta des monnaies d’argent à la foule',
+						'Aziz-Parvanatchi s’aperçut, à son grand déplaisir, qu’il manquait d’argent. Pour y remédier, il imagina d’établir quelques impôts supplémentaires, extraordinaires',
+						'Ces taxes frappaient les monnaies d’or et de cuivre, les bêtes de somme et de trait, etc.',
+						'Par exemple le miss-pouli était exigé chaque fois que le khan avait besoin de faire fondre une ou plusieurs pièces de canon.'
+					]
+				)
+			),
 			en(wiki('Kokand tenga', 'There was no fixed relationship between the three denominations.')),
 			en(
 				doc('schuyler-turkistan-1', [
@@ -8264,6 +8336,19 @@ export const HISTORIES: History[] = [
 				doc(
 					'enwiki-united-states-dollar',
 					'Dollars or Units—each to be of the value of a Spanish milled dollar as the same is now current, and to contain three hundred and seventy-one grains and four sixteenth parts of a grain of pure, or four hundred and sixteen grains of standard silver.'
+				)
+			),
+			en(
+				read(
+					'Coinage Act of 2 April 1792, sections 10, 19 and 20, in Coinage Laws of the United States, 1792 to 1894 (1894). Washington: Government Printing Office, pp. 3–4 and 6 (read on the page images)',
+					'https://archive.org/details/cu31924013814359',
+					[
+						'Upon one side of each of the said coins there shall be an impression emblematic of liberty, with an inscription of the word Liberty, and the year of the coinage',
+						'if any of the gold or silver coins which shall be struck or coined at the said Mint shall be debased or made worse as to the proportion of fine gold or fine silver therein contained,',
+						'through the default or with the connivance of any of the officers or persons who shall be employed at the said Mint, for the purpose of profit or gain,',
+						'every such officer or person who shall commit any or either of the said offences, shall be deemed guilty of felony, and shall suffer death.',
+						'the money of account of the United States shall be expressed in dollars or units, dismes or tenths, cents or hundredths, and milles or thousandths'
+					]
 				)
 			)
 		]
@@ -12203,6 +12288,14 @@ export const HISTORIES: History[] = [
 				book('grierson-doc5-1999', 37, [
 					'The aspri comnenati are the coins of Trebizond, a city in a position to exploit important silver mines lying on the route to Erzurum, first struck under Manuel I (1238-63) and not under John I as Wroth believed.',
 					'Ten aspri comnenati were normally taken as equivalents of 16 aspri baricati'
+				])
+			),
+			en(
+				DOC5(38, [
+					'The word asper for a silver coin first came into prominence in the Palaeologan period',
+					'The normal meaning of',
+					'in Greek was “white,” and it was consequently applied to “white” silver coins rather than to billon ones, which tend to be dark gray',
+					'Trapezuntine aspers had fallen in weight to 1.3 g and were seriously debased, so that in the 1430s they were reckoned between 30 and 40 to the hyperpyron'
 				])
 			)
 		]

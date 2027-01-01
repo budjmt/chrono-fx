@@ -6463,8 +6463,16 @@ The World Bank's GDP deflator stood in for both places' prices, with a note that
   the occupation's Oceanian pound. Better sources for these five are still wanted.
 - **Large currencies with little of their own:** the pound (the Anglo-Saxon Chronicle on 1124, Macaulay on clipping),
   Chinese cash (Lu Bao's satire, in Peng) and the Sichuan notes (the memorial that made them official, in Peng); the
-  Soviet rouble's reform of 1947 and the đồng's of 1985 from their articles. **To do:** the US dollar; the Mint's page
-  with the act of 1792 refuses automated reading (403), and Wikisource answered 503.
+  Soviet rouble's reform of 1947 and the đồng's of 1985 from their articles. The US dollar:
+  Jefferson (1784), and the act of 2 April 1792 from
+  [_Coinage Laws of the United States, 1792 to 1894_](https://archive.org/details/cu31924013814359) (Senate report
+  235, 1894), pp. 3–6, read on the page images. The Mint's own page refuses automated reading (403).
+- **Ten more short pages (2027-01-01):** Chardin (1720) on Persia's money bags; Nalivkin (1889) on Kokand, in
+  Dozon's French; Munro (1904) on Japan's weighed silver; Grierson (1999), p. 38, on the asper; Chalmers (1893),
+  p. 235, on sterling at the Cape; Symes on Guinea-Bissau's exchange of 1976. Bosnia, Aksum, the Visigoths and the
+  Yugoslav dinar of 1992 use later parts of their Wikipedia articles. **Left out:** Grierson's p. 37 gives a gift of
+  1374 to "Alexius II" of Trebizond, but Alexios III reigned then; and the article's claim that Aksum's was the
+  first cross on any coin has no support here.
   **Not read:** van Riel, [Commodity, product and factor prices in the Netherlands, 1800–1913](https://doi.org/10.24416/UU01-DTZOGY) (Utrecht, 2021; CC BY 4.0). It is newer, by the author of the prices that
   Smits and the others used, and may fill 1800–1814. Its files are behind a bot check.
 
