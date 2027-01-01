@@ -913,6 +913,11 @@ const BAVARIA = read(
 	'https://hal.science/hal-04140893/document',
 	['All prices are denominated in Reichsmark in 1947 and in Deutsche Mark in 1948', '242,23']
 );
+const MARK_1945 = read(
+	'Ziemke, E. F. (1975). The U.S. Army in the Occupation of Germany, 1944–1946. Washington: Center of Military History, p. 336',
+	'https://webdoc.sub.gwdg.de/ebook/p/2005/CMH_2/www.army.mil/cmh-pg/books/wwii/occ-gy/ch18.htm',
+	'after the surrender, the value of the Reichsmark on the black market had dropped to 200 to the dollar'
+);
 const REICHSMARK: CrossRate[] = Object.entries(MARKS).map(([y, tens]) => ({
 	id: 'X-DER',
 	to: 'USD',
@@ -1164,6 +1169,19 @@ const UGANDA_1979 = book(
 	11,
 	'the black market is at the same time far from being peripheral -- a large proportion of transactions clearly do take place at these rates.'
 );
+const UGANDA_1989 = read(
+	'Morris, S. (1989). Macroeconomic Features of the Uganda Economy and Some Policy Implications, part one. Uganda, Ministry of Planning and Economic Development, Discussion Paper 1 (pages of the PDF), p. 6',
+	'https://economics.mit.edu/sites/default/files/inline-files/Discussion%20Paper%201.pdf',
+	[
+		'Foreign exchange is rationed at the official exchange rate, and only negligible amounts are available for allocation to the private sector',
+		'a large proportion of traded goods in the country are imported with foreign exchange bought at parallel market prices'
+	]
+);
+const UGANDA_1987 = book(
+	'wb-uganda-1987',
+	14,
+	'except for the price of petroleum products, prices of other imported goods were effectively set at the parallel market rate of exchange'
+);
 const BLACK_MARKET = 'The black market’s rate, the average of monthly figures.';
 const AFRICA: CrossRate[] = (
 	[
@@ -1230,6 +1248,31 @@ const AFRICA: CrossRate[] = (
 			`${BLACK_MARKET} The official one was ${official}, at which coffee, most of the exports, was paid for. ${
 				year < 1979 ? 'The World Bank’s account is of 1979; that it held earlier is inferred. ' : ''
 			}${cited(UGANDA_1979)}`
+		]),
+		// The workbook's months, in new shillings (100 old ones), joined on 15 May 1987.
+		...(
+			[
+				[
+					'UGS',
+					1986,
+					4583.333,
+					'It rose from 1,800 in January to 10,500 in December. The official one was 1,400'
+				],
+				['UGS', 1987, 17479.167, 'The official one was 1,400, and 6,000 from 15 May'],
+				[
+					'UGX',
+					1987,
+					174.792,
+					'It rose from 110 in January to 290 in December. The official one was 14, and 60 from 15 May'
+				],
+				['UGX', 1988, 470.833, 'The official one was 60, and 150 from July'],
+				['UGX', 1989, 598.583, 'The official one rose from 165 to 370']
+			] as const
+		).map(([id, year, rate, official]) => [
+			id,
+			year,
+			rate,
+			`${BLACK_MARKET} ${official}: it paid for the government’s imports, petrol and debts, and little was left for anyone else. ${cited(UGANDA_1989, ...(year < 1988 ? [UGANDA_1987] : []))}`
 		])
 	] as [CurrencyId, number, number, string][]
 ).map(([id, year, ratio, note]) => ({
@@ -2273,15 +2316,34 @@ const BAHT_1947 = read(
 		'was from 24 bahts in 1947 to 22.23 bahts in 1950'
 	]
 );
+const BAHT_1946 = read(
+	'Sakharet, C. (1957). Thailand’s Balance of Payments and its Effect on the External Value of her Money. University of Ottawa, thesis, p. 53',
+	'https://ruor.uottawa.ca/bitstreams/c8c5e780-acb9-4a8e-8d32-a3d96d1bd1c4/download',
+	'The black market rate in 1946 was generally about twice the official rate for sterling and about two and a half times for a dollar.'
+);
+const TICAL_1945 = read(
+	'Tarling, N. (1987). “‘An Attempt to Fly in the Face of the Ordinary Laws of Supply and Demand’: the British and Siamese Rice 1945–7”. Journal of the Siam Society 75, p. 152',
+	'https://thesiamsociety.org/wp-content/uploads/1987/03/JSS_075_0i_Tarling_AnAttemptToFlyBritishAndSiameseRice.pdf',
+	'At present it was £7 or 8, with the tical at 4d.'
+);
 const BAHT: CrossRate[] = [
+	{
+		id: 'THB',
+		to: 'GBP',
+		year: 1945,
+		ratio: 60,
+		tier: 'D',
+		source: 'tarling-1987',
+		note: `60 to the pound (derived), and the pound’s rate to the dollar: what British officials reckoned a tical at after the war, fourpence, by a telegram of 16 January 1946. There was no official rate then. During the war the baht was fixed to Japan’s yen, which practically nobody could change into dollars. ${citeText(TICAL_1945)}`
+	},
 	{
 		id: 'THB',
 		to: 'USD',
 		year: 1946,
-		ratio: 27,
+		ratio: 9.95 * 2.5,
 		tier: 'D',
 		source: 'sakharet-1957',
-		note: `The black market’s 27 at the start of 1947, carried back to 1946. The official rate from May 1946 was about 10. ${citeText(BAHT_1947)}`
+		note: `The black market’s rate, “about two and a half times” the official 9.95, which was set in May (derived). ${citeText(BAHT_1946)}`
 	},
 	{
 		id: 'THB',
@@ -3125,6 +3187,19 @@ const CLEARING: Record<
 				: 'The clearing rate was 1.65 pengő to the Reichsmark, or 4.13 to the dollar.'
 	}
 };
+/** All that is applied after the pegs: money tied to the yen or the mark takes no rate from these. */
+export const R174_LATE: CrossRate[] = [
+	...R174_YEN,
+	{
+		id: 'X-DER',
+		to: 'USD',
+		year: 1945,
+		ratio: 200,
+		tier: 'D',
+		source: 'ziemke-1975',
+		note: `The black market’s rate after the surrender in May; no figure for the months before was found in Germany. The Allies’ 10 marks was a rate for their soldiers’ pay, and Germans couldn’t use it. ${cited(MARK_1945)}`
+	}
+];
 /** Applied after the pegs: money fixed to one of these keeps its own dollar rate (R174_LINKS). */
 export const R174_NOTES: CrossRate[] = Object.entries(CLEARING).flatMap(([id, c]) =>
 	NOTES[id as keyof typeof CLEARING].map((months, i): CrossRate => {
@@ -3225,6 +3300,7 @@ export const R174_CITES: { label: string; cite: Citation }[] = [
 	...[GHANA_1983, GHANA_1983_MEAN, GHANA_1983_CHECK].map((cite) => ({ label: 'GHC 1983', cite })),
 	...[GUINEA_1983, GUINEA_1984, GUINEA_1985].map((cite) => ({ label: 'GNS 1981–85', cite })),
 	{ label: 'UGS 1975–80', cite: UGANDA_1979 },
+	...[UGANDA_1989, UGANDA_1987].map((cite) => ({ label: 'UGS and UGX 1986–89', cite })),
 	...[SIAM_MINT, SIAM_1906, SIAM_1908].map((cite) => ({ label: 'THB 1903–07', cite })),
 	...[
 		SA_ECONOMY,
@@ -3272,6 +3348,7 @@ export const R174_CITES: { label: string; cite: Citation }[] = [
 	{ label: 'X-GRR 1941–44', cite: SOVEREIGNS },
 	...[ATHENS_MAY_1945, ATHENS_JUNE_1945].map((cite) => ({ label: 'X-GRC 1945', cite })),
 	...[CRB_1943, CRB_FRANC, CRB_1944, CRB_1945].map((cite) => ({ label: 'X-CNN 1942–45', cite })),
+	{ label: 'X-DER 1945', cite: MARK_1945 },
 	{ label: 'X-DER 1946–48', cite: BAVARIA },
 	{ label: 'JPY 1943–45', cite: YEN_PRICES },
 	{ label: 'JPY 1943–45', cite: YEN_875 },
@@ -3279,7 +3356,7 @@ export const R174_CITES: { label: string; cite: Citation }[] = [
 	{ label: 'ITL 1945', cite: SOUTHARD },
 	...[GATT_RUPIAH, HANSARD_RUPIAH].map((cite) => ({ label: 'X-IDP 1950–52', cite })),
 	...[DINAR_1947, DINAR_MARKET, DINAR_SETTLEMENT].map((cite) => ({ label: 'X-YUF 1947–54', cite })),
-	{ label: 'THB 1946–47', cite: BAHT_1947 },
+	...[TICAL_1945, BAHT_1946, BAHT_1947].map((cite) => ({ label: 'THB 1945–47', cite })),
 	...[SWISS_NOTES, SWISS_CLEARING].map((cite) => ({ label: 'Notes in Switzerland 1941–44', cite })),
 	...[EGYPT_1976_RATES, EGYPT_1976_USE, EGYPT_1977_RATES, EGYPT_KEPT].map((cite) => ({
 		label: 'EGP 1974–78',

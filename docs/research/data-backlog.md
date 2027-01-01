@@ -159,7 +159,7 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
   - Gaps of up to four years between 1935 and 1971 whose rate is the same (within 2%) on both sides, rated C
     (`STEADY_GAP` in `build-history.ts`; the build lists them).
   - Cited fixed rates: the Andorran peseta, the pataca 1942–45 (1936–41 and 1946–49 at par with the Hong Kong dollar, R-107), the Australian pound 1922–27 and South Korea 1945–49.
-  - **Still missing:** Albania 1946–48, the Republic of Indonesia's rupiah 1946–49; the Indochinese piastre 1942–44; Thailand 1942–45; Japan 1942; Paraguay 1943–45; Hungary 1945–46 (pengő, no meaningful year average); Venezuela 1915–17 and Iceland 1922 (R-014, 2026-12-24). Germany 1945 (1946–48 were filled 2026-12-28 at the black market's rate, R-174). Yugoslavia 1946 and 1948–51 are empty too (1947 and 1952–54 were filled 2026-12-31, R-174). Cambodia 1975–79 had no money, so it has no rate (R-013).
+  - **Still missing:** Albania 1946–48, the Republic of Indonesia's rupiah 1946–49; the Indochinese piastre 1942–44; Thailand 1942–44; Japan 1942; Paraguay 1943–45; Hungary 1945–46 (pengő, no meaningful year average); Venezuela 1915–17 and Iceland 1922 (R-014, 2026-12-24). Germany 1945–48 was filled at the black market's rate, and Thailand 1945 at British officials' (R-174, 2026-12-28 and 2027-01-01). Yugoslavia 1946 and 1948–51 are empty too (1947 and 1952–54 were filled 2026-12-31, R-174). Cambodia 1975–79 had no money, so it has no rate (R-013).
   - **Left as they are:** the pengő 1936–40 (Clio Infra includes the official premium, so it is up to a third weaker than
     the League's figure), the lev 1933–37 (New York against Sofia), and Argentina 1940–44 (the BIS's 4.00 lies
     between the buying and selling rates).

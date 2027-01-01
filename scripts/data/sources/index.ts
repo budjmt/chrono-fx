@@ -2533,8 +2533,40 @@ export const SOURCES: Record<string, Source> = {
 			date: '1957',
 			title: 'Thailand’s Balance of Payments and its Effect on the External Value of her Money',
 			container: 'University of Ottawa, thesis',
-			detail: 'p. 77',
+			detail: 'pp. 53 and 77',
 			url: 'https://ruor.uottawa.ca/bitstreams/c8c5e780-acb9-4a8e-8d32-a3d96d1bd1c4/download'
+		}
+	},
+	'tarling-1987': {
+		id: 'tarling-1987',
+		name: 'Tarling, British and Siamese rice, 1945–7 (1987): the tical after the war',
+		url: 'https://thesiamsociety.org/wp-content/uploads/1987/03/JSS_075_0i_Tarling_AnAttemptToFlyBritishAndSiameseRice.pdf',
+		license: 'In copyright, free to read online; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Tarling, N.',
+			date: '1987',
+			title:
+				'‘An Attempt to Fly in the Face of the Ordinary Laws of Supply and Demand’: the British and Siamese Rice 1945–7',
+			container: 'Journal of the Siam Society',
+			volume: '75',
+			pages: '152',
+			url: 'https://thesiamsociety.org/wp-content/uploads/1987/03/JSS_075_0i_Tarling_AnAttemptToFlyBritishAndSiameseRice.pdf'
+		}
+	},
+	'ziemke-1975': {
+		id: 'ziemke-1975',
+		name: 'Ziemke, The U.S. Army in the Occupation of Germany (1975): the black-market mark',
+		url: 'https://webdoc.sub.gwdg.de/ebook/p/2005/CMH_2/www.army.mil/cmh-pg/books/wwii/occ-gy/ch18.htm',
+		license: 'Public domain (US government)',
+		ref: {
+			type: 'book',
+			author: 'Ziemke, E. F.',
+			date: '1975',
+			title: 'The U.S. Army in the Occupation of Germany, 1944–1946',
+			detail: 'p. 336',
+			publisher: 'Center of Military History, United States Army',
+			url: 'https://webdoc.sub.gwdg.de/ebook/p/2005/CMH_2/www.army.mil/cmh-pg/books/wwii/occ-gy/ch18.htm'
 		}
 	},
 	'time-1945-franc': {

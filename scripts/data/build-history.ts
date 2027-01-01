@@ -259,7 +259,7 @@ import {
 	R174_LINKS,
 	R174_NOTES,
 	R174_REPLACE,
-	R174_YEN
+	R174_LATE
 } from './sources/gap-years-r174.js';
 import { HAITI_FX } from './sources/haiti-fx.js';
 import { MD_SN, TRANSNISTRIA_FX, TRANSNISTRIA_PRICES } from './sources/transnistria.js';
@@ -351,6 +351,8 @@ const SHORT: Record<string, string> = {
 	'spalding-1924': 'Spalding (1924)',
 	'bertsch-1996': 'Bertsch (1996)',
 	'sakharet-1957': 'Sakharet (1957)',
+	'tarling-1987': 'Tarling (1987)',
+	'ziemke-1975': 'the US Army’s history (1975)',
 	'imes-2018-e-17': 'a Bank of Japan study (2018)',
 	'time-1945-franc': 'Time (1945)',
 	'southard-1946': 'Southard (1946)',
@@ -2759,8 +2761,8 @@ async function main() {
 	}
 	// Again, for currencies fixed to one the gaps were just filled in.
 	fillPegs();
-	// After the pegs: an estimate for the yen alone, not for the money tied to it by decree.
-	for (const p of R174_YEN) {
+	// After the pegs: the yen of 1943–45 and the mark of 1945, not the money tied to them by decree.
+	for (const p of R174_LATE) {
 		const pts = fxPoints.get(p.id)!;
 		if (pts.has(p.year)) throw new Error(`${p.id} ${p.year} has a rate already`);
 		pts.set(p.year, { value: p.ratio, source: p.source, tier: p.tier!, note: p.note });

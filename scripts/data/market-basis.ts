@@ -23,6 +23,7 @@ const MARKET_SOURCES = new Set([
 	'sakharet-1957',
 	'imes-2018-e-17',
 	'time-1945-franc',
+	'ziemke-1975',
 	'southard-1946',
 	'bis-ar-notes-1944',
 	'frus-yugoslavia-1947',

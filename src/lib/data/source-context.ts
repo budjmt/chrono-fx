@@ -4641,7 +4641,19 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'A thesis that gives the open market’s yearly average for 1947 and its first and last rates, for a time when the official rate was under half as many baht to the dollar.'
+			'A thesis that gives the open market’s yearly average for 1947, with its first and last rates, and the black market’s in 1946 as a multiple of the official one.'
+	},
+	'tarling-1987': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A study of British papers on Siam’s rice. It gives the sterling value British officials put on the tical in January 1946, before an official rate was set.'
+	},
+	'ziemke-1975': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The US Army’s official history. It gives one round figure for the Reichsmark on Germany’s black market after the surrender of May 1945.'
 	},
 	'time-1945-franc': {
 		group: 'fx',

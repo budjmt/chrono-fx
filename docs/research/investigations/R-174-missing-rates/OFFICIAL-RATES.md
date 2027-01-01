@@ -60,7 +60,8 @@ RR is the month's figure. Differences are derived: RR ÷ other − 1.
 - _For:_ "the black market is … far from being peripheral – a large proportion of transactions clearly do take place at these rates"; black markets
   "probably account for the major part of trade in consumer goods" (World Bank, _The Rehabilitation of Uganda_, 2744-UG, 2 November 1979, PDF pp. 11, 15).
 - _Against:_ the same page says the rate "certainly exaggerate[s]" the overvaluation. Coffee, about 90% of exports, was paid for at the official rate. The report is of 1979; earlier years are inferred.
-- **1973–74** (three to four times) and **1986–88** have no evidence of their own yet.
+- **1986–89: done 2027-01-01.** A ministry paper of 1989 says that private buyers got "only negligible amounts" at the official rate ([m0](../../m0-data-sources.md#the-mark-and-the-baht-in-1945-and-uganda-in-198689-2027-01-01-r-174)).
+- **1973–74** (three to four times) still have no evidence of their own, and keep the official rate.
 
 ## 2. There was another legal rate for private dealings: use that, C
 

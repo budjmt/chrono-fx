@@ -3082,12 +3082,14 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-CNN', 'USD', 1943, 129.706, 'D'],
 			['X-CNN', 'USD', 1944, (433 * 357_196.75) / 136_586, 'D'],
 			// Reichsmarks on the black market: ten times the workbook's 23.58, 20.71 and 22.
+			['X-DER', 'USD', 1945, 200, 'D'],
 			['X-DER', 'USD', 1946, 235.833, 'D'],
 			['X-DER', 'USD', 1947, 207.083, 'D'],
 			['X-DER', 'USD', 1948, 220, 'D'],
 			['X-GRR', 'XAU', 1942, 130_870 / 0.23542, 'D'],
 			['X-GRR', 'XAU', 1943, 486_053.3 / 0.23542, 'D'],
-			['THB', 'USD', 1946, 27, 'D'],
+			['THB', 'GBP', 1945, 60, 'D'],
+			['THB', 'USD', 1946, 24.875, 'D'],
 			['THB', 'USD', 1947, 24, 'C'],
 			['HKD', 'GBP', 1945, 16, 'C'],
 			['PHP', 'USD', 1945, 2, 'C'],
@@ -3126,7 +3128,8 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['JPY', 1942],
 			['X-ICP', 1943],
 			['HKD', 1943],
-			['X-DER', 1945]
+			// Money that was tied to the mark takes no rate from the black market of 1945.
+			['X-CZB', 1945]
 		] as const)
 			expect(run(1, id, y, 'USD', y, 'cti').ok, `${id} ${y}`).toBe(false);
 	});
@@ -3176,7 +3179,9 @@ describe('golden: data backlog (2026-11-30)', () => {
 		for (const [id, from, values] of [
 			['GHC', 1977, [9.201, 8.955, 15.563, 16.701, 26.25, 61.667]],
 			['GNS', 1981, [73.079, 98.333, 128.083, 283.417, 310.667]],
-			['UGS', 1975, [53.333, 72.583, 51.9, 78.583, 68.083, 75.667]]
+			['UGS', 1975, [53.333, 72.583, 51.9, 78.583, 68.083, 75.667]],
+			['UGS', 1986, [4583.33, 17479.2]],
+			['UGX', 1987, [174.792, 470.833, 598.583]]
 		] as const)
 			values.forEach((v, i) => {
 				near(at(history.fx[id]!, from + i)!, v, 1e-6);
@@ -8554,10 +8559,7 @@ describe('golden: gaps of the 1940s, and Yugoslavia’s prices 1952–55 (R-014,
 		}
 	});
 	it('leaves gaps where the figures contradict each other or have no source', () => {
-		const years: [string, number[]][] = [
-			['X-DER', [1945]],
-			['X-PAP', [1948, 1949]]
-		];
+		const years: [string, number[]][] = [['X-PAP', [1948, 1949]]];
 		for (const [id, ys] of years)
 			for (const y of ys) expect(at(id, y).value, `${id} ${y}`).toBeNull();
 	});
