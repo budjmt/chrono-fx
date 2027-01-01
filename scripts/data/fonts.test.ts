@@ -99,3 +99,17 @@ describe('the app’s own sign fonts', () => {
 				);
 	});
 });
+
+// Faces of one family that differ in weight or width compete: the browser takes the nearest and leaves
+// the others' letters to the next font. Alike, they share the characters out by unicode-range.
+it('the faces of each text font have the same weights and widths', () => {
+	const css = readFileSync(new URL('../../src/lib/styles/fonts.css', import.meta.url), 'utf8');
+	const faces = css.split('@font-face').slice(1);
+	const of = (face: string, name: string) => new RegExp(`${name}:\\s*([^;]+);`).exec(face)?.[1];
+	for (const family of ["'IBM Plex Sans'", "'Newsreader'"]) {
+		const own = faces.filter((f) => of(f, 'font-family') === family);
+		expect(own.length, family).toBeGreaterThan(1);
+		const kinds = own.map((f) => `${of(f, 'font-weight')} ${of(f, 'font-stretch')}`);
+		expect(new Set(kinds).size, family).toBe(1);
+	}
+});
