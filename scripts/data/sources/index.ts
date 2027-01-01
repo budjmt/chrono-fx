@@ -10037,17 +10037,18 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://web.archive.org/web/20101221230231/http://www.nbg.gov.ge/uploads/exchangeratesunglisurad/official_daily_exchange_rates_19932000eng.xls'
 		}
 	},
-	'igpi-georgia-1993': {
-		id: 'igpi-georgia-1993',
-		name: 'Institute for Humanitarian and Political Studies (Moscow), political monitoring: Georgia, June 1993',
-		url: 'https://web.archive.org/web/20251101085907/http://igpi.ru/monitoring/1047645476/jun1993/gruzia.html',
-		license: '© IGPI; facts cited',
+	'imf-wp-1999-65': {
+		id: 'imf-wp-1999-65',
+		name: 'Wang, The Georgian Hyperinflation and Stabilization, IMF Working Paper 99/65, table 5 and chart 2, pp. 25 and 31',
+		url: 'https://www.elibrary.imf.org/view/journals/001/1999/065/article-A001-en.xml',
+		license: 'IMF publication; figures cited',
 		ref: {
 			type: 'report',
-			author: 'Институт гуманитарно-политических исследований',
-			date: '1993',
-			title: 'Политический мониторинг: Грузия, июнь 1993',
-			url: 'https://web.archive.org/web/20251101085907/http://igpi.ru/monitoring/1047645476/jun1993/gruzia.html'
+			author: 'Wang, Jian-Ye',
+			date: '1999',
+			title: 'The Georgian Hyperinflation and Stabilization (IMF Working Paper 99/65)',
+			detail: 'table 5, p. 25; chart 2, p. 31',
+			url: 'https://www.elibrary.imf.org/view/journals/001/1999/065/article-A001-en.xml'
 		}
 	},
 	'wb-arm-1996': {

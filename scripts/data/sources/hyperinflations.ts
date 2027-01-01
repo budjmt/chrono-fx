@@ -443,7 +443,7 @@ export const HYPERINFLATIONS: Hyperinflation[] = [
 		rates: [
 			{
 				currency: 'GEK',
-				source: 'igpi-georgia-1993',
+				source: 'imf-wp-1999-65',
 				values: run(1993, 4, COUPON_STREET_MONTHS),
 				tier: 'D',
 				market: true,

@@ -582,8 +582,10 @@ describe('Georgia’s coupon by the month (R-174)', () => {
 		monthPointAt(monthly.fx.GEK, monthAt(monthNumber(year, month)));
 	it('has the street’s rate to July 1993, then the National Bank’s', () => {
 		for (const [year, month, rate, tier] of [
-			[1993, 4, 758, 'D'],
-			[1993, 6, 5833.33, 'D'],
+			[1993, 4, 943.7, 'D'],
+			[1993, 5, 1787.5, 'D'],
+			[1993, 6, 5012.6, 'D'],
+			[1993, 7, 5898.5, 'D'],
 			[1993, 8, 6845.48, 'C'],
 			[1993, 12, 71_085.9, 'C'],
 			[1994, 4, 659_267, 'C'],
@@ -600,7 +602,7 @@ describe('Georgia’s coupon by the month (R-174)', () => {
 			const months = Array.from({ length: 13 - from }, (_, i) => at(year, from + i)!.value);
 			return months.reduce((a, b) => a + b, 0) / months.length;
 		};
-		near(mean(1993, 4), 17_482.1, 1e-4);
+		near(mean(1993, 4), 17_469.7, 1e-4);
 		near(mean(1994, 1), 1_073_327, 1e-4);
 	});
 });

@@ -5367,6 +5367,13 @@ export const BOOKS = {
 		file: '.cache/books/wb-fsu-handbook-1995.pdf',
 		offset: 22
 	},
+	'imf-wp-1999-65': {
+		citation:
+			'Wang, J.-Y. (1999). The Georgian Hyperinflation and Stabilization. IMF Working Paper 99/65',
+		url: 'https://www.elibrary.imf.org/view/journals/001/1999/065/article-A001-en.xml',
+		file: '.cache/research/R-174/ge2/wp9965.pdf',
+		offset: 1
+	},
 	'wb-fsu-handbook-1996': {
 		citation: 'World Bank (1996). Statistical Handbook 1996: States of the Former USSR',
 		url: 'https://documents1.worldbank.org/curated/en/849321468753273923/pdf/multi0page.pdf',

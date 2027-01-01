@@ -2349,27 +2349,38 @@ const COUPON_STREET = read(
 	'https://web.archive.org/web/20251101085907/http://igpi.ru/monitoring/1047645476/jun1993/gruzia.html',
 	'Наличный курс купона к доллару на черном рынке в Тбилиси колебался от 6,000 долларов США (за один купон) в начале июне, 7,000 долларов США к 10 июня и до 4,500 долларов США к 22 июня.'
 );
-const COUPON_CASH = read(
-	'Коммерсантъ, 20 December 1994, “Курсы национальных валют”',
-	'https://www.kommersant.ru/doc/98260',
-	'Грузинский купон 369 1 450 000 931 995,31 650-810 1 400 000-1 815 000 891 720-1 156 050 600-650 1 900 000-2 100 000'
+const OFFICES = 'imf-wp-1999-65';
+const COUPON_OFFICES = book(
+	OFFICES,
+	25,
+	'Table 5. Georgia: Exchange Rates, NBG Credit and Money Supply, 1993-1996'
 );
-const COUPON_BREAD = read(
-	'Papava V. The Georgian economy: from “shock therapy” to “social promotion”, PDF p. 8',
-	'https://papava.info/publications/V_Papava_The_Georgian_Economy_From_Shock_Therapy.pdf',
-	'Before the rise in the bread price one dollar was 5.3 million coupons; after the price rise it was 2.4 million coupons.'
+const COUPON_SPREAD = book(
+	OFFICES,
+	31,
+	'The difference between the bureau and TICEX coupon/U.S. $ rate relative to the TICEX exchange rate in the same period.'
+);
+const COUPON_LATE_SEPTEMBER = book(
+	OFFICES,
+	10,
+	'an even sharper appreciation, from over coupon 5 million to 3.4 million per U.S. dollar in a few days in late September'
 );
 const midway = (a: number, b: number) => Math.sqrt(a * b);
-/** The rouble's average for April 1993 (BIS), which a coupon was worth at par. */
-const COUPON_APRIL = 758;
-/** The mean of the three street rates of June 1993. */
-const COUPON_JUNE = (6000 + 7000 + 4500) / 3;
-/** April to July 1993. May and July are derived, each midway between dated figures. */
+/**
+ * The exchange offices' rate at the ends of April to July 1993 (derived): table 5's monthly changes,
+ * chained back from December 1994, where chart 2 puts the offices 17.3% above the official 1.28 million.
+ * The official column, chained the same way, gives the bank's own daily rates to within 0.1% in most
+ * months. All the months are in R-174's data/georgia-coupon-offices.csv.
+ */
+const OFFICE_ENDS = [1302, 2454, 5109, 6810] as const;
+/** The street rates of June 1993, with the offices' at both ends of the month. */
+const COUPON_JUNE = (OFFICE_ENDS[1] + 6000 + 7000 + 4500 + OFFICE_ENDS[2]) / 5;
+/** April to July 1993 (derived). April starts from the rouble's 684 of 1 April, which was the coupon's par. */
 export const COUPON_STREET_MONTHS = [
-	COUPON_APRIL,
-	midway(COUPON_APRIL, COUPON_JUNE),
+	midway(684, OFFICE_ENDS[0]),
+	midway(OFFICE_ENDS[0], OFFICE_ENDS[1]),
 	COUPON_JUNE,
-	midway(4500, 5690)
+	midway(OFFICE_ENDS[2], OFFICE_ENDS[3])
 ];
 /** The bank's daily rates for 7–31 August 1993, averaged (derived). The file begins on the 7th. */
 export const COUPON_AUGUST = (7 * 5690 + 7 * 6875 + 7 * 7274 + 4 * 8066) / 25;
@@ -2380,9 +2391,9 @@ export const COUPON_OFFICIAL_MONTHS = [
 	...[821_290, 1_496_614, 2_110_000, 2_195_484, 1_816_533, 1_443_548],
 	...[1_290_161, ...Array<number>(8).fill(1_300_000)]
 ];
-export const COUPON_STREET_NOTE = `The street’s rate, not the official one, which valued a coupon as a rouble (about 1,080 to the dollar in June). April is that par, at which coupons began. June is the mean of three black-market rates in Tbilisi. May is midway between them, and July midway between 22 June and the bank’s 5,690 of 7 August (derived). ${[COUPON_PAR, COUPON_STREET].map(citeText).join(' ')}`;
+export const COUPON_STREET_NOTE = `What exchange offices and the street asked. The official rate still valued a coupon as a rouble, and was about a fifth of this by June. The offices’ rate at each month’s end is worked out from its monthly changes; each month here is midway between two ends, and June also counts three black-market rates in Tbilisi (derived). ${[COUPON_PAR, COUPON_OFFICES, COUPON_STREET].map(citeText).join(' ')}`;
 export const COUPON_AUGUST_NOTE = `The average of the National Bank’s daily rates from 7 August (derived). The World Bank also has about 7,000 for the month. ${citeText(COUPON_DAYS)}`;
-export const COUPON_OFFICIAL_NOTE = `The National Bank’s official rate, averaged over the month. Cash rates in Moscow’s Kommersant were mostly within a tenth of it until the summer of 1994, then higher: 1.9–2.1 million against 1.45 million in December. A dollar reached 5.3 million just before the bread price rise of September 1994. ${[COUPON_TABLE_1993_94, COUPON_TABLE_1995, COUPON_CASH, COUPON_BREAD].map(citeText).join(' ')}`;
+export const COUPON_OFFICIAL_NOTE = `The National Bank’s official rate, averaged over the month. Exchange offices, open to everyone, were mostly within a fifth of it at the month’s end. They asked 39% more in August 1994 and 45% more in September, and 2% more a year later (partly derived). ${[COUPON_TABLE_1993_94, COUPON_TABLE_1995, COUPON_OFFICES, COUPON_SPREAD, COUPON_LATE_SEPTEMBER].map(citeText).join(' ')}`;
 const COUPON_1993 = [...COUPON_STREET_MONTHS, COUPON_AUGUST, ...COUPON_OFFICIAL_MONTHS.slice(0, 4)];
 const COUPON: CrossRate[] = [
 	{
@@ -2392,7 +2403,7 @@ const COUPON: CrossRate[] = [
 		ratio: COUPON_1993.reduce((a, b) => a + b, 0) / COUPON_1993.length,
 		tier: 'D',
 		source: 'wb-fsu-1996',
-		note: `The average of the coupon’s nine months, April to December (derived). It went from 758 to 71,000, so this is far off for either end of the year. The published yearly figure, 12,280.4, counts the rouble in January to March, and the coupon at par with it until July. ${[COUPON_TABLE_1993_94, COUPON_STREET].map(citeText).join(' ')}`
+		note: `The average of the coupon’s nine months, April to December (derived). It went from about 900 to 71,000, so this is far off for either end of the year. The published yearly figure, 12,280.4, counts the rouble in January to March, and the coupon at par with it until July. ${[COUPON_TABLE_1993_94, COUPON_OFFICES, COUPON_STREET].map(citeText).join(' ')}`
 	},
 	{
 		id: 'GEK',
@@ -2611,8 +2622,9 @@ export const R174_CITES: { label: string; cite: Citation }[] = [
 		COUPON_DAYS,
 		COUPON_PAR,
 		COUPON_STREET,
-		COUPON_CASH,
-		COUPON_BREAD
+		COUPON_OFFICES,
+		COUPON_SPREAD,
+		COUPON_LATE_SEPTEMBER
 	].map((cite) => ({ label: 'GEK 1993–95', cite })),
 	{ label: 'SVC 1985', cite: SALVADOR_1985 },
 	...[HAITI_1990, HAITI_1991].map((cite) => ({ label: 'HTG 1990–91', cite })),
