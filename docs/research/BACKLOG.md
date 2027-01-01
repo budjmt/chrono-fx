@@ -8363,4 +8363,4 @@ P2 · Suited to: Claude Code · Origin: R-181, and a user request of 2027-01-01 
 **Done 2027-01-01** (the commits named R-186). The price of 609 is a clothing allowance turned into wheat, and is out. Harper's prices from 375 now count for every quarter-century their papyri's dates
 reach. No usable price was found for Sasanian Iraq or for India. [Evidence and figures](m0-data-sources.md#late-antique-wheat-300700-2027-01-01-r-186).
 
-- **Left open:** Sasanian Iraq needs a sourced size for the _griva_; the Talmud's one market price is recorded. India needs a grain price in coin, 300–600. Bread at Constantinople in 618 (Chronicon Paschale) is an unread lead.
+- **Left open:** Sasanian Iraq needs a settled size for the _se'ah_, which the _griva_ equals; the Talmud's one market price is recorded. India needs a grain price in coin, 300–600; two gifts to feed monks agree with Egypt's wheat to the order of magnitude. Bread at Constantinople in 626 needs the loaf's weight.

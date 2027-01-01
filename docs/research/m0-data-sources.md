@@ -6482,8 +6482,10 @@ The digital assets' map (spec §4.6) is made by `pnpm data:asset-map` from R-176
 
 Wheat for 600–624 rested on one price, 5.8 g of silver a hectolitre, between medians of 16.7 and 12.4 g. Through British prices, 48 Sasanian drachms came to $1,134 in 501 and $4,082 in 600 (2024 dollars).
 
-**The price of 609 is left out.** It is CPR X 1 (22 July 609; [Duke Databank](https://papyri.info/ddbdp/cpr;10;1), CC BY 3.0). A collector at Ptolemais is to give six servants 12 artabas of wheat each for 10 carats,
-"ὑπὲρ λοιπῶν βεστίων τῆς παρελθούσης" indiction: for the rest of last year's clothing. That is a rate for pay in kind, 28.8 artabas a solidus, where the cheapest other price in the sheet is 21.3. Read in the Greek text only; the edition's introduction was not seen.
+**The price of 609 is left out.** It is CPR X 1 (22 July 609; [Duke Databank](https://papyri.info/ddbdp/cpr;10;1), CC BY 3.0), an order on a collector of Ptolemais from Stephanos, "slave of our mistress the Mother of God", so of a church or monastery of hers. Six
+servants who stay in its service are each to have 12 artabas of wheat for 10 carats, "ὑπὲρ λοιπῶν βεστίων τῆς παρελθούσης" indiction: for what was still owed of last year's clothing. Large households gave their staff clothes or money for them each year, as part of their keep: CPR XIV 41
+(6th–7th century) is catalogued as an "[Account of a Clothing Allowance for Estate Staff](https://aquila.zaw.uni-heidelberg.de/hgv/37203)", though its text was not seen. So the wheat settles a debt inside a household, at one rate for all six: 28.8 artabas a solidus, where the cheapest other price in the sheet is 21.3.
+That this is not a market price is our inference; the papyrus doesn't say how the rate was set. Parts of lines 1–2 are restored by the editors, and "of the past" indiction is a later correction (BL IX 71); the 12 artabas for 10 carats stand unrestored in the list. The edition's introduction was not seen.
 
 **Prices count for all their papyri's years.** Harper's sheet gives each price an earliest and a latest date, and one year between them. The app used the one year. But his six prices at 650 are all dated "7C", so they say as
 much of 600–624. From 375, a quarter-century now takes every price whose dates reach into it. C needs three prices dated within 50 years; otherwise D. Only quarters where Harper puts a price are filled, so the normal ranges of R-090 stay for 475–499, 625–649 and 675–698.
@@ -6504,10 +6506,20 @@ The same price can count in several quarters, so neighbouring quarters are not i
 
 **What moves:** 48 drachms are now $1,270 in 501 and $1,913 in 600. In a sample of twelve years from 390 to 660, 13 currencies move through British prices: by −5% to +16% before 600, and to 0.47 of their old value in 600–624.
 
-**Other prices, 600–649:** none found. Harper marks P.Ness. 3.40 (600–625) as not usable, and CPR VIII 74–75 (698) is a penalty clause. Bread at Constantinople in 618 (Chronicon Paschale) is an unread lead.
+**Other prices, 600–649:** none usable. Harper marks P.Ness. 3.40 (600–625) as not usable, and CPR VIII 74–75 (698) is a penalty clause. The Chronicon Paschale (ed. Dindorf, Bonn 1832, [archive.org](https://archive.org/details/chroniconpascha00dindgoog), read in its OCR text) has two notices of bread at Constantinople:
+
+- **618** (p. 711): holders of bread rights were charged "καθ᾽ ἕκαστον ἄρτον νομίσματα γ´", 3 coins for each loaf, and in August the free bread ended. That is a levy on the right, not the price of a loaf.
+- **626** (p. 716): "γ´ φόλλεων πιπρασχομένου τοῦ ψωμίου", the loaf selling at 3 folles; John Seismos wished to make it 8, and failed. The loaf's weight is not given. At the app's 7,200 nummi a solidus (D, 6,000 to 12,000), that is 60 loaves a solidus, so a loaf would have to weigh 5.5 kg to match Egypt's wheat
+  (3.3 to 6.6 kg; **derived**, a kilogram of bread taken as one of wheat). Bread in the capital in the year of its siege was dearer than that, by an unknown amount.
 
 **Sasanian Iraq:** one market price, not used. In the Babylonian Talmud, [Bava Metzia 65a](https://www.sefaria.org/Bava_Metzia.65a), Abaye (died 337, by Wikipedia) sets a case: "וקא אזלי חטי ארבעה גריוי בזוזא בשוקא", wheat going at four _griva_ to the _zuz_ in the market. It is an example in a legal
-argument, not a record. The translation there makes the _griva_ a _se'ah_, whose size is disputed: 7.3 to 14.3 litres (Wikipedia). With a coin of about 4 g (Ajdler), that is 7 to 14 g of coin silver a hectolitre (**derived**). Egypt's 12 to 19 g of 375–674 is of the same order, so Egypt goes on standing in.
-Other Talmud prices looked at are from Roman Palestine or are legend (Bava Metzia 60b–62b, Bava Batra 91b, Ta'anit 19b, Sotah 48a). Newman's _Agricultural Life of the Jews in Babylonia_ (1932), searched by its OCR text, gave no price of grain in coin.
+argument, not a record. Steinsaltz's commentary glosses the _griva_ as a _se'ah_ ([Nedarim 66b](https://www.sefaria.org/Nedarim.66b)), and the translation of this passage does the same, but the _se'ah_'s size is disputed: 7.3 to 14.3 litres (Wikipedia). With a coin of about 4 g (Ajdler), that is 7 to 14 g of coin silver a hectolitre (**derived**). Egypt's 12 to 19 g of 375–674 is of the same order, so Egypt goes on standing in.
 
-**India, 300–600:** no price found. Maity's _Economic Life of Northern India in the Gupta Period_, searched by its OCR text, says prices "were not always stable" (p. 127) and gives none for grain in the passages found. The inscriptions have prices of land, and endowments in dinars for feeding monks without the cost of the food.
+**India, 300–600:** no price found. Maity's _Economic Life of Northern India in the Gupta Period_, searched by its OCR text, says prices "were not always stable" (p. 127) and gives none for grain in the passages found. Two gifts at Sanchi are a check on Egypt's wheat, not a price (Fleet, _Corpus Inscriptionum Indicarum_ III,
+[OCR text](https://archive.org/details/qtsf-corpus-inscriptionum-indicarum-vol-iii-inscription)):
+
+- **450–451** (no. 62, p. 262): the interest of 12 dinars is to feed one monk every day.
+- **412–413** (no. 5, p. 33): 25 dinars, "with half" of which five monks are to be fed and a lamp lit. A village or plot went with the gift, and the words "the interest of the dinars" are restored, so the sum may not be the whole.
+
+No rate of interest is given. At the 9 and 12% a year of Nasik's weavers' guilds in the 2nd century (an inscription known here from secondary sources only), with a kilogram of wheat a day and all the money spent on it, the gifts allow 1.6 to 2.2 g of gold a hectolitre in 450 and 0.3 to 0.5 g in 412 (**derived**). Egypt's 1.05 to 1.16 g lies between them.
+So Egypt's wheat is of the right order for India, and nothing closer can be said.
