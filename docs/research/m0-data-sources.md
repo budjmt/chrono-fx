@@ -6393,7 +6393,9 @@ Texts: [Gong 2026](https://doi.org/10.5281/zenodo.24329683), a preprint, pp. 11�
 **Not reached**
 
 - **Yang Chong 2022.** [Abstract](https://openurl.ebsco.com/contentitem/gcd:157826341): a set of farm tools held 1,250 g of bronze, worth over three months of a slave's net income by “the bronze prices provided by the inscriptions”. In which money isn't said. The full text is free at the [National Center for Philosophy and Social Sciences Documentation](https://www.ncpssd.cn/) to those who register.
-- **Zhu Fenghan's paper:** searched in Chinese and English. Only the reports of the 2021 conference came up.
+- **Zhu Fenghan 2007, the best lead:** 朱鳳瀚, 西周金文中的「取□」與相關諸問題 (□ stands for a character that has no usual printed form), in 陳昭容 (ed.), 古文字與古代史 1 (Taipei: 中央研究院歷史語言研究所, 2007), from p. 191. [Its abstract](https://www1.ihp.sinica.edu.tw/storage/publishBookItem/第一輯_09朱鳳瀚_摘要.pdf) says that the _lüe_ had a fixed rate against the cowries then used as money: “「寽」是金（銅）的重量單位，與當時作貨幣使用的貝有固定的換算關係”. It doesn't give the rate or what it rests on.
+  - The publisher puts only abstracts online, and the book is sold out. The paper is reprinted in his 甲骨與青銅的王朝 (上海古籍出版社, 2022), vol. 2, pp. 489–502 ([contents](https://fdgwz.org.cn/Web/Show/10942)).
+- **Zhu Fenghan's talk of 19 October 2021:** no recording, slides or printed version was found (searched 2027-01-01: the web in Chinese and English, Bilibili, YouTube and the museum's pages). It had 15 minutes, as 由国博藏亢鼎、任鼎谈“買” ([programme](https://www.chnmuseum.cn/yj/yjxshjl/hy/qtqxshyth/qtqxsh2021/)). It isn't among the papers in the 2022 collection, which mostly stop at 2019.
 - **Zhou Xiang 2019**, on the Qiu Wei he and the Kang ding: the [free page](https://m.fx361.com/news/2019/0404/11515621.html) stops after the first inscription.
 - **Sites that refused:** Zhihu asks for a check, so it was left. Scribd has a copy of Li that its publisher didn't put there, and it wasn't opened.
 

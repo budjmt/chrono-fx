@@ -8210,8 +8210,9 @@ P3 · Suited to: Deep Research · Origin: user request of 2026-12-31 · No brief
 
 **Blocked 2027-01-01 (Claude Code), for the user to decide:** Cai Yunzhang gives a rate, one string to one _lüe_ of bronze (2012, p. 288). It isn't used, because it rests on the price of enslaved people and joins two reigns, which this task rules out. [The evidence](m0-data-sources.md#a-string-of-zhou-cowries-in-bronze-2027-01-01-r-178) has his steps.
 
-- **To decide:** leave `X-CNS` unvalued (recommended), or use Cai's rate at tier E, with its basis stated.
-- **Would change this:** a rate that rests on no price of people. 杨冲 (Yang Chong), 西周青铜农具普及状况刍议, _农业考古_ 2022/3, pp. 124–127, is free at ncpssd.cn to those who register, but its abstract uses incomes of slaves and free households. 朱凤瀚 (Zhu Fenghan)'s paper, 由亢鼎、任鼎谈到“買”, is known only from a report.
+- **To get first:** 朱鳳瀚 (Zhu Fenghan), 西周金文中的「取□」與相關諸問題 (2007), reprinted in his 甲骨與青銅的王朝 (上海古籍出版社, 2022), vol. 2, pp. 489–502. Its abstract says the _lüe_ had a fixed rate against cowries. See what the rate is, and whether it rests on the price of people.
+- **To decide, after that:** leave `X-CNS` unvalued (recommended unless Zhu's rate rests on something else), or use Cai's rate at tier E, with its basis stated.
+- **Less likely to help:** 杨冲 (Yang Chong), 西周青铜农具普及状况刍议, _农业考古_ 2022/3, pp. 124–127, is free at ncpssd.cn to those who register, but its abstract uses incomes of slaves and free households. Zhu's talk of 2021 has no recording or slides online.
 
 `X-CNS`, the cowrie of the Western Zhou (1042–900 BCE), is in the catalogue with no value, by the user's decision of 2026-12-31. It is marked `unvalued`, so nothing
 converts to or from it and the app says why. Remove the mark once a rate is found.
