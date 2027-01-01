@@ -501,6 +501,16 @@ export const HISTORIES: History[] = [
 		id: 'X-INY',
 		excerpts: [
 			en(
+				read(
+					'Domingo Paes, about 1520, in Sewell, R. (1900). A Forgotten Empire (Vijayanagar). London: Swan Sonnenschein, pp. 282–283 (read on the page image)',
+					'https://archive.org/details/aforgottenempir00paesgoog',
+					[
+						'And if any one does not know what a pardao is, let him know that it is a round gold coin, which coin is not struck anywhere in India except in this kingdom; it bears impressed on it on one side two images and on the other the name of the king who commanded it to be struck; those which this king ordered to be struck have only one image. This coin is current all over India. Each pardao, as already said, is worth three hundred and sixty reis.',
+						'There are men of the guard who have a thousand pardaos pay, and others eight hundred, others six hundred and more, and a little more or less; there is a difference, and also a difference in the persons.'
+					]
+				)
+			),
+			en(
 				wiki('Vijayanagara coinage', [
 					'The standard unit of coin issued by the Karnata Empire was the gold Pagoda or Varaha of 3.4g.'
 				])
@@ -4662,6 +4672,20 @@ export const HISTORIES: History[] = [
 	{
 		id: 'SHP',
 		excerpts: [
+			en(
+				book('chalmers-1893', 221, [
+					'All evidence goes to show that, at least in the seventeenth century, the common coin in circulation was the dominant coin of the day, the " Piece of Eight " (or Spanish Dollar), current at 6',
+					'fines for non-attendance at the council were expressed in dollars',
+					'in 1679 other penalties were similarly imposed in dollars (4 dollars "for picking lemons," and 2 dollars for throwing rocks into the valleys)'
+				])
+			),
+			en(
+				book('chalmers-1893', 227, [
+					'There are no banks or paper currency ; and the bulk of the gold has accumulated in the local Treasury Chest.',
+					'This tends to encourage the visits of the whalers on whom the limited trade of the Island depends.',
+					'No foreign coins are in circulation, except one or two American quarter-dollars, which pass as shillings.'
+				])
+			),
 			en(
 				wiki(
 					'Saint Helena pound',
@@ -10871,6 +10895,158 @@ export const HISTORIES: History[] = [
 		]
 	},
 	{
+		id: 'X-USC',
+		excerpts: [
+			en(
+				read(
+					'Phillips, H. (1866). Continental Paper Money: Historical Sketches of American Paper Currency, Second Series. Roxbury, Mass.: W. Elliot Woodward, pp. 70–71, 185–186, 251, 253',
+					'https://archive.org/details/continentalpaper00phil',
+					[
+						'An emblematic device when rightly formed, is said to consist of two parts — a body and a mind, neither of which is intelligible without the aid of the other. The figure is called the body — the motto the mind.',
+						'Another has the figure of a beaver gnawing a large tree, with this motto: Perseverando — “By perseverance.” I apprehend the great tree may be intended to represent the enormous power Great Britain has assumed over us'
+					]
+				)
+			),
+			en(
+				read(
+					'Phillips, H. (1866). Continental Paper Money: Historical Sketches of American Paper Currency, Second Series. Roxbury, Mass.: W. Elliot Woodward, pp. 70–71, 185–186, 251, 253',
+					'https://archive.org/details/continentalpaper00phil',
+					[
+						'General Howe abetted and patronized the making and uttering of counterfeit continental bills. In the same newspapers in which all the British official documents and proclamations were published, might be found such advertisements as the following: “Persons going into the other colonies may be supplied with any number of counterfeited congress notes for the price of the paper per ream. They are so nearly and exactly executed that there is no risk in getting them off, it being almost impossible to discover that they are not genuine. This has been proved by bills of a very large amount which have been successfully circulated. Inquire for Q. E. D., at the coffee house, from eleven A. M. to four P. M., during the present month.”'
+					]
+				)
+			),
+			en(
+				read(
+					'Phillips, H. (1866). Continental Paper Money: Historical Sketches of American Paper Currency, Second Series. Roxbury, Mass.: W. Elliot Woodward, pp. 70–71, 185–186, 251, 253',
+					'https://archive.org/details/continentalpaper00phil',
+					[
+						'“The congress is finally bankrupt! Last Saturday a large body of the inhabitants with paper dollars in their hats by way of cockades, paraded the streets of Philadelphia, carrying colors flying, with a dog tarred, and instead of the usual appendage and ornament of feathers, his back was covered with the congress’ paper dollars.',
+						'“The annihilation,” says Breck, “was complete. Two hundred millions lost all value and were laid aside. Barber shops were papered, in jest, with the bills; and sailors on returning from their cruise, being paid off in bundles of this worthless money, had suits of clothes made of it, and with characteristic light heartedness turned their loss into a frolic by parading through the streets in decayed finery, which, in its better days, had passed for thousands of dollars.”'
+					]
+				)
+			)
+		]
+	},
+	{
+		id: 'X-PHF',
+		excerpts: [
+			en(
+				read(
+					'Kemmerer, E. W. (1916). Modern Currency Reforms. New York: Macmillan, p. 249',
+					'https://archive.org/details/cu31924013734508',
+					[
+						'In 1897 the Spanish Government sent to the Philippines six million peso pieces known as Alfonsinos, coined under the same law which governed the five-peseta piece of Spain.',
+						'An unknown quantity of Mexican pesos, many of which had been illicitly smuggled into the country.'
+					]
+				)
+			),
+			en(
+				book('kemmerer-1916', 250, [
+					'a considerable number of crudely made coppers known as Igorot coppers, which had been hammered out by the natives from copper obtained from the surface copper deposits which crop out in the northern Luzon provinces of Lepanto, Bontoc, and Nueva Vizcaya.'
+				])
+			),
+			en(
+				read(
+					'Kemmerer, E. W. (1916). Modern Currency Reforms. New York: Macmillan, p. 253',
+					'https://archive.org/details/cu31924013734508',
+					[
+						'The cheaper coins could not drive out the dearer because there were not enough of them; or, stated differently, the Mexican pesos, because of the monetary demand and of the limitations on the quantity of the circulating media, were worth more in the Philippines than they were outside.'
+					]
+				)
+			)
+		]
+	},
+	{
+		id: 'X-TTB',
+		excerpts: [
+			en(
+				book('chalmers-1893', 94, [
+					'On 17th August 1798 a committee was appointed, in view of a general circular from home respecting base coins',
+					'there is at present in circulation in this Island above 8,000 Johannes, which are not more than sufficient for the internal commerce and convenience of the country.',
+					'Apprehensions of immediate loss and inconvenience produce a great unwillingness to adopt the expedients which have been recurred to in other islands, that is by fixing a standard weight and passing the light coin by weight'
+				])
+			),
+			en(
+				book('chalmers-1893', 95, [
+					"At Tobago the currency is more defective than in any of the Islands. There is a copper coin of the value of a farthing which circulates as a penny, of which (as is natural) the counterfeits are most extensive ; and as an attempt to stop this, they are stamped, and called ' estampees.' There are also gold and silver coins of a similar nature, none of which pass current except at Tobago."
+				])
+			)
+		]
+	},
+	{
+		id: 'X-MYJ',
+		excerpts: [
+			en(
+				book('huff-2020', 110, [
+					'In Singapore, although new currency was put in circulation after Japanese scrip was declared worthless, this could not be done instantaneously and for some time many people had no money. Japanese ‘banana money’ could be picked up freely from the gutters. Barter was a partial substitute and cigarettes served as a form of money and ‘could buy almost anything’.'
+				])
+			),
+			en(
+				wiki('Japanese government–issued dollar in Malaya and Borneo', [
+					'Some locals managed to escape poverty because they had hidden Straits dollars and Malayan dollars, the currencies in use before the Japanese invaded. Those with hidden stashes of the old dollars were able to use them the moment the British resumed control of Singapore and surrounding colonies, when they became valid again.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-XOP',
+		excerpts: [
+			en(
+				wiki('Japanese government–issued Oceanian pound', [
+					'Common among most issues of Japanese invasion money, the Oceania notes denote the issuer as "The Japanese Government" rather than the name of the region they were intended for. This is due to many of these notes having been printed ahead of time and intended to circulate in more than one country in a given region'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-COB',
+		excerpts: [
+			en(
+				wiki('Colombian peso', [
+					'In 1871, Colombia adopted the gold standard, pegging the peso to the French franc at a rate of 1 peso = 5 francs. This peg only lasted until 1886, when convertibility was suspended.',
+					'the exchange rate between specie and paper money was fixed at 100 peso moneda corriente = 1 coinage peso. Between 1907 and 1914, coins were issued denominated in "peso p/m", equal to paper pesos.'
+				])
+			),
+			en(
+				wiki('Colombian peso', [
+					'1,000 peso notes were introduced in 1895 and 500 peso notes in 1900. In 1904, the Treasury took over paper money production, issuing 1, 2, 5, 10, 25, 50 and 100 peso notes'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-CWG',
+		excerpts: [
+			en(
+				wiki('Netherlands Antillean guilder', [
+					'The Dutch guilder was reintroduced in 1828, and some 1 guilder coins were cut into quarters and stamped with a "C" in 1838 to produce 1⁄4-guilder coins.',
+					'In 1900 and 1901, silver 1⁄10 and 1⁄4-guilder coins were introduced, which circulated alongside Dutch coins.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-AMR',
+		excerpts: [
+			en(
+				wiki('Armenian ruble', [
+					'Provisional cheques were issued by the First Republic of Armenia in denominations of 5, 10, 25, 50, 100, 250, 500, 1,000, 5,000, and 10,000 rubles. Most were quite crudely printed with mostly Russian text. However, three actual banknotes in denominations of 50, 100 and 250 rubles were printed in the UK by Waterlow and Sons Ltd. The notes were designed by artists Arshak Fetvadjian and Hakob Kojoyan.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-AMS',
+		excerpts: [
+			en(
+				wiki('Armenian ruble', [
+					'The Armenian SSR issued denominations between 5,000, 10,000, 25,000, 100,000, 500,000, 1,000,000, and 5,000,000 rubles. These notes bore Armenian and Russian texts together with communist slogans in various languages on the reverses.'
+				])
+			)
+		]
+	},
+	{
 		id: 'GNS',
 		excerpts: [
 			fr(
@@ -12144,6 +12320,16 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-AOZ',
 		excerpts: [
+			en(
+				read(
+					'Pigafetta, F. (1591), from the account of D. Lopes, in M. Hutchinson’s translation, A Report of the Kingdom of Congo. London: John Murray, 1881, pp. 18–19 (read on the page images; long s modernised)',
+					'https://archive.org/details/reportofkingdomo00lope',
+					[
+						'This island furnishes the money used by the King of Congo and the neighbouring people; for along its shores women dive under water, a depth of two yards and more, and, filling their baskets with sand, they sift out certain small shell-fish, called Lumache, and then separate the male from the female, the latter being most prized for its colour and brightness.',
+						'It must be remembered that gold, silver, and other metals are not valued, nor used as money in these countries; and so it happens that with gold and silver in abundance, either in mass or in coin, yet nothing can be bought except with Lumache.'
+					]
+				)
+			),
 			en(
 				wiki('Shell money', [
 					'The shells of Olivella nana, the sparkling dwarf olive sea snail were harvested on Luanda Island for use as currency in the Kingdom of Kongo.',

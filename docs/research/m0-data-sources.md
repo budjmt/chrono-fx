@@ -6428,3 +6428,14 @@ The World Bank's GDP deflator stood in for both places' prices, with a note that
 **Monaco has none that could be found.** Its statistics office prints France's index among the "Principaux indices français utilisés en Principauté" ([Monaco en chiffres 2026](https://imsee.mc/en/publications/monaco-in-figures-2026), annexes, pp. 250, 252). It takes inflation out of GDP with the index "for France published by INSEE" ([GDP 2025](https://imsee.mc/en/thematics/economy/publications/gdp-reports), p. 13). So the World Bank's "Monaco" deflator was France's too, within 0.4 points a year except 2004 (−0.24% against 1.63%). France's consumer prices now stand in, 1970–2025, at C. They can't show where Monaco's own prices moved differently, rents above all.
 
 **Ghana 1983:** 41.83 cedis per dollar (D), not 8.83: the black market to April, then the legal rates with their surcharges ([OFFICIAL-RATES.md](investigations/R-174-missing-rates/OFFICIAL-RATES.md)).
+### 2027-01-01: Passages for twelve pages that had only an article (R-128)
+
+- **Continental dollar:** an almanac of 1777 on the notes' emblems, the forgers' advertisement of April 1777, and the
+  end in May 1781, all from Phillips (1866), pp. 70–71 and 185–186 read on the page images.
+- **Nzimbu, Vijayanagara's pagoda:** eyewitnesses. Pigafetta after Lopes (1591, the translation of 1881) and Domingo
+  Paes (about 1520, in Sewell 1900), both read on the page images.
+- **Spanish-Filipino peso:** Kemmerer (1916). The scan in `cite.ts` lacks pp. 248–249 and 252–253, so those are cited
+  from Cornell's copy.
+- **St Helena and Tobago:** Chalmers (1893). **Malaya's occupation dollar:** Huff (2020).
+- **From their own articles, past the opening:** Colombia's paper peso, Curaçao's guilder, Armenia's two roubles and
+  the occupation's Oceanian pound. Better sources for these five are still wanted.

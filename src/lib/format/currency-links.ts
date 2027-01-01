@@ -256,6 +256,8 @@ const ON_PAGE: Record<CurrencyId, Record<string, CurrencyId>> = {
 	// What the first yuan was based on: the earliest of them here.
 	'X-XSD': { 'chinese yuan': 'X-CNU' },
 	MXP: { 'chinese yuan': 'X-CNU' },
+	// Colombia's own paper peso, not Buenos Aires's.
+	'X-COB': { 'peso moneda corriente': 'X-COB' },
 	// Nicaragua's own "peso moneda corriente", not Buenos Aires's.
 	'X-NIP': { 'peso moneda corriente': 'X-NIP' },
 	// In February 1859 the lira of the Italian standard was Sardinia's; Tuscany's came that spring.

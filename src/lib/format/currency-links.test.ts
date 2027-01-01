@@ -227,6 +227,7 @@ describe('currencies named in text', () => {
 		expect(found('the Mexican peso today')).toEqual(['Mexican peso=MXN']);
 		// A book of 1809: a Spanish dollar struck at Mexico City, as Mexico had no money of its own yet.
 		expect(found('eighth-tenths of a Mexico dollar', [], 'X-MAM')).toEqual(['Mexico dollar=X-XSD']);
+		expect(found('fixed at 100 peso moneda corriente', [], 'X-COB')).toEqual([]);
 		// Hammurabi's wages in grain: not the Gulf rupee's code.
 		expect(found('he shall give him six GUR of corn per year', [], 'X-XBL')).toEqual([]);
 		expect(found('une peseta et quelques floûs', [], 'X-MAM')).toContain('floûs=X-MAF');
