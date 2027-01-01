@@ -1797,7 +1797,7 @@ const XZD_POINTS: Point[] = [
 		grams: 2.07,
 		tier: 'D',
 		source: 'falk-cloth',
-		how: 'One piece of the cheapest cloth, 8 ells by ½: about 10 kopecks, at 20.74 g of silver to the ruble: 2.07 g (derived). The year of Falk’s figure isn’t given; he collected it in about 1770, after the khanate had fallen. Prices of 1723 agree roughly: a pair of hides that cost 2.25 rubles in Moscow fetched 36 pieces at the khan’s camp, 6 kopecks each before any cost of carriage (derived).',
+		how: 'One piece of the cheapest cloth, 8 ells by ½: about 10 kopecks, at 20.74 g of silver to the ruble: 2.07 g (derived). The year of Falk’s figure isn’t given; he collected it in about 1770, after the khanate had fallen. The cloth in the prices of 1723 was probably a larger one, worth two or three of these pieces. At that, a camel of 150 to 160 cloths cost 30 to 48 rubles (derived); Falk has 40 to 60 among the Kazakhs.',
 		cites: [LISTED.XZD, LISTED.XZDu]
 	}
 ];
@@ -2666,7 +2666,7 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		{
 			...LISTED.XZDu,
 			context:
-				'A zenden was a piece of cotton cloth from the towns of the Tarim, and a vyboika a printed one; these are prices, and a hire, in the Russian embassy’s dealings with the Dzungars and the Tarim’s merchants.'
+				'A zenden was a piece of cotton cloth from the towns of the Tarim, probably a larger one than Falk’s cheapest, and a vyboika a printed one; these are prices, and a hire, in the Russian embassy’s dealings with the Dzungars and the Tarim’s merchants.'
 		},
 		{
 			...read(

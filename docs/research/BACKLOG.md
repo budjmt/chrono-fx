@@ -8410,5 +8410,6 @@ P3 · Suited to: any · Origin: Falk, read for R-180 on 2027-01-01 · No brief
 
 **Done 2027-01-01** (the commit named R-189). Yes: added as `X-XZD`, 2.07 g of silver, D, 1723–1756 ([evidence](m0-data-sources.md#cotton-cloth-in-the-dzungar-khanate-2027-01-01-r-189)).
 
-- **Would strengthen it:** a witness from before 1723; the rate of cloth to pul at Yarkand; which cloth Unkovsky's _zenden_ was; a picture of such a cloth from the Tarim.
+- **Strengthened the same day:** pictures of such cloth, and which cloth Unkovsky's _zenden_ probably was.
+- **Would strengthen it further:** a witness from inside the khanate before 1723, and the rate of cloth to pul at Yarkand. Wang Kejie's article on the cloth trade (_清史研究_ 2020/1) is the best unread lead.
 - **Acceptance:** S1–S3; a currency with a value, years, tier and map area, or the reason for none.

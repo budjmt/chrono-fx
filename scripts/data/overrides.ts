@@ -2693,6 +2693,22 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 			rationale: 'Shows bone beads from the Quijos’ country, which no freely licensed picture does.'
 		}
 	},
+	'Plain cotton cloth from Xinjiang, by 1907 (Etnografiska museet, 1907.57.0091)': {
+		image: 'scripts/pictures/originals/xinjiang-plain-cotton-cloth-etnografiska-1907-57-0091.jpg',
+		page: 'https://collections.smvk.se/carlotta-em/web/object/1175592',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Björn Malmberg, Etnografiska museet, Statens museer för världskultur',
+		via: 'its online collections'
+	},
+	'Printed cotton cloth from Xinjiang, by 1907 (Etnografiska museet, 1907.57.0113)': {
+		image: 'scripts/pictures/originals/xinjiang-printed-cotton-cloth-etnografiska-1907-57-0113.jpg',
+		page: 'https://collections.smvk.se/carlotta-em/web/object/1249031',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Kerstin Petersson, Etnografiska museet, Statens museer för världskultur',
+		via: 'its online collections'
+	},
 	// Used under the Centre's own terms (D13, D15): free use of its photographs, with this credit.
 	'Dammur cloth of Sennar, 1920s (Textile Research Centre, Leiden, TRC 2016.0034)': {
 		image: 'scripts/pictures/originals/sudan-dammur-cloth-1920s-trc-leiden-2016-0034.jpg',
@@ -9022,6 +9038,23 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Sheep in Mongolia 01.jpg',
 			shape: 'object',
 			alt: 'Sheep in Khövsgöl Province, Mongolia, 2023; five counted as one bodo'
+		}
+	],
+	'X-XZD': [
+		{
+			file: 'Plain cotton cloth from Xinjiang, by 1907 (Etnografiska museet, 1907.57.0091)',
+			shape: 'object',
+			// One end for the icon only: the gallery shows the whole picture.
+			crop: { x: 0.01, y: 0.05, width: 0.27, height: 0.88 },
+			trim: false,
+			alt: 'Plain-woven brown cotton cloth from Xinjiang, 162 by 36 cm, acquired in 1907 (Etnografiska museet, Stockholm). Cloth from the same region passed as money in the Dzungar Khanate; no piece from that time was found'
+		},
+		{
+			file: 'Printed cotton cloth from Xinjiang, by 1907 (Etnografiska museet, 1907.57.0113)',
+			shape: 'object',
+			icon: false,
+			trim: false,
+			alt: 'Printed cotton cloth from Xinjiang, 150 by 44.5 cm, acquired in 1907 (Etnografiska museet, Stockholm). Prices at the khan’s camp in 1723 were put in plain and printed cloths'
 		}
 	],
 	'X-XDF': [
