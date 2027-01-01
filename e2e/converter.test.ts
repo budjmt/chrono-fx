@@ -848,11 +848,14 @@ test.describe('year sliders', () => {
 	test('Page Up and Down step ten years, a hundred with Shift, on the slider and the year box', async ({
 		page
 	}) => {
+		await stubLiveRates(page);
 		await page.goto('/?from=GBP&fromYear=1950&to=USD&amount=1');
 		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
 		const slider = sourceSlider(page);
 		await expect(slider).not.toHaveAttribute('min', '1900'); // the range before the data loads
 		const year = page.locator('#from-pin-year');
+		// Live rates can move it to a new year after the page's own, and it's drawn again without focus.
+		await expect(slider).toHaveAttribute('max', String(new Date().getUTCFullYear()));
 		const min = await slider.getAttribute('min');
 		const max = await slider.getAttribute('max');
 		await slider.focus();
