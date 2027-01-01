@@ -826,8 +826,7 @@ export async function buildDerivedFont(
 	// 𓄲, the vertical joiner and 𓈖 → the stacked group.
 	font.substitution.add('liga', { sub: [8, 9, 10], by: 11 });
 	// "Mk." → Lübeck's mark.
-	const at = (name: string) => glyphs.findIndex((g) => g.name === name);
-	font.substitution.add('liga', { sub: ['M', 'k', 'period'].map(at), by: at('lubeckMark') });
+	font.substitution.add('liga', { sub: [16, 17, 18], by: 14 });
 	const otf = Buffer.from(font.toArrayBuffer());
 	return subsetFont(otf, '$₵ISMk.🫘⟠🐾貝\u{13132}\u{13430}\u{13216}', {
 		targetFormat: 'woff2',

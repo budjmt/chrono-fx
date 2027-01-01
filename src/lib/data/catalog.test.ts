@@ -979,7 +979,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 		// Its text is letters, which can be copied and typed back.
 		const lubeck = index.get('X-DEL')!;
 		expect(formatMoney(5.5, moneyOf(lubeck), 'en-US')).toBe('Mk.\u00a05 8ß');
-		expect(readSubunits('Mk. 5 8ß', subunitsOf(lubeck)!)).toBe(5.5);
+		expect(readSubunits('Mk. 5 8ß', subunitsOf(lubeck, 1859)!)).toBe(5.5);
 		expect(index.get('X-ISV')).toMatchObject({ symbol: '🧵', symbolSource: 'emoji' });
 		expect(index.get('X-ECQ')).toMatchObject({ symbol: '📿', symbolSource: 'emoji' });
 	});
