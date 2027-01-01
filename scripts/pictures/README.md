@@ -1153,6 +1153,7 @@ Eleven gained an icon; Darfur's cloth has a picture in its gallery only.
   drachm was a quarter of it) and a gold coin of Someshvara I, all CC BY-SA 3.0, and a jital of Khusrau Malik, CC0. No free picture was found of a Crimean akçe (X-UAC).
 - **Coins of the Deccan, the Indo-Greeks and late Rome (X-INZ, X-XIG, X-XRN):** all from Commons: Krishnaraja's rupaka (CC BY-SA 3.0), a drachm of Menander I
   (CC BY-SA 4.0), and a small bronze of Theodosius II (public domain).
+- **Early penny (X-XSC):** from Commons, a penny of Series A, about 685–690, recorded by the Portable Antiquities Scheme (CC BY-SA 4.0).
 - **Sable (X-XSB):** replaced on 2026-12-31, below.
 - **Bodo (X-XBD):** horses and sheep in today's Mongolia. **Kazakh sheep (X-XKS):** fat-tailed sheep at a market in Uzbekistan.
 - **Uganda's cowries (X-UGC):** shells shown as money at the Igongo Cultural Centre. It is in Ankole, not Buganda, whose rates the app uses.

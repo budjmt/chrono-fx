@@ -3881,6 +3881,19 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.stevealbum.com/pdfs/ChecklistOfIslamicCoins3rdEdition2011Free.pdf'
 		}
 	},
+	'sceattas-jmp': {
+		id: 'sceattas-jmp',
+		name: 'Op den Velde and Metcalf: the early pennies of England and Frisia',
+		url: 'https://jaarboekvoormuntenpenningkunde.nl/jaarboek/2003/2003a.pdf',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			title:
+				'The Monetary Economy of the Netherlands, c. 690 – c. 715 and the Trade with England: A Study of the Sceattas of Series D',
+			date: '2003',
+			url: 'https://jaarboekvoormuntenpenningkunde.nl/jaarboek/2003/2003a.pdf'
+		}
+	},
 	'robinson-arakan': {
 		id: 'robinson-arakan',
 		name: 'Robinson: the coins of Arakan',

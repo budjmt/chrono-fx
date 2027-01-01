@@ -5083,6 +5083,12 @@ export const CONTEXT: Record<
 		context:
 			'The usual weight of the Rasulids’ silver coins, from a coin dealer’s standard catalogue. How much of it was silver isn’t known.'
 	},
+	'sceattas-jmp': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Two specialists’ weights and silver content for the small silver pennies of England and Frisia, about 675–760. The silver fell by stages, whose years aren’t known.'
+	},
 	'robinson-arakan': {
 		group: 'fx',
 		tier: 'D',

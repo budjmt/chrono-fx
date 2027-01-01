@@ -6627,6 +6627,14 @@ describe('golden: old money for the map (R-166)', () => {
 		expect(r).toMatchObject({ ok: true, tier });
 		near(amount(r) * 31.1034768, grams, 1e-4);
 	});
+	it('has an early penny at 1.12 g of silver about 700, and half that as its silver fell', () => {
+		const silver = (year: number) => run(1, 'X-XSC', year, 'XAG', year, 'cti');
+		expect(silver(700)).toMatchObject({ ok: true, tier: 'D' });
+		near(amount(silver(700)) * 31.1034768, 1.116, 1e-4);
+		expect(silver(730)).toMatchObject({ ok: true, tier: 'E' });
+		near(amount(silver(730)) * 31.1034768, 0.57375, 1e-4);
+		expect(silver(780).ok).toBe(false);
+	});
 	it('converts nothing to or from the Western Zhou’s cowries, whose worth isn’t known (R-178)', () => {
 		for (const method of ['itc', 'cti', 'metal', 'wheat'] as const) {
 			const failure = { ok: false, reason: 'no-value', currency: 'X-CNS' };

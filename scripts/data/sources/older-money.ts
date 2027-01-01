@@ -737,6 +737,29 @@ export const OLDER_MONEY: Currency[] = [
 		metal: 'XAU'
 	},
 	{
+		id: 'X-XSC',
+		name: 'Early penny (sceat)',
+		aliases: [
+			'sceat',
+			'sceatta',
+			'early penny',
+			'Anglo-Saxon England',
+			'Kent',
+			'East Anglia',
+			'Northumbria',
+			'Frisia',
+			'Ribe'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// From the first silver after the gold shillings to the last at Ribe that the borders can show.
+		validFrom: 675,
+		validTo: 799,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
 		id: 'X-NOP',
 		name: 'Norwegian penny',
 		aliases: ['penning', 'penny', 'Harald Hardrada', 'Harald Hardråde', 'Norway', 'Trondheim'],
@@ -1908,6 +1931,47 @@ export const UMK = (quote: string | string[]) =>
 		'https://www.dokpro.uio.no/umk_eng/tidsreise/1055.html',
 		quote
 	);
+/** Op den Velde and Metcalf on the early pennies of both shores of the North Sea. */
+const SCEATTAS = (pdf: number, quote: string | string[]) =>
+	read(
+		`Op den Velde, W., & Metcalf, D. M. (2003). The Monetary Economy of the Netherlands, c. 690 – c. 715. Jaarboek voor Munt- en Penningkunde, 90, p. ${pdf} of the PDF`,
+		'https://jaarboekvoormuntenpenningkunde.nl/jaarboek/2003/2003a.pdf',
+		quote
+	);
+const SCEAT: Point[] = [
+	{
+		years: [675, 710],
+		grams: 1.2 * 0.93,
+		low: 1.05 * 0.9,
+		high: 1.3 * 0.95,
+		tier: 'D',
+		source: 'sceattas-jmp',
+		how: 'One early penny: about 1.2 g, at 93% silver, the middle of the 91–95% of the first East Anglian ones: 1.12 g (derived).',
+		cites: [
+			SCEATTAS(9, [
+				'Most sceattas of the primary phase are of very pure silver, with traces of gold.',
+				'silver coins of one denomination, weighing around 1.2 g'
+			]),
+			SCEATTAS(16, 'weight 1.20-1.25 g, 91-95% silver')
+		]
+	},
+	{
+		years: [711, 760],
+		grams: 0.85 * 0.675,
+		low: 0.7 * 0.07,
+		high: 1.15 * 0.9,
+		tier: 'E',
+		source: 'sceattas-jmp',
+		how: 'One early penny of East Anglia: 0.80–0.90 g at 60–75% silver, the middle stage of its fall: 0.57 g (derived). The first of these years had up to 1.15 g at 90%, the last as little as 0.70 g at 7%; the year of each step isn’t known.',
+		cites: [
+			SCEATTAS(16, [
+				'Series R was struck over a long period and shows progressive vari­ation and deterioration of the design, and a decline of the weight and fineness of the metal.',
+				'weight 0.80-0.90 g, 60-75% silver'
+			])
+		]
+	}
+];
+
 const NORWAY: Point[] = [
 	{
 		years: [1047, 1047],
@@ -2026,6 +2090,7 @@ export const OLDER_SERIES: AncientSeries[] = [
 	{ id: 'X-XKB', hub: 'XAG', reach: 0, anchors: points('X-XKB', CHAGATAI) },
 	{ id: 'X-XBA', hub: 'XAG', reach: 0, anchors: points('X-XBA', BALISH) },
 	{ id: 'X-XHF', hub: 'XAU', reach: 0, anchors: points('X-XHF', MAGHREB) },
+	{ id: 'X-XSC', hub: 'XAG', reach: 0, anchors: points('X-XSC', SCEAT) },
 	{ id: 'X-NOP', hub: 'XAG', reach: 0, anchors: points('X-NOP', NORWAY) },
 	{ id: 'X-HUA', hub: 'XAG', reach: 0, anchors: points('X-HUA', HUNGARY) },
 	{ id: 'X-DEO', hub: 'XAG', reach: 0, anchors: points('X-DEO', GERMANY) },
@@ -2561,6 +2626,25 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			'https://www.bkam.ma/museum/The-history-of-currency/The-great-gold-empires',
 			'The Merinids did not strike money until the rule of Abu Bakr Ben Abd Al-Haqq in the 13th Century. In 1275, his successor, Sultan Abu Yusuf Yaqoub, revived the workshop of Fez where, like Almohad Dobla, full-fledged dinars (that is to say 4.70 g) and silver qirats were stricken.'
 		)
+	],
+	[
+		'X-XSC',
+		wiki('Sceat', [
+			'was a small, thick silver coin minted in England, Frisia, and Jutland during the Anglo-Saxon period',
+			'It is likely, however, that the coins were more often known to contemporaries as "pennies" (Old English: peningas), much like their successor silver coins.',
+			'Minting may not have been a strictly urban or secular prerogative, and coins were used for many payments and purposes beyond pure commercial buying and selling.'
+		]),
+		read(
+			'Richards, J. D., Naylor, J., & Holas-Clark, C. (2009). The distribution of coin finds. Internet Archaeology, 25, 3.4.1',
+			'https://intarch.ac.uk/journal/issue25/2/3.4.1.html',
+			[
+				'The late 7th and early 8th centuries saw large-scale circulation of sceattas in numbers not equalled again until the 11th century.',
+				'Most issues of sceattas ceased by around 750, although Northumbrian issues continued until'
+			]
+		),
+		SCEATTAS(9, [
+			'In the secondary phase an early attempt to maintain a similarly high standard of fineness was quickly abandoned, and in the course of time there was a gradual or stepwise decrease of the silver content.'
+		])
 	],
 	[
 		'X-NOP',

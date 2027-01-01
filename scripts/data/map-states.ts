@@ -87,6 +87,7 @@ export const STATES: Record<CurrencyId, string[]> = {
 	GBP: [...ENGLAND, 'Kingdom of Great Britain', 'United Kingdom'],
 	'X-XEP': [
 		'Kingdom of Mercia',
+		'Kingdom of East Anglia',
 		'Kingdom of Wessex',
 		'Kingdom of England',
 		'Norman England',

@@ -705,6 +705,36 @@ it('has the coins of states that struck their own', () => {
 	expect(stateNoteAt(map, 'h:Satavahana Dynasty', 150)).toBeUndefined();
 });
 
+it('has early pennies about the North Sea until the broad ones, and metal for the Cholas and Funan', () => {
+	const pennies = ['Kent', 'Sussex', 'Mercia', 'Wessex', 'East Anglia', 'Northumbria'];
+	// At 730, as the borders give Kent and Sussex to their neighbours for some years about 700
+	expect(refs('X-XSC', 730).toSorted()).toEqual(
+		[
+			...pennies.map((k) => `h:Kingdom of ${k}`),
+			'h:Magna Frisia',
+			'h:Scandinavian minor kingdoms'
+		].toSorted()
+	);
+	expect(rough('X-XSC', 730)).toBe(true);
+	expect(refs('X-XSC', 780).toSorted()).toEqual([
+		'h:Kingdom of Northumbria',
+		'h:Scandinavian minor kingdoms'
+	]);
+	expect(refs('X-XEP', 780)).toContain('h:Kingdom of East Anglia');
+	expect(stateNoteAt(map, 'h:Kingdom of Northumbria', 790)).toBeUndefined();
+	expect(stateNoteAt(map, 'h:Kingdom of Northumbria', 840)?.text).toContain('brass');
+	for (const year of [907, 984, 1018, 1118]) expect(refs('XAU', year)).toContain('h:Chola Empire');
+	for (const year of [906, 1000, 1119]) expect(refs('XAU', year)).not.toContain('h:Chola Empire');
+	for (const metal of ['XAU', 'XAG']) {
+		expect(refs(metal, 300)).toContain('h:Funan');
+		expect(refs(metal, 264)).not.toContain('h:Funan');
+	}
+	expect(stateNoteAt(map, 'h:Makuria', 975)?.text).toContain('cattle');
+	expect(stateNoteAt(map, 'h:Makuria', 1101)).toBeUndefined();
+	expect(stateNoteAt(map, 'h:Scythia', -499)?.text).toContain('arrowheads');
+	expect(stateNoteAt(map, 'h:Tuyuhun', 500)?.text).toContain('merchants');
+});
+
 it('has money in Korea, the Pyu cities, Himyar and Bornu, and silver and gold further out', () => {
 	expect(refs('X-KRC', 600)).toEqual(expect.arrayContaining(['h:Goguryeo (Gaogouli)', 'h:Baekje']));
 	expect(refs('X-KRC', 600)).not.toContain('t:KR');

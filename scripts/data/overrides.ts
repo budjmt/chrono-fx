@@ -902,6 +902,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-CNO': ['CN'],
 	'X-AFB': ['AF', 'TJ', 'UZ'],
 	'X-PKJ': ['PK'],
+	'X-XSC': ['GB', 'NL', 'DK'],
 	'X-KRC': ['KP', 'KR'],
 	'X-MMP': ['MM'],
 	'X-YEH': ['YE'],
@@ -6640,6 +6641,12 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'coin',
 		crop: 'left',
 		alt: 'Gold dinar of the Hafsid Abu ‘Amr ‘Uthman, 1435–1488 (Münzkabinett Berlin)'
+	},
+	'X-XSC': {
+		file: 'Silver sceat (FindID 54318).jpg',
+		shape: 'coin',
+		crop: { x: 0.465, y: 0.07, width: 0.345, height: 0.83 },
+		alt: 'Early silver penny of Series A, about 685–690: a head with a crown of rays'
 	},
 	'X-NOP': {
 		file: 'Harald Hardråde mynt b.jpg',

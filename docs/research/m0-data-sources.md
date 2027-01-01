@@ -4853,6 +4853,41 @@ The user asked what the Xianbei used as money, and whether they used the Han's c
 - **Later:** in the Northern Wei, the state of the Tuoba Xianbei, coins "circulated nowhere" from its start to the Taihe years, 477–499 (魏初至於太和，錢貨無所周流, [_Wei shu_ 110](https://zh.wikisource.org/wiki/魏書/卷110)). The map has silk there to 494.
 - **Not read:** the excavation reports of Sandaowan, Dongdajing and Zhalainuoer; Ma Changshou, _Wuhuan yu Xianbei_ (1962), pp. 177–184, whom Yü cites on their economy and trade. A count of coins by grave, with their place on the body, would show whether they were ornaments.
 
+## Early pennies, and more of the largest blanks (2027-01-01, R-175)
+
+**Early pennies, or sceats: a new currency (`X-XSC`), 675–799, dotted.** Small silver coins of both shores of the North Sea, before the broad penny of the 760s (`X-XEP`).
+
+| Where                                         | Years   | On what                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| --------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Kent, Sussex, Mercia, Wessex and East Anglia  | 675–760 | Phases of c. 675–680, 680–710 and 710–760 ([Op den Velde and Metcalf 2003](https://jaarboekvoormuntenpenningkunde.nl/jaarboek/2003/2003a.pdf), PDF p. 9). First minted in the south and south-east, later across the country, though few are found in the northern Midlands, the north-west and the south-west ([_Internet Archaeology_ 25](https://intarch.ac.uk/journal/issue25/2/3.4.1.html)), so dotted                                                                                                |
+| Northumbria                                   | 685–790 | "Northumbrian issues continued until c. 790" (_Internet Archaeology_). From Aldfrith's reign, 685: the choice of the first year is ours                                                                                                                                                                                                                                                                                                                                                                    |
+| Frisia                                        | 690–760 | "Silver coins of one denomination, weighing around 1.2 g" were the money of all the Netherlands about 700–710 (Op den Velde and Metcalf, PDF p. 9); minted there "throughout this period" (_Internet Archaeology_)                                                                                                                                                                                                                                                                                         |
+| Denmark, in the minor kingdoms of Scandinavia | 725–799 | Ribe's own were "a local monopoly coinage from c. 725 ce until the change to pennies c. 820/830" ([Birch and others 2026](https://ora.ox.ac.uk/objects/uuid:a3851c94-0804-4ae1-bfcf-55963c002c3f/files/rnc580q34d), p. 1). Lost singly all over the site, so "in common use among the people who lived in the oldest town" (almindelig brug: [Bendixen, _Hikuin_ 11](https://tidsskrift.dk/Hikuin/article/download/151099/193820/333409), p. 35). That they were struck at Ribe is widely held, not proved |
+
+- **Value:** 1.2 g at 93% silver for 675–710 (D). For 711–760, East Anglia's middle stage, 0.80–0.90 g at 60–75% (E), between 1.15 g at 90% and 0.70 g at 7% (PDF p. 16). No value after 760: Ribe's and Northumbria's silver was not found in a source that could be read.
+- **East Anglia, 761–799:** the broad penny, as its kings' own coins from Beonna on are found thickly there (_Internet Archaeology_). The app's penny starts in 765.
+- **Not done:** the gold shillings of England before 675, in which the laws of Kent set their fines.
+
+**Gold and silver by weight**
+
+- **The Cholas, 907–984 and 1018–1118 (`XAU`).** Under Parantaka I, 30 _kalañju_ of gold lodged with a village assembly, which owed a lamp's ghee daily for it ([Andanallur](https://www.wisdomlib.org/south-asia/book/early-chola-temples/d/doc210249.html)); 60 more from his son in his 30th year ([Tiruvorriyur](https://www.wisdomlib.org/south-asia/book/early-chola-temples/d/doc210275.html)). Later, a fine of 25 _kalañju_ set by a village ([Manimangalam, no. 27](https://www.whatisindia.com/inscriptions/south_indian_inscriptions/volume_3/no_27_manimangalam.html), of the 11th century by its place among the others: an inference), and gold paid to free land from tax on 25 January 1118 ([no. 31](https://www.whatisindia.com/inscriptions/south_indian_inscriptions/volume_3/no_31_to_33_manimangalam.html)). Rajaraja's own coin stays for 985–1017.
+- **Funan, 265–499 (`XAG` and `XAU`).** "Its taxes are in gold, silver, pearls and incense" (貢賦以金銀珠香, [_Jin shu_ 97](https://zh.wikisource.org/wiki/晉書/卷097), on 265–420); it traded in "gold, silver and silk" (貨易金銀綵帛, [_Nan Qi shu_ 58](https://zh.wikisource.org/wiki/南齊書/卷58), on 479–502). The years between the two are an inference. Coins follow from 500.
+
+**Notes on the map, without a currency**
+
+- **Makuria, 347–1100.** Ibn Selim al-Aswani, sent there about 975: above the cataracts "no money or dinars are here current", only "mutual exchanges of cattle, slaves, camels, iron and grain"; money served in trade with Muslims below it ([Burckhardt, _Travels in Nubia_](https://www.gutenberg.org/ebooks/71129), appendix III). Dinars are still drawn from 1101 only, as trade with foreigners isn't use among themselves.
+- **Scythia:** arrowhead money "circulated widely among the Scythians, Thracians, and Greeks"; its makers are disputed ([Stolyarik 2018](https://numismatics.org/pocketchange/scythians/)). No value was found.
+- **The Tuyuhun:** no regular tax, levies on rich households and merchants, and fines in goods (國無常賦，須則稅富室商人以充用焉; 餘則徵物以贖罪, [_Wei shu_ 101](https://zh.wikisource.org/wiki/魏書/卷101)).
+- **Northumbria, 791–865:** debased silver, then brass from about 837 ([Moore 2025](https://etheses.whiterose.ac.uk/id/eprint/38329/), pp. 152, 159).
+- **The Xianbei:** the sheep's note now says that China paid them in coins, and that no use of these as money is known.
+
+**Weak entries**
+
+- **Sheep, the Northern Yuan and the Tümed: firmer.** The code of Altan Khan, ruler of the Tümed, about 1588, fined a suspect with an earlier conviction three sheep for denying his guilt, then a horse (штраф в количестве трех овец: [Pochekaev 2021](https://mongoloved.kigiran.com/jour/article/download/602/470), p. 13). That is payment in livestock to their own rulers, by a law of their own, 18 years after the span ends. The code itself was not read.
+- **Searched without result:** the Oghuz (Kashgari's dictionary on bride-prices), the Rasulid dirham's fineness, Alodia, the Lakhmids, and the Maya before 600, whose earliest tribute in cacao and cloth is still of 691.
+
+**The British Colonial Empire isn't a blank of that size.** The ranking counts only the borders of past states. Most of that land is drawn by today's countries or by regions: Australia, New Zealand, Jamaica, Guyana, Quebec, Nova Scotia, Rupert's Land. What is left is mostly Newfoundland before 1825.
+
 ## The weak ones reviewed (2026-12-31, R-175)
 
 The blank share stays at 24.3%: what Wadai, Saba and Qataban fill is about what the Avars give back. The user's rule: a well-supported inference may stand, a vague one may not, and payment from outside isn't use as money.

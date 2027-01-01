@@ -749,7 +749,26 @@ export const ALSO: Record<
 		// Its king taxed each load of salt, copper and goods in gold, and left the gold dust to the people
 		// (al-Bakri, writing in 1068)
 		['h:Ghana Empire', 1000, 1100, true],
+		// By the kalañju's weight: lent and deposited at temples under Parantaka I, and paid for fines and to
+		// free land from tax, to 1118. Between, Rajaraja's own coin
+		['h:Chola Empire', 907, 984, true],
+		['h:Chola Empire', 1018, 1118, true],
+		// Its taxes "in gold, silver, pearls and incense" (Jin shu), then trade in gold, silver and silk (Nan Qi shu)
+		['h:Funan', 265, 499, true],
 		['h:Scandinavian minor kingdoms', 500, 550, true]
+	],
+	// The small silver coins of both shores of the North Sea ("Early pennies" in docs/research/m0-data-sources.md):
+	// anonymous, and not used in every part, so never solid. Most ceased by about 760, Northumbria's about 790
+	'X-XSC': [
+		['h:Kingdom of Kent', 675, 760, true],
+		['h:Kingdom of Sussex', 675, 760, true],
+		['h:Kingdom of Mercia', 675, 760, true],
+		['h:Kingdom of Wessex', 675, 760, true],
+		['h:Kingdom of East Anglia', 675, 760, true],
+		['h:Kingdom of Northumbria', 685, 790, true],
+		['h:Magna Frisia', 690, 760, true],
+		// Ribe's own, in common use in the town
+		['h:Scandinavian minor kingdoms', 725, 799, true]
 	],
 	'X-XIS': [['h:Indo-Scythians', -57, 20, true]],
 	'X-XWS': [
@@ -892,7 +911,9 @@ export const ALSO: Record<
 		['h:Elam', -1899, -1599, true],
 		// Cut silver hoarded at Nush-i Jan, about 600 BCE: “silver currency” to the British Museum
 		['h:Median Kingdom', -614, -550, true],
-		['h:Cambodia', 1440, 1594, true]
+		['h:Cambodia', 1440, 1594, true],
+		// As its gold, above
+		['h:Funan', 265, 499, true]
 	],
 	// Money of one state in another (2026-12-27; sources in docs/research/m0-data-sources.md, "Older states
 	// that used another's money"). Solid: the state's own coin of that kind. Dotted: beside barter or other
@@ -1810,7 +1831,7 @@ export const MEMBERS: Record<
 /** What an area stands for, said beside the map, for a currency that isn't shared as those are. */
 export const AREA_NOTES: Record<CurrencyId, MapNote> = {
 	'X-XOV': {
-		text: 'Shown over peoples of the steppe who paid taxes, tribute, bride-prices or fines in livestock, or traded it for goods. Historians disagree on whether the Xiongnu taxed their own herders. The Xianbei took most of the Xiongnu’s land after 91, though the borders here change in 106. The Nogais of the 16th century reckoned sums in sheep too. Of the others that isn’t known.',
+		text: 'Shown over peoples of the steppe who paid taxes, tribute, bride-prices or fines in livestock, or traded it for goods. Historians disagree on whether the Xiongnu taxed their own herders. The Xianbei took most of the Xiongnu’s land after 91, though the borders here change in 106. China paid the Xianbei in coins, but they aren’t known to have used them as money. The Nogais of the 16th century reckoned sums in sheep too. Of the others that isn’t known.',
 		source: 'Hou Han shu, ch. 90 (in Chinese)',
 		url: 'https://zh.wikisource.org/wiki/後漢書_(維基文庫點校本)/卷90'
 	},
@@ -1882,6 +1903,43 @@ const NOGAI: Omit<StateNote, 'from' | 'to'> = {
 	url: 'https://www.reenactor.ru/ARH/PDF/Trepavlov.pdf'
 };
 export const STATE_NOTES: Record<ShapeRef, StateNote[]> = {
+	// "Early pennies" there
+	'h:Makuria': [
+		{
+			from: 347,
+			to: 1100,
+			text: 'In the 10th century money was used only near Egypt, in trade with Muslims. Further south people exchanged cattle, slaves, camels, iron and grain.',
+			source: 'Ibn Selim al-Aswani, in Burckhardt, Travels in Nubia',
+			url: 'https://www.gutenberg.org/ebooks/71129'
+		}
+	],
+	'h:Scythia': [
+		{
+			from: -649,
+			to: -223,
+			text: 'Small bronze arrowheads were a kind of money among Scythians, Thracians and Greeks by the Black Sea in the 6th and 5th centuries BCE. Who made them is disputed, and their worth isn’t known.',
+			source: 'Stolyarik, American Numismatic Society',
+			url: 'https://numismatics.org/pocketchange/scythians/'
+		}
+	],
+	'h:Tuyuhun': [
+		{
+			from: 287,
+			to: 665,
+			text: 'There was no regular tax: when in need, the state took from rich households and merchants. Lesser crimes were paid for in goods, but which goods isn’t said.',
+			source: 'Wei shu, ch. 101 (in Chinese)',
+			url: 'https://zh.wikisource.org/wiki/魏書/卷101'
+		}
+	],
+	'h:Kingdom of Northumbria': [
+		{
+			from: 791,
+			to: 865,
+			text: 'Its small pennies held less and less silver, and from about 837 they were of brass. What they were worth isn’t known.',
+			source: 'Moore, Coinage in 9th-century Northumbria (2025)',
+			url: 'https://etheses.whiterose.ac.uk/id/eprint/38329/'
+		}
+	],
 	// "Payment in coins, a twelfth round" there
 	'h:Sultanate of Malacca': [
 		{
@@ -2181,6 +2239,7 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 	'X-CNO': [['t:CN', -335, null]],
 	'X-AFB': (['AF', 'TJ', 'UZ'] as const).map((c) => [`t:${c}`, -246, null]),
 	'X-PKJ': [['t:PK', 1031, null]],
+	'X-XSC': (['GB', 'NL', 'DK'] as const).map((c) => [`t:${c}`, 675, null]),
 	'X-XIG': (['AF', 'IN', 'PK'] as const).map((c) => [`t:${c}`, -125, null]),
 	'X-INZ': [['t:IN', 550, null]],
 	'X-KRC': (['KP', 'KR'] as const).map((c) => [`t:${c}`, 244, null]),
