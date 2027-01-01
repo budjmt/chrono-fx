@@ -97,17 +97,19 @@ export const lieAt = (was: Lie, many: number, s: number): Lie => ({
 
 /** How far a map at rest may be from the scale its bands were laid for, as a power of two: a notch of a wheel. */
 const NEARLY = 0.21;
-/** And one that is being zoomed. */
-const FAR = 0.85;
+/** And one that is being zoomed: eight times closer, or 4.6 times farther, where they are 3 pixels. */
+const FAR = { closer: 3, farther: 2.2 };
 /**
  * The scale to lay bands for, when they were laid for another. They lie on the land and are zoomed with it:
  * standing still on the screen, they seemed to slide, as all else moved (the user, 2026-12-31). So they grow,
- * and are laid anew as wide as before once the map rests, or when they are far too wide. The new ones come
- * through the old, in place: nothing moves, and none is split.
+ * and are laid anew as wide as before once the zoom is over. In a long one that is done on the way too, but
+ * seldom: it was seen again and again (the user, 2027-01-01). The new ones come through the old, in place:
+ * nothing moves, and none is split.
  */
 export function layAt(laid: number, scale: number, zooming: boolean): number {
-	const off = Math.abs(Math.log2(scale / laid));
-	return off > (zooming ? FAR : NEARLY) ? scale : laid;
+	const closer = Math.log2(scale / laid);
+	const [far, near] = zooming ? [FAR.farther, FAR.closer] : [NEARLY, NEARLY];
+	return closer > near || closer < -far ? scale : laid;
 }
 
 /**

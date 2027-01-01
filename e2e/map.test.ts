@@ -79,10 +79,10 @@ async function ownTime(page: Page) {
 			await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 60_000);
 		},
 		pass: (ms: number) => page.clock.runFor(ms),
-		/** The map comes to rest, which takes it less than a second of its own time. */
+		/** The map comes to rest, which takes it a second or so of its own time. */
 		rest: async (map: Locator) => {
 			const settled = () => map.getAttribute('data-settled');
-			for (let n = 0; n < 10; n++) {
+			for (let n = 0; n < 15; n++) {
 				await page.clock.runFor(100);
 				if ((await settled()) === 'true') break;
 			}
@@ -607,6 +607,40 @@ test('the edge of the area pointed at lies against its colour, at rest and in ev
 	for (const share of shares) expect(share).toBeGreaterThan(0.65);
 });
 
+/**
+ * How wide each red or green stripe is along a line of so many pixels through a place, without the first and last,
+ * and how far apart they are.
+ */
+const stripes = (map: Locator, at: { x: number; y: number }, long = 140) =>
+	map.evaluate(
+		(c: HTMLCanvasElement, { x, y, long }) => {
+			const ratio = c.width / c.clientWidth;
+			const wide = Math.round(long * ratio);
+			const { data } = c
+				.getContext('2d')!
+				.getImageData(Math.round(x * ratio) - wide / 2, Math.round(y * ratio), wide, 1);
+			const runs: number[] = [];
+			const starts: number[] = [];
+			let last = '';
+			for (let i = 0; i < wide; i++) {
+				const [r, g, b] = [...data.slice(4 * i, 4 * i + 3)];
+				// The light between them, or half of it.
+				const kind = Math.min(r!, g!, b!) > 60 ? '' : r! > g! ? 'red' : 'green';
+				if (kind && kind === last) runs[runs.length - 1]!++;
+				else if (kind) {
+					runs.push(1);
+					starts.push(i);
+				}
+				last = kind;
+			}
+			return {
+				all: runs.slice(1, -1).map((n) => n / ratio),
+				apart: (starts.at(-1)! - starts[1]!) / (starts.length - 2) / ratio
+			};
+		},
+		{ ...at, long }
+	);
+
 test('stripes are all as wide at any zoom', async ({ page }) => {
 	// Small, as it is drawn many times.
 	await page.setViewportSize({ width: 900, height: 600 });
@@ -632,38 +666,11 @@ test('stripes are all as wide at any zoom', async ({ page }) => {
 			);
 		}
 	};
-	/** How wide each stripe is along a line through there, without the first and last, and how far apart. */
-	const widths = () =>
-		map.evaluate((c: HTMLCanvasElement, { x, y }) => {
-			const ratio = c.width / c.clientWidth;
-			const wide = Math.round(140 * ratio);
-			const { data } = c
-				.getContext('2d')!
-				.getImageData(Math.round(x * ratio) - wide / 2, Math.round(y * ratio), wide, 1);
-			const runs: number[] = [];
-			const starts: number[] = [];
-			let last = '';
-			for (let i = 0; i < wide; i++) {
-				const [r, g, b] = [...data.slice(4 * i, 4 * i + 3)];
-				// The light between them, or half of it.
-				const kind = Math.min(r!, g!, b!) > 60 ? '' : r! > g! ? 'red' : 'green';
-				if (kind && kind === last) runs[runs.length - 1]!++;
-				else if (kind) {
-					runs.push(1);
-					starts.push(i);
-				}
-				last = kind;
-			}
-			return {
-				all: runs.slice(1, -1).map((n) => n / ratio),
-				apart: (starts.at(-1)! - starts[1]!) / (starts.length - 2) / ratio
-			};
-		}, at);
 	// Straight across they are 15 pixels, and this line crosses them aslant.
 	const usual = 15 * Math.SQRT2;
 	const even = async () => {
 		await time.rest(map);
-		const { all, apart } = await widths();
+		const { all, apart } = await stripes(map, at);
 		expect(all.length).toBeGreaterThan(1);
 		expect(Math.max(...all) - Math.min(...all)).toBeLessThan(4);
 		// The map may rest a notch of the wheel from where they were laid: 1.15 times. Over many stripes, as each
@@ -735,6 +742,86 @@ test('stripes stay on the land while the map is zoomed', async ({ page }) => {
 	// Each as much farther from the pointer as the land is.
 	for (const x of before.filter((x) => x * times < 85))
 		expect(Math.min(...all.map((now) => Math.abs(now - x * times)))).toBeLessThan(2.5);
+});
+
+/** Arabia in the Abbasid Caliphate, close by, in the map's own time; and how far apart its stripes are. */
+async function closeToArabia(page: Page) {
+	const time = await ownTime(page);
+	const { dialog, map } = await openMap(page);
+	await setYear(dialog, '800 CE');
+	await dialog.getByText('Map and borders').click();
+	await changes(map, () => dialog.getByRole('checkbox', { name: 'Names' }).uncheck());
+	const at = await placeOf(map, [46, 23]);
+	await time.stop(map);
+	await map.evaluate((c, { x, y }) => {
+		const { left, top } = c.getBoundingClientRect();
+		const on = { clientX: left + x, clientY: top + y, cancelable: true };
+		c.dispatchEvent(new WheelEvent('wheel', { deltaY: -2200, ...on }));
+	}, at);
+	await time.rest(map);
+	const scale = () => map.evaluate((c) => (c as unknown as { __zoom: { k: number } }).__zoom.k);
+	const [first, { apart }] = [await scale(), await stripes(map, at, 300)];
+	return {
+		time,
+		map,
+		at,
+		/** How much closer the map is than at first, and how much farther apart the stripes are. */
+		grown: async () =>
+			[(await scale()) / first, (await stripes(map, at, 300)).apart / apart] as const
+	};
+}
+
+test('stripes take their usual width once, after a zoom with pauses in it', async ({ page }) => {
+	const { time, map, at, grown } = await closeToArabia(page);
+	for (let i = 0; i < 3; i++) {
+		await map.evaluate((c, { x, y }) => {
+			const { left, top } = c.getBoundingClientRect();
+			const on = { clientX: left + x, clientY: top + y, cancelable: true };
+			c.dispatchEvent(new WheelEvent('wheel', { deltaY: -100, ctrlKey: true, ...on }));
+		}, at);
+		// As a hand does that takes its time: the notch has glided to its end long before the next.
+		await time.pass(450);
+		const [closer, apart] = await grown();
+		expect(closer).toBeGreaterThan(1.3 ** (i + 1));
+		expect(apart / closer).toBeCloseTo(1, 1);
+	}
+	await time.rest(map);
+	expect((await grown())[1]).toBeCloseTo(1, 1);
+});
+
+test.describe('with fingers', () => {
+	test.use({ hasTouch: true });
+	test('stripes keep to the land until the fingers of a pinch are lifted', async ({ page }) => {
+		const { time, map, at, grown } = await closeToArabia(page);
+		/** Two fingers, each so far from the place; or lifted. */
+		const fingers = (type: string, off: number) =>
+			map.evaluate(
+				(c, { x, y, type, off }) => {
+					const { left, top } = c.getBoundingClientRect();
+					const changedTouches = [-off, off].map(
+						(by, identifier) =>
+							new Touch({ identifier, target: c, clientX: left + x + by, clientY: top + y })
+					);
+					const touches = type === 'touchend' ? [] : changedTouches;
+					const all = { touches, targetTouches: touches, changedTouches };
+					c.dispatchEvent(new TouchEvent(type, { ...all, bubbles: true, cancelable: true }));
+				},
+				{ ...at, type, off }
+			);
+		await fingers('touchstart', 40);
+		for (const off of [50, 60, 70, 80]) {
+			await fingers('touchmove', off);
+			await time.pass(off === 60 ? 1500 : 17);
+		}
+		// Held still.
+		await time.pass(1500);
+		const [closer, apart] = await grown();
+		expect(closer).toBeCloseTo(2, 1);
+		expect(apart / closer).toBeCloseTo(1, 1);
+		await fingers('touchend', 80);
+		await time.rest(map);
+		expect((await grown())[1]).toBeCloseTo(1, 1);
+	});
 });
 
 test('an area in borders of today has a line round it over another’s dots', async ({ page }) => {

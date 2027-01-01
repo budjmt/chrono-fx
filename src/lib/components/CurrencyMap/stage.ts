@@ -40,8 +40,11 @@ const lay = new Map<string, { laid: number; was: Lie; now: Lie }>();
 let usual: { was: Lie; now: Lie } | undefined;
 /** The scales that those were laid for. */
 let laid: { was: number; now: number } | undefined;
-/** A zoom is over so long after its last step, in milliseconds. */
-const RESTS = 160;
+/**
+ * A zoom is over so long after its last step, in milliseconds, or after the fingers of a pinch are lifted: longer
+ * than a hand takes from one turn of the wheel to the next, or to pinch again.
+ */
+const RESTS = 500;
 /** How long new bands take to come through the old. */
 const THROUGH = 260;
 /** The most areas of which that is kept. */
@@ -219,8 +222,15 @@ export function createStage() {
 	}
 	gl.linkProgram(program);
 	if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return undefined;
-	/** The last frame's scale and time, when the map was last zoomed, and how far new bands have come through. */
-	const last = { scale: 0, drawn: 0, zoomed: -Infinity, fresh: 1 };
+	/**
+	 * The last frame's scale, that of the whole world in it, and its time; when the map was last zoomed, and how far
+	 * new bands have come through.
+	 */
+	const last = { scale: 0, home: 0, drawn: 0, zoomed: -Infinity, fresh: 1 };
+	/** The next frame is of another view, with nothing between. */
+	let jumped = false;
+	/** Fingers are on the map, and whether they have zoomed it. */
+	let held: { zoomed: boolean } | undefined;
 	/** What was laid in this frame, for where its land is. */
 	let shown: [Laid, number][] = [];
 	const lines = createLines(gl, () => {
@@ -304,6 +314,13 @@ export function createStage() {
 	return {
 		canvas,
 		lost: () => gl.isContextLost(),
+		/** The map goes to another view at once: it is no zoom. */
+		jump: () => (jumped = true),
+		/** Fingers are put on the map, or the last is lifted. A pinch isn't over while they only rest on it. */
+		hold(on: boolean) {
+			if (held?.zoomed) last.zoomed = performance.now();
+			held = on ? { zoomed: false } : undefined;
+		},
 		end: () => gl.getExtension('WEBGL_lose_context')?.loseContext(),
 		/** A drawing of a size in CSS pixels, and its mask. */
 		sheets(width: number, height: number, ratio: number) {
@@ -343,17 +360,23 @@ export function createStage() {
 		begin(
 			look: Look,
 			palette: Palette,
-			view: { scale: number; x: number; y: number },
+			view: { scale: number; home: number; x: number; y: number },
 			about: readonly number[],
 			round?: { turn: number[]; near: readonly number[] }
 		): boolean {
 			const now = performance.now();
-			const { scale } = view;
-			// To somewhere else at once, there is nothing to zoom with.
-			const jumps = last.scale > 0 && Math.abs(Math.log2(scale / last.scale)) > 0.6;
-			if (scale !== last.scale && last.scale) last.zoomed = now;
+			const { scale, home } = view;
+			// To somewhere else at once, or in another size, there is nothing to zoom with.
+			const jumps = (jumped && scale !== last.scale) || home !== last.home;
+			jumped = false;
+			if (jumps) last.zoomed = -Infinity;
+			else if (scale !== last.scale) {
+				last.zoomed = now;
+				if (held) held.zoomed = true;
+			}
 			last.scale = scale;
-			const zooming = now - last.zoomed < RESTS;
+			last.home = home;
+			const zooming = !!held?.zoomed || now - last.zoomed < RESTS;
 			last.fresh = Math.min(1, last.fresh + (now - last.drawn) / THROUGH);
 			last.drawn = now;
 			const to = jumps

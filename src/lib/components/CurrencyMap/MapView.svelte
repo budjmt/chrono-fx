@@ -215,6 +215,11 @@
 				(!e.ctrlKey || (e.type === 'wheel' && !stepped(e as WheelEvent))) &&
 				!('button' in e && e.button)
 		)
+		// Until the last finger is lifted.
+		.on('start', (e: { sourceEvent?: Event }) => {
+			if (e.sourceEvent?.type === 'touchstart') stage?.hold(true);
+		})
+		.on('end', () => stage?.hold(false))
 		.on('zoom', (e: { transform: ZoomTransform }) => {
 			const last = transform;
 			const { k, x, y } = e.transform;
@@ -294,6 +299,7 @@
 	const jump = () => {
 		halt();
 		tilesNow()?.jump();
+		stage?.jump();
 	};
 	const zoomBy = (k: number) => {
 		jump();

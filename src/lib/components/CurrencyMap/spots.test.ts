@@ -85,13 +85,13 @@ it('lays new bands as wide as before, in place where the map is zoomed about', (
 });
 
 it('leaves bands on the land while it is zoomed, and lays them anew once it rests', () => {
-	expect(layAt(1000, 1600, true)).toBe(1000);
+	expect(layAt(1000, 7900, true)).toBe(1000);
 	expect(layAt(1000, 1600, false)).toBe(1600);
-	expect(layAt(1000, 620, true)).toBe(1000);
+	expect(layAt(1000, 230, true)).toBe(1000);
 	// Not for a notch of the wheel, and not left far too wide or narrow.
 	expect(layAt(1000, 1148, false)).toBe(1000);
-	expect(layAt(1000, 1900, true)).toBe(1900);
-	expect(layAt(1000, 500, true)).toBe(500);
+	expect(layAt(1000, 8100, true)).toBe(8100);
+	expect(layAt(1000, 210, true)).toBe(210);
 });
 
 it('has bands of one width without WebGL too, at every scale', () => {
