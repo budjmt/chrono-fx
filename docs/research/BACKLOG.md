@@ -216,7 +216,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-175](#r-175) | Blank places on the map, also those a note explains                              | P3  | open       | Claude Code |                                              |
 | [R-176](#r-176) | Where digital assets were legal, restricted or banned, by year                   | P3  | handed-off | Claude Code |                                              |
 | [R-177](#r-177) | Morocco's copper falus as a currency of its own                                  | P3  | done       | Claude Code |                                              |
-| [R-178](#r-178) | What a string of Zhou cowries was worth in metal                                 | P3  | open       |             |                                              |
+| [R-178](#r-178) | What a string of Zhou cowries was worth in metal                                 | P3  | claimed    | Claude Code |                                              |
 | [R-179](#r-179) | Wheat, gold and silver to today: hand over to a price index                      | P2  | done       | Claude Code |                                              |
 | [R-180](#r-180) | Kyrgyz sheep, horses and lambskins as money                                      | P3  | claimed    | Claude Code |                                              |
 | [R-181](#r-181) | Cattle as money: what is left to check                                           | P3  | open       |             |                                              |
@@ -8179,6 +8179,8 @@ _Archives marocaines_ XI (1907), which Beyda follows and which was not found onl
 ### R-178 · What a string of Zhou cowries was worth in metal
 
 P3 · Suited to: Deep Research · Origin: user request of 2026-12-31 · No brief
+
+**Claimed 2027-01-01** by Claude Code, in its own worktree.
 
 `X-CNS`, the cowrie of the Western Zhou (1042–900 BCE), is in the catalogue with no value, by the user's decision of 2026-12-31. It is marked `unvalued`, so nothing
 converts to or from it and the app says why. Remove the mark once a rate is found.
