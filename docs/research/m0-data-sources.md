@@ -6439,6 +6439,7 @@ The World Bank's GDP deflator stood in for both places' prices, with a note that
 | 2007–15   | The department's printed annual averages (2016 booklet, p. 15)  | April 2015 = 100 |
 | 2016–25   | The mean of the twelve months in its December reports (derived) | April 2015 = 100 |
 
+- **Later the same day** 1961–71 moved to the quarterly index, and Monaco's prices back to 1960: see the next R-174 note.
 - **Checks:** neighbouring runs agree where they overlap. The means for 2016–25 are within 0.12 points of the yearly changes the department prints; 2022 is furthest off (3.89% against 4.0%).
 - **The ILO's 1999 edition** has the Falklands' and Saint Helena's figures a year early (R-021). Bermuda's are in the right years: they equal the 2003 edition's for 1993–98.
 - **Effect:** prices rise 9.8-fold from 1970 to 2025; the deflator had 21-fold, with 29% in 1996 alone.
@@ -6530,3 +6531,37 @@ So Egypt's wheat is of the right order for India, and nothing closer can be said
   (more of Yule), and the huizi and baochao (Xin Qiji and the decree on forgers, in Peng). The OCR's long s is written
   as s, and "fs" as ß. **Not read:** the Sachsenspiegel's article on recalled pennies (II 26, p. 150 of the 1848
   edition): its text layer is garbled and the page image answered 502.
+
+### Bermuda's first index, Monaco from 1960 and Ghana's 1980 (2027-01-01, R-174)
+
+At the user's request: fix Bermuda's 1960, and improve Monaco and Ghana where possible.
+
+**Bermuda, 1961–71 (B).** The British government's reports print the index itself, January 1961 = 100, to one decimal: every quarter to 1969, every month from 1970 ([1959–70](https://archive.org/details/report-bermuda-1959), [1971](https://archive.org/details/report-bermuda-1971)). All read on the page images. Reports for 1961–62 p. 10, 1963–64 p. 14, 1965–66 p. 13, 1967 p. 9, 1968 p. 11, 1969 p. 11, 1970 p. 15, 1971 p. 32. Their means (derived) replace the UN's whole numbers.
+
+- **Check:** with 1963 = 100 they give 97.9, 98.5, 100, 101.1, 102.2, 104.9 and 107.4 for 1961–67; the UN prints 98, 98, 100, 101, 102, 105 and 108.
+- **Filled dates:** July 1965, January and July 1966 ("No data collected"), November and December 1970, December 1971. Each is taken from its neighbours.
+- **1972** is still the UN's whole number, chained at 1971.
+
+**Bermuda, 1960 (C).** No consumer index can exist: "There had been no index of price changes since the war and post-war years" (1959–60, p. 8). The deflator stays, joined to the better 1961: 99.3 on the scale where January 1961 is 100. Two checks:
+
+- The year ended at the index's first value, 100, as far as January stands for December.
+- Foods in the same units at the end of 1960 (1959–60, pp. 8–9) against 1957–58 (that report, pp. 10–11) rose by a median of 10%, or 5% without fresh produce (derived, about ten items). That is 2–3% a year, so 1960's average was about 98.3–99.1. It is too rough to use, but it is near.
+
+**Monaco, 1960–69 (C).** France's prices now reach back to 1960, where the Monégasque franc starts here. Monaco's government says that parity of minimum wages with "la région économique voisine" was first ordered on 10 July 1945 ([bill 777](https://legimonaco.mc/projet/777/res/PL777_Projet-de-loi.pdf), p. 1), and its franc was worth France's. Searches for an index of Monaco's own, or INSEE's for Nice, found none; the Journal de Monaco of the 1940s and 1950s has price orders for single goods. Most of its issues were seen in search results only.
+
+**Ghana, 1980: 16.70, not 15.87 (D).** Pinto (1985), [World Bank CPD Discussion Paper 1985-56](https://documents1.worldbank.org/curated/en/382921492044661333/pdf/CPD8556000Fisc0arism0in0the0tropics.pdf), table 3, p. 13 (page image), has the yearly change of the World Currency Yearbook's black-market average. The workbook's months agree everywhere but in 1980:
+
+| Year | Paper   | Here, before | Here, now |
+| ---- | ------- | ------------ | --------- |
+| 1978 | −2.71%  | −2.67%       | −2.67%    |
+| 1979 | 73.85%  | 73.79%       | 73.79%    |
+| 1980 | 7.33%   | 1.96%        | 7.31%     |
+| 1981 | 57.18%  | 65.43%       | 57.18%    |
+| 1982 | 134.92% | 134.92%      | 134.92%   |
+| 1983 | 24.18%  | 24.19%       | 24.19%    |
+
+February 1980 is 6.67 in the workbook, between 14.29 and 16.67. Read as 16.67, both wrong years come right. So the correction is inferred, but firmly.
+
+**Ghana, 1983: 41.83 stands.** The market's whole-year mean, 76.58, is the figure the paper prints (p. 35, note 4). Its official rate for 1983, with the surcharges, is 2.75 × 6.8 = 18.70; weighing our legal rates by days gives 19.29 (derived). The same note has Accra's Daily Graphic at 150 for 1983, so the black market may have been dearer still.
+
+**Ghana, 1977–80: the licence.** That few could buy at the official rate was inferred. It now rests on Jebuni, Oduro and Tutu (1994), p. 11: the licence to import with one's own dollars was restricted in 1977, withdrawn in 1978 and back in 1980. **Against the black market's rate:** their table 2 has letters of credit for 1,083 to 1,478 million cedis a year in 1977–79, so the official rate still paid for much of the recorded imports. The user's decision of 2026-12-31 is kept.

@@ -5319,6 +5319,33 @@ export const BOOKS = {
 		file: '.cache/books/imsee-gdp-2025.pdf',
 		offset: 0
 	},
+	'bermuda-1959-60': {
+		citation: 'Colonial Office, Bermuda: Report for the Years 1959 and 1960 (London: HMSO)',
+		url: 'https://archive.org/details/report-bermuda-1959',
+		file: '.cache/books/bermuda-reports-1959-1970.pdf',
+		offset: 11
+	},
+	'mc-projet-loi-777': {
+		citation:
+			'Gouvernement de Monaco, Projet de loi no. 777 modifiant la loi no. 739 du 16 mars 1963 sur le salaire, 2004',
+		url: 'https://legimonaco.mc/projet/777/res/PL777_Projet-de-loi.pdf',
+		file: '.cache/books/mc-projet-loi-777.pdf',
+		offset: 0
+	},
+	'jebuni-oduro-tutu-1994': {
+		citation:
+			'Jebuni, C. D., Oduro, A. D. & Tutu, K. A. (1994). Trade, Payments Liberalization and Economic Performance in Ghana. AERC Research Paper 27',
+		url: 'https://publication.aercafricalibrary.org/server/api/core/bitstreams/8f0103a0-fbac-472c-b9d5-c5970bfc616e/content',
+		file: '.cache/books/jebuni-oduro-tutu-1994.pdf',
+		offset: 10
+	},
+	'pinto-1985': {
+		citation:
+			'Pinto, B. (1985). Fiscal Deficits, Inflationary Expectations and Parallel Exchange Markets in Ghana. World Bank CPD Discussion Paper 1985-56',
+		url: 'https://documents1.worldbank.org/curated/en/382921492044661333/pdf/CPD8556000Fisc0arism0in0the0tropics.pdf',
+		file: '.cache/books/pinto-1985.pdf',
+		offset: 4
+	},
 	'bm-cpi-2016': {
 		citation:
 			'Government of Bermuda, Department of Statistics (2016). Understanding the Consumer Price Index',

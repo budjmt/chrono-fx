@@ -23,6 +23,7 @@ interface Run {
 		| 'un-syb-2008'
 		| 'un-syb-2011'
 		| 'bm-cpi'
+		| 'bm-reports'
 		| 'sh-inflation';
 	/** The ILO edition, as it reads after "Printed in the"; for another publication, its name. */
 	edition: string;
@@ -47,6 +48,55 @@ const BERMUDA_MONTHS: Record<number, number[]> = {
 const BERMUDA_MONTHLY_MEANS: Record<number, number> = Object.fromEntries(
 	Object.entries(BERMUDA_MONTHS).map(([y, m]) => [y, m.reduce((a, v) => a + v, 0) / m.length])
 );
+
+/**
+ * Bermuda's index as first kept, January 1961 = 100, from the British government's reports on the colony:
+ * January, April, July and October to 1969, every month from 1970. `null` is a date the reports lack (July
+ * 1965, January and July 1966 were not collected; the last two months of 1970 and December 1971 fall after
+ * the reports went to press). It is taken on a straight line between its neighbours, or for December 1971
+ * as a rise like the three months' before (derived).
+ */
+const BERMUDA_FIRST: Record<number, (number | null)[]> = {
+	1961: [100, 100, 100.9, 100.2],
+	1962: [100, 100.3, 101.3, 101.8],
+	1963: [101.8, 102.3, 102, 103.4],
+	1964: [104.3, 102.9, 103.5, 103.4],
+	1965: [103.4, 104.4, null, 105.7],
+	1966: [null, 106.9, null, 108.5],
+	1967: [109.2, 109.8, 110.5, 110.2],
+	1968: [116.9, 120.4, 121.4, 123.1],
+	1969: [125.9, 127.6, 129.7, 131.3],
+	1970: [131.8, 132.9, 133.6, 134.0, 135.4, 135.9, 137.8, 138.7, 139.5, 140.4, null, null],
+	1971: [142.2, 143.0, 143.9, 146.3, 147.1, 149.9, 151.1, 151.8, 152.6, 154.0, 156.2, null]
+};
+/** Years with a date filled in so. */
+export const BERMUDA_FILLED = new Set(
+	Object.keys(BERMUDA_FIRST)
+		.map(Number)
+		.filter((y) => BERMUDA_FIRST[y]!.includes(null))
+);
+const BERMUDA_FIRST_MEANS: Record<number, number> = (() => {
+	const years = Object.keys(BERMUDA_FIRST).map(Number);
+	const all = years.flatMap((y) => BERMUDA_FIRST[y]!);
+	const filled = all.map((v, i) => {
+		if (v !== null) return v;
+		let a = i - 1;
+		let b = i + 1;
+		while (all[a] === null) a--;
+		while (all[b] === null) b++;
+		if (b >= all.length) return all[a]! + (all[a]! - all[a - 3]!) / 3;
+		return all[a]! + ((all[b]! - all[a]!) * (i - a)) / (b - a);
+	});
+	let at = 0;
+	return Object.fromEntries(
+		years.map((y) => {
+			const n = BERMUDA_FIRST[y]!.length;
+			const mean = filled.slice(at, at + n).reduce((s, v) => s + v, 0) / n;
+			at += n;
+			return [y, mean];
+		})
+	);
+})();
 
 /** Runs chained at the latest year each shares with what comes before. */
 function chain(runs: Run[]): {
@@ -249,10 +299,11 @@ export const SAINT_HELENA_CPI = chain(SAINT_HELENA_RUNS);
  */
 const BERMUDA_RUNS: Run[] = [
 	{
-		source: 'un-syb-1968',
-		edition: 'the UN Statistical Yearbook 1968',
-		where: 'table 181, p. 541 (1963 = 100)',
-		values: { 1961: 98, 1962: 98, 1963: 100, 1964: 101, 1965: 102, 1966: 105, 1967: 108 }
+		// The UN Statistical Yearbook 1968 has the same years in whole numbers (table 181, p. 541).
+		source: 'bm-reports',
+		edition: 'the British government’s reports on Bermuda',
+		where: 'January 1961 = 100',
+		values: BERMUDA_FIRST_MEANS
 	},
 	{
 		source: 'un-syb-1974',

@@ -12,7 +12,7 @@ import { CITY_CPI } from './city-prices.js';
 import { ROMANIA_1950, romaniaNote } from './state-prices.js';
 import { BULGARIA_1952 } from './second-pass-prices.js';
 import { GIBRALTAR_IRP } from './gibraltar.js';
-import { BERMUDA_CPI, FALKLANDS_CPI, SAINT_HELENA_CPI } from './ilo-yearbooks.js';
+import { BERMUDA_CPI, BERMUDA_FILLED, FALKLANDS_CPI, SAINT_HELENA_CPI } from './ilo-yearbooks.js';
 import { yearMean } from '../monthly.js';
 import { AUSTRIA_CPI } from './oenb-cpi.js';
 import { GR_YEARS_NOTE, greekYears } from './older-inflations.js';
@@ -71,6 +71,7 @@ export interface YearbookCpi {
 		| 'un-syb-2011'
 		| 'sh-inflation'
 		| 'bm-cpi'
+		| 'bm-reports'
 		| 'un-syb-53'
 		| 'imf-cr-96-44'
 		| 'imf-cr-96-104'
@@ -496,11 +497,16 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 		tier: () => 'B',
 		scope: (y) =>
 			[
-				BERMUDA_CPI.source[y] === 'bm-cpi'
+				BERMUDA_CPI.source[y]?.startsWith('bm-')
 					? `Bermuda’s consumer price index, ${BERMUDA_CPI.edition[y]}.`
 					: `Bermuda’s consumer price index, printed in ${BERMUDA_CPI.edition[y]}.`,
-				y < 1973
-					? 'Printed in whole numbers, so a year’s change can be half a point off.'
+				y < 1970 ? 'The average of the year’s four quarters (derived).' : undefined,
+				y === 1970 || y === 1971 ? 'The average of the months (derived).' : undefined,
+				BERMUDA_FILLED.has(y)
+					? 'A date or two is missing and is filled from those around it.'
+					: undefined,
+				y === 1972
+					? 'Printed in whole numbers, so this year’s change can be half a point off.'
 					: undefined,
 				y > 2015 ? 'The average of the twelve months (derived).' : undefined
 			]

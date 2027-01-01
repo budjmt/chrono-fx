@@ -11122,6 +11122,22 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.gibraltar.gov.gi/uploads/statistics/2026/Index%20of%20Retail%20Prices/October%202026%20Inflation%20Calculator.xls'
 		}
 	},
+	'bm-reports': {
+		id: 'bm-reports',
+		name: 'Colonial Office and Foreign and Commonwealth Office: reports on Bermuda, 1959–1971',
+		url: 'https://archive.org/details/report-bermuda-1959',
+		license: 'Public domain (Crown copyright, published 1962–1975, expired)',
+		ref: {
+			type: 'book',
+			author: 'Colonial Office; Foreign and Commonwealth Office',
+			date: '1975',
+			title: 'Bermuda: Report for the years 1959–1971',
+			publisher: 'HMSO',
+			detail:
+				'Cost of living, retail price index (January 1961 = 100): reports for 1961–62, p. 10; 1963–64, p. 14; 1965–66, p. 13; 1967, p. 9; 1968, p. 11; 1969, p. 11; 1970, p. 15; 1971 (archive.org/details/report-bermuda-1971), p. 32',
+			url: 'https://archive.org/details/report-bermuda-1959'
+		}
+	},
 	'bm-cpi': {
 		id: 'bm-cpi',
 		name: 'Government of Bermuda, Department of Statistics: Consumer Price Index',

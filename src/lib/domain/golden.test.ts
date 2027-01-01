@@ -3175,7 +3175,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 
 	it('has the black market’s rate where the official one was closed to most people (R-174)', () => {
 		for (const [id, from, values] of [
-			['GHC', 1977, [9.201, 8.955, 15.563, 15.867, 26.25, 61.667]],
+			['GHC', 1977, [9.201, 8.955, 15.563, 16.701, 26.25, 61.667]],
 			['GNS', 1981, [73.079, 98.333, 128.083, 283.417, 310.667]],
 			['UGS', 1975, [53.333, 72.583, 51.9, 78.583, 68.083, 75.667]]
 		] as const)
@@ -8884,8 +8884,11 @@ describe('golden: Bermuda’s own prices, and France’s for Monaco (R-174, 2027
 		history.cpi[e]!.segments.find(([from, to]) => from <= y && y <= to)![3];
 	it('has Bermuda’s consumer price index from 1961, at B', () => {
 		for (const [from, to, change] of [
-			[1963, 1967, 1.08],
-			[1970, 1972, 1.2],
+			// January 1961 = 100, by the quarter: 101.8, 102.3, 102, 103.4 in 1963 and 109.2 to 110.2 in 1967.
+			[1961, 1963, 102.375 / 100.275],
+			[1963, 1967, 109.925 / 102.375],
+			[1967, 1969, 128.625 / 109.925],
+			[1971, 1972, 120 / 109],
 			[1972, 1981, 257.5 / 116.4],
 			[1982, 1991, 185.3 / 120.6],
 			[1993, 2002, 136.2 / 109.9],
@@ -8910,11 +8913,13 @@ describe('golden: Bermuda’s own prices, and France’s for Monaco (R-174, 2027
 				0.12
 			);
 		for (const y of [1961, 1972, 1990, 2005, 2025]) expect(tierAt('BM', y)).toBe('B');
+		// No index was kept in 1960, which ended at the index's 100: the deflator puts the year just below.
 		expect(tierAt('BM', 1960)).toBe('C');
+		near(level('BM', 1960) / level('BM', 1961), 0.9907, 0.0005);
 	});
 
 	it('moves Monaco’s prices as France’s, at C', () => {
-		for (const y of [1970, 1990, 2004, 2025]) {
+		for (const y of [1960, 1965, 1970, 1990, 2004, 2025]) {
 			near(level('MC', y) / level('MC', 2010), level('FR', y) / level('FR', 2010), 1e-6);
 			expect(tierAt('MC', y)).toBe('C');
 		}

@@ -161,6 +161,8 @@ The user asked for it to be looked into. **41.83, D, in place of 8.83.**
 - **Against:** imports still needed a licence, and the black market asked 55 to 97, two to four times as much. By 1984 it was 2.7 times as much on average, and 1984 already keeps the official rate.
 - **The months** now run 120, 85 … 60, 24.69 … 30, and average to the year (derived; October by days).
 
+**Later the same day:** checked against the World Currency Yearbook's averages in Pinto (1985); 1983 stands, and 1980 is corrected to 16.70. See "Bermuda's first index, Monaco from 1960 and Ghana's 1980" in [m0-data-sources.md](../../m0-data-sources.md).
+
 ## Limits
 
 - Read on the page images: the first table's figures, and the quotations for Guinea and from the World Bank on Uganda, with Tanzania's shares and Laos's rates. The rest are from the text layer, including Ghana's licences and cocoa.

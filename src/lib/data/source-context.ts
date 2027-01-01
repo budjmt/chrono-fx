@@ -3247,6 +3247,12 @@ export const CONTEXT: Record<
 		context:
 			'Gibraltar’s retail price index from 1974, from its government’s statistics office: the mean of the prices it records each January, April, July and October.'
 	},
+	'bm-reports': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Bermuda’s first consumer price index, 1961–1971, from the British government’s reports on the colony. Each year is the average of its quarters, or of its months from 1970; four years have a date or two filled in.'
+	},
 	'bm-cpi': {
 		group: 'prices',
 		tier: 'B',
@@ -4300,14 +4306,13 @@ export const CONTEXT: Record<
 	'un-syb-1968': {
 		group: 'prices',
 		tier: 'B',
-		context:
-			'Consumer prices in Praia, 1959–1963 (Cape Verde), chained to the 1961 yearbook’s, and in Bermuda, 1961–1967.'
+		context: 'Consumer prices in Praia, 1959–1963 (Cape Verde), chained to the 1961 yearbook’s.'
 	},
 	'un-syb-1974': {
 		group: 'prices',
 		tier: 'B',
 		context:
-			'Consumer prices in Praia (Cape Verde) and Lourenço Marques (Mozambique), 1964–1969, and in Bermuda, 1968–1972, chained to earlier yearbooks’.'
+			'Consumer prices in Praia (Cape Verde) and Lourenço Marques (Mozambique), 1964–1969, and in Bermuda, 1972, chained to earlier figures.'
 	},
 	'un-syb-1979': {
 		group: 'prices',

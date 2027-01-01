@@ -1069,9 +1069,35 @@ export const MONACO_GDP = book(
 	13,
 	'The price index used for these calculations is that for France published by INSEE.'
 );
+/** Parity of minimum wages with the French region next to Monaco, first ordered in 1945. */
+export const MONACO_WAGES = book('mc-projet-loi-777', 1, [
+	'L’un des points essentiels de ce dispositif légal tient au principe de la parité, entre Monaco et la région économique voisine, des montants minima des salaires, primes et indemnités de toute nature.',
+	'Enoncé pour la première fois par un arrêté ministériel en date du 10 juillet 1945'
+]);
+export const BERMUDA_NO_INDEX = book(
+	'bermuda-1959-60',
+	8,
+	'There had been no index of price changes since the war and post-war years'
+);
 const BERMUDA_INDEX = book('bm-cpi-2016', 6, [
 	'The CPI was discontinued in Bermuda at the end of World War II but re-introduced in 1961.'
 ]);
+/** Importing with one's own dollars: the licence for it, 1974–80. */
+const GHANA_OWN_DOLLARS = book(
+	'jebuni-oduro-tutu-1994',
+	11,
+	'They were completely withdrawn in 1978 but re-introduced in 1980 as the Special Licence.'
+);
+/**
+ * Table 3 there gives each year's change in the World Currency Yearbook's black-market average: 1978–84,
+ * −2.71, 73.85, 7.33, 57.18, 134.92 and 24.18%. Ours agree to a tenth of a point, 1980's only once its
+ * February is read as 16.67: the workbook's 6.67, between 14.29 and 16.67, has lost a digit.
+ */
+const GHANA_1983_CHECK = book(
+	'pinto-1985',
+	13,
+	'The official rate for 1983 reflects export premia/import surcharges.'
+);
 const GHANA_1983 = book('imf-areaer-1984', 212, [
 	'The second implicit rate of',
 	'was applied to all other payments and receipts.'
@@ -1115,7 +1141,7 @@ const AFRICA: CrossRate[] = (
 				[1977, 9.201, '1.15'],
 				[1978, 8.955, '1.15 until June, then 2.75 from late August'],
 				[1979, 15.563, '2.75'],
-				[1980, 15.867, '2.75'],
+				[1980, 16.701, '2.75'],
 				[1981, 26.25, '2.75'],
 				[1982, 61.667, '2.75']
 			] as const
@@ -1125,7 +1151,7 @@ const AFRICA: CrossRate[] = (
 			rate,
 			`${year === 1979 ? 'The black market’s rate, the average of the six months known.' : BLACK_MARKET} The official one was ${official}, for licensed imports and for cocoa sold to the state. ${
 				year < 1981
-					? `That few others could buy at it is known from 1981–82, and inferred here. ${cited(GHANA_LICENCES)}`
+					? `A licence to import with one’s own dollars was ${year === 1977 ? 'restricted this year' : year === 1980 ? 'back this year' : 'withdrawn in 1978, until 1980'}.${year === 1980 ? ' February’s figure is corrected from 6.67 to 16.67, which a World Bank paper’s yearly changes bear out.' : ''} ${cited(GHANA_OWN_DOLLARS)}`
 					: `Other goods came in without official dollars, and much of the cocoa was smuggled out. ${cited(GHANA_LICENCES, GHANA_COCOA)}`
 			}`
 		]),
@@ -1133,7 +1159,7 @@ const AFRICA: CrossRate[] = (
 			'GHC',
 			1983,
 			mean([...CEDI_1983.black, ...CEDI_1983.legal]),
-			`The average of the months: the black market’s rate to April, then the legal ones (derived). Until 21 April the official rate was 2.75, for licensed imports and for cocoa sold to the state. From then every legal payment went at 23.375 or 29.975, 24.692 on average, and from 10 October at 30. The black market still asked 55 to 97. ${cited(GHANA_1983, GHANA_1983_MEAN)}`
+			`The average of the months: the black market’s rate to April, then the legal ones (derived). Until 21 April the official rate was 2.75, for licensed imports and for cocoa sold to the state. From then every legal payment went at 23.375 or 29.975, 24.692 on average, and from 10 October at 30. The black market still asked 55 to 97, and 76.58 on average over the whole year. ${cited(GHANA_1983, GHANA_1983_MEAN)}`
 		],
 		...(
 			[
@@ -2464,10 +2490,13 @@ export const R174_CITES: { label: string; cite: Citation }[] = [
 	...[TREASURY_BASIS, GUATEMALA_1985, BANGUAT].map((cite) => ({ label: 'GTQ 1985–86', cite })),
 	{ label: 'SVC 1985', cite: SALVADOR_1985 },
 	...[HAITI_1990, HAITI_1991].map((cite) => ({ label: 'HTG 1990–91', cite })),
-	...[GHANA_LICENCES, GHANA_COCOA].map((cite) => ({ label: 'GHC 1977–82', cite })),
-	...[MONACO_INDICES, MONACO_GDP].map((cite) => ({ label: 'CPI MC', cite })),
-	{ label: 'CPI BM', cite: BERMUDA_INDEX },
-	...[GHANA_1983, GHANA_1983_MEAN].map((cite) => ({ label: 'GHC 1983', cite })),
+	...[GHANA_LICENCES, GHANA_COCOA, GHANA_OWN_DOLLARS].map((cite) => ({
+		label: 'GHC 1977–82',
+		cite
+	})),
+	...[MONACO_INDICES, MONACO_GDP, MONACO_WAGES].map((cite) => ({ label: 'CPI MC', cite })),
+	...[BERMUDA_NO_INDEX, BERMUDA_INDEX].map((cite) => ({ label: 'CPI BM', cite })),
+	...[GHANA_1983, GHANA_1983_MEAN, GHANA_1983_CHECK].map((cite) => ({ label: 'GHC 1983', cite })),
 	...[GUINEA_1983, GUINEA_1984, GUINEA_1985].map((cite) => ({ label: 'GNS 1981–85', cite })),
 	{ label: 'UGS 1975–80', cite: UGANDA_1979 },
 	...[SIAM_MINT, SIAM_1906, SIAM_1908].map((cite) => ({ label: 'THB 1903–07', cite })),

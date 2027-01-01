@@ -248,8 +248,10 @@ import { GAP_YEARS_CROSS, GAP_YEARS_FX } from './sources/gap-years-fx.js';
 import { R014_CROSS } from './sources/gap-years-r014.js';
 import { R024_CROSS, R024_FX } from './sources/gap-years-r024.js';
 import {
+	BERMUDA_NO_INDEX,
 	MONACO_GDP,
 	MONACO_INDICES,
+	MONACO_WAGES,
 	R174_CROSS,
 	R174_LINKS,
 	R174_NOTES,
@@ -521,6 +523,7 @@ const SHORT: Record<string, string> = {
 	'un-syb-2008': 'the UN Statistical Yearbook, 52nd issue',
 	'un-syb-2011': 'the UN Statistical Yearbook, 56th issue',
 	'bm-cpi': 'Bermuda’s Department of Statistics',
+	'bm-reports': 'the British government’s reports on Bermuda',
 	'imf-areaer-1984': 'the IMF’s 1984 report on exchange restrictions',
 	'sh-inflation': 'the Saint Helena Government’s Statistics Office',
 	'un-syb-1961': 'the UN Statistical Yearbook 1961',
@@ -833,8 +836,11 @@ const DEFLATOR_BEFORE = new Set<EconomyId>(['BM']);
  * Monaco publishes no consumer index. Its statistics office lists France's among the French indices used
  * in the Principality, and takes inflation out of its GDP with France's price index (R-174).
  */
-const MONACO_FROM = 1970;
+const MONACO_FROM = 1960;
 const MONACO_NOTE = `France’s consumer prices, standing in for Monaco’s. No index of Monaco’s own was found: its statistics office lists France’s among the French indices used in the Principality, and takes inflation out of its GDP with French prices. ${[MONACO_INDICES, MONACO_GDP].map(citeText).join(' ')}`;
+/** The years before Monaco's own GDP, which is the evidence above: its franc was France's, and its lowest wages too. */
+const MONACO_EARLY = 1970;
+const MONACO_EARLY_NOTE = `France’s consumer prices, standing in for Monaco’s. No index of Monaco’s own was found. Its franc was worth France’s, and its minimum wages could not be below those of the French region next to it. ${citeText(MONACO_WAGES)}`;
 /** Not where the gap is Japan’s occupation, which brought its own money. */
 const OCCUPIED = new Set(['HKD', 'PHP', 'X-ICP', 'X-MYD', 'X-MMR']);
 const steady: string[] = [];
@@ -2911,7 +2917,7 @@ async function main() {
 						value: (value * base.get(own)!.value) / joined,
 						source: 'wb-deflator',
 						tier: 'C',
-						note: 'The consumer price index starts a year later. These are the prices of everything the economy produces (the GDP deflator), joined to it.'
+						note: `No index was kept this year: it began in January 1961. These are the prices of everything the economy produces (the GDP deflator), joined to it. ${citeText(BERMUDA_NO_INDEX)}`
 					});
 		// Places without a consumer price index: the prices of everything the economy produces.
 		if (!base.size && DEFLATOR_ONLY.has(e))
@@ -3661,7 +3667,10 @@ async function main() {
 	cpiPoints.set(
 		'MC',
 		new Map(
-			french.map(([y, { value, source }]) => [y, { value, source, tier: 'C', note: MONACO_NOTE }])
+			french.map(([y, { value, source }]) => [
+				y,
+				{ value, source, tier: 'C', note: y < MONACO_EARLY ? MONACO_EARLY_NOTE : MONACO_NOTE }
+			])
 		)
 	);
 
