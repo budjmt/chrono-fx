@@ -2,6 +2,7 @@
  * Notes on a currency's data that no single rate carries, such as why its first years have no
  * rate, shown in its details (Details.notes).
  */
+import { GORDUS } from './ancient.js';
 import { CATTLE_MONEY_QUOTES } from './cattle-money.js';
 import type { CurrencyId, CurrencyNote } from '../../../src/lib/domain/types.js';
 import { book, doc, read, wiki, type Citation } from '../cite.js';
@@ -204,7 +205,7 @@ export const NOTES: Note[] = [
 	},
 	{
 		id: 'X-XPA',
-		text: 'The book quoted here is of 1911. Later work derives the Parthian standard from the Attic, and has the drachm growing lighter little by little, from about 4.1 g to 3.5 g.',
+		text: 'The book quoted here is of 1911. Later work derives the Parthian standard from the Attic, and has the drachm growing lighter little by little, from about 4.1 g to 3.5 g. Its silver fell as well: the coins measured are about 92% silver under Mithridates I and 62% under the last kings (medians, derived).',
 		cites: [
 			read(
 				'Sellwood, D. (1983). Parthian coins. In E. Yarshater (Ed.), The Cambridge History of Iran, pp. 277–298, summary',
@@ -215,6 +216,9 @@ export const NOTES: Note[] = [
 				'Tandon, P., New Light on the Pāratarājas, p. 32',
 				'https://people.bu.edu/ptandon/Paratarajas.pdf',
 				'The chart shows clearly the decline in the average weight of the Parthian drachm, from a high of around 4.1g at the time of Arsakes I'
+			),
+			GORDUS(
+				'In general, there is a gradual decrease in the average silver content throughout the Parthian period.'
 			)
 		]
 	},

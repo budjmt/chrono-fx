@@ -2147,7 +2147,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'The coins Tyre and Sidon struck under Persian rule, by median weight and measured silver. Sidon’s double shekel, 435–333 BCE: C, and D for 372–366, when it was debased to 74.2%. Tyre’s shekel, 450–333 BCE: C from about 357, when it became lighter and nearly pure; D before, as its silver fell to 65.9% at a pace that isn’t known.'
+			'The coins Tyre and Sidon struck under Persian rule, by median weight and measured silver. Sidon’s double shekel, 435–333 BCE: C, and D for 372–366, when it was debased, in the end to 74.2%. Tyre’s shekel, 450–333 BCE: C from about 357, when it became lighter and nearly pure; D before, as its silver fell to 65.9% at a pace that isn’t known.'
 	},
 	'tarsus-staters': {
 		group: 'fx',
@@ -2155,11 +2155,11 @@ export const CONTEXT: Record<
 		context:
 			'The silver stater that Persian governors struck at Tarsus, 386–334 BCE: the median weight of 35 to 104 coins for each governor, 10.2 to 10.75 g. Its silver, about 94%, is from one assay of 1874 and the figure for the Persian siglos, so C under Mazaeus, whose coin was assayed, and D before him.'
 	},
-	'wiki-parthian': {
+	'gordus-parthian': {
 		group: 'fx',
-		tier: 'D',
+		tier: 'C',
 		context:
-			'The Parthian silver drachm, 247 BCE–224 CE: 3.5–4.2 g throughout, taken as fine at 3.85 g. No assay, so D.'
+			'The Parthian silver drachm, 247 BCE–224 CE: the median silver of 190 coins, each weighed and measured, by reign. It falls from 3.7 g under Mithridates I to 2.3 g at the end. Caley’s chemical assays give nearly the same for Mithridates I and Gotarzes II. C; D before 171 BCE, under Orodes II and after 190, where coins are few or disagree.'
 	},
 	'wiki-karshapana': {
 		group: 'fx',

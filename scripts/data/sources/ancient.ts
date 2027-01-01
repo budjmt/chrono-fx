@@ -14606,6 +14606,11 @@ const DUYRAT_PONTING = (quote: string) =>
 		'https://ora.ox.ac.uk/objects/uuid:d012fdb4-bd65-4a73-ae9b-db8fcaaf40d4',
 		quote
 	);
+const SIDON_CHART = read(
+	'Duyrat, F., & Ponting, M., North and South: two regional cultures of silver minting in the Levant, p. 11, Fig. 12',
+	'https://ora.ox.ac.uk/objects/uuid:d012fdb4-bd65-4a73-ae9b-db8fcaaf40d4',
+	'Fig. 12. Copper and lead (weight percentage) in the silver Persian period coinage or Sidon according to Elayi et al. 2007 (20 coins analysed)'
+);
 const PHOENICIAN = 'elayi-2016';
 /** Tyre's shekel under Persia: debased at an unknown pace to 65.9%, then light and nearly pure. */
 const EARLY_TYRE_STANDARDS: Standard[] = [
@@ -14663,7 +14668,11 @@ const EARLY_TYRE_STANDARDS: Standard[] = [
 		source: PHOENICIAN
 	}
 ];
-/** Sidon's double shekel: good silver, a debasement from 372 BCE, and a lighter, purer coin from 365. */
+/**
+ * Sidon's double shekel: good silver, a debasement from 372 BCE, and a lighter, purer coin from 365.
+ * The two accounts of the copper rest on one table (Elayi and others 2007). Duyrat and Ponting chart its
+ * 20 coins: the ninth, with about 24.6% copper, is Elayi's 74.2%; their "0.51 to 6.6%" is the others.
+ */
 const SIDON_STANDARDS: Standard[] = [
 	...(
 		[
@@ -14686,17 +14695,32 @@ const SIDON_STANDARDS: Standard[] = [
 		source: PHOENICIAN
 	})),
 	{
-		years: [-371, -365],
-		grams: (27.6 * (0.965 + 0.742)) / 2,
+		years: [-371, -367],
+		grams: 27.6 * 0.93,
 		low: 27.6 * 0.742,
 		high: 27.6 * 0.965,
 		tier: 'D',
-		how: `Debased step by step from 372 BCE, to 74.2% silver in 366. The middle stands for these years: ${((27.6 * (0.965 + 0.742)) / 2).toFixed(1)} g of silver in 27.6 g (derived).`,
+		how: `The silver was lowered little by little from 372 BCE. Before the worst coin, the most alloyed of the 20 analysed have about 6–7% copper and lead, read from the chart, so 93%: ${(27.6 * 0.93).toFixed(1)} g of silver in 27.6 g (derived).`,
 		cites: [
-			ELAYI_TEXT(77, [
-				'Mais à partir de 372, il fut obligé de diminuer progressivement le titre en argent de ses monnaies',
-				'qui tomba à la fin de son règne, en 366, à 74,2%'
-			]),
+			ELAYI_TEXT(
+				77,
+				'Mais à partir de 372, il fut obligé de diminuer progressivement le titre en argent de ses monnaies'
+			),
+			SIDON_CHART,
+			SILVER_MEDIAN('Sidon (Baalshillem II), silver, double shekels (401-365 BCE)', '27.60')
+		],
+		source: PHOENICIAN
+	},
+	{
+		years: [-366, -365],
+		grams: 27.6 * 0.742,
+		low: 27.6 * 0.735,
+		high: 27.6 * 0.93,
+		tier: 'D',
+		how: `The end of the reign: 74.2% silver in the one coin analysed, ${(27.6 * 0.742).toFixed(1)} g in 27.6 g (derived). The chart of the same analyses has it at about 24.6% copper, far above the rest, so others of these years may have held more silver.`,
+		cites: [
+			ELAYI_TEXT(77, 'qui tomba à la fin de son règne, en 366, à 74,2%'),
+			SIDON_CHART,
 			SILVER_MEDIAN('Sidon (Baalshillem II), silver, double shekels (401-365 BCE)', '27.60')
 		],
 		source: PHOENICIAN
@@ -14742,23 +14766,120 @@ const SELEUCID_STANDARDS: Standard[] = [
 		source: 'wiki-attic'
 	}
 ];
+/** The silver of 194 Parthian drachms, measured with neutrons: a coin-by-coin table with weights (R-184). */
+export const GORDUS = (quote: string | string[]) =>
+	read(
+		'Gordus, A. A. (2008). Parthian Coin Metrological Analysis. Parthia.com',
+		'https://www.parthia.com/parthia_stats_gordus.htm',
+		quote
+	);
+/** Chemical assays, as listed from Caley's book of 1955. */
+const PARTHIAN_ASSAYS = (quote: string | string[]) =>
+	read(
+		'NumisWiki, “Silver Content of Parthian Drachms”, from Caley (1955)',
+		'https://www.forumancientcoins.com/numiswiki/view.asp?key=Silver+Content+of+Parthian+Drachms',
+		quote
+	);
+const TANDON_WEIGHT = read(
+	'Tandon, P., New Light on the Pāratarājas, p. 32',
+	'https://people.bu.edu/ptandon/Paratarajas.pdf',
+	'The chart shows clearly the decline in the average weight of the Parthian drachm, from a high of around 4.1g at the time of Arsakes I'
+);
+const PARTHIAN_SILVER = 'gordus-parthian';
+/** Gordus's drachms of some kings: the median of each coin's weight times its silver, and the middle half. */
+const parthian = (
+	years: [Year, Year],
+	kings: string,
+	coins: number,
+	[weight, silver]: [number, number],
+	[grams, low, high]: [number, number, number],
+	tier: Tier,
+	cites: Citation[] = []
+): Standard => ({
+	years,
+	grams,
+	low,
+	high,
+	tier,
+	how: `${kings}: ${coins} drachms with a median weight of ${weight.toFixed(2)} g and ${silver}% silver. The median of each coin’s own silver is ${grams.toFixed(2)} g, and half of them hold ${low.toFixed(2)}–${high.toFixed(2)} g (derived).`,
+	cites: [
+		GORDUS([
+			'The measured silver contents of 194 Parthian drachms are displayed on the enclosed graph, sorted by the approximate year of the coinage.',
+			'In general, there is a gradual decrease in the average silver content throughout the Parthian period.'
+		]),
+		...cites
+	],
+	source: PARTHIAN_SILVER
+});
+/** The drachm's silver by reign: 3.9 g at first, 2.3 g at the end. */
 const PARTHIAN_STANDARDS: Standard[] = [
 	{
-		years: [-246, 224],
-		grams: 3.85,
-		low: 3.5,
-		high: 4.2,
+		years: [-246, -171],
+		grams: 4.1 * 0.946,
+		low: 4.1 * 0.9,
+		high: 4.15 * 0.97,
 		tier: 'D',
-		how: 'A drachm of 3.5–4.2 g throughout the Parthian period, taken as fine silver at the middle, 3.85 g (derived). Its fineness is not given.',
+		how: `The first kings: about 4.1 g, and 94.6% silver in the one coin assayed, which may be a later king’s: ${(4.1 * 0.946).toFixed(2)} g of silver (derived).`,
+		cites: [TANDON_WEIGHT, PARTHIAN_ASSAYS('1) Arsaces I(?) 250-248 BCE 94.6% silver')],
+		source: PARTHIAN_SILVER
+	},
+	parthian([-170, -138], 'Mithridates I', 16, [4.05, 92.2], [3.73, 3.47, 3.97], 'C', [
+		PARTHIAN_ASSAYS(['2) Mithridates I 171-138 BCE 94.2%', 'Mean 91.7%'])
+	]),
+	parthian(
+		[-137, -123],
+		'Phraates II, standing for 138–124 BCE',
+		12,
+		[3.67, 85.3],
+		[3.12, 2.8, 3.31],
+		'C'
+	),
+	parthian([-122, -87], 'Mithridates II', 45, [3.97, 88.3], [3.45, 3.26, 3.61], 'C'),
+	parthian(
+		[-86, -57],
+		'The kings of about 77–54 BCE, standing for 87–58',
+		28,
+		[3.9, 79],
+		[2.99, 2.78, 3.19],
+		'C'
+	),
+	{
+		years: [-56, -38],
+		grams: 3.83 * 0.67,
+		low: 3.83 * 0.607,
+		high: 3.83 * 0.74,
+		tier: 'D',
+		how: `Orodes II, at war with Rome: thirteen coins assayed average 60.7% silver. Another 96, from one collection, average 89% by a method that reads about 15 points above the neutron figures for the kings before and after him, so about 74% (derived). The middle, 67% of 3.83 g, the next king’s weight: ${(3.83 * 0.67).toFixed(2)} g (derived).`,
 		cites: [
-			wiki(
-				'Parthian Empire',
-				'drachmas produced throughout the Parthian period rarely weighed less than 3.5 g or more than 4.2 g.'
-			),
-			wiki('Parthian coinage', 'Parthian Empire (247 BC – 224 AD)')
+			PARTHIAN_ASSAYS(['12) Orodes I 57-38/37 BCE 75.6%', 'Mean 60.7%']),
+			GORDUS(
+				'They average 89% silver+gold by the streak method of analysis and only about 10% (11 of the 96) showed less than 80% Ag+Au.'
+			)
 		],
-		source: 'wiki-parthian'
-	}
+		source: PARTHIAN_SILVER
+	},
+	parthian([-37, -2], 'Phraates IV', 20, [3.83, 68.8], [2.69, 2.38, 2.77], 'C'),
+	parthian(
+		[-1, 39],
+		'Phraates V, Vonones I and Artabanus II',
+		13,
+		[3.7, 81],
+		[2.89, 2.85, 2.97],
+		'C'
+	),
+	parthian([40, 50], 'Vardanes I and Gotarzes II', 14, [3.64, 74.9], [2.81, 2.69, 2.84], 'C', [
+		PARTHIAN_ASSAYS(['29) Gotarzes II 40/41-51 CE 80.5%', 'Mean 77.6%'])
+	]),
+	parthian([51, 104], 'Vologases I to Pacorus II', 12, [3.6, 69.5], [2.44, 2.25, 2.64], 'C'),
+	parthian(
+		[105, 190],
+		'Mithridates IV, Vologases IV and Osroes II, standing for 105–190',
+		23,
+		[3.74, 73.1],
+		[2.62, 2.47, 2.83],
+		'C'
+	),
+	parthian([191, 224], 'The last kings', 7, [3.71, 62], [2.33, 2.15, 2.4], 'D')
 ];
 const KARSHAPANA_STANDARDS: Standard[] = [
 	{

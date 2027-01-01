@@ -7755,6 +7755,12 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		crop: { x: 0.51, y: 0, width: 0.49, height: 1 },
 		alt: 'Silver stater of Tarsus, about 378–372 BCE: the governor Datames on a stool, looking along an arrow, with a bow before him (Münzkabinett Berlin)'
 	},
+	'X-XLS': {
+		file: 'Lydia - king Kroisos - 561-520 BC - silver stater - foreparts of lion and bull - two quadrata incusa - Berlin MK AM 18216052.jpg',
+		shape: 'coin',
+		crop: { x: 0.14, y: 0.31, width: 0.74, height: 0.56 },
+		alt: 'Silver stater of Croesus or one of his successors, about 561–520 BCE: the foreparts of a lion and a bull (Münzkabinett Berlin)'
+	},
 	'X-XPS': {
 		file: 'Achemenid Siglos (5385122907).jpg',
 		shape: 'coin',
@@ -8551,6 +8557,32 @@ export const PICTURE_YEARS: Record<string, number> = {
  * like the rest.
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
+	'X-XCI': [
+		{
+			file: 'Persia - satrap Mazaios - 361-328 BC - silver stater - Baaltars - lion attacking bull over city walls - München SMS.jpg',
+			shape: 'coin',
+			alt: 'Silver stater of the governor Mazaeus, about 361–328 BCE: a lion attacks a bull above city walls (Staatliche Münzsammlung München)'
+		}
+	],
+	'X-XTP': [
+		{
+			file: 'PhoenicianSilverCoinTyre MelqartDolphin 347-346 BNF-Gallica.jpg',
+			shape: 'coin',
+			alt: 'Silver coin of Tyre, about 347–346 BCE: Melqart rides a winged sea-horse over waves and a dolphin; an owl with a crook and flail (Bibliothèque nationale de France)'
+		}
+	],
+	'X-XSI': [
+		{
+			file: 'Sidon - 420-410 BC - silver double shekel - Sidon with two lions - Persian king in chariot - Berlin MK BM 18200451.jpg',
+			shape: 'coin',
+			alt: 'Double shekel of Sidon, about 420–410 BCE: a galley before the city’s walls, with two lions below (Münzkabinett Berlin)'
+		},
+		{
+			file: 'Sidon - 342-341 BC - silver double shekel - galley - Persian king in quadriga - Berlin MK AM 18216657.jpg',
+			shape: 'coin',
+			alt: 'Double shekel of Sidon, about 342–341 BCE, of the lighter coinage: a war galley over waves (Münzkabinett Berlin)'
+		}
+	],
 	'X-BBS': [
 		{
 			file: 'Plan of a sugar works, Barbados, 1657 (Ligon)',

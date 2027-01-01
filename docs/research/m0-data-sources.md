@@ -6013,11 +6013,48 @@ Asked for by the user, from the Parthian drachm's page, which names the Attic an
 |                      | 357–333     | 8.60      | 99%                                | 8.5                 | C    |
 | Sidon, double shekel | 435–402     | 28.00     | 0.51–6.6% copper: 96.5%            | 27.0                | C    |
 |                      | 401–373     | 27.60     | The same                           | 26.6                | C    |
-|                      | 372–366     | 27.60     | Falling to 74.2%; the middle       | 23.6                | D    |
+|                      | 372–368     | 27.60     | Falling; about 93%                 | 25.7                | D    |
+|                      | 367–366     | 27.60     | 74.2%, one coin                    | 20.5                | D    |
 |                      | 365–333     | 25.70     | 99%                                | 25.4                | C    |
 
+- **Sidon's two accounts agree** (settled the same day). Duyrat and Ponting's “0.51 to 6.6%” copper and Elayi's 74.2% silver rest on one table, in Elayi and others (2007). Duyrat and Ponting chart its 20 coins (p. 11, Fig. 12, looked at on the page): the ninth has about 24.6% copper, which is Elayi's coin, and the sentence leaves it out. No coin lies between it and the next, at about 7% copper and lead. So the years of decline are taken at 93%, and only 367–366 at 74.2%. The chart gives no dates for its coins.
 - **Two cities, two currencies.** From 357 BCE Sidon's shekel weighed 12.8 g and Tyre's 8.6.
 - **The early Tyrian shekel isn't the later one** (`X-XTY`, 126 BCE – 66 CE). Tyre struck the coins of Alexander and of later kings between them. The later weight came with the kings' second coinage at Tyre, “no longer Attic, but approximates to the Ptolemaic”, and went on “even after Tyre regained its freedom” (Rogers 1927, a search engine's copy).
 - **Ends:** Alexander's coins replaced both in 333/332 BCE.
 - **The map** shows today's South Lebanon, dotted, for both.
 - **How the data was written:** with the builder's own code, as the full build can't run here.
+
+## The Parthian drachm's silver by reign (2027-01-01, R-184)
+
+Asked for by the user. It replaces one value for every year, 3.85 g taken as fine.
+
+**Sources:**
+
+- **[Gordus (2008)](https://www.parthia.com/parthia_stats_gordus.htm)**, 194 drachms in American collections, each with its king, its weight and its silver by neutrons. The table was read in a browser. Taking the coins of 2.5–6 g with one king and more than 10% silver gives exactly his 194. Four are under Arsaces II, at 55–85% silver; they look misplaced, so they aren't used.
+- **Caley (1955)**, 37 chemical assays, as [NumisWiki](https://www.forumancientcoins.com/numiswiki/view.asp?key=Silver+Content+of+Parthian+Drachms) lists them. The book's own site shows a check for robots.
+- **[Tandon](https://people.bu.edu/ptandon/Paratarajas.pdf)**, p. 32, for the first kings' weight.
+
+Each value is the median, over a reign's coins, of weight times silver (derived). The range is the middle half. The kings named are those whose coins were measured; they stand for the years shown.
+
+| Years       | Kings                                     | Coins | Weight, g | Silver, % | Silver, g | Range, g  | Tier |
+| ----------- | ----------------------------------------- | ----- | --------- | --------- | --------- | --------- | ---- |
+| 247–172 BCE | Arsaces I and after                       | –     | 4.1       | 94.6      | 3.88      | 3.69–4.03 | D    |
+| 171–139 BCE | Mithridates I                             | 16    | 4.05      | 92.2      | 3.73      | 3.47–3.97 | C    |
+| 138–124 BCE | Phraates II                               | 12    | 3.67      | 85.3      | 3.12      | 2.80–3.31 | C    |
+| 123–88 BCE  | Mithridates II                            | 45    | 3.97      | 88.3      | 3.45      | 3.26–3.61 | C    |
+| 87–58 BCE   | Sinatruces, Phraates III, Mithridates III | 28    | 3.90      | 79.0      | 2.99      | 2.78–3.19 | C    |
+| 57–39 BCE   | Orodes II                                 | –     | 3.83      | 67        | 2.57      | 2.32–2.83 | D    |
+| 38–3 BCE    | Phraates IV                               | 20    | 3.83      | 68.8      | 2.69      | 2.38–2.77 | C    |
+| 2 BCE – 39  | Phraates V, Vonones I, Artabanus II       | 13    | 3.70      | 81.0      | 2.89      | 2.85–2.97 | C    |
+| 40–50       | Vardanes I, Gotarzes II                   | 14    | 3.64      | 74.9      | 2.81      | 2.69–2.84 | C    |
+| 51–104      | Vologases I to Pacorus II                 | 12    | 3.60      | 69.5      | 2.44      | 2.25–2.64 | C    |
+| 105–190     | Mithridates IV, Vologases IV, Osroes II   | 23    | 3.74      | 73.1      | 2.62      | 2.47–2.83 | C    |
+| 191–224     | The last kings                            | 7     | 3.71      | 62.0      | 2.33      | 2.15–2.40 | D    |
+
+- **Why the neutron figures.** They are near Caley's chemistry: 92.2% against 91.7% for Mithridates I, 74.9% against 77.6% for Gotarzes II. Gordus's other method, from a streak of metal, reads 4–22 points higher, by reign.
+- **Orodes II** has no good neutron figures. Caley's thirteen coins average 60.7%. They may have been the worst of their hoard, Gordus thinks. Ninety-six of Sellwood's average 89% by the streak; less 15 points, the gap in the reigns on either side, about 74%. The middle is taken, 67%.
+- **Against an older view.** [Alram](https://www.kavehfarrokh.com/iranica/parthian-era/professor-m-alam-parthian-coinage/) has weight and fineness almost unchanged for four centuries outside the north-eastern mints. The coins measured don't bear that out.
+- **Limits.** The kings are those of Sellwood (1971), and some types have since been given to others. Collections favour good coins. Phraates II's one assay by Caley, 70.9%, is below Gordus's.
+- **Links** that compare silver were worked out again: Babylonian shekel, Seleucid drachm and Sasanian drachm. The Sasanian held about 1.7 times the last Parthian.
+
+**Pictures** of the Tarsus stater, both Phoenician coins and the Lydian silver stater (R-182) now show on their pages, from Commons. Their small icons need the full build.

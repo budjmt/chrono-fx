@@ -3468,8 +3468,7 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   Seleucid drachm (`X-XSE`, 312–63 BCE, the Attic 4.31 g, D), the Parthian drachm (`X-XPA`, 247 BCE–224 CE, 3.5–4.2 g
   taken as fine, D) and the punch-marked kārṣāpaṇa (`X-INA`, about 600–1 BCE, 3.3 g of silver, D). Display-only links:
   Lydian stater → daric (about 515 BCE), siglos → Athenian drachma (330 BCE, 1.21 by silver, derived), Athenian →
-  Seleucid drachm, Parthian → Sasanian drachm (224). Still open: assays of Parthian drachms (their silver fell under
-  the later kings, no figures found), Seleucid mint weights, the date the Croeseid was lightened, and prices in any of
+  Seleucid drachm, Parthian → Sasanian drachm (224). Still open: (assays of Parthian drachms: done 2027-01-01, R-184) Seleucid mint weights, the date the Croeseid was lightened, and prices in any of
   these coins.
 - 2026-12-15: the Imperial ruble (`X-RUE`) now has values before its yearly rates (1839), by its silver: about 25–26 g
   in 1704–1710 (Spasskii 1962, p. 45, from the 2010 archived copy; Russian Wikipedia), C; 20.74 g by the standard of
@@ -8239,7 +8238,7 @@ Rome, Wales, Scotland and Iceland were added on 2026-12-31 ([evidence and reason
 
 P3 · Suited to: any · Origin: user questions of 2026-12-31 · No brief
 
-**Done 2027-01-01 (Claude Code):** the Lydian silver stater (`X-XLS`), 550–501 BCE, 10.7 g of silver, D, from [Wikipedia, "Croeseid"](https://en.wikipedia.org/wiki/Croeseid). Its half, 5.35 g, is what numismatists call the siglos: [the ANU Classics Museum](https://slll.cass.anu.edu.au/classics-museum/catalogue/objects/siglos-kroisos-croesus-lydia-196811) has twenty to the gold stater. Wikipedia's "0.5 Lydian Siglos of 10.73–10.92 grams" means the full stater. It has no picture yet.
+**Done 2027-01-01 (Claude Code):** the Lydian silver stater (`X-XLS`), 550–501 BCE, 10.7 g of silver, D, from [Wikipedia, "Croeseid"](https://en.wikipedia.org/wiki/Croeseid). Its half, 5.35 g, is what numismatists call the siglos: [the ANU Classics Museum](https://slll.cass.anu.edu.au/classics-museum/catalogue/objects/siglos-kroisos-croesus-lydia-196811) has twenty to the gold stater. Wikipedia's "0.5 Lydian Siglos of 10.73–10.92 grams" means the full stater. Its picture was added later that day.
 
 **Done 2027-01-01 (Claude Code):** the governors' coin, as the Tarsus stater (`X-XCI`), 386–334 BCE, about 9.6–10.1 g of silver, D and C. [The evidence](m0-data-sources.md#the-persian-governors-stater-of-tarsus-2027-01-01-r-182) has the weights, the assay and which coins the Parthian drachm copied. Its page now links to it.
 
@@ -8269,11 +8268,13 @@ P3 · Suited to: any · Origin: user questions of 2027-01-01 · No brief
 
 **Done 2027-01-01 (Claude Code):** both links, a note beside the quotation, and two currencies: the early Tyrian shekel (`X-XTP`, 450–333 BCE) and the Sidonian double shekel (`X-XSI`, 435–333 BCE). [The evidence](m0-data-sources.md#the-shekels-of-tyre-and-sidon-under-persia-2027-01-01-r-184) has the weights and the silver.
 
+**Also done 2027-01-01 (Claude Code):** Sidon's copper, where the two accounts turned out to rest on the same coins; [the Parthian drachm's silver by reign](m0-data-sources.md#the-parthian-drachms-silver-by-reign-2027-01-01-r-184), from 3.9 to 2.3 g; and pictures.
+
 **Open:**
 
 - **When Tyre's silver fell.** It went from very pure to 65.9% before about 357 BCE; no year is given for the start. Elayi and others (2008), _Numismatic Chronicle_ 168, 15–20, has the coins analysed one by one.
-- **Sidon's copper.** Duyrat and Ponting give up to 6.6% before about 365 BCE, and Elayi 25.8% in 366. Both rest on Elayi and others (2007), _American Journal of Numismatics_ 19, 1–8, to be read.
-- **The Parthian drachm's value falls too.** The app has 3.85 g for every year; [Tandon](https://people.bu.edu/ptandon/Paratarajas.pdf), p. 32, plots averages from about 4.1 to 3.5 g.
+  [Duyrat and Ponting](https://ora.ox.ac.uk/objects/uuid:d012fdb4-bd65-4a73-ae9b-db8fcaaf40d4), p. 12, Fig. 13, chart those 39 coins, without dates.
+- **Parthian silver, to firm up:** the coins before Mithridates I, and Orodes II, whose two sets of coins disagree. Caley (1955), Table XVIII, is to be read on the page.
 - **Byblos and Arwad** struck their own coins as well.
 - **To check on the page:** Rogers (1927), whose site shows a check for robots. Its words come from a search engine's copy.
-- **Pictures** are chosen for both and come with the next full build.
+- **Small icons** for both, the Tarsus stater and the Lydian silver stater come with the next full build. Their pictures already show.

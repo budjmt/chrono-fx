@@ -3463,7 +3463,7 @@ export const LINEAGE: LineageLink[] = [
 		regional: true,
 		note: 'Egypt’s next currency in the catalogue, after the Ptolemies “introduced standard coinage to Egypt”. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the gold deben’s silver value (c. 2125 BCE, its only point) with the drachm’s first (c. 230 BCE) (derived).'
 	}),
-	link('X-XBS', 'X-XPA', '-0060', 0.45833, 'D', {
+	link('X-XBS', 'X-XPA', '-0060', 0.35595, 'D', {
 		...WIKI('Iran', '2026-12-16'),
 		informational: true,
 		regional: true,
@@ -4053,10 +4053,10 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: '“After Egypt was annexed into the Roman Empire and the Ptolemaic dynasty ceased to exist, its currency still remained in circulation”; Roman Egypt kept a closed system of tetradrachms reckoned equal to the denarius. By the app’s values in 30 BCE, about 3.1 Ptolemaic drachms to the denarius (derived).'
 	}),
-	link('X-XSE', 'X-XPA', '-0140', 0.89327, 'D', {
+	link('X-XSE', 'X-XPA', '-0140', 0.86543, 'D', {
 		...WIKI('Parthian coinage', '2026-12-16'),
 		informational: true,
-		note: 'The Parthians took Seleucia in 141 BCE, and “Parthian coinage was based on Seleucid and Achaemenid satrapal coinage”. By silver in 62 BCE, about 0.89 Seleucid drachm to the Parthian (derived). Syria went to Rome in 63 BCE.'
+		note: 'The Parthians took Seleucia in 141 BCE, and “Parthian coinage was based on Seleucid and Achaemenid satrapal coinage”. By silver in 141 BCE, about 0.87 Seleucid drachm to the Parthian (derived). Syria went to Rome in 63 BCE.'
 	}),
 	link('X-XSN', 'X-XDH', '0698', 0.698, 'D', {
 		...WIKI('Sasanian coinage', '2026-12-16'),
@@ -6135,10 +6135,10 @@ export const LINEAGE: LineageLink[] = [
 		alongside: true,
 		note: 'The Seleucid drachm kept the Attic standard of Alexander’s coinage. Each converts by its own silver, not through this link.'
 	}),
-	link('X-XPA', 'X-XSN', '0224', 1, 'C', {
+	link('X-XPA', 'X-XSN', '0224', 1.7167, 'D', {
 		...WIKI('Sasanian coinage', '2026-12-15'),
 		informational: true,
-		note: 'The Sasanian drachm went on from the Parthian. Each converts by its own silver, not through this link.'
+		note: 'The Sasanian drachm went on from the Parthian, of better silver. By silver in 224, 4.0 g against about 2.3 g, 1.7 Parthian drachms to the Sasanian (derived). Each converts by its own silver, not through this link.'
 	}),
 	// More predecessors (2026-12-15), each from its article; quotes checked (ANCIENT_LINK_QUOTES).
 	link('INR', 'X-MMR', '1937', 1, 'B', {

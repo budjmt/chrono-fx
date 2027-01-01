@@ -6090,12 +6090,14 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(g('X-XTP', -380, 'XAG'), 13.3 * 0.725, 1e-5);
 		near(g('X-XTP', -340, 'XAG'), 8.6 * 0.99, 1e-5);
 		near(g('X-XSI', -430, 'XAG'), 28 * 0.965, 1e-5);
-		near(g('X-XSI', -368, 'XAG'), (27.6 * (0.965 + 0.742)) / 2, 1e-5);
+		near(g('X-XSI', -368, 'XAG'), 27.6 * 0.93, 1e-5);
+		near(g('X-XSI', -366, 'XAG'), 27.6 * 0.742, 1e-5);
 		near(g('X-XSI', -340, 'XAG'), 25.7 * 0.99, 1e-5);
 		for (const [id, year, tier] of [
 			['X-XTP', -380, 'D'],
 			['X-XTP', -340, 'C'],
 			['X-XSI', -368, 'D'],
+			['X-XSI', -366, 'D'],
 			['X-XSI', -340, 'C']
 		] as const)
 			expect(run(1, id, year, 'XAG', year, 'cti'), `${id} ${year}`).toMatchObject({ tier });
@@ -6106,7 +6108,24 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1, 'X-XPS', -450, 'XAG', -450, 'cti')).toMatchObject({ tier: 'C' });
 		near(g('X-XPS', -350, 'XAG'), 5.5 * 0.945, 1e-5);
 		near(g('X-XSE', -250, 'XAG'), 4.31, 1e-5);
-		near(g('X-XPA', 0, 'XAG'), 3.85, 1e-5);
+		// The Parthian drachm's silver by reign (R-184), from coins measured one by one.
+		for (const [year, grams, tier] of [
+			[-246, 4.1 * 0.946, 'D'],
+			[-150, 3.73, 'C'],
+			[-130, 3.12, 'C'],
+			[-100, 3.45, 'C'],
+			[-60, 2.99, 'C'],
+			[-50, 3.83 * 0.67, 'D'],
+			[-20, 2.69, 'C'],
+			[0, 2.89, 'C'],
+			[45, 2.81, 'C'],
+			[90, 2.44, 'C'],
+			[150, 2.62, 'C'],
+			[224, 2.33, 'D']
+		] as const) {
+			near(g('X-XPA', year, 'XAG'), grams, 1e-5);
+			expect(run(1, 'X-XPA', year, 'XAG', year, 'cti'), `X-XPA ${year}`).toMatchObject({ tier });
+		}
 		near(g('X-INA', -250, 'XAG'), 3.3, 1e-5);
 		expect(run(1, 'X-INA', -250, 'XAG', -250, 'cti')).toMatchObject({ tier: 'D' });
 	});

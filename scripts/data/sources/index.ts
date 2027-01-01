@@ -6799,17 +6799,20 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2027-01-01'
 		}
 	},
-	'wiki-parthian': {
-		id: 'wiki-parthian',
-		name: 'Wikipedia — Parthian Empire (the Parthian drachm of 3.5–4.2 g)',
-		url: 'https://en.wikipedia.org/wiki/Parthian_Empire',
-		license: 'CC BY-SA 4.0',
+	'gordus-parthian': {
+		id: 'gordus-parthian',
+		name: 'A. A. Gordus (2008), with Caley’s assays: the silver of the Parthian drachm',
+		url: 'https://www.parthia.com/parthia_stats_gordus.htm',
+		license: 'Figures cited as facts',
 		ref: {
 			type: 'webpage',
-			title: 'Parthian Empire',
-			container: 'Wikipedia',
-			url: 'https://en.wikipedia.org/wiki/Parthian_Empire',
-			retrieved: '2026-12-15'
+			author: 'Gordus, A. A.',
+			date: '2008',
+			title: 'Parthian Coin Metrological Analysis',
+			container: 'Parthia.com',
+			detail: '194 drachms, each with its king, weight and silver; medians derived here',
+			url: 'https://www.parthia.com/parthia_stats_gordus.htm',
+			retrieved: '2027-01-01'
 		}
 	},
 	'wiki-karshapana': {
