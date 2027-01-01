@@ -2147,19 +2147,19 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'The coins Tyre and Sidon struck under Persian rule, by median weight and measured silver. Sidon’s double shekel, 435–333 BCE: C, and D for 372–366, when it was debased, in the end to 74.2%. Tyre’s shekel, 450–333 BCE: C from about 357, when it became lighter and nearly pure; D before, as its silver fell to 65.9% at a pace that isn’t known.'
+			'The coins Tyre, Sidon, Byblos and Arwad struck under Persian rule, by median weight and measured silver. Sidon’s double shekel, 435–333 BCE: C, and D for 372–366, when it was debased, in the end to 74.2%. Tyre’s shekel, 450–333 BCE: C from about 357, when it became lighter and nearly pure; D before, as its silver fell to 65.9% at a pace that isn’t known. Byblos’s shekel, 450–333 BCE: C from 400, when it was of more than 99% silver; D before. Arwad’s, 440–333 BCE: C from 410, D before.'
 	},
 	'tarsus-staters': {
 		group: 'fx',
 		tier: 'D',
 		context:
-			'The silver stater that Persian governors struck at Tarsus, 386–334 BCE: the median weight of 35 to 104 coins for each governor, 10.2 to 10.75 g. Its silver, about 94%, is from one assay of 1874 and the figure for the Persian siglos, so C under Mazaeus, whose coin was assayed, and D before him.'
+			'The silver stater that Persian governors struck at Tarsus, 386–334 BCE: the median weight of 35 to 104 coins for each governor, 10.2 to 10.75 g. Its silver, about 94%, is from two assays of 1874 and the figure for the Persian siglos: C for Pharnabazus and Mazaeus, whose kinds of coin were assayed, and D for the others.'
 	},
 	'gordus-parthian': {
 		group: 'fx',
 		tier: 'C',
 		context:
-			'The Parthian silver drachm, 247 BCE–224 CE: the median silver of 190 coins, each weighed and measured, by reign. It falls from 3.7 g under Mithridates I to 2.3 g at the end. Caley’s chemical assays give nearly the same for Mithridates I and Gotarzes II. C; D before 171 BCE, under Orodes II and after 190, where coins are few or disagree.'
+			'The Parthian silver drachm, 247 BCE–224 CE: the median silver of 190 coins, each weighed and measured, by reign. It falls from 3.7 g under Mithridates I to 2.3 g at the end. Caley’s chemical assays give nearly the same for Mithridates I and Gotarzes II. Under Orodes II it is the median of 144 coins of one hoard (Caley). C; D before 171 BCE and after 190, where coins are few.'
 	},
 	'wiki-karshapana': {
 		group: 'fx',

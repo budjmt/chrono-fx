@@ -231,13 +231,20 @@ export const NOTES: Note[] = [
 		id: 'X-XTP',
 		text: 'This isn’t the Tyrian shekel of 126 BCE and after. Two centuries lie between them, in which Tyre struck the coins of Alexander and of later kings. The early shekel lost a third of its weight about 357 BCE; the later one is heavier, on a weight that came from the Ptolemies.',
 		cites: [
-			read(
-				'Rogers, E. (1927). The Second and Third Seleucid Coinage of Tyre. Numismatic Notes and Monographs, 34. New York: American Numismatic Society',
-				'https://numismatics.org/digitallibrary/ark:/53695/nnan66206',
-				[
-					'The remarkable feature of the second coinage of Tyre is the weight. It is no longer Attic, but approximates to the Ptolemaic.',
-					'At all events the same standard was continued, even after Tyre regained its freedom'
-				]
+			doc('rogers-1927', [
+				'The remarkable feature of the second coinage of Tyre is the weight. It is no longer Attic, but approximates to the Ptolemaic.',
+				'At all events the same standard was continued',
+				'even after Tyre regained its freedom, upon autonomous issues'
+			])
+		]
+	},
+	{
+		id: 'X-XAW',
+		text: 'Arwad went its own way. The other Phoenician cities struck heavy shekels of 13–14 g, while Arwad took the Persian weight that Cyprus and Cilicia used, about three-quarters of theirs.',
+		cites: [
+			doc(
+				'head-1911-phoenicia',
+				'Aradus, on the other hand, the most northern town on the Phoenician coast, accommodated her money to the standard which prevailed in Cyprus and Cilicia, striking shekels of about 168 grs. equivalent to three-quarters of the Tyrian and Sidonian shekel.'
 			)
 		]
 	},

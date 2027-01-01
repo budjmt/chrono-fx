@@ -1104,6 +1104,8 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-XLS': ['TR'], // its silver (R-182)
 	'X-XTP': ['LB'], // Tyre (R-184)
 	'X-XSI': ['LB'], // Sidon (R-184)
+	'X-XBY': ['LB'], // Byblos (R-184)
+	'X-XAW': ['SY'], // Arwad (R-184)
 	'X-XCI': ['TR'], // the Persian governors' silver at Tarsus, in southern Turkey (R-182)
 	'X-XPS': ['IR', 'TR', 'IQ', 'EG'], // the Achaemenid empire, as the daric
 	'X-XSE': ['SY', 'IQ', 'IR', 'TR', 'LB'], // the Seleucid empire
@@ -1289,6 +1291,8 @@ export const PLACES: Record<string, string[]> = {
 	'X-XCI': ['Tarsus', 'Cilicia'],
 	'X-XTP': ['Tyre'],
 	'X-XSI': ['Sidon'],
+	'X-XBY': ['Byblos'],
+	'X-XAW': ['Arwad'],
 	'X-XPA': ['Parthia'],
 	'X-INA': ['Ganges'],
 	'X-XFF': ['Florence'],
@@ -7756,6 +7760,16 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		crop: { x: 0.04, y: 0.06, width: 0.45, height: 0.63 },
 		alt: 'Double shekel of Baalshillem II of Sidon, about 401–365 BCE: a war galley over waves'
 	},
+	'X-XBY': {
+		file: 'Monnaie - Tétradrachme, argent, Byblos, Phénicie, Ozbaal - btv1b8479812r (1 of 2).jpg',
+		shape: 'coin',
+		alt: 'Shekel of King Ozbaal of Byblos, about 400–370 BCE: a war galley with three helmeted soldiers above a winged sea-horse and a murex shell (Bibliothèque nationale de France)'
+	},
+	'X-XAW': {
+		file: 'Monnaie - Sicle, argent, Arados (Arwad), Phénicie - btv1b10322867f (1 of 2).jpg',
+		shape: 'coin',
+		alt: 'Shekel of Arwad, 4th century BCE: the bearded head of a god in a laurel wreath (Bibliothèque nationale de France)'
+	},
 	'X-XCI': {
 		file: 'Persischer Satrap- Tarkuwarma-Datames - Münzkabinett, Berlin - 5477714.jpg',
 		shape: 'coin',
@@ -8588,6 +8602,20 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Sidon - 342-341 BC - silver double shekel - galley - Persian king in quadriga - Berlin MK AM 18216657.jpg',
 			shape: 'coin',
 			alt: 'Double shekel of Sidon, about 342–341 BCE, of the lighter coinage: a war galley over waves (Münzkabinett Berlin)'
+		}
+	],
+	'X-XBY': [
+		{
+			file: "Monnaie - Sicle, argent, Byblos, Phénicie, Elp'al - btv1b8535985w (1 of 2).jpg",
+			shape: 'coin',
+			alt: 'Shekel of King Elpaal of Byblos, about 420–400 BCE: a war galley with helmeted soldiers above a winged sea-horse (Bibliothèque nationale de France)'
+		}
+	],
+	'X-XAW': [
+		{
+			file: 'Monnaie - Sicle, argent, Arados (Arwad), Phénicie - btv1b8479797h (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Shekel of Arwad, 4th century BCE: a war galley over waves, with letters above (Bibliothèque nationale de France)'
 		}
 	],
 	'X-BBS': [

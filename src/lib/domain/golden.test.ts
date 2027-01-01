@@ -6104,7 +6104,9 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(g('X-XCI', -375, 'XAG'), 10.64 * 0.94, 1e-5);
 		near(g('X-XCI', -365, 'XAG'), 10.5 * 0.94, 1e-5);
 		near(g('X-XCI', -350, 'XAG'), 10.75 * 0.94, 1e-5);
+		// A coin of Pharnabazus's kind and one of Mazaeus's were assayed in 1874.
 		expect(run(1, 'X-XCI', -365, 'XAG', -365, 'cti')).toMatchObject({ tier: 'D' });
+		expect(run(1, 'X-XCI', -375, 'XAG', -375, 'cti')).toMatchObject({ tier: 'C' });
 		expect(run(1, 'X-XCI', -350, 'XAG', -350, 'cti')).toMatchObject({ tier: 'C' });
 		near(amount(run(1, 'X-XCI', -350, 'X-XPS', -350, 'cti')), 2, 0.05);
 		for (const year of [-386, -332])
@@ -6128,6 +6130,26 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		// A double shekel of Sidon was three of Tyre's lighter shekels; the later Tyrian shekel is another coin.
 		near(amount(run(1, 'X-XSI', -340, 'X-XTP', -340, 'cti')), 3, 0.01);
 		expect(run(1, 'X-XTP', -200, 'XAG', -200, 'cti').ok).toBe(false);
+		// Byblos raised its shekel twice and went back; Arwad kept to the Persian weight.
+		for (const [id, year, grams, tier] of [
+			['X-XBY', -440, 9.42 * 0.98, 'D'],
+			['X-XBY', -425, 13.66 * 0.98, 'D'],
+			['X-XBY', -410, 14.21 * 0.945, 'D'],
+			['X-XBY', -350, 13.18 * 0.99, 'C'],
+			['X-XAW', -430, 10.48 * 0.985, 'D'],
+			['X-XAW', -370, 10.48 * 0.965, 'C'],
+			['X-XAW', -335, 10.07 * 0.989, 'C']
+		] as const) {
+			near(g(id, year, 'XAG'), grams, 1e-5);
+			expect(run(1, id, year, 'XAG', year, 'cti'), `${id} ${year}`).toMatchObject({ tier });
+		}
+		for (const [id, year] of [
+			['X-XBY', -450],
+			['X-XBY', -331],
+			['X-XAW', -440],
+			['X-XAW', -331]
+		] as const)
+			expect(run(1, id, year, 'XAG', year, 'cti').ok, `${id} ${year}`).toBe(false);
 		near(g('X-XPS', -450, 'XAG'), 5.5 * 0.975, 1e-5);
 		expect(run(1, 'X-XPS', -450, 'XAG', -450, 'cti')).toMatchObject({ tier: 'C' });
 		near(g('X-XPS', -350, 'XAG'), 5.5 * 0.945, 1e-5);
@@ -6139,7 +6161,8 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 			[-130, 3.12, 'C'],
 			[-100, 3.45, 'C'],
 			[-60, 2.99, 'C'],
-			[-50, 3.83 * 0.67, 'D'],
+			// Orodes II: 144 coins of one hoard, each measured (Caley 1955, Table XLIII).
+			[-50, 2.4, 'C'],
 			[-20, 2.69, 'C'],
 			[0, 2.89, 'C'],
 			[45, 2.81, 'C'],

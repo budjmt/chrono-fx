@@ -3641,6 +3641,39 @@ export const DOCS: Record<
 		text: 'https://snible.org/coins/hn/corinthia.html',
 		html: true
 	},
+	'head-1911-phoenicia': {
+		citation:
+			'Head, B. V. (1911). Historia Numorum (2nd ed.). Oxford: Clarendon Press, pp. 773 and 788–791',
+		url: 'https://snible.org/coins/hn/syria.html',
+		text: 'https://snible.org/coins/hn/syria.html',
+		html: true
+	},
+	'arrian-chinnock': {
+		citation: 'Arrian, The Anabasis of Alexander, book 2, chapter 20 (trans. E. J. Chinnock, 1884)',
+		url: 'https://en.wikisource.org/wiki/The_Anabasis_of_Alexander/Book_II/Chapter_XX',
+		text: 'https://en.wikisource.org/wiki/The_Anabasis_of_Alexander/Book_II/Chapter_XX',
+		html: true
+	},
+	'arrian-chinnock-13': {
+		citation: 'Arrian, The Anabasis of Alexander, book 2, chapter 13 (trans. E. J. Chinnock, 1884)',
+		url: 'https://en.wikisource.org/wiki/The_Anabasis_of_Alexander/Book_II/Chapter_XIII',
+		text: 'https://en.wikisource.org/wiki/The_Anabasis_of_Alexander/Book_II/Chapter_XIII',
+		html: true
+	},
+	'caley-1955': {
+		citation:
+			'Caley, E. R. (1955). Chemical Composition of Parthian Coins. Numismatic Notes and Monographs, 129. New York: American Numismatic Society',
+		url: 'https://numismatics.org/digitallibrary/ark:/53695/nnan27892',
+		text: 'https://numismatics.org/digitallibrary/ark:/53695/nnan27892',
+		html: true
+	},
+	'rogers-1927': {
+		citation:
+			'Rogers, E. (1927). The Second and Third Seleucid Coinage of Tyre. Numismatic Notes and Monographs, 34. New York: American Numismatic Society',
+		url: 'https://numismatics.org/digitallibrary/ark:/53695/nnan66206',
+		text: 'https://numismatics.org/digitallibrary/ark:/53695/nnan66206',
+		html: true
+	},
 	'head-1911-parthia': {
 		citation:
 			'Head, B. V. (1911). Historia Numorum (2nd ed.). Oxford: Clarendon Press, pp. 817–818',

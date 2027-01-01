@@ -2037,6 +2037,54 @@ export const ANCIENT: Currency[] = [
 		metal: 'XAG'
 	},
 	{
+		id: 'X-XBY',
+		name: 'Byblos shekel',
+		aliases: [
+			'shekel',
+			'sheqel',
+			'double siglos',
+			'Byblus',
+			'Gebal',
+			'Gubal',
+			'Phoenicia',
+			'Elpaal',
+			'Ozbaal',
+			'Azbaal',
+			'Achaemenid'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// The city's own silver under Persia (R-184), from a little before 450 BCE until Alexander came, 333/332.
+		validFrom: -449,
+		validTo: -332,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
+		id: 'X-XAW',
+		name: 'Arwad shekel',
+		aliases: [
+			'shekel',
+			'sheqel',
+			'stater',
+			'Arados',
+			'Aradus',
+			'Phoenicia',
+			'Gerashtart',
+			'Gerostratus',
+			'Achaemenid'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// The island city's silver under Persia (R-184), from about 440 BCE until Alexander came, 333/332.
+		validFrom: -439,
+		validTo: -332,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
 		id: 'X-XPS',
 		name: 'Persian siglos',
 		aliases: [
@@ -14518,6 +14566,13 @@ const SIGLOS_STANDARDS: Standard[] = [
 	}
 ];
 
+/** A mint's median weight in the KBR's database of ancient silver coins (R-184). */
+const SILVER_MEDIAN = (title: string, grams: string) =>
+	read(
+		`SILVER (KBR, Brussels), “${title}”`,
+		`https://silver.kbr.be/${encodeURI(title.replaceAll(' ', '_'))}`,
+		`Median weight in grams ${grams}`
+	);
 /** Weights of 328 staters by governor: medians, and the years of each (R-182). */
 const TARSUS_WEIGHTS = (row: string, years: string) =>
 	read(
@@ -14525,18 +14580,23 @@ const TARSUS_WEIGHTS = (row: string, years: string) =>
 		'https://dismountingrider.info/weight-analyses/comparative-analyses/comparative-analyses-aspendos-tarsos-cilicia-trachea/',
 		[row, years]
 	);
-/** Read in a search engine's copy of the paper, as its page is behind a check for robots. */
-export const TARSUS_ASSAY = read(
-	'Petac, E., Niculescu, G., & Georgescu, M., “XRF analysis on Persian sigloi”',
-	'https://www.academia.edu/2556710/XRF_analysis_on_Persian_sigloi',
-	'almost the same fineness (93,40%) as that of the Mazaios siglos (361-334 BC) analyzed by von Rauch'
-);
+/**
+ * Assays made at the Prussian mint; read from the page images (R-182, R-184).
+ * Its value of each coin, in Silbergroschen, gives the silver where no weight is printed: 30 thalers of 30
+ * to 500 g of fine silver, so 0.556 g each.
+ */
+const RAUCH = (page: number, quote: string | string[]) =>
+	read(
+		`Rauch, A. von (1874). Metallwerth griechischer Münzen. Zeitschrift für Numismatik, 1, p. ${page}`,
+		'https://archive.org/details/dli.ministry.24989',
+		quote
+	);
 export const TARSUS_EGYPT = read(
 	'Lawrence University, Ottilia Buerger Collection, no. 38: stater of Tarsos',
 	'https://www2.lawrence.edu/dept/art/BUERGER/catalogue/038.html',
 	"In the 370's the mint at Tarsos issued coins for the satraps (provincial Persian governors) Pharnabazus and Datames, joint commanders of an expedition to recapture Egypt. For this purpose they issued a large number of coins apparently designed to appeal simultaneously to their own subjects and to the Greek mercenaries in the force."
 );
-/** Between an assay of 1874 and Wikipedia's 94–95% for the siglos by the middle of the century. */
+/** The two staters assayed in 1874 had 94.2% and 93.4%; Wikipedia has 94–95% for the siglos by the middle of the century. */
 const TARSUS_FINENESS = 0.94;
 const tarsus = (
 	years: [Year, Year],
@@ -14544,23 +14604,52 @@ const tarsus = (
 	median: number,
 	coins: number,
 	tier: Tier,
-	cites: Citation[]
+	cites: Citation[],
+	{ heaviest = median, also = '' } = {}
 ): Standard => ({
 	years,
 	grams: median * TARSUS_FINENESS,
 	low: median * 0.934,
-	high: median * 0.95,
+	high: heaviest * 0.95,
 	tier,
-	how: `${who}: ${median.toFixed(2)} g, the median of ${coins} coins, at about 94% silver: ${(median * TARSUS_FINENESS).toFixed(2)} g of silver (derived). The fineness is between 93.4%, one assay of a coin of Mazaeus, and the 94–95% given for the siglos by the middle of the century.`,
-	cites: [...cites, TARSUS_ASSAY, SIGLOS],
+	how: `${who}: ${median.toFixed(2)} g, the median of ${coins} coins, at about 94% silver: ${(median * TARSUS_FINENESS).toFixed(2)} g of silver (derived). Two of the governors’ coins were assayed: one of the type of Pharnabazus had 94.2% silver, and one of Mazaeus’s, of Tarsus, 93.4%.${also}`,
+	cites: [
+		...cites,
+		RAUCH(38, [
+			'Cilicia. Persisch. Satrap. Av. Behelmt. K. Rv. Sitz. Jupiter … 942',
+			'Cilicia. Tarsus. Av. Sitz. Jup. Rv. Löwe Stier zerreissend … 934'
+		]),
+		SIGLOS
+	],
 	source: 'tarsus-staters'
 });
-/** The governors overlapped: each year has the one who began last. Only Mazaeus's silver was assayed. */
+/**
+ * The governors overlapped: each year has the one who began last. C where a coin of the governor's type was
+ * assayed: a helmeted head with the seated Baal is Pharnabazus's (SILVER, “Tarsus (Pharnabazus)”), the lion and
+ * bull Mazaeus's.
+ */
 const TARSUS_STANDARDS: Standard[] = [
-	tarsus([-385, -380], 'Struck for Tiribazus', 10.22, 35, 'D', [
-		TARSUS_WEIGHTS('Tarsos, Tiribazos 35 10.15 10.22 0.41 0.55 0.04', 'Tiribazos 388 – 380 BC')
-	]),
-	tarsus([-379, -373], 'Struck for Pharnabazus', 10.64, 87, 'D', [
+	tarsus(
+		[-385, -380],
+		'Struck for Tiribazus',
+		10.22,
+		35,
+		'D',
+		[
+			TARSUS_WEIGHTS('Tarsos, Tiribazos 35 10.15 10.22 0.41 0.55 0.04', 'Tiribazos 388 – 380 BC'),
+			...['Mallus', 'Issus', 'Soli'].map((town) =>
+				SILVER_MEDIAN(
+					`${town} (Tiribazus), silver, double sigloi (standing Baal/Ahura Mazda) (388-380 BCE)`,
+					'10.60'
+				)
+			)
+		],
+		{
+			heaviest: 10.6,
+			also: ' Mallus, Issus and Soli struck the same coin for him, with a median of 10.60 g in each town.'
+		}
+	),
+	tarsus([-379, -373], 'Struck for Pharnabazus', 10.64, 87, 'C', [
 		TARSUS_WEIGHTS(
 			'Tarsos, Pharnabazos 87 10.52 10.64 0.38 0.29 0.04',
 			'Pharnabazos 380 – 374/3 BC'
@@ -14577,13 +14666,6 @@ const TARSUS_STANDARDS: Standard[] = [
 	])
 ];
 
-/** A mint's median weight in the KBR's database of ancient silver coins (R-184). */
-const SILVER_MEDIAN = (title: string, grams: string) =>
-	read(
-		`SILVER (KBR, Brussels), “${title}”`,
-		`https://silver.kbr.be/${encodeURI(title.replaceAll(' ', '_'))}`,
-		`Median weight in grams ${grams}`
-	);
 const ELAYI_2016 = 'https://open.rstfen.cnr.it/index.php/rsf/article/view/46';
 /** Its English abstract, and the French text, pp. 77–78. */
 export const ELAYI_DEVALUED = read(
@@ -14600,9 +14682,9 @@ const ELAYI_TEXT = (page: number, quote: string | string[]) =>
 		'https://open.rstfen.cnr.it/index.php/rsf/article/download/46/24/192',
 		quote
 	);
-const DUYRAT_PONTING = (quote: string) =>
+const DUYRAT_PONTING = (quote: string | string[], page = 10) =>
 	read(
-		'Duyrat, F., & Ponting, M., North and South: two regional cultures of silver minting in the Levant, p. 10',
+		`Duyrat, F., & Ponting, M., North and South: two regional cultures of silver minting in the Levant, p. ${page}`,
 		'https://ora.ox.ac.uk/objects/uuid:d012fdb4-bd65-4a73-ae9b-db8fcaaf40d4',
 		quote
 	);
@@ -14741,7 +14823,140 @@ const SIDON_STANDARDS: Standard[] = [
 		source: PHOENICIAN
 	}
 ];
-/** What both cities' coins looked like, for their histories. */
+const COUNTED_BYBLOS =
+	'In Byblus, Series IV.1 (end of the fifth century) was the most alloyed with 1.4 to 5.7% copper';
+/**
+ * Byblos raised its shekel twice, alloyed the heaviest, and went back (R-184). Elayi's weights and silver;
+ * p. 78 prints “335-325” for the first rise, where p. 74 has 435–425 for the same coins.
+ */
+const BYBLOS_STANDARDS: Standard[] = [
+	{
+		years: [-449, -430],
+		grams: 9.42 * 0.98,
+		low: 9.42 * 0.95,
+		high: 9.42 * 0.995,
+		tier: 'D',
+		how: `The first shekel, 9.42 g. Its silver isn’t given, but it was less alloyed than the coins of the end of the century, with 1.4–5.7% copper, so 98% is taken: ${(9.42 * 0.98).toFixed(2)} g of silver (derived).`,
+		cites: [
+			ELAYI_TEXT(78, [
+				'L’inauguration de son monnayage un peu avant 450',
+				'augmenta le poids du sicle de 9,42 à 13,66 g'
+			]),
+			DUYRAT_PONTING(COUNTED_BYBLOS)
+		],
+		source: PHOENICIAN
+	},
+	{
+		years: [-429, -420],
+		grams: 13.66 * 0.98,
+		low: 13.2 * 0.95,
+		high: 13.66 * 0.995,
+		tier: 'D',
+		how: `From about 430 BCE a heavier shekel, 13.66 g, as the city built a war fleet. Its silver isn’t given; 98% is taken, as before: ${(13.66 * 0.98).toFixed(1)} g of silver (derived).`,
+		cites: [
+			ELAYI_TEXT(78, 'augmenta le poids du sicle de 9,42 à 13,66 g'),
+			ELAYI_TEXT(74, 'de 435-425 pour Byblos'),
+			SILVER_MEDIAN('S 1834 - Byblus (uncertain king), silver, shekels (430-420 BCE)', '13.20'),
+			DUYRAT_PONTING(COUNTED_BYBLOS)
+		],
+		source: PHOENICIAN
+	},
+	{
+		years: [-419, -400],
+		grams: 14.21 * 0.945,
+		low: 14.21 * 0.916,
+		high: 14.21 * 0.98,
+		tier: 'D',
+		how: `King Elpaal raised the shekel to 14.21 g, then put copper in it, down to 91.6% silver. When isn’t known, so the middle is taken, 94.5%: ${(14.21 * 0.945).toFixed(1)} g of silver (derived).`,
+		cites: [
+			ELAYI_TEXT(78, 'le poids du sicle de 13,66 à 14,21 g'),
+			ELAYI_TEXT(79, 'il diminua la quantité d’argent du sicle d’environ 1g (91,6%)'),
+			DUYRAT_PONTING(COUNTED_BYBLOS)
+		],
+		source: PHOENICIAN
+	},
+	{
+		years: [-399, -332],
+		grams: 13.18 * 0.99,
+		low: 13 * 0.99,
+		high: 13.3 * 0.995,
+		tier: 'C',
+		how: `King Ozbaal took the shekel back to 13.18 g, of silver “almost pure, of more than 99%”: ${(13.18 * 0.99).toFixed(2)} g of silver (derived). The last king’s coins have a median of 13.0 g.`,
+		cites: [
+			ELAYI_TEXT(
+				79,
+				'il ramena le poids du sicle de 14,21 à 13,18 g, en rétablissant un titre en argent pratiquement pur, de plus de 99%'
+			),
+			SILVER_MEDIAN('S 1825 - Byblus (Aynel), silver, shekels (350-333 BCE)', '13.00')
+		],
+		source: PHOENICIAN
+	}
+];
+/**
+ * Arwad's shekel, on the Persian weight and not the Phoenician (R-184): good silver, a small debasement, and a
+ * lighter and purer coin under the last king. His dated coins have the years 10 to 17 (Head 1911); if the last
+ * is 333/332 BCE, when Alexander came, the first is 340/339 (derived).
+ */
+const ARWAD_STANDARDS: Standard[] = [
+	{
+		years: [-439, -410],
+		grams: 10.48 * 0.985,
+		low: 10.48 * 0.97,
+		high: 10.48 * 0.995,
+		tier: 'D',
+		how: `10.48 g, of “high-quality bullion” with little lead and almost no copper, taken as 98.5%: ${(10.48 * 0.985).toFixed(2)} g of silver (derived). The first coins were its thirds and smaller parts.`,
+		cites: [
+			ELAYI_TEXT(74, 'de 440 environ pour Arwad'),
+			ELAYI_TEXT(
+				78,
+				'diminua le poids de ses monnaies de 4% en compensation, de 10,48 g à 10,07 g'
+			),
+			DUYRAT_PONTING(
+				[
+					'Arwad’s silver coins of the fifth and fourth century are generally of high-',
+					'quality bullion with a small amount of lead (no more than 2%) and almost no copper'
+				],
+				9
+			)
+		],
+		source: PHOENICIAN
+	},
+	{
+		years: [-409, -340],
+		grams: 10.48 * 0.965,
+		low: 10.48 * 0.948,
+		high: 10.48 * 0.985,
+		tier: 'C',
+		how: `10.48 g, its silver lowered little by little from about 420–400 BCE, to 94.8%. The middle, 96.5%: ${(10.48 * 0.965).toFixed(2)} g of silver (derived).`,
+		cites: [
+			ELAYI_TEXT(78, [
+				'Une diminution progressive et modérée du titre en argent avait commencé à partir de la Série III.1 (vers 420-400)',
+				'il descendit seulement jusqu’à 94,8%'
+			])
+		],
+		source: PHOENICIAN
+	},
+	{
+		years: [-339, -332],
+		grams: 10.07 * 0.989,
+		low: 10.07 * 0.98,
+		high: 10.07 * 0.995,
+		tier: 'C',
+		how: `The last king, Gerashtart, made the coin lighter and purer: 10.07 g at 98.9%, ${(10.07 * 0.989).toFixed(2)} g of silver (derived). His coins are dated by his years 10 to 17, so from about 340 BCE if the last is the year Alexander came (derived).`,
+		cites: [
+			ELAYI_TEXT(
+				78,
+				'Le dernier roi Gerashtart augmenta le pourcentage en argent de 4% jusqu’à 98,9%, et diminua le poids de ses monnaies de 4% en compensation, de 10,48 g à 10,07 g'
+			),
+			doc(
+				'head-1911-phoenicia',
+				'Staters similar to those of preceding period, with regnal dates (10-17)'
+			)
+		],
+		source: PHOENICIAN
+	}
+];
+/** What the cities' coins looked like, for their histories. */
 export const PHOENICIAN_COINS = (quote: string | string[]) =>
 	read(
 		'CoinWeek, “CoinWeek Ancient Coin Series: Coinage of the Phoenicians”',
@@ -14773,13 +14988,8 @@ export const GORDUS = (quote: string | string[]) =>
 		'https://www.parthia.com/parthia_stats_gordus.htm',
 		quote
 	);
-/** Chemical assays, as listed from Caley's book of 1955. */
-const PARTHIAN_ASSAYS = (quote: string | string[]) =>
-	read(
-		'NumisWiki, “Silver Content of Parthian Drachms”, from Caley (1955)',
-		'https://www.forumancientcoins.com/numiswiki/view.asp?key=Silver+Content+of+Parthian+Drachms',
-		quote
-	);
+/** Chemical assays and a hoard, read on the American Numismatic Society's page of the book (2027-01-01). */
+const PARTHIAN_ASSAYS = (quote: string | string[]) => doc('caley-1955', quote);
 const TANDON_WEIGHT = read(
 	'Tandon, P., New Light on the Pāratarājas, p. 32',
 	'https://people.bu.edu/ptandon/Paratarajas.pdf',
@@ -14819,12 +15029,16 @@ const PARTHIAN_STANDARDS: Standard[] = [
 		low: 4.1 * 0.9,
 		high: 4.15 * 0.97,
 		tier: 'D',
-		how: `The first kings: about 4.1 g, and 94.6% silver in the one coin assayed, which may be a later king’s: ${(4.1 * 0.946).toFixed(2)} g of silver (derived).`,
-		cites: [TANDON_WEIGHT, PARTHIAN_ASSAYS('1) Arsaces I(?) 250-248 BCE 94.6% silver')],
+		how: `The first kings: about 4.1 g, and 94.6% silver in the one coin assayed, which may be a later king’s: ${(4.1 * 0.946).toFixed(2)} g of silver (derived). That coin was worth 7.2 silver groschen in 1874, about 4.0 g of silver (derived).`,
+		cites: [
+			TANDON_WEIGHT,
+			RAUCH(37, 'Arsaces I. Rex Parth. Rv. Sitzend. Bogenschütze … 946'),
+			PARTHIAN_ASSAYS('the correctness of this attribution is very much in doubt')
+		],
 		source: PARTHIAN_SILVER
 	},
 	parthian([-170, -138], 'Mithridates I', 16, [4.05, 92.2], [3.73, 3.47, 3.97], 'C', [
-		PARTHIAN_ASSAYS(['2) Mithridates I 171-138 BCE 94.2%', 'Mean 91.7%'])
+		PARTHIAN_ASSAYS(['Mithradates I 171–138 (?) b.c. 942 943 3.81 3.59', 'Av. = 917 920 3.62 3.32'])
 	]),
 	parthian(
 		[-137, -123],
@@ -14845,13 +15059,16 @@ const PARTHIAN_STANDARDS: Standard[] = [
 	),
 	{
 		years: [-56, -38],
-		grams: 3.83 * 0.67,
-		low: 3.83 * 0.607,
-		high: 3.83 * 0.74,
-		tier: 'D',
-		how: `Orodes II, at war with Rome: thirteen coins assayed average 60.7% silver. Another 96, from one collection, average 89% by a method that reads about 15 points above the neutron figures for the kings before and after him, so about 74% (derived). The middle, 67% of 3.83 g, the next king’s weight: ${(3.83 * 0.67).toFixed(2)} g (derived).`,
+		grams: 2.4,
+		low: 2.07,
+		high: 3.84 * 0.74,
+		tier: 'C',
+		how: 'Orodes II, at war with Rome: 144 drachms of one hoard, each weighed in air and in water, which shows its silver; ten were also assayed. The median has 2.40 g of silver in 3.85 g, about 62%, and half of them hold 2.07–2.71 g (derived). Thirteen coins assayed average 2.32 g. Another 96, from one collection, suggest about 74% (derived), up to 2.84 g.',
 		cites: [
-			PARTHIAN_ASSAYS(['12) Orodes I 57-38/37 BCE 75.6%', 'Mean 60.7%']),
+			PARTHIAN_ASSAYS([
+				'the specific gravity measurements that were made on the remaining 134 coins of the part of the hoard that was available should be a fairly reliable index of their fineness',
+				'Av. 3.84 620 2.38'
+			]),
 			GORDUS(
 				'They average 89% silver+gold by the streak method of analysis and only about 10% (11 of the 96) showed less than 80% Ag+Au.'
 			)
@@ -14868,7 +15085,7 @@ const PARTHIAN_STANDARDS: Standard[] = [
 		'C'
 	),
 	parthian([40, 50], 'Vardanes I and Gotarzes II', 14, [3.64, 74.9], [2.81, 2.69, 2.84], 'C', [
-		PARTHIAN_ASSAYS(['29) Gotarzes II 40/41-51 CE 80.5%', 'Mean 77.6%'])
+		PARTHIAN_ASSAYS(['Gotarzes 40/41–51 a.d. 805 808 3.50 2.82', 'Av. = 776 779 3.58 2.78'])
 	]),
 	parthian([51, 104], 'Vologases I to Pacorus II', 12, [3.6, 69.5], [2.44, 2.25, 2.64], 'C'),
 	parthian(
@@ -17534,6 +17751,8 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XCI', hub: 'XAG', reach: 0, anchors: anchorsOf(TARSUS_STANDARDS) },
 	{ id: 'X-XTP', hub: 'XAG', reach: 0, anchors: anchorsOf(EARLY_TYRE_STANDARDS) },
 	{ id: 'X-XSI', hub: 'XAG', reach: 0, anchors: anchorsOf(SIDON_STANDARDS) },
+	{ id: 'X-XBY', hub: 'XAG', reach: 0, anchors: anchorsOf(BYBLOS_STANDARDS) },
+	{ id: 'X-XAW', hub: 'XAG', reach: 0, anchors: anchorsOf(ARWAD_STANDARDS) },
 	{ id: 'X-XSE', hub: 'XAG', reach: 0, anchors: anchorsOf(SELEUCID_STANDARDS) },
 	{ id: 'X-XPA', hub: 'XAG', reach: 0, anchors: anchorsOf(PARTHIAN_STANDARDS) },
 	{ id: 'X-INA', hub: 'XAG', reach: 0, anchors: anchorsOf(KARSHAPANA_STANDARDS) },

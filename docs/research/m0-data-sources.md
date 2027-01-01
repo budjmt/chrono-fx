@@ -6023,13 +6023,13 @@ Asked for by the user, as the Parthian drachm's page names “Achaemenid satrapa
 | Governor    | His dates (BCE) | Coins | Median, g | Used for (BCE) | Silver at 94%, g (derived) | Tier |
 | ----------- | --------------- | ----- | --------- | -------------- | -------------------------- | ---- |
 | Tiribazus   | 388–380         | 35    | 10.22     | 386–381        | 9.61                       | D    |
-| Pharnabazus | 380–374/3       | 87    | 10.64     | 380–374        | 10.00                      | D    |
+| Pharnabazus | 380–374/3       | 87    | 10.64     | 380–374        | 10.00                      | C    |
 | Datames     | 384–361/0       | 104   | 10.50     | 373–362        | 9.87                       | D    |
 | Mazaeus     | 361/0–334       | 102   | 10.75     | 361–334        | 10.11                      | C    |
 
 - **The start:** 386, when [Lewis](https://cccrh.org/publications/wp-content/uploads/2019/03/2019-02-coins-of-tarsus-part-1-web.pdf) has Tiribazus first strike at Tarsus. Veselý has about 388. Tarsus had struck staters before, not for a governor by name; they aren't in the entry.
 - **The end:** 334, before Alexander took the city. His governor Balacrus went on with the same kind of coin to about 323 (62 coins, median 10.82 g). Alexander's drachma follows here, as he struck his own coins there.
-- **Fineness:** 93.4% is one assay of a coin of Mazaeus (von Rauch 1874, in [Petac and others](https://www.academia.edu/2556710/XRF_analysis_on_Persian_sigloi)). Wikipedia gives 94–95% for the siglos by the middle of the century. 94% lies between.
+- **Fineness:** 94.2% for a coin of Pharnabazus's kind and 93.4% for one of Mazaeus, struck at Tarsus ([von Rauch 1874](https://archive.org/details/dli.ministry.24989), p. 38, read on the page; [more below](#governors-byblos-arwad-and-orodes-ii-2027-01-01-r-182-r-184)). Wikipedia gives 94–95% for the siglos by the middle of the century. 94% lies between.
 - **Two sigloi:** [SILVER](https://silver.kbr.be/Tarsus) calls it a double siglos on the Persian standard. By the app's figures it was worth 1.9.
 - **The map** shows today's Mersin, Adana and Osmaniye, dotted: how far the coin went isn't known.
 - **How the data was written:** with the builder's own code, as the full build can't run here. The area was made from Natural Earth's provinces with the map's own code and added to `today.json`. The next full build may order these entries differently.
@@ -6060,19 +6060,19 @@ Asked for by the user, from the Parthian drachm's page, which names the Attic an
 
 - **Sidon's two accounts agree** (settled the same day). Duyrat and Ponting's “0.51 to 6.6%” copper and Elayi's 74.2% silver rest on one table, in Elayi and others (2007). Duyrat and Ponting chart its 20 coins (p. 11, Fig. 12, looked at on the page): the ninth has about 24.6% copper, which is Elayi's coin, and the sentence leaves it out. No coin lies between it and the next, at about 7% copper and lead. So the years of decline are taken at 93%, and only 367–366 at 74.2%. The chart gives no dates for its coins.
 - **Two cities, two currencies.** From 357 BCE Sidon's shekel weighed 12.8 g and Tyre's 8.6.
-- **The early Tyrian shekel isn't the later one** (`X-XTY`, 126 BCE – 66 CE). Tyre struck the coins of Alexander and of later kings between them. The later weight came with the kings' second coinage at Tyre, “no longer Attic, but approximates to the Ptolemaic”, and went on “even after Tyre regained its freedom” (Rogers 1927, a search engine's copy).
+- **The early Tyrian shekel isn't the later one** (`X-XTY`, 126 BCE – 66 CE). Tyre struck the coins of Alexander and of later kings between them. The later weight came with the kings' second coinage at Tyre, “no longer Attic, but approximates to the Ptolemaic”, and went on “even after Tyre regained its freedom” ([Rogers 1927](https://numismatics.org/digitallibrary/ark:/53695/nnan66206), read on the page).
 - **Ends:** Alexander's coins replaced both in 333/332 BCE.
 - **The map** shows today's South Lebanon, dotted, for both.
 - **How the data was written:** with the builder's own code, as the full build can't run here.
 
 ## The Parthian drachm's silver by reign (2027-01-01, R-184)
 
-Asked for by the user. It replaces one value for every year, 3.85 g taken as fine.
+Asked for by the user. It replaces one value for every year, 3.85 g taken as fine. Orodes II's row was changed later the same day, from [Caley's hoard](#governors-byblos-arwad-and-orodes-ii-2027-01-01-r-182-r-184).
 
 **Sources:**
 
 - **[Gordus (2008)](https://www.parthia.com/parthia_stats_gordus.htm)**, 194 drachms in American collections, each with its king, its weight and its silver by neutrons. The table was read in a browser. Taking the coins of 2.5–6 g with one king and more than 10% silver gives exactly his 194. Four are under Arsaces II, at 55–85% silver; they look misplaced, so they aren't used.
-- **Caley (1955)**, 37 chemical assays, as [NumisWiki](https://www.forumancientcoins.com/numiswiki/view.asp?key=Silver+Content+of+Parthian+Drachms) lists them. The book's own site shows a check for robots.
+- **Caley (1955)**, 37 chemical assays, as [NumisWiki](https://www.forumancientcoins.com/numiswiki/view.asp?key=Silver+Content+of+Parthian+Drachms) lists them. The book was later read on [the American Numismatic Society's page](https://numismatics.org/digitallibrary/ark:/53695/nnan27892); Table XVIII has the same figures.
 - **[Tandon](https://people.bu.edu/ptandon/Paratarajas.pdf)**, p. 32, for the first kings' weight.
 
 Each value is the median, over a reign's coins, of weight times silver (derived). The range is the middle half. The kings named are those whose coins were measured; they stand for the years shown.
@@ -6084,7 +6084,7 @@ Each value is the median, over a reign's coins, of weight times silver (derived)
 | 138–124 BCE | Phraates II                               | 12    | 3.67      | 85.3      | 3.12      | 2.80–3.31 | C    |
 | 123–88 BCE  | Mithridates II                            | 45    | 3.97      | 88.3      | 3.45      | 3.26–3.61 | C    |
 | 87–58 BCE   | Sinatruces, Phraates III, Mithridates III | 28    | 3.90      | 79.0      | 2.99      | 2.78–3.19 | C    |
-| 57–39 BCE   | Orodes II                                 | –     | 3.83      | 67        | 2.57      | 2.32–2.83 | D    |
+| 57–39 BCE   | Orodes II                                 | 144   | 3.85      | 62        | 2.40      | 2.07–2.84 | C    |
 | 38–3 BCE    | Phraates IV                               | 20    | 3.83      | 68.8      | 2.69      | 2.38–2.77 | C    |
 | 2 BCE – 39  | Phraates V, Vonones I, Artabanus II       | 13    | 3.70      | 81.0      | 2.89      | 2.85–2.97 | C    |
 | 40–50       | Vardanes I, Gotarzes II                   | 14    | 3.64      | 74.9      | 2.81      | 2.69–2.84 | C    |
@@ -6093,12 +6093,63 @@ Each value is the median, over a reign's coins, of weight times silver (derived)
 | 191–224     | The last kings                            | 7     | 3.71      | 62.0      | 2.33      | 2.15–2.40 | D    |
 
 - **Why the neutron figures.** They are near Caley's chemistry: 92.2% against 91.7% for Mithridates I, 74.9% against 77.6% for Gotarzes II. Gordus's other method, from a streak of metal, reads 4–22 points higher, by reign.
-- **Orodes II** has no good neutron figures. Caley's thirteen coins average 60.7%. They may have been the worst of their hoard, Gordus thinks. Ninety-six of Sellwood's average 89% by the streak; less 15 points, the gap in the reigns on either side, about 74%. The middle is taken, 67%.
+- **Orodes II** has no good neutron figures. His value is the median of 144 coins of one hoard, which Caley measured in another way.
 - **Against an older view.** [Alram](https://www.kavehfarrokh.com/iranica/parthian-era/professor-m-alam-parthian-coinage/) has weight and fineness almost unchanged for four centuries outside the north-eastern mints. The coins measured don't bear that out.
 - **Limits.** The kings are those of Sellwood (1971), and some types have since been given to others. Collections favour good coins. Phraates II's one assay by Caley, 70.9%, is below Gordus's.
 - **Links** that compare silver were worked out again: Babylonian shekel, Seleucid drachm and Sasanian drachm. The Sasanian held about 1.7 times the last Parthian.
 
 **Pictures** of the Tarsus stater, both Phoenician coins and the Lydian silver stater (R-182) now show on their pages, from Commons. Their small icons need the full build.
+
+## Governors, Byblos, Arwad and Orodes II (2027-01-01, R-182, R-184)
+
+The open parts of both tasks. Two currencies were added and three values changed.
+
+**Byblos and Arwad**, from [Elayi (2016)](https://open.rstfen.cnr.it/index.php/rsf/article/view/46), pp. 74 and 78–79, and [Duyrat and Ponting](https://ora.ox.ac.uk/objects/uuid:d012fdb4-bd65-4a73-ae9b-db8fcaaf40d4), pp. 9–11:
+
+| Coin                     | Years (BCE) | Weight, g | Silver                         | Silver, g (derived) | Tier |
+| ------------------------ | ----------- | --------- | ------------------------------ | ------------------- | ---- |
+| Byblos, shekel (`X-XBY`) | 450–431     | 9.42      | Not given; taken as 98%        | 9.23                | D    |
+|                          | 430–421     | 13.66     | The same                       | 13.4                | D    |
+|                          | 420–401     | 14.21     | Falling to 91.6%; 94.5%        | 13.4                | D    |
+|                          | 400–333     | 13.18     | “More than 99%”                | 13.0                | C    |
+| Arwad, shekel (`X-XAW`)  | 440–411     | 10.48     | “High-quality”; taken as 98.5% | 10.3                | D    |
+|                          | 410–341     | 10.48     | Falling to 94.8%; 96.5%        | 10.1                | C    |
+|                          | 340–333     | 10.07     | 98.9%                          | 9.96                | C    |
+
+- **A misprint.** Elayi, p. 78, has Byblos's first rise in weight “vers 335-325”. Page 74 has 435–425 for the same coins, and the kings that follow need it, so that is used.
+- **Byblos before 420.** Duyrat and Ponting say the coins of the end of the century were the most alloyed, with 1.4–5.7% copper. The earlier ones had less, so 98% is taken.
+- **Arwad's weight is the Persian one,** as in Cyprus and Cilicia ([Head 1911](https://snible.org/coins/hn/syria.html), p. 773), and not the Phoenician.
+- **Arwad's last king, Gerashtart.** His dated coins have the years 10 to 17 (Head, p. 788). If the last is 333/332 BCE, the first is 340/339 (derived). Dealers read the dates otherwise and start him as late as 339.
+- **Weights checked** against the medians in SILVER: for Byblos 9.40, 13.20, 14.30, 13.30 and 13.00 g, in order. It has none of Arwad's coins before Alexander.
+- **Ends:** Alexander's coins replaced both (Head, pp. 773 and 789). Both kings went over to him with their ships (Arrian 2.20).
+- **The map** shows today's Mount Lebanon and Tartus provinces, dotted.
+
+**The assayed coin of Mazaeus was struck at Tarsus.** [Von Rauch (1874)](https://archive.org/details/dli.ministry.24989), p. 38, was read on the page image. No. 30 is “Cilicia. Tarsus”, a seated Jupiter and a lion tearing a bull, 934. No. 29 is a Persian satrap of Cilicia, a helmeted head and a seated Jupiter, 942. That is the kind SILVER gives to Pharnabazus at Tarsus, so his value is now C. The prices he prints, 18½ and 16½ Silbergroschen, come to 10.3 and 9.2 g of silver (derived), so both were staters. [Hammer (1907)](https://archive.org/details/kpbc.umk.pl.Magazyn_376_08_nr_1-2_269321), p. 84, repeats both figures and calls the second coin small, which its price doesn't bear out.
+
+**Mallus, Issus and Soli** struck the same stater for Tiribazus, 388–380 BCE. SILVER's median is 10.60 g for each. They are in the Tarsus stater's first period, as the top of its range. No assay of theirs was found.
+
+**Orodes II** now has 2.40 g of silver, C; it was 2.57 g, D. [Caley (1955)](https://numismatics.org/digitallibrary/ark:/53695/nnan27892), Table XLIII, has 144 of his coins from one hoard, weighed in air and in water, which shows their silver. Ten were also assayed, and agreed. The table's averages are 3.84 g, 620 fine and 2.38 g. The medians, worked out here, are 3.85 g, 62.5% and 2.40 g. Table XVIII's thirteen assayed coins average 607 and 2.32 g. Ten of them are from the hoard, and Caley says that poor coins were chosen. Sellwood's coins, at about 74%, are the top of the range. One hoard may not stand for the whole reign.
+
+**Looked for and not found:**
+
+- **Caria and Lycia: no measured silver,** so no currency. Hammer (1907) has none, and searches for analyses found only later coins. The weights are known, as medians in SILVER:
+
+  | Coin                                                        | Years (BCE) | Weight, g |
+  | ----------------------------------------------------------- | ----------- | --------- |
+  | Hecatomnus, Mylasa, tetradrachm                             | 392–377     | 14.50     |
+  | Mausolus, Idrieus and Pixodarus, Halicarnassus, tetradrachm | 375–335     | 15.20     |
+  | Orontopates, tetradrachm                                    | 336–334     | 15.00     |
+  | Lycia, stater with a boar                                   | 520–480     | 9.10      |
+  | Lycia, Kuprlli                                              | 450–425     | 9.50      |
+  | Lycia, Kherei, Kheriga and Erbbina                          | 450–390     | 8.20–8.40 |
+
+  An analysis of any of these coins would settle it. Kraay and Emeleus (1962), _The Composition of Greek Silver Coins_, wasn't read.
+
+- **When Tyre's silver fell.** Duyrat and Ponting's chart (p. 12, Fig. 13) has 39 coins in order without dates: seven good ones, four at about 9–19% copper and lead (one of them at 56%), eight mostly at 27–34%, three at 6–15%, then nearly pure ones. So it fell in steps, but the years aren't there. Elayi and others (2008), _Numismatic Chronicle_ 168, p. 20, Table I, would settle it. It is on JSTOR, for a fee. The values stay.
+- **Parthian silver before Mithridates I.** The one assay, 94.6%, is von Rauch's no. 22 (p. 37), a coin he gives to Arsaces I. Caley says “the correctness of this attribution is very much in doubt”. Its price, 7²⁄₁₀ Silbergroschen, comes to about 4.0 g of silver (derived), near the value used. [Khademi Nadooshan and others (2009)](https://eijh.modares.ac.ir/) start with Mithridates I, at 90.9–96.3%. Analyses of Sellwood's types 1–7 would settle it. The value stays D.
+- **Quotations on Academia.edu.** The site shows a check for robots, so these weren't read there: [Rezakhani (2013)](https://www.academia.edu/3983852), [Petac and others](https://www.academia.edu/2556710/XRF_analysis_on_Persian_sigloi) and [Sheedy (2022)](https://www.academia.edu/83853003/). A person with a browser can check them. Nothing rests on Petac any more. Sheedy's words support the link from the Tarsus stater to Alexander's coins, and Rezakhani's the account of the drachm's design.
+
+**Pictures:** Arwad's and Byblos's are coins in the Bibliothèque nationale de France, in the public domain, from Commons.
 
 ## The yearly rebuild (2027-01-01, R-183)
 

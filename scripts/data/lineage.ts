@@ -696,7 +696,29 @@ const SIDON_TAKEN_REF: Reference = {
 	retrieved: '2027-01-01'
 };
 
+/** Arwad's and Byblos's coins gave way to Alexander's (R-184). */
+const PHOENICIA_TAKEN = doc('head-1911-phoenicia', [
+	'On the Macedonian conquest all the old coinages, both Persian and Phoenician, were abolished, except at Tyre',
+	'On the Macedonian conquest Aradus abandoned its ancient standard of weight for the Attic, and struck gold staters and silver tetradrachms with Alexandrine types'
+]);
+const PHOENICIA_TAKEN_REF: Reference = {
+	type: 'book',
+	author: 'Head, B. V.',
+	date: '1911',
+	title: 'Historia Numorum: A Manual of Greek Numismatics',
+	detail: '2nd ed., pp. 773 and 788–791',
+	url: PHOENICIA_TAKEN.url!,
+	retrieved: '2027-01-01'
+};
+
 export const LINEAGE_SOURCES: Source[] = [
+	{
+		id: 'head-1911-phoenicia',
+		name: 'Head, Historia Numorum (1911) — Phoenicia',
+		url: PHOENICIA_TAKEN.url!,
+		license: 'Public domain',
+		ref: PHOENICIA_TAKEN_REF
+	},
 	{
 		id: 'ana-tyre-2021',
 		name: 'American Numismatic Association (2021) — Tyre’s “holy” shekels',
@@ -6123,6 +6145,22 @@ export const LINEAGE: LineageLink[] = [
 		ref: SIDON_TAKEN_REF,
 		informational: true,
 		note: '“The Sidon Mint Began Striking Alexander Tetradrachms in 333/332”. By silver, 4.31 g against about 25.4 g, 0.17 of a double shekel to his drachma (derived). Each converts by its own silver, not through this link.'
+	}),
+	link('X-XBY', 'X-XAL', '-0331', 0.33, 'D', {
+		source: 'head-1911-phoenicia',
+		citation: PHOENICIA_TAKEN.citation,
+		url: PHOENICIA_TAKEN.url,
+		ref: PHOENICIA_TAKEN_REF,
+		informational: true,
+		note: 'Alexander came to Phoenicia in 333/332 BCE. “On the Macedonian conquest all the old coinages, both Persian and Phoenician, were abolished, except at Tyre”. By silver, 4.31 g against about 13.0 g, 0.33 of a shekel to his drachma (derived). Each converts by its own silver, not through this link.'
+	}),
+	link('X-XAW', 'X-XAL', '-0331', 0.433, 'D', {
+		source: 'head-1911-phoenicia',
+		citation: PHOENICIA_TAKEN.citation,
+		url: PHOENICIA_TAKEN.url,
+		ref: PHOENICIA_TAKEN_REF,
+		informational: true,
+		note: '“On the Macedonian conquest Aradus abandoned its ancient standard of weight for the Attic, and struck gold staters and silver tetradrachms with Alexandrine types”. By silver, 4.31 g against about 10.0 g, 0.43 of a shekel to his drachma (derived). Each converts by its own silver, not through this link.'
 	}),
 	link('X-XPS', 'X-XAR', '-0329', 1.21, 'D', {
 		...WIKI('Daric', '2026-12-15'),

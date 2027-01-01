@@ -6798,7 +6798,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'elayi-2016': {
 		id: 'elayi-2016',
-		name: 'J. Elayi (2016) and the KBR’s SILVER database: the shekels of Tyre and Sidon under Persia',
+		name: 'J. Elayi (2016) and the KBR’s SILVER database: the shekels of Tyre, Sidon, Byblos and Arwad under Persia',
 		url: 'https://open.rstfen.cnr.it/index.php/rsf/article/view/46',
 		license: 'Elayi: CC BY-NC-ND 4.0; SILVER: figures cited as facts',
 		ref: {
@@ -6809,7 +6809,7 @@ export const SOURCES: Record<string, Source> = {
 			container: 'Rivista di Studi Fenici',
 			volume: '44',
 			pages: '73–80',
-			detail: 'pp. 77–78 for the silver; median weights from SILVER (KBR, Brussels)',
+			detail: 'pp. 77–79 for the silver; median weights from SILVER (KBR, Brussels)',
 			url: 'https://open.rstfen.cnr.it/index.php/rsf/article/view/46',
 			retrieved: '2027-01-01'
 		}
@@ -6832,7 +6832,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'gordus-parthian': {
 		id: 'gordus-parthian',
-		name: 'A. A. Gordus (2008), with Caley’s assays: the silver of the Parthian drachm',
+		name: 'A. A. Gordus (2008) and E. R. Caley (1955): the silver of the Parthian drachm',
 		url: 'https://www.parthia.com/parthia_stats_gordus.htm',
 		license: 'Figures cited as facts',
 		ref: {

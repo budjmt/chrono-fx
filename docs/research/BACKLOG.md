@@ -220,9 +220,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-179](#r-179) | Wheat, gold and silver to today: hand over to a price index                      | P2  | done       | Claude Code |                                              |
 | [R-180](#r-180) | Kyrgyz sheep, horses and lambskins as money                                      | P3  | claimed    | Claude Code |                                              |
 | [R-181](#r-181) | Cattle as money: what is left to check                                           | P3  | claimed    | Claude Code |                                              |
-| [R-182](#r-182) | Coins of the Persian governors, and Croesus's silver                             | P3  | claimed    | Claude Code |                                              |
+| [R-182](#r-182) | Coins of the Persian governors, and Croesus's silver                             | P3  | done       | Claude Code |                                              |
 | [R-183](#r-183) | Rates and prices for 2026, now that it has ended                                 | P1  | claimed    | Claude Code |                                              |
-| [R-184](#r-184) | Phoenician shekels of Tyre and Sidon, and links from coin standards              | P3  | claimed    | Claude Code |                                              |
+| [R-184](#r-184) | Phoenician shekels of Tyre and Sidon, and links from coin standards              | P3  | done       | Claude Code |                                              |
 | [R-185](#r-185) | Dutch prices, 1807–1899: the guilder against British prices                      | P2  | done       | Claude Code | R-179                                        |
 
 Next free ID: **R-186**.
@@ -8256,18 +8256,20 @@ Rome, Wales, Scotland and Iceland were added on 2026-12-31 ([evidence and reason
 
 P3 · Suited to: any · Origin: user questions of 2026-12-31 · No brief
 
-**Claimed 2027-01-01 (Claude Code):** the open parts of R-182 and R-184, together.
-
 **Done 2027-01-01 (Claude Code):** the Lydian silver stater (`X-XLS`), 550–501 BCE, 10.7 g of silver, D, from [Wikipedia, "Croeseid"](https://en.wikipedia.org/wiki/Croeseid). Its half, 5.35 g, is what numismatists call the siglos: [the ANU Classics Museum](https://slll.cass.anu.edu.au/classics-museum/catalogue/objects/siglos-kroisos-croesus-lydia-196811) has twenty to the gold stater. Wikipedia's "0.5 Lydian Siglos of 10.73–10.92 grams" means the full stater. Its picture was added later that day.
 
 **Done 2027-01-01 (Claude Code):** the governors' coin, as the Tarsus stater (`X-XCI`), 386–334 BCE, about 9.6–10.1 g of silver, D and C. [The evidence](m0-data-sources.md#the-persian-governors-stater-of-tarsus-2027-01-01-r-182) has the weights, the assay and which coins the Parthian drachm copied. Its page now links to it.
 
-**Open:**
+**The rest, done 2027-01-01 (Claude Code):** [the evidence](m0-data-sources.md#governors-byblos-arwad-and-orodes-ii-2027-01-01-r-182-r-184) has each in full.
 
-- **Governors elsewhere.** Caria, Lycia and Phoenicia struck their own coins, on other standards. Other Cilician towns (Mallus, Issus, Soli) struck the same stater; no figures of theirs were read.
-- **Quotations to check on the page:** Rezakhani (2013), Petac and others, and Sheedy (2022) are on Academia.edu, which shows a check for robots. Their words come from a search engine's copies.
-- **The coin of Mazaeus that was assayed** is called a siglos and its mint isn't given. He also struck at Sidon.
-- **Pictures:** the Tarsus stater's is chosen (`CURRENCY_IMAGES`, a coin of Datames in Berlin, public domain) and comes with the next full build. The Lydian silver stater has none chosen.
+- **Mallus, Issus and Soli** struck the same stater for Tiribazus, with a median of 10.60 g. They are in `X-XCI`'s first period.
+- **The assayed coin of Mazaeus** was struck at Tarsus (von Rauch 1874, p. 38). A coin of Pharnabazus's kind was assayed with it, so his value is now C.
+- **Pictures:** all are chosen, the Lydian silver stater's too (`6bd3ddb7`). An earlier line here said it had none; that was out of date.
+
+**Dead ends, and what would settle each:**
+
+- **Caria and Lycia:** weights and years, but no measured silver, so no currency. An analysis of any of these coins; Kraay and Emeleus (1962) wasn't read.
+- **Rezakhani (2013), Petac and others, and Sheedy (2022)** are on Academia.edu, which shows a check for robots. Someone has to open them in a browser. Nothing rests on Petac any more.
 
 ### R-183 · Rates and prices for 2026, now that it has ended
 
@@ -8307,20 +8309,20 @@ Until 31 December 2026 a side set to 2026 meant "now". Since then it is a past y
 
 P3 · Suited to: any · Origin: user questions of 2027-01-01 · No brief
 
-**Claimed 2027-01-01 (Claude Code):** the open parts of R-182 and R-184, together.
-
 **Done 2027-01-01 (Claude Code):** both links, a note beside the quotation, and two currencies: the early Tyrian shekel (`X-XTP`, 450–333 BCE) and the Sidonian double shekel (`X-XSI`, 435–333 BCE). [The evidence](m0-data-sources.md#the-shekels-of-tyre-and-sidon-under-persia-2027-01-01-r-184) has the weights and the silver.
 
 **Also done 2027-01-01 (Claude Code):** Sidon's copper, where the two accounts turned out to rest on the same coins; [the Parthian drachm's silver by reign](m0-data-sources.md#the-parthian-drachms-silver-by-reign-2027-01-01-r-184), from 3.9 to 2.3 g; and pictures.
 
-**Open:**
+**The rest, done 2027-01-01 (Claude Code):** [the evidence](m0-data-sources.md#governors-byblos-arwad-and-orodes-ii-2027-01-01-r-182-r-184) has each in full.
 
-- **When Tyre's silver fell.** It went from very pure to 65.9% before about 357 BCE; no year is given for the start. Elayi and others (2008), _Numismatic Chronicle_ 168, 15–20, has the coins analysed one by one.
-  [Duyrat and Ponting](https://ora.ox.ac.uk/objects/uuid:d012fdb4-bd65-4a73-ae9b-db8fcaaf40d4), p. 12, Fig. 13, chart those 39 coins, without dates.
-- **Parthian silver, to firm up:** the coins before Mithridates I, and Orodes II, whose two sets of coins disagree. Caley (1955), Table XVIII, is to be read on the page.
-- **Byblos and Arwad** struck their own coins as well.
-- **To check on the page:** Rogers (1927), whose site shows a check for robots. Its words come from a search engine's copy.
-- **Small icons** for both, the Tarsus stater and the Lydian silver stater come with the next full build. Their pictures already show.
+- **Byblos and Arwad** are in, as `X-XBY` (450–333 BCE) and `X-XAW` (440–333 BCE), C and D.
+- **Orodes II:** 2.40 g of silver, C, from 144 coins of one hoard (Caley 1955, Table XLIII).
+- **Rogers (1927)** was read on the American Numismatic Society's page. The words are right.
+
+**Dead ends, and what would settle each:**
+
+- **When Tyre's silver fell:** Elayi and others (2008), _Numismatic Chronicle_ 168, p. 20, Table I, on JSTOR for a fee.
+- **Parthian silver before Mithridates I:** one assay, of a coin whose king is in doubt. Analyses of Sellwood's types 1–7.
 
 <a id="r-185"></a>
 

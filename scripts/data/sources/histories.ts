@@ -2393,6 +2393,40 @@ export const HISTORIES: History[] = [
 		]
 	},
 	{
+		id: 'X-XBY',
+		excerpts: [
+			en(
+				PHOENICIAN_COINS([
+					'One of the commodities that Byblos traded throughout the Mediterranean world was Egyptian papyrus. The name of the city became so closely associated with the writing material that the Greek word for “book” became biblion',
+					'In the fourth century BCE, the kings of Byblos issued magnificent two-shekel pieces (dishekels) showing a warship manned by helmeted warriors above a hippocamp on the obverse. Near the bottom, an inconspicuous snail shell appears, symbolizing one of the most famous Phoenician exports'
+				])
+			),
+			en(
+				doc(
+					'arrian-chinnock',
+					'About this time Gerostratus, King of Aradus, and Enylus, King of Byblus, ascertaining that their cities were in the possession of Alexander, deserted Autophradates and the fleet under his command, and came to Alexander'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-XAW',
+		excerpts: [
+			en(
+				PHOENICIAN_COINS([
+					'On the obverse of its coinage is a sea god, half man and half fish',
+					'holds a dolphin in each hand. On the reverse, we see the familiar warship and hippocamp. The later coinage of the city shows the bearded head of the god–now with a Greek-style laurel crown–on the obverse, and a warship with an abbreviated inscription and date on the reverse.'
+				])
+			),
+			en(
+				doc(
+					'arrian-chinnock-13',
+					'When Strato fell in with Alexander, he placed a golden crown upon his head, promising to surrender to him both the island of Aradus and the great and prosperous city of Marathus, situated on the mainland right opposite Aradus'
+				)
+			)
+		]
+	},
+	{
 		id: 'X-XPS',
 		excerpts: [
 			en(
