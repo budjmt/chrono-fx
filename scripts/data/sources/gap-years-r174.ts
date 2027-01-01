@@ -1721,6 +1721,162 @@ const CHILE_BOLIVIA_SURINAME: CrossRate[] = (
 	note
 }));
 
+/**
+ * The IMF's Thirteenth Annual Report on Exchange Restrictions (1962), rates at the end of 1961. Read in the
+ * user's borrowed copy on archive.org (2027-01-01), so its passages aren't checked again when the data is built.
+ */
+const IMF_1962 = (page: string, quote: string | string[]): Citation =>
+	read(
+		`International Monetary Fund (1962). Thirteenth Annual Report on Exchange Restrictions, ${page}`,
+		'https://archive.org/details/annualreportonex0000inte',
+		quote
+	);
+const AFGHAN_BUDGET = IMF_1962('pp. 20–22', [
+	'All other imports are paid for at free rates.',
+	'20.25 (Budget Rate)',
+	'A few imports.'
+]);
+const PESO_EXPORTS = IMF_1962(
+	'p. 285',
+	'were to be surrendered 25 per cent at the official rate and 75 per cent at the free market rate'
+);
+const PESO_IMPORTS = IMF_1962(
+	'p. 285',
+	'had all to be made at the composite rates of P 2.50 and P 2.75 per US$1, respectively, plus the margin fee'
+);
+/** All of South Vietnam's trade, from 1 January 1962 (curation.ts). */
+export const PIASTRE_1962 = IMF_1962('p. 363', [
+	'equivalent in each case to five sevenths of the amount transferred',
+	'effective rates of VN$59.40 buying, and VN$60.60 selling'
+]);
+/** Before that, in 1961 (curation.ts). */
+export const PIASTRE_1961 = IMF_1962(
+	'p. 367',
+	'The previous export premium (VN$13.48 per US$1) was abolished'
+);
+/** Table 63, from Da Afghanistan Bank through the US Embassy in Kabul; read on the page image, which has no text. */
+const KABUL_1953 = read(
+	'Michel, A. A. (1959). The Kabul, Kunduz, and Helmand Valleys and the National Economy of Afghanistan. Washington: National Academy of Sciences, p. 406',
+	'https://archive.org/details/DTIC_AD0225909',
+	'Free Market Value of Afghani at Given Dates'
+);
+const KABUL_OFFICIAL = read(
+	KABUL_1953.citation.replace('p. 406', 'p. 404'),
+	KABUL_1953.url!,
+	'the lowest and hence the most conservative of several official exchange rates'
+);
+const KABUL_1963 = book(
+	'wb-afghanistan-1963',
+	39,
+	'Government imports are now made at the free market rate'
+);
+const KABUL_REFORM = book(
+	'wb-afghanistan-1969',
+	60,
+	'which applied to all other transactions except those under bilateral'
+);
+const KABUL_1976 = book('wb-afghanistan-1976', 2, 'is used only for transactions with the IMF');
+const KABUL_1959_67 = book('wb-afghanistan-1967', 111, 'Bazaar Free Market Exchange');
+const KABUL_1969_70 = book('wb-afghanistan-1971', 64, '1968/69 74.3 179.3');
+const KABUL_1968 = book('wb-afghanistan-1969', 85, 'Rate in the Free Market');
+const KABUL_1976_77 = book('wb-afghanistan-1978', 100, 'Free Market and Related Exchange Rates');
+
+/** Afghanis per dollar in the free market, on the dates given. */
+const KABUL_DATES: [year: number, rates: number[], when: string][] = [
+	[1953, [36.5, 34], '17 January and 17 October'],
+	[1954, [37], '16 January'],
+	[1955, [43.5], '22 November'],
+	[1956, [54.5, 56, 52], '29 February, 15 August and 23 October'],
+	[1957, [53, 52], '20 February and 15 October'],
+	[1958, [55], '28 February']
+];
+/**
+ * The bazaar's monthly averages from January, each month ending about the 20th. The Afghan year starts on
+ * 21 March: 1959/60–1966/67 are the 1967 report's table 15, 1968's months the 1969 report's table 9, 1969 and
+ * early 1970 the 1971 report's table 1.10, April 1970 to 1975 the 1976 report's table 3.3, and 1976 the middle
+ * rates of the 1978 report's table 3.16. 1967 has only the averages of the two Afghan years it falls in.
+ */
+export const KABUL_MONTHS: Record<number, number[]> = {
+	1959: [51.1, 50.6, 53.9, 46, 44.6, 43.7, 43.2, 43.1, 46.7], // from April
+	1960: [49.2, 45.1, 41.9, 43.4, 43.3, 40.1, 38.6, 40, 40.1, 38.2, 38.6, 39.7],
+	1961: [43.5, 41.3, 42.5, 43.1, 42.2, 42, 42.3, 42, 41.5, 41.9, 41.8, 45.1],
+	1962: [46.6, 45.9, 47.2, 47.7, 51.8, 51.8, 53.6, 53.3, 53.9, 53.1, 54.1, 55.7],
+	1963: [55.2, 53.1, 50.2, 50.5, 51.6, 50.6, 50.1, 50, 50, 49.6, 49.6, 50.6],
+	1964: [52.2, 55.2, 55.5, 56, 57.2, 59, 61.7, 61.2, 62.2, 63.3, 66.4, 65.8],
+	1965: [68.1, 70.5, 72.2, 76.2, 76, 74.1, 73.3, 74.9, 74.3, 74.2, 74.1, 73.9],
+	1966: [76.1, 77.1, 79.8, 81.6, 80.9, 78.4, 77.7, 76.2, 75.3, 71.4], // to October
+	1967: [...Array<number>(3).fill(76.4), ...Array<number>(9).fill(76.2)],
+	1968: [...Array<number>(3).fill(76.2), 79, 79, 76.6, 74.1, 72.6, 71.9, 70, 72.4, 72.4],
+	1969: [72.6, 74.7, 75.5, 74.6, 74, 72.9, 73.8, 73.7, 75.5, 77.9], // without February and March
+	1970: [76.9, 78.4, 79, 80.5, 81.81, 82.07, 84.23, 83.69, 83.98, 84.75, 85.16, 85.69],
+	1971: [89.66, 91.17, 90.63, 91.39, 90.89, 90.45, 90.57, 88.39, 84.87, 82.5, 81.84, 79.77],
+	1972: [78.75, 80.15, 83.17, 84.61, 83.4, 83.45, 83.74, 82.29, 78.42, 78.69, 77.85, 78.44],
+	1973: [78.78, 78.63, 71.64, 69.98, 67.16, 63.27, 59.16, 60.48, 58.85, 55.29, 53.86, 58.9],
+	1974: [60.46, 64.08, 60.32, 59.86, 58.91, 56.52, 58.69, 55.6, 53.4, 55.69, 56.22, 56.2],
+	1975: [57.69, 58.35, 55.15, 55.19, 55.55, 55.41, 55.62, 56.12, 54.88, 54.84, 54.67, 54.78],
+	// February's middle is printed as 55.44, below its buying rate: taken as the mean of 55.47 and 56.01.
+	1976: [54.94, 55.74, 55, 54.24, 53.16, 50.76, 47.73, 46.55, 44.42, 41.66, 46.07, 44.12]
+};
+const kabulTable = (year: number): Citation =>
+	year < 1967
+		? KABUL_1959_67
+		: year < 1969
+			? KABUL_1968
+			: year < 1970
+				? KABUL_1969_70
+				: year < 1976
+					? book('wb-afghanistan-1976', 39, '91.39')
+					: KABUL_1976_77;
+const KABUL_SCOPE = (year: number): string =>
+	year < 1963
+		? `The official 20 was a budget rate, used for the state’s own spending and a few imports, with others between. ${cited(year === 1962 ? KABUL_1963 : AFGHAN_BUDGET)}`
+		: year < 1970
+			? `From March 1963 the official 45 covered karakul, wool and cotton exports and the state’s imports, and the free rate everything else. ${cited(KABUL_REFORM)}`
+			: `The official 45 was left for a few dealings of the state. ${cited(KABUL_1976)}`;
+const KABUL: CrossRate[] = [
+	...KABUL_DATES.map(([year, rates, when]): CrossRate => ({
+		id: 'AFA',
+		to: 'USD',
+		year,
+		ratio: mean(rates),
+		tier: 'D',
+		source: 'michel-1959',
+		note: `The free market in Kabul, on ${when}${rates.length > 1 ? ' (the average, derived)' : ', the only date known'}. The lowest of several official rates was 16.80. ${cited(KABUL_1953, KABUL_OFFICIAL)}`
+	})),
+	...Object.entries(KABUL_MONTHS).map(([y, months]): CrossRate => {
+		const year = Number(y);
+		const how =
+			year === 1959
+				? 'the average from April'
+				: year === 1966
+					? 'the average to October'
+					: year === 1967
+						? 'from the averages of the two Afghan years it falls in'
+						: year === 1969
+							? 'the average of ten months'
+							: 'the average of the months';
+		return {
+			id: 'AFA',
+			to: 'USD',
+			year,
+			ratio: mean(months),
+			tier: 'C',
+			source: 'wb-afghanistan-bazaar',
+			note: `The free market in Kabul’s bazaar, ${how} (derived). ${KABUL_SCOPE(year)} ${cited(kabulTable(year))}`
+		};
+	})
+];
+/** The peso in 1961: a quarter of an exporter's dollars at 2.00 and the rest at the free rate of 3.00. */
+const PESO_1961: CrossRate = {
+	id: 'PHP',
+	to: 'USD',
+	year: 1961,
+	ratio: 0.25 * 2 + 0.75 * 3,
+	tier: 'C',
+	source: 'imf-restrictions-1962',
+	note: `What exporters got from 2 March: a quarter at the official 2.00 and the rest at the free rate. That was 3.00, going by the mixed rates for imports, 2.50 and 2.75 (derived). Importers also paid a fee of 15%. ${cited(PESO_EXPORTS, PESO_IMPORTS)}`
+};
+
 /** The won of 1946–49 and Chile's peso of 1945 have no database rate to replace. */
 const isEarlyWon = (p: CrossRate) => p.id === 'KRO' && p.year < 1950;
 const BOLIVIA_KOREA_KNOWN = BOLIVIA_KOREA.filter((p) => !isEarlyWon(p));
@@ -1730,7 +1886,9 @@ export const R174_REPLACE: CrossRate[] = [
 	...AFRICA,
 	...LEGAL,
 	...BOLIVIA_KOREA_KNOWN,
-	...CHILE_BOLIVIA_SURINAME.filter((p) => p.year > 1945)
+	...CHILE_BOLIVIA_SURINAME.filter((p) => p.year > 1945),
+	...KABUL.filter((p) => p.year > 1954),
+	PESO_1961
 ];
 
 const DINAR: CrossRate[] = (
@@ -2562,6 +2720,7 @@ const COUPON: CrossRate[] = [
 
 export const R174_CROSS: CrossRate[] = [
 	...CHILE_BOLIVIA_SURINAME.filter((p) => p.year === 1945),
+	...KABUL.filter((p) => p.year < 1955),
 	...COUPON,
 	...BOLIVIA_KOREA.filter(isEarlyWon),
 	...SIAM,
@@ -2750,6 +2909,21 @@ export const R174_LINKS: Record<CurrencyId, CurrencyId> = {
 };
 
 export const R174_CITES: { label: string; cite: Citation }[] = [
+	...[
+		KABUL_1953,
+		KABUL_OFFICIAL,
+		KABUL_1963,
+		KABUL_REFORM,
+		KABUL_1976,
+		KABUL_1959_67,
+		KABUL_1968,
+		KABUL_1969_70,
+		kabulTable(1975),
+		KABUL_1976_77,
+		AFGHAN_BUDGET
+	].map((cite) => ({ label: 'AFA 1953–76', cite })),
+	...[PESO_EXPORTS, PESO_IMPORTS].map((cite) => ({ label: 'PHP 1961', cite })),
+	...[PIASTRE_1961, PIASTRE_1962].map((cite) => ({ label: 'X-SVP 1956–65', cite })),
 	...[CHILE_METHOD, CHILE_TABLE].map((cite) => ({ label: 'X-CLS 1945–59', cite })),
 	...[BOLIVIA_DUAL, BOLIVIA_BLACK].map((cite) => ({ label: 'BOP 1982–85', cite })),
 	...[SURINAME_FREE, SURINAME_UNIFIED].map((cite) => ({ label: 'SRG 1993–94', cite })),

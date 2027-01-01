@@ -3002,6 +3002,24 @@ export const CONTEXT: Record<
 		context:
 			'Norway’s krone to the dollar in 1914 and 1945, the central bank’s averages for years the other sources leave out. Oslo quoted the dollar from September 1914.'
 	},
+	'michel-1959': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'An American geographer’s study of Afghanistan. It has the afghani’s free market rate on ten dates from 1953 to 1958, given by the central bank to the US Embassy in Kabul.'
+	},
+	'wb-afghanistan-bazaar': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The afghani’s rate in Kabul’s bazaar, a legal free market, month by month from 1959 to 1976. The World Bank’s reports took it from Afghanistan’s central bank.'
+	},
+	'imf-restrictions-1962': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The IMF’s survey of its members’ exchange rules at the end of 1961. It gives the share of dollars changed at each of several rates.'
+	},
 	'wagner-diaz-2008': {
 		group: 'fx',
 		tier: 'C',

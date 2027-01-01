@@ -9076,11 +9076,6 @@ describe('golden: the remaining Asian gaps and the afghani (R-013, R-106, 2026-1
 	it('the afghani at the official rates the IMF printed, not its dataset’s', () => {
 		for (const [y, v] of [
 			[1952, 16.8],
-			[1955, 16.8],
-			[1957, 20],
-			[1961, 20],
-			[1970, 45],
-			[1974, 45],
 			[1977, 45],
 			[1985, 50.6],
 			[1993, 50.6],
@@ -10741,6 +10736,23 @@ describe('golden: currencies named in other currencies’ articles (2026-12-21)'
 		near(rate('DJF', 'X-FRR', 1947), 1 / 1.7, 1e-3);
 		near(rate('DJF', 'USD', 1948), 126, 1e-3);
 		near(rate('DJF', 'USD', 1949), 214.392, 1e-3);
+	});
+
+	it('uses Kabul’s legal bazaar, and what Philippine exporters got (R-174)', () => {
+		for (const [y, v, tier] of [
+			[1953, 35.25, 'D'],
+			[1955, 43.5, 'D'], // was the official 16.80
+			[1956, 54.1667, 'D'],
+			[1960, 41.5167, 'C'], // was the official 20
+			[1965, 73.4833, 'C'], // was the official 45
+			[1971, 87.6775, 'C'],
+			[1976, 49.5325, 'C']
+		] as const) {
+			near(rate('AFA', 'USD', y), v, 1e-4);
+			expect(run(1, 'USD', y, 'AFA', y, 'cti')).toMatchObject({ tier });
+		}
+		near(rate('PHP', 'USD', 1961), 2.75, 1e-4); // was the official 2.02
+		near(rate('X-SVP', 'USD', 1963), 60, 1e-4);
 	});
 
 	it('uses what people paid for dollars in Chile, Bolivia and Suriname (R-174)', () => {

@@ -5361,6 +5361,45 @@ export const BOOKS = {
 		// No offset: unnumbered plates shift it, by 22 at p. 38 and 30 at p. 79.
 		file: '.cache/books/buxton-1926.pdf'
 	},
+	// Afghanistan's bazaar rates (R-174): the tables have no page numbers, so pages are the PDF's.
+	'wb-afghanistan-1963': {
+		citation: 'World Bank (1963). Afghanistan: The development prospects (page of the PDF)',
+		url: 'https://documents.worldbank.org/curated/en/270251467989969662/pdf/multi0page.pdf',
+		file: '.cache/research/R-174/af/af63.pdf',
+		offset: 0
+	},
+	'wb-afghanistan-1967': {
+		citation: 'World Bank (1967). Economic development program of Afghanistan (page of the PDF)',
+		url: 'https://documents.worldbank.org/curated/en/540181467995632715/pdf/multi0page.pdf',
+		file: '.cache/research/R-174/af/af67.pdf',
+		offset: 0
+	},
+	'wb-afghanistan-1969': {
+		citation:
+			'World Bank (1969). Current economic position and prospects of Afghanistan (page of the PDF)',
+		url: 'https://documents.worldbank.org/curated/en/325641468184761990/pdf/multi0page.pdf',
+		file: '.cache/research/R-174/af/af69.pdf',
+		offset: 0
+	},
+	'wb-afghanistan-1971': {
+		citation:
+			'World Bank (1971). Current economic position and prospects of Afghanistan (page of the PDF)',
+		url: 'https://documents.worldbank.org/curated/en/888281467994629554/pdf/multi0page.pdf',
+		file: '.cache/research/R-174/af/af71.pdf',
+		offset: 0
+	},
+	'wb-afghanistan-1976': {
+		citation: 'World Bank (1976). Afghanistan: Economic memorandum (page of the PDF)',
+		url: 'https://documents.worldbank.org/curated/en/593491467990981099/pdf/multi0page.pdf',
+		file: '.cache/research/R-174/af/af76.pdf',
+		offset: 0
+	},
+	'wb-afghanistan-1978': {
+		citation: 'World Bank (1978). Afghanistan: The journey to economic development, volume 2',
+		url: 'https://documents.worldbank.org/curated/en/533081467996721391/pdf/multi-page.pdf',
+		file: '.cache/research/R-174/af/af78.pdf',
+		offset: 6
+	},
 	'wb-fsu-handbook-1995': {
 		citation: 'World Bank (1995). Statistical Handbook 1995: States of the Former USSR',
 		url: 'https://documents.worldbank.org/en/publication/documents-reports/documentdetail/271611468757191932',

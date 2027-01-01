@@ -2,7 +2,7 @@
  * Hand-curated corrections to the history data, from the data audit. Each entry states why it
  * exists; the validation check (validate.ts) is there to catch new problems of the same kind.
  */
-import { R174_PEGS } from './sources/gap-years-r174.js';
+import { PIASTRE_1961, PIASTRE_1962, R174_PEGS } from './sources/gap-years-r174.js';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -5805,9 +5805,9 @@ export const FX_PEGS: Peg[] = [
 		id: 'AFA',
 		to: 'USD',
 		ratio: 16.8,
-		years: [1950, 1954],
+		years: [1950, 1952],
 		tier: 'C',
-		note: 'The official buying rate, 16.80 to the US dollar from 19 October 1949, carried forward: the IMF has the same rate in 1955. A free market in Kabul differed.',
+		note: 'The official buying rate, 16.80 to the US dollar from 19 October 1949, carried forward: the IMF has the same rate in 1955. On Kabul’s free market a dollar cost more than twice as much, 36.50, in January 1953.',
 		cite: book('imf-ar-1950', 88, ['AFGHANISTAN', 'Afghani 5.952 7.143'])
 	},
 	{
@@ -5842,12 +5842,8 @@ export const FX_PEGS: Peg[] = [
 		ratio: 60,
 		years: [1962, 1965],
 		tier: 'C',
-		note: 'Derived from the BIS’s year-end figures, which are in a later unit (4,000 piastres) and 0.5% below the official rate in the years both are known. The free market was dearer.',
-		cite: read(
-			'Bank for International Settlements, US dollar exchange rates (WS_XRU), Viet Nam, end of period',
-			'https://data.bis.org/topics/XRU',
-			'1962 0.014925'
-		)
+		note: 'What nearly all trade was done at from 1 January 1962: the official 35 with five sevenths on top, as a tax on buyers of dollars and a premium for sellers. A limited free market gave 73.50.',
+		cite: PIASTRE_1962
 	},
 	{
 		id: 'X-SVP',
@@ -9073,12 +9069,13 @@ export const FX_PEGS: Peg[] = [
 		ratio: 35,
 		years: [1956, 1961],
 		tier: 'C',
-		note: 'The basic official rate, 35 piastres to the dollar. Other rates applied to many transactions, and from July 1956 a limited free market sold dollars at about 71–76.',
+		note: 'The basic official rate, 35 piastres to the dollar. Other rates applied to many transactions, and from July 1956 a limited free market sold dollars at about 71–76. By 1961 exporters got about 48, with a premium of 13.48.',
 		cite: book(
 			'imf-ar-1957',
 			137,
 			'In Viet-Nam, the official exchange rate is 35 piastres per U.S. dollar'
-		)
+		),
+		also: [PIASTRE_1961]
 	},
 	{
 		id: 'X-SVP',

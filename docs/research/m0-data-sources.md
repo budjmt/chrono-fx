@@ -6834,3 +6834,38 @@ The last of the official rates that were far too strong. The evidence for each, 
 - **`SRG` 1993–94 (D):** the same workbook's market rate from June 1993, when it became legal, to June 1994, and the official one on either side. The years are 42.2 and 197.1 (derived).
 - **An error found:** the World Bank and the BIS have 178.5 guilders to the dollar for January to June 1994. It was 1.785 by the IMF's report and by Reinhart and Rogoff's official column.
 - **Another:** in Reinhart and Rogoff's workbook, Libya's "parallel" months of 1955 fall in a straight line from 3.69 to 0.37. The app's note of a parallel market that year was taken from them and is gone. Kenya 1967–69 and Libya 1956–69 are filled in the same way, between figures a year apart, and were left: their premiums are small.
+
+### Kabul's bazaar, Philippine exporters and Bermuda's food prices (2027-01-01, R-174)
+
+From the IMF's Thirteenth Annual Report on Exchange Restrictions (1962), read in the user's borrowed copy on [archive.org](https://archive.org/details/annualreportonex0000inte), and the World Bank's reports on Afghanistan. All tables were read on the page images.
+
+**The afghani (`AFA`), 1953–76: the legal free market, in place of the official 16.80, 20 and 45.** The bazaar was legal, and open to everyone. By the end of 1961 the official 20 was a "Budget Rate" for the state and "a few imports" (IMF 1962, pp. 20–22). From March 1963 the official 45 covered karakul, wool and cotton exports and the state's imports, and the free rate "applied to all other transactions except those under bilateral accounts" ([1969](https://documents.worldbank.org/curated/en/325641468184761990/pdf/multi0page.pdf), PDF p. 60). By 1976 the 45 was "used only for transactions with the IMF" and a few of the state's ([1976](https://documents.worldbank.org/curated/en/593491467990981099/pdf/multi0page.pdf), p. 2).
+
+| Years   | Tier | Source, all from Da Afghanistan Bank                                                                                                                                                                                                          |
+| ------- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1953–58 | D    | Ten dates from January 1953 to February 1958: [Michel (1959)](https://archive.org/details/DTIC_AD0225909), table 63, p. 406. 1954, 1955 and 1958 have one date each                                                                           |
+| 1959–66 | C    | Monthly, April 1959 to October 1966: [World Bank 1967](https://documents.worldbank.org/curated/en/540181467995632715/pdf/multi0page.pdf), table 15                                                                                            |
+| 1967–68 | C    | Afghan years' averages, and the months from April 1968: World Bank 1969, table 9                                                                                                                                                              |
+| 1969–70 | C    | January 1969 from the same table, April 1969 to April 1970: [World Bank 1971](https://documents.worldbank.org/curated/en/888281467994629554/pdf/multi0page.pdf), table 1.10. February and March 1969 are missing                              |
+| 1970–75 | C    | Monthly from May 1970, selling rates: World Bank 1976, table 3.3                                                                                                                                                                              |
+| 1976    | C    | Monthly, middle rates: [World Bank 1978, vol. 2](https://documents.worldbank.org/curated/en/533081467996721391/pdf/multi-page.pdf), table 3.16. February's middle, 55.44, is misprinted: taken as 55.74, between its buying and selling rates |
+
+- **Years:** the Afghan year starts on 21 March. Each calendar year is the average of its own months (derived).
+- **Check:** the averages of the months equal the yearly ones printed beside them to the last digit or two. The exception is 1971/72: 84.73 printed, 85.23 from its months.
+- **Limits:** the tables mix buying, middle and selling rates, which differ by about 1%. 1950–52 stay at the official 16.80, and 1951–52 may have been far from the market, which asked 36.50 in January 1953. From 1977 the official rate stays: early that year the bazaar's was about 47, within 5% of the official 45. The World Bank's reports of 1979 were not read.
+
+**The Philippine peso, 1961 (C): 2.75, was 2.02.** From 2 March exporters were paid "25 per cent at the official rate and 75 per cent at the free market rate" (IMF 1962, p. 285). The free rate is 3.00, from the import rates of 2.50 and 2.75, which mix it with 2.00 in halves and quarters (derived). Importers also paid a margin of 15%, 20% before March. 1960 stays at 2.015: the free market, opened that April, took a quarter of exports.
+
+**South Vietnam's piastre (`X-SVP`), 1962–65:** still 60, now from the IMF's own statement of the rate for nearly all trade (p. 363) and not from the BIS's year-ends. 1956–61 stay at 35: in 1961 exporters got about 48, and some imports paid a tax of 39 to 50 piastres a dollar. No shares were found.
+
+**Kept:** Venezuela at 3.35 (essential imports and the state; other imports at 4.58) and Egypt (a premium of 10% in 1961, 20% in 1962).
+
+**Bermuda after 1947: no index.** The report for 1948 has the wages paragraph of 1946 and 1947 without the index; the UN's yearbooks of 1948, 1955, 1957 and 1959 have no table for Bermuda. The series ended with December 1947. The American stand-in for 1948–59 was tested on the food prices printed in Bermuda's own reports (derived):
+
+| Foods                                           | Bermuda                   | The app                   |
+| ----------------------------------------------- | ------------------------- | ------------------------- |
+| Six staples, 1947 = 100: 1946, 1948, 1949, 1950 | 91.3, 106.8, 108.1, 122.8 | 89.9, 107.7, 106.6, 107.8 |
+| 28 foods, end of 1952 = 100: 1954, 1956, 1958   | 101.6, 101.6, 108.5       | 100.7, 102.0, 108.3       |
+| Five staples, 1950 to the end of 1952           | +9.4%                     | about +10%                |
+
+So 1948–49 and 1952–58 agree within about 2%. In 1950, the year after sterling's devaluation, Bermuda's six staples rose about 14% and the stand-in 1%. They are six foods out of a whole budget, so the values stay, at D, but the join between the two indices could be out by about a tenth, not by several per cent as said above.

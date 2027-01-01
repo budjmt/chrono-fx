@@ -10454,6 +10454,49 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.norges-bank.no/globalassets/upload/hms/data/fx.xlsx'
 		}
 	},
+	'michel-1959': {
+		id: 'michel-1959',
+		name: 'Michel (1959), The Kabul, Kunduz, and Helmand Valleys, table 63: afghanis per dollar in the free market, 1953–1958',
+		url: 'https://archive.org/details/DTIC_AD0225909',
+		license: 'Report for the US Office of Naval Research; figures cited',
+		ref: {
+			type: 'report',
+			author: 'Michel, Aloys Arthur',
+			date: '1959',
+			title: 'The Kabul, Kunduz, and Helmand Valleys and the National Economy of Afghanistan',
+			detail: 'table 63, p. 406',
+			url: 'https://archive.org/details/DTIC_AD0225909'
+		}
+	},
+	'wb-afghanistan-bazaar': {
+		id: 'wb-afghanistan-bazaar',
+		name: 'World Bank reports on Afghanistan (1967–78), from Da Afghanistan Bank: afghanis per dollar in the bazaar, by month, 1959–1976',
+		url: 'https://documents.worldbank.org/curated/en/540181467995632715/pdf/multi0page.pdf',
+		license: 'World Bank reports, publicly disclosed; figures cited with attribution',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '1967',
+			title: 'Afghanistan: country economic reports',
+			detail:
+				'1967, table 15; 1969, table 9; 1971, table 1.10; 1976, table 3.3; 1978, vol. 2, table 3.16',
+			url: 'https://documents.worldbank.org/curated/en/540181467995632715/pdf/multi0page.pdf'
+		}
+	},
+	'imf-restrictions-1962': {
+		id: 'imf-restrictions-1962',
+		name: 'International Monetary Fund, Thirteenth Annual Report on Exchange Restrictions (1962)',
+		url: 'https://archive.org/details/annualreportonex0000inte',
+		license: 'In copyright; figures transcribed from a borrowed copy, the book not redistributed',
+		ref: {
+			type: 'report',
+			author: 'International Monetary Fund',
+			date: '1962',
+			title: 'Thirteenth Annual Report on Exchange Restrictions',
+			detail: 'Philippines, pp. 283–287',
+			url: 'https://archive.org/details/annualreportonex0000inte'
+		}
+	},
 	'wagner-diaz-2008': {
 		id: 'wagner-diaz-2008',
 		name: 'Wagner and Díaz (2008), Inflación y tipo de cambio, table 5.2.2: Chilean pesos per dollar, 1945–1959',
