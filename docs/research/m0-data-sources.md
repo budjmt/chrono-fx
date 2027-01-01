@@ -5876,9 +5876,9 @@ Each now has its own icon. The files, licences and photographers are in [scripts
 **Not used:** Commons's photographs of the "Trilha do Cacau" at Belém, which show the river and no cacao; shell money at the Smithsonian marked "usage conditions apply"; and the kernels on p. 167 of Weatherwax's _Story of the Maize Plant_ (1923), too small for an icon.
 
 **Six more, the same day:** `X-XAL`, `X-MMA`, `X-JPK`, `X-YER` and `X-THC` have pictures of the coins or the shell itself ([list](../../scripts/pictures/README.md#six-more-currencies-without-a-picture-2026-12-31)).
-`X-ECQ` has a stand-in, a necklace from the Napo river. For the Quijos' bone beads, these were searched without a find: Berlin's Ethnological Museum (Ecuador, Napo, Quijos, chaquira and bone beads) and Commons's categories for bone beads, Quijos and
+`X-ECQ` had a stand-in, a necklace from the Napo river, until the user allowed the Musée du quai Branly's photograph of bone beads from the Quijos' country on 2027-01-01. Before that, these were searched without a find: Berlin's Ethnological Museum (Ecuador, Napo, Quijos, chaquira and bone beads) and Commons's categories for bone beads, Quijos and
 the older art of Ecuador. The American Numismatic Society has four Rasulid dirhams, none with a photograph.
-`X-COQ`, the Pastos' beads, has no picture. Two plates of 1912 show beads from graves in their country, and the user is to decide on them ([what was searched](../../scripts/pictures/README.md#six-more-currencies-without-a-picture-2026-12-31)).
+`X-COQ`, the Pastos' beads, has no picture. Two plates of 1912 show beads from graves in their country. They are left out, as it isn't reasonably certain that they are the money (the user's rule, 2027-01-01; [what was searched](../../scripts/pictures/README.md#six-more-currencies-without-a-picture-2026-12-31)).
 
 ### 2026-12-31: One sentence alone is a weak passage (R-128)
 

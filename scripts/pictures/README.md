@@ -848,6 +848,7 @@ was read, since a collection's own site may refuse automated requests.
 | Livre of the Isles of France and Bourbon | Piastre Decaen, 10 livres, 1810 (Zay, Histoire monétaire des colonies françaises, 1892, p. 261; Internet Archive, `histoiremontai00zayeuoft`) | Public domain | Printed in 1892. |
 | Darfur's cloth | Cotton _farda_ of Wadai, early 1900s (Musée du quai Branly, 71.1930.42.101) | Fair use (D15; the user's exception, 2026-12-28) | The photograph is marked "© Musée du quai Branly - Jacques Chirac". Its page on reuse (https://www.quaibranly.fr/fr/node/7060) asks for a request, not yet sent (OUTREACH 35). |
 | Wadai's cotton strip | Roll of _gabag_ cloth from Abéché, early 1900s (Musée du quai Branly, 71.1930.42.98.2) | Fair use (D15; the user's exception, 2026-12-31) | As the row above; the request is not yet sent (OUTREACH 36). |
+| Quijos bone-bead string | String of small bone beads, with a few of glass, from Loreto and Ávila, by 1930 (Musée du quai Branly, 71.1930.39.43) | Fair use (D15; the user's exception, 2027-01-01) | As Darfur's cloth; the request is not yet sent (OUTREACH 37). |
 | Darfur's cloth | Dammur cloth of Sennar, 1920s (Textile Research Centre, Leiden, TRC 2016.0034) | The Centre's terms (D13, D15): free use, with credit | Its collection page: the photographs "can be used free of charge by anyone who is interested, but please add the reference: 'Courtesy Textile Research Centre, Leiden'", and the number. Read 2026-12-28 in a search engine's extract, as the site asks for a browser check. Europeana's record says "In Copyright", rights "TRC Leiden". |
 | Ganza of Pegu | Burmese bronze weight, 1500–1600 (ANS 1957.187.923) | Public domain | The record's XML (MANTIS): Public Domain Mark for the images. |
 | Moroccan mithqal | Silver mithqals of Rabat, AH 1191 (the photograph at ANS 1917.216.2713), and Marrakesh, AH 1190 (ANS 1917.215.2632), both sides | Public domain | The records' XML (MANTIS): Public Domain Mark for the images. |
@@ -1246,9 +1247,10 @@ Currencies catalogued since the last pass (R-128).
   imperial coins (X-JPK, 2004.7.2, 2004.7.4 and 2004.7.13). It says that the backs of the first two Japanese coins are blank.
 - **Commons:** both sides of the Khalili Collections' Rasulid dirham (X-YER, arc.mx 0061, CC BY-SA 3.0 IGO). Its page says "It has been suggested" that the coin was struck at Mina for al-Mansur Umar, and the caption keeps the doubt.
 - **iNaturalist:** a money cowrie from Thailand, both sides (X-THC, observation 379658619, CC0, Al Kordesch).
-- **Ethnologisches Museum, Berlin:** a necklace of glass beads and monkeys' teeth from the Napo, given by Wilh. Schroeter in 1907 (X-ECQ, V A 61299, CC BY-NC-SA 4.0). **A stand-in, and its caption says so:** the money was strings of small bone beads.
-  - **Closer, but not free (found 2027-01-01):** Musée du quai Branly, 71.1930.39.43 and 71.1930.39.44, strings of small bone beads (rays' tails) with a few of glass, from Loreto and Ávila in the Quijos' country, given in 1930.
-    "© Musée du quai Branly - Jacques Chirac" (OUTREACH 37).
+- **Musée du quai Branly:** a string of small bone beads (rays' tails) with a few of glass, from Loreto and Ávila in the Quijos' country, given in 1930 (X-ECQ, 71.1930.39.43). **Like the money, but not the money, and its caption says so.** The user
+  allowed it on 2027-01-01 as fair use, before permission is asked. The picture is the one in the museum's own viewer, 305 × 450 pixels, taken in two halves and joined; the credit printed over its foot is left off, and the app gives it instead.
+  A second string, 71.1930.39.44, is less clear.
+  - **Shown before:** the Ethnologisches Museum's necklace of glass beads and monkeys' teeth from the Napo, given by Wilh. Schroeter in 1907 (Berlin, V A 61299, CC BY-NC-SA 4.0).
   - **Not used:** Harvard's Peabody Museum, 38-60-30/1736, a fringe of bone tubes from the Payamino river; not freely licensed, and not beads. Sweden's National Museums of World Culture have necklaces from eastern Ecuador (CC BY), but none from the Quijos'
     country, and those with bone mix it with teeth, seeds or glass.
 - **Not used:** Commons's `Bia value cowry shell.png`, a spotted shell that isn't the money cowrie.
@@ -1262,6 +1264,9 @@ Currencies catalogued since the last pass (R-128).
   the Banco de la República (bone necklaces, Nariño); Sweden's museums (Carchi, Nariño; its shell strings are from Chimborazo); Uhle's report on the graves of Cuasmal (_Anales de la Universidad Central_ 40, 1928), which has no bone beads;
   a survey of Pupiales (1974); and the National Museum of the American Indian, whose 27 lots from El Ángel have none of bone, and whose pictures of them are "withheld, pending review".
   Not seen: the plates of González Suárez's _Los aborígenes de Imbabura y del Carchi_ (1910), of which no open copy was found, and Madrid's CER.es, which answered "Too Many Requests".
+- **And again, for bone beads, without a find:** the Royal Museums of Art and History in Brussels (Carchi, Ecuador; its one American necklace with bone beads is Chimú, from Peru); the museums of Cleveland and Chicago and the Victoria and Albert;
+  and excavation reports from Nariño (listed in axe-money.md). **A lead:** a necklace from a grave in Carchi, Hearst Museum, Berkeley, 16-13951 (OUTREACH 38). Its site asked for proof of a human visitor before the record could be read. CER.es refused again. Yale's
+  catalogue gave no answer to a script.
 - **Searched without a find:** Commons's categories for the Nariño and Tuza cultures and for the Nariño and Carchi artefacts in the Museo de América, and ten text searches there; the Metropolitan Museum's seven open pictures from Nariño;
   Berlin's museums (Carchi); the British Museum (beads from Carchi, Nariño and Ecuador); and the National Museum of the American Indian (Pasto beads).
 - **Baltimore Museum of Art:** necklaces from Carchi of carnelian (1984.361) and rock crystal (1984.360), and clay beads (1984.353). It shows no photographs of them.

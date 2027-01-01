@@ -2491,14 +2491,6 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'Al Kordesch',
 		via: 'iNaturalist'
 	},
-	'Necklace from the Napo river, Ecuador (Berlin V A 61299)': {
-		image: 'https://search.smb.museum/media/images/originals/207/001/1207460.V%20A%2061299.jpg',
-		page: 'https://search.smb.museum/object/obj-171248',
-		license: 'CC BY-NC-SA 4.0',
-		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
-		author: 'Staatliche Museen zu Berlin, Ethnologisches Museum / Silke Karg',
-		via: 'the Staatliche Museen zu Berlin’s online collection'
-	},
 	// R-128, 2026-12-31: pictures for currencies that had none.
 	'South Arabian silver unit, imitation of Athens, front (ANS 1944.100.69451)': {
 		image: 'https://numismatics.org/collectionimages/19001949/1944/1944.100.69451.obv.noscale.jpg',
@@ -2684,6 +2676,20 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		use: {
 			basis: 'fair-use',
 			rationale: 'Shows Wadai’s strip cloth, which no freely licensed picture does.'
+		}
+	},
+	// An exception to D15, as the two above, decided by the user 2027-01-01. Its permission is to be asked (OUTREACH 37).
+	// The museum's printed credit was left off the picture, so the credit here must stay.
+	'String of bone beads from Loreto and Ávila, Ecuador (Musée du quai Branly, 71.1930.39.43)': {
+		image:
+			'scripts/pictures/originals/quijos-bone-beads-loreto-avila-quai-branly-71-1930-39-43.jpg',
+		page: 'https://collections.quaibranly.fr/',
+		license: 'Fair use',
+		author: '© Musée du quai Branly - Jacques Chirac, 71.1930.39.43',
+		via: 'its online collections',
+		use: {
+			basis: 'fair-use',
+			rationale: 'Shows bone beads from the Quijos’ country, which no freely licensed picture does.'
 		}
 	},
 	// Used under the Centre's own terms (D13, D15): free use of its photographs, with this credit.
@@ -6227,11 +6233,12 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		alt: 'A money cowrie found in Thailand, 2026, from below and above. This is the kind of shell that was money there'
 	},
 	'X-ECQ': {
-		file: 'Necklace from the Napo river, Ecuador (Berlin V A 61299)',
+		file: 'String of bone beads from Loreto and Ávila, Ecuador (Musée du quai Branly, 71.1930.39.43)',
 		shape: 'object',
-		crop: { x: 0.02, y: 0.12, width: 0.94, height: 0.8 },
+		// The icon only: the gallery shows the whole picture.
+		crop: { x: 0.3, y: 0.675, width: 0.4, height: 0.272 },
 		trim: false,
-		alt: 'A necklace from the Napo river in Ecuador, collected by 1907: glass beads and monkeys’ teeth. No picture was found of the Quijos’ own strings, of 24 small bone beads'
+		alt: 'A necklace of small bone beads, with a few of glass, from Loreto and Ávila in the Quijos’ country, in Paris since 1930 (Musée du quai Branly). Who made it is uncertain. It isn’t the money, strings of 24 bone beads some 300 years earlier, of which no picture was found'
 	},
 	'X-AGS': {
 		file: 'Shipping Sugar, Antigua.jpg',

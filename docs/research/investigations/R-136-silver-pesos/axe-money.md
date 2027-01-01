@@ -159,14 +159,19 @@ For the shell string:
   ([_Anales de la Universidad Central_ 18, no. 127, May 1903, p. 80](https://revistadigital.uce.edu.ec/index.php/anales/article/download/6888/8578/38462)).
   They were white, red and green, strung on palm fibre in masses of "muchas libras", and lay only in chiefs' graves (pp. 80–81). But he calls it a conjecture. He takes both these beads
   and the Quijos' money for clay, and argues from the one to the other, citing Ortegón, whose report says bone.
+- Marine shell did still come at the time. Cárdenas Arroyo found both _Spondylus_ and _Strombus_ at Maridíaz, in today's city of Pasto, "en tumbas quillacinga fechadas por 14C entre los siglos XVI y XVII"
+  ([_Revista Colombiana de Antropología_ 29, 1992, p. 71, note 3](https://revistas.icanh.gov.co/index.php/rca/article/view/1844)). But these are the Pastos' neighbours, and the note doesn't say
+  whether the shell was made into beads. The full report, by Cárdenas and Cadavid (1990), was not seen.
 
 Against it:
 
 - Salomon, who gives the price used here, finds the records unanimous for bone (p. 174). He holds it "casi imposible" that the metal, bone and shell beads were one thing, and
   says that hardly any observer would take shell for bone (p. 175). In his account the red and white shell beads, _mullu_, belong to the coast.
 - Uribe, who dug in the Pasto country, finds _Spondylus_ beads in chiefs' graves of the 9th to 13th centuries. By the centuries before the conquest "los Pasto ya no importan … las cuentas de concha Spondylus"
-  (["Pastos y protopastos", _Maguaré_ 3, 1986, pp. 37 and 44](https://revistas.unal.edu.co/index.php/maguare/article/view/33-46)). So such a string is probably centuries older than the
-  money priced here, which is of 1570–1616.
+  (["Pastos y protopastos", _Maguaré_ 3, 1986, pp. 37 and 44](https://revistas.unal.edu.co/index.php/maguare/article/view/33-46)). Her first paper says the same:
+  shell beads come from the older graves, Capulí and Piartal, and the tie with the lowlands "se va debilitando con el transcurso del tiempo"
+  ([_Revista Colombiana de Antropología_ 20, 1976, p. 17](https://revistas.icanh.gov.co/index.php/rca/article/view/1752)). So the string may well be centuries older than the
+  money priced here, which is of 1570–1616. Cárdenas's graves, above, show that this isn't certain.
 - The string has no date of its own.
 - The National Museum of the American Indian lists 27 lots of beads and bead blanks from El Ángel: shell, stone, seed, glass and brass, and none of bone (Smithsonian Open Access, read 2027-01-01).
 
@@ -175,10 +180,25 @@ les mêmes raisons" (p. 250), so the lack of bone beads proves little.
 
 **What would settle it:** bone beads from a Pasto grave of the 15th or 16th century, or a description of the tribute beads in the book of 1570–71 (AGI, Quito 60:2).
 
-**A closer picture for the Quijos (`X-ECQ`), found 2027-01-01 and not used yet.** The Musée du quai Branly has two strings of small bone beads, from rays' tails, with a few of glass, from
+**Bone beads looked for again, later on 2027-01-01.** None was found that is from the Pastos' country and of the right time.
+
+- **A lead: a necklace from a Carchi grave.** Berkeley's Hearst Museum has one, 16-13951, which Alice Enderton Francisco dug up in 1967–68 in niche 2, grave 2, of site OCr2-13. A large tomb at
+  that site held both Piartal and Tuza pots ([_Archaeometry_, 2026, p. 2](https://doi.org/10.1111/arcm.70219)), and Tuza is the Pastos' last style before the conquest. The list of results gives no
+  material and shows no picture. The museum's site then asked for proof of a human visitor, so its full record wasn't read ([OUTREACH](../../OUTREACH.md) 38).
+- **Graves of the right time, without bone beads.** One at Consacá, in the Guáitara's canyon, dated by its excavators to 1595–1615, held only "pequeñas cuentas de collar hechas de piedras"
+  ([Bernal and Cárdenas, _Investigaciones arqueológicas en Nariño_, 2019, pp. 215–216](https://publicaciones.icanh.gov.co/index.php/picanh/catalog/download/21/388/5769?inline=1)). The same book has one
+  llama's tooth, pierced perhaps for a necklace, from a rubbish heap (pp. 78 and 82).
+- **Bone hardly lasts in these graves.** At Miraflores, near Pupiales, all the bone found in nine tombs was human, and most of it was "en avanzado estado de desintegración"
+  ([Uribe and Lleras, _Revista Colombiana de Antropología_ 24, 1982–83, p. 343](https://revistas.icanh.gov.co/index.php/rca/article/view/1521)). So the lack of bone beads says little against bone money.
+- **Not read:** Groot and Hooykaas, _Intento de delimitación del territorio de los grupos étnicos Pastos y Quillacingas_ (1991), on both peoples at the conquest. The
+  [Banco de la República](https://babel.banrepcultural.org/digital/collection/p17054coll5/id/14) offers it free, as a PDF without searchable text on its page. It is the best lead left that is open to read.
+
+**The Quijos (`X-ECQ`): bone beads from their country, shown since 2027-01-01.** The Musée du quai Branly has two strings of small bone beads, from rays' tails, with a few of glass, from
 "villages de Loreto et Avila" on the upper Napo: 71.1930.39.43 and 71.1930.39.44, given by Robert de Wavrin in 1930. Ávila was one of the Spaniards' towns among the Quijos. Oberem (1980, p. 145)
-says that the money was "pequeños pedazos de hueso", but not of which animal. The strings were made for wear some 350 years later, and the museum gives their people as "Shuar - Achuar", who live further south.
-They come closer than the glass beads and monkeys' teeth shown now. The photographs need the museum's leave ([OUTREACH](../../OUTREACH.md) 37), or an exception by the user.
+says that the money was "pequeños pedazos de hueso", but not of which animal. He knows no report of necklaces among the Quijos before the nineteenth century, though he is sure that they wore them. The strings were made for wear,
+and collected some 300 years after the money. The museum gives their people as "Shuar - Achuar". That is doubtful, though not ruled out. Oberem says that "la mayoría de los Quijos viven en las regiones de Archidona - Tena y Avila - Loreto" (p. 49), and lists
+the giver's writings of 1927 and 1948 among the sources on the Quijos' customs (p. 20). But among their necklaces he describes none of ray bone (pp. 144–145). How Wavrin came by the strings was not found.
+The user chose to show 43 as fair use, before the museum's leave is asked ([OUTREACH](../../OUTREACH.md) 37). It replaced a necklace of glass beads and monkeys' teeth.
 
 The other searches are in the [picture log](../../../../scripts/pictures/README.md#six-more-currencies-without-a-picture-2026-12-31).
 
