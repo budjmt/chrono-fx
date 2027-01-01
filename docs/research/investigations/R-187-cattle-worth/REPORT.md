@@ -153,7 +153,7 @@ Two subagents looked for prices beyond the known ones. They found none, so the v
 
 ## What would settle more
 
-- Ireland, 1107–1259: the Irish Pipe Roll of 14 John (1211–1212), edited by Davies and Quinn, _Ulster Journal of Archaeology_, 3rd series, 4 (1941), supplement. A short search found no free copy, and no price of cows quoted from it. Also Lucas, _Cattle in Ancient Ireland_; Kelly, pp. 587–598 in full.
+- Ireland, 1107–1259: the Irish Pipe Roll of 14 John (1211–1212), edited by Davies and Quinn, _Ulster Journal of Archaeology_, 3rd series, 4 (1941), supplement. It is [on JSTOR](https://www.jstor.org/stable/20608697), to read online with a free account, and its [index of 1943](https://www.jstor.org/stable/20566440) too. Neither has been read: only the first pages are open. JSTOR's search matches the roll for "de vaccis" and like phrases, so it names cows, but whether it prices them isn't known. Also Lucas, _Cattle in Ancient Ireland_; Kelly, pp. 587–598 in full.
 - Scotland: Gemmill and Mayhew, _Changing Values in Medieval Scotland_.
 - Greece: Leão and Rhodes, _The Laws of Solon_, fr. 92; Kroll 1998, "Silver in Solon's Laws"; Davis 2012.
 - Iran: Moazami (2014) for the Pahlavi text of Vd. 4.2 and 7.41; Cantera (2004) for its date; Sperber, _Roman Palestine 200–400: Money and Prices_; Weber's editions of the Pahlavi documents from Qom.
