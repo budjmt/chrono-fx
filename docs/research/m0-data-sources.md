@@ -6519,7 +6519,9 @@ The World Bank's GDP deflator stood in for both places' prices, with a note that
 - **Valikhanov** on the Kyrgyz, in 1856: 12 sheepskins to a sheep, a rate for goods.
 - **Levshin** (1832), pp. 375–376: the Kazakhs price things in sheep. The chapters read (the site's texts 16 to 19) have no word of lambskins as change.
 
-**Not read:** Falk's _Beyträge_ (1785–86), on the same steppe in the same years. The scans' text is unusable and the page images weren't read. Searches in Russian and English found no other witness.
+- **Falk**, [_Beyträge_ III (1786)](https://archive.org/details/falkjpbeytragezurtopographischenkenntn54), on the Kazakhs in about 1770, pp. 545–548: lambskins go to Orenburg as goods, with horses, sheep, hides and felts. His section on them was searched for money and payments, and has no skins used as change. Mowers sent to teach the khan's people were paid in sheep (p. 545). "Ein Kameel wird im Preise gegen 6- bis 10 Pferde gerechnet, welches an Gelde von 40 bis 60 Rubl. betragen würde" (p. 545): a camel was reckoned at 6 to 10 horses, or 40 to 60 roubles. That makes a horse 6 to 7 roubles (derived), and bears out Pallas on the horse.
+
+Searches in Russian and English found no other witness.
 
 **No lambskin is added.** No source gives its value as change, or says how many went to a sheep. Pallas is evidence for the Kazakh sheep's page only.
 
