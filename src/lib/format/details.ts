@@ -2,6 +2,7 @@
  * What the detail view cites for one currency (S5): its changeovers with their sources, and
  * which sources supply its exchange rates and its economy's prices, year by year.
  */
+import { yearOf } from '#lib/domain/period.js';
 import type {
 	AnnualSeries,
 	CurrencyId,
@@ -17,7 +18,7 @@ export function lineageOf(history: History, id: CurrencyId | CurrencyId[]): Line
 	const ids = new Set(Array.isArray(id) ? id : [id]);
 	return history.lineage
 		.filter((l) => ids.has(l.from) || ids.has(l.to))
-		.sort((a, b) => a.date.localeCompare(b.date));
+		.sort((a, b) => yearOf(a.date) - yearOf(b.date) || a.date.localeCompare(b.date));
 }
 
 export interface SourceRun {

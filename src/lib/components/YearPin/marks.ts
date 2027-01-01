@@ -1,7 +1,7 @@
 /** What a side's year slider marks besides reliability: changeovers, rates reset, high inflation. */
 import { displayCode, type CurrencyIndex } from '#lib/data/catalog.js';
 import { repegs } from '#lib/domain/pegs.js';
-import { formatPeriod, parsePeriod, SLIDER_FIRST_YEAR } from '#lib/domain/period.js';
+import { formatPeriod, parsePeriod, SLIDER_FIRST_YEAR, yearOf } from '#lib/domain/period.js';
 import type { CurrencyId, Year } from '#lib/domain/types.js';
 import { isIsoCode } from '#lib/format/currency.js';
 import { formatPercentChange } from '#lib/format/number.js';
@@ -35,7 +35,7 @@ export function marksFor(side: Side, conv: ConverterState, index: CurrencyIndex)
 		const into = preds.includes(l) && (l.primary || preds.length === 1);
 		if (!internal && !out && !into) continue;
 		marks.push({
-			year: Number(l.date.slice(0, 4)),
+			year: yearOf(l.date),
 			kind: 'changeover',
 			text: `${num(l.ratio)} ${name(l.from)} became 1 ${name(l.to)}`
 		});

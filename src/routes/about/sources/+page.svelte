@@ -7,7 +7,7 @@
 	import ReliabilityGuide from '#lib/components/References/ReliabilityGuide.svelte';
 	import { licenceUrl } from '#lib/data/attributions.js';
 	import { displayCode } from '#lib/data/catalog.js';
-	import { formatDate } from '#lib/domain/period.js';
+	import { readableDate, formatDate } from '#lib/domain/period.js';
 	import { TIER_INFO } from '#lib/domain/reliability.js';
 	import type { LineageLink, Source, Tier } from '#lib/domain/types.js';
 	import { reference, refFor } from '#lib/format/citation.js';
@@ -122,7 +122,7 @@
 									{#each links as l, i (i)}
 										<li>
 											{data.names[l.from] ?? l.from} → {data.names[l.to] ?? l.to}
-											({l.date}): {ratio(l)}
+											({readableDate(l.date)}): {ratio(l)}
 											{@render chip(l.tier)}
 											<span class="citation">
 												{#if l.url}<a href={l.url} rel="noopener noreferrer">{l.citation}</a>

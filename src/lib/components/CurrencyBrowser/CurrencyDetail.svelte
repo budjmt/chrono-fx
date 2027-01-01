@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { ASSET_LICENCE, ASSET_SOURCE } from '#lib/data/assets.js';
 	import { displayCode, listName } from '#lib/data/catalog.js';
-	import { formatYear, formatYears } from '#lib/domain/period.js';
+	import { readableDate, formatYear, formatYears, yearOf } from '#lib/domain/period.js';
 	import type { AssetPack } from '#lib/domain/assets.js';
 	import type {
 		Currency,
@@ -113,7 +113,7 @@
 		const link = links.find(
 			(l) => (l.to === id && codes.includes(l.from)) || (l.from === id && codes.includes(l.to))
 		);
-		const year = link ? `, ${formatYear(parseInt(link.date, 10))}` : '';
+		const year = link ? `, ${formatYear(yearOf(link.date))}` : '';
 		return `${nameOf(id)} (${displayCode(id)}${year})`;
 	}
 	const fxRuns = $derived(
@@ -513,7 +513,7 @@
 					{#each links as l (`${l.from}-${l.to}-${l.date}`)}
 						<li>
 							<p>
-								<span class="mono">{l.date}</span>
+								<span class="mono">{readableDate(l.date)}</span>
 								{#if l.alongside}
 									{@const other = l.from === c.id ? l.to : l.from}
 									Used alongside

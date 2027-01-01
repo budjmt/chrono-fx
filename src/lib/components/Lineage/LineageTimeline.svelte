@@ -16,7 +16,7 @@
 		type LineageSpan,
 		type RowPoint
 	} from '#lib/domain/lineage-tree.js';
-	import { formatDate, formatYear } from '#lib/domain/period.js';
+	import { formatDate, formatYear, yearOf as isoYear } from '#lib/domain/period.js';
 	import { TIER_INFO } from '#lib/domain/reliability.js';
 	import type { CurrencyEvent, CurrencyId, LineageLink, Summary } from '#lib/domain/types.js';
 	import { territoryName } from '#lib/format/coverage.js';
@@ -244,9 +244,7 @@
 		const shownIds = new Set(timeline.segments.map((s) => s.currency));
 		const latest = Math.max(
 			last,
-			...events
-				.filter((e) => shownIds.has(e.currency))
-				.map((e) => yearOf(Number(e.date.slice(0, 4)), e.date))
+			...events.filter((e) => shownIds.has(e.currency)).map((e) => yearOf(isoYear(e.date), e.date))
 		);
 		const after = {
 			from: last,
@@ -524,13 +522,13 @@
 		events.flatMap((e) => {
 			const s = timeline.segments.find((s) => s.currency === e.currency);
 			if (!s) return [];
-			const year = Number(e.date.slice(0, 4));
+			const year = isoYear(e.date);
 			const lo = y(s.start);
 			const hi = s.present ? height : y(s.end);
 			let at = yOfYear(yearOf(year, e.date));
 			// Dated by its year only, in the year the currency starts or ends: just inside its line
 			// (the won pegged in 1962, the year it came back).
-			const yearOnly = e.date.length === 4;
+			const yearOnly = !/\d-/.test(e.date);
 			// Nor before its line where it falls on or just after the currency's first day: a
 			// successor's line starts below its date on the axis, by the drop of its branch.
 			const start = timeline.rows[s.start.row]!.event;

@@ -21,6 +21,7 @@
 	import TierBadge from '#lib/components/primitives/TierBadge.svelte';
 	import CurrencyLink from '#lib/components/primitives/CurrencyLink.svelte';
 	import CurrencyText from '#lib/components/primitives/CurrencyText.svelte';
+	import { readableDate } from '#lib/domain/period.js';
 	import { worstTier } from '#lib/domain/reliability.js';
 	import { ratioText } from '#lib/format/ratio.js';
 
@@ -108,7 +109,7 @@
 			l.tier
 		);
 	const linkLine = (l: LineageLink) =>
-		`${displayCode(l.from)} → ${displayCode(l.to)} (${l.date}): ${ratio(l)}`;
+		`${displayCode(l.from)} → ${displayCode(l.to)} (${readableDate(l.date)}): ${ratio(l)}`;
 
 	const sameRefs = (a: Reference[], b: Reference[]) =>
 		a.length === b.length && a.every((r, i) => (r.url ?? r.title) === (b[i]!.url ?? b[i]!.title));
@@ -404,7 +405,7 @@
 		{@render runLink({ ...linked, text: linked.text.replace(/[.\s]+$/, '') })}{u.ref?.date &&
 		u.ref.type !== 'encyclopedia' &&
 		u.ref.type !== 'legislation'
-			? ` (${u.ref.date})`
+			? ` (${readableDate(u.ref.date)})`
 			: ''}
 	{:else if u.ref}
 		{#each runs as run, i (i)}{@render runLink(run)}{/each}
@@ -431,7 +432,7 @@
 					<CurrencyLink id={l.from} text={displayCode(l.from)} /> →
 					<CurrencyLink id={l.to} text={displayCode(l.to)} />
 				</span>
-				({l.date}): {ratio(l)}
+				({readableDate(l.date)}): {ratio(l)}
 				<TierBadge tier={l.tier} compact subject="{displayCode(l.from)} → {displayCode(l.to)}">
 					{@render linkWhy(l)}
 				</TierBadge>

@@ -1,5 +1,5 @@
 import { displayCode, type CurrencyIndex } from '#lib/data/catalog.js';
-import { formatPeriod } from '#lib/domain/period.js';
+import { formatPeriod, formatYear, yearOf } from '#lib/domain/period.js';
 import type { CurrencyId } from '#lib/domain/types.js';
 import { isIsoCode } from '#lib/format/currency.js';
 import type { ConverterState } from '#lib/stores/converter.svelte.js';
@@ -25,7 +25,7 @@ export function eraNotes(conv: ConverterState, index: CurrencyIndex) {
 		};
 		const on = /^\d{4}-\d{2}-\d{2}$/.test(link.date)
 			? `on ${new Intl.DateTimeFormat(conv.locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(link.date))}`
-			: `in ${link.date.slice(0, 4)}`;
+			: `in ${formatYear(yearOf(link.date))}`;
 		return [
 			{
 				text: `In ${formatPeriod(pin)} the ${entry.name} was ${label(era)}: ${on}, ${ratio} ${label(era)} became 1 ${label(next.id)}.`,

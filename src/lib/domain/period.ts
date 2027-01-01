@@ -173,6 +173,14 @@ export function formatDate(iso: string, locale?: string): string {
 	}
 }
 
+/**
+ * The date of a changeover or a cited work as lists show it: a year alone as people read it ("500 BCE", "301 CE"),
+ * a fuller date as the ISO string it is.
+ */
+export function readableDate(iso: string): string {
+	return /^[+-]?\d{4,6}$/.test(iso) ? formatYear(yearOf(iso)) : iso;
+}
+
 /** False in browsers that haven't shipped Temporal yet; the UI warns and degrades. */
 export function hasTemporal(): boolean {
 	return typeof globalThis.Temporal !== 'undefined';

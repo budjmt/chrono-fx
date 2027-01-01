@@ -5,7 +5,7 @@
  * app cites (data sets, web pages, encyclopedia entries, software, reports, legislation and
  * print), and its online-resource rules are first-class rather than adapted from print.
  */
-import { yearOf } from '#lib/domain/period.js';
+import { formatYear, readableDate, yearOf } from '#lib/domain/period.js';
 import type { Reference, Source } from '#lib/domain/types.js';
 
 /**
@@ -43,7 +43,7 @@ const MONTHS = [
 function dateOf(date?: string): string {
 	if (!date) return 'n.d.';
 	const [y, m, d] = date.split('-');
-	if (!m) return y!;
+	if (!y || !m) return readableDate(date);
 	return `${y}, ${MONTHS[Number(m) - 1]}${d ? ` ${Number(d)}` : ''}`;
 }
 
@@ -121,7 +121,7 @@ export function reference(r: Reference): Run[] {
 
 /** Parenthetical in-text citation without the parentheses: "World Bank, 2026". */
 export function inText(r: Reference): string {
-	const year = r.date ? String(yearOf(r.date)) : 'n.d.';
+	const year = r.date ? formatYear(yearOf(r.date)) : 'n.d.';
 	if (r.type === 'legislation') return `${r.title}, ${year}`;
 	if (!r.author) return `“${r.title},” ${year}`;
 	// "Bosch, R." → "Bosch"; "Butcher, K., & Ponting, M." → "Butcher & Ponting"; three or more,

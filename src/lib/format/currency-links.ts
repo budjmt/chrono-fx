@@ -6,7 +6,7 @@
  */
 import { displayCode, normalize, type CurrencyIndex } from '#lib/data/catalog.js';
 import type { CurrencyId } from '#lib/domain/types.js';
-import { NAME_YEARS } from '#lib/domain/period.js';
+import { NAME_YEARS, yearOf } from '#lib/domain/period.js';
 
 export interface TextPart {
 	text: string;
@@ -1104,7 +1104,7 @@ export class CurrencyNames {
 		const years = yearsIn(sentence()).map((y) => y.year);
 		if (years.length && !pair.length)
 			turns = turns.filter((l) =>
-				years.some((y) => Math.abs(y - Number(l.date?.slice(0, 4))) <= 1)
+				years.some((y) => Math.abs(y - (l.date ? yearOf(l.date) : NaN)) <= 1)
 			);
 		// The page's own where it covers both sides ("old manats" on the manat's page), so left plain.
 		const found = new Map(

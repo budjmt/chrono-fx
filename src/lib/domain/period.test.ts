@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+	readableDate,
 	daysBetween,
 	dayNumber,
 	formatDate,
@@ -115,5 +116,13 @@ describe('years before 1000 and BCE', () => {
 		expect(formatDate('-000043')).toBe('44 BCE');
 		expect(formatDate('0079')).toBe('79 CE');
 		expect(formatDate('1923')).toBe('1923');
+	});
+
+	it('show a changeover’s date as people read it, or in full', () => {
+		expect(readableDate('-0499')).toBe('500 BCE');
+		expect(readableDate('0301')).toBe('301 CE');
+		expect(readableDate('1971')).toBe('1971');
+		expect(readableDate('1971-02-15')).toBe('1971-02-15');
+		expect(readableDate('1990-03')).toBe('1990-03');
 	});
 });
