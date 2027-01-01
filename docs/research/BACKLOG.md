@@ -228,8 +228,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-187](#r-187) | How a cow's worth changed within each society                                    | P2  | done       | Claude Code | R-181, R-186                                 |
 | [R-188](#r-188) | Context lines for three quotations: Sibir, Luxembourg, the Dzungars              | P3  | done       | Claude Code | R-180                                        |
 | [R-189](#r-189) | Cotton cloth as small change in the Dzungar Khanate                              | P3  | done       | Claude Code | R-175, R-180                                 |
+| [R-190](#r-190) | Wheat in Persia and Syria in their own coin, 300–700                             | P3  | open       |             | R-186                                        |
 
-Next free ID: **R-190**.
+Next free ID: **R-191**.
 
 ---
 
@@ -8406,7 +8407,7 @@ P2 · Suited to: Claude Code · Origin: R-181, and a user request of 2027-01-01 
 **Done 2027-01-01** (the commits named R-186). The price of 609 is a clothing allowance turned into wheat, and is out. Harper's prices from 375 now count for every quarter-century their papyri's dates
 reach. No usable price was found for Sasanian Iraq or for India. [Evidence and figures](m0-data-sources.md#late-antique-wheat-300700-2027-01-01-r-186).
 
-- **Left open:** Sasanian Iraq needs a settled size for the _se'ah_, which the _griva_ equals; the Talmud's one market price is recorded. India needs a grain price in coin, 300–600; two gifts to feed monks agree with Egypt's wheat to the order of magnitude. Bread at Constantinople in 626 needs the loaf's weight.
+- **Left open:** wheat in Persia's and Syria's own coin is now [R-190](#r-190). India still needs a grain price in coin, 300–600; two gifts to feed monks agree with Egypt's wheat to the order of magnitude. The loaf of 626 at Constantinople has no recorded weight.
 
 <a id="r-187"></a>
 
@@ -8453,3 +8454,16 @@ P3 · Suited to: any · Origin: Falk, read for R-180 on 2027-01-01 · No brief
 - **Yarkand's pul corrected with it** (`X-XYP`, 0.75 g to 0.355 g): Millward (1998) shows the 50 to a tael was an official rate at half silver's market value.
 - **Would strengthen it further:** a witness from inside the khanate before 1723; which _zenden_ Unkovsky's prices are in; and why Yarkand cloth as long as Müller's small _zenden_ was worth 7.5 times as much silver in 1762. Best lead for a price before 1723: Burton, _The Bukharans_ (1997), and the customs books of Tobolsk and Tara. Other leads not read: Wang Xi and Lin Yongkuang (_新疆社会科学_ 1987/5), Wang Kejie (_清史研究_ 2020/1), Kim, _Borderland Capitalism_ (2016).
 - **Acceptance:** S1–S3; a currency with a value, years, tier and map area, or the reason for none.
+
+<a id="r-190"></a>
+
+### R-190 · Wheat in Persia and Syria in their own coin, 300–700
+
+P3 · Suited to: any · Origin: R-186, 2027-01-01 · No brief
+
+Egypt's wheat stands for every country in these years. Two sets of prices from elsewhere are [recorded but not used](m0-data-sources.md#late-antique-wheat-300700-2027-01-01-r-186): Edessa in 494–505, and a Persian tax valuation of 682/3 at one _grīw_ to the dirham.
+
+- **Question:** how many litres the _grīw_ (the Talmud's _griva_) held in Persia and Babylonia; 7.3 to 15 are possible now. And whether other Persian prices confirm one dirham.
+- **Leads, not read:** Weber, "Studies in some documents from the 'Pahlavi Archive'", _Bulletin of the Asia Institute_ 26, pp. 61–95, on rations; Weber (2013), "Taxation in Pahlavi documents from early Islamic times"; the price lists Berk. 46 and Berk. 97; Hinz, _Islamische Masse und Gewichte_; _Encyclopaedia Iranica_, "Weights and measures i" (it refused the download).
+- **Then propose** whether Persian silver should buy wheat at Persia's own price. The app has one wheat series, so this changes the model, and the user decides.
+- **Acceptance:** a size in litres from a named source, with its range; the prices restated at it; and a recommendation.

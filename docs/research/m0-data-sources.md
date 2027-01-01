@@ -6582,6 +6582,42 @@ argument, not a record. Steinsaltz's commentary glosses the _griva_ as a _se'ah_
 No rate of interest is given. At the 9 and 12% a year of Nasik's weavers' guilds in the 2nd century (an inscription known here from secondary sources only), with a kilogram of wheat a day and all the money spent on it, the gifts allow 1.6 to 2.2 g of gold a hectolitre in 450 and 0.3 to 0.5 g in 412 (**derived**). Egypt's 1.05 to 1.16 g lies between them.
 So Egypt's wheat is of the right order for India, and nothing closer can be said.
 
+**Followed up the same day:** two sets of prices outside Egypt, and the size of the Persian measure. No figure in the app changes; [R-190](BACKLOG.md#r-190) has what is left.
+
+**Edessa, 494–505:** dated market prices, in the _Chronicle_ ascribed to Joshua the Stylite, written in 507 (Wright's translation of 1882, [archive.org](https://archive.org/details/chronicleofjoshu00josh), read in its OCR text). Edessa lay on the Persian frontier. A "dinar" here is the solidus (Wright's note, p. 17).
+
+| When                     | Wheat for a solidus | At a modius of 8.62 L | At 12 L | Page |
+| ------------------------ | ------------------- | --------------------- | ------- | ---- |
+| 494–495                  | 30 modii            | 25 g                  | 18 g    | 17   |
+| April 500, after locusts | 4 modii             | 188 g                 | 135 g   | 28   |
+| After the harvest of 501 | 5 modii             | 151 g                 | 108 g   | 34   |
+| 501–502, still a dearth  | 4 modii             | 188 g                 | 135 g   | 35   |
+| 502, within 30 days      | 12 modii            | 63 g                  | 45 g    | 35   |
+| After the harvest of 505 | 6 modii             | 126 g                 | 90 g    | 69   |
+
+The grams are of silver a hectolitre, at a solidus of 4.51 g and gold at 14.4 times silver, as Harper's are (**derived**). The modius is the Roman one, or the 22 _xestai_ that Epiphanius gives in 392 ([_On Weights and Measures_](https://www.tertullian.org/fathers/epiphanius_weights_03_text.htm), §3), at 0.546 litres each. Morrisson and Cheynet (2002, p. 822, Table 5) have the first price too, marked "abundance".
+
+- **494 agrees with Egypt.** Egypt's normal range for 475–499 is 14 to 21 g, its middle 16.7 g. Edessa in a good year is 18 to 25 g.
+- **500–505 is famine, then war,** with armies fed from the city. These years say how far a price could rise, about sevenfold, and not what wheat was normally worth. They are not used.
+
+**Persia, 682/3:** wheat at one _grīw_ to the silver dirham, in a Middle Persian tax document from the region of Qom, Berk. 154: "gandum ī pad pahrist ī g[rīw] 1 pad drahm 1" ([Invisible East](https://www.invisible-east.org/corpus/1062/); edited by Weber, discussed by Benfey, [_BSOAS_ 87 (2024)](https://doi.org/10.1017/S0041977X24000016), CC BY 4.0). The wheat is put at 38 _stēr_ and 3 dirhams, which is 155 dirhams.
+
+- **It is a valuation for tax, not a market price.** Lentils stand at the same round rate. Benfey takes the _pahrist_ as perhaps a list "giving the official cash values of various crops"; Weber takes it as a store.
+- **Its date** counts year 31 from Yazdgerd III's death, as Benfey and the corpus do.
+- **Two more price lists** under the same heading, Berk. 46 and Berk. 97, were not seen.
+
+**The _grīw_'s size is still open.** We take it to be the Talmud's _griva_, and so a _se'ah_: the word is the same, but the two are 350 years and a country apart.
+
+- It held 10 _kabīz_: 15 days at 2 _kabīz_ of barley make 3 _grīw_ (Weber 2019, [Sasanika Papyrological Studies 3](https://bpb-us-e2.wpmucdn.com/sites.uci.edu/dist/c/347/files/2019/11/Sasanika_PS03_Weber-002.pdf), document 2).
+- Epiphanius has the _se'ah_ as "an overfull modius", a modius and a quarter. On his modius that is 15 litres (**derived**), above the 7.3 to 14.3 recorded above. He writes of Palestine and Syria, not of Babylonia.
+- Ajdler (2023, [_B.D.D._ 37](https://www.biupress.org/index.php/bdd/article/download/118/103)) gives a _log_ of 0.305 or 0.546 litres, so a _se'ah_ of 24 _log_ of 7.3 or 13.1 litres (**derived**), and says the Roman standards were forgotten in Babylonia.
+
+With a coin of 4 g, the price of 682 is then 27 to 55 g of silver a hectolitre, and the Talmud's is 7 to 14 g (**derived**). Egypt's middle for 675–698 is 15.2 g. So the two Persian figures lie on either side of Egypt's, and differ fourfold from each other whatever the measure held, if it stayed the same. They don't show that Egypt's wheat is wrong for Persia, nor that it is right.
+
+**Constantinople, 626:** Morrisson and Cheynet (2002, pp. 829–830) put the year's price of "political bread" at 4 solidi in 578 and 3 in 618, for a daily ration which they estimate at "ca. 1 kg of second-quality bread", and set the 3 and 8 folles of 626 beside it. So they read the 3 coins of 618 as a yearly price, where the text above calls it a levy. If the loaf of 626 was that ration, bread cost about five times Egypt's wheat by weight (**derived**, from the 5.5 kg above). That is their estimate of the ration, not a recorded weight of the loaf, and it prices baked bread in a capital at war. It is not used.
+
+**India, 300–600:** two more searches found no grain price in coin.
+
 - **Eight more pages with period voices:** the solidus (Cosmas on the two coins shown to the king of Ceylon), the US
   dollar (Jefferson in 1784, in Watson 1899), the Neapolitan ducat (Swinburne 1783, page images), the medieval
   pfennig (Luschin 1904: 16 old pennies for 12 new), the Korean won (McKenzie 1908, Hulbert 1906), the Burmese kyat
