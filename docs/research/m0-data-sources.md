@@ -6794,3 +6794,20 @@ At the user's request, the pages with the least text about their own currency. N
 **Not found:** anything on how the notes of `X-XOP` were used in New Guinea or the Solomons (Papers Past refused automated reading).
 
 **`ECV`, added later the same day.** The Universidad Andina's repository checks for bots, so this was read from a copy in the user's cache: Arroba Gómez (1996), _El derecho a la vivienda, un problema nacional_ (thesis, Quito), pp. 68, 70 and 73, on the page images. It says why buyers took to the UVC in its first year and savers left it after that. It also gives a value, 16,036 sucres in May 1995 (p. 68), up 60.36% from the first 10,000. The app's yearly average for 1995, derived from the unit's rule (R-136), is about 16,131 sucres, 0.6% more, so nothing changes. An average should stand further above May's value, since the unit rose all year, so the derived series may be a few per cent low. That is within tier C.
+
+## Six more short pages (R-128, 2027-01-01)
+
+| Page    | Added                                                                                         | Read                                                                  |
+| ------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `X-INA` | The monks of Vesālī ask for a kahāpaṇa, or half a one, and Yasa objects: Cullavagga XII, 1, 1 | Rhys Davids and Oldenberg (1885), p. 387, page image                  |
+| `X-CNU` | Several kinds of silver dollar in one package, and small change in Peking                     | Gamble (1921), p. 215, page image                                     |
+| `PLN`   | "In 1994 all Poles were millionaires"; the first days of the new złoty                        | Money.pl from the Polish Press Agency, 1 January 2015                 |
+| `YUM`   | Why the run on the new dinar didn't come                                                      | The Moscow Times, 24 March 1994                                       |
+| `X-DZB` | How Algiers counted its money                                                                 | Shaler (1826), p. 246, page image                                     |
+| `GYD`   | The street rate and "Wall Street", 1989–90                                                    | Library of Congress country study, as reproduced by countrystudies.us |
+
+Shaler lists "the budjo of forty-eight messoons". The rates here rest on a budju of 24 mazuna (Pamuk 2000, p. 183), so his
+coin is probably the double budju (an inference). The sentence is left out of the page.
+
+Not found: a passage on Dominica's own money in Atwood (1791), or on Armenia's own notes in Elliott (1924) and Buxton.
+Temple (1830) on the Potosí mint says little of Bolivia's own coin.

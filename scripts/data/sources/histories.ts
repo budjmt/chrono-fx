@@ -134,6 +134,7 @@ const sq = (cite: Citation): Excerpt => ({ cite, lang: 'sq' });
 const sk = (cite: Citation): Excerpt => ({ cite, lang: 'sk' });
 const cs = (cite: Citation): Excerpt => ({ cite, lang: 'cs' });
 const hu = (cite: Citation): Excerpt => ({ cite, lang: 'hu' });
+const pl = (cite: Citation): Excerpt => ({ cite, lang: 'pl' });
 const hr = (cite: Citation): Excerpt => ({ cite, lang: 'hr' });
 
 /** The Leeward Islands' common dollar of 1800 on, and the date an island's pound became sterling. */
@@ -4297,6 +4298,16 @@ export const HISTORIES: History[] = [
 					'Yugoslav dinar in Serbia and Montenegro',
 					'In 2003, after the creation of Serbia and Montenegro, the dinar, by then only used in Serbia, was replaced by the Serbian dinar.'
 				)
+			),
+			en(
+				read(
+					'Debusmann, B., “Belgrade’s New Hero: Economist Avramovic”, The Moscow Times, 24 March 1994',
+					'https://www.themoscowtimes.com/archive/belgrades-new-hero-economist-avramovic',
+					[
+						'The expected rush failed to materialize, partly because the first new banknotes were issued to pensioners, a group not given to currency speculation, who also received an increase in their payments.',
+						'A Belgrade housewife had another explanation: "I think the superdinar works because people want to believe in it. Yes, we used the German mark as our real currency but no one liked doing that. It\'s a matter of pride."'
+					]
+				)
 			)
 		]
 	},
@@ -4953,6 +4964,16 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-CNU',
 		excerpts: [
+			en(
+				read(
+					'Gamble, S. D. (1921). Peking: A Social Survey. New York: Doran, p. 215 (read on the page image)',
+					'https://archive.org/details/pekingsocialsurv00gamb',
+					[
+						'Several kinds of silver dollars are in circulation in Peking and it is not unusual in looking through a package of dollars to find four, five, six or even seven different kinds. The Pei Yang and the Yuan Shih K’ai dollars are the most common.',
+						'Money changers can be found on almost every corner, for small change is heavy and bulky but one must always be supplied. The ordinary ricksha man or small merchant is unable to change any but small coins and it usually saves trouble to give them the exact change.'
+					]
+				)
+			),
 			en(
 				wiki(
 					'Yuan (currency)',
@@ -5832,6 +5853,16 @@ export const HISTORIES: History[] = [
 					'After the fall of communism in 1989 and resulting hyperinflation in 1990, the złoty was again redenominated. On 11 May 1994, a redenomination project from the NBP was approved; the act allowing the project to come into force was ratified on 7 July 1994.',
 					'Redesigned coins and banknotes were released featuring Polish monarchs, which were printed by De La Rue in London (until 1997) and PWPW in Warsaw (from 1997).'
 				])
+			),
+			pl(
+				read(
+					'Money.pl, from the Polish Press Agency, “Denominacja. Polacy przestali zarabiać i wydawać miliony”, 1 January 2015',
+					'https://www.money.pl/gospodarka/wiadomosci/artykul/denominacja-polacy-przestali-zarabiac-i,82,0,1686098.html',
+					[
+						'W 1994 roku wszyscy Polacy byli milionerami. Dobre, miesięczne pensje oscylowały w granicach 10-20 milionów złotych. Ale też za gazetę codzienną trzeba był zapłacić od 5 do 10 tysięcy złotych.',
+						'Wiele sklepów było zamkniętych, bo musiały się przestawić na księgowanie transakcji w nowych pieniądzach. W bankach tworzyły się ogromne kolejki, bo ludzie nie radzili sobie z wypełnianiem dokumentów przelewowych i zleceń w nowych pieniądzach. Nowością był też bilon, który w latach 80. praktycznie zniknął z rynku.'
+					]
+				)
 			)
 		]
 	},
@@ -7770,6 +7801,17 @@ export const HISTORIES: History[] = [
 					'Sometime around 600BC in the lower Ganges valley in eastern India a coin called a punchmarked Karshapana was created.',
 					'proposals for its origins range from 1000 BCE to 500 BCE.'
 				])
+			),
+			en(
+				read(
+					'Rhys Davids, T. W. and Oldenberg, H. (trans.) (1885). Vinaya Texts, part III (Sacred Books of the East 20). Oxford: Clarendon Press, p. 387: Cullavagga XII, 1, 1 (read on the page image)',
+					'https://archive.org/details/bwb_W9-DJJ-923_20',
+					[
+						'Now at that time the Vaggian Bhikkhus of Vesâlî, on Uposatha day, filled a copper pot with water and placed it in the midst of the Bhikkhu-samgha, and said to such of their Vesâlian lay disciples as came there: ‘Give, Sirs, to the Samgha a kahâpana, or half a one, or a pâda, or a mâsaka. It will be wanted for the Samgha, for the provision of various utensils.’',
+						'the venerable Yasa, the son of Kâkandaka, said to the lay disciples: ‘Do, Sirs, nothing of the kind. The use of gold and silver is not allowed to the Sakyaputtiya Samanas.',
+						'Though the lay disciples from Vesâlî had been thus addressed by the venerable Yasa, the son of Kâkandaka, they gave money to the Samgha.'
+					]
+				)
 			)
 		]
 	},
@@ -7796,6 +7838,16 @@ export const HISTORIES: History[] = [
 				doc(
 					'enwiki-guyanese-dollar',
 					'Paper money production specifically for British Guiana ceased in 1942 and local notes were replaced by BWI$ notes in 1951. In 1955, the BWI$ was decimalized and coinage was issued in the name of the "British Caribbean Territories, Eastern Group". In 1965, the East Caribbean dollar (EC$) replaced the BWI$ and circulated in British Guiana for a year until, following independence in 1966, the Guyanese dollar was introduced, replacing the East Caribbean dollar at par.'
+				)
+			),
+			en(
+				read(
+					'Merrill, T. L. (ed.) (1992). Guyana and Belize: Country Studies. Washington: Library of Congress, “Parallel Economy”, as reproduced by countrystudies.us',
+					'https://countrystudies.us/guyana/57.htm',
+					[
+						'The restriction on foreign exchange helped maintain the fixed exchange rate but it also created a shortage of foreign currency, making it nearly impossible for individuals and businesses to import essential items (foreign merchants would not accept Guyanese dollars).',
+						'the black market exchange rate per United States dollar was about G$60 in early 1989, compared with the official rate of G$33. The Economist reported in mid-1990 that brick-sized stacks of G$100 bills were trading for US$1,000 on Georgetown\'s America Street, dubbed "Wall Street."'
+					]
 				)
 			)
 		]
@@ -13305,6 +13357,16 @@ export const HISTORIES: History[] = [
 				wiki('Algerian budju', [
 					'In the early 19th century, copper coins were issued in denominations of 2 and 5 aspers, billon 1 kharub, silver 3, 4, 6, 8 and 12 muzuna, 1 and 2 budju, and gold 1⁄4, 1⁄2 and 1 sultani.'
 				])
+			),
+			en(
+				read(
+					'Shaler, W. (1826). Sketches of Algiers. Boston: Cummings, Hilliard, p. 246 (read on the page image)',
+					'https://archive.org/details/sketchesofalgier00shal',
+					[
+						'The basis of the Algerine Metallic Currency is the messoon, a small silver coin, sixty of which are equal to a Spanish dollar. The messoon is subdivided into twenty-nine asperos, a small base coin, resembling bits of tin.',
+						'Spanish doubloons and dollars are always current in Algiers, but at a variable agio. The Algerines keep their accounts in pizettas, of eight messoons. Coffee is sold by an imaginary dollar of forty messoons per quintal. The sale and rent of houses and lands are made by an imaginary sequin of seventy-two messoons.'
+					]
+				)
 			)
 		]
 	},
