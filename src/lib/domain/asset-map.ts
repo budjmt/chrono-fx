@@ -6,7 +6,7 @@
  * “no ban found” isn't “legal”.
  */
 import { monthName } from './period.js';
-import type { CurrencyId, Tier, Year } from './types.js';
+import type { CurrencyId, Month, Tier, Year } from './types.js';
 
 /** The strictest first, as they are listed. */
 export const STATUSES = [
@@ -255,7 +255,7 @@ export const firstMapYear = (pricesFrom: string): Year => {
 
 /** “June 2014”, or with its day. */
 export function dayText(iso: string, withDay = true): string {
-	const [y, m, d] = iso.split('-').map(Number) as [number, number?, number?];
+	const [y, m, d] = iso.split('-').map(Number) as [number, Month?, number?];
 	return [withDay ? d : undefined, m && monthName(m), y].filter((x) => x !== undefined).join(' ');
 }
 

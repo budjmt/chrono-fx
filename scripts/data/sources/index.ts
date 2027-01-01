@@ -4132,7 +4132,8 @@ export const SOURCES: Record<string, Source> = {
 		id: 'mccooey-2017',
 		name: 'McCooey: Iceland’s cow-value (kúgildi) in ells of cloth, before and after it was fixed',
 		url: 'https://etheses.bham.ac.uk/id/eprint/7371/',
-		license: 'All rights reserved (thesis, University of Birmingham); figures cited as facts, with short quotes',
+		license:
+			'All rights reserved (thesis, University of Birmingham); figures cited as facts, with short quotes',
 		ref: {
 			type: 'book',
 			author: 'McCooey, B.',
@@ -4164,7 +4165,8 @@ export const SOURCES: Record<string, Source> = {
 		id: 'kane-dharmasastra',
 		name: 'Kane: the price of a cow given in place of a penance, and the weight of the purāṇa',
 		url: 'https://archive.org/details/HistoryOfDharmasastraancientAndMediaevalReligiousAndCivilLawV.4',
-		license: 'Marked public domain by its uploader to the Internet Archive, which isn’t confirmed; figures cited as facts, with short quotes',
+		license:
+			'Marked public domain by its uploader to the Internet Archive, which isn’t confirmed; figures cited as facts, with short quotes',
 		ref: {
 			type: 'book',
 			author: 'Kane, P. V.',
