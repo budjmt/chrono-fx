@@ -116,8 +116,11 @@ The user asked on 2027-01-01 to look for real prices in the gaps before any rule
 
 The entries are in [irish-cow-prices.csv](data/irish-cow-prices.csv) and [irish-ox-prices.csv](data/irish-ox-prices.csv).
 
+**Nothing usable for 1107–1259.** The user asked for the first volume of the _Calendar of Ormond Deeds_ (1172–1350) to be searched too. Its text names cattle a few times and prices none. The nearest is an agreement of 1284–1297, for which a MacMahon gave "sixty cows and competent pledges" (no. 268), with no sum of money.
+
 **Left out:**
 
+- 600 cows lent by Mellifont Abbey for the war against Hugh de Lacy. In 1237 the king "made a fine of 100 marks with the Abbot and monks of Mellifont for 600 cows and 40 marks" (_Documents_ I, p. 357, no. 2398, on the page image). Less the 40 marks, that is 16 pence a cow, 22 g of silver (derived). It settles an old debt and may be far below what the cows were worth, so it isn't used as a price. The filled value for 1237 is 47 g. If the 16 pence were a fair price, the filled value would be about twice too high.
 - "Fine of 100 cows" with £10 or £14 3s 4d received (_Documents_ III, pp. 56 and 161). The second was part of £16 13s 4d; the first is probably an instalment too. A search extract from the Virtual Record Treasury says the Exchequer took ten cows to the pound when it recorded such payments. The page itself wasn't read, and no roll read here states that rate, and the sales of the same years are two to three times higher.
 - 294 cows taken for the army of Desmond at £55 13s 4d, 45 pence each (_Documents_ III, p. 80). The date, 1270–1272, is inferred from the justiciar named.
 - Cows and oxen of Dunbrody Abbey in 1279–1280 (St Mary's II, pp. lxxxii–lxxxiii). "Three cows, price 20 shillings" may mean each or all.
@@ -150,7 +153,7 @@ Two subagents looked for prices beyond the known ones. They found none, so the v
 
 ## What would settle more
 
-- Ireland, 1107–1259: _Calendar of Ormond Deeds_ I (1172–1350), free from the Irish Manuscripts Commission; the Irish Pipe Roll of 14 John; Lucas, _Cattle in Ancient Ireland_; Kelly, pp. 587–598 in full.
+- Ireland, 1107–1259: the Irish Pipe Roll of 14 John (1211–1212), edited by Davies and Quinn, _Ulster Journal of Archaeology_, 3rd series, 4 (1941), supplement. A short search found no free copy, and no price of cows quoted from it. Also Lucas, _Cattle in Ancient Ireland_; Kelly, pp. 587–598 in full.
 - Scotland: Gemmill and Mayhew, _Changing Values in Medieval Scotland_.
 - Greece: Leão and Rhodes, _The Laws of Solon_, fr. 92; Kroll 1998, "Silver in Solon's Laws"; Davis 2012.
 - Iran: Moazami (2014) for the Pahlavi text of Vd. 4.2 and 7.41; Cantera (2004) for its date; Sperber, _Roman Palestine 200–400: Money and Prices_; Weber's editions of the Pahlavi documents from Qom.

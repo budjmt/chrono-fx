@@ -6685,6 +6685,7 @@ Asked for by the user. The [report](investigations/R-187-cattle-worth/REPORT.md)
 | 1537–1540 | 120 pence Irish                      | 51–58 g | D    | [St Mary's Abbey II](https://archive.org/details/chartulariesofst0002john), pp. 82, 88                                                                     |
 
 - **The rest is filled, at E (built, but the user has still to confirm the 200 years):** between two values of one society up to 200 years apart, in silver. On Ireland's own prices of 1356–1452 it would have been 1.01 to 1.75 times out.
+- **1107–1259 has no price of its own:** the _Calendar of Ormond Deeds_ I (1172–1350) prices no cow, and a royal settlement of 1237 for 600 cows is no price (the report).
 - **First and last values are carried 50 years, at E:** Greece 644–595 BCE, Iran 451–500, India 350–301 BCE and 401–450. No price was found there.
 - **The Sasanian ox is the lowest of three grades:** 12, 14 or 30 stērs (Gignoux, [Dirham i](https://www.iranicaonline.org/articles/dirham/dirham-i-in-pre-islamic-iran/)). 120 drachms is now the high figure.
 - **Licence:** the _Calendar of Ormond Deeds_ is the Irish Manuscripts Commission's, free to read. Only figures and short quotations are used.
