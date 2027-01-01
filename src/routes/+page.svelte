@@ -565,6 +565,13 @@
 		}
 	});
 
+	// The digits amounts are written in ("latn", "khmr"): the riel's sign is sized to suit (app.css).
+	$effect(() => {
+		document.documentElement.dataset.digits = new Intl.NumberFormat(
+			conv.locale
+		).resolvedOptions().numberingSystem;
+	});
+
 	let systemDark = $state(false);
 	onMount(() => {
 		const q = matchMedia('(prefers-color-scheme: dark)');

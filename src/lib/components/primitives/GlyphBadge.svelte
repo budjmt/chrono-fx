@@ -34,6 +34,12 @@
 		// A circle's chord shrinks away from the middle; short, wide ink fits best.
 		round: { w: 0.7, h: 0.6, base: 0.66 }
 	};
+	/**
+	 * A sign less than half as wide as it is tall (៛, ؋) has room to spare at its sides, and its
+	 * strokes are fine: it may stand this tall (of the badge size), whatever its font size. Not a
+	 * Latin letter, which is plain enough: a large white "f" on blue looked like Facebook's logo.
+	 */
+	const NARROW = { ratio: 0.5, square: 0.66, round: 0.72 };
 	// A cache, invalidated through `epoch`; not itself reactive state.
 	// eslint-disable-next-line svelte/prefer-svelte-reactivity
 	const fits = new Map<string, { fit: Fit; metrics: string; at: number }>();
@@ -97,8 +103,12 @@
 		const inkW = (m.actualBoundingBoxLeft + m.actualBoundingBoxRight) / 100;
 		const inkH = (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) / 100;
 		if (!(inkW > 0 && inkH > 0)) return undefined;
-		const lim = LIMITS[round ? 'round' : 'square'];
-		const k = Math.min(lim.base, lim.w / inkW, lim.h / inkH);
+		const shape = round ? 'round' : 'square';
+		const lim = LIMITS[shape];
+		const k =
+			inkW / inkH < NARROW.ratio && !/\p{Script=Latin}/u.test(text)
+				? NARROW[shape] / inkH
+				: Math.min(lim.base, lim.w / inkW, lim.h / inkH);
 		// With line-height 1, the baseline sits at half-leading + ascent of the first font.
 		const ascent = m.fontBoundingBoxAscent / 100;
 		const descent = m.fontBoundingBoxDescent / 100;

@@ -133,6 +133,20 @@
 	src: url('../assets/fonts/signs-khmer.woff2') format('woff2');
 	unicode-range: U+17DB;
 }
+/*
+ * The same riel sign beside Western figures (--riel, app.css). Khmer fonts draw ៛ as tall as Khmer's
+ * letters and round digits, which in Noto Sans Khmer is 0.82 of a Western figure; here it is scaled to
+ * the figures' height. Beside Khmer digits it keeps its own size.
+ */
+@font-face {
+	font-family: 'Riel Beside Figures';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('../assets/fonts/signs-khmer.woff2') format('woff2');
+	size-adjust: 120%;
+	unicode-range: U+17DB;
+}
 @font-face {
 	font-family: 'Currency Signs';
 	font-style: normal;

@@ -39,19 +39,21 @@
 	--radius-sm: 2px;
 	--shadow: 4px 4px 0 var(--rule);
 	--shadow-pop: 6px 6px 0 rgb(22 24 31 / 0.9);
+	/* ៛ at the height of Western figures; at its own beside Khmer digits (below). */
+	--riel: 'Riel Beside Figures';
 	--serif:
-		'Newsreader', 'Currency Signs', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif,
-		'East Asian Signs';
+		'Newsreader', var(--riel), 'Currency Signs', 'Iowan Old Style', 'Palatino Linotype', Georgia,
+		serif, 'East Asian Signs';
 	--font:
-		'IBM Plex Sans', 'Currency Signs', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif,
-		'East Asian Signs';
+		'IBM Plex Sans', var(--riel), 'Currency Signs', system-ui, -apple-system, 'Segoe UI', Roboto,
+		sans-serif, 'East Asian Signs';
 	/*
 	 * Codes, years and rates: the UI's sans with fixed-width digits (set where --mono is used),
 	 * rather than a third typeface.
 	 */
 	--mono:
-		'IBM Plex Sans', 'Currency Signs', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif,
-		'East Asian Signs';
+		'IBM Plex Sans', var(--riel), 'Currency Signs', system-ui, -apple-system, 'Segoe UI', Roboto,
+		sans-serif, 'East Asian Signs';
 	--badge-l: 0.5;
 	--ice: #fbfeff;
 	--water: #c3d9ea;
@@ -61,6 +63,11 @@
 	--result-bg: #fffdf8;
 	/* How strongly a currency's colour tints its card. */
 	--cur-tint: 14%;
+}
+
+/* Amounts in Khmer digits (+page.svelte sets the numbering system). */
+:root[data-digits='khmr'] {
+	--riel: 'Currency Signs';
 }
 
 @media (prefers-color-scheme: dark) {

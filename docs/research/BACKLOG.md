@@ -4658,6 +4658,13 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
     1729–65), as R-130's report had said. Lübeck's own books write "Mk." in letters: Müller's coin cabinet (1790, `11928294bsb` n103, "50 Mk.
     Lüb. Cour."), von Melle (1787, `10020458bsb` n403, "155800 Mk. Lüb. Cour."), both read on the image, and Dreyer's collection of ordinances
     (1769, `10509315bsb`, about 50 times in the OCR).
+  - **The riel's sign**, `៛`, is scaled to the height of Western figures (2027-01-01, the user). Ten Khmer fonts draw it as tall as
+    Khmer's letters, 0.82 to 1.10 of the same font's Western "5"; Noto Sans Khmer, which the app has, is the lowest. The font file is as
+    it was: a second `@font-face` (`size-adjust: 120%`, `--riel` in app.css) is used unless amounts are written in Khmer digits. It goes by
+    the digits and not the language, since Cambodia's own locale writes Western ones. Of the other signs, measured against the same
+    figures, none needed it: `₶` and Ghana's `¢` are 0.94 and 0.89 of the figures' height, and the low ones are words in lower case or in
+    Arabic letters, which are at their own scripts' size. In the badge, signs less than half as wide as tall (`៛`, `؋`) may now fill
+    more of it, but not Latin letters: Ruanda-Urundi's `f`, white on blue, looked like Facebook's logo. No example of `៛` in handwriting was found.
   - **The Danish mark's sign**, X-DKM: the sign of 1576 (`den-kbd-pil-130018166675-001` n112, "2000 [mark] skyldig") was compared with `₻` and is
     not it. It is an "m" followed by a looped flourish, built as the Medieval Unicode Font Initiative's U+F2F2 (private use; in Junicode), but
     rounder. **Traced on 2027-01-01** (`danish-mark.ts`), as the user decided, from the other copy of the same book, whose scan is clearer

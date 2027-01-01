@@ -216,6 +216,28 @@ test.describe('rendering', () => {
 	});
 });
 
+test('the riel’s sign stands as tall as Western figures, and keeps its size beside Khmer digits', async ({
+	page
+}) => {
+	await stubLiveRates(page);
+	const ratio = async () => (await sign(page, '៛')).length / (await sign(page, 'H')).length;
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('data-digits', 'latn');
+	const beside = await ratio();
+	expect(beside).toBeGreaterThan(0.96);
+	expect(beside).toBeLessThan(1.06);
+	// English words with Khmer digits: every browser has those, but not always the Khmer locale.
+	await page.evaluate(() =>
+		localStorage.setItem(
+			'tcc:prefs:v1',
+			JSON.stringify({ settings: { numberLocale: 'en-u-nu-khmr' } })
+		)
+	);
+	await page.reload();
+	await expect(page.locator('html')).toHaveAttribute('data-digits', 'khmr');
+	expect(await ratio()).toBeLessThan(0.9);
+});
+
 test('a panel opened before the page is ready stays open, and fills', async ({ page }) => {
 	await stubLiveRates(page);
 	await page.route(/\.js(\?|$)/, async (route) => {
