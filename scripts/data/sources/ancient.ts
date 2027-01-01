@@ -1964,6 +1964,33 @@ export const ANCIENT: Currency[] = [
 		metal: 'XAG'
 	},
 	{
+		id: 'X-XCI',
+		name: 'Tarsus stater',
+		aliases: [
+			'stater',
+			'double siglos',
+			'double sigloi',
+			'satrapal coinage',
+			'Cilician stater',
+			'Cilicia',
+			'Tarsos',
+			'Achaemenid',
+			'Tiribazus',
+			'Pharnabazus',
+			'Datames',
+			'Mazaeus'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// The coins of the Persian governors at Tarsus (R-182), from Tiribazus's command in Cilicia, 386 BCE,
+		// until Alexander took the city in 333.
+		validFrom: -385,
+		validTo: -333,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
 		id: 'X-XPS',
 		name: 'Persian siglos',
 		aliases: [
@@ -14444,6 +14471,65 @@ const SIGLOS_STANDARDS: Standard[] = [
 		source: 'wiki-achaemenid'
 	}
 ];
+
+/** Weights of 328 staters by governor: medians, and the years of each (R-182). */
+const TARSUS_WEIGHTS = (row: string, years: string) =>
+	read(
+		'Veselý, P. (2026). Aspendos, Tarsos and Cilicia Trachea. Dismounting Rider, Tables 2 and 3',
+		'https://dismountingrider.info/weight-analyses/comparative-analyses/comparative-analyses-aspendos-tarsos-cilicia-trachea/',
+		[row, years]
+	);
+/** Read in a search engine's copy of the paper, as its page is behind a check for robots. */
+export const TARSUS_ASSAY = read(
+	'Petac, E., Niculescu, G., & Georgescu, M., “XRF analysis on Persian sigloi”',
+	'https://www.academia.edu/2556710/XRF_analysis_on_Persian_sigloi',
+	'almost the same fineness (93,40%) as that of the Mazaios siglos (361-334 BC) analyzed by von Rauch'
+);
+export const TARSUS_EGYPT = read(
+	'Lawrence University, Ottilia Buerger Collection, no. 38: stater of Tarsos',
+	'https://www2.lawrence.edu/dept/art/BUERGER/catalogue/038.html',
+	"In the 370's the mint at Tarsos issued coins for the satraps (provincial Persian governors) Pharnabazus and Datames, joint commanders of an expedition to recapture Egypt. For this purpose they issued a large number of coins apparently designed to appeal simultaneously to their own subjects and to the Greek mercenaries in the force."
+);
+/** Between an assay of 1874 and Wikipedia's 94–95% for the siglos by the middle of the century. */
+const TARSUS_FINENESS = 0.94;
+const tarsus = (
+	years: [Year, Year],
+	who: string,
+	median: number,
+	coins: number,
+	tier: Tier,
+	cites: Citation[]
+): Standard => ({
+	years,
+	grams: median * TARSUS_FINENESS,
+	low: median * 0.934,
+	high: median * 0.95,
+	tier,
+	how: `${who}: ${median.toFixed(2)} g, the median of ${coins} coins, at about 94% silver: ${(median * TARSUS_FINENESS).toFixed(2)} g of silver (derived). The fineness is between 93.4%, one assay of a coin of Mazaeus, and the 94–95% given for the siglos by the middle of the century.`,
+	cites: [...cites, TARSUS_ASSAY, SIGLOS],
+	source: 'tarsus-staters'
+});
+/** The governors overlapped: each year has the one who began last. Only Mazaeus's silver was assayed. */
+const TARSUS_STANDARDS: Standard[] = [
+	tarsus([-385, -380], 'Struck for Tiribazus', 10.22, 35, 'D', [
+		TARSUS_WEIGHTS('Tarsos, Tiribazos 35 10.15 10.22 0.41 0.55 0.04', 'Tiribazos 388 – 380 BC')
+	]),
+	tarsus([-379, -373], 'Struck for Pharnabazus', 10.64, 87, 'D', [
+		TARSUS_WEIGHTS(
+			'Tarsos, Pharnabazos 87 10.52 10.64 0.38 0.29 0.04',
+			'Pharnabazos 380 – 374/3 BC'
+		)
+	]),
+	tarsus([-372, -361], 'Struck for Datames', 10.5, 104, 'D', [
+		TARSUS_WEIGHTS(
+			'Tarsos, Datames 104 10.43 10.50 0.33 0.45 0.03',
+			'Datames (Tarkumuwa) 384 – 361/0 BC'
+		)
+	]),
+	tarsus([-360, -333], 'Struck for Mazaeus', 10.75, 102, 'C', [
+		TARSUS_WEIGHTS('Tarsos, Mazaios 102 10.68 10.75 0.34 0.32 0.03', 'Mazaios 361/0 – 334 BC')
+	])
+];
 const SELEUCID_STANDARDS: Standard[] = [
 	{
 		years: [-311, -62],
@@ -17130,6 +17216,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XLY', hub: 'XAU', reach: 0, anchors: anchorsOf(LYDIAN_STANDARDS) },
 	{ id: 'X-XLS', hub: 'XAG', reach: 0, anchors: anchorsOf(LYDIAN_SILVER) },
 	{ id: 'X-XPS', hub: 'XAG', reach: 0, anchors: anchorsOf(SIGLOS_STANDARDS) },
+	{ id: 'X-XCI', hub: 'XAG', reach: 0, anchors: anchorsOf(TARSUS_STANDARDS) },
 	{ id: 'X-XSE', hub: 'XAG', reach: 0, anchors: anchorsOf(SELEUCID_STANDARDS) },
 	{ id: 'X-XPA', hub: 'XAG', reach: 0, anchors: anchorsOf(PARTHIAN_STANDARDS) },
 	{ id: 'X-INA', hub: 'XAG', reach: 0, anchors: anchorsOf(KARSHAPANA_STANDARDS) },

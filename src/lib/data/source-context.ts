@@ -2143,6 +2143,12 @@ export const CONTEXT: Record<
 		context:
 			'The Lydian stater by its gold: the electrum stater of about 14.1 g, 45–55% gold (E), from about 650 BCE; Croesus’s gold stater of 10.7 g from about 550 BCE, then 8.1 g, struck until about 520 BCE (D). Also his silver stater of 10.7 g, ten to the gold one (D).'
 	},
+	'tarsus-staters': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The silver stater that Persian governors struck at Tarsus, 386–334 BCE: the median weight of 35 to 104 coins for each governor, 10.2 to 10.75 g. Its silver, about 94%, is from one assay of 1874 and the figure for the Persian siglos, so C under Mazaeus, whose coin was assayed, and D before him.'
+	},
 	'wiki-parthian': {
 		group: 'fx',
 		tier: 'D',

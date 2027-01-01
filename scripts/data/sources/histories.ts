@@ -5,7 +5,7 @@
  * against the source by `pnpm data:citations`. Parts of one excerpt are shown joined by "[…]",
  * where a footnote mark or some words are left out.
  */
-import { ANU_SIGLOS } from './ancient.js';
+import { ANU_SIGLOS, TARSUS_EGYPT } from './ancient.js';
 import { CATTLE_MONEY_PASSAGES } from './cattle-money.js';
 import { cigManchuria, slatin } from './collector-currencies.js';
 import { bechhofer, NORTH_NOTES, NORTH_OLD } from './civil-war-roubles.js';
@@ -2354,6 +2354,10 @@ export const HISTORIES: History[] = [
 				)
 			)
 		]
+	},
+	{
+		id: 'X-XCI',
+		excerpts: [en(TARSUS_EGYPT)]
 	},
 	{
 		id: 'X-XPS',

@@ -6075,6 +6075,16 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1, 'X-XLS', -530, 'XAG', -530, 'cti')).toMatchObject({ tier: 'D' });
 		near(amount(run(1, 'X-XLY', -530, 'X-XLS', -530, 'cti')), 10, 0.05);
 		expect(run(1, 'X-XLS', -551, 'XAG', -551, 'cti').ok).toBe(false);
+		// The Persian governors' stater at Tarsus (R-182): each one's median weight, at 94% silver.
+		near(g('X-XCI', -385, 'XAG'), 10.22 * 0.94, 1e-5);
+		near(g('X-XCI', -375, 'XAG'), 10.64 * 0.94, 1e-5);
+		near(g('X-XCI', -365, 'XAG'), 10.5 * 0.94, 1e-5);
+		near(g('X-XCI', -350, 'XAG'), 10.75 * 0.94, 1e-5);
+		expect(run(1, 'X-XCI', -365, 'XAG', -365, 'cti')).toMatchObject({ tier: 'D' });
+		expect(run(1, 'X-XCI', -350, 'XAG', -350, 'cti')).toMatchObject({ tier: 'C' });
+		near(amount(run(1, 'X-XCI', -350, 'X-XPS', -350, 'cti')), 2, 0.05);
+		for (const year of [-386, -332])
+			expect(run(1, 'X-XCI', year, 'XAG', year, 'cti').ok).toBe(false);
 		near(g('X-XPS', -450, 'XAG'), 5.5 * 0.975, 1e-5);
 		expect(run(1, 'X-XPS', -450, 'XAG', -450, 'cti')).toMatchObject({ tier: 'C' });
 		near(g('X-XPS', -350, 'XAG'), 5.5 * 0.945, 1e-5);

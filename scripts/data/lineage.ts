@@ -635,7 +635,52 @@ const POLGEONOW =
 // Read from the page image (a scan with no text layer), 2026-12-15 (R-024).
 const PA_LEY_84 = 'https://docs.panama.justia.com/federales/leyes/84-de-1904-jul-5-1904.pdf';
 
+/** The governors' stater and the siglos, and what followed it at Tarsus (R-182). */
+const TARSUS_DOUBLE = read(
+	'SILVER (KBR, Brussels), “Tarsus (Tarkumuwa), silver, double sigloi (Baaltars/Datames)”',
+	'https://silver.kbr.be/Tarsus_(Tarkumuwa),_silver,_double_sigloi_(Baaltars/Datames)_(369/8-361/0_BCE)',
+	['double siglos', 'Persian']
+);
+const TARSUS_DOUBLE_REF: Reference = {
+	type: 'webpage',
+	author: 'KBR (Royal Library of Belgium)',
+	title: 'Tarsus (Tarkumuwa), silver, double sigloi (Baaltars/Datames) (369/8-361/0 BCE)',
+	container: 'SILVER',
+	url: TARSUS_DOUBLE.url!,
+	retrieved: '2027-01-01'
+};
+/** Read in a search engine's copy, as its page is behind a check for robots. */
+const TARSUS_TAKEN = read(
+	'Sheedy, K. (2022). Following the Persians: Alexander the Great, his mints at Tarsus and Babylon',
+	'https://www.academia.edu/83853003/Following_the_Persians_Alexander_the_Great_his_mints_at_Tarsus_and_Babylon_and_the_Minting_Practices_of_Persian_and_Greek_Satraps',
+	'He took over the mint at Tarsus and used its die engravers and facilities to produce first silver tetradrachms'
+);
+const TARSUS_TAKEN_REF: Reference = {
+	type: 'webpage',
+	author: 'Sheedy, K.',
+	date: '2022',
+	title:
+		'Following the Persians: Alexander the Great, his mints at Tarsus and Babylon, and the Minting Practices of Persian and Greek Satraps',
+	container: 'Academia.edu',
+	url: TARSUS_TAKEN.url!,
+	retrieved: '2027-01-01'
+};
+
 export const LINEAGE_SOURCES: Source[] = [
+	{
+		id: 'silver-kbr',
+		name: 'SILVER, the KBR’s database of ancient silver coins — Tarsus under Datames',
+		url: TARSUS_DOUBLE.url!,
+		license: 'Figures cited as facts, with short quotes',
+		ref: TARSUS_DOUBLE_REF
+	},
+	{
+		id: 'sheedy-2022',
+		name: 'Sheedy (2022) — Alexander’s mints at Tarsus and Babylon',
+		url: TARSUS_TAKEN.url!,
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: TARSUS_TAKEN_REF
+	},
 	{
 		id: 'polgeonow-2015',
 		name: 'Political Geography Now — The death of the Zimbabwe dollar',
@@ -6001,6 +6046,23 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Croeseid', '2027-01-01'),
 		informational: true,
 		note: 'Darius’s siglos kept the weight of the Lydian half-stater: “20 silver coins of 5.35 grams (weight of the future Achaemenid Siglos)”. By silver, 10.7 g against about 5.36 g, half a stater to the siglos (derived). The catalogue starts the Persian siglos in 500 BCE. Each converts by its own silver, not through this link.'
+	}),
+	link('X-XPS', 'X-XCI', '-0385', 2, 'C', {
+		source: 'silver-kbr',
+		citation: TARSUS_DOUBLE.citation,
+		url: TARSUS_DOUBLE.url,
+		ref: TARSUS_DOUBLE_REF,
+		informational: true,
+		alongside: true,
+		note: 'The Persian governors struck their stater at Tarsus as a “double siglos”, on the “Persian” standard: two sigloi. By silver it was a little less, about 1.9 (derived). Each converts by its own silver, not through this link.'
+	}),
+	link('X-XCI', 'X-XAL', '-0332', 0.43, 'D', {
+		source: 'sheedy-2022',
+		citation: TARSUS_TAKEN.citation,
+		url: TARSUS_TAKEN.url,
+		ref: TARSUS_TAKEN_REF,
+		informational: true,
+		note: 'Alexander took Tarsus in 333 BCE: “He took over the mint at Tarsus and used its die engravers and facilities to produce first silver tetradrachms”. By silver, 4.31 g against about 10.1 g, 0.43 of a stater to his drachma (derived). His governor Balacrus went on striking staters of the Persian kind until about 323 BCE. Each converts by its own silver, not through this link.'
 	}),
 	link('X-XPS', 'X-XAR', '-0329', 1.21, 'D', {
 		...WIKI('Daric', '2026-12-15'),

@@ -5970,3 +5970,25 @@ Asked for by the user: other early uses of cattle that deserve a currency, why e
 - **Not looked at:** the Germanic laws, which set an ox in solidi, and the Avesta's fees in cattle.
 - **Pictures:** the four new currencies have none yet, as Wikimedia Commons can't be reached from here.
 - **The map's** new areas and places were worked out from the original borders (Cliopatria 0.2.2, Natural Earth 5.1.2). The same code gave 247 of 248 countries' rows exactly as the full build has them.
+
+## The Persian governors' stater of Tarsus (2027-01-01, R-182)
+
+Asked for by the user, as the Parthian drachm's page names “Achaemenid satrapal coinage”.
+
+**Which coins are meant.** Wikipedia's sentence rests on Rezakhani (2013), p. 767. [That chapter](https://www.academia.edu/3983852) takes the soft cap of Arsaces I's obverse from a coin of Tiribazus, and the seated figure with a bow of the reverse from one of Datames. Datames's were struck at Tarsus. The link is the design, so the drachm has no changeover from the stater.
+
+**Weight and years**, from [Veselý's tables](https://dismountingrider.info/weight-analyses/comparative-analyses/comparative-analyses-aspendos-tarsos-cilicia-trachea/), read on the page:
+
+| Governor    | His dates (BCE) | Coins | Median, g | Used for (BCE) | Silver at 94%, g (derived) | Tier |
+| ----------- | --------------- | ----- | --------- | -------------- | -------------------------- | ---- |
+| Tiribazus   | 388–380         | 35    | 10.22     | 386–381        | 9.61                       | D    |
+| Pharnabazus | 380–374/3       | 87    | 10.64     | 380–374        | 10.00                      | D    |
+| Datames     | 384–361/0       | 104   | 10.50     | 373–362        | 9.87                       | D    |
+| Mazaeus     | 361/0–334       | 102   | 10.75     | 361–334        | 10.11                      | C    |
+
+- **The start:** 386, when [Lewis](https://cccrh.org/publications/wp-content/uploads/2019/03/2019-02-coins-of-tarsus-part-1-web.pdf) has Tiribazus first strike at Tarsus. Veselý has about 388. Tarsus had struck staters before, not for a governor by name; they aren't in the entry.
+- **The end:** 334, before Alexander took the city. His governor Balacrus went on with the same kind of coin to about 323 (62 coins, median 10.82 g). Alexander's drachma follows here, as he struck his own coins there.
+- **Fineness:** 93.4% is one assay of a coin of Mazaeus (von Rauch 1874, in [Petac and others](https://www.academia.edu/2556710/XRF_analysis_on_Persian_sigloi)). Wikipedia gives 94–95% for the siglos by the middle of the century. 94% lies between.
+- **Two sigloi:** [SILVER](https://silver.kbr.be/Tarsus) calls it a double siglos on the Persian standard. By the app's figures it was worth 1.9.
+- **The map** shows today's Mersin, Adana and Osmaniye, dotted: how far the coin went isn't known.
+- **How the data was written:** with the builder's own code, as the full build can't run here. The area was made from Natural Earth's provinces with the map's own code and added to `today.json`. The next full build may order these entries differently.

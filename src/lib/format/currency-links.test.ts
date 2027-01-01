@@ -465,8 +465,11 @@ describe('currencies named in text', () => {
 	it('reads a name cut short before a coinage it shares, and nowhere else', () => {
 		const text =
 			'Design-wise, Parthian coinage was based on Seleucid and Achaemenid satrapal coinage.';
-		// Satrapal coins have no entry: not the Great King's siglos.
-		expect(found(text, [], 'X-XPA')).toEqual(['Seleucid=X-XSE']);
+		// The governors' coins at Tarsus (R-182), not the Great King's siglos.
+		expect(found(text, [], 'X-XPA')).toEqual([
+			'Seleucid=X-XSE',
+			'Achaemenid satrapal coinage=X-XCI'
+		]);
 		for (const other of [
 			'The Parthians gradually challenged Seleucid rule over Iran',
 			'the Seleucid and Parthian empires',

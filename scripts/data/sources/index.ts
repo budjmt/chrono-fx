@@ -6765,6 +6765,22 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-15'
 		}
 	},
+	'tarsus-staters': {
+		id: 'tarsus-staters',
+		name: 'Dismounting Rider (P. Veselý): weights of the Persian governors’ staters of Tarsus',
+		url: 'https://dismountingrider.info/weight-analyses/comparative-analyses/comparative-analyses-aspendos-tarsos-cilicia-trachea/',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Veselý, P.',
+			date: '2026',
+			title: 'Aspendos, Tarsos and Cilicia Trachea',
+			container: 'Dismounting Rider',
+			detail: 'Tables 2 and 3: coins counted to 13 December 2026',
+			url: 'https://dismountingrider.info/weight-analyses/comparative-analyses/comparative-analyses-aspendos-tarsos-cilicia-trachea/',
+			retrieved: '2027-01-01'
+		}
+	},
 	'wiki-parthian': {
 		id: 'wiki-parthian',
 		name: 'Wikipedia — Parthian Empire (the Parthian drachm of 3.5–4.2 g)',

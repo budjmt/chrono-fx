@@ -1101,6 +1101,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-XSN': ['IR', 'IQ'], // the Sasanian empire
 	'X-XLY': ['TR'], // Lydia, in western Anatolia
 	'X-XLS': ['TR'], // its silver (R-182)
+	'X-XCI': ['TR'], // the Persian governors' silver at Tarsus, in southern Turkey (R-182)
 	'X-XPS': ['IR', 'TR', 'IQ', 'EG'], // the Achaemenid empire, as the daric
 	'X-XSE': ['SY', 'IQ', 'IR', 'TR', 'LB'], // the Seleucid empire
 	'X-XPA': ['IR', 'IQ', 'TM'], // the Parthian empire
@@ -1282,6 +1283,7 @@ export const PLACES: Record<string, string[]> = {
 	'X-XPS': ['Persia'],
 	'X-XLY': ['Lydia'],
 	'X-XLS': ['Lydia'],
+	'X-XCI': ['Tarsus', 'Cilicia'],
 	'X-XPA': ['Parthia'],
 	'X-INA': ['Ganges'],
 	'X-XFF': ['Florence'],
@@ -7730,6 +7732,12 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		file: 'Monnaie - Drachme, argent, Séleucie du Tigre, Mésopotamie, Séleucos I Nikator - btv1b85667148 (1 of 2).jpg',
 		shape: 'coin',
 		alt: 'Drachm of Seleucus I, Seleucia on the Tigris, 305–281 BCE (Bibliothèque nationale de France)'
+	},
+	'X-XCI': {
+		file: 'Persischer Satrap- Tarkuwarma-Datames - Münzkabinett, Berlin - 5477714.jpg',
+		shape: 'coin',
+		crop: { x: 0.51, y: 0, width: 0.49, height: 1 },
+		alt: 'Silver stater of Tarsus, about 378–372 BCE: the governor Datames on a stool, looking along an arrow, with a bow before him (Münzkabinett Berlin)'
 	},
 	'X-XPS': {
 		file: 'Achemenid Siglos (5385122907).jpg',

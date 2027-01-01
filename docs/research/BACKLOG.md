@@ -8240,10 +8240,14 @@ P3 · Suited to: any · Origin: user questions of 2026-12-31 · No brief
 
 **Done 2027-01-01 (Claude Code):** the Lydian silver stater (`X-XLS`), 550–501 BCE, 10.7 g of silver, D, from [Wikipedia, "Croeseid"](https://en.wikipedia.org/wiki/Croeseid). Its half, 5.35 g, is what numismatists call the siglos: [the ANU Classics Museum](https://slll.cass.anu.edu.au/classics-museum/catalogue/objects/siglos-kroisos-croesus-lydia-196811) has twenty to the gold stater. Wikipedia's "0.5 Lydian Siglos of 10.73–10.92 grams" means the full stater. It has no picture yet.
 
-**Open:** the Persian empire's governors (satraps) struck silver in their own names, which the Parthian drachm's page mentions. The app has only the Great King's siglos.
+**Done 2027-01-01 (Claude Code):** the governors' coin, as the Tarsus stater (`X-XCI`), 386–334 BCE, about 9.6–10.1 g of silver, D and C. [The evidence](m0-data-sources.md#the-persian-governors-stater-of-tarsus-2027-01-01-r-182) has the weights, the assay and which coins the Parthian drachm copied. Its page now links to it.
 
-- **Leads, search extracts only:** staters of Tarsus at 10.75 g, median, "double siglos", Persian standard, Pharnabazus, 385–383 BCE ([SILVER, KBR](<https://silver.kbr.be/Tarsus_(Pharnabazus),_silver,_double_sigloi_(Heracles/Ares)_(385-375_BCE)>)); 10.65 g, Pharnabazus ([Ashmolean](https://www.cabinet.ox.ac.uk/node/5263)); 10.7 g, Datames ([Willamette](https://willamette.edu/cla/classics/resources/hfma/coininfo/008.html)); 10.86 g, Mazaeus ([Ashmolean](https://www.cabinet.ox.ac.uk/node/5270)).
-- **To settle:** whether one entry for Cilicia's stater, about 385–333 BCE, is right, or one for each standard; the years; an assay; and where else governors struck (Caria, Lycia and Phoenicia had their own).
+**Open:**
+
+- **Governors elsewhere.** Caria, Lycia and Phoenicia struck their own coins, on other standards. Other Cilician towns (Mallus, Issus, Soli) struck the same stater; no figures of theirs were read.
+- **Quotations to check on the page:** Rezakhani (2013), Petac and others, and Sheedy (2022) are on Academia.edu, which shows a check for robots. Their words come from a search engine's copies.
+- **The coin of Mazaeus that was assayed** is called a siglos and its mint isn't given. He also struck at Sidon.
+- **Pictures:** the Tarsus stater's is chosen (`CURRENCY_IMAGES`, a coin of Datames in Berlin, public domain) and comes with the next full build. The Lydian silver stater has none chosen.
 
 ### R-183 · Rates and prices for 2026, now that it has ended
 

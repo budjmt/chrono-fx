@@ -26,6 +26,8 @@ const NAMES: Record<CurrencyId, string[]> = {
 	GBP: ['English pound', 'English pound sterling'],
 	// The full unit, of which the later Persian siglos was half.
 	'X-XLS': ['Lydian siglos', 'Lydian silver'],
+	// What the Parthian drachm's design came from (R-182): the coins of Tarsus.
+	'X-XCI': ['Achaemenid satrapal coinage', 'satrapal coinage'],
 	MXP: ['Mexico dollar', 'Mexican silver dollar', 'Mexican silver peso'],
 	// The peso of 8 soles, Bolivia's silver coin before the boliviano.
 	'X-BOS': ['Bolivian silver peso'],

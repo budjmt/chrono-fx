@@ -54,6 +54,8 @@ const RUPERT: Part[] = [
 	['CA-NU', [-102, 60, -86, 66]]
 ];
 export const JAVA = 'X-JAVA';
+/** The plain of Tarsus and the hills about it: today's Mersin, Adana and Osmaniye (R-182). */
+export const CILICIA = 'X-CILICIA';
 export const MESOAMERICA = 'X-MESOAMERICA';
 export const NORTHERN_IRELAND = 'X-NIR';
 /** Parts of today's countries larger than Natural Earth's provinces, by the names it groups them under. */
@@ -99,6 +101,7 @@ export const COMPOSED: Record<string, Part[]> = {
 	'X-MOORS': [['MR-06'], ['MR-NKC'], ['MR-05'], ['MR-04'], ['MR-10']],
 	'X-BAMAKO': [['ML-BKO'], ['ML-2', [-9, 12, -7, 13.5]]],
 	'X-SOUTH-RIVERS': [['GN-BK'], ['GN-BF'], ['GN-DU'], ['GN-FR'], ['GN-CO'], ['GN-FO'], ['GN-C']],
+	[CILICIA]: [['TR-33'], ['TR-01'], ['TR-80']],
 	[JAVA]: [['ID-JK'], ['ID-BT'], ['ID-JB'], ['ID-JT'], ['ID-YO'], ['ID-JI']],
 	// Mexico south of the deserts
 	[MESOAMERICA]: [
@@ -423,6 +426,7 @@ export const REGIONS: Record<CurrencyId, string[]> = {
 	'X-MXH': ['MX-OAX', 'MX-GRO'],
 	'X-BOC': ['BO-P'],
 	'X-CLT': ['CL-LL'],
+	'X-XCI': [CILICIA], // R-182: how far beyond Tarsus the governors' coin went isn't known
 	'X-PYH': ['AR-W'], // Corrientes, with all Paraguay (ALSO)
 	'X-VER': ['VE-A', 'VE-X', 'VE-M', 'VE-O'], // Caracas and Margarita
 	'X-COT': ['CO-CUN', 'CO-BOY'],
@@ -460,6 +464,7 @@ export const REGIONS: Record<CurrencyId, string[]> = {
 
 /** Names of those parts that differ from Natural Earth's: usual English ones, and the app's own for Tibet (R-119). */
 export const REGION_NAMES: Record<string, string> = {
+	[CILICIA]: 'Cilicia',
 	'X-SWAHILI': 'Tanzanian coast',
 	'X-LAKE-CHAD': 'Kanem and Lake Chad',
 	'X-NIGER-RIVER': 'Niger valley',
