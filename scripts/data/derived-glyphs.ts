@@ -12,8 +12,8 @@
  * - a load of cacao with the bean on it, after the Aztec tribute lists (Matrícula de Tributos), for
  *   🫘 (U+1FAD8, beans), as Unicode has no Aztec glyphs (cacaoLoad);
  * - a sable skin, for 🐾 (U+1F43E, paw prints), as Unicode has no sable (sableSkin);
- * - Lübeck's mark, for ₻ (U+20BB, the Nordic mark sign), as Unicode has no character for the city's
- *   own joined sign (lubeckMark);
+ * - Lübeck's mark, as a ligature of "Mk." (how the city's printers wrote it in letters), as Unicode has
+ *   no character for the city's own joined sign, so the text stays "Mk." when copied (lubeckMark);
  * - the cowrie's character 貝 (U+8C9D) as Western Zhou bronzes write it, from the public-domain drawing on
  *   Wikimedia Commons, "貝-bronze.svg" (zhouCowrie);
  * - Ether's sign, for ⟠ (U+27E0), as Unicode has no character for it (etherSign);
@@ -794,12 +794,22 @@ export async function buildDerivedFont(
 		new opentype.Glyph({ name: 'dbn', advanceWidth: deben.advance, path: deben.path }),
 		new opentype.Glyph({ name: 'uni27E0', unicode: 0x27e0, advanceWidth: 584, path: etherSign() }),
 		new opentype.Glyph({ name: 'u1F43E', unicode: 0x1f43e, advanceWidth: 620, path: sableSkin() }),
-		new opentype.Glyph({ name: 'uni20BB', unicode: 0x20bb, advanceWidth: 740, path: lubeckMark() }),
+		new opentype.Glyph({ name: 'lubeckMark', advanceWidth: 740, path: lubeckMark() }),
 		new opentype.Glyph({
 			name: 'uni8C9D',
 			unicode: 0x8c9d,
 			advanceWidth: cowrie.advance,
 			path: cowrie.path
+		}),
+		// The letters of "Mk.", which the ligature below replaces.
+		...['M', 'k', '.'].map((letter) => {
+			const { advanceWidth, path } = plex.charToGlyph(letter);
+			return new opentype.Glyph({
+				name: letter === '.' ? 'period' : letter,
+				unicode: letter.codePointAt(0)!,
+				advanceWidth: advanceWidth!,
+				path
+			});
 		})
 	];
 	const font = new opentype.Font({
@@ -815,8 +825,11 @@ export async function buildDerivedFont(
 	font.substitution.add('ss01', { sub: 1, by: 6 });
 	// 𓄲, the vertical joiner and 𓈖 → the stacked group.
 	font.substitution.add('liga', { sub: [8, 9, 10], by: 11 });
+	// "Mk." → Lübeck's mark.
+	const at = (name: string) => glyphs.findIndex((g) => g.name === name);
+	font.substitution.add('liga', { sub: ['M', 'k', 'period'].map(at), by: at('lubeckMark') });
 	const otf = Buffer.from(font.toArrayBuffer());
-	return subsetFont(otf, '$₵IS🫘⟠🐾₻貝\u{13132}\u{13430}\u{13216}', {
+	return subsetFont(otf, '$₵ISMk.🫘⟠🐾貝\u{13132}\u{13430}\u{13216}', {
 		targetFormat: 'woff2',
 		keepFeatures: ['liga', 'ss01']
 	});

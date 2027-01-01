@@ -1455,7 +1455,7 @@ export const PRE_DECIMAL: Record<string, PreDecimalPeriod | PreDecimalPeriod[]> 
 				{ name: 'schilling', plural: 'schilling', sign: 'ß', also: ['schillings', 's'], per: 16 },
 				{ name: 'pfennig', plural: 'pfennig', sign: 'pf', also: ['pfennige', 'pfennigs'], per: 12 }
 			],
-			prefixes: ['mk lüb.', 'mk']
+			prefixes: ['mk. lüb.', 'mk lüb.', 'mk.', 'mk']
 		},
 		subdivision: '1 mark = 16 schilling = 192 pfennig',
 		cite: doc('dewiki-luebische-mark', '1 Mark lübisch = 16 Schilling = 48 Witten = 192 Pfennige')
@@ -16491,11 +16491,11 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		position: 'after',
 		space: true,
 		drawn:
-			'Lübeck’s own sign for its mark, as the city’s printers set it: a bar along the line, and one stroke that runs up from its end, round a small loop, down a heavy stem and up again; fitted to a Lübeck book of 1859. Unicode has no character for it (the text is ₻, the Nordic mark sign); the Medieval Unicode Font Initiative calls it the “old flourish mark sign”',
+			'Lübeck’s own sign for its mark, as the city’s printers set it: a bar along the line, and one stroke that runs up from its end, round a small loop, down a heavy stem and up again; fitted to a Lübeck book of 1859. Unicode has no character for it, so the text underneath is “Mk.”, as they wrote it in letters; the Medieval Unicode Font Initiative calls it the “old flourish mark sign”',
 		cite: read(
 			'Geschichte der lübeckischen Gesellschaft zur Beförderung gemeinnütziger Thätigkeit (Lübeck: v. Rohden, 1859), pp. 80–81',
 			'https://archive.org/details/geschichtederlbe00hell/page/n51',
-			'die Summe von 19,240 ₻ 13 ß'
+			'die Summe von 19,240 [mark sign] 13 ß'
 		)
 	},
 	// R-057
@@ -18920,18 +18920,25 @@ export const CITED_SYMBOLS: Record<
 > = {
 	// R-057
 	'X-DEL': {
-		symbol: '₻',
+		symbol: 'Mk.',
 		cite: read(
-			'Geschichte der lübeckischen Gesellschaft zur Beförderung gemeinnütziger Thätigkeit (Lübeck: v. Rohden, 1859), pp. 80–81',
-			'https://archive.org/details/geschichtederlbe00hell/page/n51',
-			'die Summe von 19,240 ₻ 13 ß'
+			'Müller, Lübeckisches Münz- und Medaillenkabinet (Lübeck: Donatius, 1790), p. 98, on what a coin was sold for',
+			'https://archive.org/details/11928294bsb/page/n103',
+			'1777 im Mai für 50 Mk. Lüb. Cour. verkauft'
 		),
-		also: read(
-			'Neue Lübeckische Blätter (Lübeck), 1852, p. 28',
-			'https://archive.org/details/bub_gb_yRstAAAAYAAJ/page/n38',
-			'529,063 ₻ 1 ß'
-		),
-		note: 'The sign Lübeck’s printers used, before “ß” for the schilling. It has no character in Unicode, so the app draws it, and the text underneath is the closest there is, the Nordic mark sign.'
+		also: [
+			read(
+				'von Melle, Gründliche Nachricht von der Kaiserl. freyen und des H. R. Reichs Stadt Lübeck (Lübeck: Green, 1787), p. 382',
+				'https://archive.org/details/10020458bsb/page/n403',
+				'eine Summe von 155800 Mk. Lüb. Cour. ausmacht'
+			),
+			read(
+				'Neue Lübeckische Blätter (Lübeck), 1852, p. 28, with the sign',
+				'https://archive.org/details/bub_gb_yRstAAAAYAAJ/page/n38',
+				'529,063 [mark sign] 1 ß'
+			)
+		],
+		note: 'Lübeck’s printers wrote the mark as “Mk.”, or with a sign of its own before “ß” for the schilling. The sign has no character in Unicode, so the app draws it over the text “Mk.”.'
 	},
 	// R-057
 	'X-CNQ': {

@@ -4635,13 +4635,21 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
     has "reales" as a word. X-HNR: its real of 1832 names no unit.
   - **Lübeck's mark**, X-DEL (the user, 2026-12-31): its joined sign is drawn in the app's derived font (`lubeckMark`), after a
     Lübeck book of 1859 whose scan is large enough to show the strokes (`geschichtederlbe00hell` n51). Unicode has no character
-    for it: `₻` (U+20BB) looks different, but is the nearest in meaning, so it is the text under the drawing. 120 codes are left
-    without a sign.
+    for it. 120 codes are left without a sign.
     **Redrawn the same day**, as the user found the first drawing a poor likeness. The character is the "old flourish mark sign" of the
     Medieval Unicode Font Initiative, U+F2F1 (private use). Cardo and Junicode (both under the OFL) have it, but with wide loops and a
     light stem; UnifrakturMaguntia and UnifrakturCook lack it, and Quivira has another sign at that code. So the strokes follow those fonts'
     construction and were fitted to the average of the three signs on pp. 80–81. A Hamburg book of 1838 (Petersen,
     _Geschichte der Hamburgischen Stadtbibliothek_) prints the same sign, seen only in a small clipping on numismatikforum.de.
+    **The text under it is "Mk."** (2027-01-01), which the drawing replaces as a ligature, as the old shekel's does "IS". It was `₻`
+    (U+20BB) at first, which was wrong: that is another sign, a flourished "m" of 18th-century Denmark and Norway (L2/12-242; examples of
+    1729–65), as R-130's report had said. Lübeck's own books write "Mk." in letters: Müller's coin cabinet (1790, `11928294bsb` n103, "50 Mk.
+    Lüb. Cour."), von Melle (1787, `10020458bsb` n403, "155800 Mk. Lüb. Cour."), both read on the image, and Dreyer's collection of ordinances
+    (1769, `10509315bsb`, about 50 times in the OCR).
+  - **The Danish mark's sign**, X-DKM: the sign of 1576 (`den-kbd-pil-130018166675-001` n112, "2000 [mark] skyldig") was compared with `₻` and is
+    not it. It is an "m" followed by a looped flourish, built as the Medieval Unicode Font Initiative's U+F2F2 (private use; in Junicode), but
+    rounder. It would have to be drawn, over a Danish abbreviation of the time; whether to is the user's choice. `₻` itself fits only the mark
+    as a sixth of the rigsdaler courant (X-DKC, 1713–1812).
   - **Leads:** X-MMS: Mindon's coin (1852) may read `ကျပ်`; not read with confidence. X-IDG: the Batavia Society's _Verhandelingen_
     print "Rds." for the rixdollar; no guilder sum was found in four volumes. X-RUF: a Chita paper of 1922
     (`dalnie-vostochnyj-put---dvr----nnn`) prints "руб.", but for silver money, after the paper rouble.
