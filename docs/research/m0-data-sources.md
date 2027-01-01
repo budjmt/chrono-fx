@@ -6050,7 +6050,7 @@ What the first pass left. The test is the same: people counted or paid in cattle
 
 **Pictures** come from each currency's own country, all free: an ox on cast bronze (Rome), a Welsh Black at Dolgellau, Highland cattle, a cow in Iceland, a relief at Mahabalipuram, a Persian seal, and red upland cattle in Westphalia. The seal is 700 years older than the Sasanians, and its caption says so. The Metropolitan Museum's service no longer answers, so no Sasanian seal was found.
 
-**The map:** `X-IRO` takes the empire's borders to 643, then today's Iran, as the empire fell. `X-INX` is in no exact place.
+**The map:** `X-IRO` takes the empire's borders to 643, then today's Iran, as the empire fell. `X-INX` is over today's India and Pakistan, dotted, to 600 BCE, as no borders of its states are known before. Then it follows the northern states of each time, as the punch-marked coins do. The texts don't say how far counting in cows went.
 
 ## The Persian governors' stater of Tarsus (2027-01-01, R-182)
 

@@ -618,6 +618,28 @@ const inGermany = (first: Year, last: Year): [ShapeRef, Year, Year, true][] =>
 		true
 	]);
 
+/** The states of northern India from 600 BCE, when the borders begin, to the Mauryas: somewhere within each. */
+const EARLY_INDIA = [
+	'Janapada of Magadha',
+	'Janapada of Anga',
+	'Janapada of Kāśī',
+	'Janapada of Kosala',
+	'Janapada of Vajji',
+	'Janapada of Malla',
+	'Janapada of Cedī',
+	'Janapada of Vatsa',
+	'Janapada of Kuru',
+	'Janapada of Pañcāla',
+	'Janapada of Matsya',
+	'Janapada of Surasena',
+	'Janapada of Aśmaka',
+	'Janapada of Avanti',
+	'Mahajanapadas',
+	'Magadha - Haryanka Dynasty',
+	'Magadha - Shaishunaga Dynasty',
+	'Nanda Empire'
+].map((state): [ShapeRef, Year, Year, true] => [`h:${state}`, -599, -318, true]);
+
 /**
  * Areas to add to a currency's: in years its list of countries doesn't cover, or where a part of a
  * country has other money besides. `approximate`: somewhere within them.
@@ -923,26 +945,7 @@ export const ALSO: Record<
 	// money, or in a part of it.
 	'X-INA': [
 		// By the states of the time, not over today's India, Pakistan, Nepal and Bangladesh
-		...[
-			'Janapada of Magadha',
-			'Janapada of Anga',
-			'Janapada of Kāśī',
-			'Janapada of Kosala',
-			'Janapada of Vajji',
-			'Janapada of Malla',
-			'Janapada of Cedī',
-			'Janapada of Vatsa',
-			'Janapada of Kuru',
-			'Janapada of Pañcāla',
-			'Janapada of Matsya',
-			'Janapada of Surasena',
-			'Janapada of Aśmaka',
-			'Janapada of Avanti',
-			'Mahajanapadas',
-			'Magadha - Haryanka Dynasty',
-			'Magadha - Shaishunaga Dynasty',
-			'Nanda Empire'
-		].map((state): [ShapeRef, Year, Year, true] => [`h:${state}`, -599, -318, true]),
+		...EARLY_INDIA,
 		['h:Maurya Empire', -317, -170],
 		['h:Shunga Empire', -169, -66, true],
 		['h:Kanva Dynasty', -65, -27, true],
@@ -988,6 +991,18 @@ export const ALSO: Record<
 		['h:Kingdom of Scotland', 1294, 1304, true]
 	],
 	'X-IRO': [['h:Sasanian Empire', 224, 643, true]],
+	// The northern states of the time, as for the punch-marked coins. The texts don't say how far counting in cows went.
+	'X-INX': [
+		...EARLY_INDIA,
+		['h:Maurya Empire', -317, -170, true],
+		['h:Shunga Empire', -169, -66, true],
+		['h:Kanva Dynasty', -65, -27, true],
+		['h:Indo-Scythians', -26, 29, true],
+		['h:Kushan Empire', 30, 237, true],
+		['h:Eastern Kushans', 238, 323, true],
+		['h:Gupta Empire', 324, 554, true],
+		['h:Maukhari Dynasty', 555, 600, true]
+	],
 	// Medieval money ("Medieval money for the map" there). Solid under Timur; later, copper took the
 	// tanga's place in Transoxania and eastern Khorasan. Kebek's reform was for a land mostly of nomads,
 	// and the balish was for large sums only. Every mint of the Empire had pfennigs of its own.
@@ -2230,6 +2245,8 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 	],
 	'X-GBK': [['t:GB', 1124, null]],
 	'X-IRO': [['t:IR', 224, 643]], // as the empire fell, over today's Iran
+	// No borders are known before 600 BCE; then by the states of the time (ALSO)
+	'X-INX': (['IN', 'PK'] as const).map((c) => [`t:${c}`, -599, null]),
 	'X-XIS': (['AF', 'IN', 'PK'] as const).map((c) => [`t:${c}`, -57, null]),
 	'X-XWS': (['IN', 'PK'] as const).map((c) => [`t:${c}`, 43, null]),
 	'X-XTT': (['AF', 'IR', 'TJ', 'TM', 'UZ'] as const).map((c) => [`t:${c}`, 1392, null]),
@@ -2328,7 +2345,7 @@ export const SOMEWHERE_IN: Record<CurrencyId, true | string[]> = {
 	JOD: ['PS'],
 	MAD: ['EH'], // Western Sahara: the part Morocco holds
 	'X-ITJ': true, // Fiume, a town
-	'X-INX': true, // R-181: the texts don't say how far counting in cows went
+	'X-INX': true, // before 600 BCE: the texts don't say how far counting in cows went (R-181)
 	'X-DEY': true, // the old Saxons' borders aren't those of today's states
 	'X-IDJ': true,
 	'X-MBV': true,
