@@ -94,7 +94,7 @@ describe('quotations', () => {
 			/“black people” \(чёрные люди\) were the khanate’s ordinary taxpayers/
 		);
 		expect(contexts('X-XYP')[2]).toMatch(
-			/in that conquest most of the Dzungars were killed or died of smallpox/
+			/in that conquest most of the Dzungars were killed by the Qing army or died of smallpox/
 		);
 		// The two Luxembourg francs quote the same passage, so they carry the same line.
 		expect(contexts('LUF')[0]).toMatch(/^Germany invaded Luxembourg on 10 May 1940/);

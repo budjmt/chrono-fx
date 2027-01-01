@@ -6604,12 +6604,12 @@ Each line stands under its passage without a link, so its sources are here. All 
 - **The sources differ:** Wikipedia has 20 January 1941 for the last step. The line gives no date for it.
 - **Not found:** who set the 4 francs of May 1940, or its day. So the line names only the later measures. Lemkin (1944) could not be searched on archive.org, and Google Books asked for a bot check.
 
-**`X-XYP`, the pul's “reclamation”.** “The Qing were replacing the money of the Dzungar (Junggar) Khanate, which they had just conquered; in that conquest most of the Dzungars were killed or died of smallpox.”
+**`X-XYP`, the pul's “reclamation”.** “The Qing were replacing the money of the Dzungar (Junggar) Khanate, which they had just conquered; in that conquest most of the Dzungars were killed by the Qing army or died of smallpox.”
 
 - **The deaths:** "A contemporary official history estimated the total Zunghar population at 600,000: 40% died of smallpox, 20% fled to Russia and Kazakh lands, 30% were killed by the Qing army" ([Upshur's review of Perdue, _China Marches West_](https://www.miwsr.com/2009/downloads/20091105.pdf), _Michigan War Studies Review_ 2009.11.05, p. 4). Killed or dead of smallpox: 70% (derived).
 - **The conquest:** Perdue, pp. 284–85, as quoted there (p. 3): "The Zunghars disappeared as a state and a people and the Zungharian steppe was almost completely depopulated".
 - **The replacing** is in the passage itself (Klimeš 2004).
-- **Not read:** Perdue's book. It is on loan only at archive.org, whose search inside it refused. The wording follows the user's decision of 2026-12-28. A reviewer would say "killed by the Qing army", which the source supports; the line keeps to the words decided.
+- **Not read:** Perdue's book. It is on loan only at archive.org, whose search inside it refused. The wording follows the user's decision of 2026-12-28, with "by the Qing army" added by their decision of 2027-01-01.
 
 ### Bermuda's first index, Monaco from 1960 and Ghana's 1980 (2027-01-01, R-174)
 

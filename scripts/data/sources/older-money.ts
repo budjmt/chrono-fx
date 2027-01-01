@@ -2583,7 +2583,7 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 				]
 			),
 			context:
-				'The Qing were replacing the money of the Dzungar (Junggar) Khanate, which they had just conquered; in that conquest most of the Dzungars were killed or died of smallpox.'
+				'The Qing were replacing the money of the Dzungar (Junggar) Khanate, which they had just conquered; in that conquest most of the Dzungars were killed by the Qing army or died of smallpox.'
 		},
 		wiki('Red cash', [
 			'Because pūl coins were usually around 98% copper, they tended to be very red in colour',
