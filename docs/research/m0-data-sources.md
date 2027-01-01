@@ -6428,6 +6428,7 @@ The World Bank's GDP deflator stood in for both places' prices, with a note that
 **Monaco has none that could be found.** Its statistics office prints France's index among the "Principaux indices français utilisés en Principauté" ([Monaco en chiffres 2026](https://imsee.mc/en/publications/monaco-in-figures-2026), annexes, pp. 250, 252). It takes inflation out of GDP with the index "for France published by INSEE" ([GDP 2025](https://imsee.mc/en/thematics/economy/publications/gdp-reports), p. 13). So the World Bank's "Monaco" deflator was France's too, within 0.4 points a year except 2004 (−0.24% against 1.63%). France's consumer prices now stand in, 1970–2025, at C. They can't show where Monaco's own prices moved differently, rents above all.
 
 **Ghana 1983:** 41.83 cedis per dollar (D), not 8.83: the black market to April, then the legal rates with their surcharges ([OFFICIAL-RATES.md](investigations/R-174-missing-rates/OFFICIAL-RATES.md)).
+
 ### 2027-01-01: Passages for twelve pages that had only an article (R-128)
 
 - **Continental dollar:** an almanac of 1777 on the notes' emblems, the forgers' advertisement of April 1777, and the
@@ -6443,8 +6444,8 @@ The World Bank's GDP deflator stood in for both places' prices, with a note that
   Chinese cash (Lu Bao's satire, in Peng) and the Sichuan notes (the memorial that made them official, in Peng); the
   Soviet rouble's reform of 1947 and the đồng's of 1985 from their articles. **To do:** the US dollar; the Mint's page
   with the act of 1792 refuses automated reading (403), and Wikisource answered 503.
-**Not read:** van Riel, [Commodity, product and factor prices in the Netherlands, 1800–1913](https://doi.org/10.24416/UU01-DTZOGY) (Utrecht, 2021; CC BY 4.0). It is newer, by the author of the prices that
-Smits and the others used, and may fill 1800–1814. Its files are behind a bot check.
+  **Not read:** van Riel, [Commodity, product and factor prices in the Netherlands, 1800–1913](https://doi.org/10.24416/UU01-DTZOGY) (Utrecht, 2021; CC BY 4.0). It is newer, by the author of the prices that
+  Smits and the others used, and may fill 1800–1814. Its files are behind a bot check.
 
 ## Where digital assets were allowed, and seizures (2027-01-01, R-176)
 
