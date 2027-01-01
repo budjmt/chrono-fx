@@ -7,11 +7,13 @@
 export function quoteHash(
 	paragraphs: readonly string[],
 	lang: string,
-	source: { citation: string; url: string }
+	source: { citation: string; url: string },
+	context?: string
 ): string {
 	const q = new URLSearchParams({ lang });
 	for (const p of paragraphs) q.append('p', p);
 	q.set('cite', source.citation);
 	q.set('url', source.url);
+	if (context) q.set('context', context);
 	return `#${q}`;
 }

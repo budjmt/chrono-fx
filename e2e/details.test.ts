@@ -349,6 +349,20 @@ test('a browser that must download its model translates when asked', async ({ pa
 	await expect(first.locator('p.translation').first()).toHaveText('EN: Les Mérovingiens con');
 });
 
+test('a passage’s context stands under its source, apart from the link (R-180)', async ({
+	page
+}) => {
+	await page.addInitScript(() => delete (globalThis as Record<string, unknown>).Translator);
+	const dialog = await details(page, 'X-KGK', /^Details of Sheep \(Kyrgyz\)/);
+	const quote = dialog.locator('section.history blockquote').last();
+	const words = /^Under Kyrgyz customary law/;
+	await expect(quote.getByText(words)).toBeVisible();
+	await expect(quote.getByRole('link', { name: 'Semenov' })).toHaveText(/July 1857$/);
+	await quote.getByRole('link', { name: 'Translate from Russian' }).click();
+	await expect(page.locator('#context')).toHaveText(words);
+	await expect(page.locator('#source')).toHaveText(/July 1857$/);
+});
+
 test('without a translator, a quotation opens alone on a page in its language', async ({
 	page
 }) => {

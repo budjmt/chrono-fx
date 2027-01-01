@@ -36,6 +36,8 @@ export interface Citation {
 	book?: BookId;
 	/** With `book`: the page cited, as printed. The quote may run on to the next page. */
 	page?: number;
+	/** What a reader needs to know of the passage, in the app's words: shown under it where it is quoted, only. */
+	context?: string;
 }
 
 /**

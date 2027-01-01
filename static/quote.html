@@ -72,6 +72,7 @@
 		<blockquote id="quote"></blockquote>
 		<footer lang="en">
 			<p id="source"></p>
+			<p id="context" hidden></p>
 			<p id="note">
 				Quoted in ChronoFX. Your browser can translate this page: look for its translate button in
 				the address bar or menu. If it has none,
@@ -100,6 +101,9 @@
 					a.textContent = cite || url;
 					source.appendChild(a);
 				} else source.textContent = cite;
+				var context = document.getElementById('context');
+				context.textContent = q.get('context') || '';
+				context.hidden = !context.textContent;
 
 				document.getElementById('google').href =
 					'https://translate.google.com/?sl=' +

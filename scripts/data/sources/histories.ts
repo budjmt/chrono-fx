@@ -13371,10 +13371,12 @@ export function quotations(h: History): CurrencyHistory['quotes'] {
 	}
 	return groups.map((g) => {
 		const lang = g[0]!.lang;
+		const context = g.flatMap((e) => e.cite.context ?? []).join(' ');
 		return {
 			paragraphs: marked(g),
 			...(lang ? { lang } : {}),
-			source: { citation: withPages(g.map((e) => e.cite)), url: g[0]!.cite.url }
+			source: { citation: withPages(g.map((e) => e.cite)), url: g[0]!.cite.url },
+			...(context ? { context } : {})
 		};
 	});
 }

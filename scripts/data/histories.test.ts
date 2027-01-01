@@ -78,6 +78,15 @@ describe('histories', () => {
 });
 
 describe('quotations', () => {
+	it('keeps a passage’s context out of its citation (R-180)', () => {
+		const quotes = quotations(HISTORIES.find((h) => h.id === 'X-KGK')!);
+		expect(quotes.map((q) => q.context?.slice(0, 27))).toEqual([
+			undefined,
+			'Under Kyrgyz customary law,'
+		]);
+		expect(quotes[1]!.source.citation).toMatch(/July 1857$/);
+	});
+
 	it('put passages next to each other from one work together, with all their pages', () => {
 		const [mero] = quotations(HISTORIES.find((h) => h.id === 'X-XMS')!);
 		expect(quotations(HISTORIES.find((h) => h.id === 'X-XMS')!)).toHaveLength(1);

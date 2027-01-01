@@ -29,11 +29,14 @@
 		paragraphs,
 		lang = 'en',
 		source,
+		context,
 		except
 	}: {
 		paragraphs: string[];
 		lang?: string;
 		source: { citation: string; url: string };
+		/** The app's own words on what the passage is about, under its source. */
+		context?: string;
 		/** The currency whose details these are: not marked. */
 		except?: CurrencyId;
 	} = $props();
@@ -41,7 +44,7 @@
 	/** The template page; the single-file build can't open files beside it, so the live site's. */
 	const page =
 		import.meta.env.MODE === 'file' ? `${__LIVE_SITE__}/quote.html` : asset('quote.html');
-	const pageUrl = $derived(`${page}${quoteHash(paragraphs, lang, source)}`);
+	const pageUrl = $derived(`${page}${quoteHash(paragraphs, lang, source, context)}`);
 
 	let reader = $state('en');
 	let can = $state<'ready' | 'download' | 'none' | undefined>();
@@ -102,6 +105,7 @@
 				<IconButton icon="translate" label="Translate" href={pageUrl} />
 			{/if}
 		</span>
+		{#if context}<span class="context">{context}</span>{/if}
 	</footer>
 	<!-- eslint-enable svelte/no-navigation-without-resolve -->
 </blockquote>
@@ -134,5 +138,9 @@
 		font-family: var(--font);
 		font-size: 0.78rem;
 		color: var(--text-muted);
+	}
+	/* On a line of its own. */
+	.context {
+		flex-basis: 100%;
 	}
 </style>

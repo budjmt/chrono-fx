@@ -830,6 +830,8 @@ export interface CurrencyHistory {
 		/** BCP 47 language, when not English. */
 		lang?: string;
 		source: { citation: string; url: string };
+		/** What the passage is about, in the app's words, where it could be misread without. */
+		context?: string;
 	}[];
 }
 
