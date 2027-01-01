@@ -2679,6 +2679,16 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 			rationale: 'Shows Wadai’s strip cloth, which no freely licensed picture does.'
 		}
 	},
+	// For the gallery only: the user, 2027-01-01, as it isn't shown to be the Pastos' money.
+	'String of shell beads attributed to highland Nariño (Museo del Oro, Bogotá, K01110)': {
+		image:
+			'https://colecciones.banrepcultural.org/media/cache/big/sw-media/63485ff5149b5e25778f073e.jpg',
+		page: 'https://colecciones.banrepcultural.org/es/documento/collar-de-cuentas-cilindricas-con-colgante/63a069045d96b8790f2878e2',
+		license: 'CC BY-NC-ND 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
+		author: 'Clark Manuel Rodríguez, Banco de la República',
+		via: 'the Banco de la República’s collections'
+	},
 	// An exception to D15, as the two above, decided by the user 2027-01-01. Its permission is to be asked (OUTREACH 37).
 	// The museum's printed credit was left off the picture, so the credit here must stay.
 	'String of bone beads from Loreto and Ávila, Ecuador (Musée du quai Branly, 71.1930.39.43)': {
@@ -8673,6 +8683,15 @@ export const PICTURE_YEARS: Record<string, number> = {
  * like the rest.
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
+	// Never the icon unless it is shown to be the money (the user, 2027-01-01).
+	'X-COQ': [
+		{
+			file: 'String of shell beads attributed to highland Nariño (Museo del Oro, Bogotá, K01110)',
+			shape: 'object',
+			icon: false,
+			alt: 'A string of red and white shell beads attributed to highland Nariño, 600–1700 (Museo del Oro, Bogotá), probably from a grave, though the museum gives no find place. It isn’t known to be the money: historians differ on whether the Pastos’ red or white beads were of bone or shell'
+		}
+	],
 	'X-GBB': [
 		{
 			file: 'Laws of Hywel Dda (f.1.v) King Hywel.jpg',

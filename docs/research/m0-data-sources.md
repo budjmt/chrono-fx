@@ -5878,7 +5878,7 @@ Each now has its own icon. The files, licences and photographers are in [scripts
 **Six more, the same day:** `X-XAL`, `X-MMA`, `X-JPK`, `X-YER` and `X-THC` have pictures of the coins or the shell itself ([list](../../scripts/pictures/README.md#six-more-currencies-without-a-picture-2026-12-31)).
 `X-ECQ` had a stand-in, a necklace from the Napo river, until the user allowed the Musée du quai Branly's photograph of bone beads from the Quijos' country on 2027-01-01. Before that, these were searched without a find: Berlin's Ethnological Museum (Ecuador, Napo, Quijos, chaquira and bone beads) and Commons's categories for bone beads, Quijos and
 the older art of Ecuador. The American Numismatic Society has four Rasulid dirhams, none with a photograph.
-`X-COQ`, the Pastos' beads, has no picture. Two plates of 1912 show beads from graves in their country. They are left out, as it isn't reasonably certain that they are the money (the user's rule, 2027-01-01; [what was searched](../../scripts/pictures/README.md#six-more-currencies-without-a-picture-2026-12-31)).
+`X-COQ`, the Pastos' beads, has no main picture. Since 2027-01-01 its gallery has a string of shell beads attributed to highland Nariño (Museo del Oro, K01110), which isn't shown to be the money. Two plates of 1912 show beads from graves in their country. They are left out, as it isn't reasonably certain that they are the money (the user's rule, 2027-01-01; [what was searched](../../scripts/pictures/README.md#six-more-currencies-without-a-picture-2026-12-31)).
 
 ### 2026-12-31: One sentence alone is a weak passage (R-128)
 

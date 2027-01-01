@@ -30,6 +30,7 @@ response cache live in `.cache/pictures/` (gitignored).
 Where no free picture of the money itself is found, show the good, what it was made of, or people making it, from the same place. If that fails too, leave the currency without a picture and record the search.
 
 **Beads from graves may be shown if it is reasonably certain that they are the same as those used as money** (the user, 2027-01-01, for `X-COQ`). The caption says that they are from a grave, or very likely so.
+Where that isn't certain, the user may allow them in the gallery, but not as the main picture (the same day).
 
 `CURRENCY_IMAGES` and `GALLERY_IMAGES` in `scripts/data/overrides.ts` hold pictures chosen by hand,
 mostly for retired currencies that the harvest found nothing for.
@@ -849,6 +850,7 @@ was read, since a collection's own site may refuse automated requests.
 | Darfur's cloth | Cotton _farda_ of Wadai, early 1900s (Musée du quai Branly, 71.1930.42.101) | Fair use (D15; the user's exception, 2026-12-28) | The photograph is marked "© Musée du quai Branly - Jacques Chirac". Its page on reuse (https://www.quaibranly.fr/fr/node/7060) asks for a request, not yet sent (OUTREACH 35). |
 | Wadai's cotton strip | Roll of _gabag_ cloth from Abéché, early 1900s (Musée du quai Branly, 71.1930.42.98.2) | Fair use (D15; the user's exception, 2026-12-31) | As the row above; the request is not yet sent (OUTREACH 36). |
 | Quijos bone-bead string | String of small bone beads, with a few of glass, from Loreto and Ávila, by 1930 (Musée du quai Branly, 71.1930.39.43) | Fair use (D15; the user's exception, 2027-01-01) | As Darfur's cloth; the request is not yet sent (OUTREACH 37). |
+| Pasto bone-bead fathom | String of red and white shell beads, attributed to highland Nariño, 600–1700 (Museo del Oro, Bogotá, K01110) | CC BY-NC-ND 4.0 (**NC**, ND: shown whole), in the gallery only | The photo's line on the object's page in the Banco de la República's collections. |
 | Dzungar cotton cloth | Plain and printed cotton cloths from Xinjiang, by 1907 (Etnografiska museet, Stockholm, 1907.57.0091 and 0113) | CC BY 4.0 | The licence is in the museum's record at K-samsök (kulturarvsdata.se) |
 | Darfur's cloth | Dammur cloth of Sennar, 1920s (Textile Research Centre, Leiden, TRC 2016.0034) | The Centre's terms (D13, D15): free use, with credit | Its collection page: the photographs "can be used free of charge by anyone who is interested, but please add the reference: 'Courtesy Textile Research Centre, Leiden'", and the number. Read 2026-12-28 in a search engine's extract, as the site asks for a browser check. Europeana's record says "In Copyright", rights "TRC Leiden". |
 | Ganza of Pegu | Burmese bronze weight, 1500–1600 (ANS 1957.187.923) | Public domain | The record's XML (MANTIS): Public Domain Mark for the images. |
@@ -1256,7 +1258,10 @@ Currencies catalogued since the last pass (R-128).
     country, and those with bone mix it with teeth, seeds or glass.
 - **Not used:** Commons's `Bia value cowry shell.png`, a spotted shell that isn't the money cowrie.
 
-**The Pastos' beads (`X-COQ`), added the same day (R-136): no picture.**
+**The Pastos' beads (`X-COQ`), added the same day (R-136): one picture in the gallery since 2027-01-01, and none as the main picture.**
+
+- **Museo del Oro, Bogotá:** a string of red and white shell beads, K01110, attributed to highland Nariño, 600–1700. The user allowed it on 2027-01-01, but not as the main picture unless it is shown to be the money. That isn't known
+  ([axe-money.md](../../docs/research/investigations/R-136-silver-pesos/axe-money.md#pictures-of-the-beads)), and its caption says so. The picture is the one on the record's page, 414 × 606 pixels. K00401, shell beads with gold ones, is not used.
 
 - **Found, and not used (2027-01-01):** Verneau and Rivet, _Ethnographie ancienne de l'Équateur_ (1912), on the Internet Archive. Plate XVII, fig. 30 (`n444`), is a string of shell beads, and plate XVI, fig. 11 (`n440`), a bone bead.
   Both were found at El Ángel, Carchi, in Pasto country, very likely in graves. It isn't reasonably certain that either is the money, so the rule above leaves them out. The evidence on both sides is in
@@ -1266,7 +1271,7 @@ Currencies catalogued since the last pass (R-128).
   a survey of Pupiales (1974); and the National Museum of the American Indian, whose 27 lots from El Ángel have none of bone, and whose pictures of them are "withheld, pending review".
   Not seen: the plates of González Suárez's _Los aborígenes de Imbabura y del Carchi_ (1910), of which no open copy was found, and Madrid's CER.es, which answered "Too Many Requests".
 - **And again, for bone beads, without a find:** the Royal Museums of Art and History in Brussels (Carchi, Ecuador; its one American necklace with bone beads is Chimú, from Peru); the museums of Cleveland and Chicago and the Victoria and Albert;
-  and excavation reports from Nariño (listed in axe-money.md). The Hearst Museum's necklace from a grave in Carchi, Berkeley, 16-13951, is of shell, and its record has no photograph of it (OUTREACH 38). The Museo del Oro has two openly licensed necklaces of shell from Nariño, K01110 and K00401 (axe-money.md); not used so far. CER.es refused again. Yale's
+  and excavation reports from Nariño (listed in axe-money.md). The Hearst Museum's necklace from a grave in Carchi, Berkeley, 16-13951, is of shell, and its record has no photograph of it (OUTREACH 38). CER.es refused again. Yale's
   catalogue gave no answer to a script.
 - **Searched without a find:** Commons's categories for the Nariño and Tuza cultures and for the Nariño and Carchi artefacts in the Museo de América, and ten text searches there; the Metropolitan Museum's seven open pictures from Nariño;
   Berlin's museums (Carchi); the British Museum (beads from Carchi, Nariño and Ecuador); and the National Museum of the American Indian (Pasto beads).

@@ -202,15 +202,18 @@ les mêmes raisons" (p. 250), so the lack of bone beads proves little.
 - **Not read:** Bray, ["Temporal Plurality and Temporal Transgressions"](https://doi.org/10.1007/s10761-018-0487-9) (2019), on an early colonial tomb at Shanshipampa, south of the Pastos' country. It isn't
   free to read. A search engine's summary speaks of Spanish glass beads there. Nor was Cárdenas-Arroyo's _Arqueología del Valle de Atríz_ (Alzani, 2020), the fullest report on Maridíaz, found free to read.
 
-**Two shell necklaces that could be shown.** The Museo del Oro's online catalogue (read 2027-01-01) has 28 objects of late highland Nariño ("Nariño Tardío", 600–1700), and none is of bone. Two are necklaces of shell.
+**A shell string shown in the gallery since 2027-01-01.** The Museo del Oro's online catalogue (read 2027-01-01) has 28 objects of late highland Nariño ("Nariño Tardío", 600–1700), and none is of bone. Two are necklaces of shell.
 Clark Manuel Rodríguez's photographs of them are under CC BY-NC-ND 4.0, so they may be shown, but only whole.
 
 - [K01110](https://colecciones.banrepcultural.org/es/documento/collar-de-cuentas-cilindricas-con-colgante/63a069045d96b8790f2878e2): a long string of red and white beads, of _Spondylus_ and other shell, with a pendant. The museum sets beside it
   Oviedo's words of 1526 on the strings called _chaquira_. It gives the find place only as Colombia.
 - [K00401](https://colecciones.banrepcultural.org/es/documento/collar-de-cuentas-cilindricas/63a069045d96b8790f285f84): strands of small shell beads, 0.4 cm wide, with gold ones between them, from La Cruz, in Nariño.
 
-Both are probably from graves (inferred), and neither has a closer date. K01110 is the nearer to the records, which speak of red or white beads. But it doesn't settle whether the money was of bone or shell,
-so it isn't reasonably certain to be the money. Showing it is for the user to decide.
+Both are probably from graves. This is inferred, as such beads are known from graves there (Calero, p. 39; Uribe, above); the records don't say so. Neither has a closer date.
+K01110's record names no people, only highland Nariño, where the Quillacingas lived too. Of the two it is the nearer to the Spanish records, which speak of red or white beads. But it doesn't settle whether the money was of bone or shell.
+The bank's own encyclopaedia speaks of such necklaces as dress: "collares de caracoles marinos del género Spondylus" were part of the attire of one group of chief lords, and the traders brought
+_Spondylus_ beads as luxuries for the _caciques_ ([_Nariño_](https://enciclopedia.banrepcultural.org/Nari%C3%B1o)). Nothing was found on where K01110 came from. So it isn't reasonably certain to be the money.
+The user decided on 2027-01-01 that it may be shown, but not as the main picture unless it is shown to be the money. Its caption says that it isn't known to be.
 
 **The Quijos (`X-ECQ`): bone beads from their country, shown since 2027-01-01.** The Musée du quai Branly has two strings of small bone beads, from rays' tails, with a few of glass, from
 "villages de Loreto et Avila" on the upper Napo: 71.1930.39.43 and 71.1930.39.44, given by Robert de Wavrin in 1930. Ávila was one of the Spaniards' towns among the Quijos. Oberem (1980, p. 145)
