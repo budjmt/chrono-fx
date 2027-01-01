@@ -5554,11 +5554,11 @@ export const CONTEXT: Record<
 		context:
 			'What sable skins cost at Perm at the end of the 16th century, by a historian of 1857 from a merchants’ handbook. Skins varied widely in price, and none is known from inside the khanate of Sibir.'
 	},
-	'falk-cloth': {
+	'muller-cloth': {
 		group: 'fx',
 		tier: 'D',
 		context:
-			'What a piece of cotton cloth passed for at the Dzungar khan’s camp, in kopecks. A Swedish traveller had it in about 1770 from people who had known the khanate. One round figure.'
+			'What a piece of cotton cloth was worth in kopecks at the Dzungar khan’s camp, by a historian who was in Siberia from 1733 to 1743. One round figure; a traveller of about 1770 gives the same.'
 	},
 	'tounsy-darfour': {
 		group: 'fx',

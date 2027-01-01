@@ -93,10 +93,11 @@ describe('quotations', () => {
 		expect(contexts('X-XSB')[1]).toMatch(
 			/“black people” \(чёрные люди\) were the khanate’s ordinary taxpayers/
 		);
-		expect(contexts('X-XZD')[0]).toMatch(
+		expect(contexts('X-XZD')[0]).toMatch(/Dzungar khan’s camp on the Ili/);
+		expect(contexts('X-XZD')[1]).toMatch(
 			/in that conquest most of the Dzungars were killed by the Qing army or died of smallpox/
 		);
-		expect(contexts('X-XZD')[2]).toMatch(/was tribute to the Dzungar ruler/);
+		expect(contexts('X-XZD')[3]).toMatch(/was tribute to the Dzungar ruler/);
 		expect(contexts('X-XYP')[2]).toMatch(
 			/in that conquest most of the Dzungars were killed by the Qing army or died of smallpox/
 		);

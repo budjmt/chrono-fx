@@ -1286,6 +1286,14 @@ export const LISTED = {
 			'Ein Stück oder Mata ist 8 Ellen lang ½ Elle breit. Es ward nicht nur in der Bucharey, sondern auch in der Urga oder dem Hoflager des Soongorischen Chans als Scheidemünze, das Stück ohngefähr einem Rußischen Grieven (10 Kop. 3 Gl. 4 Pf.) gleich, genutzet.'
 		]
 	),
+	XZDm: read(
+		'G. F. Müller, “Nachricht von der Handlung in Sibirien”, Sammlung Russischer Geschichte, vol. 3 (St Petersburg, 1758), pp. 599–600',
+		'https://archive.org/details/mullergfsammlungrussischergeschichte42',
+		[
+			'In der Urga ist eben die Gewohnheit, wie zu Kiachta bey den Chinesern, im Schwange, daß in Ermangelung des gemünzten Geldes eine gewisse Waare zu Bestimmung der Preise für die übrigen Waaren angenommen wird. Diese Waare heisset Senden',
+			'Nach Rußischem Gelde wird eine Mata auf 10 Copeken gerechnet.'
+		]
+	),
 	XZDu: read(
 		'I. Unkovsky’s journal of his embassy to the Dzungar ruler, 1722–24, ed. N. I. Veselovsky (St Petersburg, 1887), pp. 73, 78 and 79, March 1723',
 		'https://archive.org/details/1722-1724',
@@ -1796,9 +1804,9 @@ const XZD_POINTS: Point[] = [
 		// 10 kopecks of the ruble of 1718–63: 409.51 g / 14.4 * 70/96 / 10.
 		grams: 2.07,
 		tier: 'D',
-		source: 'falk-cloth',
-		how: 'One piece of the cheapest cloth, 8 ells by ½: about 10 kopecks, at 20.74 g of silver to the ruble: 2.07 g (derived). The year of Falk’s figure isn’t given; he collected it in about 1770, after the khanate had fallen. The cloth in the prices of 1723 was probably a larger one, worth two or three of these pieces. At that, a camel of 150 to 160 cloths cost 30 to 48 rubles (derived); Falk has 40 to 60 among the Kazakhs.',
-		cites: [LISTED.XZD, LISTED.XZDu]
+		source: 'muller-cloth',
+		how: 'One mata, the small zenden: reckoned at 10 kopecks at the khan’s camp, at 20.74 g of silver to the ruble: 2.07 g (derived). Müller, who was in Siberia from 1733 to 1743, gives the figure, and Falk’s, published later, is the same. It is one round figure for the whole span. The prices of 1723 don’t say whether they are in the small zenden or the large, which was worth two.',
+		cites: [LISTED.XZDm, LISTED.XZD, LISTED.XZDu]
 	}
 ];
 const XDF_POINTS: Point[] = [
@@ -2655,6 +2663,12 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	[
 		'X-XZD',
 		{
+			...LISTED.XZDm,
+			lang: 'de',
+			context:
+				'The “Urga” is the Dzungar khan’s camp on the Ili, not the city in Mongolia that Europeans also called Urga, now Ulaanbaatar. Müller describes the trade as he learned of it in Siberia between 1733 and 1743, while the khanate stood. “Senden” is the zenden, a dyed cotton cloth; a mata was one piece of the smaller kind.'
+		},
+		{
 			...read(LISTED.XZD.citation, LISTED.XZD.url, [
 				...[LISTED.XZD.quote ?? []].flat(),
 				'In der Soongorischen Urga und nachher in den Chinesischen Tributkassen wurde ein Stück Kitschik Basma wie 3 Stück Kitschik Bojak oder 30 Kop. gerechnet.'
@@ -2666,7 +2680,7 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		{
 			...LISTED.XZDu,
 			context:
-				'A zenden was a piece of cotton cloth from the towns of the Tarim, probably a larger one than Falk’s cheapest, and a vyboika a printed one; these are prices, and a hire, in the Russian embassy’s dealings with the Dzungars and the Tarim’s merchants.'
+				'A zenden was a piece of cotton cloth from the towns of the Tarim, of a small or a large kind, and a vyboika a printed one; these are prices, and a hire, in the Russian embassy’s dealings with the Dzungars and the Tarim’s merchants.'
 		},
 		{
 			...read(
