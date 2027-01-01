@@ -214,7 +214,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-173](#r-173) | Governments’ holdings of the eight digital assets, by date                       | P3  | done       | Claude Code |                                              |
 | [R-174](#r-174) | Exchange rates for the years that lack one                                       | P2  | done       | Claude Code |                                              |
 | [R-175](#r-175) | Blank places on the map, also those a note explains                              | P3  | open       | Claude Code |                                              |
-| [R-176](#r-176) | Where digital assets were legal, restricted or banned, by year                   | P3  | handed-off | Claude Code |                                              |
+| [R-176](#r-176) | Where digital assets were legal, restricted or banned, by year                   | P3  | done       | Claude Code |                                              |
 | [R-177](#r-177) | Morocco's copper falus as a currency of its own                                  | P3  | done       | Claude Code |                                              |
 | [R-178](#r-178) | What a string of Zhou cowries was worth in metal                                 | P3  | blocked    | Claude Code |                                              |
 | [R-179](#r-179) | Wheat, gold and silver to today: hand over to a price index                      | P2  | done       | Claude Code |                                              |
@@ -8179,13 +8179,16 @@ In the sample, each seizure symbol stands for a set number of coins (the user, 2
 
 **Audited 2027-01-01,** at the user's word ([report](investigations/R-176-digital-asset-legal-status/REPORT.md#audit-2027-01-01)). Nepal has forbidden even holding since April 2024. A US court did not order coins returned to Bitfinex, as the second part said.
 Now 110 rows for 55 places and 54 seizure rows. The user, 2027-01-01: disputed places show their administrator's rules; dark red for a ban on holding, regular red for a ban on use or trade.
-Both are in the sample, with Israel and Transnistria added (112 rows, 57 places). Left: the user's decision on the app, and terms of reuse.
+Both are in the sample, with Israel and Transnistria added (112 rows, 57 places).
+
+**Done 2027-01-01** (the commits named R-176). The user's decision, 2027-01-01: build it. It opens from a digital asset's details (spec §4.6), and D8 is extended to allow it. The app carries facts, our sentences and links, and no source's own text.
+Still open: countries in neither ban list (Canada, Brazil, Australia and South Korea among them), Ukraine's law of December 2026, which wasn't read, and more seizures.
 
 - **Question:** in which countries, and between which dates, was each of the eight digital assets legal tender, legal, restricted or banned? Is that well enough dated for the map?
 - **Why this:** it asks what the map asks of any money, where it could be used and when, and it rests on published law. Holders by country are only surveyed or modelled (R-173).
 - **The user's requirement (2026-12-31):** a ban and what is legal must be very clear on the map. The brief sets eight statuses and ten rules for the drawing. “No ban found” is never shown as legal, nor a restriction as a ban.
 - **First part:** the Library of Congress's surveys of 2018 and 2021, and ten countries.
-- **Gate:** research only. Spec §2 and D8 limit digital assets to prices, so showing it needs the user's decision after the handoff.
+- **Gate:** passed 2027-01-01. It was research only until the user decided, as spec §2 and D8 limited digital assets to prices.
 - **Acceptance:** S1–S5; every ban and every “legal” rests on the law's own text, or says that it doesn't; the years not known are listed; and a recommendation: map, list or neither.
 
 <a id="r-177"></a>

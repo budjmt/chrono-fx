@@ -188,6 +188,17 @@
 		void c.id;
 		inlineIndex = 0;
 	});
+	/** The digital assets' map, loaded when it is first asked for. */
+	let AssetMap =
+		$state.raw<(typeof import('#lib/components/AssetMap/AssetMap.svelte'))['default']>();
+	let assetMapOpen = $state(false);
+	/** The asset on the map, which has all eight: these details stay at their own. */
+	let onAssetMap = $state('');
+	async function openAssetMap() {
+		AssetMap ??= (await import('#lib/components/AssetMap/AssetMap.svelte')).default;
+		onAssetMap = c.id;
+		assetMapOpen = true;
+	}
 	const COVERS_OTHERS = ' The article covers this currency among others.';
 	const linkRef = (l: LineageLink): Reference | undefined =>
 		refFor({ name: l.citation, url: l.url ?? '', ref: l.ref });
@@ -503,6 +514,14 @@
 			</p>
 			<AssetPrices series={assets?.assets[c.id]} error={assetsError} {locale} {onretry} />
 		</section>
+		<section aria-labelledby="detail-allowed">
+			<h4 id="detail-allowed">Where it was allowed</h4>
+			<p>
+				Where it was legal, restricted or banned in each year, and what authorities seized, sold or
+				gave back.
+			</p>
+			<p><button type="button" class="open-map" onclick={openAssetMap}>Show on the map</button></p>
+		</section>
 	{:else}
 		<section aria-labelledby="detail-changes">
 			<h4 id="detail-changes">Changeovers</h4>
@@ -748,7 +767,26 @@
 	</section>
 </div>
 
+{#if AssetMap}<AssetMap
+		bind:open={assetMapOpen}
+		bind:asset={onAssetMap}
+		{locale}
+		{territoryNames}
+	/>{/if}
+
 <style>
+	.open-map {
+		padding: 0.35rem 0.8rem;
+		border: 1.5px solid var(--rule);
+		border-radius: var(--radius-sm);
+		background: var(--surface);
+		color: inherit;
+		font: inherit;
+		cursor: pointer;
+	}
+	.open-map:hover {
+		background: var(--surface-2);
+	}
 	.detail {
 		--cur: oklch(
 			calc(var(--badge-l) + var(--shade, 0)) calc(var(--badge-c) * var(--chroma, 1)) var(--hue)

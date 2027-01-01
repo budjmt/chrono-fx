@@ -20,7 +20,7 @@ Answered for 55 places. **Recommendation: a map, from 2018 on, with two layers:*
 | No "implicit ban" is recorded as a ban without its own source | Yes | REPORT.md, "The 42 places" |
 | Years and countries for which a map is sound, with counts | Yes | For Bitcoin: 25 countries in 2018, 42 in 2021, 78 in 2026 |
 | The map meets the brief's ten points, seen in greyscale and colour-blind views | Yes | Both layers were seen in both. The colour-blind view is a simulation of green-blind sight |
-| Reuse terms checked | No | Below |
+| Reuse terms checked | No | Below. The app carries no source's text, so it doesn't rest on them |
 
 ## Proposed changes, if the user approves
 
@@ -29,12 +29,9 @@ Answered for 55 places. **Recommendation: a map, from 2018 on, with two layers:*
 3. **Page:** a "Show on the map" button for digital assets, as currencies have. The brief's ten display rules apply. A phone needs a way to zoom in.
 4. **Contested places:** use `areas.csv` with the currency map's outlines, names and notes. Settle the other two rows added to `docs/sensitivities.md`.
 
-## Decisions needed
-
-- **Whether to build it in the app.** Recommended, now that it has been audited.
-
 ## Decided by the user, 2027-01-01
 
+- **Build it in the app.** Built the same day: spec §4.6, `pnpm data:asset-map`, `src/lib/components/AssetMap/`.
 - **Disputed places show their administrator’s rules,** on the assumption that it enforces them there. They keep a dashed outline and a note of who claims them. [areas.csv](data/areas.csv) lists them. A place that administers itself shows its own rule, or _not known_.
 - **Dark red** for _banned, even to hold_, and **regular red** for _banned to use or trade_.
 

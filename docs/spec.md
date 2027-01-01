@@ -22,7 +22,7 @@ The source of truth for scope, behaviour and data rules. Code comments cite it b
 ## 2. Non-goals (v1)
 
 - Real-time / intraday rates or trading use cases. Daily granularity is enough for "current". **Yearly** granularity is enough for historical, except for high-inflation periods (see F11).
-- Cryptocurrencies, except eight digital assets (BTC, ETH, DOGE, LTC, XRP, SOL, USDC, USDT) in an optional data pack of their own (D8, R-148). No others, no token on another network, no live prices.
+- Cryptocurrencies, except eight digital assets (BTC, ETH, DOGE, LTC, XRP, SOL, USDC, USDT) in an optional data pack of their own (D8, R-148). No others, no token on another network, no live prices. A map shows where they were allowed and what authorities seized (§4.6, R-176).
 - User accounts, saved history synced across devices. Local persistence only.
 - Sub-national or private currencies (company scrip, local currencies), unless trivially available.
 - Financial-grade accuracy guarantees. Historical figures are estimates based on the most reliable data and are presented as such.
@@ -235,6 +235,15 @@ currency's details.
 5. *Otherwise:* today's borders of the country, or of the part of it the currency was named for (Nova Scotia for its pound, Tuscany for its fiorino, Hamburg for its mark: a town by the province that has it), dotted; solid for an island, whose borders haven't changed (`UNCHANGED`).
 
 **The timeline's rows** (`places.json`, by `scripts/data/map-places.ts`) come from the same areas, by today's borders. About 60 points spread over each place are tried against each state of the past. A currency was used *all over* a place if its state held nine tenths of the points; *in part* if it held a tenth of them, or if a quarter of the state lay there (Pisa in Italy). A currency's states count together. Less than that is left out, as old borders are no more exact. Where a place has an area of its own in a year, that is used, not the larger state's around it. So the denarius is in France's row, and the Soviet rouble in Latvia's.
+
+**Digital assets have a map of their own** (R-176, the user, 2027-01-01), opened from an asset's details. No country issues them, so it asks two other questions, by year and for each of the eight: was it allowed, and what did authorities seize, sell or return? Its data is loaded when it is opened.
+
+- **Eight statuses, never told apart by colour alone:** _Banned, even to hold_ (dark red, cross-hatched), _Banned to use or trade_ (red, diagonal lines), _Restricted_ (amber, level lines), _Unclear_ (violet, upright lines), _Legal tender_ (dark blue), _Legal_ (light blue), _No ban found_ (stone) and _Not known_ (the paper's colour). Nothing is filled in: a year or country without a source is _not known_, and _no ban found_ isn't _legal_.
+- **Which rule is shown:** the one in force on 1 July. A rule about the asset itself comes first, then the country's own, then its union's. A rule that names only Bitcoin is shown for Bitcoin alone. A change later in the year is given in words.
+- **Places in dispute** show the rules of whoever administers them, assumed to be enforced there, with a dashed outline and a note of the claims. Bands mark a region held in part. A place that administers itself shows its own rule, or _not known_.
+- **Seizures** are groups of symbols, one shape and colour for each kind of event. All symbols are of one size, and each stands for a set number of coins: 10,000 BTC, 25 million XRP. A paler one is less than half of that.
+- **The list beside the map** says all of it in words, with each rule's sentence, date, tier and source. A screen reader or keyboard needs only the list.
+- **Data:** `pnpm data:asset-map` reads R-176's own tables, the one copy of them. The file has the facts, our sentences and the links. The sources' own words stay in the tables.
 
 ---
 
@@ -648,7 +657,7 @@ Because the snapshot job runs **once a day from CI**, it uses only about 30–60
 | D5 | Hyperinflation | Curated episodes, a stable-anchor suggestion, and monthly data inside episodes, in one file loaded when needed; days only where an episode is illustrated by them. Annual and monthly data are used together, whichever exists (F11, §6.4, [spec](m6-spec.md)). |
 | D6 | Live rates provider | Live client-side fetch from Frankfurter → fawazahmed0/exchange-api → build-time bundled snapshot (§6.5). No scheduled job, no paid services. Keyed providers are not used. |
 | D7 | Icon sourcing | Flags + generated glyph badges for everything. Banknotes and coins chosen for about 20 notable legacy currencies, plus those in the infobox of a Wikipedia article about that currency alone. Symbols from CLDR (English, then the issuer's official languages), then Wikidata, then that Wikipedia infobox. |
-| D8 | Crypto | Out of scope, with one exception. **Decided 2026-12-24 (R-148):** Bitcoin, Ether, Dogecoin, Litecoin, XRP, Solana, USD Coin and Tether, at their daily closing prices in US dollars from Coin Metrics Community Data. That data is licensed CC BY-NC 4.0, which D11 allows. It is kept apart in `static/data/packs/digital-assets.json`, with its licence and credit, and loaded only when one of the eight is chosen. The licence and credit are shown with every such conversion and in “All sources”. |
+| D8 | Crypto | Out of scope, with one exception. **Decided 2026-12-24 (R-148):** Bitcoin, Ether, Dogecoin, Litecoin, XRP, Solana, USD Coin and Tether, at their daily closing prices in US dollars from Coin Metrics Community Data. That data is licensed CC BY-NC 4.0, which D11 allows. It is kept apart in `static/data/packs/digital-assets.json`, with its licence and credit, and loaded only when one of the eight is chosen. The licence and credit are shown with every such conversion and in “All sources”. **Extended 2027-01-01 by the user (R-176):** the app also shows where each was legal, restricted or banned by year, and the coins that authorities seized, sold or returned (§4.6), in a file of its own, `static/data/packs/asset-map.json`. |
 | D9 | Merge predecessors | Use the source currency's own lineage first, otherwise the `primary` link. For EUR, the primary is the ECU/EUA series with a synthetic Eurozone index. It is shown in the explanation and can be overridden (§4.2). |
 | D10 | Icon layout | A glyph badge is always shown. A primary icon (flag, flag of the time, banknote or coin; see I1) leads when available, with the badge as a small mark in its corner (I1). Glyphs are centered by their measured ink and scaled to fit, since currency symbols differ widely in width, depth and font (see M3). |
 | D11 | Commercial status | The app is **non-commercial**. Data licensing is chosen on that basis (§6.2). |

@@ -95,9 +95,9 @@ Do not commit, push, merge or publish changes unless authorized.
 
 Requires Node 26+ (`.nvmrc`) and pnpm 10; `pnpm install` first.
 
-| Safe to run (writes nothing that is committed)                                                                                                | Writes committed data: Claude Code only, or with authorization                                                                                                            |
-| --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm test`, `pnpm check`, `pnpm lint`, `pnpm data:validate`, `pnpm data:citations`, `pnpm data:macrohistory` (fill the gitignored `.cache/`) | `pnpm data` and every `data:*` builder (`catalog`, `history`, `household`, `map`, `rates`, `assets`, `summary`, `details`, `grades`), `pnpm fonts:derived`, `pnpm format` |
+| Safe to run (writes nothing that is committed)                                                                                                | Writes committed data: Claude Code only, or with authorization                                                                                                                         |
+| --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm test`, `pnpm check`, `pnpm lint`, `pnpm data:validate`, `pnpm data:citations`, `pnpm data:macrohistory` (fill the gitignored `.cache/`) | `pnpm data` and every `data:*` builder (`catalog`, `history`, `household`, `map`, `asset-map`, `rates`, `assets`, `summary`, `details`, `grades`), `pnpm fonts:derived`, `pnpm format` |
 
 "Safe" is about what they write, not what they cost: see "Full checks and landing" for who runs the heavy ones.
 

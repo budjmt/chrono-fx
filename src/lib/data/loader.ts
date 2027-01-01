@@ -1,5 +1,6 @@
 import { asset, resolve } from '$app/paths';
 import type { BorderFile } from '#lib/components/CurrencyMap/borders.js';
+import type { AssetMapData } from '#lib/domain/asset-map.js';
 import type { AssetPack } from '#lib/domain/assets.js';
 import type { Household, HouseholdKit } from '#lib/domain/household.js';
 import type { MapData } from '#lib/domain/map.js';
@@ -27,6 +28,7 @@ export const MONTHLY_PATH = 'data/core/monthly.json' as const;
 export const SUMMARY_PATH = 'data/core/summary.json' as const;
 export const DETAILS_PATH = 'data/core/details.json' as const;
 export const ASSETS_PATH = 'data/packs/digital-assets.json' as const;
+export const ASSET_MAP_PATH = 'data/packs/asset-map.json' as const;
 export const HOUSEHOLD_PATH = 'data/core/household.json' as const;
 export const MAP_PATH = 'data/map/use.json' as const;
 export const PLACES_PATH = 'data/map/places.json' as const;
@@ -47,6 +49,7 @@ type DataPath =
 	| typeof SUMMARY_PATH
 	| typeof DETAILS_PATH
 	| typeof ASSETS_PATH
+	| typeof ASSET_MAP_PATH
 	| typeof HOUSEHOLD_PATH
 	| typeof MAP_PATH
 	| typeof PLACES_PATH
@@ -187,6 +190,15 @@ export async function loadAssets(fetch: Fetch): Promise<AssetPack> {
 			.default as unknown as AssetPack;
 	}
 	return getJson<AssetPack>(fetch, ASSETS_PATH, versioned(ASSETS_PATH));
+}
+
+/** Where digital assets were allowed, and seizures (scripts/data/build-asset-map.ts). */
+export async function loadAssetMap(fetch: Fetch): Promise<AssetMapData> {
+	if (BUNDLED_DATA) {
+		return (await import('../../../static/data/packs/asset-map.json'))
+			.default as unknown as AssetMapData;
+	}
+	return getJson<AssetMapData>(fetch, ASSET_MAP_PATH, versioned(ASSET_MAP_PATH));
 }
 
 /** One of the map's files. The single-file build has them packed (scripts/build/map-files.ts). */

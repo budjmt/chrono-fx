@@ -87,6 +87,7 @@
 			{#each data.groups as g (g.id)}
 				<li><a href="#{g.id}">{g.title}</a> <span class="n">{g.items.length}</span></li>
 			{/each}
+			<li><a href="#digital-asset-rules">Digital assets: law and seizures</a></li>
 			<li><a href="#articles">Articles</a></li>
 			<li><a href="#pictures">Pictures</a></li>
 			<li><a href="#typefaces">Typefaces</a></li>
@@ -139,6 +140,39 @@
 			</ul>
 		</section>
 	{/each}
+
+	<section id="digital-asset-rules">
+		<h2>Digital assets: law and seizures</h2>
+		<p>
+			Where each digital asset was legal, restricted or banned, and the coins that authorities
+			seized, sold or returned: laws, orders, court papers and official statements, or reports of
+			them. They are cited for facts, in ChronoFX’s own words, and none of their text is in the
+			data.
+		</p>
+		<details>
+			<summary>
+				{many(
+					data.assetMap.reduce((n, p) => n + p.sources.length, 0),
+					'source'
+				)}, by country
+			</summary>
+			<ul>
+				{#each data.assetMap as p (p.place)}
+					<li>
+						<b>{p.place}</b>
+						<ul>
+							{#each p.sources as s (s.source + s.url)}
+								<li>
+									<a href={s.url} rel="noopener noreferrer">{s.source}</a>
+									{@render chip(s.tier)}
+								</li>
+							{/each}
+						</ul>
+					</li>
+				{/each}
+			</ul>
+		</details>
+	</section>
 
 	<section id="articles">
 		<h2>Articles</h2>

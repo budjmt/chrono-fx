@@ -13,6 +13,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Topology } from 'topojson-specification';
 import { DIGITAL_ASSETS } from '../../src/lib/data/assets.js';
+import type { AssetMapData } from '../../src/lib/domain/asset-map.js';
 import { ASSET_IDS, daysApart, pricedDays, type AssetPack } from '../../src/lib/domain/assets.js';
 import { CONTEXT } from '../../src/lib/data/source-context.js';
 import { CPI_CHECK_FROM, EXPLAINED_MOVES, MAX_FX_MOVE, MIN_CPI_RATIO } from './curation.js';
@@ -21,6 +22,7 @@ import type { Household } from '../../src/lib/domain/household.js';
 import type { MapData } from '../../src/lib/domain/map.js';
 import type { PlacesData } from '../../src/lib/domain/place-timeline.js';
 import { checkHousehold } from './validate-household.js';
+import { checkAssetMap } from './validate-asset-map.js';
 import { checkMap, checkPlaces } from './validate-map.js';
 import { Lineage } from '../../src/lib/domain/lineage.js';
 import { pointAt } from '../../src/lib/domain/history.js';
@@ -50,6 +52,7 @@ export interface DataFiles {
 	summary?: Summary;
 	monthly?: Monthly;
 	assets?: AssetPack;
+	assetMap?: AssetMapData;
 	household?: Household;
 	map?: MapData;
 	/** The map's borders, by the names in `map.borders`. */
@@ -68,6 +71,7 @@ export function loadDataFiles(): DataFiles {
 		summary: read<Summary>('static/data/core/summary.json'),
 		monthly: read<Monthly>('static/data/core/monthly.json'),
 		assets: read<AssetPack>('static/data/packs/digital-assets.json'),
+		assetMap: read<AssetMapData>('static/data/packs/asset-map.json'),
 		household: read<Household>('static/data/core/household.json'),
 		map,
 		borders: Object.fromEntries(
@@ -426,6 +430,7 @@ export function validateData(files: DataFiles): string[] {
 	}
 
 	if (assets) problems.push(...checkAssets(assets, files));
+	if (files.assetMap) problems.push(...checkAssetMap(files.assetMap));
 	if (monthly) problems.push(...checkMonthly(monthly, history, catalog));
 	if (household) problems.push(...checkHousehold(household, history, catalog));
 	if (map && borders)

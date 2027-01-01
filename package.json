@@ -34,6 +34,7 @@
 		"data:history": "tsx scripts/data/build-history.ts",
 		"data:household": "tsx scripts/data/build-household.ts",
 		"data:map": "tsx scripts/data/build-map.ts",
+		"data:asset-map": "tsx scripts/data/build-asset-map.ts",
 		"data:validate": "tsx scripts/data/validate.ts",
 		"data:citations": "tsx scripts/data/citations.ts",
 		"data:grades": "tsx scripts/data/grade-docs.ts",

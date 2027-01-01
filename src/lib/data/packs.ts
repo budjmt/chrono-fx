@@ -41,6 +41,11 @@ export const PACKS: PackDefinition[] = [
 		files: ['data/packs/digital-assets.json']
 	},
 	{
+		id: 'asset-map',
+		label: 'Map of digital assets: where they were allowed, and seizures',
+		files: ['data/packs/asset-map.json']
+	},
+	{
 		id: 'browse',
 		label: 'Coverage of each currency, for browsing',
 		files: ['data/core/summary.json']

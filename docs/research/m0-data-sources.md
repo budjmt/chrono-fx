@@ -6443,3 +6443,16 @@ The World Bank's GDP deflator stood in for both places' prices, with a note that
   Chinese cash (Lu Bao's satire, in Peng) and the Sichuan notes (the memorial that made them official, in Peng); the
   Soviet rouble's reform of 1947 and the đồng's of 1985 from their articles. **To do:** the US dollar; the Mint's page
   with the act of 1792 refuses automated reading (403), and Wikisource answered 503.
+**Not read:** van Riel, [Commodity, product and factor prices in the Netherlands, 1800–1913](https://doi.org/10.24416/UU01-DTZOGY) (Utrecht, 2021; CC BY 4.0). It is newer, by the author of the prices that
+Smits and the others used, and may fill 1800–1814. Its files are behind a bot check.
+
+## Where digital assets were allowed, and seizures (2027-01-01, R-176)
+
+The digital assets' map (spec §4.6) is made by `pnpm data:asset-map` from R-176's tables, the one copy of the facts: [status.csv](investigations/R-176-digital-asset-legal-status/data/status.csv) (112 rows, 57 places),
+[stablecoins.csv](investigations/R-176-digital-asset-legal-status/data/stablecoins.csv), [seizures.csv](investigations/R-176-digital-asset-legal-status/data/seizures.csv) (54), [named.csv](investigations/R-176-digital-asset-legal-status/data/named.csv) and
+[areas.csv](investigations/R-176-digital-asset-legal-status/data/areas.csv). To correct a rule, change its row there and build again.
+
+- **Licence:** the sources are laws, orders, court papers, official statements and press reports at 141 addresses, with different terms or none stated. Their terms were not read one by one. The app carries none of their text:
+  only facts, sentences of ours, the citation and the link. The quotations stay in the research tables, one short one a row.
+- **Tiers** are the tables' own, each with its reason there.
+- **Outlines:** the currency map's (Natural Earth, public domain), drawn flat at 960 × 480 and simplified.

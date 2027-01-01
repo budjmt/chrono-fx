@@ -56,6 +56,10 @@
 			"version": "map-00f97de2af55",
 			"bytes": 113126
 		},
+		"packs/asset-map.json": {
+			"version": "asset-map-a71a42aad668",
+			"bytes": 331574
+		},
 		"packs/digital-assets.json": {
 			"version": "digital-assets-c9c86436e7d4",
 			"bytes": 600268

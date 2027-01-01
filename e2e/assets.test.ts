@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { stubLiveRates } from './helpers.js';
+import { stubLiveRates, wcag } from './helpers.js';
 
 const PACK = '/data/packs/digital-assets.json';
 
@@ -62,5 +62,48 @@ test.describe('digital assets (R-148)', () => {
 		await page.goto('/?from=BTC&fromYear=2025-06-01&to=EUR&toYear=2025-06-01');
 		await expect(page.getByText(/Euro has no exchange rate here for 1 June 2025/)).toBeVisible();
 		await expect(page.getByLabel('Amount in Euro')).toHaveValue('');
+	});
+
+	test('show on a map where they were allowed, and what was seized (R-176)', async ({ page }) => {
+		const requests: string[] = [];
+		page.on('request', (r) => {
+			if (r.url().includes('/data/packs/asset-map.json')) requests.push(r.url());
+		});
+		await page.goto('/?from=BTC&to=USD&fromYear=2015');
+		await page.getByRole('button', { name: 'Details of Bitcoin' }).click();
+		const open = page.getByRole('button', { name: 'Show on the map' });
+		await expect(open).toBeVisible();
+		expect(requests).toEqual([]);
+		await open.click();
+
+		const map = page.getByRole('dialog', { name: /Digital assets by country/ });
+		const list = map.getByRole('region', { name: 'The same in words' });
+		await expect(map.getByRole('heading', { name: /^Was Bitcoin allowed in/ })).toBeVisible();
+		await expect(list.getByRole('heading', { name: /^Banned, even to hold/ })).toBeVisible();
+		await expect(list.getByText('Algeria', { exact: true })).toBeVisible();
+		expect((await wcag(page).include('dialog:has(#asset-map-title)').analyze()).violations).toEqual(
+			[]
+		);
+
+		// Before any country's ban on holding.
+		await map.getByRole('slider', { name: 'Year on the map' }).fill('2017');
+		await expect(map.getByRole('heading', { name: 'Was Bitcoin allowed in 2017?' })).toBeVisible();
+		await expect(list.getByRole('heading', { name: /^Banned, even to hold/ })).toHaveCount(0);
+
+		await map.getByRole('button', { name: 'Seized, sold and returned' }).click();
+		await map.getByRole('slider', { name: 'Year on the map' }).fill('2020');
+		// 194,775 BTC, at 10,000 to a symbol.
+		await expect(map.locator('[data-block="CN"] .mark')).toHaveCount(19);
+		await expect(list.getByText('194,775 BTC')).toBeVisible();
+		await map.getByRole('button', { name: 'Dogecoin', exact: true }).click();
+		await expect(map.getByText(/^One symbol is about 500,000,000/)).toBeVisible();
+		expect((await wcag(page).include('dialog:has(#asset-map-title)').analyze()).violations).toEqual(
+			[]
+		);
+
+		await page.keyboard.press('Escape');
+		await expect(map).toHaveCount(0);
+		await expect(page.getByRole('heading', { name: 'Where it was allowed' })).toBeVisible();
+		expect(requests).toHaveLength(1);
 	});
 });
