@@ -11320,6 +11320,22 @@ export const HISTORIES: History[] = [
 		]
 	},
 	{
+		id: 'ECV',
+		excerpts: [
+			es(
+				read(
+					'Arroba Gómez, R. (1996). El derecho a la vivienda, un problema nacional (thesis). Quito: Universidad Andina Simón Bolívar, pp. 68, 70 and 73 (read on the page images)',
+					'https://repositorio.uasb.edu.ec/bitstream/10644/2694/1/T0032-MDE-Arroba-El%20derecho.pdf',
+					[
+						'En tanto que, el sector privado, contraía obligaciones de diversa naturaleza, especialmente vinculadas con los contratos de compraventa de vehículos y arrendamiento de bienes inmuebles, tomando como parámetro el dólar de USA o el salario mínimo vital. En mayo de 1993, la cotización de la UVC, fue fijada en diez mil sucres y dos años más tarde (mayo de 1995) se había incrementado en 60.36%, esto es, se cotizaba a S/. 16.036',
+						'la UVC tuvo mayor acogida durante el primer año debido a la existencia de un stock de viviendas que no habían sido vendidas por el sector privado por la falta de fórmulas de financiamiento a largo plazo, por lo que miles de interesados se acogieron al sistema de compra en UVC en operaciones que alcanzaron 50 mil millones de sucres. A partir del segundo año, las operaciones disminuyeron, porque la gente colocaba su dinero en ahorro convencional o pólizas de acumulación porque los bancos pagaban tasas de interés atractivas',
+						'la "ilusión monetaria" en que el ahorrista tiene la impresión que una póliza de acumulación al 40% es más atractiva, que aquella que un papel paga apenas el 8%, sin diferenciar que en el primer caso es tasa nominal y en el segundo la tasa real (por encima de la inflación)'
+					]
+				)
+			)
+		]
+	},
+	{
 		id: 'X-AMS',
 		excerpts: [
 			en(
