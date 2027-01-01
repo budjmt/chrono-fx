@@ -31,8 +31,9 @@ const SAYS_BASIS = /official|market/i;
 function unexplained(rates: Record<string, CurrentRate>, market: Record<string, CurrentRate> = {}) {
 	return Object.entries(rates).flatMap(([id, now]) => {
 		const then = yearly(id);
-		// The newest year with yearly rates: in January that isn't last year, whose figures aren't out.
-		if (!then || then.year < yearly('EUR')!.year) return [];
+		// The newest year with yearly rates, or the one before: the market's figures for a year come out
+		// later than the official ones.
+		if (!then || then.year < yearly('EUR')!.year - 1) return [];
 		const marketNow = now.source === RATE_SUDAN.id || market[id]?.source === now.source;
 		const marketThen = isMarketRate(id, then.year, then.source);
 		if (marketNow === marketThen) return [];
@@ -135,5 +136,6 @@ describe('the market’s yearly averages', () => {
 		close(of('KPW', 2010), [1260, 3210, 5320, 8320, 7990]);
 		close(of('KPW', 2015), [8370, 8190, 8070, 8130, 8120, 7980, 5850, 7310, 8325, 13709, 28355]);
 		close(of('SDG', 2022), [546.759, 723.333, 1947.5, 2940.25]);
+		close([of('CUP', 2026, 2026)[0]!, of('KPW', 2026, 2026)[0]!], [604.117, 60560.4]);
 	});
 });

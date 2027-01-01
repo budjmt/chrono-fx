@@ -9554,9 +9554,80 @@ describe('golden: prices for 2025 where the databases end in 2024 (R-183)', () =
 		const s = run(100, 'SSP', 2024, 'SSP', 2025);
 		expect(s.ok && s.tier).toBe('D');
 	});
+	it('Cuba before 2021 by the same, from older yearbooks', () => {
+		// Household spending at current prices over the same at 1997 prices, in million pesos.
+		const at = (current: number, fixed: number) => current / fixed;
+		for (const [y, r] of [
+			[1997, 1],
+			[2005, at(22560, 19453)],
+			[2009, at(29858, 23234)],
+			[2013, at(41878, 27593)],
+			[2020, at(54345, 30364)]
+		] as const)
+			near(amount(run(1, 'CUP', 1996, 'CUP', y)), r / at(14897, 15153), 0.001);
+		const r = run(1, 'CUP', 1997, 'CUP', 2019);
+		expect(r).toMatchObject({ ok: true, tier: 'C' }); // 1.70; the GDP deflator had 1.82
+	});
 	it('Cuba from 2021 by what households buy, not the GDP deflator', () => {
 		near(amount(run(1, 'CUP', 2020, 'CUP', 2024)), 985863 / 31125 / (54345 / 30364), 0.001); // was 10.1
 		near(amount(run(1, 'CUP', 2020, 'CUP', 2021)), 5.42, 0.001); // +442%, as Vidal and Luis have it
+	});
+});
+
+describe('golden: 2026 before the databases have it (R-183)', () => {
+	// This file's own date is in 2026, when 2026 is "now".
+	const in2027 = { ...ctx, snapshot: { ...snapshot, date: '2027-01-01' } };
+	const pin = { year: 2026 };
+	const rate = (id: string) =>
+		convert(
+			{ amount: 1, from: { currency: 'USD', pin }, to: { currency: id, pin }, method: 'cti' },
+			in2027
+		);
+	const perUsd = (id: string) => amount(rate(id));
+	it('rates from central banks’ daily ones', () => {
+		for (const [id, value, grade] of [
+			['EUR', 0.872722, 'A'],
+			['GBP', 0.747565, 'A'],
+			['MXN', 17.8131, 'A'],
+			['BYN', 2.92187, 'A'], // its own bank's
+			['IQD', 1352.5, 'A'],
+			['AFN', 65.0673, 'B'],
+			['IRR', 1477350, 'C']
+		] as const) {
+			near(perUsd(id), value, 1e-4);
+			expect(rate(id), id).toMatchObject({ tier: grade });
+		}
+		near(perUsd('GIP'), perUsd('GBP'), 1e-9);
+	});
+	it('the market’s rates for Cuba, North Korea and Venezuela', () => {
+		near(perUsd('CUP'), 604.117, 1e-4);
+		near(perUsd('KPW'), 60560.4, 1e-4);
+		near(perUsd('VES'), 805.233, 1e-4);
+	});
+	it('none where the year’s months aren’t all out', () => {
+		for (const id of ['MWK', 'SSP', 'YER', 'X-MDR'])
+			expect(rate(id), id).toMatchObject({ ok: false, reason: 'no-history-rate' });
+	});
+	it('prices in eight countries', () => {
+		for (const [id, value, grade] of [
+			['KRW', 102.74, 'A'],
+			['UGX', (100 * 142.54) / 136.6, 'A'],
+			['PEN', 103.96, 'A'],
+			['KES', 106.198, 'B'],
+			['ZMW', 106.846, 'B'],
+			['SSP', (100 * 242.44) / 207.1, 'D']
+		] as const) {
+			const r = run(100, id, 2025, id, 2026);
+			near(amount(r), value, 1e-4);
+			expect(r.ok && r.tier, id).toBe(grade);
+		}
+		// The euro's two, by country.
+		const rise = (e: string) => {
+			const { start, values } = history.cpi[e]!;
+			return values[2026 - start]! / values[2025 - start]!;
+		};
+		near(rise('SI'), 1.031, 1e-4);
+		near(rise('BE'), 1.03617, 1e-4);
 	});
 });
 
@@ -10120,8 +10191,11 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 			expect(tierAt(history.cpi[e]!, y)).toBe('C');
 		expect(tierAt(history.cpi.BD!, 1986)).toBe('A');
 		// No year that wasn't over when the outlook was published.
+		const weo = history.sources.findIndex((s) => s.id === 'imf-weo');
+		expect(weo).toBeGreaterThan(-1);
 		for (const c of Object.values(history.cpi))
-			expect(c.start + c.values.length - 1).toBeLessThanOrEqual(2025);
+			for (const [, to, source] of c.segments)
+				if (source === weo) expect(to).toBeLessThanOrEqual(2025);
 	});
 
 	it('carries on indices that stopped (R-009)', () => {

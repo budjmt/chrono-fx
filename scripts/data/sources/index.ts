@@ -8974,17 +8974,201 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'reach-jmmi-ssd': {
 		id: 'reach-jmmi-ssd',
-		name: 'REACH, South Sudan Joint Market Monitoring Initiative, factsheets for May to December 2025',
-		url: 'https://repository.impact-initiatives.org/document/impact/8a17b046/REACH_SSD_Factsheet_JMMI_Novemeber_2025.pdf',
+		name: 'REACH, South Sudan Joint Market Monitoring Initiative, factsheets for May 2025 to December 2026',
+		url: 'https://repository.impact-initiatives.org/document/impact/d242c2bd/REACH_SSD_Factsheet_JMMI_December-2026.pdf',
 		license: '© IMPACT Initiatives, all rights reserved; figures cited as facts',
 		ref: {
 			type: 'report',
 			author: 'REACH',
-			date: '2025',
+			date: '2026',
 			title: 'South Sudan Joint Market Monitoring Initiative (JMMI)',
 			detail:
 				'median cost of the survival minimum expenditure basket; the yearly average is ChronoFX’s',
-			url: 'https://repository.impact-initiatives.org/document/impact/8a17b046/REACH_SSD_Factsheet_JMMI_Novemeber_2025.pdf'
+			url: 'https://repository.impact-initiatives.org/document/impact/d242c2bd/REACH_SSD_Factsheet_JMMI_December-2026.pdf'
+		}
+	},
+	'frankfurter-years': {
+		id: 'frankfurter-years',
+		name: 'Frankfurter, central banks’ daily rates: yearly averages',
+		url: 'https://frankfurter.dev/',
+		license: 'Free incl. commercial use; per-provider terms. Only yearly averages are kept',
+		ref: {
+			type: 'dataset',
+			author: 'Frankfurter',
+			date: '2026',
+			title: 'Frankfurter: Exchange rates API',
+			detail: 'v2, monthly averages; the yearly averages are ChronoFX’s',
+			url: 'https://frankfurter.dev/',
+			retrieved: '2027-01-01'
+		}
+	},
+	'asiapress-2026': {
+		id: 'asiapress-2026',
+		name: 'AsiaPress, prices on North Korea’s markets: the dollar in 2026',
+		url: 'https://www.asiapress.org/korean/nk-korea-prices/',
+		license: 'No terms of reuse found (“All Rights Reserved”). One yearly average is taken',
+		ref: {
+			type: 'webpage',
+			author: 'AsiaPress',
+			date: '2026',
+			title: '북한 시장 최신 물가 정보',
+			detail: '1USD 환율, 50 weekly reports; the yearly average is ChronoFX’s',
+			url: 'https://www.asiapress.org/korean/nk-korea-prices/',
+			retrieved: '2027-01-01'
+		}
+	},
+	'bcc-2026': {
+		id: 'bcc-2026',
+		name: 'Banco Central de Cuba, Segmento III: the average for 2026',
+		url: 'https://www.bc.gob.cu/tasas-de-cambio',
+		license:
+			'The rates page offers its figures for other sites; the site’s general terms ask for permission to copy. One yearly average is taken',
+		ref: {
+			type: 'webpage',
+			author: 'Banco Central de Cuba',
+			date: '2026',
+			title: 'Tasas de cambio',
+			detail: 'Segmento III, pesos per US dollar, daily; the yearly average is ChronoFX’s',
+			url: 'https://www.bc.gob.cu/tasas-de-cambio',
+			retrieved: '2027-01-01'
+		}
+	},
+	'onei-series-1996': {
+		id: 'onei-series-1996',
+		name: 'ONE, Series de Cuentas Nacionales de Cuba 1996–2007',
+		url: 'https://istmat.org/files/uploads/46605/cuba_series_cuentas_nacionales_1996-2007.pdf',
+		license: 'No licence stated; figures cited as facts',
+		ref: {
+			type: 'report',
+			author: 'Oficina Nacional de Estadísticas (Cuba)',
+			date: '2008',
+			title: 'Series de Cuentas Nacionales de Cuba 1996–2007',
+			detail:
+				'pp. 6 and 9, household consumption at current and at 1997 prices; the ratio is ChronoFX’s. Read in the Internet Archive’s copy',
+			url: 'https://istmat.org/files/uploads/46605/cuba_series_cuentas_nacionales_1996-2007.pdf',
+			retrieved: '2027-01-01'
+		}
+	},
+	'onei-hogares-2008': {
+		id: 'onei-hogares-2008',
+		name: 'ONEI, Anuario Estadístico de Cuba, 2013 to 2023 editions, chapter 5',
+		url: 'http://www.one.cu/aec2018/05%20Cuentas%20Nacionales.pdf',
+		license: 'No licence stated; figures cited as facts',
+		ref: {
+			type: 'report',
+			author: 'Oficina Nacional de Estadística e Información (Cuba)',
+			date: '2024',
+			title: 'Anuario Estadístico de Cuba: Cuentas Nacionales',
+			detail:
+				'household consumption at current and at 1997 prices: tables 5.14 (2013 and 2015 editions), 5.10 (2018) and 5.2 (2023); the ratio is ChronoFX’s. Read in the Internet Archive’s copies',
+			url: 'http://www.one.cu/aec2018/05%20Cuentas%20Nacionales.pdf',
+			retrieved: '2027-01-01'
+		}
+	},
+	'mods-cpi-2026': {
+		id: 'mods-cpi-2026',
+		name: 'Ministry of Data and Statistics (South Korea), consumer prices, December and year 2026',
+		url: 'https://mods.go.kr/board.es?mid=a10301010000&bid=213&act=view&list_no=448762',
+		license: 'No licence read; one figure cited',
+		ref: {
+			type: 'report',
+			author: '국가데이터처',
+			date: '2026-12-31',
+			title: '2026년 12월 및 연간 소비자물가동향',
+			detail: 'p. 12',
+			url: 'https://mods.go.kr/board.es?mid=a10301010000&bid=213&act=view&list_no=448762',
+			retrieved: '2027-01-01'
+		}
+	},
+	'surs-cpi-2026': {
+		id: 'surs-cpi-2026',
+		name: 'Statistical Office of Slovenia, consumer price indices, December 2026',
+		url: 'https://www.stat.si/StatWeb/News/Index/14860',
+		license: 'Free to use, naming the source (SURS)',
+		ref: {
+			type: 'webpage',
+			author: 'Statistični urad Republike Slovenije',
+			date: '2026-12-30',
+			title: 'Indeksi cen življenjskih potrebščin, december 2026',
+			detail: 'average growth, January to December',
+			url: 'https://www.stat.si/StatWeb/News/Index/14860',
+			retrieved: '2027-01-01'
+		}
+	},
+	'ubos-cpi-2026': {
+		id: 'ubos-cpi-2026',
+		name: 'Uganda Bureau of Statistics, Consumer Price Index, December 2026',
+		url: 'https://www.ubos.org/wp-content/uploads/publications/12_2026CPI_Publication_December_2026.pdf',
+		license: 'No licence stated; figures cited as facts',
+		ref: {
+			type: 'report',
+			author: 'Uganda Bureau of Statistics',
+			date: '2026-12-31',
+			title: 'Consumer Price Index, December 2026',
+			detail: 'PDF p. 27, calendar years, all items',
+			url: 'https://www.ubos.org/wp-content/uploads/publications/12_2026CPI_Publication_December_2026.pdf',
+			retrieved: '2027-01-01'
+		}
+	},
+	'statbel-cpi-2026': {
+		id: 'statbel-cpi-2026',
+		name: 'Statbel, consumer price index, December 2026',
+		url: 'https://statbel.fgov.be/nl/nieuws/de-inflatie-bedraagt-515',
+		license: 'No licence read; one figure cited',
+		ref: {
+			type: 'webpage',
+			author: 'Statbel',
+			date: '2026-12-23',
+			title: 'De inflatie bedraagt 5,15%',
+			detail: 'Consumptieprijsindex van december 2026',
+			url: 'https://statbel.fgov.be/nl/nieuws/de-inflatie-bedraagt-515',
+			retrieved: '2027-01-01'
+		}
+	},
+	'knbs-cpi-2026': {
+		id: 'knbs-cpi-2026',
+		name: 'Kenya National Bureau of Statistics, consumer price indices, October to December 2026',
+		url: 'https://www.the-star.co.ke/news/2026-12-31-annual-consumer-price-inflation-rises-to-77-in-december-knbs',
+		license: 'No licence stated; figures cited as facts',
+		ref: {
+			type: 'webpage',
+			author: 'Kenya National Bureau of Statistics',
+			date: '2026-12-31',
+			title: 'Consumer Price Indices and Inflation Rates',
+			detail: '157.60, 158.30 and 159.40, as the press gives them',
+			url: 'https://www.the-star.co.ke/news/2026-12-31-annual-consumer-price-inflation-rises-to-77-in-december-knbs',
+			retrieved: '2027-01-01'
+		}
+	},
+	'inei-cpi-2026': {
+		id: 'inei-cpi-2026',
+		name: 'INEI (Peru), Resolución Jefatural 273-2026-INEI: the consumer price index',
+		url: 'https://busquedas.elperuano.pe/dispositivo/NL/2588490-1',
+		license: 'A legal notice; figures cited as facts',
+		ref: {
+			type: 'webpage',
+			author: 'Instituto Nacional de Estadística e Informática (Perú)',
+			date: '2027-01-01',
+			title:
+				'Índices de Precios al Consumidor a Nivel Nacional y de Lima Metropolitana, diciembre de 2026',
+			detail: 'article 1, the national index; the yearly average is ChronoFX’s',
+			url: 'https://busquedas.elperuano.pe/dispositivo/NL/2588490-1',
+			retrieved: '2027-01-01'
+		}
+	},
+	'zamstats-cpi-2026': {
+		id: 'zamstats-cpi-2026',
+		name: 'Zambia Statistics Agency, inflation in December 2026',
+		url: 'https://diggers.news/business/2027/01/01/inflation-closes-year-at-6-9/',
+		license: 'No licence stated; figures cited as facts',
+		ref: {
+			type: 'webpage',
+			author: 'News Diggers!',
+			date: '2027-01-01',
+			title: 'Inflation closes year at 6.9%',
+			detail: 'from the agency’s briefing of 31 December',
+			url: 'https://diggers.news/business/2027/01/01/inflation-closes-year-at-6-9/',
+			retrieved: '2027-01-01'
 		}
 	},
 	'onei-hogares-2024': {

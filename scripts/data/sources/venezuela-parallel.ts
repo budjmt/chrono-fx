@@ -1,5 +1,5 @@
 /**
- * Venezuela's parallel dollar, 2011 to 2025 (R-025): means of the daily closes in Parallel_Daily_Full.csv,
+ * Venezuela's parallel dollar, 2011 to 2026 (R-025, R-183): means of the daily closes in Parallel_Daily_Full.csv,
  * "Datos del tipo de cambio venezolano" (xjp.cl; CC BY 4.0; read 2026-12-24, SHA-256 f12797ca7eb3…). It is
  * compiled from what DolarToday and EnParaleloVzla published. The file is in bolívares fuertes to 17 August
  * 2018 and in those of 2018 from the 20th, after October 2021 too: divided by 1,000,000 here from then.
@@ -58,7 +58,9 @@ const YEARS: [CurrencyId, Year, number][] = [
 	['VES', 2022, 7.22039],
 	['VES', 2023, 30.2716],
 	['VES', 2024, 43.711],
-	['VES', 2025, 189.449]
+	['VES', 2025, 189.449],
+	// From the file as it was on 2027-01-01, its last day 30 December.
+	['VES', 2026, 805.233]
 ];
 
 export const VE_PARALLEL_FX = YEARS.map(([id, year, value]) => ({

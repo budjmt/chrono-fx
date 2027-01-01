@@ -17,7 +17,16 @@ type TailSource =
 	| 'snbs-cpi-2025'
 	| 'reach-jmmi-ssd'
 	| 'onei-hogares-2024'
-	| 'onei-ipc-2025';
+	| 'onei-ipc-2025'
+	| 'onei-series-1996'
+	| 'onei-hogares-2008'
+	| 'mods-cpi-2026'
+	| 'surs-cpi-2026'
+	| 'ubos-cpi-2026'
+	| 'statbel-cpi-2026'
+	| 'knbs-cpi-2026'
+	| 'inei-cpi-2026'
+	| 'zamstats-cpi-2026';
 
 /** Indices that stop early in the World Bank's data, carried on from another source (R-009). Each starts at the join year. */
 export interface CpiTail {
@@ -30,6 +39,14 @@ export interface CpiTail {
 	/** Replaces the note's first sentence, where the tail corrects years as well as adding them. */
 	lead?: string;
 }
+/** 2026 with 2025 as 100, for an index that is out before the databases have it. */
+const year2026 = (source: TailSource, value: number, tier: Tier, note: string): CpiTail => ({
+	source,
+	values: { 2025: 100, 2026: value },
+	tier: () => tier,
+	note: () => note
+});
+
 export const CPI_TAILS: Record<string, CpiTail> = {
 	CW: {
 		source: 'faostat-cp',
@@ -130,19 +147,53 @@ export const CPI_TAILS: Record<string, CpiTail> = {
 		lead: 'The IMF’s index stops in 2024.',
 		note: () => 'Prices rose 3.7% on average in 2025, by Somalia’s statistics office.'
 	},
+	// 2025 and 2026: the official index to May 2025, then REACH's basket (m0-data-sources.md, R-183).
 	SS: {
 		source: 'reach-jmmi-ssd',
-		values: { 2024: 100, 2025: 207.1 },
+		values: { 2024: 100, 2025: 207.1, 2026: 242.44 },
 		tier: () => 'D',
 		lead: 'South Sudan’s official index stops in May 2025, for lack of funds.',
-		note: () =>
-			'The later months follow the cost of a basic household basket, mostly food, in REACH’s monthly market survey. Other estimates for 2025 run from 98% to 114%; this is about 107%.'
+		note: (y) =>
+			y < 2026
+				? 'The later months follow the cost of a basic household basket, mostly food, in REACH’s monthly market survey. Other estimates for 2025 run from 98% to 114%; this is about 107%.'
+				: '2026 follows the cost of a basic household basket, mostly food, in REACH’s monthly market survey: about 17% more than in 2025. The World Food Programme’s prices, to November, rose by 34%.'
 	},
 	// Household spending at current prices over the same at 1997 prices; 2025 by the consumer index's yearly average.
 	CU: {
 		source: 'onei-hogares-2024',
-		sourceOf: (y) => (y === 2025 ? 'onei-ipc-2025' : undefined),
+		sourceOf: (y) =>
+			y === 2025
+				? 'onei-ipc-2025'
+				: y < 2008
+					? 'onei-series-1996'
+					: y < 2020
+						? 'onei-hogares-2008'
+						: undefined,
 		values: {
+			1996: 98.31,
+			1997: 100,
+			1998: 102.86,
+			1999: 105.95,
+			2000: 109.49,
+			2001: 109,
+			2002: 109.1,
+			2003: 109.94,
+			2004: 108.4,
+			2005: 115.97,
+			2006: 127.44,
+			2007: 129.25,
+			2008: 129.53,
+			2009: 128.51,
+			2010: 129.16,
+			2011: 143.51,
+			2012: 151.51,
+			2013: 151.77,
+			2014: 153.97,
+			2015: 156.73,
+			2016: 158.17,
+			2017: 165.29,
+			2018: 166.93,
+			2019: 170.03,
 			2020: 178.98,
 			2021: 970.3,
 			2022: 1298.95,
@@ -151,12 +202,44 @@ export const CPI_TAILS: Record<string, CpiTail> = {
 			2025: 3709.06
 		},
 		tier: (y) => (y < 2025 ? 'C' : 'D'),
-		lead: 'From 2021, the prices of what households buy in every market, from Cuba’s national accounts.',
+		lead: 'From 1997, the prices of what households buy in every market, from Cuba’s national accounts.',
 		note: (y) =>
-			y < 2025
-				? 'The official consumer index rises far less: it mostly measures state shops.'
-				: 'The accounts for 2025 aren’t out, so 2025 takes the official consumer index’s rise, 17%. It mostly measures state shops: one economist puts the real rise at about 70%.'
+			y < 2021
+				? undefined
+				: y < 2025
+					? 'The official consumer index rises far less: it mostly measures state shops.'
+					: 'The accounts for 2025 aren’t out, so 2025 takes the official consumer index’s rise, 17%. It mostly measures state shops: one economist puts the real rise at about 70%.'
 	},
+	// The next seven: 2026 from the statistics offices that had all its months out by 1 January 2027 (R-183).
+	// The sums are in m0-data-sources.md. Drop each once its database has 2026.
+	KR: year2026('mods-cpi-2026', 102.74, 'A', 'The office’s own average for 2026.'),
+	SI: year2026('surs-cpi-2026', 103.1, 'A', 'The office’s own average inflation for 2026, 3.1%.'),
+	// 142.54 against 136.60.
+	UG: year2026('ubos-cpi-2026', 104.348, 'A', 'The office’s own average for 2026.'),
+	BE: year2026(
+		'statbel-cpi-2026',
+		103.617,
+		'B',
+		'2026 is the average of its months: the IMF’s to November, then December by the office’s yearly rate, 5.15%.'
+	),
+	KE: year2026(
+		'knbs-cpi-2026',
+		106.198,
+		'B',
+		'2026 is the average of its months: the IMF’s to September, then the office’s for October to December.'
+	),
+	PE: year2026(
+		'inei-cpi-2026',
+		103.96,
+		'A',
+		'2026 is the average of the office’s twelve months, for the whole country.'
+	),
+	ZM: year2026(
+		'zamstats-cpi-2026',
+		106.846,
+		'B',
+		'2026 is the average of its months: the IMF’s to October, then November and December by the office’s yearly rates, 6.4% and 6.9%.'
+	),
 	// Shipped with attribution, by the user’s decision of 2026-12-17.
 	SY: {
 		source: 'sy-psc-2026',

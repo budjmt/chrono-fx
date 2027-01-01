@@ -8275,14 +8275,31 @@ P1 · Suited to: Claude Code · Origin: found on 2027-01-01 · No brief
 
 Claimed 2027-01-01 by Claude Code: the 2026 rates, the BIS files, South Sudan's 2026 and Cuba before 2020.
 
-**Progress, 2027-01-01** (commit `R-183: The yearly data rebuild…`): the yearly files were downloaded again. None has a whole 2026 yet. Prices for 2025 were added by hand for Gambia, Somalia, South Sudan and Cuba, and Cuba's from 2021 now follow household spending ([m0](m0-data-sources.md), "The yearly rebuild"). Still to do: the 2026 figures; the four `bis-*` files, as the BIS's service was down; South Sudan's 2026 from market surveys; Cuba's household prices before 2020.
+**Progress, 2027-01-01** (commit `R-183: The yearly data rebuild…`): the yearly files were downloaded again. None has a whole 2026 yet. Prices for 2025 were added by hand for Gambia, Somalia, South Sudan and Cuba, and Cuba's from 2021 now follow household spending ([m0](m0-data-sources.md), "The yearly rebuild").
 
-**Rule settled 2027-01-01 by the user, and built by Claude Code** (commit `R-183: …`): until 2026's own figures are out, 2026 uses the latest rates and prices, with a note ([spec §4.2](../spec.md#42-calculation-model), "The year just ended"). It applies to any year just ended, so it needs no change next January. Still open: the 2026 figures themselves, below. Bread, rice, electricity and digital assets have no result for the whole of 2026 until then.
+**Rule settled 2027-01-01 by the user, and built by Claude Code** (commit `R-183: …`): until 2026's own figures are out, 2026 uses the latest rates and prices, with a note ([spec §4.2](../spec.md#42-calculation-model), "The year just ended"). It applies to any year just ended, so it needs no change next January. Bread, rice, electricity and digital assets have no result for the whole of 2026 until then.
 
 Until 31 December 2026 a side set to 2026 meant "now". Since then it is a past year, and the yearly rates and prices stop at 2025, so a conversion to or from 2026 had no result until the rule above. 2027 works, as it is "now".
 
-- **Rates:** the year's averages, from the sources the full build reads, which needs a place where they can be reached.
-- **Prices:** most countries' 2026 indices come out during 2027.
+**Done 2027-01-01 (Claude Code)**, with sources, sums and checks in [m0](m0-data-sources.md#rates-and-prices-for-2026-2027-01-01-r-183): 2026 rates for 139 currencies from central banks' daily rates, and the market's for Cuba, North Korea and Venezuela; 2026 prices for South Korea, Slovenia, Uganda, Peru, Belgium, Kenya, Zambia and South Sudan; Cuba's household prices for 1996–2020. The BIS has nothing for 2026 yet.
+
+**No 2026 result until their figures are added.** Dates are when to look, not promises.
+
+| Look again          | For                                                                                                                                                                                                                                                                                |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| From 5 January 2027 | Gold, silver, rice and wheat (`XAU`, `XAG`, `X-XRI`, `X-XWT`): the World Bank's Pink Sheet with December. The day's wage (`X-XWG`) follows wheat's last year; its £12.71 is in `NMW` already                                                                                       |
+| Mid-January 2027    | Transnistria (`X-MDR`): [the bank's averages](https://www.cbpmr.net/content.php?id=75) have 16.1000 for each month to November. WFP's survey with December: Malawi (`MWK`) and South Sudan (`SSP`), which had 11 months                                                            |
+| Mid-January 2027    | Somalia (`SOS`): FEWS NET's survey, to October. Somaliland (`X-SOH`) already shows January to October as 2026, and says so; replace it with the whole year                                                                                                                         |
+| January 2027        | Units of account: `CLF`, `COU`, `MXV`, `UYI`, `UYW`, from their central banks' daily values                                                                                                                                                                                        |
+| During 2027         | Sudan (`SDG`, 11 months in WFP), Yemen (`YER`, 9) and Libya (`LYD`, 5: January, February, June, October, November): late months, or the World Bank's estimate. Ethiopia (`ETB`), Burundi (`BIF`), Burma (`MMK`), Turkmenistan (`TMT`) and Eritrea (`ERN`): no yearly average found |
+| During 2027         | Livestock (`X-XCT`, `X-XOV`): NASS                                                                                                                                                                                                                                                 |
+
+**Prices.** Most countries' December index comes out in January, and the databases have the year later:
+
+- **United States:** 13 January 2027. **Sri Lanka:** about 21 January, the national index; Colombo's alone is out, +6.2%. Zimbabwe's yearly average wasn't found.
+- **Mid-February 2027:** the BIS's yearly prices and rates, and the IMF's months to December. Best done as one pass then, rather than country by country.
+- **April and July 2027:** the IMF's outlook and the World Bank's yearly file. Then run `pnpm data`, check that they replace `frankfurter-years.json` and the 2026 entries in `stale-cpi.ts`, and delete those they cover.
+- **Cuba, 2025 and 2026:** household spending at current and 1997 prices, in the next _Anuario_.
 
 <a id="r-184"></a>
 

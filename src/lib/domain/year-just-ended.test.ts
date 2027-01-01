@@ -78,6 +78,30 @@ describe('a year just ended, its own figures not out', () => {
 		expect(run(side('SHP', 2023), side('SHP', 2025), 'itc', early).ok).toBe(false);
 	});
 
+	it('takes the year’s own rates once they are out, and the latest prices until those are', () => {
+		const c: ConversionContext = {
+			...ctx,
+			snapshot: { ...ctx.snapshot, date: `${ended}-01-01` },
+			history: {
+				...full,
+				cpi: Object.fromEntries(
+					Object.entries(full.cpi).map(([e, s]) => [
+						e,
+						{ ...s, values: s.values.slice(0, last - s.start) }
+					])
+				)
+			}
+		};
+		const rate = run(side('USD', last), side('GBP', last), 'cti', c);
+		expect(rate.ok && rate.latestFor).toBeUndefined();
+		expect(rate.ok && rate.factor).toBeCloseTo(full.fx.GBP!.values.at(-1)!, 9);
+		// A conversion that needs the year's prices uses the latest for both.
+		const r = run(side('GBP', 1990), side('USD', last), 'itc', c);
+		const now = run(side('GBP', 1990), side('USD'), 'itc', c);
+		expect(now.ok).toBe(true);
+		expect(r).toEqual({ ...now, latestFor: last });
+	});
+
 	it('fills in no product’s price, and no year of a coverage line', () => {
 		const bread = run(side('USD', 2024), side('USD', ended), 'bread');
 		expect(!bread.ok && bread.reason).toBe('no-quantity-price');

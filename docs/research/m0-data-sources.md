@@ -6111,7 +6111,7 @@ The full build, run twice: first on the cache as it was, then with the yearly fi
 - **Syria's conversion factors** are now in the pound of 2026 for every year, a hundredth of before. The build read them as the old pound, so `UNIT_FIXES` names the unit. Its rates are as they were.
 - **Kept from before:**
   - `wb-FP.CPI.TOTL.json`, of 2026-11-29. The newer file still lacks Nepal 2017–2025 and Libya 2025, and its Equatorial Guinea 2021–23 averages months that jump by 9% in July 2021 ([R-115](investigations/R-115-yearly-prices/2026-12-18-recent-years.md)).
-  - The four `bis-*` files, of 2026-11-29 and 2026-12-03: the BIS's service answered 503 for over half an hour. **To do:** try them again.
+  - The four `bis-*` files, of 2026-11-29 and 2026-12-03: the BIS's service answered 503 for over half an hour. Tried again below.
 - **Prices for 2025, added by hand** (the user's decision), as the databases end in 2024 and conversions to today would be rated D:
   - **Gambia:** +7.8%. The IMF's months to October, then the statistics office's [178.00 for December](https://www.gbosdata.org/downloads/117-cpi-2023) and 177.28 for November (Trading Economics; the office's own 6.9% for the year to November agrees).
   - **Somalia:** +3.7%, [the office's average for 2025](https://nbs.gov.so/wp-content/uploads/2026/02/CPI-December-2025.pdf). The IMF's outlook has the same.
@@ -6119,7 +6119,7 @@ The full build, run twice: first on the cache as it was, then with the yearly fi
   - **Cuba, 2021–24:** household consumption at current prices over the same at 1997 prices (ONEI, _Anuario 2024_, table 5.2), C, in place of the GDP deflator: 54,345 / 30,364 in 2020, then 286,781 / 29,556, 391,842 / 30,166, 672,820 / 31,083 and 985,863 / 31,125 million pesos. 2021 is +442%, as in [Vidal and Luis](https://doi.org/10.1017/lar.2023.59). Prices rise 17.7 times from 2020 to 2024; the GDP deflator has 10.1 and the consumer index about 3.
   - **Cuba, 2025:** +17.1%, D, the yearly average of ONEI's consumer index, from its bulletins and press reports of them. Pavel Vidal puts the real rise at about 70%.
   - **The note** on Cuba, Bermuda and Monaco said that no consumer price index was found. Cuba and Bermuda publish one, so it no longer says so.
-  - **To do:** Cuba's household deflator before 2020 from older yearbooks, and South Sudan's 2026 (REACH has +22%, WFP +34% to November).
+  - Cuba before 2020 and South Sudan's 2026 are [below](#rates-and-prices-for-2026-2027-01-01-r-183).
 - **A test:** the check that the last year and today are on one basis (R-008) compared nothing once today's rates were of 2027. It now goes by the newest year with yearly rates.
 
 ## Dutch prices, 1807–1899 (2027-01-01, R-185)
@@ -6157,3 +6157,57 @@ price index was. Clio Infra's yearly rates for 1807–1899 have Dutch prices fal
 
 **Not read:** van Riel, [Commodity, product and factor prices in the Netherlands, 1800–1913](https://doi.org/10.24416/UU01-DTZOGY) (Utrecht, 2021; CC BY 4.0). It is newer, by the author of the prices that
 Smits and the others used, and may fill 1800–1814. Its files are behind a bot check.
+
+## Rates and prices for 2026 (2027-01-01, R-183)
+
+No database has a whole 2026 yet. These figures come from central banks, market surveys and statistics offices, and give way to the databases' own as those come out.
+
+**The BIS.** Its service still answers 503, but [its bulk files](https://data.bis.org/bulkdownload) can be downloaded. They have no yearly figure for 2026: monthly rates and prices reach November. Every yearly figure for earlier years is in our four `bis-*` files already, and the same but for rounding in old Argentine, Brazilian and Peruvian money. So the files stay as they are.
+
+**Exchange rates, 139 currencies.** `derive/frankfurter-years.py` takes Frankfurter's monthly averages of central banks' daily rates. Formula: the sum of the twelve monthly averages / 12 (**derived**).
+
+- The same sum for 2025 is within 0.5% of the official yearly average for 118 currencies: A.
+- Where it wasn't, or couldn't be checked, the currency's own central bank is used: Angola, Belarus, Botswana, Congo, Fiji, Gambia, Iraq, Laos, Lebanon, Liberia, Mozambique, Samoa, Tanzania, Tonga and Vanuatu, A. Liberia and Vanuatu have no official average for 2025 to check against.
+- B: Afghanistan (3% above the World Bank's estimate for 2025), Guyana (1%), Papua New Guinea (0.6%), the Caribbean guilder (0.6% above its fixed 1.79), Syria (new pounds; the first days' old ones divided by 100) and Vietnam. Vietnam's is 4% above the State Bank's central rate, which earlier years have, so 2025 to 2026 shows a rise that is partly the change of basis.
+- C: Iran. Its official rate went from about 42,000 to over a million in December 2025, and the sum for 2025 is 18% below the World Bank's estimate.
+- Gibraltar's pound takes sterling's rate. Gold and silver wait for the World Bank: Frankfurter's were 2% and 5% off in 2025.
+
+**Market rates, where the official one isn't what people pay** (all **derived**: the mean of the twelve monthly means).
+
+| Currency  | 2026 per dollar | From                                                                                    | Check                                                                | Official |
+| --------- | --------------: | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------: |
+| Venezuela |         805.233 | [xjp.cl](https://xjp.cl/), daily closes                                                 | The same sum gives the 43.711 and 189.449 used for 2024 and 2025     |   650.04 |
+| N. Korea  |        60,560.4 | [AsiaPress](https://www.asiapress.org/korean/nk-korea-prices/), 50 weekly reports       | The same sum gives KDI's printed 13,709 and 28,355 for 2024 and 2025 |      130 |
+| Cuba      |         604.117 | [Central Bank of Cuba](https://www.bc.gob.cu/tasas-de-cambio), “Segmento III”, 336 days | January to September average 531, as ECLAC has (through the press)   |       24 |
+
+Cuba's earlier years are the informal market's, which ECLAC puts at 583 for January to September 2026, 10% above the floating rate. The floating rate is the one the app uses for today.
+
+**Prices, eight countries.** The rise of the yearly average on 2025:
+
+| Country     | Rise | Tier | Source and words                                                                                                                                                                                                                                                                                       |
+| ----------- | ---: | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| South Korea | 2.74 | A    | [Statistics ministry, 2026-12-31](https://mods.go.kr/boardDownload.es?bid=213&list_no=448762&seq=2), p. 12: “2026년 소비자물가지수는 102.74(2025=100)로 전년대비 2.7% 상승”                                                                                                                            |
+| Slovenia    |  3.1 | A    | [SURS, 2026-12-30](https://www.stat.si/StatWeb/News/Index/14860): “povprečna letna rast cen pa 3,1-odstotna”                                                                                                                                                                                           |
+| Uganda      | 4.35 | A    | [UBOS, December 2026](https://www.ubos.org/wp-content/uploads/publications/12_2026CPI_Publication_December_2026.pdf), PDF p. 27: calendar years, 136.60 and 142.54                                                                                                                                     |
+| Peru        | 3.96 | A    | **Derived.** [INEI's resolution](https://busquedas.elperuano.pe/dispositivo/NL/2588490-1), the national index by month: 116,02 116,72 119,20 119,97 119,67 119,83 120,18 120,37 120,54 121,21 122,42 124,11. Joined to the IMF's 2025 by their common months (1.4337, the same from January to August) |
+| Belgium     | 3.62 | B    | **Derived.** The IMF's months to November; December is December 2025 × 1.0515. [Statbel, 2026-12-23](https://statbel.fgov.be/nl/nieuws/de-inflatie-bedraagt-515): “De inflatie stijgt in december van 5,09% naar 5,15%”                                                                                |
+| Kenya       | 6.20 | B    | **Derived.** The IMF's months to September, then KNBS's 157.60, 158.30 and 159.40 over its 156.47 for September, as [The Star](https://www.the-star.co.ke/news/2026-12-31-annual-consumer-price-inflation-rises-to-77-in-december-knbs) and other papers give them                                     |
+| Zambia      | 6.85 | B    | **Derived.** The IMF's months to October, then the same months of 2025 × 1.064 and × 1.069. [News Diggers, 2027-01-01](https://diggers.news/business/2027/01/01/inflation-closes-year-at-6-9/): “increased by 0.5 percentage points to 6.9 percent from 6.4 percent”                                   |
+| South Sudan | 17.1 | D    | **Derived.** REACH's basket, below                                                                                                                                                                                                                                                                     |
+
+**South Sudan.** REACH's basket (“Median Cost of MSSMEB”, SSP), January to December 2026: 547,995, 531,555, 561,565, 655,283, 634,729, 737,608, 782,787, 906,023, 804,633, 840,000, 881,214 and 1,010,749 ([December's factsheet](https://repository.impact-initiatives.org/document/impact/d242c2bd/REACH_SSD_Factsheet_JMMI_December-2026.pdf)).
+
+- February is March less the 30,010 that [March's factsheet](https://repository.impact-initiatives.org/document/impact/b67b5d6f/REACH_SSD_Factsheet_JMMI_March_2026.pdf) prints. January is February / 0.97, from the 3% fall reported; its own factsheet wasn't found. Half a point either way changes the year by 0.04%.
+- Formula: the mean of 2026's baskets, 741,178, over 2025's mean on the same footing, where January to May are the official index, joined to the basket in May.
+- WFP's prices rose 34% to November. The two surveys differ that much, hence D.
+
+**Cuba's household prices, 1996–2020**, C, in place of the GDP deflator. Formula: household consumption at current prices / the same at 1997 prices × 100. In million pesos, current / 1997 prices:
+
+- [_Series de Cuentas Nacionales 1996–2007_](https://istmat.org/files/uploads/46605/cuba_series_cuentas_nacionales_1996-2007.pdf), pp. 6 and 9 of 15, “Hogares”: 14,897 / 15,153; 15,503 / 15,503; 16,246 / 15,794; 17,590 / 16,602; 18,558 / 16,949; 19,180 / 17,597; 19,608 / 17,972; 20,983 / 19,086; 21,007 / 19,380; 22,560 / 19,453; 29,430 / 23,093; 30,299 / 23,443.
+- _Anuario 2013_, table 5.14, p. 150 (2008–09): 29,830 / 23,030; 29,858 / 23,234. _Anuario 2015_, table 5.14 (2010–12): 32,369 / 25,061; 36,469 / 25,412; 39,755 / 26,239.
+- _Anuario 2018_, tables 5.2 and 5.10, PDF pp. 13 and 21 (2013–18): 41,878 / 27,593; 44,432 / 28,858; 48,554 / 30,980; 51,029 / 32,263; 54,221 / 32,804; 55,987 / 33,540.
+- _Anuario 2023_, table 5.2, PDF p. 12 (2019–20): 56,540 / 33,253; 54,345 / 30,364.
+
+Prices rise 79% from 1997 to 2020; the GDP deflator had 112%. All were read in the Internet Archive's copies. Before 1996 the GDP deflator stays.
+
+**A consequence.** Most rates of 2026 are now out, so the rule for a year just ended no longer fills 2026 with today's rate. Currencies still without a 2026 average have no result for 2026 until it is added: [R-183](BACKLOG.md#r-183) lists them. Most prices of 2026 aren't out, so conversions that need them still use the latest, with the note.

@@ -26,6 +26,10 @@
  *   (figure 3-4), as the report worked out the second from the first at the market's rate. 2014–22: the
  *   dollar line itself (figure 3-5).
  * - North Korea 2023–25: the yearly averages printed in KDI's Review of the North Korean Economy (2026).
+ * - North Korea 2026: the mean of the months' means of AsiaPress's weekly reports (50), read 2027-01-01. The same
+ *   sum gives KDI's printed averages for 2024 and 2025: 13,708.75 and 28,355.
+ * - Cuba 2026: the mean of the months' means of the Central Bank of Cuba's daily "Segmento III" (336 days), read
+ *   2027-01-01. January to September average 531, as ECLAC has it, against 583 on the informal market.
  * - Turkmenistan 2017–25: reports of the EBRD and of Chronicles of Turkmenistan, which give rates for some
  *   months or for a run of years, not averages. 2020 and 2021 are halfway between two months' rates.
  * - Eritrea 2025: the official rate raised by the African Development Bank's estimate of the market's premium (2025).
@@ -57,7 +61,9 @@ export const MARKET_YEAR_SOURCES = [
 	'imf-cr-25-189',
 	'imf-cr-26-150',
 	'kdi-2024-06',
-	'kdi-review-2026-01'
+	'kdi-review-2026-01',
+	'asiapress-2026',
+	'bcc-2026'
 ];
 
 /** The figures quoted, and what the charts are where they are read off a line. */
@@ -408,7 +414,12 @@ const YEARS: Record<
 		2022: ends(2022, 72, 170),
 		2023: eclac(2023, 212, ' to November'),
 		2024: eclac(2024, 325),
-		2025: eclac(2025, 375, ' to November')
+		2025: eclac(2025, 375, ' to November'),
+		2026: {
+			value: 604.117,
+			source: 'bcc-2026',
+			note: 'What a dollar cost at banks and exchange offices at the Central Bank of Cuba’s floating rate for the public (“Segmento III”): the average of the year’s months. The informal market, which earlier years have, was about 10% dearer to September. The fixed official rate was 24.'
+		}
 	},
 	'X-KPL': {
 		2003: readings(778.5, 'in April and July 2003, 670 and 887 won', 150),
@@ -444,7 +455,12 @@ const YEARS: Record<
 		2022: kdiChart(7310, 109),
 		2023: asiaPress(8325, '8,332', 'The official rate was 110.'),
 		2024: asiaPress(13709, '13,120', 'The official rate was 110.'),
-		2025: asiaPress(28355, '28,966', 'The official rate was 110 the year before.')
+		2025: asiaPress(28355, '28,966', 'The official rate was 110 the year before.'),
+		2026: {
+			value: 60560.4,
+			source: 'asiapress-2026',
+			note: 'What a dollar cost on the markets of North Korea’s northern provinces: the average of the year’s months, from AsiaPress’s weekly reports. The official rate was 130.'
+		}
 	},
 	// The UN's 2008 repeats its 2007. From 2009 the World Bank's figures follow the market too: within 5% of the
 	// survey, but 10% higher in 2025. Before 1995 the UN's rate stays.

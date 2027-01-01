@@ -3987,7 +3987,74 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'D',
 		context:
-			'What a basic household basket cost on South Sudan’s markets from May to December 2025. Used because the official index stopped in May 2025.'
+			'What a basic household basket cost on South Sudan’s markets from May 2025 to December 2026. Used because the official index stopped in May 2025.'
+	},
+	'frankfurter-years': {
+		group: 'fx',
+		tier: 'A',
+		context:
+			'Yearly average rates for 2026, which no database has yet. The app averages the months of central banks’ daily rates: of all of them together, or of the currency’s own bank where the two differ. B or C where the same sum for 2025 is further from the official average.'
+	},
+	'asiapress-2026': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a US dollar cost on North Korea’s markets in 2026, the average of AsiaPress’s weekly reports from the northern provinces. Used because the official rate was far lower.'
+	},
+	'bcc-2026': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a US dollar cost the public in Cuba in 2026, at the central bank’s floating rate. Used because the fixed official rate was far lower.'
+	},
+	'onei-series-1996': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'What Cuban households spent in 1996–2007, at the prices of the day and at those of 1997. The ratio gives the rise in prices in every market.'
+	},
+	'onei-hogares-2008': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'What Cuban households spent in 2008–2019, at the prices of the day and at those of 1997, from four yearbooks. The ratio gives the rise in prices in every market.'
+	},
+	'mods-cpi-2026': {
+		group: 'prices',
+		tier: 'A',
+		context: 'South Korea’s average consumer prices in 2026, which the databases lack.'
+	},
+	'surs-cpi-2026': {
+		group: 'prices',
+		tier: 'A',
+		context: 'Slovenia’s average inflation in 2026, which the databases lack.'
+	},
+	'ubos-cpi-2026': {
+		group: 'prices',
+		tier: 'A',
+		context: 'Uganda’s average consumer prices in 2026, which the databases lack.'
+	},
+	'statbel-cpi-2026': {
+		group: 'prices',
+		tier: 'B',
+		context: 'Belgium’s inflation in December 2026, which completes the IMF’s months of the year.'
+	},
+	'knbs-cpi-2026': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Kenya’s consumer prices in the last three months of 2026, which complete the IMF’s months of the year.'
+	},
+	'inei-cpi-2026': {
+		group: 'prices',
+		tier: 'A',
+		context: 'Peru’s consumer prices in each month of 2026, for the whole country.'
+	},
+	'zamstats-cpi-2026': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Zambia’s inflation in the last months of 2026, which completes the IMF’s months of the year.'
 	},
 	'onei-hogares-2024': {
 		group: 'prices',

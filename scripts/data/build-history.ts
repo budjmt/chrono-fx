@@ -200,6 +200,7 @@ import { germanYearbookFx } from './sources/german-yearbooks.js';
 import { reinhartFx } from './sources/reinhart-fx.js';
 import { unAmaFx } from './sources/un-ama.js';
 import { bcbFx } from './sources/bcb-fx.js';
+import { FRANKFURTER_YEARS } from './sources/frankfurter-years.js';
 import { spainWeightedFx } from './sources/spain.js';
 import { israelFormalFx } from './sources/israel.js';
 import { polandOfficialFx } from './sources/poland.js';
@@ -462,6 +463,9 @@ const SHORT: Record<string, string> = {
 	'imf-cr-26-150': 'The IMF',
 	'kdi-2024-06': 'the Korea Development Institute',
 	'kdi-review-2026-01': 'the Korea Development Institute',
+	'asiapress-2026': 'AsiaPress',
+	'bcc-2026': 'The Central Bank of Cuba',
+	'frankfurter-years': 'Frankfurter',
 	'bok-2026-32': 'the Bank of Korea',
 	'bezanson-1951': 'Bezanson (1951)',
 	'cepal-cub-informal': 'ECLAC',
@@ -541,6 +545,15 @@ const SHORT: Record<string, string> = {
 	'snbs-cpi-2025': 'Somalia’s National Bureau of Statistics',
 	'reach-jmmi-ssd': 'REACH',
 	'onei-hogares-2024': 'Cuba’s statistics office',
+	'onei-series-1996': 'Cuba’s statistics office',
+	'onei-hogares-2008': 'Cuba’s statistics office',
+	'mods-cpi-2026': 'South Korea’s statistics ministry',
+	'surs-cpi-2026': 'Slovenia’s statistics office',
+	'ubos-cpi-2026': 'the Uganda Bureau of Statistics',
+	'statbel-cpi-2026': 'Belgium’s statistics office',
+	'knbs-cpi-2026': 'the Kenya National Bureau of Statistics',
+	'inei-cpi-2026': 'Peru’s statistics office',
+	'zamstats-cpi-2026': 'the Zambia Statistics Agency',
 	'onei-ipc-2025': 'Cuba’s statistics office',
 	'china-handbook-1950': 'the China Handbook 1950',
 	'lon-syb-1931-32': 'the League of Nations Statistical Year-Book 1931/32',
@@ -808,7 +821,7 @@ interface Transition {
 const STEADY_GAP = 4;
 const STEADY_YEARS = [1935, 1971] as const;
 const STEADY_MOVE = 1.02;
-/** Economies whose prices are the World Bank's GDP deflator, as no database here has a consumer index. Cuba's from 2021 are in CPI_TAILS. */
+/** Economies whose prices are the World Bank's GDP deflator, as no database here has a consumer index. Cuba's from 1997 are in CPI_TAILS. */
 const DEFLATOR_ONLY = new Set<EconomyId>(['BM', 'CU', 'MC']);
 /** Not where the gap is Japan’s occupation, which brought its own money. */
 const OCCUPIED = new Set(['HKD', 'PHP', 'X-ICP', 'X-MYD', 'X-MMR']);
@@ -2299,6 +2312,9 @@ async function main() {
 			area: 'reinhart',
 			note: o.note
 		});
+	// A year just ended, from daily rates, until the databases have it (sources/frankfurter-years.ts, R-183).
+	for (const { id, year, ...r } of FRANKFURTER_YEARS)
+		addFx(id, year, { ...r, source: 'frankfurter-years', priority: 4.8, area: 'frankfurter' });
 	// The alternative factors also reach further than any official average, for a few countries.
 	ingestFx(
 		wbDec
