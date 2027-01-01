@@ -14,7 +14,7 @@
  * - a sable skin, for 🐾 (U+1F43E, paw prints), as Unicode has no sable (sableSkin);
  * - Lübeck's mark, as a ligature of "Mk." (how the city's printers wrote it in letters), as Unicode has
  *   no character for the city's own joined sign, so the text stays "Mk." when copied (lubeckMark);
- * - the Danish mark, as a ligature of "Marck" (the word as printed in its time), traced from a
+ * - the Danish mark, as a ligature of "Marck" (the word as printed in its time), after a
  *   Copenhagen book of 1576, as Unicode has no character for it (danish-mark.ts);
  * - the cowrie's character 貝 (U+8C9D) as Western Zhou bronzes write it, from the public-domain drawing on
  *   Wikimedia Commons, "貝-bronze.svg" (zhouCowrie);

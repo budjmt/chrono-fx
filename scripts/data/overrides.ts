@@ -1506,7 +1506,7 @@ export const PRE_DECIMAL: Record<string, PreDecimalPeriod | PreDecimalPeriod[]> 
 				{ name: 'schilling', plural: 'schilling', sign: 'ß', also: ['schillings', 's'], per: 16 },
 				{ name: 'pfennig', plural: 'pfennig', sign: 'pf', also: ['pfennige', 'pfennigs'], per: 12 }
 			],
-			prefixes: ['M. Bco.', 'Mk Bco', 'mk bco', 'M.B.', 'mk']
+			prefixes: ['mrk. b.', 'mrk.', 'm. bco.', 'mk bco', 'm.b.', 'mk']
 		},
 		subdivision: '1 mark banco = 16 schilling = 192 pfennig',
 		cite: wiki('Hamburg mark', 'Each mark was divided into 16 schilling, each of 12 pfennig.')
@@ -17854,13 +17854,14 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'Ekarna får man intet hugga grenar af wid 2 Dalr. S:mt. plikt, efter lag'
 		)
 	},
+	// R-057
 	'X-DEH': {
-		position: 'after',
+		position: 'before',
 		space: true,
 		cite: read(
-			'Jürgen Elert Kruse, Allgemeiner und besonders Hamburgischer Contorist, part 3, new edition by J. G. Wördemann (Hamburg, 1784), p. 125, the Hamburg costs of a shipment',
-			'https://archive.org/details/10227419bsb/page/n132',
-			'120 Mrk. - 20 Mrk. - 126 Mrk. C. | 21 | 105 Mrk. B.'
+			'Jürgen Elert Kruse, Allgemeiner und besonders Hamburgischer Contorist, the volume of 1777 on exchange, p. 91, foreign sums turned into Hamburg money',
+			'https://archive.org/details/10227417bsb/page/n110',
+			'an ₻ Banco? 36 . Fac. ₻ 4844:14: 9'
 		)
 	},
 	GEK: {
@@ -18270,7 +18271,7 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		position: 'after',
 		space: true,
 		drawn:
-			'The sign for the mark in Danish print, an “m” joined to a flourish of two loops and a curl, traced from a Copenhagen arithmetic of 1576, which prints it five times on one page. Unicode has no character for it, so the text underneath is “Marck”, the word as the same book prints it',
+			'The sign for the mark in Danish print, an “m” joined to a looped swoop like an S, after a Copenhagen arithmetic of 1576, which prints it five times on one page; drawn in pen strokes along the printed lines. Unicode has no character for it, so the text underneath is “Marck”, the word as the same book prints it',
 		cite: read(
 			'En ny Regnekonstis Bog (Copenhagen: Gutterwitz and Stöckelmann, 1576), on a merchant’s debt; image 112',
 			'https://archive.org/details/den-kbd-pil-130018166675-001/page/n112',
@@ -21599,14 +21600,22 @@ export const CITED_SYMBOLS: Record<
 		),
 		note: '“S:mt” is silver money; copper money is “K:mt” (p. 141).'
 	},
+	// R-057
 	'X-DEH': {
-		symbol: 'Mrk. B.',
+		symbol: '₻',
 		cite: read(
-			'Jürgen Elert Kruse, Allgemeiner und besonders Hamburgischer Contorist, part 3, new edition by J. G. Wördemann (Hamburg, 1784), p. 125, the Hamburg costs of a shipment',
-			'https://archive.org/details/10227419bsb/page/n132',
-			'120 Mrk. - 20 Mrk. - 126 Mrk. C. | 21 | 105 Mrk. B.'
+			'Jürgen Elert Kruse, Allgemeiner und besonders Hamburgischer Contorist, the volume of 1777 on exchange, p. 91, foreign sums turned into Hamburg money',
+			'https://archive.org/details/10227417bsb/page/n110',
+			'an ₻ Banco? 36 . Fac. ₻ 4844:14: 9'
 		),
-		note: '“B.” for banco, against “C.” for courant.'
+		also: [
+			read(
+				'Jürgen Elert Kruse, Allgemeiner und besonders Hamburgischer Contorist, part 3, new edition by J. G. Wördemann (Hamburg, 1784), p. 125, the Hamburg costs of a shipment',
+				'https://archive.org/details/10227419bsb/page/n132',
+				'120 Mrk. - 20 Mrk. - 126 Mrk. C. | 21 | 105 Mrk. B.'
+			)
+		],
+		note: 'A flourished “m” for mark. The same sign stood for the courant mark; the words “Banco” and “Courant” told them apart. Later print has “Mrk. B.”. Unicode calls the sign “Nordic mark”.'
 	},
 	GEK: {
 		symbol: 'კუპ.',
@@ -22177,7 +22186,7 @@ export const CITED_SYMBOLS: Record<
 				'2000 [mark sign] skyldig'
 			),
 			read(
-				'En ny Regnekonstis Bog (1576), another copy, which the app’s sign is traced from; image 113',
+				'En ny Regnekonstis Bog (1576), another copy, which the app’s sign is drawn after; image 113',
 				'https://archive.org/details/den-kbd-pil-130018149983-001/page/n113',
 				'faar du 846 [mark sign]. 5 ß. 5 [penning sign]'
 			)

@@ -854,7 +854,10 @@ export async function enrichCatalog(catalog: Catalog): Promise<Catalog> {
 			const { drawn, cite, ...curated } = NOTATIONS[c.id] ?? { cite: undefined };
 			void cite;
 			// Not a later country's way, for a currency only filed under it.
-			const home = FILED_UNDER[c.id] ? undefined : homeNotation(c);
+			const today = FILED_UNDER[c.id] ? undefined : homeNotation(c);
+			// Nor today's space for the £ of an old pound with shillings: Tonga's is the paʻanga's.
+			const home =
+				today?.space && c.symbol === '£' && c.preDecimal ? { ...today, space: undefined } : today;
 			const notation: Notation = { ...home, ...curated };
 			const found = signs.get(c.id);
 			const since = SIGNS_SINCE[c.id]?.since;

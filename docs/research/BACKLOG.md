@@ -4664,11 +4664,27 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
     its flourish has a straight bar and sharp diagonals, where the print's is two round loops and a curl. No font was found with the print's form: the
     Initiative's database lists the character ("marked small letter m sign") only in Cardo (a plain "m"), Junicode and Palemonas (both with the bar).
     Its site, mufi.info, checks for bots, so it was read in the user's browser after the user had passed the check.
+    **Redrawn the same day** in pen strokes, as the user asked: the trace of the averaged ink had made the "m" a blob and lost the thick and thin.
+    Each stroke now runs down the middle of the printed line with its width there, after the sharpest two of the five prints: heavy, pointed
+    downstrokes and hairlines for the "m", and the swoop as a stylised S in one stroke.
     **The text under it is "Marck"**, a ligature as Lübeck's "Mk." is. The same book prints the word (n213, "Tal / Daler / Marck / Skilling"). No
     shorter form in letters was found in Danish print before 1713: the OCR of about 20 books was searched (arithmetics of 1552–99, recesses and
     ordinances of 1551–90, the war articles of 1678, Huitfeldt's chronicle of 1652, which has "Marck" about 230 times), but that of the
     blackletter ones is poor, so a short form may have been missed. `₻` itself fits only the mark
     as a sixth of the rigsdaler courant (X-DKC, 1713–1812).
+  - **The barred "m" is Hamburg's** (2027-01-01; the user asked where the fonts' form was used). Kruse, _Allgemeiner und besonders Hamburgischer
+    Contorist_ (Hamburg, 1753, `10227416bsb`), p. 88 (n107), on Hamburg: "rechnet nach [sign] zu 16 ß a 12 [pfennig sign] Lübisch, oder Hamburgisch", an
+    upright "m" joined to a loop, a crossing and a straight bar along the line, as in the Initiative's U+F2F2, with a curled hook below. He uses it for
+    other towns' marks too (Copenhagen, p. 66; Pernau, p. 141) and for the mark weight (p. 112). So this is the fonts' form in
+    use, for Hamburg's mark.
+    Another Hamburg book, Heins's _Tyrocinium mercatorio-arithmeticum_ (1726, `tyrociniummercat00hein`), prints a different sign for the same mark,
+    before or after the sum: "7350 [sign]" (p. 101, n120), "1 [sign] Lübisch" (the same page). It looks like `₻` as L2/12-242 shows it in
+    Danish print of 1729–65: a small loop, a bowl with a bar through it and a curl below. So `₻` was not only Danish and Norwegian.
+    Kruse's volume of 1777 (`10227417bsb`), p. 91 (n110), has that sign for this very money, before the sum: "an [sign] Banco?", "Fac. [sign] 4844:14: 9",
+    beside "[sign] Courant". So X-DEH now has `₻`, before the sum (the user's choice), in place of
+    "Mrk. B." from the volume of 1784. The app's Noto Sans already has the sign, in the printed form.
+    Swedish print: nothing found. One page of the trading company's contract of 1625 (`swerigesrijkesge00usse` n12) counts in "Daler", in
+    words; the listing has no Swedish arithmetic from before 1779, and X-SEM ends in 1533, so its sign would have to come from manuscripts.
   - **Leads:** X-MMS: Mindon's coin (1852) may read `ကျပ်`; not read with confidence. X-IDG: the Batavia Society's _Verhandelingen_
     print "Rds." for the rixdollar; no guilder sum was found in four volumes. X-RUF: a Chita paper of 1922
     (`dalnie-vostochnyj-put---dvr----nnn`) prints "руб.", but for silver money, after the paper rouble.

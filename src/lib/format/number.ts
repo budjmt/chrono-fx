@@ -218,10 +218,12 @@ export function moneyParts(value: number, c: MoneyCurrency, locale?: string): Mo
 	const old = !named && c.subunits && formatSubunits(value, c.subunits, locale);
 	if (old) {
 		const symbol = old.hasMain ? (c.symbol ?? '') : '';
+		const ownWay = c.notation?.position === 'before';
 		return {
 			number: old.text,
 			symbol,
-			gap: /\p{L}\.?$/u.test(symbol) ? '\u00a0' : '',
+			// The home's own space before the figure (₻ 5), or the one a letter needs.
+			gap: symbol && ((ownWay && c.notation!.space) || /\p{L}\.?$/u.test(symbol)) ? '\u00a0' : '',
 			before: true,
 			dir: 'ltr'
 		};

@@ -1,81 +1,194 @@
 /**
- * The Danish mark's sign as a Copenhagen printer cast it, traced for the app's own font (derived-glyphs.ts):
+ * The Danish mark's sign as a Copenhagen printer cast it, for the app's own font (derived-glyphs.ts), after
  * En ny Regnekonstis Bog (1576), archive.org/details/den-kbd-pil-130018149983-001, image 113, which has the
  * same piece of type five times. The five were laid over each other and averaged, which takes out the
- * blots and the paper's grain, and this is the edge of the ink at a level that keeps the upper loop's
- * hairline whole. Nothing is redrawn by hand.
+ * blots and the paper's grain.
  *
- * Each outline is the points of a closed smooth curve, in the scan's pixels, y down: the sign's edge, then
- * its two loops' openings.
+ * It is drawn as a pen writes it, each stroke a path down the middle of the printed line with the width the
+ * line has there. An outline of the averaged ink lost that: the clots at the joins made the "m" a blob. In
+ * the sharpest of the five its downstrokes are heavy and end in points, with hairlines rising between
+ * them. The swoop is read as a looped S in one stroke: up from the "m", over the top loop, down the spine,
+ * round the lower bowl and out in a curl (the user's choices, 2027-01-01).
+ *
+ * All in the scan's pixels, y down.
  */
+import clipper from 'clipper-lib';
 import opentype, { type Path } from 'opentype.js';
 
-const OUTLINES = [
-	`124.1,25.5 127.2,25.5 130.4,25.9 133.6,26.2 136.6,27.2 139.4,28.7 142.1,30.4 144.6,32.3
-	147.2,34.2 149.5,36.4 151.7,38.7 153.7,41.2 155.2,44 156.2,47 156.7,50.2 157.5,53.3 158.1,56.4
-	157.9,59.6 157,62.7 155.6,65.5 153.5,67.9 151.3,70.1 149,72.4 146.9,74.8 144.6,77 142.3,79.2
-	140,81.4 139.3,84.4 141.1,86.9 144.1,87.9 147.3,88.1 150.3,89 152.9,90.9 155.4,92.8 157.6,95.1
-	159.7,97.5 161.5,100.2 162.4,103.2 163,106.3 163.5,109.5 163.5,112.7 162.4,115.6 160.9,118.4
-	158.9,120.9 156.9,123.4 154.9,125.8 152.8,128.2 150.3,130.3 147.4,131.5 144.2,131.6 141.1,131
-	138,130.5 134.8,129.9 131.7,129.4 128.6,128.9 125.4,128.6 122.2,128.2 119.2,127 116.4,125.7
-	113.2,125.3 110.7,127 109.2,129.9 108,132.8 107,135.9 106.9,139 107,142.2 106.8,145.4
-	106.4,148.6 106.7,151.7 107.4,154.8 108.7,157.7 110.2,160.5 111.8,163.3 114.2,165.4 117.2,166.4
-	120.3,167.1 123.5,167.4 126.7,167.2 129.8,166.8 132.9,166 135.8,164.6 138.5,163 141.5,162
-	144.6,161.3 147.8,161.6 150.3,163.5 150.2,166.5 147.9,168.7 145.1,170.2 142.6,172.2 139.9,173.9
-	136.9,174.9 133.9,175.9 130.8,176.6 127.6,176.9 124.4,177 121.2,177.1 118.1,176.9 114.9,176.3
-	112,174.9 109.3,173.3 106.7,171.4 104.3,169.4 101.6,167.7 99.5,165.3 98,162.5 97.1,159.4
-	96.1,156.4 95.1,153.4 94.2,150.3 93.9,147.2 93.8,144 93.7,140.8 94.3,137.7 95.5,134.7 97.3,132.1
-	98.9,129.4 100.2,126.4 101.2,123.4 101,120.3 99.8,117.3 98,114.7 96.2,112.1 94.6,109.4
-	92.1,107.4 89.3,105.9 87.2,103.5 84.8,101.4 81.9,100.1 79.3,101.6 78.3,104.6 77.7,107.7
-	77.1,110.8 76.2,113.9 74.8,116.8 73.3,119.6 71.4,122.1 69.1,124.3 66.2,125.6 63.2,124.9
-	61.5,122.2 60.4,119.2 59.6,116.2 59,113 58.3,109.9 57.6,106.8 56.8,103.7 55.8,100.7 54.1,98
-	51.4,97.3 49,99.4 47.4,102.1 45.7,104.8 44.3,107.7 43.1,110.6 42,113.6 41,116.6 40,119.6
-	38.9,122.7 37.5,125.5 35.9,128.3 34.2,131 31.7,132.9 28.6,133.3 26.1,131.5 25.2,128.4 24.6,125.3
-	23.7,122.2 22.9,119.2 22.4,116 22.1,112.8 21.8,109.7 21.1,106.5 20.7,103.4 20.2,100.2 19.9,97
-	19.2,93.9 18.6,90.8 17.7,87.8 15.3,85.8 12.6,84 11.2,81.2 10.9,78 11.3,74.8 12.3,71.8 14.3,69.3
-	16.8,67.4 19.8,66.3 22.9,65.6 26,66.1 28.9,67.5 31.4,69.4 33.5,71.8 35.1,74.6 35.9,77.7
-	36.7,80.8 37.3,83.9 37.8,87 38.5,90.1 40.7,92.2 43.4,90.6 45.3,88.1 47,85.4 48.7,82.7 50,79.8
-	51.1,76.8 52,73.7 52.9,70.7 53.9,67.7 55.6,64.9 57.7,62.6 60.4,61.1 63,62.8 64.5,65.6 65.4,68.7
-	65.8,71.8 66.1,75 66.5,78.2 67.1,81.3 67.6,84.5 67.9,87.6 68.5,90.8 69.8,93.6 72.3,95.3 75,94
-	76.7,91.3 78.2,88.4 79,85.4 79.9,82.3 81,79.3 82.2,76.4 83.8,73.6 86.6,72.4 89.3,74 91.6,76.2
-	93.7,78.6 95.7,81.1 97.6,83.6 100,85.7 102.1,88.1 104.1,90.5 106,93.1 108.1,95.5 111,96.4
-	113.8,94.9 116.3,92.9 118,90.3 118.2,87.2 117.1,84.2 115.9,81.3 114.8,78.3 113.7,75.3 112.3,72.4
-	110.6,69.7 108.6,67.3 106.9,64.6 105.8,61.6 104,59 101.6,56.9 99.9,54.3 99.5,51.2 100.1,48.1
-	101.2,45.1 102.3,42.1 103.5,39.1 105,36.3 107.2,34.1 109.6,32 112.3,30.3 115.1,28.8 118,27.4
-	121,26.4`,
-	`122.5,36 119.5,37 116.8,38.8 114.5,40.9 112.1,43 110.5,45.8 109.9,48.9 109.6,52 109.1,55.2
-	109.1,58.4 110.4,61.2 112.5,63.6 114.3,66.2 116.5,68.6 118.7,70.8 120.4,73.5 121.3,76.6
-	122.4,79.5 125.3,80.1 128.1,78.6 130.8,76.9 133.3,75 135.7,72.9 138,70.7 140.4,68.7 142.6,66.3
-	143.6,63.3 144,60.2 144.4,57 144.6,53.9 144.1,50.7 143.1,47.7 141.7,44.9 139.7,42.4 137.3,40.3
-	134.7,38.6 131.9,37.1 128.8,36.2 125.7,35.9`,
-	`127,91.7 124.1,93 122.1,95.4 120.7,98.3 119.7,101.3 118.6,104.3 116.8,106.9 116,110 115.7,113.2
-	116.9,116.1 119.8,117.3 122.9,118.1 125.9,119.2 128.8,120.6 131.7,121.8 134.8,122.6 138,122.9
-	141.2,123 144.3,122.5 147.1,121.1 149.5,118.9 151.5,116.5 152.2,113.4 152.6,110.2 152.2,107.1
-	151,104.1 149.3,101.4 147.5,98.8 145.1,96.7 142.4,95.1 139.5,93.6 136.4,93.1 133.2,92.5
-	130.2,91.7`
+/** The strokes: points of the middle of each, and its width there. */
+const STROKES: Pen[][] = [
+	// The first downstroke, from its curled head.
+	[
+		[17.5, 79, 7],
+		[19.5, 74, 13],
+		[25, 74.5, 16],
+		[28.3, 84, 16],
+		[30, 97, 16],
+		[31, 110, 15],
+		[31.3, 121, 11.5],
+		[31.2, 129, 7],
+		[31, 134, 2.5]
+	],
+	// Hairline up.
+	[
+		[33, 121, 5],
+		[39.5, 109.5, 4.8],
+		[47, 96, 4.5],
+		[54, 82.5, 4],
+		[59, 72, 2.5]
+	],
+	// The second downstroke.
+	[
+		[60, 60, 2.2],
+		[59.8, 67, 7],
+		[60.3, 77, 11.5],
+		[61.8, 90, 14],
+		[63.8, 103, 14],
+		[65.8, 114, 11],
+		[67.2, 121.5, 6.5],
+		[67.6, 126.5, 2.5]
+	],
+	// Hairline up.
+	[
+		[68.5, 117, 5],
+		[74.5, 105, 4.8],
+		[80, 94, 4.5],
+		[85, 82.5, 4],
+		[87.5, 75.5, 2.5]
+	],
+	// The third, slanting into the swoop.
+	[
+		[85.8, 71, 2.2],
+		[86.8, 76, 7.5],
+		[90, 82.5, 14],
+		[96, 91, 17.5],
+		[102.5, 99.5, 16.5],
+		[108, 108, 12],
+		[111.5, 114.5, 8],
+		[112.5, 118, 6]
+	],
+	// The swoop.
+	[
+		[110, 107, 5],
+		[116, 98, 5.5],
+		[126, 84.5, 5.3],
+		[138, 74, 7.5],
+		[148, 63, 11],
+		[152.5, 50, 12.5],
+		[148.5, 38.5, 10.5],
+		[139, 31.5, 7.5],
+		[127, 29.5, 6.5],
+		[114.5, 33, 7.5],
+		[106, 42, 8],
+		[104, 53, 7],
+		[109, 64, 5.5],
+		[117, 75, 5],
+		[126, 83, 5.5],
+		[138, 88.5, 6],
+		[150, 94, 8],
+		[157.5, 101.5, 11],
+		[159.5, 110.5, 12],
+		[156, 119, 9.5],
+		[147, 124, 6.5],
+		[135, 123.5, 5.5],
+		[123, 120, 5.5],
+		[113.5, 118, 6.5],
+		[106.5, 121.5, 8.5],
+		[101.5, 130, 11],
+		[100, 143, 12.5],
+		[103, 156, 11],
+		[110.5, 165.5, 8.5],
+		[121, 171, 7],
+		[133, 171, 7],
+		[143, 167, 6.5],
+		[149.5, 161.5, 4.5]
+	]
 ];
-/** Where the sign begins, and the line its first foot stands on, in the same pixels. */
-const [LEFT, BASELINE] = [10.9, 133];
+
+/** Where the sign begins and ends, and the line its first foot stands on. */
+const [LEFT, RIGHT, BASELINE] = [12.6, 165.5, 133];
 /** So that the sign stands as high as the figures beside it. */
 const SCALE = 6.5;
 const SIDE = 40;
-const WIDTH = 152.6;
+/** Corners where strokes join are rounded off by this much. */
+const SOFT = 0.45;
+/** Clipper counts in whole numbers. */
+const UNIT = 100;
+
+type Pen = [x: number, y: number, width: number];
+type Ring = { X: number; Y: number }[];
+const { Clipper, ClipperOffset, ClipType, EndType, JoinType, PolyFillType, PolyType } = clipper;
+
+const at = (x: number, y: number) => ({ X: Math.round(x * UNIT), Y: Math.round(y * UNIT) });
+
+/** Points between, on a smooth curve through them (Catmull–Rom). */
+function smooth(pens: Pen[], n = 14): Pen[] {
+	const pen = (i: number) => pens[Math.max(0, Math.min(pens.length - 1, i))]!;
+	const out = pens.slice(1).flatMap((_, i) =>
+		Array.from({ length: n }, (_, step) => {
+			const t = step / n;
+			const along = (k: 0 | 1 | 2) => {
+				const [a, b, c, d] = [pen(i - 1)[k], pen(i)[k], pen(i + 1)[k], pen(i + 2)[k]];
+				return (
+					0.5 *
+					(2 * b +
+						(c - a) * t +
+						(2 * a - 5 * b + 4 * c - d) * t * t +
+						(3 * b - a - 3 * c + d) * t ** 3)
+				);
+			};
+			return [along(0), along(1), along(2)] as Pen;
+		})
+	);
+	return [...out, pens.at(-1)!];
+}
+
+/** Each ring moved out (or in) by `by`. */
+function offset(rings: Ring[], by: number): Ring[] {
+	const mover = new ClipperOffset(2, 2);
+	mover.AddPaths(rings, JoinType.jtRound, EndType.etClosedPolygon);
+	const out: Ring[] = [];
+	mover.Execute(out, by * UNIT);
+	return out;
+}
 
 export function danishMark(): { path: Path; advance: number } {
-	const path = new opentype.Path();
-	type Pt = [x: number, y: number];
-	const between = (a: Pt, b: Pt): Pt => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-	for (const outline of OUTLINES) {
-		const points = outline.split(/\s+/).map((pair): Pt => {
-			const [x, y] = pair.split(',').map(Number);
-			return [(x! - LEFT) * SCALE + SIDE, (BASELINE - y!) * SCALE];
+	const all = new Clipper();
+	const add = (ring: Ring) =>
+		all.AddPaths([Clipper.Area(ring) >= 0 ? ring : ring.reverse()], PolyType.ptSubject, true);
+	for (const pens of STROKES.map((stroke) => smooth(stroke)))
+		pens.forEach(([x, y, width], i) => {
+			add(
+				Array.from({ length: 32 }, (_, k) => {
+					const turn = (k / 16) * Math.PI;
+					return at(x + (width / 2) * Math.cos(turn), y + (width / 2) * Math.sin(turn));
+				})
+			);
+			const next = pens[i + 1];
+			if (!next) return;
+			const [dx, dy] = [next[0] - x, next[1] - y];
+			const far = Math.hypot(dx, dy);
+			const [nx, ny] = [-dy / far / 2, dx / far / 2];
+			add([
+				at(x + nx * width, y + ny * width),
+				at(next[0] + nx * next[2], next[1] + ny * next[2]),
+				at(next[0] - nx * next[2], next[1] - ny * next[2]),
+				at(x - nx * width, y - ny * width)
+			]);
 		});
-		path.moveTo(...between(points.at(-1)!, points[0]!));
-		// A curve from the middle of each side to the middle of the next, bent towards the point between.
-		points.forEach((p, i) =>
-			path.quadraticCurveTo(...p, ...between(p, points[(i + 1) % points.length]!))
-		);
+	const joined: Ring[] = [];
+	all.Execute(ClipType.ctUnion, joined, PolyFillType.pftNonZero, PolyFillType.pftNonZero);
+	// Out, in past where it was, and out again: notches fill and burrs go, and the rest stays.
+	const soft = offset(offset(offset(joined, SOFT), -2 * SOFT), SOFT);
+	const path = new opentype.Path();
+	for (const ring of Clipper.CleanPolygons(soft, 0.03 * UNIT)) {
+		if (ring.length < 3) continue;
+		ring.forEach(({ X, Y }, i) => {
+			const [x, y] = [(X / UNIT - LEFT) * SCALE + SIDE, (BASELINE - Y / UNIT) * SCALE];
+			if (i) path.lineTo(x, y);
+			else path.moveTo(x, y);
+		});
 		path.closePath();
 	}
-	return { path, advance: Math.round(WIDTH * SCALE + 2 * SIDE) };
+	return { path, advance: Math.round((RIGHT - LEFT) * SCALE + 2 * SIDE) };
 }

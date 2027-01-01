@@ -665,7 +665,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-GWR': '$',
 			'X-STR': '$',
 			'X-SED': 'Dalr.',
-			'X-DEH': 'Mrk. B.',
+			'X-DEH': '₻',
 			GEK: 'კუპ.',
 			CSD: 'din.',
 			'X-ROU': 'lei',
@@ -801,7 +801,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 		expect(index.get('X-GWR')?.notation).toMatchObject({ decimal: '$', decimalScale: 1000 });
 		expect(index.get('X-STR')?.notation).toMatchObject({ decimal: '$', decimalScale: 1000 });
 		expect(index.get('X-SED')?.notation).toMatchObject({ position: 'after', space: true });
-		expect(index.get('X-DEH')?.notation).toMatchObject({ position: 'after', space: true });
+		expect(index.get('X-DEH')?.notation).toMatchObject({ position: 'before', space: true });
 		expect(index.get('GEK')?.notation).toMatchObject({ position: 'after', space: true });
 		expect(index.get('CSD')?.notation).toMatchObject({ position: 'after', space: true });
 		expect(index.get('X-ROU')?.notation).toMatchObject({ position: 'before', space: true });
@@ -985,6 +985,13 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 		const lubeck = index.get('X-DEL')!;
 		expect(formatMoney(5.5, moneyOf(lubeck), 'en-US')).toBe('Mk.\u00a05 8ß');
 		expect(readSubunits('Mk. 5 8ß', subunitsOf(lubeck, 1859)!)).toBe(5.5);
+		// Hamburg's sign stands before the sum with a space, as printed, and both writings are read.
+		const banco = index.get('X-DEH')!;
+		expect(formatMoney(5.5, moneyOf(banco, 1777), 'en-US')).toBe('₻\u00a05 8ß');
+		for (const text of ['₻ 5 8ß', 'Mrk. B. 5 8ß'])
+			expect(readSubunits(text, subunitsOf(banco, 1777)!), text).toBe(5.5);
+		// But no space from today's Tonga for its old pound.
+		expect(formatMoney(5.5, moneyOf(index.get('X-TON')!, 1950), 'en-US')).toBe('£5 10s');
 		expect(index.get('X-ISV')).toMatchObject({ symbol: '🧵', symbolSource: 'emoji' });
 		expect(index.get('X-ECQ')).toMatchObject({ symbol: '📿', symbolSource: 'emoji' });
 	});
