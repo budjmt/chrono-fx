@@ -2143,6 +2143,12 @@ export const CONTEXT: Record<
 		context:
 			'The Lydian stater by its gold: the electrum stater of about 14.1 g, 45–55% gold (E), from about 650 BCE; Croesus’s gold stater of 10.7 g from about 550 BCE, then 8.1 g, struck until about 520 BCE (D). Also his silver stater of 10.7 g, ten to the gold one (D).'
 	},
+	'elayi-2016': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The coins Tyre and Sidon struck under Persian rule, by median weight and measured silver. Sidon’s double shekel, 435–333 BCE: C, and D for 372–366, when it was debased to 74.2%. Tyre’s shekel, 450–333 BCE: C from about 357, when it became lighter and nearly pure; D before, as its silver fell to 65.9% at a pace that isn’t known.'
+	},
 	'tarsus-staters': {
 		group: 'fx',
 		tier: 'D',

@@ -28,6 +28,16 @@ const NAMES: Record<CurrencyId, string[]> = {
 	'X-XLS': ['Lydian siglos', 'Lydian silver'],
 	// What the Parthian drachm's design came from (R-182): the coins of Tarsus.
 	'X-XCI': ['Achaemenid satrapal coinage', 'satrapal coinage'],
+	// The coins two weight standards are named for (R-184). “Phoenician weight, also known as Ptolemaic
+	// weight” (Wikipedia, “Ptolemaic coinage”): a drachm of 3.55 g.
+	'X-XAR': ['Attic standard', 'Attic weight', 'Attic weight standard'],
+	'X-EGD': [
+		'Phoenician standard',
+		'Phoenician weight',
+		'Phoenician weight standard',
+		'Ptolemaic standard',
+		'Ptolemaic weight'
+	],
 	MXP: ['Mexico dollar', 'Mexican silver dollar', 'Mexican silver peso'],
 	// The peso of 8 soles, Bolivia's silver coin before the boliviano.
 	'X-BOS': ['Bolivian silver peso'],
@@ -389,6 +399,9 @@ const OWNED = new RegExp(
  * sentence itself goes on to the coinage, up to four words later and with nothing between but words.
  */
 const AND_COINAGE = /^\s+(?:and|or)\s+(?:[\p{L}\p{M}-]+\s+){1,4}coinage\b/u;
+/** "… the Attic standard, … superseded by the Phoenician.": a standard named short, its word said before. */
+const THE_STANDARD = /\bthe\s+$/;
+const ENDS_THERE = /^\s*(?:[.,;:)]|$)/;
 /** Capitals that are no part of the owner's name: "What Colombia's peso". */
 const NOT_OWNER = /^(?:What|The|Also|Between|In|When|While|Until|And|But|By|Of|From|To)\s+/;
 /** "The old ", "10,000 old ", "the previous gold " before a unit, and "new ". */
@@ -1142,6 +1155,15 @@ export class CurrencyNames {
 					? this.#names.get(`${key} coinage`)
 					: undefined;
 			if (cut?.size === 1) return { id: [...cut.keys()][0]!, count: 1 };
+			const standard =
+				end === i &&
+				/^\p{Lu}/u.test(words[i]!.raw) &&
+				THE_STANDARD.test(text.slice(0, words[i]!.start)) &&
+				ENDS_THERE.test(text.slice(words[i]!.end)) &&
+				/\bstandard\b/.test(sentenceOf(text, words[i]!.start, words[i]!.end))
+					? this.#names.get(`${key} standard`)
+					: undefined;
+			if (standard?.size === 1) return { id: [...standard.keys()][0]!, count: 1 };
 			if (unit !== undefined) {
 				const start = words[i]!.start;
 				const told = text.slice(Math.max(0, start - 90), start);

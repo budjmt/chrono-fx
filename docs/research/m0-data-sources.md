@@ -5992,3 +5992,32 @@ Asked for by the user, as the Parthian drachm's page names “Achaemenid satrapa
 - **Two sigloi:** [SILVER](https://silver.kbr.be/Tarsus) calls it a double siglos on the Persian standard. By the app's figures it was worth 1.9.
 - **The map** shows today's Mersin, Adana and Osmaniye, dotted: how far the coin went isn't known.
 - **How the data was written:** with the builder's own code, as the full build can't run here. The area was made from Natural Earth's provinces with the map's own code and added to `today.json`. The next full build may order these entries differently.
+
+## The shekels of Tyre and Sidon under Persia (2027-01-01, R-184)
+
+Asked for by the user, from the Parthian drachm's page, which names the Attic and Phoenician standards.
+
+**Which coin each standard opens** (`currency-links.ts`):
+
+- **Attic:** Athens's drachma.
+- **Phoenician:** the Ptolemaic drachm, 3.55 g. [Wikipedia](https://en.wikipedia.org/wiki/Ptolemaic_coinage) has “Phoenician weight, also known as Ptolemaic weight”. “The Phoenician” alone opens it only where the same sentence has spoken of a standard and nothing follows the name.
+- **The quotation is of 1911.** [Sellwood (1983)](https://www.cambridge.org/core/books/abs/cambridge-history-of-iran/parthian-coins/8983096E4998F18E4F7824939FE82340) derives the Parthian standard from the Attic, and [Tandon](https://people.bu.edu/ptandon/Paratarajas.pdf) shows it growing lighter. The page now says so.
+
+**Weights** are medians in the KBR's [SILVER](https://silver.kbr.be/Tyre) database, read on its pages. **Silver** is from [Elayi (2016)](https://open.rstfen.cnr.it/index.php/rsf/article/view/46), pp. 77–78, and [Duyrat and Ponting](https://ora.ox.ac.uk/objects/uuid:d012fdb4-bd65-4a73-ae9b-db8fcaaf40d4), p. 10, both read through a page-fetching tool.
+
+| Coin                 | Years (BCE) | Weight, g | Silver                             | Silver, g (derived) | Tier |
+| -------------------- | ----------- | --------- | ---------------------------------- | ------------------- | ---- |
+| Tyre, shekel         | 450–426     | 13.60     | “Very pure”, taken as 97%          | 13.2                | D    |
+|                      | 425–394     | 13.40     | Between very pure and 65.9%: 82.5% | 11.1                | D    |
+|                      | 393–358     | 13.30     | Often 25–30% copper: 72.5%         | 9.6                 | D    |
+|                      | 357–333     | 8.60      | 99%                                | 8.5                 | C    |
+| Sidon, double shekel | 435–402     | 28.00     | 0.51–6.6% copper: 96.5%            | 27.0                | C    |
+|                      | 401–373     | 27.60     | The same                           | 26.6                | C    |
+|                      | 372–366     | 27.60     | Falling to 74.2%; the middle       | 23.6                | D    |
+|                      | 365–333     | 25.70     | 99%                                | 25.4                | C    |
+
+- **Two cities, two currencies.** From 357 BCE Sidon's shekel weighed 12.8 g and Tyre's 8.6.
+- **The early Tyrian shekel isn't the later one** (`X-XTY`, 126 BCE – 66 CE). Tyre struck the coins of Alexander and of later kings between them. The later weight came with the kings' second coinage at Tyre, “no longer Attic, but approximates to the Ptolemaic”, and went on “even after Tyre regained its freedom” (Rogers 1927, a search engine's copy).
+- **Ends:** Alexander's coins replaced both in 333/332 BCE.
+- **The map** shows today's South Lebanon, dotted, for both.
+- **How the data was written:** with the builder's own code, as the full build can't run here.

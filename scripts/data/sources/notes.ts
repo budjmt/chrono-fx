@@ -203,6 +203,36 @@ export const NOTES: Note[] = [
 		]
 	},
 	{
+		id: 'X-XPA',
+		text: 'The book quoted here is of 1911. Later work derives the Parthian standard from the Attic, and has the drachm growing lighter little by little, from about 4.1 g to 3.5 g.',
+		cites: [
+			read(
+				'Sellwood, D. (1983). Parthian coins. In E. Yarshater (Ed.), The Cambridge History of Iran, pp. 277–298, summary',
+				'https://www.cambridge.org/core/books/abs/cambridge-history-of-iran/parthian-coins/8983096E4998F18E4F7824939FE82340',
+				'The weight standard employed derived from the Attic system so that in the 3rd century B.C. the drachm weighed about 4 grammes.'
+			),
+			read(
+				'Tandon, P., New Light on the Pāratarājas, p. 32',
+				'https://people.bu.edu/ptandon/Paratarajas.pdf',
+				'The chart shows clearly the decline in the average weight of the Parthian drachm, from a high of around 4.1g at the time of Arsakes I'
+			)
+		]
+	},
+	{
+		id: 'X-XTP',
+		text: 'This isn’t the Tyrian shekel of 126 BCE and after. Two centuries lie between them, in which Tyre struck the coins of Alexander and of later kings. The early shekel lost a third of its weight about 357 BCE; the later one is heavier, on a weight that came from the Ptolemies.',
+		cites: [
+			read(
+				'Rogers, E. (1927). The Second and Third Seleucid Coinage of Tyre. Numismatic Notes and Monographs, 34. New York: American Numismatic Society',
+				'https://numismatics.org/digitallibrary/ark:/53695/nnan66206',
+				[
+					'The remarkable feature of the second coinage of Tyre is the weight. It is no longer Attic, but approximates to the Ptolemaic.',
+					'At all events the same standard was continued, even after Tyre regained its freedom'
+				]
+			)
+		]
+	},
+	{
 		id: 'X-XRB',
 		text: 'Fines at Rome were set in oxen and sheep. The Aternian law of 454 BCE gave each a value in bronze, and by 430 BCE fines were paid in bronze itself. The years here are those between the two laws; the custom is older.',
 		cites: CATTLE_MONEY_QUOTES['X-XRB']!

@@ -222,8 +222,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-181](#r-181) | Cattle as money: what is left to check                                           | P3  | open       |             |                                              |
 | [R-182](#r-182) | Coins of the Persian governors, and Croesus's silver                             | P3  | open       |             |                                              |
 | [R-183](#r-183) | Rates and prices for 2026, now that it has ended                                 | P1  | open       |             |                                              |
+| [R-184](#r-184) | Phoenician shekels of Tyre and Sidon, and links from coin standards              | P3  | open       |             |                                              |
 
-Next free ID: **R-184**.
+Next free ID: **R-185**.
 
 ---
 
@@ -8259,3 +8260,20 @@ Until 31 December 2026 a side set to 2026 meant "now". Since then it is a past y
 
 - **Rates:** the year's averages, from the sources the full build reads, which needs a place where they can be reached.
 - **Prices:** most countries' 2026 indices come out during 2027.
+
+<a id="r-184"></a>
+
+### R-184 · Phoenician shekels of Tyre and Sidon, and links from coin standards
+
+P3 · Suited to: any · Origin: user questions of 2027-01-01 · No brief
+
+**Done 2027-01-01 (Claude Code):** both links, a note beside the quotation, and two currencies: the early Tyrian shekel (`X-XTP`, 450–333 BCE) and the Sidonian double shekel (`X-XSI`, 435–333 BCE). [The evidence](m0-data-sources.md#the-shekels-of-tyre-and-sidon-under-persia-2027-01-01-r-184) has the weights and the silver.
+
+**Open:**
+
+- **When Tyre's silver fell.** It went from very pure to 65.9% before about 357 BCE; no year is given for the start. Elayi and others (2008), _Numismatic Chronicle_ 168, 15–20, has the coins analysed one by one.
+- **Sidon's copper.** Duyrat and Ponting give up to 6.6% before about 365 BCE, and Elayi 25.8% in 366. Both rest on Elayi and others (2007), _American Journal of Numismatics_ 19, 1–8, to be read.
+- **The Parthian drachm's value falls too.** The app has 3.85 g for every year; [Tandon](https://people.bu.edu/ptandon/Paratarajas.pdf), p. 32, plots averages from about 4.1 to 3.5 g.
+- **Byblos and Arwad** struck their own coins as well.
+- **To check on the page:** Rogers (1927), whose site shows a check for robots. Its words come from a search engine's copy.
+- **Pictures** are chosen for both and come with the next full build.

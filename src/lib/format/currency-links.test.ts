@@ -483,6 +483,21 @@ describe('currencies named in text', () => {
 		]);
 	});
 
+	it('opens the coin a weight standard is named for, also where its word is left out', () => {
+		const head =
+			'The coins are of silver and bronze, the former struck at first on the Attic standard, which was afterwards reduced, or, it may be, superseded by the Phoenician. The chief denomination is the drachm.';
+		expect(found(head, [], 'X-XPA')).toEqual(['Attic standard=X-XAR', 'Phoenician=X-EGD']);
+		expect(found('minted on the Attic weight standard', [], 'X-AFB')).toEqual([
+			'Attic weight standard=X-XAR'
+		]);
+		for (const other of [
+			'The city was taken from the Phoenician.',
+			'superseded by the Phoenician traders, whose standard of living rose',
+			'a high standard. It passed to the Phoenician.'
+		])
+			expect(found(other, [], 'X-XPA'), other).toEqual([]);
+	});
+
 	it('leaves out the currency whose own text it is, by any of its codes', () => {
 		expect(found('AFA became AFN, worth one euro', [], 'AFN')).toEqual(['euro=EUR']);
 	});

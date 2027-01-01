@@ -1991,6 +1991,52 @@ export const ANCIENT: Currency[] = [
 		metal: 'XAG'
 	},
 	{
+		id: 'X-XTP',
+		name: 'Early Tyrian shekel',
+		aliases: [
+			'shekel',
+			'sheqel',
+			'Tyre',
+			'Phoenicia',
+			'Phoenician shekel',
+			'Melqart',
+			'Achaemenid'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// Tyre's own coins under Persia (R-184), until Alexander took the city in 332 BCE. Apart from the
+		// shekel of 126 BCE on (X-XTY), which took its weight from the Ptolemies'.
+		validFrom: -449,
+		validTo: -332,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
+		id: 'X-XSI',
+		name: 'Sidonian double shekel',
+		aliases: [
+			'double shekel',
+			'dishekel',
+			'shekel',
+			'sheqel',
+			'Sidon',
+			'Phoenicia',
+			'Baalshillem',
+			'Abdashtart',
+			'Straton',
+			'Achaemenid'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// From its first double shekels (R-184) until the mint struck Alexander's coins, 333/332 BCE.
+		validFrom: -434,
+		validTo: -332,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
 		id: 'X-XPS',
 		name: 'Persian siglos',
 		aliases: [
@@ -14530,6 +14576,154 @@ const TARSUS_STANDARDS: Standard[] = [
 		TARSUS_WEIGHTS('Tarsos, Mazaios 102 10.68 10.75 0.34 0.32 0.03', 'Mazaios 361/0 – 334 BC')
 	])
 ];
+
+/** A mint's median weight in the KBR's database of ancient silver coins (R-184). */
+const SILVER_MEDIAN = (title: string, grams: string) =>
+	read(
+		`SILVER (KBR, Brussels), “${title}”`,
+		`https://silver.kbr.be/${encodeURI(title.replaceAll(' ', '_'))}`,
+		`Median weight in grams ${grams}`
+	);
+const ELAYI_2016 = 'https://open.rstfen.cnr.it/index.php/rsf/article/view/46';
+/** Its English abstract, and the French text, pp. 77–78. */
+export const ELAYI_DEVALUED = read(
+	'Elayi, J. (2016). L’impact de la guerre navale sur l’économie des cités phéniciennes. Rivista di Studi Fenici, 44, 73–80, abstract',
+	ELAYI_2016,
+	[
+		'One after another, the kings of Sidon, Tyre and Arwad began to devalue their coinages in order to reap the benefits of the reduction in silver and thus replenish State coffers.',
+		'The king of Sidon gradually decreased the silver percentage of his double shekels down to 74.2%, while the king of Tyre went as far as changing the standard'
+	]
+);
+const ELAYI_TEXT = (page: number, quote: string | string[]) =>
+	read(
+		`Elayi, J. (2016). L’impact de la guerre navale sur l’économie des cités phéniciennes. Rivista di Studi Fenici, 44, p. ${page}`,
+		'https://open.rstfen.cnr.it/index.php/rsf/article/download/46/24/192',
+		quote
+	);
+const DUYRAT_PONTING = (quote: string) =>
+	read(
+		'Duyrat, F., & Ponting, M., North and South: two regional cultures of silver minting in the Levant, p. 10',
+		'https://ora.ox.ac.uk/objects/uuid:d012fdb4-bd65-4a73-ae9b-db8fcaaf40d4',
+		quote
+	);
+const PHOENICIAN = 'elayi-2016';
+/** Tyre's shekel under Persia: debased at an unknown pace to 65.9%, then light and nearly pure. */
+const EARLY_TYRE_STANDARDS: Standard[] = [
+	{
+		years: [-449, -425],
+		grams: 13.6 * 0.97,
+		low: 13.6 * 0.94,
+		high: 13.6 * 0.99,
+		tier: 'D',
+		how: `The first shekels: a median of 13.60 g, of “very pure silver” (“un argent très pur”), taken as 97%: ${(13.6 * 0.97).toFixed(1)} g of silver (derived). No figure is given, so D.`,
+		cites: [
+			SILVER_MEDIAN('Tyre, silver, shekels (450-425 BCE)', '13.60'),
+			ELAYI_TEXT(78, 'à partir d’un argent très pur, jusqu’à tomber à 65,9%')
+		],
+		source: PHOENICIAN
+	},
+	{
+		years: [-424, -393],
+		grams: 13.4 * 0.825,
+		low: 13.4 * 0.659,
+		high: 13.4 * 0.99,
+		tier: 'D',
+		how: `A median of 13.40 g, its silver falling from very pure to 65.9% by about 357 BCE. When it fell isn’t known, so the middle is taken, 82.5%: ${(13.4 * 0.825).toFixed(1)} g (derived), within a wide range.`,
+		cites: [
+			SILVER_MEDIAN('Tyre, silver, shekels (425-394 BCE)', '13.40'),
+			ELAYI_TEXT(78, 'à partir d’un argent très pur, jusqu’à tomber à 65,9%')
+		],
+		source: PHOENICIAN
+	},
+	{
+		years: [-392, -357],
+		grams: 13.3 * 0.725,
+		low: 13.3 * 0.659,
+		high: 13.3 * 0.75,
+		tier: 'D',
+		how: `A median of 13.30 g with often 25–30% copper, so 72.5% silver: ${(13.3 * 0.725).toFixed(1)} g (derived), down to 65.9% at the end.`,
+		cites: [
+			SILVER_MEDIAN('Tyre, silver, shekels (393-358 BCE)', '13.30'),
+			DUYRAT_PONTING('is otherwise often around 25-30%'),
+			ELAYI_TEXT(78, 'de 65,9 à 99%')
+		],
+		source: PHOENICIAN
+	},
+	{
+		years: [-356, -332],
+		grams: 8.6 * 0.99,
+		low: 8.6 * 0.98,
+		high: 8.77 * 0.99,
+		tier: 'C',
+		how: `From about 357 BCE a lighter shekel of nearly pure silver: a median of 8.60 g at 99%, ${(8.6 * 0.99).toFixed(2)} g of silver (derived). Elayi has 8.77 g for the standard.`,
+		cites: [
+			SILVER_MEDIAN('Tyre, silver, shekels (357-333 BCE)', '8.60'),
+			ELAYI_TEXT(78, ['de 65,9 à 99%', 'de 13,56 à 8,77 g'])
+		],
+		source: PHOENICIAN
+	}
+];
+/** Sidon's double shekel: good silver, a debasement from 372 BCE, and a lighter, purer coin from 365. */
+const SIDON_STANDARDS: Standard[] = [
+	...(
+		[
+			[[-434, -401], 28, 'Sidon (uncertain king), silver, double shekels (425-402 BCE)', '28.00'],
+			[[-400, -372], 27.6, 'Sidon (Baalshillem II), silver, double shekels (401-365 BCE)', '27.60']
+		] as const
+	).map(([years, grams, title, median]): Standard => ({
+		years: [...years],
+		grams: grams * 0.965,
+		low: grams * 0.934,
+		high: grams * 0.995,
+		tier: 'C',
+		how: `A median of ${median} g with 0.51–6.6% copper, the middle taken: 96.5% silver, ${(grams * 0.965).toFixed(1)} g (derived).`,
+		cites: [
+			SILVER_MEDIAN(title, median),
+			DUYRAT_PONTING(
+				'In Sidon, copper additions range from 0.51 to 6.6% before the standard devaluation of c. 365 BC'
+			)
+		],
+		source: PHOENICIAN
+	})),
+	{
+		years: [-371, -365],
+		grams: (27.6 * (0.965 + 0.742)) / 2,
+		low: 27.6 * 0.742,
+		high: 27.6 * 0.965,
+		tier: 'D',
+		how: `Debased step by step from 372 BCE, to 74.2% silver in 366. The middle stands for these years: ${((27.6 * (0.965 + 0.742)) / 2).toFixed(1)} g of silver in 27.6 g (derived).`,
+		cites: [
+			ELAYI_TEXT(77, [
+				'Mais à partir de 372, il fut obligé de diminuer progressivement le titre en argent de ses monnaies',
+				'qui tomba à la fin de son règne, en 366, à 74,2%'
+			]),
+			SILVER_MEDIAN('Sidon (Baalshillem II), silver, double shekels (401-365 BCE)', '27.60')
+		],
+		source: PHOENICIAN
+	},
+	{
+		years: [-364, -332],
+		grams: 25.7 * 0.99,
+		low: 25.6 * 0.982,
+		high: 25.8 * 0.99,
+		tier: 'C',
+		how: `From 365 BCE a lighter coin of nearly pure silver: medians of 25.6 to 25.8 g for each ruler, taken as 25.7 g at 99%: ${(25.7 * 0.99).toFixed(1)} g of silver (derived).`,
+		cites: [
+			SILVER_MEDIAN('Sidon (`Abd`aštart), silver, double shekels (365-352 BCE)', '25.70'),
+			SILVER_MEDIAN('Sidon (Mazday), silver, double shekels (353-333 BCE)', '25.60'),
+			SILVER_MEDIAN('Sidon (`Abd`aštart II), silver, double shekels (342-333 BCE)', '25.80'),
+			ELAYI_TEXT(77, 'de 74,2 à 99%')
+		],
+		source: PHOENICIAN
+	}
+];
+/** What both cities' coins looked like, for their histories. */
+export const PHOENICIAN_COINS = (quote: string | string[]) =>
+	read(
+		'CoinWeek, “CoinWeek Ancient Coin Series: Coinage of the Phoenicians”',
+		'https://coinweek.com/ancient-phoenician-coins/',
+		quote
+	);
 const SELEUCID_STANDARDS: Standard[] = [
 	{
 		years: [-311, -62],
@@ -17217,6 +17411,8 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XLS', hub: 'XAG', reach: 0, anchors: anchorsOf(LYDIAN_SILVER) },
 	{ id: 'X-XPS', hub: 'XAG', reach: 0, anchors: anchorsOf(SIGLOS_STANDARDS) },
 	{ id: 'X-XCI', hub: 'XAG', reach: 0, anchors: anchorsOf(TARSUS_STANDARDS) },
+	{ id: 'X-XTP', hub: 'XAG', reach: 0, anchors: anchorsOf(EARLY_TYRE_STANDARDS) },
+	{ id: 'X-XSI', hub: 'XAG', reach: 0, anchors: anchorsOf(SIDON_STANDARDS) },
 	{ id: 'X-XSE', hub: 'XAG', reach: 0, anchors: anchorsOf(SELEUCID_STANDARDS) },
 	{ id: 'X-XPA', hub: 'XAG', reach: 0, anchors: anchorsOf(PARTHIAN_STANDARDS) },
 	{ id: 'X-INA', hub: 'XAG', reach: 0, anchors: anchorsOf(KARSHAPANA_STANDARDS) },

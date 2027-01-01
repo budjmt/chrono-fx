@@ -6085,6 +6085,23 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(run(1, 'X-XCI', -350, 'X-XPS', -350, 'cti')), 2, 0.05);
 		for (const year of [-386, -332])
 			expect(run(1, 'X-XCI', year, 'XAG', year, 'cti').ok).toBe(false);
+		// Tyre and Sidon under Persia (R-184): debased, then lighter and nearly pure.
+		near(g('X-XTP', -440, 'XAG'), 13.6 * 0.97, 1e-5);
+		near(g('X-XTP', -380, 'XAG'), 13.3 * 0.725, 1e-5);
+		near(g('X-XTP', -340, 'XAG'), 8.6 * 0.99, 1e-5);
+		near(g('X-XSI', -430, 'XAG'), 28 * 0.965, 1e-5);
+		near(g('X-XSI', -368, 'XAG'), (27.6 * (0.965 + 0.742)) / 2, 1e-5);
+		near(g('X-XSI', -340, 'XAG'), 25.7 * 0.99, 1e-5);
+		for (const [id, year, tier] of [
+			['X-XTP', -380, 'D'],
+			['X-XTP', -340, 'C'],
+			['X-XSI', -368, 'D'],
+			['X-XSI', -340, 'C']
+		] as const)
+			expect(run(1, id, year, 'XAG', year, 'cti'), `${id} ${year}`).toMatchObject({ tier });
+		// A double shekel of Sidon was three of Tyre's lighter shekels; the later Tyrian shekel is another coin.
+		near(amount(run(1, 'X-XSI', -340, 'X-XTP', -340, 'cti')), 3, 0.01);
+		expect(run(1, 'X-XTP', -200, 'XAG', -200, 'cti').ok).toBe(false);
 		near(g('X-XPS', -450, 'XAG'), 5.5 * 0.975, 1e-5);
 		expect(run(1, 'X-XPS', -450, 'XAG', -450, 'cti')).toMatchObject({ tier: 'C' });
 		near(g('X-XPS', -350, 'XAG'), 5.5 * 0.945, 1e-5);

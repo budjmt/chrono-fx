@@ -1101,6 +1101,8 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-XSN': ['IR', 'IQ'], // the Sasanian empire
 	'X-XLY': ['TR'], // Lydia, in western Anatolia
 	'X-XLS': ['TR'], // its silver (R-182)
+	'X-XTP': ['LB'], // Tyre (R-184)
+	'X-XSI': ['LB'], // Sidon (R-184)
 	'X-XCI': ['TR'], // the Persian governors' silver at Tarsus, in southern Turkey (R-182)
 	'X-XPS': ['IR', 'TR', 'IQ', 'EG'], // the Achaemenid empire, as the daric
 	'X-XSE': ['SY', 'IQ', 'IR', 'TR', 'LB'], // the Seleucid empire
@@ -1284,6 +1286,8 @@ export const PLACES: Record<string, string[]> = {
 	'X-XLY': ['Lydia'],
 	'X-XLS': ['Lydia'],
 	'X-XCI': ['Tarsus', 'Cilicia'],
+	'X-XTP': ['Tyre'],
+	'X-XSI': ['Sidon'],
 	'X-XPA': ['Parthia'],
 	'X-INA': ['Ganges'],
 	'X-XFF': ['Florence'],
@@ -7732,6 +7736,18 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		file: 'Monnaie - Drachme, argent, Séleucie du Tigre, Mésopotamie, Séleucos I Nikator - btv1b85667148 (1 of 2).jpg',
 		shape: 'coin',
 		alt: 'Drachm of Seleucus I, Seleucia on the Tigris, 305–281 BCE (Bibliothèque nationale de France)'
+	},
+	'X-XTP': {
+		file: 'Gallica-BNF Monnaie 1 4 de sicle (...)Tyr Phénicie btv1b10322884x.jpg',
+		shape: 'coin',
+		crop: { x: 0.02, y: 0.06, width: 0.46, height: 0.86 },
+		alt: 'Quarter-shekel of Tyre, about 437–425 BCE: a dolphin over waves, with a murex shell below (Bibliothèque nationale de France)'
+	},
+	'X-XSI': {
+		file: 'Dishekelsmall-crop obv-horz.jpg',
+		shape: 'coin',
+		crop: { x: 0.04, y: 0.06, width: 0.45, height: 0.63 },
+		alt: 'Double shekel of Baalshillem II of Sidon, about 401–365 BCE: a war galley over waves'
 	},
 	'X-XCI': {
 		file: 'Persischer Satrap- Tarkuwarma-Datames - Münzkabinett, Berlin - 5477714.jpg',

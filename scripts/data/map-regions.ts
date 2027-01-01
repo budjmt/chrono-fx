@@ -426,6 +426,8 @@ export const REGIONS: Record<CurrencyId, string[]> = {
 	'X-MXH': ['MX-OAX', 'MX-GRO'],
 	'X-BOC': ['BO-P'],
 	'X-CLT': ['CL-LL'],
+	'X-XTP': ['LB-JA'], // R-184: Tyre and Sidon both lie in today's South Lebanon
+	'X-XSI': ['LB-JA'],
 	'X-XCI': [CILICIA], // R-182: how far beyond Tarsus the governors' coin went isn't known
 	'X-PYH': ['AR-W'], // Corrientes, with all Paraguay (ALSO)
 	'X-VER': ['VE-A', 'VE-X', 'VE-M', 'VE-O'], // Caracas and Margarita

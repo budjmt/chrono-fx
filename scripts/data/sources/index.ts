@@ -6765,6 +6765,24 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-15'
 		}
 	},
+	'elayi-2016': {
+		id: 'elayi-2016',
+		name: 'J. Elayi (2016) and the KBR’s SILVER database: the shekels of Tyre and Sidon under Persia',
+		url: 'https://open.rstfen.cnr.it/index.php/rsf/article/view/46',
+		license: 'Elayi: CC BY-NC-ND 4.0; SILVER: figures cited as facts',
+		ref: {
+			type: 'article',
+			author: 'Elayi, J.',
+			date: '2016',
+			title: 'L’impact de la guerre navale sur l’économie des cités phéniciennes',
+			container: 'Rivista di Studi Fenici',
+			volume: '44',
+			pages: '73–80',
+			detail: 'pp. 77–78 for the silver; median weights from SILVER (KBR, Brussels)',
+			url: 'https://open.rstfen.cnr.it/index.php/rsf/article/view/46',
+			retrieved: '2027-01-01'
+		}
+	},
 	'tarsus-staters': {
 		id: 'tarsus-staters',
 		name: 'Dismounting Rider (P. Veselý): weights of the Persian governors’ staters of Tarsus',

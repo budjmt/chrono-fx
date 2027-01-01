@@ -666,7 +666,51 @@ const TARSUS_TAKEN_REF: Reference = {
 	retrieved: '2027-01-01'
 };
 
+/** What followed the coins of Tyre and Sidon (R-184). */
+const TYRE_TAKEN = read(
+	'American Numismatic Association (September 2021). Tyre’s “Holy” Shekels. Ancient & Medieval Coins',
+	'https://digitaleditions.walsworth.com/publication/?i=723275&article_id=4090723&view=articleBrowser',
+	'After Alexander’s conquest, the Tyrian mint was repurposed to strike gold and silver coins of his design on the Attic weight standard.'
+);
+const TYRE_TAKEN_REF: Reference = {
+	type: 'webpage',
+	author: 'American Numismatic Association',
+	date: '2021-09',
+	title: 'Tyre’s “Holy” Shekels',
+	container: 'Ancient & Medieval Coins',
+	url: TYRE_TAKEN.url!,
+	retrieved: '2027-01-01'
+};
+const SIDON_TAKEN = read(
+	'Le Rider, G. (2007). Alexander the Great: Coinage, Finances, and Policy, contents, p. 113',
+	'https://www.degruyterbrill.com/document/doi/10.70249/9798893983036-toc/pdf',
+	'The Sidon Mint Began Striking Alexander Tetradrachms in 333/332'
+);
+const SIDON_TAKEN_REF: Reference = {
+	type: 'book',
+	author: 'Le Rider, G.',
+	date: '2007',
+	title: 'Alexander the Great: Coinage, Finances, and Policy',
+	detail: 'p. 113, as its contents have it',
+	url: SIDON_TAKEN.url!,
+	retrieved: '2027-01-01'
+};
+
 export const LINEAGE_SOURCES: Source[] = [
+	{
+		id: 'ana-tyre-2021',
+		name: 'American Numismatic Association (2021) — Tyre’s “holy” shekels',
+		url: TYRE_TAKEN.url!,
+		license: 'Copyright; facts cited, with short quotes',
+		ref: TYRE_TAKEN_REF
+	},
+	{
+		id: 'le-rider-2007',
+		name: 'Le Rider, Alexander the Great: Coinage, Finances, and Policy',
+		url: SIDON_TAKEN.url!,
+		license: 'Copyright; facts cited, with short quotes',
+		ref: SIDON_TAKEN_REF
+	},
 	{
 		id: 'silver-kbr',
 		name: 'SILVER, the KBR’s database of ancient silver coins — Tarsus under Datames',
@@ -6063,6 +6107,22 @@ export const LINEAGE: LineageLink[] = [
 		ref: TARSUS_TAKEN_REF,
 		informational: true,
 		note: 'Alexander took Tarsus in 333 BCE: “He took over the mint at Tarsus and used its die engravers and facilities to produce first silver tetradrachms”. By silver, 4.31 g against about 10.1 g, 0.43 of a stater to his drachma (derived). His governor Balacrus went on striking staters of the Persian kind until about 323 BCE. Each converts by its own silver, not through this link.'
+	}),
+	link('X-XTP', 'X-XAL', '-0331', 0.506, 'D', {
+		source: 'ana-tyre-2021',
+		citation: TYRE_TAKEN.citation,
+		url: TYRE_TAKEN.url,
+		ref: TYRE_TAKEN_REF,
+		informational: true,
+		note: 'Alexander took Tyre in 332 BCE, and “the Tyrian mint was repurposed to strike gold and silver coins of his design on the Attic weight standard”. By silver, 4.31 g against about 8.5 g, 0.51 of a shekel to his drachma (derived). Each converts by its own silver, not through this link.'
+	}),
+	link('X-XSI', 'X-XAL', '-0331', 0.169, 'D', {
+		source: 'le-rider-2007',
+		citation: SIDON_TAKEN.citation,
+		url: SIDON_TAKEN.url,
+		ref: SIDON_TAKEN_REF,
+		informational: true,
+		note: '“The Sidon Mint Began Striking Alexander Tetradrachms in 333/332”. By silver, 4.31 g against about 25.4 g, 0.17 of a double shekel to his drachma (derived). Each converts by its own silver, not through this link.'
 	}),
 	link('X-XPS', 'X-XAR', '-0329', 1.21, 'D', {
 		...WIKI('Daric', '2026-12-15'),

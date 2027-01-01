@@ -5,7 +5,7 @@
  * against the source by `pnpm data:citations`. Parts of one excerpt are shown joined by "[…]",
  * where a footnote mark or some words are left out.
  */
-import { ANU_SIGLOS, TARSUS_EGYPT } from './ancient.js';
+import { ANU_SIGLOS, ELAYI_DEVALUED, PHOENICIAN_COINS, TARSUS_EGYPT } from './ancient.js';
 import { CATTLE_MONEY_PASSAGES } from './cattle-money.js';
 import { cigManchuria, slatin } from './collector-currencies.js';
 import { bechhofer, NORTH_NOTES, NORTH_OLD } from './civil-war-roubles.js';
@@ -2358,6 +2358,31 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-XCI',
 		excerpts: [en(TARSUS_EGYPT)]
+	},
+	{
+		id: 'X-XTP',
+		excerpts: [
+			en(
+				PHOENICIAN_COINS([
+					'Early Tyrian coins show a dolphin leaping over waves on the obverse and an owl',
+					'with a crook and flail–symbols of the Egyptian god Osiris',
+					'Later coins of Tyre replace the dolphin, or supplement it, with an image of the city’s patron deity Melkart (or Melqarth) holding a bow and riding on a hippocamp'
+				])
+			),
+			en(ELAYI_DEVALUED)
+		]
+	},
+	{
+		id: 'X-XSI',
+		excerpts: [
+			en(
+				PHOENICIAN_COINS([
+					'In the fourth century BCE, Sidon issued heavy double-shekels (about 26 grams; nearly an ounce of silver) retaining the warship over zig-zag waves but bearing a new reverse design of the Persian king riding in a chariot with a driver, followed closely behind by a smaller figure of the king of Sidon–on foot.',
+					'During this period, Sidonian coins begin to carry a date, with numerals expressing the king’s year of reign.'
+				])
+			),
+			en(ELAYI_DEVALUED)
+		]
 	},
 	{
 		id: 'X-XPS',
