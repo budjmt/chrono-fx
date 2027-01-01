@@ -978,6 +978,9 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			expect(index.get(id)?.symbolSource, id).toBe('document');
 		}
 		expect(index.get('X-DEL')?.drawn).toContain('Lübeck');
+		// Drawn over the word, as its own printers wrote it.
+		expect(index.get('X-DKM')).toMatchObject({ symbol: 'Marck', symbolSource: 'document' });
+		expect(index.get('X-DKM')?.drawn).toContain('Junicode');
 		// Its text is letters, which can be copied and typed back.
 		const lubeck = index.get('X-DEL')!;
 		expect(formatMoney(5.5, moneyOf(lubeck), 'en-US')).toBe('Mk.\u00a05 8ß');

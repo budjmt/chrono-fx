@@ -18250,10 +18250,12 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 	'X-DKM': {
 		position: 'after',
 		space: true,
+		drawn:
+			'The sign for the mark in Danish print, an “m” joined to a looped flourish, as the medievalists’ font Junicode has it; in a Copenhagen arithmetic of 1576 the flourish is rounder and ends in a curl. Unicode has no character for it, so the text underneath is “Marck”, the word as the same book prints it',
 		cite: read(
-			'Medelby, En liden Børne Forklaring (Copenhagen, 1597), on what a shekel is worth; image 420',
-			'https://archive.org/details/den-kbd-pil-130018161193-001/page/n420',
-			'som en halff Daler / eller To Marck Danske'
+			'En ny Regnekonstis Bog (Copenhagen: Gutterwitz and Stöckelmann, 1576), on a merchant’s debt; image 112',
+			'https://archive.org/details/den-kbd-pil-130018166675-001/page/n112',
+			'EN Kiøbmand er en anden Mand 2000 [mark sign] skyldig'
 		)
 	},
 	'X-USC': {
@@ -22143,7 +22145,20 @@ export const CITED_SYMBOLS: Record<
 			'Medelby, En liden Børne Forklaring (Copenhagen, 1597), on what a shekel is worth; image 420',
 			'https://archive.org/details/den-kbd-pil-130018161193-001/page/n420',
 			'som en halff Daler / eller To Marck Danske'
-		)
+		),
+		also: [
+			read(
+				'En ny Regnekonstis Bog (Copenhagen: Gutterwitz and Stöckelmann, 1576), on the units of the Rule of Three; image 213',
+				'https://archive.org/details/den-kbd-pil-130018166675-001/page/n213',
+				'Tal / Daler / Marck / Skilling'
+			),
+			read(
+				'En ny Regnekonstis Bog (1576), with the sign; image 112',
+				'https://archive.org/details/den-kbd-pil-130018166675-001/page/n112',
+				'2000 [mark sign] skyldig'
+			)
+		],
+		note: 'Danish print of the time writes the mark as the word “Marck”, or with a sign of its own beside “ß” for the skilling. The sign has no character in Unicode, so the app draws it over the word.'
 	},
 	'X-USC': {
 		symbol: 'dol.',
