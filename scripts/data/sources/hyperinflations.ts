@@ -34,8 +34,12 @@ import { AT_1919_RATES, EE_1919_RATES, HU_1919_RATES } from './gap-years-fx.js';
 import {
 	BOLIVIANO_MONTHS,
 	CEDI_1983,
-	COUPON_MONTHS,
-	COUPON_MONTHS_NOTE
+	COUPON_AUGUST,
+	COUPON_AUGUST_NOTE,
+	COUPON_OFFICIAL_MONTHS,
+	COUPON_OFFICIAL_NOTE,
+	COUPON_STREET_MONTHS,
+	COUPON_STREET_NOTE
 } from './gap-years-r174.js';
 import { RU_MONTHLY_PRICES, RU_MONTHLY_RATES } from './soviet.js';
 import { PRIMORYE_MONTHLY } from './civil-war-roubles.js';
@@ -439,10 +443,25 @@ export const HYPERINFLATIONS: Hyperinflation[] = [
 		rates: [
 			{
 				currency: 'GEK',
-				source: 'wb-fsu-1995',
-				values: run(1993, 4, COUPON_MONTHS),
+				source: 'igpi-georgia-1993',
+				values: run(1993, 4, COUPON_STREET_MONTHS),
 				tier: 'D',
-				note: COUPON_MONTHS_NOTE
+				market: true,
+				note: COUPON_STREET_NOTE
+			},
+			{
+				currency: 'GEK',
+				source: 'nbg-coupon-days',
+				values: run(1993, 8, [COUPON_AUGUST]),
+				tier: 'C',
+				note: COUPON_AUGUST_NOTE
+			},
+			{
+				currency: 'GEK',
+				source: 'wb-fsu-1996',
+				values: run(1993, 9, COUPON_OFFICIAL_MONTHS),
+				tier: 'C',
+				note: COUPON_OFFICIAL_NOTE
 			}
 		]
 	},

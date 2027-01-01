@@ -10010,6 +10010,46 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://documents.worldbank.org/en/publication/documents-reports/documentdetail/271611468757191932'
 		}
 	},
+	'wb-fsu-1996': {
+		id: 'wb-fsu-1996',
+		name: 'World Bank, Statistical Handbook 1996: States of the Former USSR, table 7-1 for Georgia, pp. 189–190',
+		url: 'https://documents1.worldbank.org/curated/en/849321468753273923/pdf/multi0page.pdf',
+		license: '© 1996 World Bank, publicly disclosed; facts cited',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '1996',
+			title: 'Statistical Handbook 1996: States of the Former USSR',
+			detail: 'Georgia, table 7-1, pp. 189–190',
+			url: 'https://documents1.worldbank.org/curated/en/849321468753273923/pdf/multi0page.pdf'
+		}
+	},
+	'nbg-coupon-days': {
+		id: 'nbg-coupon-days',
+		name: 'National Bank of Georgia, Official Daily Exchange Rates, 1993–2000',
+		url: 'https://web.archive.org/web/20101221230231/http://www.nbg.gov.ge/uploads/exchangeratesunglisurad/official_daily_exchange_rates_19932000eng.xls',
+		license: 'Published by the National Bank of Georgia; facts cited',
+		ref: {
+			type: 'report',
+			author: 'National Bank of Georgia',
+			date: '2008',
+			title: 'Official Daily Exchange Rates, 1993–2000',
+			url: 'https://web.archive.org/web/20101221230231/http://www.nbg.gov.ge/uploads/exchangeratesunglisurad/official_daily_exchange_rates_19932000eng.xls'
+		}
+	},
+	'igpi-georgia-1993': {
+		id: 'igpi-georgia-1993',
+		name: 'Institute for Humanitarian and Political Studies (Moscow), political monitoring: Georgia, June 1993',
+		url: 'http://igpi.ru/monitoring/1047645476/jun1993/gruzia.html',
+		license: '© IGPI; facts cited',
+		ref: {
+			type: 'report',
+			author: 'Институт гуманитарно-политических исследований',
+			date: '1993',
+			title: 'Политический мониторинг: Грузия, июнь 1993',
+			url: 'http://igpi.ru/monitoring/1047645476/jun1993/gruzia.html'
+		}
+	},
 	'wb-arm-1996': {
 		id: 'wb-arm-1996',
 		name: 'World Bank, Armenia: Confronting poverty issues, Report No. 15693-AM, statistical annex, table 2',

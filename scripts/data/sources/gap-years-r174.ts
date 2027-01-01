@@ -2321,67 +2321,89 @@ export const R174_PEGS: Peg[] = [
 	}
 ];
 
-// ── Georgia's coupon, 1993–94 ─────────────────────────────────────────────────
-const GEORGIA_COUPON = book(
+// ── Georgia's coupon, 1993–95 ─────────────────────────────────────────────────
+const HANDBOOK_1996 = 'wb-fsu-handbook-1996';
+const COUPON_TABLE_1993_94 = book(
+	HANDBOOK_1996,
+	189,
+	'TABLE 7-1. Price indices and exchange rates'
+);
+const COUPON_TABLE_1995 = book(HANDBOOK_1996, 190, 'TABLE 7-1. Price indices and exchange rates');
+const COUPON_YEARS = book(
 	'wb-fsu-handbook-1995',
 	227,
 	'Data are from National bank of Georgia. An official exchange rates up to April, 1, 1993, are in rubles, after that - in coupons.'
 );
-const GEORGIA_AUGUST_1993 = read(
-	'FactCheck Georgia, “When he was the President of the National Bank of Georgia, Nodar Javakhishvili fought for the stability of our national currency”',
-	'https://factcheck.ge/en/story/18224-when-he-was-the-president-of-the-national-bank-of-georgia-nodar-javakhishvili-fought-for-the-stability-of-our-national-currency-and-he-managed-to-achieve-it',
-	'the value of USD 1 amounted to 5,690 coupons on 7 August 1993'
+const COUPON_DAYS = read(
+	'National Bank of Georgia, Official Daily Exchange Rates, 1993–2000 (spreadsheet, archived 2010), 7–31 August 1993',
+	'https://web.archive.org/web/20101221230231/http://www.nbg.gov.ge/uploads/exchangeratesunglisurad/official_daily_exchange_rates_19932000eng.xls',
+	'Official Daily Exchange Rates, 1993-2000'
 );
-const steadily = (a: number, b: number, share: number) => a * (b / a) ** share;
-/**
- * April 1993 to September 1994, at month ends. Read: the official rates of 1 July and 1 October 1993 and
- * of 1 January, April, July and October 1994 (handbook, table 3-2, p. 205, page image), each for the month
- * before, and 7 August 1993 for July. Between them, steady growth (derived); April and May 1993 from the
- * rouble’s 684 on 1 April.
- */
-export const COUPON_MONTHS: number[] = [
-	steadily(684, 1079, 1 / 3),
-	steadily(684, 1079, 2 / 3),
-	1079,
-	5690,
-	steadily(5690, 12_629, 1 / 2),
-	12_629,
-	steadily(12_629, 102_300, 1 / 3),
-	steadily(12_629, 102_300, 2 / 3),
-	102_300,
-	steadily(102_300, 384_000, 1 / 3),
-	steadily(102_300, 384_000, 2 / 3),
-	384_000,
-	steadily(384_000, 790_000, 1 / 3),
-	steadily(384_000, 790_000, 2 / 3),
-	790_000,
-	steadily(790_000, 2_300_000, 1 / 3),
-	steadily(790_000, 2_300_000, 2 / 3),
-	2_300_000
+const COUPON_PAR = read(
+	'World Bank, Georgia: Rehabilitation Credit, report P-6445-GE, 1994, PDF p. 6',
+	'https://documents1.worldbank.org/curated/en/799711468032946620/pdf/multi-page.pdf',
+	'introduced in April 1993 at a conversion rate of'
+);
+const COUPON_STREET = read(
+	'Институт гуманитарно-политических исследований, Политический мониторинг: Грузия, июнь 1993',
+	'http://igpi.ru/monitoring/1047645476/jun1993/gruzia.html',
+	'Наличный курс купона к доллару на черном рынке в Тбилиси колебался от 6,000 долларов США (за один купон) в начале июне, 7,000 долларов США к 10 июня и до 4,500 долларов США к 22 июня.'
+);
+const COUPON_CASH = read(
+	'Коммерсантъ, 20 December 1994, “Курсы национальных валют”',
+	'https://www.kommersant.ru/doc/98260',
+	'Грузинский купон 369 1 450 000 931 995,31 650-810 1 400 000-1 815 000 891 720-1 156 050 600-650 1 900 000-2 100 000'
+);
+const COUPON_BREAD = read(
+	'Papava V. The Georgian economy: from “shock therapy” to “social promotion”, PDF p. 8',
+	'https://papava.info/publications/V_Papava_The_Georgian_Economy_From_Shock_Therapy.pdf',
+	'Before the rise in the bread price one dollar was 5.3 million coupons; after the price rise it was 2.4 million coupons.'
+);
+const midway = (a: number, b: number) => Math.sqrt(a * b);
+/** The rouble's average for April 1993 (BIS), which a coupon was worth at par. */
+const COUPON_APRIL = 758;
+/** The mean of the three street rates of June 1993. */
+const COUPON_JUNE = (6000 + 7000 + 4500) / 3;
+/** April to July 1993. May and July are derived, each midway between dated figures. */
+export const COUPON_STREET_MONTHS = [
+	COUPON_APRIL,
+	midway(COUPON_APRIL, COUPON_JUNE),
+	COUPON_JUNE,
+	midway(4500, 5690)
 ];
-export const COUPON_MONTHS_NOTE = `The National Bank’s official rate at the end of the month. It is known for each quarter’s end and for 7 August 1993, used for July; the months between are filled in at a steady pace (derived). Market rates in early 1994 were up to three times as high, by the World Bank’s rounded figures. ${[GEORGIA_COUPON, GEORGIA_AUGUST_1993].map(citeText).join(' ')}`;
-const COUPON: CrossRate[] = (
-	[
-		[
-			1993,
-			12_280.4,
-			'The National Bank’s official rate for the year. It rose from 414.5 roubles on 1 January to 102,300 coupons a year later, so the coupon was worth far more than this in spring and far less in December.'
-		],
-		[
-			1994,
-			1_073_327,
-			'The National Bank’s official rate for the year. It rose from 102,300 on 1 January to 2.3 million on 1 October. Market rates from January to July were up to three times as high, by the World Bank’s rounded figures.'
-		]
-	] as const
-).map(([year, ratio, note]) => ({
-	id: 'GEK',
-	to: 'USD',
-	year,
-	ratio,
-	tier: 'D',
-	source: 'wb-fsu-1995',
-	note: `${note} ${citeText(GEORGIA_COUPON)}`
-}));
+/** The bank's daily rates for 7–31 August 1993, averaged (derived). The file begins on the 7th. */
+export const COUPON_AUGUST = (7 * 5690 + 7 * 6875 + 7 * 7274 + 4 * 8066) / 25;
+/** September 1993 to September 1995: handbook of 1996, table 7-1, pp. 189–190 (page images). */
+export const COUPON_OFFICIAL_MONTHS = [
+	...[11_739.5, 18_927, 34_987.4, 71_085.9],
+	...[144_415, 196_779, 289_398, 659_267, 912_258, 794_333],
+	...[821_290, 1_496_614, 2_110_000, 2_195_484, 1_816_533, 1_443_548],
+	...[1_290_161, ...Array<number>(8).fill(1_300_000)]
+];
+export const COUPON_STREET_NOTE = `The street’s rate, not the official one, which valued a coupon as a rouble (about 1,080 to the dollar in June). April is that par, at which coupons began. June is the mean of three black-market rates in Tbilisi. May is midway between them, and July midway between 22 June and the bank’s 5,690 of 7 August (derived). ${[COUPON_PAR, COUPON_STREET].map(citeText).join(' ')}`;
+export const COUPON_AUGUST_NOTE = `The average of the National Bank’s daily rates from 7 August (derived). The World Bank also has about 7,000 for the month. ${citeText(COUPON_DAYS)}`;
+export const COUPON_OFFICIAL_NOTE = `The National Bank’s official rate, averaged over the month. Cash rates in Moscow’s Kommersant were mostly within a tenth of it until the summer of 1994, then higher: 1.9–2.1 million against 1.45 million in December. A dollar reached 5.3 million just before the bread price rise of September 1994. ${[COUPON_TABLE_1993_94, COUPON_TABLE_1995, COUPON_CASH, COUPON_BREAD].map(citeText).join(' ')}`;
+const COUPON_1993 = [...COUPON_STREET_MONTHS, COUPON_AUGUST, ...COUPON_OFFICIAL_MONTHS.slice(0, 4)];
+const COUPON: CrossRate[] = [
+	{
+		id: 'GEK',
+		to: 'USD',
+		year: 1993,
+		ratio: COUPON_1993.reduce((a, b) => a + b, 0) / COUPON_1993.length,
+		tier: 'D',
+		source: 'wb-fsu-1996',
+		note: `The average of the coupon’s nine months, April to December (derived). It went from 758 to 71,000, so this is far off for either end of the year. The published yearly figure, 12,280.4, counts the rouble in January to March, and the coupon at par with it until July. ${[COUPON_TABLE_1993_94, COUPON_STREET].map(citeText).join(' ')}`
+	},
+	{
+		id: 'GEK',
+		to: 'USD',
+		year: 1994,
+		ratio: 1_073_327,
+		tier: 'D',
+		source: 'wb-fsu-1995',
+		note: `The National Bank’s official rate for the year, which is the average of its twelve months. It rose from 144,415 in January to 2.2 million in October. ${citeText(COUPON_YEARS)}`
+	}
+];
 
 export const R174_CROSS: CrossRate[] = [
 	...COUPON,
@@ -2582,7 +2604,16 @@ export const R174_CITES: { label: string; cite: Citation }[] = [
 	})),
 	...[AFEM, NIGERIA_1995, NIGERIA_1996].map((cite) => ({ label: 'NGN 1995–98', cite })),
 	...[TREASURY_BASIS, GUATEMALA_1985, BANGUAT].map((cite) => ({ label: 'GTQ 1985–86', cite })),
-	...[GEORGIA_COUPON, GEORGIA_AUGUST_1993].map((cite) => ({ label: 'GEK 1993–94', cite })),
+	...[
+		COUPON_TABLE_1993_94,
+		COUPON_TABLE_1995,
+		COUPON_YEARS,
+		COUPON_DAYS,
+		COUPON_PAR,
+		COUPON_STREET,
+		COUPON_CASH,
+		COUPON_BREAD
+	].map((cite) => ({ label: 'GEK 1993–95', cite })),
 	{ label: 'SVC 1985', cite: SALVADOR_1985 },
 	...[HAITI_1990, HAITI_1991].map((cite) => ({ label: 'HTG 1990–91', cite })),
 	...[GHANA_LICENCES, GHANA_COCOA, GHANA_OWN_DOLLARS, GHANA_PARALLEL, GHANA_CHITS].map((cite) => ({

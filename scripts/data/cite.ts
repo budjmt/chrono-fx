@@ -5367,6 +5367,12 @@ export const BOOKS = {
 		file: '.cache/books/wb-fsu-handbook-1995.pdf',
 		offset: 22
 	},
+	'wb-fsu-handbook-1996': {
+		citation: 'World Bank (1996). Statistical Handbook 1996: States of the Former USSR',
+		url: 'https://documents1.worldbank.org/curated/en/849321468753273923/pdf/multi0page.pdf',
+		file: '.cache/research/R-174/ge2/sh96.pdf',
+		offset: 18
+	},
 	'mc-projet-loi-777': {
 		citation:
 			'Gouvernement de Monaco, Projet de loi no. 777 modifiant la loi no. 739 du 16 mars 1963 sur le salaire, 2004',

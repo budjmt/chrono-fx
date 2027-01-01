@@ -623,7 +623,25 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'The National Bank of Georgia’s official rates for the coupon in 1993 and 1994, as printed by the World Bank: a rate for each year, and one for the first day of each quarter.'
+			'The National Bank of Georgia’s official rate for the coupon in 1994, as printed by the World Bank.'
+	},
+	'wb-fsu-1996': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The National Bank of Georgia’s official rate for the coupon, averaged by the month from September 1993 to September 1995, as printed by the World Bank. Cash dollars cost more from late 1994.'
+	},
+	'nbg-coupon-days': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The National Bank of Georgia’s official rate for each day from 7 August 1993. August 1993 is averaged from it; the later months were checked against it.'
+	},
+	'igpi-georgia-1993': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A Moscow institute’s monthly report on Georgia. It has three black-market rates for the coupon in Tbilisi in June 1993, when the official rate still valued a coupon as a rouble.'
 	},
 	'statesmans-1921': {
 		group: 'fx',

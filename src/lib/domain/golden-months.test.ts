@@ -580,20 +580,28 @@ describe('properties: months', () => {
 describe('Georgia’s coupon by the month (R-174)', () => {
 	const at = (year: number, month: number) =>
 		monthPointAt(monthly.fx.GEK, monthAt(monthNumber(year, month)));
-	it('has the National Bank’s rate at each quarter’s end, and steady steps between', () => {
-		for (const [year, month, rate] of [
-			[1993, 6, 1079],
-			[1993, 7, 5690],
-			[1993, 9, 12_629],
-			[1993, 12, 102_300],
-			[1994, 3, 384_000],
-			[1994, 6, 790_000],
-			[1994, 9, 2_300_000]
+	it('has the street’s rate to July 1993, then the National Bank’s', () => {
+		for (const [year, month, rate, tier] of [
+			[1993, 4, 758, 'D'],
+			[1993, 6, 5833.33, 'D'],
+			[1993, 8, 6845.48, 'C'],
+			[1993, 12, 71_085.9, 'C'],
+			[1994, 4, 659_267, 'C'],
+			[1994, 10, 2_195_484, 'C'],
+			[1995, 1, 1_290_161, 'C'],
+			[1995, 9, 1_300_000, 'C']
 		] as const) {
 			near(at(year, month)!.value, rate, 1e-4);
-			expect(at(year, month)!.tier).toBe('D');
+			expect(at(year, month)!.tier).toBe(tier);
 		}
-		near(at(1993, 11)!.value / at(1993, 10)!.value, (102_300 / 12_629) ** (1 / 3), 1e-3);
+	});
+	it('has months that average to the yearly rates', () => {
+		const mean = (year: number, from: number) => {
+			const months = Array.from({ length: 13 - from }, (_, i) => at(year, from + i)!.value);
+			return months.reduce((a, b) => a + b, 0) / months.length;
+		};
+		near(mean(1993, 4), 17_482.1, 1e-4);
+		near(mean(1994, 1), 1_073_327, 1e-4);
 	});
 });
 
