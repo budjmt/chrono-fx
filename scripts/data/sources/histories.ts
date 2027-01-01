@@ -177,15 +177,15 @@ const GHANA_BANK = (quote: string) =>
 		quote
 	);
 
-/** The article's passives leave out who did it (R-188). Who set the 4 francs of May 1940
- * wasn't found. Wikipedia has 20 January 1941 for the last step, the Nuremberg record 29 January. */
+/** The article leaves out who did it, and has two facts wrong (R-188): the first rate was 8 francs, not 4
+ * (BIS 1941, p. 30), and the last step was on 29 January 1941 (p. 34, and the Nuremberg record). */
 const LUXEMBOURG_1940: Citation = {
 	...wiki(
 		'Luxembourg franc',
 		'In May 1940, the franc was pegged to the German Reichsmark at a rate of 4 francs = 1 Reichsmark. This was changed to 10 F = 1 Reichsmark in July 1940. On 26 August 1940, the Reichsmark was declared legal tender in Luxembourg and on 20 January 1941, the Reichsmark was declared the only legal tender, and the franc was abolished. The Luxembourg franc was reestablished in 1944, once more tied to the Belgian franc at par.'
 	),
 	context:
-		'Germany invaded Luxembourg on 10 May 1940; it was the German occupiers who made the Reichsmark legal tender there, at 10 francs, and then the only money.'
+		'Germany invaded Luxembourg on 10 May 1940 and set the franc’s rate to the Reichsmark, at first 8 francs, not 4; the occupiers then abolished the franc by an ordinance of 29 January 1941, not on 20 January.'
 };
 
 export const HISTORIES: History[] = [

@@ -6599,12 +6599,14 @@ Each line stands under its passage without a link, so its sources are here. All 
 - **Whose account:** in the later 1550s the Nikon Chronicle, compiled under Moscow's metropolitan, "был соединён с материалами официальной историографии", was joined to the official histories ([Wikipedia](https://ru.wikipedia.org/wiki/Никоновская_летопись)). The Great Russian Encyclopedia's article refused the download.
 - **The misreading is real:** a web page found in the search turns the phrase into "с каждого темноволосого человека", from each dark-haired person. It was seen in a search result only.
 
-**`LUF` and `X-LUR`, 1940–41.** “Germany invaded Luxembourg on 10 May 1940; it was the German occupiers who made the Reichsmark legal tender there, at 10 francs, and then the only money.”
+**`LUF` and `X-LUR`, 1940–41.** “Germany invaded Luxembourg on 10 May 1940 and set the franc’s rate to the Reichsmark, at first 8 francs, not 4; the occupiers then abolished the franc by an ordinance of 29 January 1941, not on 20 January.”
 
 - **The date:** "German troops crossed the border on 10 May 1940" ([Luxembourg's government](https://luxembourg.public.lu/en/society-and-culture/history/second-world-war.html)).
 - **Who did it:** "one of the first measures they put into effect was the exchange of the Luxembourg money at the rate of 10 Luxembourg francs to 1 mark. This was the subject of the ordinance of 26 August 1940"; "by the Ordinance of 29 January 1941, the Reichsmark was introduced as the only legal tender" ([Nuremberg trial, vol. 6, 22 January 1946](https://avalon.law.yale.edu/imt/01-22-46.asp), pp. 17–18, the French prosecution).
-- **The sources differ:** Wikipedia has 20 January 1941 for the last step. The line gives no date for it.
-- **Not found:** who set the 4 francs of May 1940, or its day. So the line names only the later measures. Lemkin (1944) could not be searched on archive.org, and Google Books asked for a bot check.
+- **The first rate was 8 francs, not 4:** the Bank for International Settlements' [11th Annual Report](https://www.bis.org/publications/annual-report-1941.pdf) (1941), p. 30, in a table of "the rates fixed for the territories occupied by Germany in the spring and summer of 1940", has Luxembourg at 8.00 francs, then 10.00, "Altered to this rate on 22nd July 1940 in accordance with new Belgian rate" (page image). [Manas (2020)](https://books.openedition.org/psorbonne/85494), pp. 105–118, working from these reports, has "10 mai 1940 … 1 franc lux. = 0,125 RM", and "Le 10 mai 1940, le cours de change du mark fut arrêté vis-à-vis des monnaies française, belge, luxembourgeoise et néerlandaise".
+- **It fits Belgium's:** 2 belgas, or 10 Belgian francs, to the mark, at 1.25 Belgian francs to the Luxembourg franc, is 8 (derived). Wikipedia's 4 fits nothing found.
+- **The last step was on 29 January 1941,** not Wikipedia's 20th: the BIS, p. 34, "From 29th January 1941 the Reichsmark alone was made legal tender", and the Nuremberg record. The link from `X-LUR` to the Reichsmark and the rate for 1941 are corrected to it. No value changes.
+- **When 10 francs began:** the BIS has 22 July 1940 for the occupation notes; Manas's table has 26 August, the day of the decree that made the Reichsmark legal tender. The line gives neither.
 
 **`X-XYP`, the pul's “reclamation”.** “The Qing were replacing the money of the Dzungar (Junggar) Khanate, which they had just conquered; in that conquest most of the Dzungars were killed by the Qing army or died of smallpox.”
 

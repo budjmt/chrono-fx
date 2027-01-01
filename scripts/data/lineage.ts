@@ -4919,10 +4919,26 @@ export const LINEAGE: LineageLink[] = [
 		),
 		note: 'Debts were converted at 20 old lei to 1 new (used here); cash and deposits on a graduated scale from 20 to 400 old lei to 1 new'
 	}),
-	link('X-LUR', 'X-DER', '1941-01-20', 10, 'B', {
-		...WIKI('Luxembourg franc'),
+	// R-188: Wikipedia has 20 January; the BIS and the Nuremberg record have the 29th.
+	link('X-LUR', 'X-DER', '1941-01-29', 10, 'B', {
+		...OFFICIALS(
+			'X-LUR → X-DER',
+			book('bis-ar-1941', 34, [
+				'by a decree of 26th August 1940, which fixed the rate of Lux.fcs 10 = RM1.',
+				'From 29th January 1941 the Reichsmark alone was made legal tender'
+			]),
+			book(
+				'bis-ar-1941',
+				30,
+				'Altered to this rate on 22nd July 1940 in accordance with new Belgian rate.'
+			),
+			wiki(
+				'Luxembourg franc',
+				'The Luxembourg franc was reestablished in 1944, once more tied to the Belgian franc at par.'
+			)
+		),
 		informational: true,
-		note: 'Under German occupation the franc was set at 10 to the Reichsmark in July 1940; on 20 January 1941 the Reichsmark became the only legal tender and the franc was abolished. It returned in 1944 at par with the Belgian franc.'
+		note: 'Germany invaded on 10 May 1940 and set the franc at 8 to the Reichsmark, then at 10 on 22 July. From 29 January 1941 the Reichsmark was the only legal tender. The franc returned in 1944 at par with the Belgian franc.'
 	}),
 	link(
 		'X-IDP',

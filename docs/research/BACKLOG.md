@@ -1434,7 +1434,7 @@ rate statistics_, 2025, each country's "Currency history"):
   AUD → PGK and SBD, INR → BTN, JMD → KYD, XOF → MRO (5 CFA francs to the ouguiya), XOF → MLF. Mali returned to the
   CFA franc in 1984, so XOF → MLF → XOF is a loop: the history build's chains now stop at a currency still in use
   and at one already passed (`chainFactors`), which changed no series.
-- X-LUR → X-DER, 20 January 1941, at 10 francs to the Reichsmark, informational (Wikipedia, "Luxembourg franc").
+- X-LUR → X-DER, 20 January 1941 (29 January since R-188), at 10 francs to the Reichsmark, informational (Wikipedia, "Luxembourg franc").
 - From Wikipedia (each currency's article), 2026-12-12: X-CNT → X-CNU 1933 at 0.715 Shanghai taels to the yuan
   (Chinese Wikipedia, "废两改元"; the tael gains 1933, derived); X-DER → DDM 1948 at 1:1 for prices and wages (X-DER
   → DEM made primary); X-AHK → X-CSO 1919 at par; X-GUR → KWD 1961 at 13⅓ (the Gulf rupee's 1959–1960 now come
@@ -8411,7 +8411,7 @@ P3 · Suited to: Claude Code · Origin: the sensitivity review of all quotations
 
 **Done 2027-01-01** (the commits named R-188). Each passage has a line of context under it, in the app's words. [The sources](m0-data-sources.md#context-lines-for-three-quotations-2027-01-01-r-188).
 
-- **Left open:** who set Luxembourg's rate of 4 francs in May 1940, and on what day. The line doesn't say. The military administration's own ordinances would settle it. Perdue's book has since been read, and bears the Yarkand line out.
+- **Luxembourg's first rate, settled 2027-01-01:** Germany fixed it on 10 May 1940, at 8 francs to the Reichsmark, not the 4 of Wikipedia. The franc's last day moves from 20 to 29 January 1941. Perdue's book has since been read, and bears the Yarkand line out.
 
 <a id="r-189"></a>
 
