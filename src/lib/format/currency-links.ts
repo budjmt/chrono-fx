@@ -249,6 +249,8 @@ const FUERTE: Record<string, CurrencyId> = {
 const ON_PAGE: Record<CurrencyId, Record<string, CurrencyId>> = {
 	// "1 Daric = 20 Siglos".
 	'X-XPD': { siglos: 'X-XPS' },
+	// Babylon's measure of grain, not the Gulf rupee's code.
+	'X-XBL': { gur: 'X-XBL', GUR: 'X-XBL' },
 	// Its notes were French Equatorial Africa's, overprinted.
 	'X-PMF': { 'cfa franc': 'XAF' },
 	// What the first yuan was based on: the earliest of them here.

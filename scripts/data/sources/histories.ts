@@ -38,7 +38,7 @@ import { CHUMASH_TRADE, DENTALIUM_MONEY, DENTALIUM_STRINGS } from './american-go
 import { HANSEN_WANG, TAN_HORSES } from './rice-silk.js';
 import { GOODS_HISTORIES } from './goods-histories.js';
 import { OLDER_HISTORIES, OLDER_LANGUAGES } from './older-money.js';
-import type { CurrencyHistory, CurrencyId } from '../../../src/lib/domain/types.js';
+import type { Currency, CurrencyHistory, CurrencyId } from '../../../src/lib/domain/types.js';
 import {
 	armas2001,
 	little2017,
@@ -167,6 +167,13 @@ export const olderLanguage = (id: string, cite: Citation): string | undefined =>
 	const lang = OLDER_LANGUAGES[id];
 	return lang === 'ru' || (lang === 'zh' && !/\p{Script=Han}/u.test(words)) ? undefined : lang;
 };
+
+const GHANA_BANK = (quote: string) =>
+	read(
+		'Bank of Ghana, “Evolution of Currency in Ghana”',
+		'https://www.bog.gov.gh/bank-notes-coins/evolution-of-currency-in-ghana/',
+		quote
+	);
 
 export const HISTORIES: History[] = [
 	// R-138
@@ -723,10 +730,10 @@ export const HISTORIES: History[] = [
 		id: 'X-ITF',
 		excerpts: [
 			en(
-				wiki(
-					'Principality of Lucca and Piombino',
+				wiki('Principality of Lucca and Piombino', [
+					'Elisa was the effective ruler; her husband, Felice Pasquale Baciocchi, was formally appointed Prince of Lucca at the request of the population, who hoped to maintain at least a semblance of independence from France.',
 					'The principality adopted the French franc as its currency, though few special local coins were minted.'
-				)
+				])
 			),
 			it(
 				doc('itwiki-franco-lucca', [
@@ -1587,10 +1594,10 @@ export const HISTORIES: History[] = [
 		id: 'X-GPF',
 		excerpts: [
 			en(
-				doc(
-					'liganda-gp',
-					'Royal ordinance (for Guadeloupe and Martinique) on the adoption of the French Franc as unit of account'
-				)
+				doc('liganda-gp', [
+					'Royal ordinance (for Guadeloupe and Martinique) on the adoption of the French Franc as unit of account and import of subsidiary coins of 10, 5 Centimes (issued for general colonial use) and of 10 Centimes from French Guiana; effective 27.10.1826.',
+					'British Sovereign at 25.20 French Francs - Silver: Spanish Dollar (8 Spanish Reals in silver) at 5.40 French Francs'
+				])
 			),
 			fr(
 				book('schnakenbourg-1991', 35, [
@@ -1662,10 +1669,10 @@ export const HISTORIES: History[] = [
 		id: 'X-MQF',
 		excerpts: [
 			en(
-				doc(
-					'liganda-mq',
-					'Royal ordinance (for Guadeloupe and Martinique) on the adoption of the French Franc as unit of account'
-				)
+				doc('liganda-mq', [
+					'Royal ordinance (for Guadeloupe and Martinique) on the adoption of the French Franc as unit of account and import of subsidiary coins of 10, 5 Centimes (issued for general colonial use) and of 10 Centimes from French Guiana; effective 27.10.1826.',
+					'British Sovereign at 25.20 French Francs - Silver: Spanish Dollar (8 Spanish Reals in silver) at 5.40 French Francs'
+				])
 			),
 			fr(
 				book(
@@ -2271,10 +2278,11 @@ export const HISTORIES: History[] = [
 		id: 'X-MXC',
 		excerpts: [
 			en(
-				doc(
-					'enwiki-history-of-chocolate',
+				doc('enwiki-history-of-chocolate', [
+					'Chocolate was used in official ceremonies and religious rituals, at feasts, weddings, and festivals, as funerary offerings and for medicinal purposes.',
+					'Both cocoa beans and the vessels and instruments used for preparing and serving chocolate were given as gifts and tributes.',
 					'Cocoa beans were also used as a currency by at least 400 BC.'
-				)
+				])
 			),
 			en(
 				SEEGER(
@@ -3497,7 +3505,10 @@ export const HISTORIES: History[] = [
 				cite: read(
 					'Galster, G. (1965). Mønt, pp. 23–43, as transcribed by Dansk Mønt',
 					'https://www.danskmoent.dk/artikler/galshist.htm',
-					'Omved 1377 ophører udmøntningen efter gammel nordisk mark-øre regning.'
+					[
+						'Omved 1377 ophører udmøntningen efter gammel nordisk mark-øre regning.',
+						'Dronning Margrethe genopretter møntvæsenet i Erik af Pommerns navn 1397 efter lybsk regning'
+					]
 				)
 			},
 			en(
@@ -4416,9 +4427,9 @@ export const HISTORIES: History[] = [
 			{
 				lang: 'la',
 				cite: read(
-					'Smičiklas, T., ed. (1905). Codex diplomaticus regni Croatiae, Dalmatiae et Slavoniae, vol. III. Zagreb, no. 120, p. 187',
+					'Smičiklas, T., ed. (1905). Codex diplomaticus regni Croatiae, Dalmatiae et Slavoniae, vol. III. Zagreb, no. 120, p. 137 (read on the page image; the copy’s date reads 1215, but its indiction is that of December 1214)',
 					'https://archive.org/details/codex-diplomaticus-vi-1908.',
-					'yperperos Schlavinie (!) ad pondus Ragusii centum quadraginta'
+					'In nomine domini dei et saluatoris nostri Jesu Christi anno dominice incarnationis millesimo ducentesimo quinto decimo, indictione tertia, quinto die astante mense decembris, Dirachii, manifestum facio ego quidem Georgius filius Theodori de Petronia Ragusiis(!) ciuis, quia recepi cum meis heredibus a te namque domino Petro de Bogdano conciue meo et tuis heredibus tantum de tua pecunia, quod tibi redere debeo deinceps in antea usque ad primum dominice resurectionis festum yperperos Schlavinie(!) ad pondus Ragusii centum quadraginta'
 				)
 			}
 		]
@@ -6263,15 +6274,16 @@ export const HISTORIES: History[] = [
 				])
 			),
 			en(
-				doc(
-					'schuyler-turkistan-1',
-					'In Khiva there are two kinds of tillus, the large, worth eighteen tengas, and the small, worth nine.'
-				)
+				doc('schuyler-turkistan-1', [
+					'In Khiva there are two kinds of tillus, the large, worth eighteen tengas, and the small, worth nine.',
+					'In Bukhara there are from forty-four to sixty',
+					'and in Khiva from thirty-five to seventy, according to their abundance.'
+				])
 			),
 			ru(
-				masalsky1913(
-					'Основной монетной единицей въ Хивинскомъ ханствѣ служитъ серебряная теньга, стоимостью на наши деньги около 20 коп.'
-				)
+				masalsky1913([
+					'Основной монетной единицей въ Хивинскомъ ханствѣ служитъ серебряная теньга, стоимостью на наши деньги около 20 коп.; въ теньгѣ содержится 32 мѣдныхъ пулы. Золотыми монетами, встрѣчающимися нынѣ въ обращеніи очень рѣдко, являются: тилля (9 тенегъ, около 1 р. 80 коп.) и пухта-тилля (двойная тилля). Въ 1892 году Хивинскому хану было воспрещено чеканить теньгу, и это обстоятельство повело къ быстрому распространенію русскихъ денежныхъ знаковъ въ ханствѣ; тѣмъ не менѣе, въ обращеніи имѣется еще весьма значительное количество теньги.'
+				])
 			)
 		]
 	},
@@ -6328,7 +6340,7 @@ export const HISTORIES: History[] = [
 			es(
 				dargent2021(
 					55,
-					'Las monedas venían acuñándose con los pesos y leyes que se heredaron del virreinato'
+					'Las monedas venían acuñándose con los pesos y leyes que se heredaron del virreinato, es recién con el reglamento del 24 de abril de 1830 que se confirma lo que de hecho se venía haciendo que consistía en que las monedas de oro debían tener la ley de 21 quilates'
 				)
 			),
 			en(
@@ -6337,6 +6349,13 @@ export const HISTORIES: History[] = [
 					'by the first part of 1839, the only coins remaining in circulation in all of Peru were the debased pesetas and cuatros of Bolivia and South Peru.',
 					'The poor had suffered the most because they were unable to increase the price of their labor; having little money, they would not benefit from the reimbursement.',
 					'No provision was made for recall of the existing moneda feble, but the debased peso’s value was established as 80 centavos worth of the new coins.'
+				])
+			),
+			es(
+				dargent2021(83, [
+					'Para remediar éstos males y satisfacer las necesidades y pago de mi tropa, se me ocurrió establecer un volante capaz de acuñar moneda pequeña de dos reales con la misma ley que tenía la boliviana, solo en la cantidad suficiente a producir lo necesario para cubrir mis necesidades y las que he mencionado del lugar.',
+					'consulté mi pensamiento y lo traté con los principales comerciantes y mineros, quienes, no solo la consideraron buena y útil, sino que la aplaudieron como salvadora de la situación',
+					'El Presidente Castilla ordenó al nuevo prefecto detener la producción de la moneda feble, lo que se concretó el 21 de agosto.'
 				])
 			)
 		]
@@ -6360,7 +6379,9 @@ export const HISTORIES: History[] = [
 				read(
 					'A church endowment, 16 March 1735, in Archivos Nacionales, Índice de los protocolos de Cartago, vol. 3 (San José, 1909 on), p. 185',
 					'https://archive.org/details/indicedelosproto03cost/page/n188',
-					'mil pesos de cacao, que es la moneda corriente en esta provincia por carecerse en ella de toda entrada de plata'
+					[
+						'El Sarjento Mayor don Francisco de la Madriz Linares, como albacea testamentario de don Antonio González, funda la capellanía que éste ordenó en su testamento de 16 de agosto 1734. Capital, mil pesos de cacao, que es la moneda corriente en esta provincia por carecerse en ella de toda entrada de plata. La sitúa sobre una hacienda nueva de 2,000 árboles de cacao'
+					]
 				)
 			),
 			es(
@@ -7815,10 +7836,9 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
-				doc(
-					'enwiki-gold',
-					'The first known coins containing gold were struck in Lydia, Asia Minor, around 600 BC.'
-				)
+				wiki('Croeseid', [
+					"Before Croesus, his father Alyattes had already started to mint various types of non-standardized coins. They were made in a naturally occurring material called electrum, a variable mix of gold and silver (with about 54% gold and 44% silver), and were in use in Lydia, its capital city Sardis and surrounding areas for about 80 years before Croesus' reign as King of Lydia."
+				])
 			),
 			en(
 				doc('enwiki-croeseid', [
@@ -9140,14 +9160,15 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
-				wiki(
-					'Netherlands Antillean guilder',
-					'In Papiamentu, the local language of Aruba, Bonaire and Curaçao, the guilder was called a "florin".'
-				)
+				wiki('Netherlands Antillean guilder', [
+					'In Papiamentu, the local language of Aruba, Bonaire and Curaçao, the guilder was called a "florin".',
+					'NAFl, sometimes used as an abbreviation for the currency, was derived from Netherlands Antilles Florin.'
+				])
 			),
 			en(
 				wiki('Aruban florin', [
 					'The 5-florin was replaced in 2005 with a round gold-coloured coin, because the old square 5-florin coin was too easy to counterfeit.',
+					'The 50 cent is the only square-shaped coin remaining, also commonly referred to as a "yotin" by the locals.',
 					'In 1990, the bank issued the same denominations in a colourful new family of notes designed by Aruban artist Evelino Fingal. As director of the Archaeological Museum, Fingal found inspiration in old Indian paintings and pot shards. Fingal combined decorative motifs found on pre-Columbian pottery with pictures of animals unique to the island.'
 				])
 			)
@@ -9524,12 +9545,6 @@ export const HISTORIES: History[] = [
 					'Romanian leu',
 					'After the downfall of communism in the 1990s, inflation ran high due to reform failures, the legalization of owning foreign currency in 1990, reaching rates as high as 300% per year in 1993. By September 2003, one euro was exchanged for more than 40,000 lei, this being its peak value.'
 				)
-			),
-			en(
-				wiki(
-					'Romanian leu',
-					'On 1 July 2005, the leu was revalued at the rate of 10,000 "old" lei (ROL) for one "new" leu (RON)'
-				)
 			)
 		]
 	},
@@ -9627,12 +9642,6 @@ export const HISTORIES: History[] = [
 					'Changes During 1990',
 					'April 25. A market-determined exchange rate system was introduced, replacing the previous system of a peg to the U.S. dollar.'
 				])
-			),
-			en(
-				wiki(
-					'Sierra Leonean leone',
-					'Old leones were legal tender until 1 January 2024 and redeemable for current legal tender in commercial banks until 1 April 2024.'
-				)
 			)
 		]
 	},
@@ -10759,11 +10768,71 @@ export const HISTORIES: History[] = [
 				follows: true
 			},
 			en(
-				book(
-					'imf-areaer-1997',
-					445,
-					'The Jordan dinar is officially pegged to the SDR, but in practice it has been pegged to the U.S. dollar since late 1995.'
+				wiki(
+					'Jordanian dinar',
+					"Since October 23, 1995, the dinar has officially been pegged to the IMF's special drawing rights (SDRs), while in practice it was fixed at 1 U.S. dollar = 0.709 dinar most of the time, which is approximately 1 dinar = 1.41044 dollars. The Central Bank buys U.S. dollars at 0.708 dinar per dollar, and sells U.S. dollars at 0.710 dinar per dollar."
 				)
+			)
+		]
+	},
+	// Ghana's second cedi, 1967–2007: its article's introduction is about the others.
+	{
+		id: 'GHC',
+		excerpts: [
+			en(
+				GHANA_BANK(
+					'After the overthrow of the CPP government, the military government decided to replace the existing currency, which bore Nkrumah’s portrait, with one without his portrait. The New Cedi (N¢), as it was called, was introduced on 17th February, 1967 to replace the 1965 cedi at a rate of ¢ 1.20=N¢ 1.00. The N¢ notes remained in circulation until March 1973 when it became simply known as the cedi.'
+				)
+			),
+			en(
+				book('icwa-bhb-5', 8, [
+					'The devaluation of the cedi, together with the decision to reduce the annual budget for military spending',
+					'were probably the two acts which sealed the fate of the government. On January 13,1972 the armed forces and the police brought an abrupt end to civilian rule after little more than two years.'
+				])
+			),
+			en(
+				read(
+					'Tsamenyi, B. M. (1983). Regime Failure and the Political Legitimacy of Governments in Ghana: the Case of the Acheampong Regime, 1972–1979. Thesis, Australian National University, p. 149 (read on the page image)',
+					'https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/2dd0fe2c-ed3a-4346-ae8b-58572d4cb3dc/content',
+					[
+						'what is popularly known in Ghana as kalabule. This is a descriptive term whose essential features consist of hoarding of consumer goods, black marketeering; smuggling and profiteering.',
+						'Kalabule did not only mean the taxi-driver charged what he pleased, but also that the gari seller took ¢40 for an ‘American’ tin that should have been sold at ¢10',
+						'The exact origin of the word kalabule is controversial. Many people in Ghana think it was coined by Acheampong. Others argue the word was derived from the Hausa expression kar kabuure meaning ‘do not open the lid’.'
+					]
+				)
+			),
+			en(
+				book('icwa-bhb-5', 10, [
+					'the value of the cedi had been declining by 10 percent each month. Inflation had risen by over 100 percent a year and black-market speculation was fueled by the overvalued cedi.'
+				])
+			),
+			en(
+				GHANA_BANK(
+					'On 9th March, 1979, the Government announced the introduction of new cedi notes to replace the old ones at a discount of 30% for amounts up to ¢5,000 and 50% for amounts in excess of ¢5,000.'
+				)
+			),
+			// A column of 23 March 1979, while the notes were being changed.
+			en(
+				read(
+					'Yeboah-Afari, A. “The truth is out!” (23 March 1979), reprinted in “The shock announcement that revealed the true state of pockets”, Graphic Online (Accra)',
+					'https://www.graphic.com.gh/features/native-daughter/the-shock-announcement-that-revealed-the-true-state-of-pockets.html',
+					[
+						'The cedi-changing announcement of March 9 (1979), has helped us discover that our so-called pals have not simply money, but CASH. To rub salt in our wounds, they have the audacity to ask our help not only in counting their ‘reds’, but also to take them to the bank and change them!',
+						'How can the relationship ever be the same again between a woman who it suddenly turns out has ¢50,000 and an unsuspecting husband who thought his wife was just a petty trader, and who has been buying everything for the household, from salt to eye-brow pencil?'
+					]
+				)
+			),
+			en(
+				wiki('Ghanaian cedi', [
+					'A second confiscation took place in 1982, when the ₵50 note (the highest denomination) was demonetized.',
+					'many Ghanaians who were hoarding large amounts of cedis feared reprisal if they tried to convert all of it, and so simply burned a lot of their money.',
+					"This fear, along with inflation running at about 100% annually, started causing Ghanaians to lose faith in their country's own currency. Some transactions could only then be done in foreign currencies (although that was technically illegal), and other, more routine transactions began to revert to barter."
+				])
+			),
+			en(
+				book('bog-ar-2007', 33, [
+					'On July 3, 2007, the new currency was put into circulation, with the Governor exchanging a wad of bulky cedi notes for a slim pack of the new Ghana cedi notes at the Bank’s banking hall. At the beginning of the exercise in July 2007, the amount of old currency in circulation was ¢9,150.8 billion.'
+				])
 			)
 		]
 	},
@@ -11786,14 +11855,7 @@ export const HISTORIES: History[] = [
 				read(
 					'Bank Al-Maghrib Museum, “The Cherifian empires”',
 					'https://www.bkam.ma/museum/The-history-of-currency/The-cherifian-empires',
-					'The standard dirham was introduced as well as its tenfold equivalent, the Mithqal.'
-				)
-			),
-			en(
-				read(
-					'Jackson, J. G. (1809). An Account of the Empire of Marocco. London, p. 247',
-					'https://archive.org/details/accountofempireo00jack',
-					'The mitkal, called by Europeans ducat, is worth eighth-tenths of a Mexico dollar'
+					'Under the reign of Moulay Ismail (1672-1727), gold, which had no longer been used in coinage since the last Saadians, reappeared thanks to the issuing of a new dinar, the Bunduqi. The standard dirham was introduced as well as its tenfold equivalent, the Mithqal. However, the population used to save them.'
 				)
 			),
 			en(
@@ -12063,7 +12125,9 @@ export const HISTORIES: History[] = [
 				read(
 					'Altherr, H. (1910). Das Münzwesen der Schweiz bis zum Jahre 1798. Bern: Stämpfli, pp. 60–61',
 					'https://archive.org/details/dasmnzwesendersc00alth',
-					'24 Blapharte einen rheinischen Gulden gelten'
+					[
+						'Als Resultat der gegenseitigen Unterhandlungen ist der Münzvertrag vom 18. Mai 1425 zu betrachten, welchen die VII alten Orte Zürich, Luzern, Uri, Schwyz, Unterwalden, Zug und Glarus auf die Dauer von 50 Jahren abschlossen. Nach diesem Vertrage sollten 24 Blapharte einen rheinischen Gulden gelten; die Blapharte sollten zur Hälfte feines Silber enthalten'
+					]
 				)
 			),
 			en(
@@ -12365,9 +12429,14 @@ export const HISTORIES: History[] = [
 					'la “Lira B”, più comunemente nota come “jugolira”, la quale consentì all’amministrazione militare di favorire la circolazione di liquidità sul territorio e di tagliare i ponti con il sistema monetario italiano.'
 				])
 			),
-			en(WORLD_TODAY),
+			en(
+				read(WORLD_TODAY.citation, WORLD_TODAY.url, [
+					'In Zone B, however, various administrative, legal, fiscal, and economic modifications were introduced, all tending towards making the zone uniform with Yugoslavia. As early as October 1945 a special currency, the ‘yugolira’, had been introduced, originally of similar value to the Italian lira but by October 1946 equal to twice its value.'
+				])
+			),
 			it(
 				book('bolzon-2014', 278, [
+					'Con l’istituzione del TLT le cose non sarebbero migliorate, e i poteri popolari tentarono di porre rimedio alla situazione con una serie di correttivi.',
 					'Nel 1949 vennero ritirate le jugolire e nella Zona B entrò in vigore il dinaro, la valuta in uso nella RFPJ.'
 				])
 			)
@@ -12910,24 +12979,48 @@ export const ARTICLE_LAST: ReadonlySet<CurrencyId> = new Set(
 );
 
 /**
- * For the details file: each currency's passages, less what `shown` says its page has already. A
- * currency whose passages are all there has none.
+ * The passages of a currency known by several codes (Currency.eras) under its entry, oldest code
+ * first: the codes share one page, the entry's.
+ */
+export function byPage(
+	histories: readonly History[],
+	currencies: readonly Pick<Currency, 'id' | 'eras'>[]
+): History[] {
+	const of = new Map(histories.map((h) => [h.id, h]));
+	const entryOf = new Map(currencies.flatMap((c) => (c.eras ?? []).map((e) => [e.id, c] as const)));
+	const done = new Set<CurrencyId>();
+	return histories.flatMap((h) => {
+		const entry = entryOf.get(h.id);
+		if (!entry) return [h];
+		if (done.has(entry.id)) return [];
+		done.add(entry.id);
+		const excerpts = entry.eras!.flatMap((e) => of.get(e.id)?.excerpts ?? []);
+		return [{ ...h, id: entry.id, excerpts }];
+	});
+}
+
+/**
+ * For the details file: each page's passages, less what `shown` says it has already. A currency
+ * whose passages are all there has none.
  */
 export function historiesByCurrency(
-	shown: (id: CurrencyId) => string[] = () => []
+	shown: (id: CurrencyId) => string[] = () => [],
+	currencies: readonly Pick<Currency, 'id' | 'eras'>[] = []
 ): Record<CurrencyId, CurrencyHistory> {
 	return Object.fromEntries(
-		HISTORIES.map(
-			(h) =>
-				[
-					h.id,
-					{
-						...(shown(h.id).length && !ARTICLE_LAST.has(h.id)
-							? { articleFirst: true as const }
-							: {}),
-						quotes: quotations(withoutRepeats(h, shown(h.id)))
-					}
-				] as const
-		).filter(([, h]) => h.quotes.length)
+		byPage(HISTORIES, currencies)
+			.map(
+				(h) =>
+					[
+						h.id,
+						{
+							...(shown(h.id).length && !ARTICLE_LAST.has(h.id)
+								? { articleFirst: true as const }
+								: {}),
+							quotes: quotations(withoutRepeats(h, shown(h.id)))
+						}
+					] as const
+			)
+			.filter(([, h]) => h.quotes.length)
 	);
 }

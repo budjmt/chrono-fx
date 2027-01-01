@@ -4,6 +4,7 @@ import type { Catalog, Details } from '../../src/lib/domain/types.js';
 import { book, quotes } from './cite.js';
 import { GOODS_HISTORIES } from './sources/goods-histories.js';
 import {
+	byPage,
 	excerptText,
 	HISTORIES,
 	marked,
@@ -18,7 +19,7 @@ describe('histories', () => {
 	// Strings of shells that "make a man well known" (X-USY) claim nothing: they bring fame.
 	it('quotes nothing that is called obvious without its reason', () => {
 		const taken =
-			/(?<![\p{L}])(obviously|obvious|evidently|clearly|undoubtedly|doubtless|no doubt|without doubt|of course|naturally|needless to say|unquestionably|surely|manifestly|(?<!make a man )well[- ]known|évidemment|sans (?:aucun )?doute|bien (?:entendu|sûr)|naturellement|offenbar|offensichtlich|selbstverständlich|zweifellos|bekanntlich|obviamente|evidentemente|sin duda|desde luego|naturalmente|ovviamente|senza dubbio|sem dúvida|uiteraard|natuurlijk|ongetwijfeld|очевидно|несомненно|конечно|разумеется|oczywiście|niewątpliwie|desigur|òbviament|sens dubte)(?![\p{L}])/iu;
+			/(?<![\p{L}])(obviously|obvious|evidently|clearly|undoubtedly|doubtless|no doubt|without doubt|of course|naturally(?! occurring)|needless to say|unquestionably|surely|manifestly|(?<!make a man )well[- ]known|évidemment|sans (?:aucun )?doute|bien (?:entendu|sûr)|naturellement|offenbar|offensichtlich|selbstverständlich|zweifellos|bekanntlich|obviamente|evidentemente|sin duda|desde luego|naturalmente|ovviamente|senza dubbio|sem dúvida|uiteraard|natuurlijk|ongetwijfeld|очевидно|несомненно|конечно|разумеется|oczywiście|niewątpliwie|desigur|òbviament|sens dubte)(?![\p{L}])/iu;
 		// The passage's own next words give the reason.
 		const explained = new Set(['X-CNB', 'X-SDM', 'X-XOX']);
 		const found = HISTORIES.filter((h) => !explained.has(h.id)).flatMap((h) =>
@@ -101,6 +102,38 @@ describe('marked', () => {
 	});
 	it('joins a passage that follows straight on, with no mark', () => {
 		expect(marked([at('A b.'), at('C d.', true)])).toEqual(['A b. C d.']);
+	});
+});
+
+describe('byPage', () => {
+	it('puts the passages of a currency’s earlier codes on its one page, oldest first', () => {
+		const at = (id: string, quote: string) => ({
+			id,
+			excerpts: [{ cite: book('blet-lemarquand-2010', 179, quote) }]
+		});
+		const eras = [
+			{ id: 'X-GHD', from: 1965 },
+			{ id: 'GHC', from: 1967 },
+			{ id: 'GHS', from: 2008 }
+		];
+		const pages = byPage(
+			[at('GHS', 'third'), at('GHC', 'second'), at('USD', 'apart')],
+			[{ id: 'GHS', eras }, { id: 'USD' }]
+		);
+		expect(pages.map((h) => [h.id, h.excerpts.map((e) => e.cite.quote)])).toEqual([
+			['GHS', ['second', 'third']],
+			['USD', ['apart']]
+		]);
+	});
+	it('leaves no passage under a code that has no page of its own', () => {
+		const { currencies } = JSON.parse(
+			readFileSync('static/data/core/catalog.json', 'utf8')
+		) as Catalog;
+		const { histories } = JSON.parse(
+			readFileSync('static/data/core/details.json', 'utf8')
+		) as Details;
+		const hidden = currencies.filter((c) => c.familyOf && histories?.[c.id]).map((c) => c.id);
+		expect(hidden).toEqual([]);
 	});
 });
 

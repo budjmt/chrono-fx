@@ -6211,3 +6211,21 @@ Cuba's earlier years are the informal market's, which ECLAC puts at 583 for Janu
 Prices rise 79% from 1997 to 2020; the GDP deflator had 112%. All were read in the Internet Archive's copies. Before 1996 the GDP deflator stays.
 
 **A consequence.** Most rates of 2026 are now out, so the rule for a year just ended no longer fills 2026 with today's rate. Currencies still without a 2026 average have no result for 2026 until it is added: [R-183](BACKLOG.md#r-183) lists them. Most prices of 2026 aren't out, so conversions that need them still use the latest, with the note.
+### 2027-01-01: The last thin quotes, and a page for Ghana's second cedi (R-128)
+
+- **The cedi of 1967–2007 (`GHC`)** had only its article's introduction, which is about the other cedis. It now has the
+  Bank of Ghana on the notes of 1967 and the exchange of March 1979, Harrell-Bond (1978) on the devaluation and the
+  coup of 1972, Tsamenyi (1983) on _kalabule_, a newspaper column written while the notes were being changed, and the
+  bank's report for 2007. Wikipedia's figure of ₵2.80 to the dollar isn't quoted: the official rate was 2.75.
+- **Passages that were never shown:** a currency known by several codes has one page, which read only the newest code's
+  passages. Those filed under 30 earlier codes (`GHC`, `ROL`, `X-GRR` and so on) were in the details file but on no
+  page. The build now puts a family's passages on its one page, oldest code first, without repeats (`byPage`), and a
+  test fails if a code without a page has any.
+- **Single-sentence quotes:** 42 thin ones are now 9, four of them the axe-money's. Most were lengthened from the same source, and a few that only repeated the page
+  were taken out or replaced.
+- **Corrected:** the Dubrovnik document of 1214 that counts in _yperperos Schlavinie_ is on p. 137 of Smičiklas,
+  vol. III, not p. 187. The scan's text layer reads the next page's number, 138, as 188. It is a loan made at Durrës,
+  due back at Easter. The surviving copy, of November 1215, dates it 1215; the editor corrects this to 1214 by the
+  indiction.
+- **Not reached:** Masaki (2025) answered 429, Dansk Mønt's page on Galster is gone, and Wikipedia's API refused after
+  four articles, so those pages keep what they had or use the cached copies.

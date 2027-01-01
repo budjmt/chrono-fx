@@ -17,8 +17,8 @@ const thin = (text: string) => {
 		(text.match(/\d[\d.,/⁄]*/g) ?? []).length < 2
 	);
 };
-/** How many were left on 2026-12-31. */
-const LONE = 43;
+/** How many were left on 2027-01-01. */
+const LONE = 9;
 
 const excerpts = (paragraphs: string[]) =>
 	paragraphs.flatMap((p) => p.split('[…]').map((e) => e.trim())).filter(Boolean);

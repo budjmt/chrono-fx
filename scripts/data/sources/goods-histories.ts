@@ -52,7 +52,7 @@ export const GOODS_HISTORIES: Record<CurrencyId, Passage[]> = {
 			cite: read(
 				'隋書, vol. 81 (Goguryeo)',
 				'https://zh.wikisource.org/wiki/隋書/卷81',
-				'人稅布五匹，穀五石'
+				'人稅布五匹，穀五石。遊人則三年一稅，十人共細布一匹。租戶一石，次七斗，下五斗。'
 			),
 			lang: 'zh'
 		},
@@ -146,19 +146,12 @@ export const GOODS_HISTORIES: Record<CurrencyId, Passage[]> = {
 			])
 		),
 		en(
-			doc(
-				'schuler-asia-2005',
-				'Until 1873, taxes were paid in rice, so rice functioned as a sort of currency and rice receipts were the foundation of a kind of banking.'
-			)
+			doc('schuler-asia-2005', [
+				'Until 1873, taxes were paid in rice, so rice functioned as a sort of currency and rice receipts were the foundation of a kind of banking. Paper money was frequently at a discount to silver.'
+			])
 		)
 	],
 	'X-XBL': [
-		en(
-			doc(
-				'enwiki-barley',
-				'In ancient Mesopotamia, barley was used as a form of money, the standard unit of weight for barley, and hence of value, being the shekel.'
-			)
-		),
 		en(
 			book('englund-2011', 45, [
 				'pictographic representation of the bevelled',
@@ -181,8 +174,21 @@ export const GOODS_HISTORIES: Record<CurrencyId, Passage[]> = {
 		),
 		en(
 			doc('cripps-2017', [
+				'gold was not so widely available as silver in the Ur III period, so that silver prevailed as the standard and store of value.',
 				'barley fulfilled the fourth function of money as a standard of deferred payment. Debts were repaid with both barley and silver'
 			])
+		),
+		// Hammurabi's wages, about 1750 BCE.
+		en(
+			read(
+				'The laws of Hammurabi, §§ 239, 257 and 258, in C. H. W. Johns, The Oldest Code of Laws in the World (1903)',
+				'https://www.gutenberg.org/ebooks/17150',
+				[
+					'If a man has hired a boatman, he shall give him six GUR of corn per year.',
+					'If a man has hired a harvester, he shall give him eight GUR of corn per year.',
+					'If a man has hired an ox-driver, he shall give him six GUR of corn per year.'
+				]
+			)
 		),
 		en(
 			book(
@@ -224,7 +230,12 @@ export const GOODS_HISTORIES: Record<CurrencyId, Passage[]> = {
 				'they had stamped upon their most ancient money an ox, a sheep, or a hog'
 			])
 		),
-		ru(PRAVDA('за овцу — 5 кун')),
+		ru(
+			PRAVDA([
+				'за свинью — 5 кун, за поросенка — ногату, за овцу — 5 кун, за барана — ногату',
+				'По этим урочным ценам платят истцам за украденный скот вместо поличного, когда воры будут простые свободные люди, которые платят за воровство пеню князю.'
+			])
+		),
 		ru(
 			read(LISTED.XKS.citation, LISTED.XKS.url, [
 				'Выгоды, получаемые киргизом от овцы, чрезвычайно важны: он питается мясом ее, он укрывается от холода шубою, выделанною из ее кожи, покрывает жилище свое войлоками из ее шерсти',
@@ -257,15 +268,26 @@ export const GOODS_HISTORIES: Record<CurrencyId, Passage[]> = {
 			)
 		),
 		en(DELIA_CITE),
-		ru(PRAVDA('за вола — гривну (50 кун)')),
-		en(
-			book(
-				'cochran-patrick-1876-1-intro',
-				127,
-				'punished more commonly by fines of cattle than of money, though pecuniary penalties are also mentioned.'
-			)
+		ru(
+			PRAVDA([
+				'За кобылу — 60 кун, за вола — гривну (50 кун), за корову — 40 кун, за трехлетку (кобылу или корову) — 30 кун, за двухлетку — ½ гривны (25 кун), за теленка — 5 кун',
+				'за коровье молоко — 6 ногат.',
+				'По этим урочным ценам платят истцам за украденный скот вместо поличного, когда воры будут простые свободные люди, которые платят за воровство пеню князю.'
+			])
 		),
-		en(CURTLER('an ox, a cow, and a plough horse were the same price, 4s.'))
+		en(
+			book('cochran-patrick-1876-1-intro', 127, [
+				'In the early Scottish laws some regulations are found relating to money, but',
+				'none that can be carried further back than the reign of David I. In his time offenders',
+				'punished more commonly by fines of cattle than of money, though pecuniary penalties are also mentioned.'
+			])
+		),
+		en(
+			CURTLER([
+				'In 1194 Roger of Hoveden',
+				'an ox, a cow, and a plough horse were the same price, 4s.; a sheep with fine wool 10d., with coarse wool 6d.; a sow 12d., a boar 12d.'
+			])
+		)
 	],
 	'X-XHO': [
 		// Bai Juyi's poem of 809 on the horses the Uighurs sold the Tang.
@@ -309,6 +331,7 @@ export const GOODS_HISTORIES: Record<CurrencyId, Passage[]> = {
 		),
 		ru(
 			read(LISTED.XSBt.citation, LISTED.XSBt.url, [
+				'били челом государю ото князя Едигера и ото всей земли, чтобы государь их князя и всю землю Сибирскую взял во своё имя и от сторон ото всех заступил и дань свою на них наложил',
 				'давати государю со всякого чёрного человека по соболю, да дороге государеву по белке с человека, а чёрных у собя людей сказали 30 тысящь семьсот'
 			])
 		),
@@ -339,7 +362,12 @@ export const GOODS_HISTORIES: Record<CurrencyId, Passage[]> = {
 			])
 		),
 		// The public store at Keowee, 1762.
-		en(SKIN_MONEY)
+		en(
+			read(SKIN_MONEY.citation, SKIN_MONEY.url, [
+				'An alphabetical Table of the several Species of Goods, Wares and Merchandizes, and of the several Prices, the same are to be sold at, to the Indians, for clean, dry, well-drest and merchantable heavy Deer Skins, each weighing a Pound, and upwards, or a Pound of Bever Skins or Pelts, for each heavy drest Deer Skin, or two good light drest Deer Skins (under a Pound each) for one heavy drest Deer Skin',
+				'Or for good and lawful paper Currency of this Province, allowing ten Shillings, in lieu of every Pound of heavy drest Deer Skins, as above mentioned.'
+			])
+		)
 	],
 	'X-USK': [
 		en(
@@ -523,7 +551,12 @@ export const GOODS_HISTORIES: Record<CurrencyId, Passage[]> = {
 		)
 	],
 	'X-BRP': [
-		pt(read(VIEIRA.citation, VIEIRA.url, 'O dinheiro desta terra é pano de algodão')),
+		pt(
+			read(VIEIRA.citation, VIEIRA.url, [
+				'Só resta saber qual será o preço destes',
+				'que chamamos meio cativos ou meio livres, com que se lhes pagará o trabalho do seu serviço. É matéria de que se rirá qualquer outra nação do mundo e só nesta terra não se admira. O dinheiro desta terra é pano de algodão e o preço ordinário porque servem os índios e servirão cada mês são duas varas deste pano, que valem dois tostões, onde se segue que por menos de sete réis de cobre, servirá um índio cada dia, coisa que é indigna de se dizer'
+			])
+		),
 		pt(
 			LIMA_CLOTH('51, 106 and 132–134', [
 				'Segundo a lei de 1688, um novelo de fio de algodão deveria valer 2 tostões (200 réis), como se fosse em moeda de prata ou em qualquer outra moeda, e o rolo de pano de algodão de cem varas deveria correr por 20$000 réis da mesma forma.',

@@ -2214,7 +2214,11 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		read(
 			'J. Guy (ed.), Lost Kingdoms (Metropolitan Museum of Art, 2014), pp. 88–89',
 			'https://resources.metmuseum.org/resources/metpublications/pdf/Lost_Kingdoms_Hindu_Buddhist_Sculpture_of_Early_Southeast_Asia.pdf',
-			'it is unclear whether they functioned as currency in the modern sense or, given their relative scarcity, as royally sanctioned bullion'
+			[
+				'Although they were highly standardized in both size and weight, it is unclear whether they functioned as currency in the modern sense or, given their relative scarcity, as royally sanctioned bullion.',
+				'They typically display the rising sun (svastika) on the reverse and either the auspicious throne-stool (bhadrapītha) or the śrīvatsa (auspicious mark embodying good fortune) on the obverse.',
+				'Variants of these coins have been recovered widely at early Pyu sites in Myanmar and at Mon sites in central Thailand, in trade contexts as well as in temple and stupa foundation deposits.'
+			]
 		)
 	],
 	[
@@ -2373,7 +2377,7 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		read(
 			'CoinIndia, “Bactria: Apollodotus I”',
 			'https://coinindia.com/galleries-apollodotus1.html',
-			'switched to a square format coin reflecting the shape of the Mauryan karshapanas and a new weight standard of about 2.45 gm.'
+			"Apollodotus's initial issue south of the Hindu Kush was this round Attic weight hemidrachm, with a nominal weight of 2.12 gm. It must not have found acceptance with the local population, as he abandoned it soon after (judging by the scarcity of this type) and switched to a square format coin reflecting the shape of the Mauryan karshapanas and a new weight standard of about 2.45 gm."
 		),
 		wiki('Indo-Greek Kingdom', [
 			'all Indo-Greek kings after Apollodotus I mainly issued bilingual (Greek and Kharoshti) coins for circulation in their own territories, several of them also struck rare Greek coins which have been found in Bactria. The later kings probably struck these coins as some kind of payment to the Scythian or Yuezhi tribes who now ruled there, though if as tribute or payment for mercenaries remains unknown.'
@@ -2404,13 +2408,19 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	[
 		'X-XRN',
 		wiki('Anastasius I Dicorus', [
-			'The new system involved three denominations of gold, the solidus and its half (semissis) and third (tremissis); and five denominations of copper, the follis (worth 40 nummi) and its fractions down to a nummus.'
+			'The complex monetary system of the early Byzantine Empire, which suffered a partial collapse in the mid-5th century, was revived by Anastasius in 498.',
+			'The new system involved three denominations of gold, the solidus and its half (semissis) and third (tremissis); and five denominations of copper, the follis (worth 40 nummi) and its fractions down to a nummus.',
+			'A follis coin has been found in the Charjou desert, north of the River Oxus.'
 		]),
 		LISTED.XRN,
 		read(
 			'D. P. M. Weerakkody, “Roman Coins of Sri Lanka: Some Observations”, p. 21',
 			'https://ir.lib.pdn.ac.lk/server/api/core/bitstreams/79c055b5-edfd-4ed5-b4a7-a8ae4a1af9ae/content',
-			'Codrington has suggested that the latest limit for their use was probably the first half of the 7th century.'
+			[
+				'Apart from the genuine Roman coins, a large number of imitations have also turned up in Sri Lanka as well as in South India.',
+				'The first class consists of those coins which adhere closely to the original, with the exception of the lettering “which baffled native minters”.',
+				'Codrington has suggested that the latest limit for their use was probably the first half of the 7th century.'
+			]
 		)
 	],
 	[
@@ -2441,8 +2451,7 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		'X-XMD',
 		biran(
 			'In 1271, simultaneously with Qaidu’s enthronement, Mas‘ūd Beg (Yalawach’s son and the administrator of Central Asia) led a currency reform in Central Asia, minting coins with a high percentage of silver. The coins appeared first in Utrār, Talas and Khujand, but with the stabilization of Qaidu’s rule in 1281–82 they proliferated in various mints in Transoxania and Farghāna as well as in Almaliq and Kashgar. Although these coins were anonymous and were not uniform in iconography, their identical weight, purity and basic design suggest a central supervision of minting.'
-		),
-		LISTED.XMD
+		)
 	],
 	[
 		'X-XBD',
@@ -2548,14 +2557,11 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	],
 	[
 		'X-XBR',
-		wiki(
-			'Aksumite currency',
-			"Though the issuing of minted coins didn't begin until around 270, metal coins may have been used in Aksum centuries prior to centralized minting."
-		),
 		read(
-			'The Periplus of the Erythraean Sea, ch. 6, translated by W. H. Schoff (1912)',
+			'The Periplus of the Erythraean Sea, chs 5 and 6, translated by W. H. Schoff (1912)',
 			'https://sourcebooks.fordham.edu/ancient/periplus.asp',
 			[
+				'These places, from the Calf-Eaters to the other Berber country, are governed by Zoscales; who is miserly in his ways and always striving for more, but otherwise upright, and acquainted with Greek literature.',
 				'brass, which is used for ornament and in cut pieces instead of coin; sheets of soft copper, used for cooking-utensils and cut up for bracelets and anklets for the women; iron, which is made into spears used against the elephants and other wild beasts, and in their wars.',
 				'a little coin for those coming to the market'
 			]
@@ -2679,10 +2685,7 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			'The obverse of the sandalwood flower coins are stamped with the nagari character ma (abbreviation of masa).',
 			'in the early 10th-century, the shape of one masa changed from a thick and flat coin to a thin and cup-shaped coin.',
 			'The silver coins were presumably served as small change.'
-		]),
-		NUMISTA_MASA(
-			'Silver coinage used in the Malay archipelago between the ninth to thirteenth centuries.'
-		)
+		])
 	]
 ];
 

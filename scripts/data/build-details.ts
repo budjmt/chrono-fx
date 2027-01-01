@@ -306,7 +306,7 @@ export async function buildDetails(
 			retrieved: '',
 			articles,
 			endings: endingsByCurrency(),
-			histories: historiesByCurrency(shown)
+			histories: historiesByCurrency(shown, catalog.currencies)
 		};
 		for (const c of catalog.currencies) {
 			if (c.familyOf || !c.wiki || !articles[c.wiki]) continue;
@@ -377,7 +377,7 @@ export async function buildDetails(
 		unused: unusedByCurrency(),
 		notes: notesByCurrency(),
 		endings: endingsByCurrency(),
-		histories: historiesByCurrency(shown),
+		histories: historiesByCurrency(shown, catalog.currencies),
 		facts: factsByAsset()
 	};
 }
