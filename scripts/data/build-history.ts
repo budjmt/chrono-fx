@@ -248,7 +248,10 @@ import { GAP_YEARS_CROSS, GAP_YEARS_FX } from './sources/gap-years-fx.js';
 import { R014_CROSS } from './sources/gap-years-r014.js';
 import { R024_CROSS, R024_FX } from './sources/gap-years-r024.js';
 import {
+	BERMUDA_1946,
+	BERMUDA_1947,
 	BERMUDA_NO_INDEX,
+	BERMUDA_WARTIME,
 	MONACO_GDP,
 	MONACO_INDICES,
 	MONACO_WAGES,
@@ -841,6 +844,8 @@ const MONACO_NOTE = `France’s consumer prices, standing in for Monaco’s. No 
 /** The years before Monaco's own GDP, which is the evidence above: its franc was France's, and its lowest wages too. */
 const MONACO_EARLY = 1970;
 const MONACO_EARLY_NOTE = `France’s consumer prices, standing in for Monaco’s. No index of Monaco’s own was found. Its franc was worth France’s, and its minimum wages could not be below those of the French region next to it. ${citeText(MONACO_WAGES)}`;
+const BERMUDA_AMERICAN_NOTE = `American consumer prices, standing in for Bermuda’s: no index was kept from 1948 to 1960, and most of its imports were American. In 1962–67 the two rose within 0.7 points of each other each year. ${citeText(BERMUDA_NO_INDEX)}`;
+const BERMUDA_WARTIME_NOTE = `Bermuda’s wartime cost-of-living index: 100 in June 1939, then 158.39, 187.06 and 197.1 in the Decembers of 1945–47. 1946 and 1947 are averages of two Decembers (derived). It is joined to the index of 1961 by American prices. ${[BERMUDA_1946, BERMUDA_1947].map(citeText).join(' ')}`;
 /** Not where the gap is Japan’s occupation, which brought its own money. */
 const OCCUPIED = new Set(['HKD', 'PHP', 'X-ICP', 'X-MYD', 'X-MMR']);
 const steady: string[] = [];
@@ -2917,7 +2922,7 @@ async function main() {
 						value: (value * base.get(own)!.value) / joined,
 						source: 'wb-deflator',
 						tier: 'C',
-						note: `No index was kept this year: it began in January 1961. These are the prices of everything the economy produces (the GDP deflator), joined to it. ${citeText(BERMUDA_NO_INDEX)}`
+						note: `No index was kept this year: it began in January 1961. These are the prices of everything the economy produces (the GDP deflator), joined to it. American prices would put the year 0.1% lower. ${citeText(BERMUDA_NO_INDEX)}`
 					});
 		// Places without a consumer price index: the prices of everything the economy produces.
 		if (!base.size && DEFLATOR_ONLY.has(e))
@@ -3673,6 +3678,23 @@ async function main() {
 			])
 		)
 	);
+
+	// Bermuda before 1960: its wartime index, and American prices across the years without one (R-174).
+	const american = cpiPoints.get('US')!;
+	const bermuda = cpiPoints.get('BM')!;
+	const scale = bermuda.get(1960)!.value / american.get(1960)!.value;
+	for (let y = 1948; y < 1960; y++) {
+		const { value, source } = american.get(y)!;
+		bermuda.set(y, { value: value * scale, source, tier: 'D', note: BERMUDA_AMERICAN_NOTE });
+	}
+	const joint = (american.get(1947)!.value * scale) / BERMUDA_WARTIME[1947]!;
+	for (const [y, value] of Object.entries(BERMUDA_WARTIME))
+		bermuda.set(Number(y), {
+			value: value * joint,
+			source: 'bm-reports',
+			tier: 'D',
+			note: BERMUDA_WARTIME_NOTE
+		});
 
 	// docs/spec.md §6.4: inside a high-inflation year an annual figure says little about any date, so
 	// that year's price index and the economy's exchange rates are rated D until monthly data

@@ -8946,6 +8946,16 @@ describe('golden: Bermuda’s own prices, and France’s for Monaco (R-174, 2027
 		near(level('BM', 1960) / level('BM', 1961), 0.9907, 0.0005);
 	});
 
+	it('takes Bermuda back to 1939 by its wartime index and American prices, at D', () => {
+		near(level('BM', 1947) / level('BM', 1939), (187.06 + 197.1) / 200, 1e-4);
+		near(level('BM', 1946) / level('BM', 1939), (158.39 + 187.06) / 200, 1e-4);
+		near(level('BM', 1955) / level('BM', 1960), level('US', 1955) / level('US', 1960), 1e-4);
+		near(level('BM', 1947) / level('BM', 1960), level('US', 1947) / level('US', 1960), 1e-4);
+		for (const y of [1939, 1946, 1947, 1948, 1959]) expect(tierAt('BM', y)).toBe('D');
+		// No figures were found for the war years between.
+		expect(level('BM', 1942)).toBeNull();
+	});
+
 	it('moves Monaco’s prices as France’s, at C', () => {
 		for (const y of [1960, 1965, 1970, 1990, 2004, 2025]) {
 			near(level('MC', y) / level('MC', 2010), level('FR', y) / level('FR', 2010), 1e-6);

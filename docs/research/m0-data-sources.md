@@ -6615,3 +6615,37 @@ Asked for by the user. The [report](investigations/R-187-cattle-worth/REPORT.md)
 - **Weight:** today's animal gives about twice the meat of an English ox of 1548, and “in cattle” now says so.
 
 **Proposed, not built:** fill between two values of one society up to 200 years apart, and carry the first or last up to 50 years, in silver, at E. Tested on England, filling is typically 22% off over 200 years and at worst 2.5 times. The user decides.
+### Bermuda before 1961, Monaco's rents and who got Ghana's official dollars (2027-01-01, R-174)
+
+At the user's request: can we assemble Bermuda's 1960 index, or adjust France's for Monaco's rents, ourselves; is there academic work; and what happened in Ghana in 1977–80.
+
+**Bermuda, 1960 (C, unchanged).** An index can be estimated, not assembled: the food lists have no weights, and no prices of rent or services were found. Each stand-in was tested on 1962–67, against the index's own yearly changes (derived):
+
+| Stand-in                                                   | Mean miss, points | Largest | 1960, January 1961 = 100 |
+| ---------------------------------------------------------- | ----------------- | ------- | ------------------------ |
+| American consumer prices                                   | 0.39              | 0.63    | 99.2                     |
+| GDP deflator (in use)                                      | 0.47              | 1.08    | 99.3                     |
+| American, British and Canadian, by imports (62, 28 and 10) | 0.78              | 1.43    | 98.6                     |
+
+With the foods' 98.3–99.1, all are within about 1%. The deflator stays: it is Bermuda's own, and the best alternative moves the year by 0.1%.
+
+**Bermuda, 1939 and 1946–59 (D, new).** There was a wartime index, June 1939 = 100: 158.39 in December 1945, 187.06 in December 1946 and 197.1 in December 1947 ([reports for 1946, p. 5, and 1947, p. 4](https://archive.org/details/colonial-report-bermuda-1946), page images). 1946 and 1947 are each the mean of two Decembers. American prices carry 1948–59 and join the two indices. They missed Bermuda's by 0.3 points a year on average in 1962–67, which were calm years, so the join over thirteen years could be out by several per cent. 1940–45 stay empty: the [Blue Books](https://archive.org/details/bermuda-blue-book-1944) of 1944, 1946, 1947 and 1948 have wages under "Wages and cost of living", and no index.
+
+**Monaco (C, unchanged).** An index cannot be built from what is published. Its statistics office publishes sale prices, and no rent series or household budget survey was found, so there is neither a market rent nor a weight. The nearest thing is the ceiling rent for the state's rent allowance, set each year in the Journal de Monaco: a studio at €670 in [2007](https://journaldemonaco.gouv.mc/Journaux/2006/Journal-7776/Reglement-relatif-a-l-Allocation-Differentielle-de-Loyer-2007), €1,260 in [2022](https://journaldemonaco.gouv.mc/Journaux/2021/Journal-8561/Reglement-relatif-a-l-Allocation-Differentielle-de-Loyer) and €1,880 in [2027](https://journaldemonaco.gouv.mc/Journaux/2026/Journal-8829/Reglement-relatif-a-l-Allocation-Differentielle-de-Loyer). The first three sizes together rose 93% from 2007 to 2022, when France's prices rose 24% (derived). It is an administrative limit, not what tenants pay, and many pay regulated rents. So France's index probably understates Monaco's rise for a private tenant. What would settle it: a rent series and household budget weights from the statistics office (IMSEE).
+
+**Academic work.** Searches found no study of Bermuda's prices before 1961, nor of Monaco's cost of living or rents. Bulmer-Thomas's Caribbean dataset starts in 1960; whether it covers Bermuda was not checked. Ghana has several, below.
+
+**Ghana, 1977–80 (D, the black market's rate kept).** Both rates were real; they served different people.
+
+| Year | Official | Black market | Rate that kept pace with prices | Letters of credit, % of recorded imports | Parallel economy, % of official GDP |
+| ---- | -------- | ------------ | ------------------------------- | ---------------------------------------- | ----------------------------------- |
+| 1977 | 1.15     | 9.20         | 2.37–6.40                       | 82                                       | 5.2                                 |
+| 1978 | 1.51     | 8.96         | 3.35–8.75                       | 70                                       | 7.4                                 |
+| 1979 | 2.75     | 15.56        | 4.64–11.78                      | 60                                       | 11.5                                |
+| 1980 | 2.75     | 16.70        | 5.96–14.85                      | 36                                       | 24.5                                |
+
+- **Sources:** [Stryker (1990)](https://documents1.worldbank.org/curated/en/796831468749710093/pdf/multi-page.pdf), table 2-3, p. 288 (official rate, and four ways of carrying 1958's rate forward with prices); [May (1985)](https://documents1.worldbank.org/curated/en/377061468749381424/pdf/multi0page.pdf), table 11, p. 89, and imports from table B1, p. 127; letters of credit from Jebuni, Oduro and Tutu (1994), table 2, p. 11. The first three tables read on the page images; the percentages of imports are derived.
+- **For the official rate:** it paid for most recorded imports to 1979. Adding goods approved on collection gives 95, 103, 74 and 60%. May's parallel economy was a small part of output until 1980, though he calls his figures "at best, broad indications of trends".
+- **For the black market's:** official dollars went by licence and favour. Stryker (p. 107) has chits that "provided access to foreign exchange, import licenses", with the goods sold on "for at least five times the controlled price" by 1976. In each year the black market was nearer, by ratio, to the middle of the range that kept pace with prices. That matters most here, since the app compares what money bought.
+- **Against both:** the truth for prices lies between them. 40,000 to 50,000 tonnes of cocoa a year were thought to be smuggled out in 1976/77–1978/79, against 265,000 to 320,000 recorded (May, table 5, p. 69, guesses by officials and traders).
+- **1980 confirmed:** May's quarters (table B1, from Pick's) average 16.70, the corrected figure. Stryker prints 15.87, with the misprint.

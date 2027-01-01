@@ -11168,17 +11168,17 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'bm-reports': {
 		id: 'bm-reports',
-		name: 'Colonial Office and Foreign and Commonwealth Office: reports on Bermuda, 1959–1971',
+		name: 'Colonial Office and Foreign and Commonwealth Office: reports on Bermuda, 1946–1971',
 		url: 'https://archive.org/details/report-bermuda-1959',
-		license: 'Public domain (Crown copyright, published 1962–1975, expired)',
+		license: 'Public domain (Crown copyright, published 1948–1975, expired)',
 		ref: {
 			type: 'book',
 			author: 'Colonial Office; Foreign and Commonwealth Office',
 			date: '1975',
-			title: 'Bermuda: Report for the years 1959–1971',
+			title: 'Bermuda: Report for the years 1946–1971',
 			publisher: 'HMSO',
 			detail:
-				'Cost of living, retail price index (January 1961 = 100): reports for 1961–62, p. 10; 1963–64, p. 14; 1965–66, p. 13; 1967, p. 9; 1968, p. 11; 1969, p. 11; 1970, p. 15; 1971 (archive.org/details/report-bermuda-1971), p. 32',
+				'Cost-of-living index (June 1939 = 100): reports for 1946 (archive.org/details/colonial-report-bermuda-1946), p. 5; 1947, p. 4. Retail price index (January 1961 = 100): reports for 1961–62, p. 10; 1963–64, p. 14; 1965–66, p. 13; 1967, p. 9; 1968, p. 11; 1969, p. 11; 1970, p. 15; 1971 (archive.org/details/report-bermuda-1971), p. 32',
 			url: 'https://archive.org/details/report-bermuda-1959'
 		}
 	},

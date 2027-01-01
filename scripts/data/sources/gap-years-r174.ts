@@ -1082,12 +1082,43 @@ export const BERMUDA_NO_INDEX = book(
 const BERMUDA_INDEX = book('bm-cpi-2016', 6, [
 	'The CPI was discontinued in Bermuda at the end of World War II but re-introduced in 1961.'
 ]);
+/** The wartime index, June 1939 = 100: 158.39 in December 1945, 187.06 in 1946 and 197.1 in 1947. */
+export const BERMUDA_1946 = book(
+	'bermuda-1946',
+	5,
+	'187.06 as compared with 158.39 in December, 1945'
+);
+export const BERMUDA_1947 = book(
+	'bermuda-1947',
+	4,
+	'187.06 in December, 1946, the figures being based on 100 in June, 1939.'
+);
+/** 1946 and 1947 are each the mean of the Decembers either side (derived). */
+export const BERMUDA_WARTIME: Record<number, number> = {
+	1939: 100,
+	1946: (158.39 + 187.06) / 2,
+	1947: (187.06 + 197.1) / 2
+};
 /** Importing with one's own dollars: the licence for it, 1974–80. */
 const GHANA_OWN_DOLLARS = book(
 	'jebuni-oduro-tutu-1994',
 	11,
 	'They were completely withdrawn in 1978 but re-introduced in 1980 as the Special Licence.'
 );
+/** Table 11, p. 89: 5.22, 7.36, 11.51 and 24.45% of official GDP in 1977–80. */
+const GHANA_PARALLEL = book('may-1985', 90, 'steadily to 32.4 percent of official GDP in 1982.');
+const GHANA_CHITS = book(
+	'stryker-1990',
+	107,
+	'provided access to foreign exchange, import licenses,'
+);
+/** Stryker (1990), table 2-3, p. 288: the rates that would have kept pace with prices since 1958, lowest and highest. */
+const CEDI_PARITY: Record<number, string> = {
+	1977: '2.37 to 6.40',
+	1978: '3.35 to 8.75',
+	1979: '4.64 to 11.78',
+	1980: '5.96 to 14.85'
+};
 /**
  * Table 3 there gives each year's change in the World Currency Yearbook's black-market average: 1978–84,
  * −2.71, 73.85, 7.33, 57.18, 134.92 and 24.18%. Ours agree to a tenth of a point, 1980's only once its
@@ -1151,7 +1182,7 @@ const AFRICA: CrossRate[] = (
 			rate,
 			`${year === 1979 ? 'The black market’s rate, the average of the six months known.' : BLACK_MARKET} The official one was ${official}, for licensed imports and for cocoa sold to the state. ${
 				year < 1981
-					? `A licence to import with one’s own dollars was ${year === 1977 ? 'restricted this year' : year === 1980 ? 'back this year' : 'withdrawn in 1978, until 1980'}.${year === 1980 ? ' February’s figure is corrected from 6.67 to 16.67, which a World Bank paper’s yearly changes bear out.' : ''} ${cited(GHANA_OWN_DOLLARS)}`
+					? `A licence to import with one’s own dollars was ${year === 1977 ? 'restricted this year' : year === 1980 ? 'back this year' : 'withdrawn in 1978, until 1980'}.${year === 1980 ? ' February’s figure is corrected from 6.67 to 16.67, which a World Bank paper’s yearly changes bear out.' : ''} The official rate still paid for much of the recorded imports, but favour decided who got it. A rate that kept pace with prices would have been ${CEDI_PARITY[year]} (Stryker 1990, p. 288), nearer to this one. ${cited(GHANA_OWN_DOLLARS, GHANA_CHITS)}`
 					: `Other goods came in without official dollars, and much of the cocoa was smuggled out. ${cited(GHANA_LICENCES, GHANA_COCOA)}`
 			}`
 		]),
@@ -2490,12 +2521,15 @@ export const R174_CITES: { label: string; cite: Citation }[] = [
 	...[TREASURY_BASIS, GUATEMALA_1985, BANGUAT].map((cite) => ({ label: 'GTQ 1985–86', cite })),
 	{ label: 'SVC 1985', cite: SALVADOR_1985 },
 	...[HAITI_1990, HAITI_1991].map((cite) => ({ label: 'HTG 1990–91', cite })),
-	...[GHANA_LICENCES, GHANA_COCOA, GHANA_OWN_DOLLARS].map((cite) => ({
+	...[GHANA_LICENCES, GHANA_COCOA, GHANA_OWN_DOLLARS, GHANA_PARALLEL, GHANA_CHITS].map((cite) => ({
 		label: 'GHC 1977–82',
 		cite
 	})),
 	...[MONACO_INDICES, MONACO_GDP, MONACO_WAGES].map((cite) => ({ label: 'CPI MC', cite })),
-	...[BERMUDA_NO_INDEX, BERMUDA_INDEX].map((cite) => ({ label: 'CPI BM', cite })),
+	...[BERMUDA_NO_INDEX, BERMUDA_INDEX, BERMUDA_1946, BERMUDA_1947].map((cite) => ({
+		label: 'CPI BM',
+		cite
+	})),
 	...[GHANA_1983, GHANA_1983_MEAN, GHANA_1983_CHECK].map((cite) => ({ label: 'GHC 1983', cite })),
 	...[GUINEA_1983, GUINEA_1984, GUINEA_1985].map((cite) => ({ label: 'GNS 1981–85', cite })),
 	{ label: 'UGS 1975–80', cite: UGANDA_1979 },

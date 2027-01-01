@@ -3263,7 +3263,7 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'B',
 		context:
-			'Bermuda’s first consumer price index, 1961–1971, from the British government’s reports on the colony. Each year is the average of its quarters, or of its months from 1970; four years have a date or two filled in.'
+			'Bermuda’s wartime cost-of-living index to 1947 and its consumer price index of 1961–1971, from the British government’s reports on the colony. From 1961 each year is the average of its quarters, or of its months from 1970; four years have a date or two filled in.'
 	},
 	'bm-cpi': {
 		group: 'prices',

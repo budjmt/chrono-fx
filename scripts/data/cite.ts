@@ -5327,6 +5327,32 @@ export const BOOKS = {
 		file: '.cache/books/bermuda-reports-1959-1970.pdf',
 		offset: 11
 	},
+	'bermuda-1946': {
+		citation: 'Colonial Office, Annual Report on Bermuda for the Year 1946 (London: HMSO)',
+		url: 'https://archive.org/details/colonial-report-bermuda-1946',
+		file: '.cache/books/bermuda-reports-1946-1958.pdf',
+		offset: 9
+	},
+	'bermuda-1947': {
+		citation: 'Colonial Office, Annual Report on Bermuda for the Year 1947 (London: HMSO)',
+		url: 'https://archive.org/details/colonial-report-bermuda-1946',
+		file: '.cache/books/bermuda-reports-1946-1958.pdf',
+		offset: 55
+	},
+	'may-1985': {
+		citation:
+			'May, E. (1985). Exchange Controls and Parallel Market Economies in Sub-Saharan Africa: Focus on Ghana. World Bank Staff Working Paper 711',
+		url: 'https://documents1.worldbank.org/curated/en/377061468749381424/pdf/multi0page.pdf',
+		file: '.cache/books/may-1985.pdf',
+		offset: 14
+	},
+	'stryker-1990': {
+		citation:
+			'Stryker, J. D. (1990). Trade, Exchange Rate, and Agricultural Pricing Policies in Ghana. World Bank Comparative Studies',
+		url: 'https://documents1.worldbank.org/curated/en/796831468749710093/pdf/multi-page.pdf',
+		file: '.cache/books/stryker-1990.pdf',
+		offset: 14
+	},
 	'mc-projet-loi-777': {
 		citation:
 			'Gouvernement de Monaco, Projet de loi no. 777 modifiant la loi no. 739 du 16 mars 1963 sur le salaire, 2004',
