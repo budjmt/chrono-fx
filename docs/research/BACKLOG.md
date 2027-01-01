@@ -220,9 +220,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-179](#r-179) | Wheat, gold and silver to today: hand over to a price index                      | P2  | done       | Claude Code |                                              |
 | [R-180](#r-180) | Kyrgyz sheep, horses and lambskins as money                                      | P3  | claimed    | Claude Code |                                              |
 | [R-181](#r-181) | Cattle as money: what is left to check                                           | P3  | open       |             |                                              |
-| [R-182](#r-182) | Coins of the Persian governors, and Croesus's silver                             | P3  | open       |             |                                              |
+| [R-182](#r-182) | Coins of the Persian governors, and Croesus's silver                             | P3  | claimed    | Claude Code |                                              |
 | [R-183](#r-183) | Rates and prices for 2026, now that it has ended                                 | P1  | claimed    | Claude Code |                                              |
-| [R-184](#r-184) | Phoenician shekels of Tyre and Sidon, and links from coin standards              | P3  | open       |             |                                              |
+| [R-184](#r-184) | Phoenician shekels of Tyre and Sidon, and links from coin standards              | P3  | claimed    | Claude Code |                                              |
 
 Next free ID: **R-185**.
 
@@ -8240,6 +8240,8 @@ Rome, Wales, Scotland and Iceland were added on 2026-12-31 ([evidence and reason
 
 P3 · Suited to: any · Origin: user questions of 2026-12-31 · No brief
 
+**Claimed 2027-01-01 (Claude Code):** the open parts of R-182 and R-184, together.
+
 **Done 2027-01-01 (Claude Code):** the Lydian silver stater (`X-XLS`), 550–501 BCE, 10.7 g of silver, D, from [Wikipedia, "Croeseid"](https://en.wikipedia.org/wiki/Croeseid). Its half, 5.35 g, is what numismatists call the siglos: [the ANU Classics Museum](https://slll.cass.anu.edu.au/classics-museum/catalogue/objects/siglos-kroisos-croesus-lydia-196811) has twenty to the gold stater. Wikipedia's "0.5 Lydian Siglos of 10.73–10.92 grams" means the full stater. Its picture was added later that day.
 
 **Done 2027-01-01 (Claude Code):** the governors' coin, as the Tarsus stater (`X-XCI`), 386–334 BCE, about 9.6–10.1 g of silver, D and C. [The evidence](m0-data-sources.md#the-persian-governors-stater-of-tarsus-2027-01-01-r-182) has the weights, the assay and which coins the Parthian drachm copied. Its page now links to it.
@@ -8271,6 +8273,8 @@ Until 31 December 2026 a side set to 2026 meant "now". Since then it is a past y
 ### R-184 · Phoenician shekels of Tyre and Sidon, and links from coin standards
 
 P3 · Suited to: any · Origin: user questions of 2027-01-01 · No brief
+
+**Claimed 2027-01-01 (Claude Code):** the open parts of R-182 and R-184, together.
 
 **Done 2027-01-01 (Claude Code):** both links, a note beside the quotation, and two currencies: the early Tyrian shekel (`X-XTP`, 450–333 BCE) and the Sidonian double shekel (`X-XSI`, 435–333 BCE). [The evidence](m0-data-sources.md#the-shekels-of-tyre-and-sidon-under-persia-2027-01-01-r-184) has the weights and the silver.
 
