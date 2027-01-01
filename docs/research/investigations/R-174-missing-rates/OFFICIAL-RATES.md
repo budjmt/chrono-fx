@@ -176,12 +176,13 @@ The user asked for it to be looked into. **41.83, D, in place of 8.83.**
 | Israel, 1951 | Importers paid 0.395 with every charge, against the app's 0.360 (Michaely 1971, table 4-3). The black market asked 1.54 |
 | Peru, 1988 | The parallel market's average was 314.82 intis by [the statistics office](http://proyectos.inei.gob.pe/web/biblioineipub/bancopub/Est/LIB0170/N148/iecvv054.htm), not RR's 428: 2.4 times the app's 128.8. In 1989 72% of imports were at the official rate (AREAER 1990) |
 | Argentina, 1974 | Trade went at 5 pesos and other dealings at about 10. Only news articles were found |
-| Paraguay, 1951 | The app's 5.5 is an average of official rates. No source was found on who used which |
-| Finland, 1947–48; Rhodesia, 1977; China, 1957–62 and 1989 | No source was found on who got which rate. RR's "official" column for China equals its market one in 1989, so it can't be used there |
+| Paraguay, 1951 | Settled: kept. From 5 March major exports, essential imports and the state's payments went at 6 guaraníes, minor exports and other imports at 9, and travel and other services on a free market made legal that day (World Bank, November 1951, pp. 17–18). In 1950 the official rates carried 37.2 of an estimated 43 million dollars of receipts, 87% (derived). The app's 5.5 is two months at 3.09 and ten at 6; the share at 9 isn't given, so the true average was somewhat higher |
+| Finland, 1947–48 | Settled: kept. The mark was overvalued "by some 60%" on prices, yet "the exchange rate remained appropriate for the export trade", as export prices rose fast (World Bank, December 1948, p. 15). The black market asked three times the official 136, but the devaluations of 1949 went only to 231 |
+| Rhodesia, 1977; China, 1957–62 and 1989 | No source was found on who got which rate. RR's "official" column for China equals its market one in 1989, so it can't be used there |
 | Brazil, 1956 | Nothing to settle: the app already has a market rate, 69.3 |
 | Libya, 1955 | **Not a market rate.** RR's months fall in a straight line from 3.69 to 0.37, so they were filled in between two figures. The app no longer repeats them |
 
-**What would reopen these:** the IMF's first reports on exchange restrictions (1950–60), which would cover Finland, Paraguay and Turkey; its study of Indonesia's effective rates ([Staff Papers, 1966](https://www.elibrary.imf.org/view/journals/024/1966/002/article-A006-en.xml)), whose site refused automated reading.
+**What would reopen these:** the IMF's first reports on exchange restrictions, which the Internet Archive has [only to borrow](https://archive.org/details/annualreportonex0000inte), and whose search refuses scripts; they may give Paraguay's imports at each rate; its study of Indonesia's effective rates ([Staff Papers, 1966](https://www.elibrary.imf.org/view/journals/024/1966/002/article-A006-en.xml)), whose site refused automated reading.
 
 ## Limits
 
@@ -195,6 +196,7 @@ The user asked for it to be looked into. **41.83, D, in place of 8.83.**
 - Morales, J. A. and Sachs, J. D. (1990). [The Emergence of Hyperinflation, 1982–85](https://www.nber.org/system/files/chapters/c8938/c8938.pdf); Sachs, J. D. (1986). [NBER Working Paper 2073](https://www.nber.org/system/files/working_papers/w2073/w2073.pdf), read by OCR.
 - Krueger, A. O. (1974). _Foreign Trade Regimes and Economic Development: Turkey_, [ch. II](https://www.nber.org/system/files/chapters/c4107/c4107.pdf).
 - Pitt, M. M. (1981). [Alternative Trade Strategies and Employment in Indonesia](https://www.nber.org/system/files/chapters/c8734/c8734.pdf).
+- World Bank (1951). [_Paraguay: Economic position and prospects_](http://documents.worldbank.org/curated/en/331031468057569793/pdf/671110SR0Box460ay0economic0position.pdf), 15 November; and (1948). [_Report on the economy of Finland_](http://documents.worldbank.org/curated/en/615141468029363129/pdf/668520SR0Box260e0economy0of0Finland.pdf). Both read on the page images.
 - Michaely, M. (1971). [_Israel's Foreign Exchange Rate System_](https://en.falk.huji.ac.il/sites/default/files/falk/files/foratesystem.pdf).
 - IMF, _Annual Report on Exchange Arrangements and Exchange Restrictions_, 1981–99, read from copies in the user's cache.
 - Reinhart and Rogoff, [official and parallel exchange rates](https://carmenreinhart.com/exchange-rates-official-and-parallel/); Reinhart (2002), [_The Country Histories, 1946–2001_](https://mpra.ub.uni-muenchen.de/13191/1/MPRA_paper_13191.pdf).
