@@ -319,6 +319,20 @@ export const HISTORIES: History[] = [
 					'The most general mode of keeping accounts in Spain is in Reals of 34 Maravedis',
 					'there are nine different Reals, four of which are of general application, and five of local use.'
 				])
+			),
+			es(
+				read(
+					'Royal decree of 15 April 1848, Gaceta de Madrid no. 4963, 16 April 1848, p. 1, art. 1 (read on the page image)',
+					'https://www.boe.es/datos/pdfs/BOE//1848/4963/A00001-00001.pdf',
+					'En todos los dominios españoles la unidad monetaria será el real, moneda efectiva de plata, á la talla de 175 en el marco de 4608 granos. Art. 2.º La ley de todas las monedas de plata y oro que se acuñen en lo sucesivo será de 900 milésimos de fino y 100 de liga'
+				)
+			),
+			es(
+				read(
+					'Santacreu Soler, J. M. (1994). “La revolución monetaria española de 1868”. Anales de Historia Contemporánea, 10, p. 513',
+					'https://revistas.um.es/analeshc/article/view/89911',
+					'Juan Bruil suprimió definitivamente por decreto el maravedí como unidad de cuenta, sustituyéndolo por el real que se dividía en 100 céntimos de real. El maravedí, no obstante, continuó circulando como moneda efectiva y se le dió una equivalencia oficial de 3 céntimos de real para las monedas de 1 maravedí, mientras que las monedas de medio real valían 17 maravedís.'
+				)
 			)
 		]
 	},

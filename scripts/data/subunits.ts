@@ -274,8 +274,21 @@ export const CITED_SUBUNITS: Record<string, { units: CurrencySubunit[]; cite: Ci
 	},
 	// R-138
 	'X-ESR': {
-		units: [unit(34, 'maravedí', 'maravedís')],
-		cite: book('kelly-cambist-1821', 316, '17 Ochavos, or 34 Maravedis Vellon.')
+		// The décima's ten: the decree of 1848, art. 9 (histories.ts).
+		units: [
+			unit(34, 'maravedí', 'maravedís', undefined, { years: 'to 1855' }),
+			unit(10, 'décima', 'décimas', undefined, { years: 'from 1848' }),
+			unit(100, 'céntimo', undefined, undefined, { years: 'from 1854' })
+		],
+		cite: read(
+			'Santacreu Soler, J. M. (1994). “La revolución monetaria española de 1868”. Anales de Historia Contemporánea, 10, p. 513',
+			'https://revistas.um.es/analeshc/article/view/89911',
+			[
+				'Entre 1854 y 1864 se acuñaron monedas de cobre de 5, 10 y 25 céntimos de real',
+				'Juan Bruil suprimió definitivamente por decreto el maravedí como unidad de cuenta, sustituyéndolo por el real que se dividía en 100 céntimos de real.',
+				'las monedas de medio real valían 17 maravedís'
+			]
+		)
 	},
 	'X-ITD': {
 		units: [unit(20, 'soldo', 'soldi'), unit(240, 'denaro', 'denari')],

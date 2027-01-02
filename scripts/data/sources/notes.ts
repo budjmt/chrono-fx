@@ -464,6 +464,38 @@ export const NOTES: Note[] = [
 		]
 	},
 	{
+		id: 'X-ESR',
+		text: 'The real de vellón was reformed several times while people went on counting in it, so it is one currency here. In 1809 Joseph Bonaparte’s government made it the unit of account for gold and silver alike. The decree of 15 April 1848 made it a decimal unit of 10 décimas. In 1854 silver coins were made lighter, and copper coins of 5, 10 and 25 céntimos (hundredths of a real) were first struck. The maravedí was still struck in copper until 1855, when it ended as a unit of account. In 1864 the escudo of 10 reales took the real’s place.',
+		cites: [
+			read(
+				'Santiago Fernández, J. de. “Antecedentes del sistema monetario de la peseta”. Universidad Complutense de Madrid, pp. 371 and 385–386',
+				'https://www.ucm.es/data/cont/docs/446-2013-08-22-13%20antecede.pdf',
+				[
+					'La unidad de cuenta escogida en España fue el real de vellón',
+					'Esto se introdujo merced a la real orden de 18 de abril de 1809',
+					'un reajuste en 1854, con la disminución del peso de la moneda de plata'
+				]
+			),
+			read(
+				'Royal decree of 15 April 1848, Gaceta de Madrid no. 4963, 16 April 1848, p. 2, arts. 9 and 12 (read on the page image)',
+				'https://www.boe.es/datos/pdfs/BOE//1848/4963/A00002-00002.pdf',
+				[
+					'El órden de contabilidad para las oficinas del Estado y documentos públicos será el siguiente',
+					'Un real por 8½ cuartos ó 34 maravedís.'
+				]
+			),
+			read(
+				'Santacreu Soler, J. M. (1994). “La revolución monetaria española de 1868”. Anales de Historia Contemporánea, 10, pp. 512–513',
+				'https://revistas.um.es/analeshc/article/view/89911',
+				[
+					'continuó la acuñación de monedas de cobre de 1, 2, 4 y 8 maravedís hasta 1855',
+					'Entre 1854 y 1864 se acuñaron monedas de cobre de 5, 10 y 25 céntimos de real',
+					'Juan Bruil suprimió definitivamente por decreto el maravedí como unidad de cuenta'
+				]
+			)
+		]
+	},
+	{
 		id: 'X-XSD',
 		text: 'Many of these dollars were struck at Mexico City, so English books from before 1821 sometimes call them Mexico or Mexican dollars. From independence on, “Mexican dollar” means Mexico’s own coin of the same size and silver, the peso.',
 		cites: [
