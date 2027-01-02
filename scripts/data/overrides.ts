@@ -6350,7 +6350,7 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		// The icon only: the gallery shows the whole picture.
 		crop: { x: 0.06, y: 0.36, width: 0.5, height: 0.28 },
 		trim: false,
-		alt: 'A roll of plain cotton strip from Abéché in Wadai, early 1900s, of a cloth made across Wadai and called gabag (Musée du quai Branly, Paris). This one was for wearing; such local cloth had been Wadai’s money'
+		alt: 'A roll of plain cotton strip from Abéché in Wadai, early 1900s, of a cloth made across Wadai and called gabag (Musée du quai Branly, Paris). This piece was for a girl to wear; plain local cloth like it had been Wadai’s money'
 	},
 	'X-YES': {
 		file: 'South Arabian silver unit, imitation of Athens, front (ANS 1944.100.69451)',
