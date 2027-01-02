@@ -1562,6 +1562,52 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-10'
 		}
 	},
+	'km-nickel-coin': {
+		id: 'km-nickel-coin',
+		name: 'Korea’s nickel coin against the yen, 1898–1905 (Do Myeon-hoe, National Institute of Korean History)',
+		url: 'https://contents.history.go.kr/mobile/km/view.do?levelId=km_008_0050_0020_0020',
+		license:
+			'In copyright, free to read online; figures read off a chart and cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: '도면회',
+			title: '일본 화폐의 환류와 한국 정부의 백동화 남발',
+			container: '한국문화사, 우리역사넷 (National Institute of Korean History)',
+			retrieved: '2027-01-01',
+			url: 'https://contents.history.go.kr/mobile/km/view.do?levelId=km_008_0050_0020_0020'
+		}
+	},
+	'nch-retrospect-1868': {
+		id: 'nch-retrospect-1868',
+		name: 'The Shanghai tael’s average exchange in 1868 (North-China Herald, 1873)',
+		url: 'https://archive.org/details/cu31924023144565',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'North-China Herald',
+			date: '1873',
+			title:
+				'A retrospect of political and commercial affairs in China during the five years 1868 to 1872',
+			detail: 'p. 95',
+			publisher: 'North-China Herald Office, Shanghai',
+			url: 'https://archive.org/details/cu31924023144565'
+		}
+	},
+	'kemmerer-pr-silver': {
+		id: 'kemmerer-pr-silver',
+		name: 'Puerto Rico’s silver standard, 1879–86 (Kemmerer, 1916)',
+		url: 'https://archive.org/details/moderncurrencyre00kemmuoft',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Kemmerer, E. W.',
+			date: '1916',
+			title: 'Modern currency reforms',
+			detail: 'pp. 156–157',
+			publisher: 'Macmillan',
+			url: 'https://archive.org/details/moderncurrencyre00kemmuoft'
+		}
+	},
 	'us-mint-gold-1933': {
 		id: 'us-mint-gold-1933',
 		name: 'Annual Report of the Director of the Mint, 1935: the average price of gold in 1933',
@@ -2907,7 +2953,7 @@ export const SOURCES: Record<string, Source> = {
 			title:
 				'Exchange Rate Regimes of the Dinar 1945–1990: An Assessment of Appropriateness and Efficiency',
 			container: 'Workshops: Proceedings of OeNB Workshops 13, Oesterreichische Nationalbank',
-			detail: 'pp. 203 and 206',
+			detail: 'pp. 203, 205 and 206',
 			url: 'https://web.archive.org/web/20251108220411/https://www.oenb.at/dam/jcr:dceeca43-b473-407e-8586-d81a3ae554cd/stojanovic_tcm16-80905.pdf'
 		}
 	},

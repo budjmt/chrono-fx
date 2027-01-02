@@ -2868,6 +2868,24 @@ export const CONTEXT: Record<
 		context:
 			'What a workman at Deir el-Medina was paid in the New Kingdom: 4 sacks of emmer and 1½ of barley a month. At the notional 2 deben of copper a sack, 11 deben, or 2.7 days’ work a deben. The men were skilled, the grain kept a household and the price is notional, so it gives only an order of magnitude (E).'
 	},
+	'km-nickel-coin': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Korea’s nickel coin against the yen in Seoul, month by month from 1898 to 1905, as its value halved. The figures were read off a chart, so they are approximate.'
+	},
+	'nch-retrospect-1868': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A yearly review of Shanghai’s trade by its English newspaper, with the tael’s average exchange on London in 1868. The app’s 1867 is an estimate beside it.'
+	},
+	'kemmerer-pr-silver': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Puerto Rico’s money from 1879 to 1886, when Mexican silver pesos were let in and the island’s money followed the price of silver. It gives no exchange rate for those years, so the app uses the silver in the coin.'
+	},
 	'us-mint-gold-1933': {
 		group: 'fx',
 		tier: 'C',
@@ -4849,7 +4867,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'The dinar in Yugoslavia’s foreign trade from 1946 to 1951, far from its official rate, and on the market opened in 1952, where firms sold part of the foreign money they earned. For that market it has two rounded figures; the app’s 1953 is an estimate between them, rated E.'
+			'What the dinar was worth in Yugoslavia’s foreign trade from 1946 to 1953, far from its official rate. Each year is the middle of the average for exports and the average for imports.'
 	},
 	'bsi-dinar-history': {
 		group: 'fx',

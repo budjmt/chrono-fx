@@ -44,7 +44,7 @@ import type {
  * Yearly rates that are an order of magnitude only: Mongolia 1930–42, Greece 1944, China 1948 and Guinea
  * 1972–77, where two sources differ threefold (R-174).
  */
-const FX_TIER_E = new Set(['MNT', 'X-GRR', 'X-CNU', 'X-CNN', 'JPY', 'X-YUF', 'GNS']);
+const FX_TIER_E = new Set(['MNT', 'X-GRR', 'X-CNU', 'X-CNN', 'JPY', 'GNS']);
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 

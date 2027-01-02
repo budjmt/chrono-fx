@@ -1050,22 +1050,18 @@ const DINAR_MARKET = read(
 		'When the free floating rate at the end of 1953 reached 2,000 dinars per U.S. dollar'
 	]
 );
+const DINAR_COEFFICIENTS = read(
+	'Stojanović, B. (2008). Exchange Rate Regimes of the Dinar 1945–1990. Workshops: Proceedings of OeNB Workshops 13, Oesterreichische Nationalbank, p. 205, table 3',
+	'https://web.archive.org/web/20251108220411/https://www.oenb.at/dam/jcr:dceeca43-b473-407e-8586-d81a3ae554cd/stojanovic_tcm16-80905.pdf',
+	[
+		'The official rate of 300 dinars per U.S. dollar was corrected with introduced export and import coefficients',
+		'Annual Average Effective Export and Import Exchange Rates 1952–1958 (in dinars per U.S. dollar)'
+	]
+);
 const DINAR_SETTLEMENT = read(
 	'Banka Slovenije, Zgodovina deviznih tečajev 1945–1998, §5',
 	'https://www.bsi.si/sl/statistika/devizni-tecaji/zgodovina-deviznih-tecajev-1945-1998',
 	'672'
-);
-/** The free market’s dinar in 1953, on a straight line of logs from mid-October 1952 to the end of 1953. */
-const DINAR_1953 = mean(
-	Array.from({ length: 12 }, (_, i) =>
-		logLine(
-			[
-				[-2.5, 600],
-				[12, 2000]
-			],
-			i + 0.5
-		)
-	)
 );
 // ── Three African currencies at the black market's rate ────────────────────────
 // The user's decision of 2026-12-31: the official rate was closed to most people
@@ -2390,22 +2386,33 @@ const DINAR_1946_51: CrossRate[] = DINAR_EFFECTIVE.map(([year, exports, imports]
 	source: 'oenb-ws13-2007',
 	note: `What the state’s foreign trade worked out at: ${exports} dinars for exports and ${imports} for imports, and halfway between them here (derived). A state fund made good the difference from the official 50, good by good, so nobody could simply change money at this rate. ${year === 1947 ? 'Dinars abroad sold in July 1947 at a fifth of their official price, 250 to the dollar. ' : ''}${cited(DINAR_TRADE, ...(year === 1947 ? [DINAR_1947] : []))}`
 }));
-const DINAR: CrossRate[] = (
+/** Trade’s average rates in 1952–53, after the official 300 was multiplied good by good. */
+const DINAR_1952_53: CrossRate[] = (
 	[
 		[
 			1952,
-			600,
-			'D',
-			'oenb-ws13-2007',
-			`October’s average on the market opened in mid-1952, where firms could sell part of the foreign money they earned. The official rate was 300. ${cited(DINAR_MARKET)}`
+			585,
+			440,
+			'On the market opened in mid-1952, where firms could sell part of the foreign money they earned, a dollar averaged about 600 dinars in October.'
 		],
 		[
 			1953,
-			DINAR_1953,
-			'E',
-			'oenb-ws13-2007',
-			`On the market where firms could sell part of the foreign money they earned: about 600 dinars in October 1952 and 2,000 at the end of 1953, averaged along a steady rise between them (derived). The market was small. The official rate was 300. ${cited(DINAR_MARKET)}`
-		],
+			650,
+			501,
+			'On the small market where firms could sell part of the foreign money they earned, a dollar reached 2,000 dinars at the end of the year.'
+		]
+	] as const
+).map(([year, exports, imports, market]) => ({
+	id: 'X-YUF',
+	to: 'USD',
+	year,
+	ratio: mean([exports, imports]),
+	tier: 'D',
+	source: 'oenb-ws13-2007',
+	note: `What foreign trade worked out at: ${exports} dinars for exports and ${imports} for imports, and halfway between them here (derived). The official rate was 300, multiplied by a figure set for each kind of good. ${market} ${cited(DINAR_COEFFICIENTS, DINAR_MARKET)}`
+}));
+const DINAR: CrossRate[] = (
+	[
 		[
 			1954,
 			(672 * 257 + 632 * 31) / 288,
@@ -3229,12 +3236,109 @@ const COUPON: CrossRate[] = [
 	}
 ];
 
+// ── Korea’s nickel coin against the yen, 1897–1904 ───────────────────────────
+const NICKEL_CHART = read(
+	'도면회, “일본 화폐의 환류와 한국 정부의 백동화 남발”, 한국문화사 (우리역사넷, National Institute of Korean History), chart “1898∼1905년 사이 부산·한성의 엽전·백동화 시세”, and the text beside it',
+	'https://contents.history.go.kr/mobile/km/view.do?levelId=km_008_0050_0020_0020',
+	[
+		'백동화 시세는 1898년 상반기까지 20할(백동화 10냥=일본 화폐 2엔)의 법정 가치를 유지하다가',
+		'1902년 초 10할(백동화 10냥=일본 화폐 1엔)대까지 폭락하였다'
+	]
+);
+/** Yang of nickel coin to the yen: the legal 5, then the mean of the chart’s monthly points. */
+const NICKEL: CrossRate[] = (
+	[
+		[1897, 5],
+		[1898, 5.1],
+		[1899, 5.9],
+		[1900, 6.45],
+		[1901, 6.96],
+		[1902, 8.92],
+		[1903, 9.81],
+		[1904, 10.2]
+	] as const
+).map(([year, ratio]) => ({
+	id: 'X-KRJ',
+	to: 'JPY',
+	year,
+	ratio,
+	tier: year === 1897 ? 'C' : 'D',
+	source: 'km-nickel-coin',
+	note: `${
+		year === 1897
+			? 'The nickel coin kept its legal value, 5 yang to the yen, until the middle of 1898.'
+			: `About ${ratio} yang of nickel coin to the yen in Seoul, ${year === 1898 ? 'from the legal 5 to June and a chart’s monthly points after it' : 'the average of a chart’s twelve monthly points'} (derived from the chart, so approximate). It fell because far too much was struck, much of it forged.${year > 1899 ? ' The old copper cash, used in the south, kept more of its value: about 6 or 7 yang to the yen.' : ''}`
+	} ${citeText(NICKEL_CHART)}`
+}));
+
+// ── The Shanghai tael in 1867–68 ──────────────────────────────────────────────
+const SHANGHAI_1868 = read(
+	'A Retrospect of Political and Commercial Affairs in China during the Five Years 1868 to 1872. Shanghai: North-China Herald, 1873, p. 95, Imports, the year 1868',
+	'https://archive.org/details/cu31924023144565',
+	'the average exchange for six months’ sight Bank Bills as remittance, has been 5s. 11½d. per tael'
+);
+/** Clio Infra’s tael of 1866: taels to the pound. */
+const TAEL_1866 = 3.1958;
+const TAEL_1868 = 240 / 71.5;
+const TAEL: CrossRate[] = [
+	{
+		id: 'X-CNT',
+		to: 'GBP',
+		year: 1867,
+		ratio: Math.sqrt(TAEL_1866 * TAEL_1868),
+		tier: 'D',
+		source: 'nch-retrospect-1868',
+		note: `An estimate: no rate was found for this year, so it is taken at the middle of the years beside it, 3.2 taels to the pound in 1866 and 3.36 in 1868 (derived), and the pound’s rate to the dollar. ${citeText(SHANGHAI_1868)}`
+	},
+	{
+		id: 'X-CNT',
+		to: 'GBP',
+		year: 1868,
+		ratio: TAEL_1868,
+		tier: 'C',
+		source: 'nch-retrospect-1868',
+		note: `The year’s average at Shanghai for bank bills on London at six months, 5s. 11½d. to the tael, and the pound’s rate to the dollar. It ranged from 5s. 9½d. in March to 6s. 3¾d. in August. ${citeText(SHANGHAI_1868)}`
+	}
+];
+
+// ── Puerto Rico on Mexican silver, 1879–85 ───────────────────────────────────
+const PR_ORDER = read(
+	'Navarro Zayas, Á. O. (2025). Índice documental sobre la legislación monetaria aplicable a Puerto Rico (1868–1894). Boletín de la Real Academia de la Historia 222(1), pp. 111 and 116',
+	'https://www.rah.es/wp-content/uploads/2025/06/Indice-Documental_legislacion-monetaria-aplicable-a-Puerto-Rico-1868-1894.-Angel-O.-Navarro-Zayas.pdf',
+	[
+		'admitir a la circulación oficial la moneda de plata mejicana por igual valor que se admite la de los Estados Unidos de América',
+		'La moneda de plata mejicana que adquiriese extranjero a 85 centavos y al circular toma valor de 100'
+	]
+);
+const PR_SILVER = book(
+	'kemmerer-1916-text',
+	157,
+	'transferred Porto Rico from a silver standard to a fiduciary standard'
+);
+const PR_MEXICAN = book(
+	'kemmerer-1916-text',
+	156,
+	'for all practical purposes the Mexican peso was the monetary unit of the country'
+);
+const PUERTO_RICO: CrossRate[] = [1879, 1880, 1881, 1882, 1883, 1884, 1885].map((year) => ({
+	id: 'X-PRP',
+	to: 'XAG',
+	year,
+	ratio: 1 / MEXICAN_DOLLAR,
+	tier: 'D',
+	source: 'kemmerer-pr-silver',
+	note: `The silver in a Mexican peso, 24.44 g, at the year’s price of silver (derived). Mexican pesos were let in from February 1879 and became the island’s money, which followed silver until their import was stopped in 1886. No exchange rate of these years was found.${year < 1881 ? ' Gold and Spanish coin were still leaving circulation.' : ''}${year > 1883 ? ' By law the peso was five pesetas, about 94 US cents, but in 1885 a Mexican one could be bought abroad for 85 centavos.' : ''} ${cited(PR_MEXICAN, PR_SILVER, PR_ORDER)}`
+}));
+
 export const R174_CROSS: CrossRate[] = [
 	...CHILE_BOLIVIA_SURINAME.filter((p) => p.year === 1945),
 	...KABUL.filter((p) => p.year < 1955),
 	...KABUL_LATER.filter((p) => p.year > 1993),
 	LIBERIA_2025,
 	GOLD_1933,
+	...NICKEL,
+	...TAEL,
+	...PUERTO_RICO,
 	...COUPON,
 	...BOLIVIA_KOREA.filter(isEarlyWon),
 	...SIAM,
@@ -3250,6 +3354,7 @@ export const R174_CROSS: CrossRate[] = [
 	...DRACHMA,
 	...BAHT,
 	...DINAR_1946_51,
+	...DINAR_1952_53,
 	...DINAR,
 	{
 		id: 'X-XTS',
@@ -3545,7 +3650,7 @@ export const R174_CITES: { label: string; cite: Citation }[] = [
 	...[TIME_1945, CAFFERY_1947].map((cite) => ({ label: 'X-FRR 1945–47', cite })),
 	{ label: 'ITL 1945', cite: SOUTHARD },
 	...[GATT_RUPIAH, HANSARD_RUPIAH].map((cite) => ({ label: 'X-IDP 1950–52', cite })),
-	...[DINAR_TRADE, DINAR_1947, DINAR_MARKET, DINAR_SETTLEMENT].map((cite) => ({
+	...[DINAR_TRADE, DINAR_1947, DINAR_COEFFICIENTS, DINAR_MARKET, DINAR_SETTLEMENT].map((cite) => ({
 		label: 'X-YUF 1946–54',
 		cite
 	})),
@@ -3557,5 +3662,8 @@ export const R174_CITES: { label: string; cite: Citation }[] = [
 	})),
 	...[CERTIFICATES_1976, CERTIFICATES_END].map((cite) => ({ label: 'LKR 1968–77', cite })),
 	{ label: 'JMD 1977–78', cite: JAMAICA_SPLIT },
-	{ label: 'GNS 1972–80', cite: GUINEA_1976 }
+	{ label: 'GNS 1972–80', cite: GUINEA_1976 },
+	{ label: 'X-KRJ 1897–1904', cite: NICKEL_CHART },
+	{ label: 'X-CNT 1867–68', cite: SHANGHAI_1868 },
+	...[PR_MEXICAN, PR_SILVER, PR_ORDER].map((cite) => ({ label: 'X-PRP 1879–85', cite }))
 ];

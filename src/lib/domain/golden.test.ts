@@ -1291,6 +1291,14 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'X-PRP', 1870, 'XAG', 1870, 'cti')).toMatchObject({ tier: 'D' });
 	});
 
+	it('Puerto Rico’s peso at a Mexican peso’s silver in 1879–85 (R-174)', () => {
+		for (const y of [1879, 1883, 1885]) {
+			const silver = amount(run(1, 'X-PRP', y, 'XAG', y, 'cti')) * 31.1034768;
+			near(silver, 24.44, 1e-4);
+			expect(run(1, 'X-PRP', y, 'XAG', y, 'cti')).toMatchObject({ tier: 'D' });
+		}
+	});
+
 	it('Puerto Rico’s peso at 1.05 to the US gold dollar in 1878 (R-104)', () => {
 		near(amount(run(1, 'XAU', 1878, 'X-PRP', 1878, 'cti')), 1.05 * 20.671834, 1e-4);
 	});
@@ -1688,13 +1696,14 @@ describe('golden: data backlog (2026-11-30)', () => {
 		// Cost of living 1969 = 100: 67 in 1965, 617 in 1980, across the 100:1 redenomination.
 		near(amount(run(100, 'X-YUF', 1965, 'YUD', 1980)), 617 / 67, 0.001);
 		// Before 1955 the IMF has only a par few transactions used; from March 1954 the settlement rate,
-		// and in 1952–53 the market where firms sold part of what they earned (R-174).
+		// and in 1952–53 what foreign trade worked out at (R-174).
 		near(at(history.fx['X-YUF']!, 1954)!, (672 * 257 + 632 * 31) / 288, 1e-5);
-		near(at(history.fx['X-YUF']!, 1952)!, 600, 1e-5);
+		near(at(history.fx['X-YUF']!, 1952)!, (585 + 440) / 2, 1e-5);
+		near(at(history.fx['X-YUF']!, 1953)!, (650 + 501) / 2, 1e-5);
 		expect([1947, 1952, 1953, 1954].map((y) => tierAt(history.fx['X-YUF']!, y))).toEqual([
 			'D',
 			'D',
-			'E',
+			'D',
 			'C'
 		]);
 		// What foreign trade worked out at, exports and imports averaged; the registered 50 was a fiction.
@@ -2862,7 +2871,20 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(usd('X-INO', 1902)).toMatchObject({ tier: 'D' });
 		near(of('X-KRJ', 1895) / of('JPY', 1895), 5, 1e-4);
 		near(of('X-KRJ', 1905) / of('JPY', 1905), 10.175, 1e-4);
-		expect(at(history.fx['X-KRJ']!, 1900) ?? null).toBeNull();
+		// Nickel coin in Seoul, from a chart of its market rate (R-174).
+		for (const [y, yang] of [
+			[1897, 5],
+			[1898, 5.1],
+			[1899, 5.9],
+			[1900, 6.45],
+			[1901, 6.96],
+			[1902, 8.92],
+			[1903, 9.81],
+			[1904, 10.2]
+		] as const) {
+			near(of('X-KRJ', y) / of('JPY', y), yang, 1e-4);
+			expect(tierAt(history.fx['X-KRJ']!, y)).toBe(y === 1897 ? 'C' : 'D');
+		}
 		near(of('X-KRW', 1907), of('JPY', 1907), 1e-5);
 		near(of('INR', 1896) / of('X-TZS', 1896), 2.125, 1e-4); // 2 rupees 2 annas
 		near(of('X-TZZ', 1920), of('INR', 1920), 1e-5);
@@ -8512,6 +8534,16 @@ describe('golden: the Shanghai tael from 1857 (R-039, 2026-12-09)', () => {
 		const seg = s.segments.find(([from, to]) => from <= 1857 && 1857 <= to)!;
 		expect(seg[3]).toBe('C');
 		expect(history.notes?.[seg[4]!]).toMatch(/reckoned from 1857.*上海通志/);
+	});
+
+	it('is 5s. 11½d. on average in 1868, with 1867 between its neighbours (R-174)', () => {
+		const rate = (id: string, y: number) => history.fx[id]!.values[y - history.fx[id]!.start]!;
+		const taels = (y: number) => rate('X-CNT', y) / rate('GBP', y);
+		const tierOf = (y: number) =>
+			history.fx['X-CNT']!.segments.find(([from, to]) => from <= y && y <= to)![3];
+		near(240 / taels(1868), 71.5, 1e-4);
+		near(taels(1867), Math.sqrt(taels(1866) * taels(1868)), 1e-4);
+		expect([tierOf(1867), tierOf(1868)]).toEqual(['D', 'C']);
 	});
 });
 

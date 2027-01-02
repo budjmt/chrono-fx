@@ -27,6 +27,8 @@ const MARKET_SOURCES = new Set([
 	'southard-1946',
 	'bis-ar-notes-1944',
 	'oenb-ws13-2007',
+	'km-nickel-coin',
+	'nch-retrospect-1868',
 	'cia-factbook-1991',
 	'cia-factbook-1995',
 	'imf-kabul-bazaar',
