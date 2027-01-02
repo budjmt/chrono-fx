@@ -103,7 +103,11 @@ Poland's office, GUS, has monthly consumer prices from January 1982 on its site,
 | Leone 1982–86, 1988–89             | A      | C      | The parallel dollar cost up to 3.8 times as much   |
 | Riel 1992                          | A      | C      | 16% more on the parallel market                   |
 
-No other yearly price or rate changed. Zimbabwe's months for 2019–24, which ended in January 2023, now run to December
+No other yearly price or rate changed. One more rating did: Tajik prices of 1994 go from D to C. Prices rose 2.8 times
+in December 1993 and then hardly moved: 1994's average is 0.83 times that December (**derived** from `wb-fsu-1996-prices`).
+The app's rule for a calm year, which needs months, now applies to it.
+
+Zimbabwe's months for 2019–24, which ended in January 2023, now run to December
 2023: the same change in the pipeline adds months for which the IMF has a rate and no price index is carried.
 
 ## Sources added
