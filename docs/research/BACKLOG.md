@@ -8446,6 +8446,7 @@ P3 · Suited to: Claude Code · Origin: the user (2026-12-29), after R-166
 - **Done 2027-01-01, the eighteenth round:** the Eastern Karakhanids' dirham (`X-XEK`, 1046–1138), by the user's decision, with a value for 1062–1068 only; the Sasanian drachm at al-Hira under its last king, 580–601 ([evidence](m0-data-sources.md#kashgars-dirham-and-al-hira-2027-01-01-r-175)). Would strengthen it: the metal and weight of Kashgar's own coins.
 - **Done 2027-01-01, the nineteenth round:** gold to 848 and silver from 787 for the Tibetan Empire, from documents that name the metal of the _srang_; the Timurid tanga in the Chagatai Khanate, 1429–1462, which struck its own; the Deccan gadyāṇa in the Kakatiya kingdom from 1205, not 1228 ([evidence](m0-data-sources.md#the-srang-at-last-and-a-tanga-of-kashgar-2027-01-01-r-175)). Would strengthen it: Takeuchi's _Old Tibetan Contracts_ on the _dmar srang_.
 - **Done 2027-01-01, the twentieth round:** the tin cash of Malacca, 1456–1511, the gold drama of Pasai, 1416–1520, the gold mas of Aceh, 1530–1820, and of Makassar, 1615–1669, and the cloth of Sulu, 1761–1776, each with a rate for some years; the Spanish dollar, 1688–1826, and gold dust, 1783–1811, in Aceh; a note on Qocho's sealed cloth, 1001–1138, which has no value yet ([evidence](m0-data-sources.md#the-malay-sultanates-and-qochos-sealed-cloth-2027-01-01-r-175)).
+- **Done 2027-01-02, the twenty-first round:** Cambodia's silver mas, 1595–1846, with four rates to the dollar, and its tical, 1847–1869; the zinc cash and the Spanish dollar beside them ([evidence](m0-data-sources.md#cambodias-own-coins-2027-01-02-r-175)).
 - **Next, the largest first** (millions of km² times years, derived):
   - Tin among the Ghuzz at Saqsin, about 1131–53 (al-Gharnati), and what his _danik_ was.
   - Kush (461) and the Indus (464): only if new evidence turns up.
@@ -8455,7 +8456,6 @@ P3 · Suited to: Claude Code · Origin: the user (2026-12-29), after R-166
   - Alodia, 347–1506 (287): Welsby's reports on Soba and al-Aswani says nothing of its money (read 2027-01-01); Wadai before 1811; the Minaeans; the Lakhmids before 580 (110).
   - The Kimeks before 1055 (438): Gardizi, on sable given for salt.
   - Sulu before 1761 and after 1776: Hunt's report of 1814, in Moor's _Notices of the Indian Archipelago_ (1837). Maguindanao, but for 1775–1776. Gowa, 1512–1614. Aceh, 1827–1885. Pasai before 1416.
-  - The coins of Cambodia, Arakan, Tripura and Assam, weighed and valued by [Tavernier](https://archive.org/details/collectionsoftra15tave/page/n310) (1684, II, pp. 7–8).
   - A value for Qocho's sealed cloth, 1001–1138: Moriyasu 2004 and Raschmann 1995 and 2015, none found open.
   - More states with coins: the Chagatai Khanate, 1371–1428, and Moghulistan, 1463–1518 (92; coins of Tashkent only), the Maitrakas (72; no fineness), the Indo-Parthians (45; no assay), the Kakatiyas before 1205; and a value for spades and knives.
 - **Acceptance:** S1–S3; each state is drawn with cited evidence, dotted where it shows payment and not price, or stays blank with what was searched.

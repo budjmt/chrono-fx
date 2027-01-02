@@ -1420,6 +1420,28 @@ export const CONTEXT: Record<
 		context:
 			'A French jewel merchant’s description of Asia’s coins, drawn and weighed, with what each passed for.'
 	},
+	'groslier-1921': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A French scholar’s study of Cambodia’s coins: their weights and worth, with what earlier travellers wrote.'
+	},
+	'muller-1917': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'Journals of Dutch merchants in Cambodia: the king’s order on what foreign silver was worth in his coins.'
+	},
+	'hamilton-1727': {
+		group: 'fx',
+		tier: 'D',
+		context: 'A Scottish sea captain’s table of Asian money: Cambodia’s coin in English pence.'
+	},
+	'lemire-1869': {
+		group: 'fx',
+		tier: 'C',
+		context: 'A French official’s list of the money used in Cambodia, in francs.'
+	},
 	'dalrymple-sulu': {
 		group: 'fx',
 		tier: 'D',

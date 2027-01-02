@@ -324,6 +324,23 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 		for (const y of [1650, 1740]) expect(run(1, 'X-IDM', y, 'X-XSD', y, 'cti').ok).toBe(false);
 	});
 
+	it('Cambodia’s silver mas by the king’s order of 1636, and the tical of 1847 (R-175)', () => {
+		const tier = (y: number) => {
+			const r = run(1, 'X-KHM', y, 'X-XSD', y, 'cti');
+			return r.ok && r.tier;
+		};
+		near(of('X-KHM', 1595, 'X-XSD'), 1 / 8, 1e-4);
+		near(of('X-KHM', 1636, 'X-XSD'), 1 / 14, 1e-4);
+		// Four sous, 3.6 pence, with the real of eight at 52
+		near(of('X-KHM', 1648, 'X-XSD'), 3.6 / 52, 1e-4);
+		near(of('X-KHM', 1720, 'X-XSD'), 4 / 54, 1e-4);
+		expect([1595, 1636, 1648, 1720].map(tier)).toEqual(['D', 'B', 'C', 'D']);
+		for (const y of [1610, 1690, 1800]) {
+			expect(run(1, 'X-KHM', y, 'X-XSD', y, 'cti').ok).toBe(false);
+		}
+		for (const y of [1847, 1869]) near(of('X-KHT', y, 'X-THS'), 1, 1e-4);
+	});
+
 	it('Makassar’s gold mas, and the cloth of Sulu (R-175)', () => {
 		near(of('X-IDC', 1648, 'NLG'), 1, 1e-4);
 		// Twelve French grains, 0.64 g, can't have held more gold than it passed for by much

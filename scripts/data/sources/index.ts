@@ -4330,7 +4330,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'tavernier-money': {
 		id: 'tavernier-money',
-		name: 'Jean-Baptiste Tavernier: Makassar’s gold coin, 1648',
+		name: 'Jean-Baptiste Tavernier: coins of Makassar and Cambodia, 1648',
 		url: 'https://archive.org/details/collectionsoftra15tave/page/n310',
 		license: 'Public domain',
 		ref: {
@@ -4338,8 +4338,64 @@ export const SOURCES: Record<string, Source> = {
 			author: 'Tavernier, J.-B.',
 			date: '1684',
 			title: 'Collections of Travels through Turky into Persia, and the East-Indies',
-			detail: 'Part II, An Account of the Money of Asia, p. 7',
+			detail: 'Part II, An Account of the Money of Asia, p. 7, and the table of moneys',
 			url: 'https://archive.org/details/collectionsoftra15tave/page/n310'
+		}
+	},
+	'groslier-1921': {
+		id: 'groslier-1921',
+		name: 'George Groslier: the coins of Cambodia',
+		url: 'https://archive.org/details/recherchessurles01gros_0/page/n58',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Groslier, G.',
+			date: '1921',
+			title: 'Recherches sur les Cambodgiens',
+			detail: 'Pp. 31–36',
+			url: 'https://archive.org/details/recherchessurles01gros_0/page/n58'
+		}
+	},
+	'muller-1917': {
+		id: 'muller-1917',
+		name: 'Dutch East India Company papers: Cambodia’s money, 1636–1642',
+		url: 'https://archive.org/details/deoostindischeco00mull/page/n163',
+		license: 'Public domain',
+		ref: {
+			type: 'webpage',
+			author: 'Muller, H. P. N. (ed.)',
+			date: '1917',
+			title: 'De Oost-Indische Compagnie in Cambodja en Laos',
+			detail: 'Linschoten-Vereeniging XIII, pp. 74, 88, 135 and 266',
+			url: 'https://archive.org/details/deoostindischeco00mull/page/n163'
+		}
+	},
+	'hamilton-1727': {
+		id: 'hamilton-1727',
+		name: 'Alexander Hamilton: Cambodia’s coin, about 1720',
+		url: 'https://archive.org/details/b30529190_0002/page/n355',
+		license: 'Public domain',
+		ref: {
+			type: 'webpage',
+			author: 'Hamilton, A.',
+			date: '1727',
+			title: 'A New Account of the East Indies',
+			detail: 'Vol. II, A Table of Weights, pp. 9–10',
+			url: 'https://archive.org/details/b30529190_0002/page/n355'
+		}
+	},
+	'lemire-1869': {
+		id: 'lemire-1869',
+		name: 'Charles Lemire: Cambodia’s money in 1869',
+		url: 'https://archive.org/details/cochinehinefran00lemigoog/page/n482',
+		license: 'Public domain',
+		ref: {
+			type: 'webpage',
+			author: 'Lemire, C.',
+			date: '1869',
+			title: 'Cochinchine française et royaume de Cambodge',
+			detail: 'P. 469',
+			url: 'https://archive.org/details/cochinehinefran00lemigoog/page/n482'
 		}
 	},
 	'dalrymple-sulu': {

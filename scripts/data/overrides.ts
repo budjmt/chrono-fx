@@ -904,6 +904,8 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-IDM': ['ID'], // R-175
 	'X-IDC': ['ID'], // R-175
 	'X-PHK': ['PH'], // R-175
+	'X-KHM': ['KH'], // R-175
+	'X-KHT': ['KH'], // R-175
 	'X-JPS': ['JP'], // R-143
 	// R-140
 	'X-MAM': ['MA'],

@@ -527,6 +527,8 @@ it('draws a unit of account over the countries that shared it', () => {
 		'X-IDM',
 		'X-INU',
 		'X-KGK',
+		'X-KHM',
+		'X-KHT',
 		'X-MYC',
 		'X-NFC',
 		'X-PHK',
@@ -793,6 +795,24 @@ it('has gold at Makassar and Chinese cloth at Sulu, for the years they are descr
 	expect(refs('X-PHK', 1777)).toEqual([]);
 	expect(rough('X-PHK', 1776)).toBe(true);
 	expect(refs('X-XSD', 1775)).toContain('h:Sultanate of Maguindanao');
+});
+
+it('has Cambodia’s own silver from 1595, after silver by weight (R-175)', () => {
+	expect(refs('XAG', 1594)).toContain('h:Cambodia');
+	expect(refs('XAG', 1595)).not.toContain('h:Cambodia');
+	for (const year of [1595, 1846]) expect(refs('X-KHM', year)).toEqual(['h:Cambodia']);
+	for (const year of [1594, 1847]) expect(refs('X-KHM', year)).toEqual([]);
+	for (const year of [1847, 1865]) expect(refs('X-KHT', year)).toEqual(['h:Cambodia']);
+	for (const year of [1866, 1869]) expect(refs('X-KHT', year)).toEqual(['t:KH']);
+	expect(rough('X-KHM', 1636)).toBe(true);
+	// Vietnam’s zinc cash there, and still at home
+	expect(refs('X-VNQ', 1846)).not.toContain('h:Cambodia');
+	for (const year of [1847, 1865]) {
+		expect(refs('X-VNQ', year)).toContain('h:Cambodia');
+		expect(refs('X-VNQ', year)).toContain('h:Nguyễn Dynasty');
+	}
+	expect(refs('X-XSD', 1824)).not.toContain('h:Cambodia');
+	expect(refs('X-XSD', 1825)).toContain('h:Cambodia');
 });
 
 it('says what Qocho used after silk, which has no value here', () => {

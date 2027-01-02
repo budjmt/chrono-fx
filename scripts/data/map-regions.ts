@@ -1165,6 +1165,14 @@ export const ALSO: Record<
 		['h:Sultanate of Sulu', 1761, 1776, true],
 		['h:Sultanate of Maguindanao', 1775, 1776, true]
 	],
+	// Cambodia’s own silver, and Vietnam’s zinc cash, “la plus employée” (Moura, 1883; R-175)
+	'X-KHM': [['h:Cambodia', 1595, 1846, true]],
+	'X-KHT': [
+		['h:Cambodia', 1847, 1865, true],
+		// Within French Indochina's borders then, and still in Lemire's price list
+		['t:KH', 1866, 1869, true]
+	],
+	'X-VNQ': [['h:Cambodia', 1847, 1865, true]],
 	'X-XMD': [
 		// Before the khanate's borders are known
 		['t:UZ', 1271, 1293, true],
@@ -1778,7 +1786,9 @@ export const ALSO: Record<
 		// “Spanish pieces of Eight go here also” (Dampier, 1688), beside Aceh’s own mas (R-175)
 		['h:Sultanate of Aceh', 1688, 1826, true],
 		// 490 of them in a tax raised on 500 families (Forrest, 1775, p. 295)
-		['h:Sultanate of Maguindanao', 1775, 1776, true]
+		['h:Sultanate of Maguindanao', 1775, 1776, true],
+		// “Spanish dollars and Chinese cash are current” (Milburn, 1825, p. 438), and still in Lemire’s list
+		['h:Cambodia', 1825, 1865, true]
 	],
 	// The Mexican dollar: rated with Spain's in British West Africa in 1825, 1843 and 1875, until 1880
 	// (Chalmers, pp. 210–219; at Lagos in 1879 the dollars were “mainly Mexican”, p. 216). Madagascar: by
@@ -1954,6 +1964,17 @@ export const AREA_NOTES: Record<CurrencyId, MapNote> = {
 		source:
 			'Forrest, A Voyage to New Guinea (1779), pp. 295–296, and Dalrymple, Oriental Repertory, I, p. 570',
 		url: 'https://archive.org/details/voyagetonewguine00forr/page/n332'
+	},
+	'X-KHM': {
+		text: 'Cambodia’s kings struck small silver coins from the 1590s or before. In 1636 the king set what foreign silver was worth in them. In 1642 people who plotted against him were each paid between one and sixteen. The silver was poor, and the last rate found is of about 1720.',
+		source: 'Muller, De Oost-Indische Compagnie in Cambodja en Laos (1917), pp. 88, 135 and 266',
+		url: 'https://archive.org/details/deoostindischeco00mull/page/n163'
+	},
+	'X-KHT': {
+		text: 'King Ang Duong struck it with a European press, dated 1847. It was worth a Siamese tical, or four strings of zinc cash. The cash was what people used most.',
+		source:
+			'Groslier, Recherches sur les Cambodgiens (1921), pp. 31–36, and Moura (1883), I, p. 323',
+		url: 'https://archive.org/details/recherchessurles01gros_0/page/n63'
 	},
 	'X-XEK': {
 		text: 'People at Yarkand sold land for dirhams: 500 in 1096, and 27,000 in 1135 “of the currency of the cities of Kāšġar and Yārkanda”. Only 1062–1068 have a value here. It is that of a silvered coin struck at Balasaghun, where one of 1067–68 names the western khan. Documents of about 1066 at Samarkand count 47 of this kind to a mithqal of gold. Whether Kashgar struck it isn’t known.',
@@ -2418,6 +2439,8 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 	'X-IDM': [['t:ID', 1530, null]],
 	'X-IDC': [['t:ID', 1615, null]],
 	'X-PHK': [['t:PH', 1761, null]],
+	'X-KHM': [['t:KH', 1595, null]],
+	'X-KHT': [['t:KH', 1847, null]],
 	'X-XEK': (['CN', 'KG', 'KZ'] as const).map((c) => [`t:${c}`, 1046, null]),
 	'X-XMD': [
 		['t:KZ', 1271, null],

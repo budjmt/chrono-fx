@@ -22,6 +22,16 @@ import {
 	TAVERNIER_COIN,
 	TIN_PIECES
 } from './malay-coins.js';
+import {
+	BASE_SILVER,
+	COINS_FROM_1595,
+	HAMILTON_GALLS,
+	KINGS_ORDER,
+	MINT_MASTER,
+	MOURA_COINS,
+	PLOT_OF_1642,
+	SAN_ANTONIO
+} from './khmer-coins.js';
 import { COD_1701, COD_1702, POPE } from './newfoundland-cod.js';
 import { ANU_SIGLOS, ELAYI_DEVALUED, PHOENICIAN_COINS, TARSUS_EGYPT } from './ancient.js';
 import { CATTLE_MONEY_PASSAGES } from './cattle-money.js';
@@ -1011,6 +1021,21 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-PHK',
 		excerpts: [en(DALRYMPLE_CLOTH), en(FORREST_CLOTH), en(FORREST_CASH)]
+	},
+	{
+		id: 'X-KHM',
+		excerpts: [
+			fr(SAN_ANTONIO),
+			nl(MINT_MASTER),
+			nl(KINGS_ORDER),
+			nl(BASE_SILVER),
+			nl(PLOT_OF_1642),
+			en(HAMILTON_GALLS)
+		]
+	},
+	{
+		id: 'X-KHT',
+		excerpts: [fr(COINS_FROM_1595), fr(MOURA_COINS)]
 	},
 	{
 		id: 'X-NFC',

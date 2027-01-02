@@ -4854,6 +4854,29 @@ The user asked what the Xianbei used as money, and whether they used the Han's c
 - **Later:** in the Northern Wei, the state of the Tuoba Xianbei, coins "circulated nowhere" from its start to the Taihe years, 477–499 (魏初至於太和，錢貨無所周流, [_Wei shu_ 110](https://zh.wikisource.org/wiki/魏書/卷110)). The map has silk there to 494.
 - **Not read:** the excavation reports of Sandaowan, Dongdajing and Zhalainuoer; Ma Changshou, _Wuhuan yu Xianbei_ (1962), pp. 177–184, whom Yü cites on their economy and trade. A count of coins by grave, with their place on the body, would show whether they were ornaments.
 
+## Cambodia's own coins (2027-01-02, R-175)
+
+Cambodia was blank from 1595 to 1865. It now has two coins of its own, both dotted. The pages below were read as images, except San Antonio's words, which Groslier quotes.
+
+| Currency                            | Map                 | Evidence                                                                                                                                                                           |
+| ----------------------------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cambodian silver mas `X-KHM`        | Cambodia, 1595–1846 | The king's mint in 1636; his order on its worth; people paid in it in 1642; "their only Coin" about 1720; silver and bronze coin in use without a break from 1595 (Groslier p. 31) |
+| Cambodian tical, prak bat `X-KHT`   | Cambodia, 1847–1869 | Struck under Ang Duong (Groslier pp. 31–36); in price lists printed in 1869 and 1883                                                                                               |
+| Vietnamese quan `X-VNQ` (zinc cash) | Cambodia, 1847–1865 | "la plus employée au Cambodge" ([Moura](https://archive.org/details/leroyaumeducambo01louv/page/n344), 1883, I, p. 323); the tical was worth four strings                          |
+| Spanish dollar `X-XSD`              | Cambodia, 1825–1865 | "Spanish dollars and Chinese cash are current" ([Milburn](https://archive.org/details/orientalcommerc00thorgoog), 1825, p. 438); the Mexican dollar is in Lemire's list (1869)     |
+
+- **People paying each other:** in May 1642 those who plotted against the king had each been given a tael, or 8, 4, 2 or 1 _maes_ ([Muller](https://archive.org/details/deoostindischeco00mull/page/n341), p. 266). In 1636 a boat's crew was offered two _maes_ a day each (p. 76); the crew were Japanese residents. The king had a mint master (p. 74).
+- **1595:** the friar San Antonio says the _mais_ "ressemble à un réal" and that the next coin was worth half a real ([Groslier](https://archive.org/details/recherchessurles01gros_0/page/n59) p. 32). Read as a real each, eight to the dollar (inference, D). Groslier couldn't match the coins he weighed to these values.
+- **1636:** the king's order of 22 July: 15 _maes_ for a tael of Japanese silver, 13½ for a rixdollar, 14 for a real of eight and 10 for a crown ([Muller](https://archive.org/details/deoostindischeco00mull/page/n163) p. 88). The Dutch had changed rixdollars at 13½ in June and reckoned the tael of 16 _maes_ at three guilders (p. 74). Rated B.
+- **1648:** Tavernier's coin of 32 grains. The English text of 1684 (II, p. 7) says 24 sous, but the [table](https://archive.org/details/collectionsoftra15tave/page/n15) in the same book says 4 sous, or 3⅗ pence. Thirty-two grains of silver can't have been worth 24 sous, so the table is right. With its real of eight at 4s 4d, that is 14.4 to the dollar (derived).
+- **About 1720:** Hamilton's [_Galls_](https://archive.org/details/b30529190_0002/page/n355), "a small Piece of coarse Silver", at 4d: 13.5 to a dollar of 54 pence (derived). That it is the same coin as the _maes_ is an inference from its worth and metal. Milburn repeats the fourpence in 1825, which isn't used, as he may have copied it.
+- **The silver was poor:** "weijnich min als halff cooper", little less than half copper, in 1638 (Muller p. 135). So no value is worked out from weight.
+- **The tical:** 15.2 g, "1 Tikal siamois" and "4 Ligatures" (Groslier p. 36). [Lemire](https://archive.org/details/cochinehinefran00lemigoog/page/n482) (1869, p. 469) has both it and the Siamese tical at 3.50 francs. Moura's four strings, with six to the Mexican dollar, make two thirds of a dollar; Lemire has the Siamese tical at 0.60.
+- **Its date:** the coin gives the year 1209 of the lesser era, which is 1847 (derived). Groslier turns it into 1846. He also says it stopped being current under Norodom, from 1860, while Moura and Lemire still list it.
+- **Before 1595:** silver by weight stays, for 1440–1594. An Angkor Vat inscription of 1444 records gifts of it by the _damleng_, _bat_, _sleng_ and _pey_ (Groslier pp. 30–31).
+- **Left open:** a rate between 1720 and 1847; the larger _prak sema_ of about 1790, known to Groslier only from memory; fines in the law codes (Leclère, _Les codes cambodgiens_, 1898, not found open); a free photograph of either coin. Commons refused the searches.
+- **Arakan, Tripura and Assam,** also in Tavernier: Arakan already has its tanka from 1500, and the map has no borders for the other two, so nothing was added.
+
 ## The Malay sultanates, and Qocho's sealed cloth (2027-01-01, R-175)
 
 Five sultanates that were blank now have money of their own, all dotted: three on the Strait of Malacca, then Gowa (Makassar) and Sulu, which have their own list below. The scans were read on the page images, except Groeneveldt's and Marsden's third edition, which were read as text.

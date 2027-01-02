@@ -17,6 +17,7 @@ import {
 	PASAI_GOLD,
 	SULU_CLOTH
 } from './malay-coins.js';
+import { CAMBODIAN_MAS, KHMER_COINS, PRAK_BAT } from './khmer-coins.js';
 import { COD_UNIT, NEWFOUNDLAND_COD } from './newfoundland-cod.js';
 import { AFRICA_UNITS, GUINEE, UGANDA_COWRIES } from './africa-money.js';
 import {
@@ -58,6 +59,7 @@ export const TRADE_UNITS: Currency[] = [
 	...CROP_UNITS,
 	COD_UNIT,
 	...MALAY_COINS,
+	...KHMER_COINS,
 	...AFRICA_UNITS,
 	...AMERICAN_GOODS,
 	...MORE_AMERICAN_GOODS,
@@ -1361,6 +1363,9 @@ export const TRADE_UNIT_SERIES: AncientSeries[] = [
 	{ id: 'X-IDM', hub: 'X-XSD', reach: 11, anchors: points('X-IDM', ACEH_MAS) },
 	{ id: 'X-IDC', hub: 'NLG', reach: 0, anchors: points('X-IDC', MAKASSAR_MAS) },
 	{ id: 'X-PHK', hub: 'X-XSD', reach: 0, anchors: points('X-PHK', SULU_CLOTH) },
+	// 1636 and 1648 are 12 years apart; the other rates are 41 and 72 years off.
+	{ id: 'X-KHM', hub: 'X-XSD', reach: 12, anchors: points('X-KHM', CAMBODIAN_MAS) },
+	{ id: 'X-KHT', hub: 'X-THS', reach: 22, anchors: points('X-KHT', PRAK_BAT) },
 	{ id: 'X-JPS', hub: 'X-JPR', reach: 5, anchors: points('X-JPS', STIPEND_RICE) },
 	{ id: 'X-UGC', hub: 'INR', reach: 0, anchors: points('X-UGC', UGANDA_COWRIES) },
 	{ id: 'X-SNG', hub: 'X-FRR', reach: 0, anchors: points('X-SNG', GUINEE) },
