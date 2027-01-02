@@ -14962,7 +14962,7 @@ export const SOURCES: Record<string, Source> = {
 		id: 'clio-fx',
 		name: 'Clio Infra, Exchange Rates to US Dollar (Denzel; Schneider et al.; IMF IFS)',
 		url: 'https://doi.org/10.34894/NBIFGP',
-		license: 'CC0 1.0',
+		license: 'CC0 1.0 (the copy used, of 2026-11-29; since 2026-12-14 the dataset is CC BY-SA 4.0)',
 		ref: ds(
 			{
 				author: 'Bosch, R.',
@@ -14996,7 +14996,7 @@ export const SOURCES: Record<string, Source> = {
 		id: 'clio-cpi',
 		name: 'Clio Infra, Inflation',
 		url: 'https://doi.org/10.34894/MMUGQL',
-		license: 'CC0 1.0',
+		license: 'CC0 1.0 (the copy used, of 2026-11-29; since 2026-12-14 the dataset is CC BY-SA 4.0)',
 		ref: ds(
 			{
 				author: 'de Zwart, P.',
