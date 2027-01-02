@@ -447,6 +447,6 @@
 	font-weight: 100 900;
 	src: url('../assets/fonts/derived.woff2') format('woff2');
 	unicode-range:
-		U+0024, U+002E, U+0049, U+004D, U+0053, U+0061, U+0063, U+006B, U+0072, U+2014, U+2044, U+27E0,
-		U+8C9D, U+1FAD8, U+13132, U+13216, U+13430;
+		U+0024, U+002E, U+0049, U+004D, U+0053, U+0061, U+0063, U+006B, U+0072, U+060C, U+27E0, U+8C9D,
+		U+1FAD8, U+13132, U+13216, U+13430;
 }

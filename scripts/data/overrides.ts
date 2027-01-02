@@ -20807,13 +20807,13 @@ export interface CuratedNotation extends Notation {
 }
 /**
  * A sign for the badge alone, where the currency's own is a word too long for one; amounts keep the
- * word. `drawn`: the app's own font draws it. Cited in CITED_SYMBOLS, as `also`. The accountants' dash
- * and slash stay off amounts, where they would read as a minus sign and a fraction bar (R-057).
+ * word. `drawn`: the app's own font draws it. Cited in CITED_SYMBOLS, as `also`. The accountants' signs
+ * for tomans and dinars stay off amounts, as they belong to their own numerals (R-057).
  */
 export const BADGE_SIGNS: Record<string, { text: string; drawn?: true }> = {
 	'X-IRQ': { text: 'Kr' },
-	'X-IRT': { text: '—', drawn: true },
-	'X-XIK': { text: '⁄', drawn: true }
+	'X-IRT': { text: 'ت' },
+	'X-XIK': { text: '،', drawn: true }
 };
 
 // R-057: the deben's dbn stacked, as Berlin ÄM 8032 writes it.
@@ -24889,11 +24889,11 @@ export const CITED_SYMBOLS: Record<
 			'نه تومان و چهار هزار دینار است'
 		),
 		also: read(
-			'Pandey, Proposal to Encode Persian Siyaq Numbers in Unicode (L2/15-122R, 2015), p. 54, figure 31, the numbers from 100 to 900 dinars in a primer of 1923',
-			'https://www.unicode.org/L2/L2015/15122r-persian-siyaq.pdf',
-			'Notation for 48–99 dinar (top); 100–900 dinar (middle)'
+			'Pandey, Proposal to Encode Arabic Siyaq Numbers in Unicode (L2/16-017, 2016), p. 27, figure 7, an account with each amount of thousands followed by the mark',
+			'https://www.unicode.org/L2/L2016/16017-arabic-siyaq.pdf',
+			'Part of a financial document from the Ilkhanate period dated to 1340'
 		),
-		note: 'The word itself, in a survey of the Ilkhans’ revenues: “nine tumans and four thousand dinars”. The badge has the slash that Iran’s accountants wrote after a number of dinars. It is from a primer of 1923; no example from the Ilkhans’ time was found.'
+		note: 'The word itself, in a survey of the Ilkhans’ revenues: “nine tumans and four thousand dinars”. The badge has the small hook that ends the amounts in an account of 1340. Iran’s accountants still wrote it after hundreds and thousands of dinars in a primer of 1923, which is how it is known as the mark for dinars.'
 	},
 	// R-057
 	'X-MAM': {
@@ -25749,11 +25749,11 @@ export const CITED_SYMBOLS: Record<
 			'پانصد تومان'
 		),
 		also: read(
-			'Ashal al-hisab fi ilm al-siyaq, a primer of accountants’ script (lithograph, 1906; University of Tehran, Central Library, T.225), p. 16, the numbers from 1 to 9 tomans; on Wikimedia Commons (public domain)',
-			'https://commons.wikimedia.org/wiki/File:%D8%A7%D8%B3%D9%87%D9%84_%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8_%D9%81%DB%8C_%D8%B9%D9%84%D9%85_%D8%A7%D9%84%D8%B3%DB%8C%D8%A7%D9%82.pdf',
-			'از یک تومان است تا نه تومان و باین شکل مینویسند'
+			'Pandey, Proposal to Encode Persian Siyaq Numbers in Unicode (L2/15-122R, 2015), pp. 79–80, figures 57–58, a decree of Shah Abbas II with amounts in accountants’ script',
+			'https://www.unicode.org/L2/L2015/15122r-persian-siyaq.pdf',
+			'Excerpt of a farman (c. 1655–6) by Shah ’Abbas II of the Safavid dynasty'
 		),
-		note: 'The word itself: “five hundred tomans”. The badge has the stroke that Iran’s accountants wrote after a number of tomans, a long dash over two dots, from a primer of 1906. No example from before 1825 was found.'
+		note: 'The word itself: “five hundred tomans”. The badge has “ت”, the ending that Iran’s accountants gave to tens of tomans, as in a decree of 1655–6: a bowl with two dots over it. Tens of dinars ended otherwise.'
 	},
 	// R-057
 	'X-ITH': {

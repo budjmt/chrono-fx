@@ -122,9 +122,9 @@ describe('CurrencyIndex.search (S1)', () => {
 		expect(top('\u041a\u041c')).toBe('BAM'); // KM, typed in Cyrillic
 	});
 
-	it('finds the letters on a badge, not the strokes drawn there', () => {
+	it('finds the letters on a badge, not a mark drawn there', () => {
 		expect(index.search('Kr').map((c) => c.id)).toContain('X-IRQ');
-		expect(index.search('—').map((c) => c.id)).not.toContain('X-IRT');
+		expect(index.search('،').map((c) => c.id)).not.toContain('X-XIK');
 	});
 
 	it('puts the most looked for first for a symbol many share', () => {
@@ -1133,8 +1133,8 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 		// Short signs for the badge alone: amounts have the word (R-057).
 		for (const [id, word, badge] of [
 			['X-IRQ', 'قران', { text: 'Kr' }],
-			['X-IRT', 'تومان', { text: '—', drawn: true }],
-			['X-XIK', 'دینار', { text: '⁄', drawn: true }]
+			['X-IRT', 'تومان', { text: 'ت' }],
+			['X-XIK', 'دینار', { text: '،', drawn: true }]
 		] as const)
 			expect(index.get(id), id).toMatchObject({ symbol: word, badge });
 		// Its text is letters, which can be copied and typed back.
