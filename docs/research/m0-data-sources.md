@@ -7571,6 +7571,26 @@ Journal de Monaco and gouv.mc refuse scripts.
 | `MUR`   | The rupee driven out by sterling and back again, made the only legal tender in 1876; the cent as heir to the French sou                            | Chalmers (1893), pp. 367–368                                    |
 
 - **`X-XTS`, a lead for rates:** Bell (1928), p. 112, puts the sang at "about one shilling and sixpence" and the do-tse at £3 15s, so 50 sangs (derived: 75s ÷ 1.5s).
-- **`X-KER`, left out:** Ross, pp. 204–205, on one-rupee notes declared worthless in Kenya in February 1921. The passage doesn't say whose notes they were, and the page ends in 1920.
+- **`X-KER`, one-rupee notes declared worthless in February 1921** (Ross, pp. 204–205): settled the same day, in the next section.
 - **`X-KER`, wording:** the next paragraph of p. 200 describes the coins' users in demeaning terms and isn't quoted.
 - **Searched without result:** Prowse's history of Newfoundland (`X-NFP`), whose scan is too garbled on the currency dispute of the 1860s; the Internet Archive for books on Italian Somaliland's lira (`X-SOL`).
+
+## East Africa's cancelled one-rupee notes, and three more short pages (R-128, 2027-01-01)
+
+**Whose notes were they?** The Government of India's. Ross's p. 204 doesn't say, but the protest he quotes on p. 212 speaks of "the repudiation of the Indian 1-rupee note", and the East African Chronicle said that carriers "were paid out in Indian One Rupee Notes" (Pallaver 2019, p. 92).
+
+- They were brought in from the end of the First World War because silver rupees were scarce: eight million at first, for paying African carriers only (Pallaver, pp. 87–88). Later the government pressed people to take them for wages, crops and taxes (p. 89).
+- From 1920 a rupee was worth 2s in East Africa and less elsewhere, so notes were smuggled in for the profit. The government cancelled them on 7 February 1921 without exchange (Ross, p. 204; Pallaver, pp. 89–90).
+- **A point still open:** the East African Currency Board says it printed 2,400,000 rupee notes of its own in 1920 and sent them out (report to June 1921, p. 2). No source read says what became of them, so the page doesn't mention them.
+- The Indian silver rupee stayed current at 2s until its withdrawal in the middle of 1921 (Churchill, [Commons, 30 May 1921](https://api.parliament.uk/historic-hansard/commons/1921/may/30/currency-east-africa)). No rate was changed.
+
+| Page    | Added                                                                               | Read                                                             |
+| ------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `X-KER` | How the carriers' notes came and were cancelled, with a note on whose they were     | Ross (1927), pp. 204 and 212; Pallaver (2019), pp. 81–92         |
+| `X-KRJ` | Cash on straw strings: six men or a pony to carry £10                               | Bishop (1898), pp. 22 and 70, page images                        |
+| `X-GHA` | Testing gold dust by winnowing and weighing it with beans; Ashanti's ban on cowries | Bosman (1705), pp. 84–86; Cruickshank (1853), p. 45: page images |
+| `X-MDT` | Maryland in 1666, with "more bags to carry Corn, then Coyn"                         | Alsop, in Hall (1910), p. 364, page image                        |
+
+- **`X-KRJ`, mended:** the quote on the nickels of 1905 began after its year and its amount. It now has the whole sentence (Dai-Ichi Ginko 1909, p. 107, page image).
+- **`X-GHA`:** Bosman writes a century before the page's first year, and is dated in the citation. His "Angel" is a sixteenth of an ounce (p. 85), the same weight as the ackie.
+- **`X-GHA`, left out:** Cruickshank gives sums in ackies for people held in pawn for debt. The app uses no price of a person.

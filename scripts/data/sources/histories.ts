@@ -639,6 +639,16 @@ export const HISTORIES: History[] = [
 		id: 'X-GHA',
 		excerpts: [
 			en(
+				read(
+					'Bosman, W. (1705). A New and Accurate Description of the Coast of Guinea. London, pp. 84–86, in the reprint of 1907 (read on the page images)',
+					'https://archive.org/details/newaccuratedescr00bosm',
+					[
+						'we have a tolerable way of distinguishing the Coarse from the Fine; which is done by putting it into a Copper Bason, and winnowing it with the Fingers, and blowing it very strongly; by which means the false Gold will fly away, and the true fall into and continue in the Bason',
+						'We use here another kind of Weights, which are a sort of Beans; the least of which are red spotted with black, and are called Damba’s; twenty four of them amounting to an Angel'
+					]
+				)
+			),
+			en(
 				book('chalmers-1893', 212, [
 					'there was in practice a marked difference, arising out of the prevalence of uncoined gold in the latter Colony and its customary use as money by weight.',
 					'the ounce being subdivided into sixteen "ackies"'
@@ -649,6 +659,15 @@ export const HISTORIES: History[] = [
 					'chalmers-1893',
 					213,
 					'Prior to 1846 the Dutch Government had been in the habit of paying all salaries, &c., in goods ; but in 1846, as the result of complaints, it was decided to make such payments in gold dust, the accepted medium of circulation.'
+				)
+			),
+			en(
+				read(
+					'Cruickshank, B. (1853). Eighteen Years on the Gold Coast of Africa. London: Hurst and Blackett, vol. 2, p. 45 (read on the page image)',
+					'https://archive.org/details/india.history.resource.53176',
+					[
+						'As yet, cowries are only in use throughout a comparatively small portion of the Gold Coast; and where they are not already introduced, a strong prejudice exists against them. In Ashantee it is forbidden to sell or pass them at all, under very severe penalties; the impression being, that their introduction and use might have an injurious effect in diminishing the extent of the collections of gold-dust.'
+					]
 				)
 			),
 			en(
@@ -7655,9 +7674,20 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
+				read(
+					'Bishop, I. B. (1898). Korea and Her Neighbours. London: John Murray, vol. 1, pp. 22 and 70, on 1894 (read on the page images)',
+					'https://archive.org/details/koreaandherneig06birdgoog',
+					[
+						'Each vendor had a small heap of cash beside him, an uncouth bronze coin with a square hole in the centre, of which at that time 3200 nominally went to the dollar, and which greatly trammelled and crippled Korean trade.',
+						'This coin is strung in hundreds on straw strings, and the counting of it, and the carrying of it, and the being without it, are all a nuisance. It takes six men or one pony to carry 100 yen in cash, £10!',
+						'Consequently, the boat which I engaged for the earlier part of the journey was ballasted with cash'
+					]
+				)
+			),
+			en(
 				daiIchi1909(
 					107,
-					'on the 4th of June, the same amount of Japanese currency could buy no less than 250 won of nickels. Such depreciation of nickels had never before been witnessed'
+					'in the beginning of January 1905, 100 yen in Japanese currency could purchase no more than 203 or 204 won of the nickel coin but, as soon as the currency adjustment measures were published on the 18th of January, the nickel coin began to fall, so much so that, on the 4th of June, the same amount of Japanese currency could buy no less than 250 won of nickels. Such depreciation of nickels had never before been witnessed and was entirely caused by the doubts entertained by the people as to the method to be employed and the value given for exchange purposes'
 				)
 			)
 		]
@@ -7801,6 +7831,26 @@ export const HISTORIES: History[] = [
 				wiki(
 					'East African rupee',
 					"The currency is noteworthy for including the world's first aluminium coin, the 1907 1 cent coin."
+				)
+			),
+			en(
+				read(
+					'Pallaver, K. (2019). “Pockets Full of Rupees, but Bodies Very Weak: the Carrier Corps and their Demobilization at the end of WWI in East Africa”. Afriche e Orienti 21(3), pp. 81, 90 and 92',
+					'https://cris.unibo.it/handle/11585/774482',
+					[
+						'As silver rupee coins had become scarce in East Africa during the war, at the time of demobilization there was not enough cash available to pay the carriers. To resolve this situation, the British authorities resorted to introducing one-rupee paper notes issued exclusively for the payment of carriers.',
+						'On 7 February 1921, the Official Gazette declared that one-rupee notes had ceased to be legal tender on the previous day and could not be redeemed',
+						'In other words, note possessors were not given the opportunity to exchange them for coins, and found themselves with scrap paper in place of their rupees.'
+					]
+				)
+			),
+			en(
+				read(
+					'Ross, W. McGregor (1927). Kenya from Within. London: Allen & Unwin, p. 204 (read on the page image)',
+					'https://archive.org/details/in.ernet.dli.2015.64571',
+					[
+						'Within seven days prior to this notice, Government officers had been paying native staff in these 1-rupee notes. In some cases payments were occurring on the day preceding “demonetization” of the notes. The Secretariat and the Government Printing Press had, however, kept this particular secret well.'
+					]
 				)
 			)
 		]
@@ -14151,6 +14201,16 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-MDT',
 		excerpts: [
+			en(
+				read(
+					'Alsop, G. (1666). A Character of the Province of Maryland, in Hall, C. C., ed. (1910). Narratives of Early Maryland. New York: Scribner, p. 364 (read on the page image)',
+					'https://archive.org/details/narrativesofearl00hall',
+					[
+						'The Inhabitants of this Province are seldom or never put to the affrightment of being robb’d of their money, nor to dirty their Fingers by telling of vast sums: They have more bags to carry Corn, then Coyn',
+						'Tobacco is the currant Coyn of Mary-Land, and will sooner purchase Commodities from the Merchant, then money. I must confess the New-England men that trade into this Province, had rather have fat Pork for their Goods, then Tobacco or Furrs'
+					]
+				)
+			),
 			en(
 				BROCK(221, [
 					'In 1732 tobacco was made a legal tender in Maryland at 1d. a pound',

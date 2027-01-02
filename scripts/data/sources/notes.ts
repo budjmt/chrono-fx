@@ -168,6 +168,22 @@ const CROAT_NOTES: Note[] = [
 				'in the 9th year of Aretas iv the first half of Ṭebeth fell in B.C. 1, the second in A.D. 1.'
 			)
 		]
+	},
+	{
+		id: 'X-KER',
+		text: 'The one-rupee notes cancelled in February 1921 were Indian notes. At the end of the First World War the British authorities had paid African carriers with them, because silver rupees were scarce.',
+		cites: [
+			read(
+				'Ross, W. McGregor (1927). Kenya from Within. London: Allen & Unwin, p. 212, quoting a public meeting at Kampala in October 1921',
+				'https://archive.org/details/in.ernet.dli.2015.64571',
+				'following as it does upon the repudiation of the Indian 1-rupee note'
+			),
+			read(
+				'Pallaver, K. (2019). “Pockets Full of Rupees, but Bodies Very Weak: the Carrier Corps and their Demobilization at the end of WWI in East Africa”. Afriche e Orienti 21(3), p. 92, quoting the East African Chronicle of 1921',
+				'https://cris.unibo.it/handle/11585/774482',
+				'the native soldiers and porters, when being demobilised on the termination of hostilities, were paid out in Indian One Rupee Notes owing to the shortage of silver.'
+			)
+		]
 	}
 ];
 /** Notes printed in the Serb-held parts of Bosnia and Croatia, at par with Yugoslavia's dinar. */
