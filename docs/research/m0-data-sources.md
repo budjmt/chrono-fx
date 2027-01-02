@@ -7815,6 +7815,7 @@ The [report](investigations/R-193-missing-months/REPORT.md) lists each period, i
 
 - **New sources:** World Bank reports on Kyrgyzstan (1995), Sierra Leone (1993) and Vietnam (1990); its handbooks of the former USSR for 1994 and 1996; the League's and the UN's _Monthly Bulletin of Statistics_ for 1944, 1948 and 1953; Terzi (2023) for Istanbul. All are cited for figures.
 - **Used further:** Reinhart and Rogoff's workbook by month (`derive/reinhart-months.py`), the IMF's table for Bosnia, Meisel's rate on London, the Bank of Japan's Rangoon and Batavia, and the Korea Development Institute's rice chart.
+- **Poland 1982 (A):** Statistics Poland's monthly consumer prices, from the Internet Archive's copy of 2017-05-15, as its site was down. The data file archived in 2025 and 2026 agrees. Chained, they put 1982 at 2.002 times 1981, against 2.008 in the yearly figure; 1983 comes out 2.2% above it. Only 1982 is used.
 - **Units:** Meisel's column is headed pesos per pound and is pesos per fifth of a pound. Times 5 over 4.8665 it gives the yearly dollar rate to 0.6% in 20 years.
 - **Kyrgyz prices, corrected:** 1993 is 13.1 times 1992, not 11.9. The World Bank prints +1,311.5%, and the months average to it.
 - **Exchange controls added (C at best):** the metical 1986–89, the leone 1982–91, the riel 1990–92 and the dong 1986–88, each from a World Bank report that names the parallel rate.

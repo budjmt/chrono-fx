@@ -3918,6 +3918,12 @@ export const CONTEXT: Record<
 		context:
 			'Poland’s official yearly inflation from 1951, used instead of the World Bank’s and Clio Infra’s. Up to 1989 most prices were set by the state, and shortages hid part of the rise.'
 	},
+	'gus-cpi-months': {
+		group: 'prices',
+		tier: 'A',
+		context:
+			'Poland’s official consumer prices by month in 1982, when the state raised most prices at once, in February. Shortages hid part of the rise.'
+	},
 	'un-syb-53': {
 		group: 'prices',
 		tier: 'B',

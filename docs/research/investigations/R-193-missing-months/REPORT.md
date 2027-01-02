@@ -10,7 +10,7 @@ Downloads were kept in `.cache/research/R-193/` and `.cache/books/`, not in the 
 
 1. **27 of the 41 periods now have months.** 104 of the 118 periods have them, up from 77. 14 have none, for the
    reasons below.
-2. **Four have rates only, from a dataset the app already had** (Guyana, Lebanon, Mozambique and Poland, from the BIS).
+2. **Three have rates only, from a dataset the app already had** (Guyana, Lebanon and Mozambique, from the BIS).
    The pipeline asked for monthly prices or curated rates
    before it looked at the databases' monthly rates. It no longer does.
 3. **Kyrgyz prices of 1992 and 1993 were wrong by a third.** The World Economic Outlook has 1993 at 11.9 times 1992. The
@@ -38,7 +38,7 @@ that rose by more than half is C at best, and one that more than doubled is D.
 | Lebanon 1987–88            | None                                                                            | BIS monthly rate                                                              |
 | Mozambique 1987            | None                                                                            | Official monthly rate, BIS (C)                                                            |
 | Nicaragua 1985–91          | None                                                                            | Parallel market, Reinhart and Rogoff, in the córdoba of each month, without July 1988 |
-| Poland 1982                | None                                                                            | Official monthly rate, BIS                                                                |
+| Poland 1982                | The statistics office (GUS), each month over the one before (A) | Official monthly rate, BIS                                                                |
 | Paraguay 1952              | Asunción cost of living, UN _Monthly Bulletin_, Dec. 1953, p. 139 (B)           | Parallel market, Reinhart and Rogoff                                                 |
 | Sierra Leone 1987–91       | Freetown, 1989–91, World Bank (1993), table 9.2 (B)                             | Official monthly rate, BIS (C)                                                            |
 | Tajikistan 1993–96         | To May 1996, World Bank (1996), table 7-1 (C)                                   | BIS monthly rate, 20 of the 48 months                                                                     |
@@ -90,8 +90,9 @@ for 2000 was found by month only as a chart.
 | Thailand 1944  | The datasets in use; a web search, which led to Huff and Anamwathana's articles                                                                                  | The official retail index starts in 1948 and the wholesale one in 1943. Lead, not read: the wholesale index by month                              |
 | Bukhara 1870   | The sources of the yearly figure                                                                                                                                 | A single observation                                                                                                                               |
 
-Poland's office, GUS, has monthly consumer prices from January 1982 on its site, which answered "503, maintenance" on
-2027-01-01, twice. Its months of 1982 would give that period prices.
+**Poland 1982, found later the same day.** GUS's site answered "503, maintenance", so its table was read from the Internet
+Archive's copy of 2017-05-15. The office's data file, archived 2025-06-11 and 2026-04-05, has the same figures. Against the same months
+of 1981 they put 1982 at 2.002 times that year (**derived**); the yearly figure is 2.008.
 
 ## Comparison with the app
 
@@ -114,6 +115,7 @@ Zimbabwe's months for 2019–24, which ended in January 2023, now run to Decembe
 
 | Key                       | Source                                                                       | Terms                               |
 | ------------------------- | ---------------------------------------------------------------------------- | ----------------------------------- |
+| `gus-cpi-months` | Statistics Poland, _Miesięczne wskaźniki cen towarów i usług konsumpcyjnych od 1982 r._, in the Internet Archive | Free use with the source named |
 | `wb-kgz-1995`             | World Bank, _Kyrgyz Republic_ (1995), table 9-2A                              | World Bank report, figures cited    |
 | `wb-fsu-1994`, `wb-fsu-1996-prices` | World Bank, _Statistical Handbook: States of the Former USSR_, 1994 and 1996 | The same                            |
 | `wb-sle-1993`             | World Bank report on Sierra Leone (1993), tables 9.1 and 9.2                 | The same                            |

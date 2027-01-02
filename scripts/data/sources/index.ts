@@ -180,6 +180,18 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/wskazniki-cen-towarow-i-uslug-konsumpcyjnych-pot-inflacja-/roczne-wskazniki-cen-towarow-i-uslug-konsumpcyjnych/'
 		})
 	},
+	'gus-cpi-months': {
+		id: 'gus-cpi-months',
+		name: 'Statistics Poland (GUS), monthly consumer price indices from 1982',
+		url: 'https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/wskazniki-cen-towarow-i-uslug-konsumpcyjnych-pot-inflacja-/miesieczne-wskazniki-cen-towarow-i-uslug-konsumpcyjnych-od-1982-roku/',
+		license: 'Free use with the source named',
+		ref: ds({
+			author: 'Statistics Poland (Główny Urząd Statystyczny)',
+			title: 'Miesięczne wskaźniki cen towarów i usług konsumpcyjnych od 1982 r.',
+			container: 'Statistics Poland',
+			url: 'https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/wskazniki-cen-towarow-i-uslug-konsumpcyjnych-pot-inflacja-/miesieczne-wskazniki-cen-towarow-i-uslug-konsumpcyjnych-od-1982-roku/'
+		})
+	},
 	'un-syb-53': {
 		id: 'un-syb-53',
 		name: 'United Nations, Statistical Yearbook, 53rd issue',

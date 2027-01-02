@@ -724,6 +724,14 @@ export const DOCS: Record<
 		text: 'https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/wskazniki-cen-towarow-i-uslug-konsumpcyjnych-pot-inflacja-/roczne-wskazniki-cen-towarow-i-uslug-konsumpcyjnych/',
 		html: true
 	},
+	// The office's site was down on 2027-01-01. Its data file, archived 2025-06-11 and 2026-04-05, has the same figures.
+	'gus-cpi-months': {
+		citation:
+			'Statistics Poland, Miesięczne wskaźniki cen towarów i usług konsumpcyjnych od 1982 r. (Internet Archive copy, 2017-05-15)',
+		url: 'https://web.archive.org/web/20170515221127/http://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/wskazniki-cen-towarow-i-uslug-konsumpcyjnych-pot-inflacja-/miesieczne-wskazniki-cen-towarow-i-uslug-konsumpcyjnych-od-1982-roku',
+		text: 'https://web.archive.org/web/20170515221127id_/http://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/wskazniki-cen-towarow-i-uslug-konsumpcyjnych-pot-inflacja-/miesieczne-wskazniki-cen-towarow-i-uslug-konsumpcyjnych-od-1982-roku',
+		html: true
+	},
 	'cso-lc': {
 		citation:
 			'Central Statistical Office of Saint Lucia, Inflation Rates (Revised), 2020 to 2026 Q2',

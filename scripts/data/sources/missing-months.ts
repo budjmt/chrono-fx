@@ -11,7 +11,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { monthNumber } from '../../../src/lib/domain/period.js';
 import type { CurrencyId, Year } from '../../../src/lib/domain/types.js';
-import { book, type Citation } from '../cite.js';
+import { book, type Citation, doc } from '../cite.js';
 import type { Months } from '../monthly.js';
 import { MM_OCC, MM_OCC_MONTHLY_PRICES } from './burma-occupation.js';
 import type { Hyperinflation } from './hyperinflations.js';
@@ -399,6 +399,22 @@ export const MISSING_MONTHS: Hyperinflation[] = [
 				'Retail prices under siege and shortage, in the area the government held (the Federation from 1994). The IMF prints no month before December 1993.'
 		}
 	},
+	{
+		// Each month over the one before. Against the same months of 1981 they put 1982 at 2.002 times that year; the
+		// yearly figure is 2.008. The rate is the official one, from the BIS.
+		economy: 'PL',
+		years: [1982, 1982],
+		prices: {
+			source: 'gus-cpi-months',
+			values: chain(1982, [
+				...[106.6, 136.3, 105.8, 103.1, 102.7, 100.9],
+				...[103.9, 99.4, 100.3, 101.4, 100.9, 100.8]
+			]),
+			tier: () => 'A',
+			note: () =>
+				'The statistics office’s consumer prices: each month’s change, chained. Most prices were set by the state, and shortages hid part of the rise.'
+		}
+	},
 	// Exchange rates only, for a period whose prices are known by year.
 	{
 		// The markers of figure 3-4 (1), p. 107: won for a kilogram of rice over dollars for one, measured on the image
@@ -515,6 +531,13 @@ export const MISSING_MONTHS_CITES: { label: string; cite: Citation }[] = [
 	{
 		label: 'Months, UZ 1993–95 (printed p. 533; the scan runs two pages ahead there)',
 		cite: book('wb-fsu-handbook-1996', 535, ['1,217.0', '984.9'])
+	},
+	{
+		label: 'Months, PL 1982',
+		cite: doc('gus-cpi-months', [
+			'1982 106,6 136,3 105,8 103,1 102,7 100,9 103,9 99,4 100,3 101,4 100,9 100,8',
+			'1982 153,2 206,4 210,7'
+		])
 	},
 	{ label: 'Months, BA 1993–94', cite: book('imf-bosnia-1996', 86, ['35.5', '135.2', '181.9']) },
 	{

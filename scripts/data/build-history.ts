@@ -519,6 +519,7 @@ const SHORT: Record<string, string> = {
 	'wb-mwi-2020': 'the World Bank’s 2020 report',
 	'wb-gha-2019': 'the World Bank’s 2019 report',
 	'gus-cpi': 'Statistics Poland',
+	'gus-cpi-months': 'Statistics Poland',
 	'ins-gn-2015': 'Guinea’s statistics office',
 	'cso-lc': 'the Central Statistical Office of Saint Lucia',
 	'bceao-prix-2019': 'the BCEAO',
