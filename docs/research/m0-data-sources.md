@@ -8251,3 +8251,18 @@ currencies' values in this app's data. Nothing converts through these links. Cho
 - **`X-XSN`:** Cosmas calls the Persian coin a "miliarision", a Roman name for a silver coin. The story came to him from the Roman merchant.
 - **`X-XVT`:** the code marks this law "ancient" and names no king for it. The page quotes Scott's translation.
 - **Searched without result:** The Herald (Harare) on Rhodesia's change of 1970 and the Algerian gazette of 10 April 1964 refuse scripts; Brazil's Medida Provisória 32 and Kenya's legal notice 253 of 1966 didn't load. The Kenyan pages that opened (Kenya Bankers Association, The Star) add little to the `KES` page.
+
+## Six short pages: Sylhet's boatloads of cowries, and a Burmese king's coins (2027-01-02, R-128)
+
+| Page    | Added                                                                                      | Read                     |
+| ------- | ------------------------------------------------------------------------------------------ | ------------------------ |
+| `X-INW` | Robert Lindsay on collecting Sylhet's revenue in cowries                                   | Page images, pp. 169–170 |
+| `X-MMS` | Malcom (1839): a king's silver coins, rated 60% too high, are given up                     | Page image, p. 228       |
+| `X-DEO` | The Sachsenspiegel: pennies renewed with each new lord                                     | Page images, pp. 78–79   |
+| `X-JPS` | Mitford: a koku worth one to three pounds, and who gained from dear rice                   | Page image, p. 67        |
+| `X-XIS` | Whitehead (1914): silver and copper but no gold; the coins as the only record of the kings | Page image, p. 93        |
+| `GMD`   | The central bank on the first notes                                                        | The bank's site          |
+
+- **Lindsay's table gives the page's own rate:** 4 × 20 × 16 × 4 = 5,120 cowries to the rupee, the figure Hobson-Jobson takes from him.
+- **Left out:** Malcom's remarks on the Burmese character, and Lindsay's on his treasurer.
+- **Nothing worth adding in:** Nachtigal's French edition on Bornu's cotton strips (`X-NGK`), Marsden on Aceh's gold coins (`X-IDM`, one line), Symes on Burma; nor by web search on Angola's exchange of 1990 (`AON`) and Brazil's of 1989 (`BRN`).

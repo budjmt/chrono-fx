@@ -3468,6 +3468,17 @@ export const HISTORIES: History[] = [
 				])
 			),
 			en(
+				read(
+					'Robert Lindsay, “Anecdotes of an Indian Life”, in Lord Lindsay, Lives of the Lindsays (1858), vol. III, London, pp. 169–170 (on Sylhet, where he was the East India Company’s resident)',
+					'https://archive.org/details/livesoflindsayv31858craw',
+					[
+						'There was little silver or copper in circulation, and the circulating medium was carried on entirely in cowries, or small shells, such as are used in the African trade as ornaments for the women.',
+						'How they became the only circulating medium of a country three hundred miles distant from the sea, is a question neither I nor any other person has been able fully to explain.',
+						'You may imagine then how troublesome it was to manage this ponderous circulation, when received as the revenues of the country. It required, in fact, many large cellars or warehouses to contain them, and, when finally collected for the year, a large fleet of boats to transport them to Dacca.'
+					]
+				)
+			),
+			en(
 				doc('hobson-jobson-1903', [
 					'The cowry table given by Mr. Lindsay at Silhet, circa 1778, exactly agrees with that given by Milburn as in Calcutta use in the beginning of last century, and up to 1854 or thereabouts it continued to be the same',
 					'This gives about 5120 cowries to the Rupee.'
@@ -9287,6 +9298,15 @@ export const HISTORIES: History[] = [
 					'In 1971, coins in denominations of 1, 5, 10, 25 and 50 bututs and 1 dalasi were introduced.',
 					'The reverse designs of the three higher denominations were taken from the corresponding denominations of the previous currency (1, 2 and 4 shillings), with the reverse designs for the lower three coins coming from the 6, 1 and 3 pence coins, respectively.'
 				])
+			),
+			en(
+				read(
+					'Central Bank of The Gambia, “Evolution of Currency in The Gambia”',
+					'https://cbg.gm/evolution-of-currency-in-the-gambia',
+					[
+						'The notes of 1, 5, 10 and 25 Dalasi denominated were printed by Bradbury Wilkinson & Co. Ltd. With the royal effigy being replaced by the portrait of H. E. The President of the Republic of The Gambia on both the notes and the coin. To commemorate the tenth anniversary of Independence in The Gambia a new 10 Dalasi coin was produced in 1975.'
+					]
+				)
 			)
 		]
 	},
@@ -12758,6 +12778,19 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-DEO',
 		excerpts: [
+			{
+				lang: 'gmh',
+				cite: read(
+					'Der Sachsenspiegel, edited by J. Weiske (1840), Leipzig, pp. 78–79: book II, article 26, in Middle High German (a law book of the early 13th century: pennies are to be renewed when new lords come, and may still be paid out for fourteen nights after they are forbidden)',
+					'https://archive.org/details/dersachsenspieg03weisgoog',
+					[
+						'Phenninge sal man vernuwen, als nuwe herren komen.',
+						'Phenninge sal der munzcer halden phundic und ebene swer und gliche wiz.',
+						'Nieman muz ouch phenninge slan anderen phenningen glich, sie en habn sunderlich bescheidunge.',
+						'Swenne man die phenninge verbutet, uber virzcen nacht dar nah muz man mit den phenningen gelden und phant losen.'
+					]
+				)
+			},
 			de(
 				read(
 					'Luschin von Ebengreuth, A. (1904). Allgemeine Münzkunde und Geldgeschichte des Mittelalters und der neueren Zeit. München: R. Oldenbourg, pp. 173 and 221',
@@ -13701,6 +13734,16 @@ export const HISTORIES: History[] = [
 		id: 'X-MMS',
 		excerpts: [
 			en(
+				read(
+					'Malcom, H. (1839). Travels in South-Eastern Asia, vol. I, Boston: Gould, Kendall, and Lincoln, p. 228',
+					'https://archive.org/details/travelsinsouth00malc',
+					[
+						'The late king, Menderagyee, attempted to introduce small silver coin, which he made with a mint establishment imported from England. But he required his ticals to pass for sixty per cent. above their real worth, and the copper for nearly three times its worth. The consequence was a universal stagnation of business; and, after urging his law so far as to execute some for contumacy, he was at length obliged to let silver and lead pass by weight, according to their real worth, as before.',
+						'At Rangoon, the Madras rupee circulates generally for a tical; and along the rivers up to Prome, it is known, and will be received. But at the capital, and throughout the interior, it is weighed, and deemed an inferior silver.'
+					]
+				)
+			),
+			en(
 				doc('yule-ava-1858', [
 					'the Burmese have no coinage.',
 					'Silver bullion is, according to a system at once rude and complicated, the medium of their transactions',
@@ -14425,6 +14468,15 @@ export const HISTORIES: History[] = [
 					"Daimyōs (feudal lords) received most of their income in the form of rice. Merchants in Osaka and Edo thus began to organize storehouses where they would store a daimyō's rice in exchange for a fee, trading it for either coin or a form of receipt; essentially a precursor to paper money.",
 					'The rice brokers in Edo were called fudasashi (札差, "note/bill exchange"), and were located in the kuramae (蔵前, "before the storehouses") section of Asakusa.'
 				])
+			),
+			en(
+				read(
+					'Mitford, A. B. (1871; edition of 1891). Tales of Old Japan, London: Macmillan, p. 67',
+					'https://archive.org/details/talesoldjapan00rede',
+					[
+						'The koku of rice, in which all revenue is calculated, is of varying value. At the cheapest it is worth rather more than a pound sterling, and sometimes almost three times as much. The salaries of officials being paid in rice, it follows that there is a large and influential class throughout the country who are interested in keeping up the price of the staple article of food.'
+					]
+				)
 			)
 		]
 	},
@@ -14835,6 +14887,16 @@ export const HISTORIES: History[] = [
 					'Azes is connected to the Bimaran casket, one of the earliest representations of the Buddha. The reliquary was used for the dedication of a stupa in Bamiran, near Jalalabad in Afghanistan, and placed inside the stupa with several coins of Azes.',
 					'Coinage of the period, such as that of Rajuvula, tends to be crude. It is also debased; the silver content becomes lower and bronze content higher, an alloying technique suggesting a lack of wealth.'
 				])
+			),
+			en(
+				read(
+					'Whitehead, R. B. (1914). Catalogue of Coins in the Panjab Museum, Lahore, vol. I: Indo-Greek Coins, Oxford: Clarendon Press, p. 93',
+					'https://archive.org/details/catalogueofcoins01lahouoft',
+					[
+						'I know it is generally held that Azes came before Azilises, but the coins are so far our only testimony, and the silver coins of Azilises are better executed and earlier in style than those of Azes.',
+						'The dynasties of Maues and Vonones coined extensively in silver and copper, but like the Indo-Greek princes, they did not strike gold.'
+					]
+				)
 			)
 		]
 	},
