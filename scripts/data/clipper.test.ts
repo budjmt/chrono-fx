@@ -56,6 +56,7 @@ describe('the sweep', () => {
 			}));
 		});
 
+	// About 2 s alone, and over the usual limit of 5 s when every test file runs at once.
 	it('gives the same paths as the library, in the same order', () => {
 		expect(plain.Clipper).not.toBe(clipper.Clipper);
 		const next = numbers(11);
@@ -74,5 +75,5 @@ describe('the sweep', () => {
 			});
 			expect(ours, `case ${i}`).toEqual(theirs);
 		}
-	});
+	}, 20_000);
 });
