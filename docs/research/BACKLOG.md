@@ -4872,7 +4872,8 @@ writes the word out, and the photograph shows how it was shortened.
   (1927), item `vazelonskieakty42`. The edition prints "ἄσπρα"; plates 3, 6 and 7 (leaves 10v, 55v, 57v) show ἄ with σπ above it and a stroke.
 - **Abbasid dinar (X-XAD) `د`:** a poll-tax receipt of October 953 from al-Ashmunein, in Karabacek, Mittheilungen Papyrus Erzherzog Rainer
   II/III, pp. 162–163, who calls it the usual abbreviation. On plate III the letter is only a small stroke, so the reading is his.
-- **Umayyad dinar (X-XUD) `νᵒ`:** the Greek tax accounts of Aphrodito, 699–705, P. Lond. IV 1412, pp. 86–87. Unicode has no raised
+- **Umayyad dinar (X-XUD) `νᵒ`:** the Greek tax accounts of Aphrodito, 699–705, P. Lond. IV 1412, pp. xliv and 87. The
+  scribes also write it quickly with a dot for the o, “ν·”; Bell prints νᵒ (p. xliv). Unicode has no raised
   Greek omicron, so the sign has the raised Latin o.
 
 Looked for and not found: **Serbian dinar (X-RSM)**: the charters in Stojanović and in Miklosich's Monumenta Serbica have "динара" in full, as far

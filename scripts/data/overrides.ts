@@ -22622,11 +22622,11 @@ export const CITED_SYMBOLS: Record<
 			'αριᶿ νᵒ ͵αυλδ'
 		),
 		also: read(
-			'Bell on the sign, the same volume, p. 86',
-			'https://archive.org/details/greekpapyriinbri04brituoft/page/n137',
-			'the symbol νᵒ for νομίσματα'
+			'Bell on the sign, the same volume, p. xliv',
+			'https://archive.org/details/greekpapyriinbri04brituoft/page/n47',
+			'The abbreviation νᵒ = νόμισμα is naturally often written very rapidly'
 		),
-		note: 'Short for nomismata, gold coins: the tax office in Egypt still kept its accounts in Greek, and used the Greek name for dinars and older solidi alike. The line counts 1,434 of them. Bell prints the letters without accents, as written.'
+		note: 'Short for nomismata, gold coins: the tax office in Egypt still kept its accounts in Greek, and used the Greek name for dinars and older solidi alike. The line counts 1,434 of them. In quick writing the raised o shrinks to a dot: the same line also has “ν·”. Bell prints the letters without accents, as written.'
 	},
 	// R-057
 	'X-XTB': {
