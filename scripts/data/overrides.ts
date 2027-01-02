@@ -21202,6 +21202,26 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		)
 	},
 	// R-057
+	'X-AFB': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Lerner, A Reappraisal of the Economic Inscriptions and Coin Finds from Aï Khanoum (Anabasis 2, 2011), p. 106, text 1a, a label inked on a treasury jar',
+			'https://journals.ur.edu.pl/anabasis/article/download/10150/9201',
+			'καὶ Ὀξυβάζου δρχ φ'
+		)
+	},
+	// R-057
+	'X-INQ': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Sandeman (ed.), Selections from Calcutta Gazettes of the years 1806 to 1815, vol. 4 (Calcutta, 1868), p. 31, notice of the Madras government, 10 January 1807',
+			'https://archive.org/details/in.ernet.dli.2015.196155/page/n49',
+			'at the exchange of Arcot Rs. 365 for 100 pagodas'
+		)
+	},
+	// R-057
 	'X-MMS': {
 		position: 'after',
 		space: true,
@@ -24689,6 +24709,26 @@ export const CITED_SYMBOLS: Record<
 			'est connu par une copie contemporaine'
 		),
 		note: 'In a list of gifts to the churches of Paris: a gold ring “worth four sol.”, for solidi. Tardif dated the will to 700; it is now put between 590 and 645.'
+	},
+	// R-057
+	'X-AFB': {
+		symbol: 'δρχ',
+		cite: read(
+			'Lerner, A Reappraisal of the Economic Inscriptions and Coin Finds from Aï Khanoum (Anabasis 2, 2011), p. 106, text 1a, a label inked on a treasury jar',
+			'https://journals.ur.edu.pl/anabasis/article/download/10150/9201',
+			'καὶ Ὀξυβάζου δρχ φ'
+		),
+		note: 'From δραχμή. The label on a jar in the royal treasury at Ai Khanoum, written before the city fell in about 145 BCE, says that 500 drachms were counted into it.'
+	},
+	// R-057
+	'X-INQ': {
+		symbol: 'Rs.',
+		cite: read(
+			'Sandeman (ed.), Selections from Calcutta Gazettes of the years 1806 to 1815, vol. 4 (Calcutta, 1868), p. 31, notice of the Madras government, 10 January 1807',
+			'https://archive.org/details/in.ernet.dli.2015.196155/page/n49',
+			'at the exchange of Arcot Rs. 365 for 100 pagodas'
+		),
+		note: 'The plural. In the Madras government’s terms for paying bills, “Arcot” comes before it, to tell these rupees from the others of the time.'
 	},
 	// R-057
 	'X-MMS': {

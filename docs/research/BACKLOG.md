@@ -5020,6 +5020,19 @@ Later that day, after the user asked for a more standard drachma sign:
 - **Ottoman siyaq (X-OTA, X-OTK):** the proposal ([L2/17-348](https://www.unicode.org/L2/L2017/17348r-ottoman-siyaq.pdf)) has numbers only, no mark for the coin. Its text was searched, not its pictures of documents.
 - **Dirhams (X-XAH, X-XDH):** full-text search finds "د" for the dirham only in modern reference books; nothing in Becker's _Papyri Schott-Reinhardt_ (1906) or the Rainer collection's guide (1894), by text layer.
 
+2027-01-02, later: two more signs, leaving 66 of 872 currencies without one.
+
+- **Bactrian drachm (X-AFB): `δρχ`.** A label on a jar in the treasury at Ai Khanoum: "καὶ Ὀξυβάζου δρχ φ", 500 drachms (Lerner 2011, p. 106; first edition Rapin 1983, not read). Lerner, p. 110: "Greek Baktrian drachmas, abbreviated as δρχ".
+- **Arcot rupee (X-INQ): `Rs.`** "Arcot Rs. 365 for 100 pagodas" in a Madras government notice of 10 January 1807 (Selections from Calcutta Gazettes, vol. 4, p. 31). "Arcot Rs." itself is longer than the six characters the app shows beside an amount. "Ar. Rs." is in Calcutta papers of 1782, before the app's years (Bengal Past & Present 8, 1914; `in.ernet.dli.2015.500682`, n89–n95).
+
+The Fatimid dinar's sign (X-EGF), letter by letter. The word is دينار, written دينر without its alif. A receipt of June 980 (Rainer 8663, Karabacek 1887, p. 166 and plate III no. 3) has all of it: a tick for د, one flat line for ي and ن run together, and a tail for ر. The receipt of 1036 that the app cites has the flat line and the tail only. So the typed `ينر` shows teeth and dots that the clerk didn't write. Other ways to show it: `ــر`; a drawing traced from the ink; or `د`, which Karabacek (pp. 163, 170) calls the usual abbreviation, but whose dated example (953) is before the Fatimids held Egypt. Not decided.
+
+Persian accountants' script (siyaq): besides the slash and the dash, the primer of 1923 ends 10 to 90 dinars in a flat line with a tail. It looks like the Fatimid sign; that it is the same shortened word is an inference.
+
+No short form found: Seleucid drachm (P.Dura 15 writes "ἀργυρίου δραχμὰς ἑκατὸν εἴκοσι" in full; the tax receipt of Antimachus counts staters); lion dollar (sources on the Dutch exchange banks, vol. 2, by text search); hyperpyron; Hungarian and Alexandrian silver. State of Franklin pound: the 1785 salaries and prices are in words in three copies of Ramsey's Annals (1853; `annalsoftennesse00rams`, n320–n321), and its Franklin chapters have no £ by text search. Costa Rican real: the compilation of monetary laws (San José, 1900, `compilaciondeley00cost`) has no abbreviated amount in reales by text search. Lead: Sabaic `blṭ`, a coin name, for the Himyarite silver (Jamme 1962, Ja 608 and 609), if an inscription of 1–199 has it.
+
+papyri.info now shows a bot check; its texts are open at github.com/papyri/idp.data, under `DDbDP/`. persee.fr's robots.txt disallows all agents it doesn't name.
+
 Blocked or down: Nakala (no answer that day; its ostraca HGV 24005 and 29692 have the drachma sign), papyri.uni-koeln.de (refuses), digi.ub.uni-heidelberg.de (bot check).
 
 <a id="r-058"></a>
