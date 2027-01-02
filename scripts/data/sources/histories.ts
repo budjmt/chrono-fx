@@ -4871,6 +4871,13 @@ export const HISTORIES: History[] = [
 		id: 'X-ITP',
 		excerpts: [
 			en(
+				read(
+					'Herlihy, D. (1954). “Pisan Coinage and the Monetary Development of Tuscany, 1150–1250”. American Numismatic Society Museum Notes 6, p. 151',
+					'https://archive.org/details/ANSMusNotes1954Vols6to8',
+					'On August 25, 1151, for the first time in the sources of the period there occurs the phrase “the money of Pisa,” and hence it was probably shortly before the year 1151 that Pisa first struck money in her own name.'
+				)
+			),
+			en(
 				LOCATELLI(57, [
 					'Starting in the 1150s, due to the increasing demand for money and the progressive debasement of the circulating denari, other Tuscan centres began to produce their own coinage: new mints were opened first in Pisa in 1155, followed by Siena and Volterra between 1186 and 1189, and eventually Arezzo and Florence in the second and third decades of the thirteenth century.',
 					'Between the late twelfth and early thirteenth centuries, in particular, it was the Pisan denaro that dominated the Florentine currency, as attested by the above-mentioned treaty with Pisa of 1171 and by later evidence from the Florentine archives.'

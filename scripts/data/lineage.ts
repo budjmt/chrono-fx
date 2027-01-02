@@ -7570,9 +7570,12 @@ export const VALIDITY_FIXES: Record<string, { validFrom?: number; validTo?: numb
 	// “Diner (moneda)”), who took the city in 801 (Wikipedia, “County of Barcelona”); Catalonia's own
 	// money lasted “until 1850, when the whole of Spain decimalized” (Wikipedia, “Catalan peseta”). C.
 	'X-ESB': { validFrom: 801, validTo: 1849 },
-	// The Pisan lira from Pisa's mint, “opened first in Pisa in 1155” (Locatelli, The Florin, p. 57),
-	// not from Malanima's series (1252), by the user's decision (2026-12-16). B.
-	'X-ITP': { validFrom: 1155 },
+	// The Pisan lira from Pisa's mint, not from Malanima's series (1252), by the user's decision
+	// (2026-12-16). “On August 25, 1151, for the first time in the sources of the period there occurs the
+	// phrase ‘the money of Pisa,’ and hence it was probably shortly before the year 1151 that Pisa first
+	// struck money in her own name” (Herlihy 1954, p. 151; R-207). Locatelli (The Florin, p. 57) has the mint
+	// open in 1155, the year of Frederick I's privilege, but Volpe (1902, p. 161) too has Pisa striking before it. B.
+	'X-ITP': { validFrom: 1151 },
 	// The Milanese lira from the Frankish conquest of the Lombards: Charlemagne's system of 20 soldi and
 	// 240 denari, “che la conquista sui Longobardi introdusse dalla Francia in Italia … se nacque dopo il
 	// 773” (Mulazzani 1888, p. 56), not Malanima's series (1252), by the user's decision (2026-12-16).

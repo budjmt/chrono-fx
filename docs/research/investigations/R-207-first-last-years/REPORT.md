@@ -85,7 +85,7 @@ book. The words are Walter Hamilton's, printed in 1820 ([BOOK-29](../../SOURCE-E
 
 ## Left without a value
 
-- The kori in 1617–1819, 1821–36 and 1838–78. The rates of 1837 and 1879 are almost the same (3.797 and 3.79), so the years between could be filled at E. No source was found for them.
+- The kori in 1617–1819 and 1821–36. (1838–78 was filled later the same day: see below.)
 - Its weight, 68–73 grains, can't stand in: as pure silver it would make about 2.3 to the rupee (derived), against the 3.8 to 4 that were paid.
 - The Baroda rupee in 1793–1843, and Macedon's stater before about 463 BCE.
 
@@ -93,3 +93,49 @@ book. The words are Walter Hamilton's, printed in 1820 ([BOOK-29](../../SOURCE-E
 
 Encyclopaedia Iranica's own site, Numista and worldofcoins.eu refuse automated reading. Heidelberg's library has a bot check. Rhodes's book can't be searched without
 borrowing it, so only the page already cited is used. Milbank was read in the scan's text, Codrington pp. 68 and 70, Hamilton p. 653 and the Baroda gazetteer p. 135 on the page images.
+
+## Second part: three more first years, and the kori (2027-01-02)
+
+The reading for R-208 found three more first years that looked too late. The user also chose to fill the kori's rate for 1838–78.
+
+| Currency | Was | Now | Resting on |
+| --- | --- | --- | --- |
+| `X-VCC`, St Vincent's pound | 1798–1839 | **1767**–1839 | _Authentic Papers_ (1773), pp. 10–11 |
+| `X-DMC`, Dominica's pound | 1791–1841 | **1778**–1841 | Atwood 1791, pp. 114 and 156 |
+| `X-ITP`, Pisa's lira | 1155–1406 | **1151**–1406 | Herlihy 1954, p. 151 |
+
+**St Vincent: 1767.** William Young, "Commissioner and Receiver", proposed in a paper dated "London, April 11, 1767" to pay for cleared land "at the rate of
+four Johannes, or 13l. 4s. currency per acre" ([pp. 10–11](https://archive.org/details/authenticpapersr00unse), read on the page images). It is a price proposed, not one paid.
+The same book, p. 38, calls johannes "thirty six shilling pieces". So 66s. currency was 36s. sterling, or £183.33 to £100 (derived). That is exactly the dollar at 8s. 3d.,
+which Chalmers, p. 82, gives for the three Windward Islands "until the closing years" of the century. Young's _Account of the Black Charaibs_ (1795) has "4 joannes, or £8 sterling"
+for the same payment, which would make £165 (derived; scan's text only). It is a round sum in a later book, and isn't used.
+
+**Dominica: 1778.** After the French landing of September 1778 the inhabitants paid a contribution "of four thousand four hundred pounds current money" (p. 114). Prices for "the greatest part of the
+time of the French government" are in "the current money of the island, which was at eighty-five per cent." (p. 156). Both were read on the
+[page images](https://archive.org/details/historyofislando06037atwo). That this means 85 above sterling is an inference from p. 184, where the same book reckons sterling "at eighty per cent."
+
+**Both pounds are probably older.** Britain had the islands from 1763. No sum in either pound was found before these years, so the years mark the first evidence, and the two are on the list of
+currencies whose start is only that (`data-starts.ts`).
+
+**Pisa: 1151.** "On August 25, 1151, for the first time in the sources of the period there occurs the phrase 'the money of Pisa,' and hence it was probably shortly before the year 1151 that
+Pisa first struck money in her own name" (Herlihy, [p. 151](https://archive.org/details/ANSMusNotes1954Vols6to8), read on the page image, from the published calendar of Pisa's documents, no. 423). Locatelli 2025,
+p. 57, has the mint open in 1155, the year of Frederick I's privilege. Volpe 1902, p. 161, agrees with Herlihy: the diploma was "una tacita approvazione dell'abuso", because the Pisans had
+already been striking coins of Lucca's type.
+
+**Pisa's silver before 1179 was wrong.** The lira stood at 35 g of silver from 1155, the later figure carried back. But a deed of Lucca of 1195 counts money "more than thirty years old" at "twice as much
+of the present money" (Herlihy, p. 149), and Pisa's penny was "equal to its model in silver content" (p. 152). A table after Baldassarri 2010, p. 91, has 41.6% silver in 1164 and 20.8% in 1179
+([Progetto Fibonacci](https://www.progettofibonacci.it/skede/cap_3/denari.html)). Pennies of 0.7 g at 20.8% make 35 g to the lira (derived), and at 41.6%, 70 g. Baldassarri's book itself was not read.
+
+| Currency | Years | Value | Tier | Source |
+| --- | --- | --- | --- | --- |
+| `X-VCC` | 1767–97 | £183.33 to £100 sterling | D | Chalmers p. 82; _Authentic Papers_ (derived) |
+| `X-DMC` | 1778–83 | £185 to £100 sterling | D | Atwood p. 156 (derived) |
+| `X-DMC` | 1784–90 | joined to the £180 of 1791 | E | no source |
+| `X-ITP` | 1151–64 | 70 g of silver, was 35 from 1155 | E | Herlihy pp. 149 and 152 (derived) |
+| `X-ITP` | 1165–78 | 49.5 g (35–70), was 35 | E | the middle (derived) |
+| `X-INB` | 1838–78 | 3.79 to the rupee (3.79–3.797) | E | the middle of the rates of 1837 and 1879 (derived) |
+
+**Currency-years:** 89 gained: `X-INB` 1838–78 (41), `X-VCC` 1767–97 (31), `X-DMC` 1778–90 (13) and `X-ITP` 1151–54 (4). None is lost and no tier changes. Amounts in Pisa's lira of 1155–78 change, by up to twice.
+
+**Left open.** The same table has Pisa's penny at 17.7% in 1192 and about 13% in 1202–14, which makes 30 and 22 g to the lira (derived). The app has 35 g to 1251, which fits the lira counted in the new grossi (20 of 1.8 g, 96% fine: 34.6 g, derived).
+Which pennies the lira of 1192–1251 was paid in would settle it.

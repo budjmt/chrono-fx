@@ -582,7 +582,9 @@ export const CONTEXT: Record<
 	'atwood-1791': {
 		group: 'fx',
 		tier: 'C',
-		context: 'Dominica’s “present rate of exchange”, 80 per cent, in a history of the island.'
+		tierNote: 'D for 1778–1783, which the book looks back on.',
+		context:
+			'Dominica’s exchange in a history of the island: 80 per cent in 1791, and 85 under the French occupation.'
 	},
 	'hsus-1975': {
 		group: 'prices',
@@ -5641,6 +5643,7 @@ export const CONTEXT: Record<
 	'codrington-1895': {
 		group: 'fx',
 		tier: 'D',
+		tierNote: 'E for 1838–1878, estimated from the rates on either side.',
 		context:
 			'A study of the coins of Kutch and its neighbours. It quotes a British officer’s table of 1837, which gives the kori’s worth in rupees of Surat.'
 	},
@@ -6530,12 +6533,17 @@ export const CONTEXT: Record<
 		context:
 			'Navarre’s penny in 1264: its fineness and its number to the mark, from the kingdom’s first surviving accounts.'
 	},
+	'herlihy-1954': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'The Pisan lira in 1151–1201: when Pisa’s money is first named, and how it lost half its silver after 1164. The weight of silver is derived.'
+	},
 	'herlihy-1958': {
 		group: 'fx',
 		tier: 'D',
-		tierNote: 'E for 1155–1201, when the first coins may have held more silver.',
 		context:
-			'The Pisan lira in 1155–1251. The book says the penny kept its value until about 1250, and the value itself is Malanima’s from 1252.'
+			'The Pisan lira in 1202–1251. The book says the penny kept its value until about 1250, and the value itself is Malanima’s from 1252.'
 	},
 	'alvares-1881': {
 		group: 'fx',

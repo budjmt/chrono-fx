@@ -1990,6 +1990,27 @@ const KORI: Point[] = [
 		]
 	},
 	{
+		years: [1838, 1878],
+		value: Math.sqrt(3.797 * 3.79),
+		low: 3.79,
+		high: 3.797,
+		tier: 'E',
+		source: 'codrington-1895',
+		how: 'An estimate, 3.79 to the rupee: the middle (geometric mean) of 3.80 in 1837 and 3.79 in about 1879. Both coins were silver, and the two known rates are almost the same. No rate was found for the years between.',
+		cites: [
+			read(
+				'Codrington, O. (1895). The Coinages of Cutch and Kathiawar. Numismatic Chronicle, 3rd ser., 15, p. 68, quoting Lieut. Leech in the Bombay Government Records, 1837 (read on the page image)',
+				ia('in.ernet.dli.2015.530031'),
+				['21 and 21½ Dokras = 1 Kori', '3¾ Koris and 1 Dokra=1 Surat Rupee']
+			),
+			read(
+				'Gazetteer of the Bombay Presidency, vol. V: Cutch, Pálanpur, and Mahi Kántha (1880). Bombay: Government Central Press, p. 111, note 1',
+				ia('in.ernet.dli.2015.546999'),
+				'379 koris are equal to 100 Imperial rupees.'
+			)
+		]
+	},
+	{
 		years: [1879, 1880],
 		value: 3.79,
 		tier: 'C',

@@ -9207,6 +9207,12 @@ The evidence is in the [report](investigations/R-207-first-last-years/REPORT.md)
 | Nepal's mohar (`X-NPM`) | from 1640, was 1650 (Rhodes 1989, p. 64)                                                                                                    | 1640–49, as in 1650, B                                                                                                                                |
 
 - **Kept:** the daric and siglos at 500 BCE, Córdoba's dirham to 1031 and the Almoravid dinar from 1058.
+- **Added the same day, after R-208's reading:**
+  - St Vincent's pound (`X-VCC`) from 1767, was 1798: [_Authentic Papers_](https://archive.org/details/authenticpapersr00unse) (1773), pp. 10–11. 1767–97, £183.33 to £100 sterling, D (Chalmers p. 82).
+  - Dominica's pound (`X-DMC`) from 1778, was 1791: [Atwood](https://archive.org/details/historyofislando06037atwo) (1791), pp. 114 and 156. 1778–83, £185 to £100, D.
+  - Pisa's lira (`X-ITP`) from 1151, was 1155: [Herlihy 1954](https://archive.org/details/ANSMusNotes1954Vols6to8), p. 151. 1151–64 is now 70 g of silver and 1165–78 49.5 g, where 35 g was carried back before; E.
+  - Kutch's kori in 1838–78: 3.79 to the rupee, E, between the rates of 1837 and 1879 (the user's choice).
+- **Terms of these:** Atwood and the _Authentic Papers_ are in the public domain. Herlihy's article is CC BY-NC-SA 4.0 on its scan; facts and short quotations are used.
 - **Sources' terms:** Milbank (1925), Codrington (1895), Hamilton (1820) and the gazetteer are out of copyright in the United States.
 
 ## Eight beginnings with better evidence (2027-01-02, R-208)

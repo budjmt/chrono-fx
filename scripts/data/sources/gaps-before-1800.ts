@@ -1674,6 +1674,22 @@ const HERLIHY = read(
 	'https://archive.org/details/pisainearlyrenai0000herl',
 	'to one-third the value it had maintained virtually up to 1250'
 );
+/** Herlihy's article on Pisa's coinage, pp. 149, 151 and 152 read on the page images (R-207). */
+const HERLIHY_1954 = (pages: string, quotes: string[]) =>
+	read(
+		`Herlihy, D. (1954). “Pisan Coinage and the Monetary Development of Tuscany, 1150–1250”. American Numismatic Society Museum Notes 6, ${pages}`,
+		'https://archive.org/details/ANSMusNotes1954Vols6to8',
+		quotes
+	);
+const OLD_MONEY = HERLIHY_1954('pp. 149 and 152', [
+	'sixty pounds, of good money, which is more than thirty years old, or twice as much of the present money.',
+	'was equal to its model in silver content'
+]);
+const PISA_FINENESS = read(
+	'Ghione, F. “I denari pisani fino alla prima metà del ‘200”. Progetto Fibonacci, a table after Baldassarri, M. (2010). Zecca e monete del Comune di Pisa, p. 91',
+	'https://www.progettofibonacci.it/skede/cap_3/denari.html',
+	['1164 41,6%', '1179 20,8%']
+);
 const LOANS: Found[] = [
 	{
 		id: 'X-INC',
@@ -1695,13 +1711,35 @@ const LOANS: Found[] = [
 	},
 	{
 		id: 'X-ITP',
-		years: [1155, 1201],
+		years: [1151, 1164],
+		grams: 70,
+		hub: 'XAG',
+		tier: 'E',
+		source: 'herlihy-1954',
+		how: 'Twice the later lira of 35 g of silver (derived). A deed of Lucca in 1195 counts money “more than thirty years old” at twice the present money, and Pisa’s penny was equal to Lucca’s. A modern table agrees: the Pisan penny was 41.6% silver in 1164 and 20.8% in 1179.',
+		cites: [OLD_MONEY, PISA_FINENESS]
+	},
+	{
+		id: 'X-ITP',
+		years: [1165, 1178],
+		grams: 49.5,
+		low: 35,
+		high: 70,
+		hub: 'XAG',
+		tier: 'E',
+		source: 'herlihy-1954',
+		how: 'The silver in the penny fell by half between 1164 and 1179, and the steps are not known. The middle of 70 g and 35 g to the lira is taken (derived).',
+		cites: [OLD_MONEY, PISA_FINENESS]
+	},
+	{
+		id: 'X-ITP',
+		years: [1179, 1201],
 		grams: 35,
 		hub: 'XAG',
 		tier: 'E',
-		source: 'herlihy-1958',
-		how: 'The lira of the 13th century, 35 g of silver, carried back to the mint’s first year. The first pennies may have held more, but their silver is not known.',
-		cites: [HERLIHY]
+		source: 'herlihy-1954',
+		how: 'The lira of the 13th century, 35 g of silver, carried back to 1179. Pennies of 0.7 g, 20.8% silver in that year, make the same (derived: 240 × 0.7 × 0.208). By 1192 they held a little less.',
+		cites: [HERLIHY, PISA_FINENESS]
 	},
 	{
 		id: 'X-ITP',

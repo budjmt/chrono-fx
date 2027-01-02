@@ -16,9 +16,11 @@ export const DATA_STARTS: ReadonlySet<string> = new Set([
 	'X-CWP', // Curaçao peso: the first rating of the dollar (R-136)
 	'X-AUC', // New South Wales currency: the first table of coins; its notes were older
 	'X-PEC', // Prince Edward Island pound
+	// The first sums found in them; Britain had both islands from 1763 (R-207).
+	'X-DMC', // Dominica pound: a contribution of 1778
+	'X-VCC', // St Vincent pound: a land commissioner's paper of 1767
 	// Malanima's Italian series begin in 1252; the lira of 240 pence was reckoned long before.
 	'X-ITM', // Milanese lira
-	'X-ITP', // Pisan lira
 	'X-XFL', // Florentine lira
 	// From the first year of McCusker's table (Pennsylvania's was founded in 1681–82).
 	'X-PAC',

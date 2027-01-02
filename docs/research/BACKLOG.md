@@ -9222,6 +9222,7 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-203](investigations/R-203-li
 **Done 2027-01-02 by Claude Code** (commit `R-207: …`). New first years: Macedon 480 BCE, the kori 1617, Baroda's rupee 1793 and Nepal's mohar 1640.
 New last years: Aegina 320 BCE and the Crimean akçe 1783. Kept: the daric and siglos (500 BCE), Córdoba (1031) and the Almoravids (1058).
 145 currency-years gain a value and none loses one. The taifas' dirhams are [R-209](#r-209).
+Added the same day from R-208's reading: St Vincent's pound from 1767, Dominica's from 1778 and Pisa's lira from 1151, and the kori's rate for 1838–78 (E). 89 more currency-years gain a value.
 
 **Question.** The sources read for R-203 put some first or last years elsewhere than the catalogue does. Check each and propose a change:
 

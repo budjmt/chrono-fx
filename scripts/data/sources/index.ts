@@ -6071,6 +6071,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.culturanavarra.es/uploads/files/04_Carrasco%20RPV%20252%20WEB.pdf'
 		}
 	},
+	'herlihy-1954': {
+		id: 'herlihy-1954',
+		name: 'Herlihy, Pisan Coinage and the Monetary Development of Tuscany (1954)',
+		url: 'https://archive.org/details/ANSMusNotes1954Vols6to8',
+		license: 'CC BY-NC-SA 4.0; facts cited, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Herlihy, D.',
+			date: '1954',
+			title: 'Pisan Coinage and the Monetary Development of Tuscany, 1150–1250',
+			container: 'American Numismatic Society Museum Notes',
+			detail: '6, pp. 143–168',
+			url: 'https://archive.org/details/ANSMusNotes1954Vols6to8'
+		}
+	},
 	'herlihy-1958': {
 		id: 'herlihy-1958',
 		name: 'Herlihy, Pisa in the Early Renaissance (1958): the Pisan penny before 1250',
@@ -9884,7 +9899,7 @@ export const SOURCES: Record<string, Source> = {
 			author: 'Atwood, T.',
 			date: '1791',
 			title: 'The History of the Island of Dominica',
-			detail: 'p. 184',
+			detail: 'pp. 114, 156 and 184',
 			publisher: 'J. Johnson',
 			container: 'Internet Archive',
 			url: 'https://archive.org/details/historyofislando06037atwo'

@@ -696,6 +696,8 @@ PARS['X-BMC'] = [
  * (R-174), so 1822–1824 are bridged at E. The Virgin Islands kept the old 8s 3d dollar; the proclamation of 29 July
  * 1839 rated the doubloon at £6 8s (2.0), its conversion rate of £200 to £100; no earlier gold
  * rating is given, so values start in 1839.
+ * Dominica's pound is older than that: it runs from 1778, the first sum found in its "current money"
+ * (Atwood pp. 114 and 156, R-207).
  */
 const LEEWARD_1839 = CHALMERS(78, [
 	'local proclamations prescribed the',
@@ -796,6 +798,7 @@ PARS['X-VGC'] = [
  * St Vincent, St Lucia, Trinidad and the Bahamas (R-076, the user's choice 2026-12-18), from Chalmers
  * on the same method. St Lucia kept accounts in livres, a livre being a shilling currency. Tobago
  * has no series: its one dated rating is a committee's proposal of 1798 (FIVE-ISLANDS.md).
+ * St Vincent's pound runs from 1767, the first sum found in it (R-207; EIGHT_PARS below).
  */
 PARS['X-VCC'] = [
 	{
@@ -1147,6 +1150,29 @@ const QUOTED: Record<string, Quoted[]> = {
 	],
 	'X-DMC': [
 		{
+			year: 1778,
+			to: 1783,
+			per100: 185,
+			tier: 'D',
+			source: 'atwood-1791',
+			how: 'the “current money of the island” stood “at eighty-five per cent.” for “the greatest part of the time of the French government”, which began in September 1778. Atwood wrote some years later and doesn’t name sterling here; that it is 85 above sterling is an inference from their rate for 1791',
+			cite: read(
+				'Atwood, T. (1791). The History of the Island of Dominica. London: J. Johnson, p. 156',
+				'https://archive.org/details/historyofislando06037atwo',
+				[
+					'the greatest part of the time of the French government of it',
+					'Of the current money of the island, which was at eighty-five per cent.'
+				]
+			),
+			also: [
+				read(
+					'Atwood, T. (1791). The History of the Island of Dominica. London: J. Johnson, p. 114',
+					'https://archive.org/details/historyofislando06037atwo',
+					'of four thousand four hundred pounds current money'
+				)
+			]
+		},
+		{
 			year: 1791,
 			per100: 180,
 			tier: 'C',
@@ -1338,6 +1364,28 @@ const EIGHT_PARS: Record<string, EightPar[]> = {
 			]
 		}
 	],
+	'X-VCC': [
+		{
+			years: [1767, 1797],
+			shillings: 8.25,
+			tier: 'D',
+			how: 'the Windward Islands’ dollar of 8s 3d currency, which Chalmers has in St Vincent “until the closing years” of the century. A paper of 11 April 1767 by the island’s land commissioner agrees: four johannes, each a “thirty six shilling” piece in sterling, were £13 4s currency, so £183.33 to £100 (derived). That was a price proposed for land, not one paid',
+			cites: [
+				CHALMERS(82, [
+					'was derived from, and identical with, that of the Leewards',
+					'rated at 8 s. 3 d. currency'
+				]),
+				read(
+					'Authentic Papers relative to the Expedition against the Charibbs, and the Sale of Lands in the Island of St. Vincent (1773). London: J. Almon, pp. 10 and 38',
+					'https://archive.org/details/authenticpapersr00unse',
+					[
+						'at the rate of four Johannes, or 13l. 4s. currency per acre',
+						'one thousand Johannesses, or thirty six shilling pieces'
+					]
+				)
+			]
+		}
+	],
 	'X-BSC': [
 		{
 			years: [1700, 1700],
@@ -1503,7 +1551,7 @@ export const WEST_INDIES: Currency[] = [
 	pound('X-GDC', 'Grenada pound', 'Grenada', ['Windward Islands'], 1763, 1840),
 	pound('X-BMC', 'Bermuda pound', 'Bermuda', ['Somers Isles', 'Bermuda money'], 1658, 1841),
 	pound('X-MSC', 'Montserrat pound', 'Montserrat', ['Leeward Islands'], 1799, 1863),
-	pound('X-DMC', 'Dominica pound', 'Dominica', ['Leeward Islands'], 1791, 1841),
+	pound('X-DMC', 'Dominica pound', 'Dominica', ['Leeward Islands'], 1778, 1841),
 	pound(
 		'X-VGC',
 		'Virgin Islands pound',
@@ -1517,7 +1565,7 @@ export const WEST_INDIES: Currency[] = [
 		'St Vincent pound',
 		'St Vincent',
 		['Saint Vincent', 'Windward Islands'],
-		1798,
+		1767,
 		1839
 	),
 	pound(

@@ -4363,6 +4363,8 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-CDK', 1962, 'USD', 50, 'C'],
 			['X-INB', 1820, 'X-INM', 4, 'D'], // Walter Hamilton's average (R-207)
 			['X-INB', 1837, 'INR', 3.797, 'D'], // 3¾ koris and a dokra
+			['X-INB', 1838, 'INR', 3.7935, 'E'], // an estimate between 1837 and 1879, the user's choice 2027-01-02
+			['X-INB', 1878, 'INR', 3.7935, 'E'],
 			['X-INB', 1880, 'INR', 3.79, 'C'], // 379 koris to 100 rupees
 			['X-INB', 1902, 'INR', 5.505, 'D'], // 525 to 576 for a bill of 100 rupees
 			['X-INB', 1907, 'INR', 4.365, 'D'], // 413 to 460
@@ -6796,7 +6798,7 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(r).toMatchObject({ ok: true, tier: 'E' });
 	});
 
-	it('takes the Pisan lira back to 1155 and Gujarat’s coin to 843 (R-200)', () => {
+	it('takes the Pisan lira back to its first years and Gujarat’s coin to 843 (R-200)', () => {
 		const silver = (id: string, y: number) => run(1, id, y, 'XAG', y, 'cti');
 		near(amount(silver('X-ITP', 1230)) * 31.1034768, 35, 1e-3);
 		expect(silver('X-ITP', 1230)).toMatchObject({ tier: 'D' });
@@ -12540,12 +12542,50 @@ describe('first and last years (R-207)', () => {
 		expect(byId.get(id)?.validFromIsDataStart).toBeUndefined();
 	});
 
+	// R-208's reading: the first sums found in two islands' pounds, and the first mention of Pisa's money.
+	it.each([
+		['X-VCC', 1767, 1839, true],
+		['X-DMC', 1778, 1841, true],
+		['X-ITP', 1151, 1406, undefined]
+	] as const)('%s runs from %i to %i', (id, from, to, dataStart) => {
+		expect(byId.get(id)).toMatchObject({ validFrom: from, validTo: to });
+		expect(byId.get(id)?.validFromIsDataStart).toBe(dataStart);
+	});
+
+	it('values the three currencies in their new first years', () => {
+		const pound = (id: string, y: number) => 1 / amount(run(1, id, y, 'GBP', y, 'cti'));
+		// Four johannes of 36s sterling for £13 4s currency: 66 / 36, which is the dollar's 8s 3d over 4s 6d.
+		for (const y of [1767, 1787, 1797]) near(pound('X-VCC', y), 66 / 36, 1e-5);
+		near(pound('X-VCC', 1798), 2.25, 1e-3);
+		// Atwood: 85 per cent under the French, 80 in 1791.
+		for (const y of [1778, 1783]) near(pound('X-DMC', y), 1.85, 1e-5);
+		near(pound('X-DMC', 1791), 1.8, 1e-5);
+		for (const [id, y] of [
+			['X-VCC', 1767],
+			['X-DMC', 1778]
+		] as const)
+			expect(run(1, id, y, 'GBP', y, 'cti'), id).toMatchObject({ tier: 'D' });
+		expect(run(1, 'X-DMC', 1787, 'GBP', 1787, 'cti')).toMatchObject({ ok: true, tier: 'E' });
+		// Pisa's lira held twice the silver before about 1165.
+		for (const [y, grams] of [
+			[1151, 70],
+			[1164, 70],
+			[1170, 49.5],
+			[1180, 35],
+			[1201, 35]
+		] as const) {
+			const r = run(1, 'X-ITP', y, 'XAG', y, 'cti');
+			near(amount(r) * 31.1034768, grams, 1e-3);
+			expect(r, `${y}`).toMatchObject({ tier: 'E' });
+		}
+	});
+
 	it('gives no value for years that no source supports', () => {
 		for (const [id, year] of [
 			['X-XMK', -470], // the first analysed coins are later
 			['X-XGA', -415], // Athens held the island, and no coins were struck
 			['X-INB', 1700],
-			['X-INB', 1850], // between the rates of 1837 and 1879
+			['X-INB', 1830], // between the rates of 1820 and 1837
 			['X-INS', 1820]
 		] as const)
 			expect(run(1, id, year, 'XAG', year, 'cti').ok, `${id} ${year}`).toBe(false);
