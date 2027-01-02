@@ -19,6 +19,15 @@ interface Ending {
 
 export const ENDINGS: Ending[] = [
 	{
+		// R-175.
+		id: 'X-XAS',
+		text: 'Nothing was exchanged for it: silver by weight took its place from the reign of Sargon II (722–705 BCE) on, and copper was paid now and then until the empire fell.',
+		cites: [
+			held('X-XAS', 'silver replaces copper as the most frequently used metal.'),
+			held('X-XAS', 'still attested occasionally until the end of the Assyrian empire.')
+		]
+	},
+	{
 		// R-079 (2026-12-17).
 		id: 'X-HKJ',
 		text: 'Nothing was exchanged for it: Japan’s Ministry of Finance declared all military yen void on 6 September 1945.',

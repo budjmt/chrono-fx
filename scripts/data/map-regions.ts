@@ -1176,6 +1176,19 @@ export const ALSO: Record<
 	],
 	'X-XYU': [['h:Yuezhi', -126, 29, true]],
 	'X-XEK': [['h:Eastern Kara-Khanids', 1046, 1138, true]],
+	// "Kashmir's dinnāra, Assyria's copper" in docs/research/m0-data-sources.md
+	'X-INR': [
+		// The source moves the valley from one shape to another; these are the ones that hold Srinagar
+		['h:Karkota Dynasty', 855, 859, true],
+		['h:Kashmir', 860, 1055, true],
+		['h:Lohara Dynasty', 1056, 1151, true],
+		['h:Kashmir', 1152, 1235, true],
+		// No shape holds it in these years
+		[`r:${KASHMIR}`, 1236, 1293, true],
+		['h:Kashmir', 1294, 1343, true],
+		['h:Kashmiri Sultanate', 1344, 1586, true]
+	],
+	'X-XAS': [['h:Neo-Assyrian Empire', -802, -608, true]],
 	// Three sultanates' own coins ("The Malay sultanates" in docs/research/m0-data-sources.md, R-175)
 	'X-MYC': [['h:Sultanate of Malacca', 1456, 1511, true]],
 	'X-IDS': [['h:Samudera Pasai Sultanate', 1416, 1520, true]],
@@ -1303,6 +1316,10 @@ export const ALSO: Record<
 		['h:Khwarezmid Dynasty', 1094, 1201, true],
 		['h:Khwarezmid Empire', 1202, 1220, true],
 		['h:Kara-Khitans', 1126, 1219, true],
+		// Their own gold of Ghazna, from the first year the borders hold it; the last is in a dead sultan's name (R-175)
+		['h:Ghurid Dynasty', 1177, 1209, true],
+		// An imam left 17 dinars in coin in 894, and his brother's income came in dinars and dirhams (R-175)
+		['h:Rustamid Dynasty', 894, 908, true],
 		// The amiri dinar of Mosul, from 1145 at the latest
 		['h:Zengid Dynasty', 1139, 1259, true],
 		// “They likewise use dinars”, beside dirhams of its own: Ibn Hawqal on Mansura, in the 10th century
@@ -2029,6 +2046,17 @@ export const AREA_NOTES: Record<CurrencyId, MapNote> = {
 			'Groslier, Recherches sur les Cambodgiens (1921), pp. 31–36, and Moura (1883), I, p. 323',
 		url: 'https://archive.org/details/recherchessurles01gros_0/page/n63'
 	},
+	'X-INR': {
+		text: 'Kashmir counted money in dinnāras, by hundreds, thousands and lakhs. The coin was copper, worth 25, and the chronicles give prices in them: rice at 200 a load in good years of the 9th century, 300 in the 15th. For 1236–1293 the map’s source has no borders around the valley. The outline of the later princely state of Jammu and Kashmir is drawn instead. It isn’t the kingdom’s extent.',
+		source: 'Stein, Kalhaṇa’s Rājataraṅgiṇī (1900), vol. II, pp. 308–328',
+		url: 'https://archive.org/details/dli.pahar.1528/page/n312'
+	},
+	'X-XAS': {
+		text: 'Contracts from Nimrud, Nineveh and Assur set prices in copper by weight: a woman sold for 28 minas in 725 BCE, for example. Silver was paid beside it, and more often than copper from about 712 BCE.',
+		source:
+			'Radner, Money in the Neo-Assyrian Empire (1999), pp. 127–157, and Radner (2015), p. 193',
+		url: 'https://epub.ub.uni-muenchen.de/26267/'
+	},
 	'X-XEK': {
 		text: 'People at Yarkand sold land for dirhams: 500 in 1096, and 27,000 in 1135 “of the currency of the cities of Kāšġar and Yārkanda”. Only 1062–1068 have a value here. It is that of a silvered coin struck at Balasaghun, where one of 1067–68 names the western khan. Documents of about 1066 at Samarkand count 47 of this kind to a mithqal of gold. Whether Kashgar struck it isn’t known.',
 		source: 'Invisible East, nos. 139 and 150, and Fedorov (2002)',
@@ -2122,6 +2150,16 @@ export const STATE_NOTES: Record<ShapeRef, StateNote[]> = {
 			text: 'In the 10th century money was used only near Egypt, in trade with Muslims. Further south people exchanged cattle, slaves, camels, iron and grain.',
 			source: 'Ibn Selim al-Aswani, in Burckhardt, Travels in Nubia',
 			url: 'https://www.gutenberg.org/ebooks/71129'
+		}
+	],
+	// "Kashmir's dinnāra, Assyria's copper" there
+	'h:Neo-Assyrian Empire': [
+		{
+			from: -834,
+			to: -803,
+			text: 'Contracts were paid in bronze by weight, from 835 BCE at the latest. What it was worth in silver isn’t known.',
+			source: 'Radner, Money in the Neo-Assyrian Empire (1999), pp. 128–129 and 139',
+			url: 'https://epub.ub.uni-muenchen.de/25070/'
 		}
 	],
 	// Silk before this, and nothing that gives the cloth a value (R-175)
@@ -2496,6 +2534,8 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 	'X-KHM': [['t:KH', 1595, null]],
 	'X-KHT': [['t:KH', 1847, null]],
 	'X-XEK': (['CN', 'KG', 'KZ'] as const).map((c) => [`t:${c}`, 1046, null]),
+	'X-INR': (['IN', 'PK'] as const).map((c) => [`t:${c}`, 855, null]),
+	'X-XAS': (['IQ', 'SY'] as const).map((c) => [`t:${c}`, -802, null]),
 	'X-XMD': [
 		['t:KZ', 1271, null],
 		['t:KG', 1294, null],

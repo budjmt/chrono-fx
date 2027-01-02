@@ -6009,6 +6009,18 @@ export const CONTEXT: Record<
 		context:
 			'The one standard of weight and silver that the reform of 1271 gave to every mint, by a historian who studied the hoards. Coins that were weighed are a little lighter.'
 	},
+	'stein-dinnara': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'The translator of Kashmir’s chronicle worked out what its sums of money meant, from the coins and from Abu’l-Fazl’s account of about 1595. The silver value of the kings’ coins rests on the ratio of copper to silver in Delhi’s coins of 1318, and that of the sultans’ on Abu’l-Fazl’s rate.'
+	},
+	'radner-copper': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'An Assyriologist’s rough rate for copper in silver, in the edition of a contract of 725 BCE. Its basis is the price of barley in both metals in 698 BCE. What people were sold for, in copper before and in silver after, agrees with it. The rate varied.'
+	},
 	'fedorov-karakhanid': {
 		group: 'fx',
 		tier: 'E',

@@ -7832,6 +7832,23 @@ describe('golden: old money for the map (R-166)', () => {
 		near(amount(silver(730)) * 31.1034768, 0.57375, 1e-4);
 		expect(silver(780)).toMatchObject({ ok: true, tier: 'E' }); // carried on (R-200)
 	});
+	it('values Kashmir’s dinnāra by its copper coin, then at Abu’l-Fazl’s rate (R-175)', () => {
+		const silver = (year: number) => run(100_000, 'X-INR', year, 'XAG', year, 'cti');
+		for (const year of [855, 1100, 1343, 1344, 1586])
+			expect(silver(year)).toMatchObject({ ok: true, tier: 'E' });
+		near(amount(silver(1100)) * 31.1034768, 235.868, 1e-4);
+		near(amount(silver(1450)) * 31.1034768, 285.038, 1e-4);
+		// His 25 rupees to the lakh
+		near(amount(run(100_000, 'X-INR', 1586, 'X-INM', 1586, 'cti')), 25, 0.05);
+		expect(silver(854).ok).toBe(false);
+	});
+	it('values Assyria’s mina of copper at about a shekel of silver (R-175)', () => {
+		const silver = (year: number) => run(28, 'X-XAS', year, 'XAG', year, 'cti');
+		for (const year of [-802, -724, -608])
+			expect(silver(year)).toMatchObject({ ok: true, tier: 'E' });
+		near(amount(silver(-724)) * 31.1034768, 233.33, 1e-4);
+		expect(silver(-803).ok).toBe(false);
+	});
 	it('values the eastern Karakhanids’ dirham only while Balasaghun’s silvered coin is dated (R-175)', () => {
 		const gold = (year: number) => run(47, 'X-XEK', year, 'XAU', year, 'cti');
 		for (const year of [1062, 1068]) expect(gold(year)).toMatchObject({ ok: true, tier: 'E' });

@@ -499,6 +499,20 @@ export const GAP_LINKS: GapLink[] = [
 		'In trade “баран принимается за 1 р.”: a sheep was taken as one silver rouble.',
 		held('X-KGK', 'В торговле баран принимается за 1 р.')
 	),
+	// Kashmir.
+	stated(
+		'X-INR',
+		'X-INM',
+		1586,
+		4000,
+		'D',
+		'The Mughals took Kashmir in 1586. Abu’l-Fazl gives the rate a few years later: a lakh of dinnāras was a thousand dams, and forty dams were a rupee.',
+		held('X-INR', 'is equal to one thousand dāms'),
+		wiki(
+			'Kashmir Sultanate',
+			'The Chaks continued to rule the sultanate until the Mughal conquest in 1586'
+		)
+	),
 	// Central Asia and Iran.
 	regional(
 		'X-XEK',

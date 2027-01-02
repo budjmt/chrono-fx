@@ -4903,6 +4903,38 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.yumpu.com/en/document/view/16564758/history-of-civilizations-of-central-asia-v-4-the-age-of-achievement-/395'
 		}
 	},
+	'stein-dinnara': {
+		id: 'stein-dinnara',
+		name: 'Stein (1900): the dinnāra and the money of Kashmir',
+		url: 'https://archive.org/details/dli.pahar.1528/page/n312',
+		license: 'Public domain (1900)',
+		ref: {
+			type: 'book',
+			author: 'Stein, M. A.',
+			date: '1900',
+			title: 'Kalhaṇa’s Rājataraṅgiṇī: A Chronicle of the Kings of Kaśmīr',
+			detail: 'vol. II, Note H, pp. 308–328',
+			publisher: 'Archibald Constable',
+			url: 'https://archive.org/details/dli.pahar.1528/page/n312'
+		}
+	},
+	'radner-copper': {
+		id: 'radner-copper',
+		name: 'Radner (2015): copper and silver in Assyria',
+		url: 'https://epub.ub.uni-muenchen.de/26267/',
+		license: '© the author; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Radner, K.',
+			date: '2015',
+			title:
+				'A Neo-Assyrian Slave Sale Contract of 725 BC from the Peshdar Plain and the Location of the Palace Herald’s Province',
+			container: 'Zeitschrift für Assyriologie',
+			volume: '105',
+			pages: '192–197',
+			url: 'https://epub.ub.uni-muenchen.de/26267/'
+		}
+	},
 	'fedorov-karakhanid': {
 		id: 'fedorov-karakhanid',
 		name: 'Oriental Numismatic Society: money in the Karakhanid khanates',

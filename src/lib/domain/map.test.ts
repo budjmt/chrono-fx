@@ -531,6 +531,7 @@ it('draws a unit of account over the countries that shared it', () => {
 		'X-GBV',
 		'X-IDC',
 		'X-IDM',
+		'X-INR',
 		'X-INU',
 		'X-KGK',
 		'X-KHM',
@@ -545,6 +546,7 @@ it('draws a unit of account over the countries that shared it', () => {
 		'X-USP',
 		'X-USR',
 		'X-UST',
+		'X-XAS',
 		'X-XEK',
 		'X-XHO',
 		'X-XOV',
@@ -763,6 +765,27 @@ it('has gold in Kent and East Anglia before the early penny, and dollars in Newf
 	expect(refs('X-NFC', 1680)).toEqual([]);
 	for (const year of [1681, 1790, 1901]) expect(refs('X-NFC', year)).toEqual(['r:CA-NL']);
 	expect(rough('X-NFC', 1790)).toBe(true);
+});
+
+it('has Kashmir’s dinnāra to the Mughal conquest, Assyria’s copper, and dinars at Ghazna and Tahert (R-175)', () => {
+	// Every year, though no shape of the borders' source holds the valley in 1236–1293
+	for (let year = 855; year <= 1586; year++) expect(refs('X-INR', year)).not.toEqual([]);
+	for (const year of [854, 1587]) expect(refs('X-INR', year)).toEqual([]);
+	expect(refs('X-INR', 1000)).toEqual(['h:Kashmir']);
+	expect(refs('X-INR', 1100)).toEqual(['h:Lohara Dynasty']);
+	expect(refs('X-INR', 1275)).toEqual(['r:X-KASHMIR']);
+	expect(refs('X-INR', 1450)).toEqual(['h:Kashmiri Sultanate']);
+	expect(rough('X-INR', 1100)).toBe(true);
+	// Bronze came before the copper and has no rate; silver joined it under Sargon
+	expect(stateNoteAt(map, 'h:Neo-Assyrian Empire', -834)?.text).toContain('bronze');
+	expect(stateNoteAt(map, 'h:Neo-Assyrian Empire', -802)).toBeUndefined();
+	expect(refs('X-XAS', -803)).toEqual([]);
+	for (const year of [-802, -724, -608])
+		expect(refs('X-XAS', year)).toEqual(['h:Neo-Assyrian Empire']);
+	for (const year of [1177, 1209]) expect(refs('X-XAD', year)).toContain('h:Ghurid Dynasty');
+	expect(refs('X-XAD', 1176)).not.toContain('h:Ghurid Dynasty');
+	for (const year of [894, 908]) expect(refs('X-XAD', year)).toContain('h:Rustamid Dynasty');
+	expect(refs('X-XAD', 893)).not.toContain('h:Rustamid Dynasty');
 });
 
 it('has dirhams at Kashgar while its khans ruled the east, and Persian silver at al-Hira under its last king', () => {

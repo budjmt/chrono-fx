@@ -955,6 +955,8 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-XYU': ['AF', 'TJ', 'UZ'],
 	'X-XMD': ['UZ', 'KG', 'KZ'],
 	'X-XEK': ['CN', 'KG', 'KZ'], // R-175
+	'X-INR': ['IN', 'PK'], // R-175: the valley of Kashmir and the lands its kings held, administered by both
+	'X-XAS': ['IQ', 'SY'], // R-175
 	'X-XBD': ['MN', 'CN'],
 	'X-XSB': ['RU'],
 	'X-XKS': ['KZ'],

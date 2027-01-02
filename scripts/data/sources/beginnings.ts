@@ -189,6 +189,16 @@ export const BEGINNINGS: Beginning[] = [
 		'The coinage appears to have been initiated shortly before Rajaraja Chola invaded Lanka in 990 AD'
 	),
 	from(
+		'X-INR',
+		'Kashmir’s kings struck coins before 855, heavier copper ones among them. How many dinnāras those were isn’t settled, and the app has no entry for them.',
+		'in case the suggestion should prove correct that the Toramāṇa coins of circ. 110 grs. represent the Pūntshu of the earlier coinage.'
+	),
+	from(
+		'X-XAS',
+		'Assyrians paid in bronze before copper, and for some years in both. No rate has been found for the bronze, so the app has no entry for it.',
+		'bronze is widely used as currency before and during the reign of Adad-nērārī III'
+	),
+	from(
 		'X-XEK',
 		'The eastern Karakhanids issued dirhams of low silver during a shortage of silver. The app has no earlier money of Kashgar and the Chu valley.',
 		'In the middle of the 11th century AD the first fiduciary dirhams appeared in the Eastern Qarākhānid khaqanate.'

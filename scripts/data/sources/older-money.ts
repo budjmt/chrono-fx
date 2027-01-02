@@ -504,6 +504,54 @@ export const OLDER_MONEY: Currency[] = [
 		kind: 'national'
 	},
 	{
+		id: 'X-INR',
+		name: 'Kashmir dinnāra',
+		aliases: [
+			'dinnara',
+			'dinnāra',
+			'dinara',
+			'hath',
+			'hāth',
+			'sasun',
+			'pantshu',
+			'Kashmir',
+			'Kaśmīr',
+			'Lohara',
+			'Utpala',
+			'Kashmir Sultanate',
+			'Rajatarangini'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// From Avantivarman, whose dynasty struck the later coinage, to the Mughal conquest.
+		validFrom: 855,
+		validTo: 1586,
+		kind: 'national'
+	},
+	{
+		id: 'X-XAS',
+		name: 'Assyrian mina of copper',
+		aliases: [
+			'mina',
+			'copper mina',
+			'manû',
+			'Assyria',
+			'Neo-Assyrian Empire',
+			'Nimrud',
+			'Kalhu',
+			'Nineveh',
+			'Assur'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// A weight, not a coin: from the first contract paid in copper to the end of the empire.
+		validFrom: -802,
+		validTo: -608,
+		kind: 'other'
+	},
+	{
 		id: 'X-XBD',
 		name: 'Bodo (head of large livestock)',
 		aliases: [
@@ -929,6 +977,25 @@ const FEDOROV_KASHGAR = (quote: string | string[]) =>
 	read(
 		'M. Fedorov, “Qarakhanid coins as a source for the history of Kashghar and Yarkend”, Oriental Numismatic Society Newsletter 171 (2002), p. 7',
 		'https://www.orientalnumismaticsociety.org/archive/ONS_171.pdf',
+		quote
+	);
+/** Read on the page images (R-175, 2027-01-02). */
+const STEIN = (page: number, quote: string | string[]) =>
+	read(
+		`M. A. Stein, Kalhaṇa’s Rājataraṅgiṇī (1900), vol. II, Note H, p. ${page}`,
+		`https://archive.org/details/dli.pahar.1528/page/n${page + 4}`,
+		quote
+	);
+const RADNER_1999 = (page: number, quote: string | string[]) =>
+	read(
+		`K. Radner, “Money in the Neo-Assyrian Empire”, in Dercksen (ed.), Trade and Finance in Ancient Mesopotamia (1999), p. ${page}`,
+		'https://epub.ub.uni-muenchen.de/25070/',
+		quote
+	);
+const RADNER_2015 = (quote: string | string[]) =>
+	read(
+		'K. Radner, “A Neo-Assyrian Slave Sale Contract of 725 BC from the Peshdar Plain”, Zeitschrift für Assyriologie 105 (2015), p. 193',
+		'https://epub.ub.uni-muenchen.de/26267/',
 		quote
 	);
 const points = (id: string, list: Point[]): AncientAnchor[] =>
@@ -1900,6 +1967,106 @@ const XEK_POINTS: Point[] = [
 		]
 	}
 ];
+/** A hundred dinnāras were four of the copper coins, each of so many grains; copper is worth 1/ratio of silver. */
+const DINNARA = (coinGrains: number, ratio: number) => (4 * coinGrains * GRAIN) / ratio / 100;
+/** Copper to silver in Delhi’s coins of 1318: 20 māṣas of copper a damma, 60 dammas a silver ṭaṃka of 12 māṣas. */
+const COPPER_1318 = (20 * 60) / 12;
+/** And in Akbar’s, as Stein takes it from Thomas: 40 dams of 323.5 grains to a rupee. */
+const COPPER_AKBAR = 72.7;
+/** Abu’l-Fazl's: a lakh of 100,000 was a thousand dams, 25 rupees of 11.40 g of silver. */
+const DINNARA_RUPEE = 31.1034768 / 2.72801 / 4000;
+const PHERU = (page: number, quote: string | string[]) =>
+	read(
+		`Ṭhakkura Pherū, Dravyaparīkṣā (1318), tr. Sarma (2021), p. ${page}`,
+		'https://srsarma.in/pdf/mybooks/The_Dravyapariksa_of_Thakkura_Pheru.pdf',
+		quote
+	);
+const INR_POINTS: Point[] = [
+	{
+		years: [855, 1343],
+		grams: DINNARA(91, COPPER_1318),
+		low: DINNARA(85, COPPER_1318),
+		high: DINNARA(91, COPPER_AKBAR),
+		tier: 'E',
+		source: 'stein-dinnara',
+		how: 'One dinnāra: a 25th part of a copper coin of 91 grains, with copper at 100 to one of silver: 0.0024 g of silver (derived). That ratio is of Delhi’s coins in 1318: 20 māṣas of copper to the damma, and 60 dammas to the silver ṭaṃka of 12 māṣas (derived). Stein’s, 72.7 to one, is of Akbar’s coins: 0.0032 g, the high figure. Delhi’s copper coins may have passed for more than their metal, and no ratio from Kashmir itself was found. A Kashmiri form of contract, undated, puts gold at 8,000 dinnāras the tola, which would make the dinnāra about five times as much; Stein takes that gold for debased.',
+		cites: [
+			STEIN(314, [
+				'The vast majority of the coins range in weight from eighty-five to ninety-five grains each',
+				'being ninety-one grains.'
+			]),
+			STEIN(
+				315,
+				'If we take the relative value of copper to silver as 72·7 to 1, as calculated by Mr. Thomas, and accordingly divide 364 by 72·7, we obtain the result of almost exactly 5 grains silver to 1 Hāth.'
+			),
+			STEIN(
+				317,
+				'The former quantity is represented as equivalent to 40,000 Dīnnāras and the latter accordingly as equal to 8000 Dīnnāras.'
+			),
+			PHERU(111, [
+				'Square copper coins: Visuvā, Savāya Visuvā, Adhavā and Païkā weigh from one māṣa gradually increasing up to five māṣas.',
+				'They were visuva (one-twentieth of a gani)',
+				'paika (five visuvas or one-fourth of a gani)'
+			]),
+			PHERU(57, '60 drammas = 48 jaithalas = 1 silver Ṭaṃka')
+		]
+	},
+	{
+		years: [1344, 1586],
+		grams: DINNARA_RUPEE,
+		low: DINNARA(83, COPPER_1318),
+		high: DINNARA(91, COPPER_AKBAR),
+		tier: 'E',
+		source: 'stein-dinnara',
+		how: 'One dinnāra under the sultans, at Abu’l-Fazl’s rate for Kashmir of about 1595: a lakh of them was 1,000 dams, or 25 rupees, so 4,000 a rupee: 0.0029 g of silver (derived). The rate is carried back. The sultans’ copper coin of 83 grains gives 0.0022 g at Delhi’s ratio of 1318, the low figure. The coin was made lighter between 1472 and 1484, and perhaps before; the high figure is for the earlier one of 91 grains, at Akbar’s ratio.',
+		cites: [
+			STEIN(310, [
+				'100 sāsnūs = 1 lakh, which, according to the imperial estimate, is equal to one thousand dāms.',
+				'Forty dāms were in Akbar’s time equivalent to one rupee'
+			]),
+			STEIN(315, [
+				'the copper coins of the Muhammadan kings of Kaśmīr with an average weight of 83 grains',
+				'owing to the exhausted state of the treasury the old copper Pañcaviṁśatika was somewhat reduced [in weight].'
+			])
+		]
+	}
+];
+/** A shekel, a 60th of a mina of about 500 g. */
+const SHEKEL = 500 / 60;
+const XAS_POINTS: Point[] = [
+	{
+		years: [-802, -608],
+		grams: SHEKEL,
+		low: SHEKEL / 3,
+		high: SHEKEL * 2,
+		tier: 'E',
+		source: 'radner-copper',
+		how: 'One mina of copper, about 500 g: one shekel of silver, 8.33 g (derived), the rate Radner takes “very roughly”. She rests it on barley in 698 BCE: one contract gives 2 sū for a mina of copper, another 2 sū for a shekel of silver. Other loans of about that year give 4 sū for the mina and 6 for the shekel, so the range is a third of a shekel to two (derived). What people were sold for agrees with it: 28 minas of copper for a woman in 725 BCE and 36 for another in 769, and 30 shekels of silver for a man in 668. The rate changed from year to year.',
+		cites: [
+			RADNER_2015([
+				'the exchange rate between copper and silver varied substantially, reflecting local market conditions',
+				'But very roughly, we may assume a basic ratio of 1 mina = 60 shekels of copper to 1 shekel of silver.',
+				'28 minas of copper, corresponding to about 14 kilos of copper'
+			]),
+			read(
+				'J. N. Postgate, The Governor’s Palace Archive (1973), p. 32, no. 4',
+				'https://www.bisi.ac.uk/wp-content/uploads/publications/CTN2_book.pdf',
+				'Ahua-(e)rība, slave of the chief steward, has given his daughter to the slave of Bēl-issīya in exchange for 36 minas of copper.'
+			),
+			read(
+				'E. Jiménez, S. F. Adalı and K. Radner, “Four 7th-Century BCE Neo-Assyrian Slave Sale Records from Marqasi”, Altorientalische Forschungen 42 (2015), p. 163',
+				'https://epub.ub.uni-muenchen.de/30957/',
+				['from these men for 30 shekels of silver', '11 September 668 BCE']
+			),
+			RADNER_1999(157, [
+				'1 mn. copper : 2 sū barley',
+				'1 sql. (silver) : 2 sū barley',
+				'[1 mn. copper] : 4 sū barley',
+				'[1 sql. silver] : 6 sū barley'
+			])
+		]
+	}
+];
 const XBD_POINTS: Point[] = [
 	{
 		years: [1571, 1571],
@@ -2413,6 +2580,8 @@ export const OLDER_SERIES: AncientSeries[] = [
 	{ id: 'X-XYU', hub: 'XAG', reach: 0, anchors: points('X-XYU', XYU_POINTS) },
 	{ id: 'X-XMD', hub: 'XAG', reach: 0, anchors: points('X-XMD', XMD_POINTS) },
 	{ id: 'X-XEK', hub: 'XAU', reach: 0, anchors: points('X-XEK', XEK_POINTS) },
+	{ id: 'X-INR', hub: 'XAG', reach: 0, anchors: points('X-INR', INR_POINTS) },
+	{ id: 'X-XAS', hub: 'XAG', reach: 0, anchors: points('X-XAS', XAS_POINTS) },
 	{ id: 'X-XBD', hub: 'XAG', reach: 0, anchors: points('X-XBD', XBD_POINTS) },
 	{ id: 'X-XSB', hub: 'XAG', reach: 0, anchors: points('X-XSB', XSB_POINTS) },
 	{ id: 'X-XKS', hub: 'XAG', reach: 0, anchors: points('X-XKS', XKS_POINTS) },
@@ -2912,6 +3081,47 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		FEDOROV_KASHGAR([
 			'The massive influx of fiduciary coins in amounts greatly surpassing the needs of the Chu valley money circulation, triggered inflation and a monetary crisis',
 			'Eventually the Eastern Qarākhānid rulers of the Chu valley were forced to carry out a monetary reform and started to mint there billon (silverplated) dirhems of Mu’ayīdī type.'
+		])
+	],
+	[
+		'X-INR',
+		STEIN(323, [
+			'the only denomination of coins which can be traced throughout, is the copper coin representing 25 Dinnāras.',
+			'the old currency of Kaśmīr must be described as one in copper.',
+			'in case the suggestion should prove correct that the Toramāṇa coins of circ. 110 grs. represent the Pūntshu of the earlier coinage.'
+		]),
+		STEIN(325, [
+			'Previously the price of a Khāri amounted to 200 Dinnāras on the average in good years, and at a time of famine rose as high as 1050 Dinnāras.',
+			'500 Dinnāras for the Khāri are referred to as the price at famine rates in the time of Harṣa. As late as the reign of Zainu-l-‘ābidīn (A.D. 1420-70) 300 Dinnāras were the price in ordinary years'
+		]),
+		STEIN(
+			314,
+			'It must be assumed that the work had remained for centuries in uninterrupted use as a practical manual. As it does not show a trace of any other system of reckoning, it clearly proves that the identical system of account continued from the time of Hindu rule well into the seventeenth century.'
+		),
+		STEIN(310, [
+			'100 sāsnūs = 1 lakh, which, according to the imperial estimate, is equal to one thousand dāms.',
+			'Forty dāms were in Akbar’s time equivalent to one rupee'
+		])
+	],
+	[
+		'X-XAS',
+		RADNER_1999(129, [
+			'copper is the metal most often used during the eighth century whereas silver is almost exclusively the metal used in the seventh century.',
+			'bronze is widely used as currency before and during the reign of Adad-nērārī III',
+			'it is during Sargon’s reign that silver replaces copper as the most frequently used metal.',
+			'copper falls more and more out of use but is still attested occasionally until the end of the Assyrian empire.'
+		]),
+		read(
+			'J. N. Postgate, The Governor’s Palace Archive (1973), p. 25',
+			'https://www.bisi.ac.uk/wp-content/uploads/publications/CTN2_book.pdf',
+			[
+				'in contrast to the seventh century when silver is undoubtedly the standard medium of currency, although copper was still fairly commonly used, in the texts of the early eighth century copper is very much more common than silver.',
+				'Consequently we are justified in stating that in most of the eighth century copper was the standard medium of currency'
+			]
+		),
+		RADNER_2015([
+			'Urdî, servant of Issār-dūrī, has contracted and [bought] her [f]or 28 minas of copper. The slave woman is purchased [and acquir]ed.',
+			'The purchase price is 28 minas of copper, corresponding to about 14 kilos of copper.'
 		])
 	],
 	[
