@@ -23,7 +23,7 @@ source gives one, or between two such years (`X-SNG`, `X-UGC`). From 1800 on, `X
 
 ## Before 1800
 
-R-200 searched these on 2 January 2027. What it filled is in
+R-200 searched these on 2 January 2027, twice. What it filled is in
 [m0-data-sources.md](../../m0-data-sources.md#years-before-1800-that-had-no-value-2027-01-02-r-200). These stay empty.
 
 **No conversion at a rate could be made, or the money wasn't yet in use**
@@ -52,16 +52,14 @@ The books named are leads, not read.
 | `X-PTR` | 1430–56 | Left to R-197 |
 | `X-RSM` | 1396–1459 | Serbian dinars of the Despotate, by weight |
 | `X-IRO`, `X-INX`, `X-ING`, `X-INC` | 224–450; before 350 BCE and 451–600; 518–50; 843–89 | Dated coins with a weight, or prices |
-| `X-INY`, `X-XSB`, `X-XBD` | 1336–1459 and 1616–46; 1429–1529; 1622–99 | The same |
-| `X-XHF`, `X-XEK`, `X-XKS`, `X-XGZ` | 1539–74; 1046–61 and 1069–1138; 1700–76; 1620–1727 | The same. R-175 values the Karakhanid dirham only in 1062–68 |
+| `X-XSB`, `X-XBD` | 1429–1529; 1622–99 | The same |
+| `X-XEK`, `X-XKS`, `X-XGZ` | 1046–61 and 1069–1138; 1700–76; 1620–1727 | The same. R-175 values the Karakhanid dirham only in 1062–68 |
 | `X-XYU`, `X-XNB`, `X-AFB`, `X-CNO`, `X-TNC`, `X-XMK`, `X-XOX` | the first or last years of each, BCE | Weights for the earliest and latest issues. |
 | `X-CNW`, `X-XSK` | 59–712; 221–724 and 889–1149 | A price of gold, silver or silk in cash between Han and Tang |
 | `X-JPK`, `X-KRC` | 708–11 and 729–1000; 244–1050 | The coin has prices in rice (711–855), but rice has no price in metal then |
 | `X-XMA` | 900–1299 | The coins soon held less silver; no assay found |
 | `X-THS`, `X-THC` | 1238–1781, but for a few years | R-196. The cowrie follows the tical |
-| `X-IDM`, `X-IDS`, `X-MYC`, `X-KHM` | 1530–49; 1416–62; 1456; 1771–99 | A visitor's rate |
+| `X-MYC`, `X-KHM` | 1456; 1771–99 | A visitor’s rate. `X-MYC` is counted in the Portuguese real, so it waits for R-197 |
 | `X-MXC`, `X-MXH`, `X-MXQ` | to 1527; to 1547; 1486–1527 | None before the conquest: Mexico had no silver money to price them in |
-| `X-ETS` | 1520–1740 | Alvares (1520s) gives salt for goods, and for gold in places; not read for a rate |
-| `X-INW`, `X-NGC`, `X-NGK`, `X-MLC` | 850–1618; 1500–1649; to 1799; 1324–51 and 1354–1699 | Shell prices. Hogendorn and Johnson, _The Shell Money of the Slave Trade_. R-175 found Mali's only for 1352–53 |
+| `X-INW`, `X-NGC`, `X-NGK` | 850–1298; 1500–1649; to 1799 | Shell prices. Hogendorn and Johnson, _The Shell Money of the Slave Trade_ |
 | `X-BBS` | 1640–50 | The Barbados pound has no rate before 1651 either |
-| `X-XYP` | 1635–49 | A dated rate |

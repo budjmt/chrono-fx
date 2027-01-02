@@ -6231,6 +6231,36 @@ export const CONTEXT: Record<
 		context:
 			'A newspaper’s account of a book on the money of the Azores: one silver coin passed for 240 réis on the mainland and 300 in the islands. That ratio is used from 1750, when the records begin, to 1792.'
 	},
+	'alvares-1881': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A chaplain with Portugal’s embassy to Ethiopia wrote that six or seven bars of salt were worth a drachm of gold at court, and 120 or 130 where the salt was dug. A bar’s price depended on the distance, so one rate can’t stand for the whole country.'
+	},
+	'leo-africanus-1896': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A traveller from Fez who saw Timbuktu about 1510 wrote that 400 shells were worth a ducat there, and that its gold pieces had no stamp. The weight of his ounce is assumed.'
+	},
+	'poncet-1709': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A French physician who treated the emperor of Ethiopia at Gondar wrote that ten bars of salt were worth three French livres.'
+	},
+	'major-1857': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'An envoy from Herat described Vijayanagara’s coins in 1443: the varaha, of gold mixed with alloy, weighed about a mithqal. He doesn’t say how much alloy, so he gives the most that it can have held.'
+	},
+	'ma-huan-1451': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'An interpreter with Zheng He’s fleets described the gold coin of Samudra, in Sumatra, as seven tenths fine. The weight he gives is more than twice that of the coins the Portuguese found a century later.'
+	},
 	'mangi-yoram-1808': {
 		group: 'fx',
 		tier: 'C',

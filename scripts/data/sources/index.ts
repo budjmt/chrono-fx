@@ -5586,6 +5586,81 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2027-01-02'
 		}
 	},
+	'alvares-1881': {
+		id: 'alvares-1881',
+		name: 'Alvares: salt bars to the drachm of gold in Ethiopia, 1520–1527',
+		url: 'https://archive.org/details/narrativeofportu00alvarich',
+		license: 'Public domain (1881)',
+		ref: {
+			type: 'book',
+			author: 'Álvares, Francisco',
+			date: '1881',
+			title: 'Narrative of the Portuguese Embassy to Abyssinia during the Years 1520–1527',
+			detail: 'tr. Lord Stanley of Alderley, Hakluyt Society, p. 99',
+			url: 'https://archive.org/details/narrativeofportu00alvarich',
+			retrieved: '2027-01-02'
+		}
+	},
+	'leo-africanus-1896': {
+		id: 'leo-africanus-1896',
+		name: 'Leo Africanus: cowries to the ducat at Timbuktu, about 1510',
+		url: 'https://archive.org/details/historyanddescr04porygoog',
+		license: 'Public domain (1896)',
+		ref: {
+			type: 'book',
+			author: 'Leo Africanus',
+			date: '1896',
+			title: 'The History and Description of Africa, vol. III',
+			detail: 'tr. John Pory (1600), ed. Robert Brown, Hakluyt Society, p. 825',
+			url: 'https://archive.org/details/historyanddescr04porygoog',
+			retrieved: '2027-01-02'
+		}
+	},
+	'poncet-1709': {
+		id: 'poncet-1709',
+		name: 'Poncet: salt bars in French livres at Gondar, 1699–1700',
+		url: 'https://archive.org/details/bim_eighteenth-century_a-voyage-to-thiopia-ma_poncet-charles-jacques_1709',
+		license: 'Public domain (1709)',
+		ref: {
+			type: 'book',
+			author: 'Poncet, Charles Jacques',
+			date: '1709',
+			title: 'A Voyage to Æthiopia, Made in the Years 1698, 1699, and 1700',
+			detail: 'pp. 55–56',
+			url: 'https://archive.org/details/bim_eighteenth-century_a-voyage-to-thiopia-ma_poncet-charles-jacques_1709',
+			retrieved: '2027-01-02'
+		}
+	},
+	'major-1857': {
+		id: 'major-1857',
+		name: 'Abd-er-Razzak: Vijayanagara’s gold coin in 1443',
+		url: 'https://archive.org/details/in.ernet.dli.2015.11543',
+		license: 'Public domain (1857)',
+		ref: {
+			type: 'book',
+			author: 'Major, R. H. (ed.)',
+			date: '1857',
+			title: 'India in the Fifteenth Century',
+			detail: 'Hakluyt Society; the journey of Abd-er-Razzak, p. 26',
+			url: 'https://archive.org/details/in.ernet.dli.2015.11543',
+			retrieved: '2027-01-02'
+		}
+	},
+	'ma-huan-1451': {
+		id: 'ma-huan-1451',
+		name: 'Ma Huan: the gold coin of Samudra-Pasai in the early 15th century',
+		url: 'https://zh.wikisource.org/wiki/瀛涯勝覽',
+		license: 'Public domain (15th century; Chinese Wikisource)',
+		ref: {
+			type: 'book',
+			author: 'Ma Huan (馬歡)',
+			date: '1451',
+			title: '瀛涯勝覽 (Yingya shenglan)',
+			detail: '蘇門答剌國 (Samudra)',
+			url: 'https://zh.wikisource.org/wiki/瀛涯勝覽',
+			retrieved: '2027-01-02'
+		}
+	},
 	'mangi-yoram-1808': {
 		id: 'mangi-yoram-1808',
 		name: 'Man’gi yoram (1808): silver counted in coin by Korea’s government, 1752–1784',

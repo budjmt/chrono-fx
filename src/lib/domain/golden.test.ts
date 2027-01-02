@@ -543,6 +543,17 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 		expect(run(1, 'X-ETS', 1915, 'X-ATT', 1915, 'cti')).toMatchObject({ ok: true, tier: 'D' });
 		// 1770's rate, carried to 1799 (R-200).
 		expect(run(1, 'X-ETS', 1771, 'X-ATT', 1771, 'cti')).toMatchObject({ ok: true, tier: 'E' });
+		// Alvares at court, 1520–27: 6.5 bars to a drachm of gold of 300 reais. Poncet at Gondar, 1699–1700: ten to three livres (R-200).
+		near(of('X-ETS', 1524, 'X-PTR'), 300 / 6.5, 2e-2);
+		near(of('X-ETS', 1700, 'X-XLT'), 0.3, 3e-2);
+		for (const [y, tier] of [
+			[1524, 'D'],
+			[1600, 'E'],
+			[1650, 'E'],
+			[1700, 'C'],
+			[1730, 'E']
+		] as const)
+			expect(run(1, 'X-ETS', y, 'XAG', y, 'cti'), `${y}`).toMatchObject({ ok: true, tier });
 		for (const y of [1816, 1825, 1850, 1868, 1880, 1890])
 			expect(run(1, 'X-ETS', y, 'X-ATT', y, 'cti').ok).toBe(false);
 	});
@@ -6524,21 +6535,31 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(gold(1718)) * OZ, (3.498 * 10000) / 1800, 1e-4);
 		near(amount(gold(1770)) * OZ, 11.016, 1e-4);
 		expect(gold(1770)).toMatchObject({ tier: 'C' });
-		expect(gold(1740)).toMatchObject({ tier: 'E' });
+		expect(gold(1740)).toMatchObject({ tier: 'C' });
 		expect(run(1, 'X-IRT', 1600, 'XAU', 1600, 'cti')).toMatchObject({ tier: 'C' }); // Album's silver (R-200)
 		// In silver from 1629 (R-174): 50 ʿabbāsī at Hanway's and Poole's weights in grains.
 		const silver = (y: number) => run(1, 'X-IRT', y, 'XAG', y, 'cti');
 		for (const [y, grains, tier] of [
 			[1635, 120, 'D'],
-			[1677, 114, 'C'],
-			[1700, 99, 'D'],
-			[1720, 84, 'D'],
-			[1745, 72, 'D'],
-			[1760, 72, 'E']
+			[1677, 114, 'C']
 		] as const) {
 			near(amount(silver(y)) * OZ, 50 * grains * 0.0648, 1e-3);
 			expect(silver(y)).toMatchObject({ tier });
 		}
+		// Album's dated standards, in nokhod of 0.192 g (R-200). Hanway's weights, 84 and 72 grains an ʿabbāsī, are within 2%.
+		for (const [y, nokhod] of [
+			[1700, 1925],
+			[1714, 1800],
+			[1717, 1400],
+			[1725, 1400],
+			[1745, 1200],
+			[1767, 1200]
+		] as const) {
+			near(amount(silver(y)) * OZ, nokhod * 0.192, 1e-3);
+			expect(silver(y)).toMatchObject({ tier: 'C' });
+		}
+		near(50 * 84 * 0.0648, 1400 * 0.192, 0.02);
+		near(50 * 72 * 0.0648, 1200 * 0.192, 0.02);
 		// Fryer's tūmān of £3 6s 8d in the 1670s, from the other side.
 		near(amount(run(1, 'X-IRT', 1677, 'GBP', 1677, 'cti')), 10 / 3, 0.02);
 	});
@@ -6568,7 +6589,12 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		const gold = run(1150, 'X-MLC', 1352, 'XAU', 1352, 'cti');
 		near(amount(gold) * OZ, 4.25, 1e-4);
 		expect(gold).toMatchObject({ tier: 'D' });
-		expect(run(1, 'X-MLC', 1500, 'XAU', 1500, 'cti').ok).toBe(false);
+		// Leo Africanus at Timbuktu: 400 to the ducat, 6⅔ ducats to the ounce. Estimates beside both (R-200).
+		const leo = run(400, 'X-MLC', 1520, 'XAU', 1520, 'cti');
+		near(amount(leo) * OZ, 28.3 / (20 / 3), 1e-4);
+		expect(leo).toMatchObject({ tier: 'D' });
+		for (const y of [1324, 1351, 1400, 1430, 1500, 1560, 1620, 1690])
+			expect(run(1, 'X-MLC', y, 'XAU', y, 'cti'), `${y}`).toMatchObject({ ok: true, tier: 'E' });
 	});
 
 	it('weighs the Fatimid dinar as a fine mithqal (R-024)', () => {
@@ -7673,6 +7699,17 @@ describe('golden: old money for the map (R-166)', () => {
 		for (const [id, year] of [
 			['X-INC', 900],
 			['X-XIS', 10],
+			['X-INW', 1320],
+			['X-INW', 1430],
+			['X-INW', 1580],
+			['X-XGZ', 1540],
+			['X-INY', 1400],
+			['X-INY', 1485],
+			['X-INY', 1640],
+			['X-IDS', 1430],
+			['X-IDM', 1535],
+			['X-XYP', 1640],
+			['X-XHF', 1570],
 			['X-XSH', 1660],
 			['X-XCO', 920],
 			['X-XMK', -380],
@@ -7689,8 +7726,7 @@ describe('golden: old money for the map (R-166)', () => {
 			['X-NOP', 1200],
 			['X-HUA', 1200],
 			['X-DEO', 1200],
-			['X-XMA', 1100],
-			['X-ETS', 1600]
+			['X-XMA', 1100]
 		] as const)
 			expect(run(1, id, year, 'XAG', year, 'cti').ok).toBe(false);
 	});

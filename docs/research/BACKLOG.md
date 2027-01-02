@@ -8983,3 +8983,6 @@ add it at the tier it supports. R-174 keeps 1800 onwards.
 - Each gap has a cited value with a tier, or is recorded in REMAINING-GAPS.md with what was searched and what would fill it.
 - What was assumed is said in the note, and arithmetic is marked derived.
 - No year that had a value loses it.
+
+**Second pass, 2027-01-02, by Claude Code:** 1,236 more currency-years, and the tūmān of 1695–1767 by Album's dated standards. Evidence:
+[m0-data-sources.md](m0-data-sources.md#more-years-before-1800-and-the-tūmān-from-1695-2027-01-02-r-200).

@@ -1533,6 +1533,33 @@ export const DOCS: Record<
 		url: 'https://archive.org/details/Krieges',
 		text: 'https://archive.org/download/Krieges/Krieges_djvu.txt'
 	},
+	'alvares-1881': {
+		citation:
+			'Alvares, Narrative of the Portuguese Embassy to Abyssinia 1520–1527 (tr. Stanley, 1881)',
+		url: 'https://archive.org/details/narrativeofportu00alvarich',
+		text: 'https://archive.org/download/narrativeofportu00alvarich/narrativeofportu00alvarich_djvu.txt'
+	},
+	'leo-africanus-1896-3': {
+		citation:
+			'Leo Africanus, The History and Description of Africa (tr. Pory, 1600; ed. Brown, 1896), III',
+		url: 'https://archive.org/details/historyanddescr04porygoog',
+		text: 'https://archive.org/download/historyanddescr04porygoog/historyanddescr04porygoog_djvu.txt'
+	},
+	'major-1857': {
+		citation: 'Major (ed.), India in the Fifteenth Century (1857), Abd-er-Razzak',
+		url: 'https://archive.org/details/in.ernet.dli.2015.11543',
+		text: 'https://archive.org/download/in.ernet.dli.2015.11543/2015.11543.India-In-The-Fifteenth-Century-Being-A-Collection-Of-Narratives-Of-Voyages-To-India-1857_djvu.txt'
+	},
+	'poncet-1709': {
+		citation: 'Poncet, A Voyage to Æthiopia 1698–1700 (1709)',
+		url: 'https://archive.org/details/bim_eighteenth-century_a-voyage-to-thiopia-ma_poncet-charles-jacques_1709',
+		text: 'https://archive.org/download/bim_eighteenth-century_a-voyage-to-thiopia-ma_poncet-charles-jacques_1709/bim_eighteenth-century_a-voyage-to-thiopia-ma_poncet-charles-jacques_1709_djvu.txt'
+	},
+	'ma-huan-1451': {
+		citation: '馬歡 (Ma Huan), 瀛涯勝覽, 蘇門答剌國 (Chinese Wikisource)',
+		url: 'https://zh.wikisource.org/wiki/瀛涯勝覽',
+		text: 'https://zh.wikisource.org/w/index.php?title=瀛涯勝覽&action=raw'
+	},
 	'mangi-yoram-4': {
 		citation: '萬機要覽 (Man’gi yoram, 1808), 財用編四 (Chinese Wikisource)',
 		url: 'https://zh.wikisource.org/wiki/萬機要覽/財用編四',

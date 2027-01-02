@@ -8583,3 +8583,21 @@ The user asked for every page under about 600 characters, those of other tasks i
 - **Left alone:** `X-MXH`, which has five period quotes, each short.
 - **Left out:** Herodotus on the daughters of the Lydians, in the same sentence as their coins.
 - **Honório Barreto (`GWE`):** Wikipedia, citing Mendy and Lobban’s dictionary of Guinea-Bissau (2013), p. 46, says that his family’s business sold enslaved people. Nobody has read the dictionary for this, so the page doesn’t say it. Reading p. 46 would settle it.
+
+## More years before 1800, and the tūmān from 1695 (2027-01-02, R-200)
+
+A second pass over what stayed empty. It adds 1,236 currency-years. None lost its value.
+
+- **Persia's tūmān (`X-IRT`), 1695–1767, C** (was D and E). Album's _Checklist_ (2011), pp. 280–282 and 290: 1,925 nokhod in 1695–1710, 1,800 in 1711–16, 1,400 in
+  1717–37 and 1,200 in 1738–67. They replace a guess halfway between two weights (1695–1717) and Hanway's undated weights, which agree within 2%. Isfahan struck 1,200 from the
+  siege of 1722 until 1729: that is the low end of the range. Fragner's gold keeps 1718 and 1768–86. Album's silver for those years (960 nokhod from 1181, 800 from 1190) would put gold at about 17 and 14 times silver.
+- **Ethiopia's salt bar (`X-ETS`), 1520–1740.** 1520–27, D: Alvares (1881), p. 99, has six or seven bars to a drachm of gold at court and five in winter, and the drachm at 300 reais. On p. 117 he puts a drachm at a cruzado, which
+  sets the high end. Where the salt was dug, 120 or 130 made a drachm. 1699–1700, C: Poncet (1709), p. 55, has ten bars to three French livres at Gondar. Two scans read the same there. The other years are carried from these, E, for up to 86 years,
+  with a step at 1613/14. They are in gold and in silver, so the app doesn't join them.
+- **Mali's cowries (`X-MLC`), 1324–1699.** 1510–26, D: Leo Africanus (1896, III, p. 825) has 400 shells to a ducat at Timbuktu, and 6⅔ of its gold pieces to the ounce. The ounce is taken as 28.3 g. The rest is carried or read between, E.
+  Not used: the _Tarikh es-Soudan_ (tr. Houdas, 1900, ch. on 1617) says that in a famine "le change tomba à 500 cauries", without naming the unit.
+- **Bengal's cowries (`X-INW`), 1299–1618, E:** the rates of 1349 and 1512–15 (R-175) carried and joined. **Pegu's ganza (`X-XGZ`), 1516–68, E:** read between 1512–15 and 1569.
+- **Vijayanagara's varaha (`X-INY`), 1336–1459 and 1616–46, E:** the coin of 1510–65. Abd-er-Razzak in 1443 (Major 1857, p. 26) has it at about a mithqal "of gold mixed with alloy", the high end.
+- **Pasai's drama (`X-IDS`), 1416–62, E:** the coin of 1511–15. Ma Huan (瀛涯勝覽) has it seven tenths fine (以七成淡金鑄造) and 0.035 of a liang (官秤三分五釐), the high end.
+- **Carried further, E:** `X-IDM` to 1530, `X-XYP` to 1635 and `X-XHF` to 1574: 69, 65 and 86 years from the last known value.
+- **Looked at, no rate:** Ludolf's _New History of Ethiopia_ (1684).

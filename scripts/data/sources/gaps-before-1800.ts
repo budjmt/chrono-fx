@@ -132,6 +132,49 @@ const IRAN: Found[] = [
 		'C',
 		'Shah ʿAbbās I struck 2,000 nokhod to the tūmān to the end of his reign.',
 		[ALBUM(279, 'Second standard (1 toman = 2000 nokhod), used 1005-1038'), NOKHOD_CITE]
+	),
+	tuman(
+		[1695, 1710],
+		1925,
+		'C',
+		'Sultan Husayn kept to his father’s 1,925 nokhod to the tūmān from 1105 to 1123 of the Muslim calendar.',
+		[
+			ALBUM(280, 'First standard (1 toman = 1925 nokhod, as in previous reign), used 1105-1123'),
+			NOKHOD_CITE
+		]
+	),
+	tuman(
+		[1711, 1716],
+		1800,
+		'C',
+		'Sultan Husayn struck 1,800 nokhod to the tūmān from 1123 to 1129.',
+		[ALBUM(280, 'Second standard (1 toman = 1800 nokhod), used 1123-1129'), NOKHOD_CITE]
+	),
+	tuman([1717, 1717], 1400, 'C', 'Sultan Husayn struck 1,400 nokhod to the tūmān from 1129.', [
+		ALBUM(281, 'Third standard (1 toman = 1400 nokhod), used 1129-1135'),
+		NOKHOD_CITE
+	]),
+	tuman(
+		[1719, 1737],
+		1400,
+		'C',
+		'The tūmān was 1,400 nokhod until 1150 of the Muslim calendar. Isfahan struck 1,200 in the siege of 1722, and so did its Afghan rulers until 1729.',
+		[
+			ALBUM(281, 'Third standard (1 toman = 1400 nokhod), used 1129-1135'),
+			ALBUM(282, 'until once again lowered to the 1200-nokhod by Nadir Shah in 1150'),
+			NOKHOD_CITE
+		],
+		[1200, 1400]
+	),
+	tuman(
+		[1738, 1767],
+		1200,
+		'C',
+		'Nadir Shah lowered the tūmān to 1,200 nokhod in 1150 of the Muslim calendar, and it stayed there until 1181.',
+		[
+			ALBUM(290, '1200-nokhod standard used generally throughout Iran from 1150 to 1181'),
+			NOKHOD_CITE
+		]
 	)
 ];
 
@@ -867,7 +910,86 @@ const KOREA: Found[] = [
 	])
 ];
 
+// ── Africa and the Indian Ocean: travellers' rates ───────────────────────────
+/** Gold in 300 Portuguese reais of 1517–38 in this app, in grams. */
+const DRACHM_OF_300_REAIS = 2.634;
+/** Silver in the French livre of 1699 and 1700 in this app, the mean, in grams. */
+const LIVRE_1700 = 7.1;
+const TRAVELLERS: Found[] = [
+	{
+		id: 'X-ETS',
+		years: [1520, 1527],
+		grams: DRACHM_OF_300_REAIS / 6.5,
+		low: DRACHM_OF_300_REAIS / 7,
+		high: ((DRACHM_OF_300_REAIS / 300) * 400) / 5,
+		hub: 'XAU',
+		tier: 'D',
+		source: 'alvares-1881',
+		how: 'At the emperor’s court six or seven bars of salt were worth a drachm of gold, and in winter five. Alvares puts the drachm at 300 reais, and once at a cruzado (400). The middle, 6.5 bars to 300 reais, is 0.41 g of gold (derived). Where the salt was dug, 120 or 130 bars were worth a drachm.',
+		cites: [
+			paged('alvares-1881', 'p. 99', [
+				'a hundred and thirty stones are worth a drachm',
+				'is worth three hundred reals, according to our account',
+				'six or seven stones are worth a drachm'
+			])
+		]
+	},
+	{
+		id: 'X-ETS',
+		years: [1699, 1700],
+		grams: (3 * LIVRE_1700) / 10,
+		hub: 'XAG',
+		tier: 'C',
+		source: 'poncet-1709',
+		how: 'At Gondar ten bars of salt were worth three French livres: 2.1 g of silver a bar, at the livre’s 7.1 g (derived).',
+		cites: [
+			paged('poncet-1709', 'pp. 55–56', ['which they call Amouli', 'worth three French Livres'])
+		]
+	},
+	{
+		id: 'X-MLC',
+		years: [1510, 1526],
+		grams: 28.3 / (6 + 2 / 3) / 400,
+		tier: 'D',
+		source: 'leo-africanus-1896',
+		how: 'At Timbuktu 400 shells were worth a ducat, and six and two thirds of its gold pieces weighed an ounce: 0.0106 g of gold a shell, at an ounce of 28.3 g (derived, the ducat taken as that piece, of fine gold). Leo was there about 1510 and wrote in 1526.',
+		cites: [
+			paged('leo-africanus-1896-3', 'p. 825', [
+				'fower hundred of which shels are worth a ducate',
+				'sixe peeces of their golden coine with two third parts weigh an ounce'
+			]),
+			wiki('Leo Africanus', 'best known for his 1526 book')
+		]
+	},
+	{
+		id: 'X-INY',
+		years: [1336, 1509],
+		grams: 2.887,
+		low: 2.887,
+		high: 4.25,
+		tier: 'E',
+		source: 'major-1857',
+		how: 'The coin of 1510–65, 2.887 g of gold, carried back to the first kings. Abd-er-Razzak found a coin of this name in 1443, of gold mixed with alloy and about a mithqal in weight, which at 4.25 g is the most it can have held.',
+		cites: [
+			paged('major-1857', 'p. 26', ['made of gold mixed with alloy', 'varahah weighs about one'])
+		]
+	},
+	{
+		id: 'X-IDS',
+		years: [1416, 1462],
+		grams: 0.39526,
+		low: 0.39526,
+		high: 0.035 * 37.3 * 0.7,
+		hub: 'XAU',
+		tier: 'E',
+		source: 'ma-huan-1451',
+		how: 'The coin of 1511–15, 0.395 g of gold, carried back. Ma Huan, who came with the Chinese fleets, describes the gold coin of these years as seven tenths fine. The weight he gives, 0.035 of a liang, would be 0.91 g of gold (derived), the most it can have held.',
+		cites: [doc('ma-huan-1451', ['以七成淡金鑄造', '官秤三分五釐'])]
+	}
+];
+
 const OTHERS: Found[] = [
+	...TRAVELLERS,
 	...KOREA,
 	akce(
 		[1441, 1479],
@@ -1174,6 +1296,9 @@ const CARRIED: [id: string, at: Year, to: Year, alone?: 'alone'][] = [
 	['X-ESB', 1000, 950],
 	['X-ESB', 870, 927],
 	['X-ESV', 1351, 1347],
+	['X-ETS', 1520, 1613],
+	['X-ETS', 1700, 1614],
+	['X-ETS', 1700, 1740],
 	['X-ETS', 1769, 1741],
 	['X-ETS', 1769, 1799],
 	['X-HUA', 1105, 1045],
@@ -1181,15 +1306,18 @@ const CARRIED: [id: string, at: Year, to: Year, alone?: 'alone'][] = [
 	['X-IDC', 1648, 1615],
 	['X-IDC', 1648, 1669],
 	['X-IDG', 1620, 1602],
-	['X-IDM', 1599, 1550],
+	['X-IDM', 1599, 1530],
 	['X-IDS', 1513, 1463],
 	['X-IDS', 1513, 1520],
 	['X-IEO', 1543, 1551],
 	['X-INC', 960, 890],
 	['X-ING', 460, 517],
+	['X-INW', 1349, 1299],
+	['X-INW', 1349, 1398],
+	['X-INW', 1513, 1463],
+	['X-INW', 1513, 1565],
 	['X-INW', 1670, 1619],
-	['X-INY', 1540, 1460],
-	['X-INY', 1540, 1615],
+	['X-INY', 1540, 1646],
 	['X-ITP', 1283, 1202],
 	['X-JPK', 721, 712],
 	['X-JPK', 722, 728],
@@ -1200,6 +1328,11 @@ const CARRIED: [id: string, at: Year, to: Year, alone?: 'alone'][] = [
 	['X-MAI', 1633, 1631],
 	['X-MAI', 1685, 1686],
 	['X-MAM', 1700, 1672],
+	['X-MLC', 1352, 1324],
+	['X-MLC', 1352, 1402],
+	['X-MLC', 1520, 1460],
+	['X-MLC', 1520, 1575],
+	['X-MLC', 1725, 1650],
 	['X-MYC', 1511, 1456],
 	['X-NGC', 1700, 1650],
 	['X-NOP', 1066, 1116],
@@ -1221,7 +1354,7 @@ const CARRIED: [id: string, at: Year, to: Year, alone?: 'alone'][] = [
 	['X-XCO', 1013, 1031],
 	['X-XDF', 1803, 1793],
 	['X-XGZ', 1569, 1619],
-	['X-XHF', 1450, 1538],
+	['X-XHF', 1450, 1574],
 	['X-XIS', -42, -57],
 	['X-XIS', -42, 20],
 	['X-XKB', 1340, 1370],
@@ -1237,7 +1370,7 @@ const CARRIED: [id: string, at: Year, to: Year, alone?: 'alone'][] = [
 	['X-XSK', 838, 888],
 	['X-XVL', 1000, 953],
 	['X-XVT', 710, 711],
-	['X-XYP', 1728, 1650],
+	['X-XYP', 1728, 1635],
 	['X-XYU', 15, -49]
 ];
 
@@ -1277,6 +1410,7 @@ const REACH_TO: Record<string, number> = {
 	'X-XCO': 75,
 	'X-XCT': 5,
 	'X-XGH': 60,
+	'X-XGZ': 60,
 	'X-XMK': 45,
 	'X-XOV': 5,
 	'X-XRP': 100,
@@ -1289,8 +1423,8 @@ const REACH_TO: Record<string, number> = {
 	'X-XTB': 10
 };
 
-/** Points these replace: the tūmān of 1552, whose gold coin "worth about 200 dinars" would make gold 5 times silver. */
-const REPLACED: Record<string, Year[]> = { 'X-IRT': [1552] };
+/** Points these replace: the tūmān of 1552, whose gold coin "worth about 200 dinars" would make gold 5 times silver, and the ʿabbāsī's weights of 1695–1767, undated or carried, for which Album has dated standards. */
+const REPLACED: Record<string, Year[]> = { 'X-IRT': [1552, 1706, 1720.5, 1746.5, 1759] };
 
 const foundAnchor = (f: Found): AncientAnchor => {
 	const [from, to] = f.years;
