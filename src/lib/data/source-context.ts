@@ -4502,6 +4502,18 @@ export const CONTEXT: Record<
 		context:
 			'What the Algerian budju passed for in private dealings from 1830. The page doesn’t say where it has the figure from.'
 	},
+	'poole-1887': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What Persia’s silver ʿabbāsī weighed from 1629 to 1767, from Jonas Hanway’s tables and the British Museum’s own coins. The coins weren’t assayed, so the silver is counted as pure.'
+	},
+	'whitehead-1934': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The standard weights of the Afghan rupee under the Durrani shahs, from the coins in the Lahore museum. The coins weren’t assayed, so the silver is counted as pure.'
+	},
 	'kann-1927': {
 		group: 'fx',
 		tier: 'D',

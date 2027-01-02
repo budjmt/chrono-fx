@@ -10233,6 +10233,35 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://web.archive.org/web/20181001143619/http://quintessences.unblog.fr/2016/12/25/les-monnaies-de-la-regence-dalger-1ere-partie/'
 		}
 	},
+	'poole-1887': {
+		id: 'poole-1887',
+		name: 'R. S. Poole, The Coins of the Shahs of Persia (1887)',
+		url: 'https://archive.org/details/coinsofshahsofp00brit',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Poole, R. S.',
+			date: '1887',
+			title: 'The coins of the Shahs of Persia, Safavis, Afgháns, Efsháris, Zands, and Kájárs',
+			detail: 'pp. lxi–lxiv',
+			publisher: 'British Museum'
+		}
+	},
+	'whitehead-1934': {
+		id: 'whitehead-1934',
+		name: 'R. B. Whitehead, Coins of Nādir Shāh and the Durrānī Dynasty (1934)',
+		url: 'https://archive.org/details/in.ernet.dli.2015.502242',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Whitehead, R. B.',
+			date: '1934',
+			title:
+				'Catalogue of coins in the Panjab Museum, Lahore, vol. III: Coins of Nādir Shāh and the Durrānī dynasty',
+			detail: 'pp. xxxiii–xxxiv',
+			publisher: 'Clarendon Press'
+		}
+	},
 	'kann-1927': {
 		id: 'kann-1927',
 		name: 'E. Kann, The Currencies of China (1927)',

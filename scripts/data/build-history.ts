@@ -260,6 +260,7 @@ import {
 	MONACO_WAGES,
 	R174_CROSS,
 	R174_FROM_PRICES,
+	R174_TIED_TO_PRICES,
 	R174_LINKS,
 	R174_OWN,
 	R174_YEN_PAR,
@@ -3774,7 +3775,7 @@ async function main() {
 		const pts = fxPoints.get(p.id)!;
 		const prices = cpiPoints.get(p.economy)!;
 		const base = pts.get(p.base)!.value;
-		for (const year of [1943, 1944]) {
+		for (const year of p.years ?? [1943, 1944]) {
 			if (pts.has(year)) throw new Error(`${p.id} ${year} has a rate already`);
 			const rise = (of: Points) => of.get(year)!.value / of.get(p.base)!.value;
 			pts.set(year, {
@@ -3805,6 +3806,20 @@ async function main() {
 						ownHub: true
 					}
 				]);
+		}
+	}
+
+	for (const p of R174_TIED_TO_PRICES) {
+		const pts = fxPoints.get(p.id)!;
+		const other = fxPoints.get(p.to)!;
+		for (const year of p.years) {
+			if (pts.has(year)) throw new Error(`${p.id} ${year} has a rate already`);
+			pts.set(year, {
+				value: other.get(year)!.value * p.ratio,
+				source: p.source,
+				tier: 'E',
+				note: p.note
+			});
 		}
 	}
 

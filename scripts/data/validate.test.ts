@@ -235,7 +235,9 @@ describe('checkContinuity', () => {
 						'X-PKJ',
 						'X-INU',
 						'X-KRC',
-						'X-XAD'
+						'X-XAD',
+						// The pound Scots, at par with England's penny from 1136 (R-174).
+						'X-GBS'
 					),
 					history
 				)

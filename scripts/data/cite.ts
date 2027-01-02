@@ -1522,6 +1522,27 @@ export const DOCS: Record<
 		url: 'https://archive.org/details/simonsessayonir01snelgoog',
 		text: 'https://archive.org/download/simonsessayonir01snelgoog/simonsessayonir01snelgoog_djvu.txt'
 	},
+	// R-174: what Persia's silver coins weighed, 1629–1750, from Hanway's tables and the coins. Public domain (1887).
+	'poole-1887': {
+		citation:
+			'Poole, R. S. (1887). The coins of the Shahs of Persia, Safavis, Afgháns, Efsháris, Zands, and Kájárs. British Museum',
+		url: 'https://archive.org/details/coinsofshahsofp00brit',
+		text: 'https://archive.org/download/coinsofshahsofp00brit/coinsofshahsofp00brit_djvu.txt'
+	},
+	// R-174: the tūmān in English money in the 1670s. Public domain (1698); the text layer keeps the long s as f.
+	'fryer-1698': {
+		citation:
+			'Fryer, J. (1698). A new account of East-India and Persia, in eight letters, being nine years travels, begun 1672 and finished 1681. London: R. Chiswell',
+		url: 'https://archive.org/details/ldpd_6420749_000',
+		text: 'https://archive.org/download/ldpd_6420749_000/ldpd_6420749_000_djvu.txt'
+	},
+	// R-174: the standards of the Durrani rupee, 1747–1842. Short quotes only.
+	'whitehead-1934': {
+		citation:
+			'Whitehead, R. B. (1934). Catalogue of coins in the Panjab Museum, Lahore, vol. III: Coins of Nādir Shāh and the Durrānī dynasty. Oxford: Clarendon Press',
+		url: 'https://archive.org/details/in.ernet.dli.2015.502242',
+		text: 'https://archive.org/download/in.ernet.dli.2015.502242/2015.502242.Catalogue-Of_djvu.txt'
+	},
 	'brooke-1916': {
 		citation:
 			'Brooke, G. C. (1916). A catalogue of English coins in the British Museum: The Norman kings (Vol. 1). British Museum',

@@ -8001,6 +8001,26 @@ mean (derived).
   - `X-CNF` and `X-CNM` 1945, E: what the Nationalist government gave for the notes after the war, 5 to the national yuan
     (_FRUS_ 1945 VII, document 915) and 0.1 (Liganda), at the national yuan's yearly average. They are far above
     1944's estimates, which rest on official prices.
+- **Japan's wartime monies, and two notes of 1945.**
+  - `X-CNJ`, the yuan of the Mengjiang Bank in Inner Mongolia. 1943–44, E: at par with the yen and with `X-CNF` (London Chamber of
+    Commerce yearbook 1942–44, p. 202), so it takes `X-CNF`'s rate from prices.
+  - `X-VNQ` 1943–44, E: 3.5 to the piastre, by the announcement in the press, at the piastre's rate from prices.
+  - `X-MMJ` 1945, E: from prices to August. Allied forces entered Rangoon in May, and the notes were given no value after the war (Huff).
+  - `X-CZB` and `X-SKS` 1945, D: exchanged one for one into the new koruna (decree 91 of 1945), so at its rate of 50 to the dollar.
+- **Before 1793.** The same question was put to the converter for earlier years.
+  - `X-IRT`, the tūmān of 10,000 dinars, 50 ʿabbāsī. Weights from Hanway's tables as set out by Poole (1887, pp. lxi–lxiv), in
+    grains: 120 under Safi, 1629–41, D; 114 from 1642 to 1694, C; 84 in 1719–22, D; 72 from 1743 to 1750, D, and carried to 1767, E.
+    For 1695–1717, D, halfway between 114 and 84 (derived), with both as its range. Fryer (1698) valued the tūmān at "Three
+    Pounds and a Noble", £3 6s 8d: 371 g of silver at the English standard, against 369 g from the coins. No fineness was found, so the
+    silver is counted as pure.
+  - `X-AFR`, the Durrani rupee, D: 178 grains from 1747, and about 165 from the sixth or seventh year of Mahmud Shah's second reign, taken as
+    1815, to 1835 (Whitehead 1934, pp. xxxiii–xxxiv). Counted as pure. Vigne's rate of 1836 implies only 7.7 g, so the last
+    years are probably too high.
+  - `X-IEO`, Irish pounds to the pound sterling, from Simon (1810). 1461–66, D, and 1471–74, E: 1.25, the act of 1460's rate. 1476–86, D: 1.5
+    (p. 28, "fifty per cent, in a pound of bullion"). 1488–1509, D: 1.5 (p. 32). 1510–43, E: 4/3, from Davies's general statement (p. 24).
+    The light coins of 1467–70 and the base ones of 1544–60 and 1601–03 have no known rate and stay empty.
+  - `X-GBS` 1136–1208, D: at par with England's penny (`X-XEP`), 240 to the pound (Cochran-Patrick 1876, introduction). Nothing before
+    1136, as Scotland struck no coin.
 - **Before 1900.** `X-INF` 1815–34 by the Indian rupee's silver, D. `X-ZAT`: Theal, p. 215, has
   the first paper "not current at more than half its nominal value" in 1866, so two to the pound; 1865 and 1867 midway,
   D. `X-AUC` 1800–08 and 1810: sterling "usually at a premium of 20 per cent" (Butlin 1953, p. 103), D. `X-LKR` 1794 and 1797–99,

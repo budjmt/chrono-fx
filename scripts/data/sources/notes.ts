@@ -1326,7 +1326,7 @@ const WARTIME_NOTES: Note[] = [
 		id: 'X-CNJ',
 		text: PEGGED(
 			'the Mengjiang Bank’s yuan, issued in occupied Inner Mongolia,',
-			'There is none for 1943–44, as no prices were found for the region.'
+			'1943 and 1944 take the rate of occupied Beijing’s yuan, as no prices were found for the region. 1945 takes what China’s Nationalist government gave for the notes after Japan’s surrender.'
 		),
 		cites: [
 			YEN_PEGS,
@@ -1419,7 +1419,7 @@ const WARTIME_NOTES: Note[] = [
 	{ id: 'X-MMR', text: OUTLAWED_NOTE, cites: [AT_PAR, OUTLAWED] },
 	{
 		id: 'X-MMJ',
-		text: 'The rates for 1943 and 1944 are estimates from prices in Rangoon. Officially these notes stayed equal to the old Burmese rupee and to the yen, but the rates were set by the Japanese authorities, and no record of what the notes were worth in trade from 1943 has been found.',
+		text: 'The rates for 1943–45 are estimates from prices in Rangoon. Officially these notes stayed equal to the old Burmese rupee and to the yen, but the rates were set by the Japanese authorities, and no record of what the notes were worth in trade from 1943 has been found.',
 		cites: [
 			SCHULER('1 Japanese military rupee (= 1 Japanese yen) = 1 (Burmese) Indian rupee'),
 			SET_RATES

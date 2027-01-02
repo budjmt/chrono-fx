@@ -8,21 +8,36 @@ m0-data-sources.md, for [1 January](../../m0-data-sources.md#years-the-converter
 
 | Money | Years | What is known |
 | --- | --- | --- |
-| `X-CNJ` | 1943–44 | nothing found between par with the yen in 1942 and November 1945 |
-| `X-MMJ` | 1945 | Japan's notes in Burma, worthless once it was retaken |
-| `X-VNQ` | 1943–44 | the piastre's own rates for these years are estimates from prices, made after the fixed rates are applied |
-| `X-HUP`, `X-HUT` | 1945–46; 1946 | hyperinflation: the pengő's months are held, and its years are kept empty by a test |
-| `ZWR`, `X-ZWN`, `X-PLM` | 2008; 2008; 1923 | hyperinflation: a yearly average would mean little |
 | `X-MUL` | 1779, 1792 and nearby | no figure |
+
+The hyperinflations are not gaps. `X-HUP` 1945–46, `X-HUT` 1946, `ZWR` and `X-ZWN` 2008 and `X-PLM` 1923 have a rate for each
+month in `monthly.json`; a yearly average would mean little.
 
 `X-XTR` has no rate for 1920–22, when Georgia, Armenia and Azerbaijan had money of their own.
 
 ## Goods, shells and metal used as money
 
-`X-AFR`, `X-CLT`, `X-ETS`, `X-IDM`, `X-INW`, `X-IRT`, `X-KRJ`, `X-MAF`, `X-NGC`, `X-NGK`, `X-SNG`, `X-TDT`, `X-UGC`, `X-USL`, `X-USM`, `X-USY`, `X-XDF`, `X-XKS` and `X-XTB`. They have values only in the years a
+`X-CLT`, `X-ETS`, `X-IDM`, `X-INW`, `X-KRJ`, `X-MAF`, `X-NGC`, `X-NGK`, `X-SNG`, `X-TDT`, `X-UGC`, `X-USL`, `X-USM`, `X-USY`, `X-XDF`, `X-XKS` and `X-XTB`. They have values only in the years a
 source gives one.
 
 ## Left empty on purpose
 
-- `X-SKS` and `X-CZB` 1945: a test keeps them empty.
 - `BGO` 1879–80: no money of the Congo had been struck.
+
+## Before 1793
+
+Asked in the same way on 2 January 2027: 118 currencies have a year before 1793 with no value in silver. Most are goods, or coins
+whose standard is known only in the years a source gives. What was filled that day is in m0-data-sources.md. These were looked at
+and stay open:
+
+| Money | Years | What is known, and what is needed |
+| --- | --- | --- |
+| `X-PLO` | 1602–1697 | The grosz fell from 0.66 g to 0.11 g of silver. The Allen–Unger table's "Krakow Gold" runs 7 to 15 over these years and reads like the price of gold in silver, not a weight of the grosz. Allen's Gdańsk workbook is in silver already. Needed: the ducat's or thaler's price in grosz by year (Tomaszewski 1934, Hoszowski 1928) |
+| `X-IRT` | 1501–51, 1553–1628 | Poole calls the earliest Safavid silver "as yet an enigma" |
+| `X-XLT`, `X-XLP` | 1203–53 | No source read gives the weight of Philip II's deniers |
+| `X-ITG`, `X-ITM`, `X-ITP` | 1139–1249 | Malanima's table of the lire starts in 1252 |
+| `X-DET` | 1757–63 | The war's debased thalers; no dated table of their silver found |
+| `X-IEO` | 1467–70, 1544–60, 1601–06 | Light or base coins; Simon gives no rate for them |
+| `X-ESM`, `X-XVL`, `X-ESB`, `X-ESY`, `X-ESV`, `X-DKM`, `X-CHZ`, `X-PTI`, `X-NJC` | various | Not yet searched |
+
+Siam's tical about 1690 and the Portuguese real of 1511–15 are R-196 and R-195.

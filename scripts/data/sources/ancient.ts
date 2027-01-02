@@ -5413,8 +5413,20 @@ const jamesFour = (years: [Year, Year]) =>
 		[SCOTS_POUND, JAMES_III]
 	);
 const SCOTS_POUNDS: AncientAnchor[] = [
+	// Before 1209 the app holds England's money as the penny (X-XEP), 240 to the pound (R-174).
+	{
+		...scots(
+			[1136, 1208],
+			1 / 240,
+			'D',
+			'At par with England’s penny, 240 to the pound: the early Scottish sterlings were equal to it in weight and fineness.',
+			[COCHRAN_INTRO],
+			'cochran-patrick-1876'
+		),
+		hub: 'X-XEP'
+	},
 	scots(
-		[1136, 1354],
+		[1209, 1354],
 		1,
 		'C',
 		'At par with sterling: the early Scottish sterlings were equal in weight and fineness to England’s, until baser money was recorded in 1355.',
@@ -5554,7 +5566,7 @@ const SCOTS_POUNDS: AncientAnchor[] = [
  * after the last, geometric between their edges, as the app reads them (R-040).
  */
 export function scotsPerSterling(year: Year): number {
-	const edges = SCOTS_POUNDS.flatMap((a) => [
+	const edges = SCOTS_POUNDS.filter((a) => !a.hub).flatMap((a) => [
 		[a.year - a.span, a.value],
 		[a.year + a.span, a.value]
 	]);
@@ -5625,6 +5637,20 @@ const IRISH_TARIFFS: {
 		cite: simon('22', 'that pass in England, shall pass here for a penny farthing')
 	},
 	{
+		years: [1461, 1466],
+		value: 1.25,
+		tier: 'D',
+		text: 'The rate of the act of 1460, carried to the lighter coins of 1467, which have no known rate',
+		cite: simon('22', 'that pass in England, shall pass here for a penny farthing')
+	},
+	{
+		years: [1471, 1474],
+		value: 1.25,
+		tier: 'E',
+		text: 'The rate of 1460, which an act gave again in 1475. The coins of these years were often lighter',
+		cite: simon('22', 'that pass in England, shall pass here for a penny farthing')
+	},
+	{
 		years: [1475, 1475],
 		value: 1.25,
 		tier: 'C',
@@ -5635,11 +5661,32 @@ const IRISH_TARIFFS: {
 		)
 	},
 	{
+		years: [1476, 1486],
+		value: 1.5,
+		tier: 'D',
+		text: 'By 1475 a pound of silver made nearly half as many groats again in Ireland as in England, and in 1487 Irish money was worth a third less',
+		cite: simon('28', 'fifty per cent, in a pound of bullion')
+	},
+	{
 		years: [1487, 1487],
 		value: 1.5,
 		tier: 'C',
 		text: 'The archbishop of Armagh wrote to the king in 1487 that Irish money was worth a third less than sterling',
 		cite: simon('31', 'less by the third part than the coin sterling')
+	},
+	{
+		years: [1488, 1509],
+		value: 1.5,
+		tier: 'D',
+		text: 'Henry VII’s Irish groats held about a third less silver than the English groat',
+		cite: simon('32', 'about one third part less than the English Groat of that time')
+	},
+	{
+		years: [1510, 1543],
+		value: 4 / 3,
+		tier: 'E',
+		text: 'Sir John Davies wrote that money coined for Ireland was generally worth a fourth less than the English. No rate of Henry VIII’s own years was found, and the base coins from 1544 to 1560 are left out',
+		cite: simon('24', 'generally one fourth part, so that')
 	},
 	{
 		years: [1561, 1561],
@@ -13338,6 +13385,87 @@ const MAMLUK_STANDARDS: Standard[] = [
 		source: 'bacharach-1973'
 	}
 ];
+const POOLE = (quote: string | string[]) => doc('poole-1887', quote);
+/** Fifty ʿabbāsī of 200 dinars to the tūmān, worth £3 6s 8d in the 1670s. */
+const FRYER_TUMAN = doc('fryer-1698', 'their thomand is valued at Three Pounds and a Noble');
+/**
+ * The tūmān in silver, 1629–1767 (R-174, 2027-01-02): 50 ʿabbāsī of 200 dinars, at the weights Hanway
+ * gives for each shah, which Poole set beside the British Museum's coins. Checks: Fryer's £3 6s 8d in
+ * the 1670s is 371 g at the English standard, against 369 g here; and the gold of 1718 at about 15 to 1
+ * is 290 g, between Husayn's two weights. The coins weren't assayed: the silver is counted as pure, D,
+ * except where Fryer's rate agrees, C. Nothing is known for 1553–1628: Poole calls the earliest silver
+ * "as yet an enigma".
+ */
+const abbasi = (
+	years: [Year, Year],
+	grains: number,
+	tier: Tier,
+	how: string,
+	cites: Citation[]
+): Standard => ({
+	years,
+	grams: 50 * grains * GRAIN,
+	tier,
+	how: `${how} Fifty of them, 10,000 dinars, made a tūmān: ${Math.round(50 * grains * GRAIN)} g of silver (derived, the silver taken as pure).`,
+	cites,
+	source: 'poole-1887'
+});
+const TUMAN_SILVER: Standard[] = [
+	abbasi(
+		[1629, 1641],
+		120,
+		'D',
+		'Shah Safi’s ʿabbāsī should weigh 120 grains, by Hanway’s tables.',
+		[POOLE('Id. Safi .... 120'), wiki('Safi of Persia', 'ruling from 1629 to 1642')]
+	),
+	abbasi(
+		[1642, 1694],
+		114,
+		'C',
+		'The ʿabbāsī of ʿAbbās II and Sulaymān was struck to a standard of 114 grains. An English traveller of the 1670s valued the tūmān at £3 6s 8d, which is the same silver within 1%.',
+		[
+			POOLE('28-5, 85-5, 114, 285, and 570 grs'),
+			FRYER_TUMAN,
+			wiki('Abbas II of Persia', 'ruling from 1642 to 1666')
+		]
+	),
+	{
+		...abbasi(
+			[1695, 1717],
+			99,
+			'D',
+			'Sultan Husayn’s ʿabbāsī fell from the old 114 grains to 84, in which year isn’t recorded; halfway between is used.',
+			[POOLE(['28-5, 85-5, 114, 285, and 570 grs', 'Id. Husain .... 84'])]
+		),
+		low: 50 * 84 * GRAIN,
+		high: 50 * 114 * GRAIN
+	},
+	abbasi(
+		[1719, 1722],
+		84,
+		'D',
+		'Sultan Husayn’s later ʿabbāsī weighed 84 grains, by Hanway’s tables.',
+		[POOLE('Id. Husain .... 84')]
+	),
+	abbasi(
+		[1743, 1750],
+		72,
+		'D',
+		'Nader Shah’s ʿabbāsī weighed 72 grains when Hanway was in Persia, and his successors to 1750 kept to it.',
+		[
+			POOLE(['The period referred to is the reign of Nadir Shah', 'to 72 grains']),
+			wiki('Jonas Hanway', 'Leaving St Petersburg on 10 September 1743')
+		]
+	),
+	abbasi(
+		[1751, 1767],
+		72,
+		'E',
+		'Karim Khan began with Nader Shah’s rupee and ʿabbāsī and later changed them, in which year isn’t recorded; Nader’s 72 grains are carried on.',
+		[POOLE('but Kerim Khan after a time issued the')]
+	)
+];
+
 const TUMAN_STANDARDS: Standard[] = [
 	{
 		years: [1552, 1552],
@@ -18592,6 +18720,40 @@ const ANGOLAN_REAL: Standard[] = [
 ];
 
 /** The Afghan rupee's last coins (R-024, 2026-12-17), from the afghani's rate to it. */
+/**
+ * The Durrani rupee, 1747–1835 (R-174, 2027-01-02): Whitehead's standards from the coins at Lahore. Not
+ * assayed, so counted as pure, D. Vigne's rate of 1836 implies about 7.7 g of silver, less than the 10.7 g
+ * of these last years, so the real rupee was probably worth less than this by then.
+ */
+const DURRANI_RUPEE: Standard[] = [
+	{
+		years: [1747, 1814],
+		grams: 178 * GRAIN,
+		tier: 'D',
+		how: 'The Durrani rupee was struck to a full standard of 178 grains at most mints, 11.5 g of silver (derived, the silver taken as pure). Kashmir’s and the Derajat’s were nearer 170 grains.',
+		cites: [
+			doc('whitehead-1934', [
+				'Early silver issues at most mints are on the full standard of 178 grains',
+				'on a scale of about 170 grains throughout'
+			])
+		],
+		source: 'whitehead-1934'
+	},
+	{
+		years: [1815, 1835],
+		grams: 165 * GRAIN,
+		tier: 'D',
+		how: 'From the sixth or seventh year of Mahmud Shah’s second reign, which began in 1809, the rupee of Kandahar, Peshawar and Kabul fell to about 165 grains, 10.7 g of silver (derived, the silver taken as pure).',
+		cites: [
+			doc('whitehead-1934', [
+				'A critical date is the sixth or seventh year of the second reign of Mahmud',
+				'drops from the full weight to about 165 grains'
+			])
+		],
+		source: 'whitehead-1934'
+	}
+];
+
 const AFGHAN_RUPEE_SILVER: Standard[] = [
 	{
 		years: [1917, 1922],
@@ -19004,7 +19166,15 @@ export const ANCIENT_FX: AncientSeries[] = [
 	},
 	{ id: 'X-XOX', hub: 'XAG', reach: 0, anchors: anchorsOf(ATHENS_OX) },
 	{ id: 'X-HUD', hub: 'XAU', reach: REACH, anchors: anchorsOf(HUNGARY_GOLD_STANDARDS) },
-	{ id: 'X-IRT', hub: 'XAU', reach: REACH, anchors: anchorsOf(TUMAN_STANDARDS) },
+	{
+		id: 'X-IRT',
+		hub: 'XAU',
+		reach: REACH,
+		anchors: [
+			...anchorsOf(TUMAN_STANDARDS),
+			...anchorsOf(TUMAN_SILVER).map((a) => ({ ...a, hub: 'XAG' as const }))
+		].sort((a, b) => a.year - b.year)
+	},
 	{ id: 'X-EGA', hub: 'XAU', reach: REACH, anchors: anchorsOf(MAMLUK_STANDARDS) },
 	{ id: 'X-EGM', hub: 'XAU', reach: REACH, anchors: anchorsOf(MITHQAL_STANDARDS) },
 	{ id: 'X-MAC', hub: 'XAG', reach: 30, anchors: newEngland('X-MAC', MASSACHUSETTS_STANDARDS) },
@@ -19256,7 +19426,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 		id: 'X-AFR',
 		hub: 'XAG',
 		reach: 0,
-		anchors: [...KABUL_RUPEE, ...anchorsOf(AFGHAN_RUPEE_SILVER)]
+		anchors: [...anchorsOf(DURRANI_RUPEE), ...KABUL_RUPEE, ...anchorsOf(AFGHAN_RUPEE_SILVER)]
 	},
 	{ id: 'X-AOM', hub: 'XAU', reach: 0, anchors: anchorsOf(ANGOLAN_REAL) },
 	{ id: 'CHF', hub: 'XAG', reach: 0, anchors: anchorsOf(HELVETIC_FRANC) },

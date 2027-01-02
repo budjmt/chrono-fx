@@ -3404,14 +3404,21 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(nanking).toBeGreaterThan(40_000);
 		expect(nanking).toBeLessThan(93_000);
 		expect(run(1, 'X-CNN', 1945, 'USD', 1945, 'cti')).toMatchObject({ tier: 'E' });
-		// No market rate for these has been found, or two rates are too far apart to go between.
-		for (const [id, y] of [
-			['X-CNJ', 1943],
-			['X-MMJ', 1945],
-			// Money that was tied to the mark takes no rate from the black market of 1945.
-			['X-CZB', 1945]
-		] as const)
-			expect(run(1, id, y, 'USD', y, 'cti').ok, `${id} ${y}`).toBe(false);
+		// No market rate for these has been found: they follow money or prices that are known.
+		for (const [id, y, to, units, tier] of [
+			['X-CNJ', 1943, 'X-CNF', 1, 'E'],
+			['X-VNQ', 1944, 'X-ICP', 3.5, 'E'],
+			// Replaced at par on 1 November 1945; not the black market's rate for the mark.
+			['X-CZB', 1945, 'USD', 50, 'D'],
+			['X-SKS', 1945, 'USD', 50, 'D']
+		] as const) {
+			near(1 / amount(run(1, id, y, to, y, 'cti')), units, 1e-3);
+			expect(run(1, id, y, 'USD', y, 'cti'), `${id} ${y}`).toMatchObject({ tier });
+		}
+		// 3.3 rupees a dollar in 1942, by Rangoon's prices since (45,666 from 257) against American ones.
+		const burma = 1 / amount(run(1, 'X-MMJ', 1945, 'USD', 1945, 'cti'));
+		expect(burma).toBeGreaterThan(500);
+		expect(burma).toBeLessThan(560);
 	});
 
 	it('has market or trading rates where the official one was hardly used, 1945–52 (R-174)', () => {
@@ -6318,6 +6325,32 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(gold(1770)).toMatchObject({ tier: 'C' });
 		expect(gold(1740)).toMatchObject({ tier: 'E' });
 		expect(run(1, 'X-IRT', 1600, 'XAU', 1600, 'cti').ok).toBe(false);
+		// In silver from 1629 (R-174): 50 ʿabbāsī at Hanway's and Poole's weights in grains.
+		const silver = (y: number) => run(1, 'X-IRT', y, 'XAG', y, 'cti');
+		for (const [y, grains, tier] of [
+			[1635, 120, 'D'],
+			[1677, 114, 'C'],
+			[1700, 99, 'D'],
+			[1720, 84, 'D'],
+			[1745, 72, 'D'],
+			[1760, 72, 'E']
+		] as const) {
+			near(amount(silver(y)) * OZ, 50 * grains * 0.0648, 1e-3);
+			expect(silver(y)).toMatchObject({ tier });
+		}
+		// Fryer's tūmān of £3 6s 8d in the 1670s, from the other side.
+		near(amount(run(1, 'X-IRT', 1677, 'GBP', 1677, 'cti')), 10 / 3, 0.02);
+	});
+
+	it('values the Durrani rupee and the early Scots penny by their standards (R-174)', () => {
+		const silver = (id: string, y: number) => amount(run(1, id, y, 'XAG', y, 'cti')) * 31.1034768;
+		near(silver('X-AFR', 1780), 178 * 0.0648, 1e-3);
+		near(silver('X-AFR', 1825), 165 * 0.0648, 1e-3);
+		expect(run(1, 'X-AFR', 1780, 'XAG', 1780, 'cti')).toMatchObject({ tier: 'D' });
+		near(amount(run(1, 'X-GBS', 1190, 'X-XEP', 1190, 'cti')), 240, 1e-6);
+		expect(run(1, 'X-GBS', 1190, 'XAG', 1190, 'cti')).toMatchObject({ tier: 'D' });
+		// No Scots coin before about 1136.
+		expect(run(1, 'X-GBS', 1130, 'XAG', 1130, 'cti').ok).toBe(false);
 	});
 
 	it('weighs the Hungarian gold florin and ducat (R-024)', () => {
@@ -6955,6 +6988,18 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		}
 		// No rate for the light and base coins between: 1467–70, Henry VIII's to Mary's, 1601–03.
 		for (const y of [1468, 1550, 1602]) expect(run(1, 'X-IEO', y, 'GBP', y, 'cti').ok).toBe(false);
+		// Simon's general statements between the dated rates (R-174).
+		for (const [y, perPound, tier] of [
+			[1465, 1.25, 'D'],
+			[1472, 1.25, 'E'],
+			[1480, 1.5, 'D'],
+			[1500, 1.5, 'D'],
+			[1530, 4 / 3, 'E']
+		] as const) {
+			const r = run(perPound, 'X-IEO', y, 'GBP', y, 'cti');
+			near(amount(r), 1, 1e-5);
+			expect(r).toMatchObject({ tier });
+		}
 		expect(run(1, 'X-IEO', 1650, 'GBP', 1650, 'cti')).toMatchObject({ tier: 'E' });
 	});
 

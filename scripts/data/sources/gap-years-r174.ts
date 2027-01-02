@@ -25,6 +25,7 @@ import {
 	mccullough1983,
 	novaScotia1864,
 	read,
+	sapequesPress,
 	wiki,
 	type Citation
 } from '../cite.js';
@@ -3185,6 +3186,8 @@ export const R174_FROM_PRICES: {
 	base: number;
 	source: string;
 	note: string;
+	/** 1943 and 1944 unless given. */
+	years?: number[];
 }[] = [
 	...(
 		[
@@ -3216,7 +3219,12 @@ export const R174_FROM_PRICES: {
 	})),
 	...(
 		[
-			['X-MMJ', 'MM-OCC', 'Rangoon’s', ''],
+			[
+				'X-MMJ',
+				'MM-OCC',
+				'Rangoon’s',
+				' 1945 is the average to August, when these prices were 15 times March’s. Allied forces entered Rangoon in May, and the notes were given no value after the war.'
+			],
 			[
 				'X-IDJ',
 				'ID-OCC',
@@ -3228,9 +3236,43 @@ export const R174_FROM_PRICES: {
 		id,
 		economy,
 		base: 1942,
+		...(id === 'X-MMJ' ? { years: [1943, 1944, 1945] } : {}),
 		source: 'boj-1947',
 		note: `An estimate from prices, not a rate anyone dealt at: 1942’s rate, when Japan’s authorities kept the notes at par with the old money, moved by how much more ${whose} prices had risen since than American ones (derived).${also} It could be several times out.`
 	}))
+];
+/** Money worth a fixed amount of one of those, whose own years are filled after it. */
+export const R174_TIED_TO_PRICES: {
+	id: CurrencyId;
+	to: CurrencyId;
+	ratio: number;
+	years: number[];
+	source: string;
+	note: string;
+}[] = [
+	{
+		id: 'X-CNJ',
+		to: 'X-CNF',
+		ratio: 1,
+		years: [1943, 1944],
+		source: 'boj-1947',
+		note: `An estimate: one yuan of occupied Beijing, as Japan kept both officially at one yen. No prices were found for Inner Mongolia. Beijing’s rate is itself estimated from official prices, so this money was probably worth less. It could be several times out. ${cited(
+			book('lon-yearbook-1942-44', 202, ['Peking yuan = Yen 1', 'Meng Chiang Yuan'])
+		)}`
+	},
+	{
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: (350 * 6) / 600,
+		years: [1943, 1944],
+		source: 'un-syb-1948',
+		note: `An estimate: 350 brass coins, of 6 zinc cash each, to the piastre, what it fell to in Annam when war broke out in September 1939, carried on. The piastre’s own rate is estimated from prices. It could be several times out. Practically nobody could change piastres into dollars. ${cited(
+			sapequesPress(
+				'L’Avenir du Tonkin, 11 September 1939',
+				'la piastre ne vaut plus que trois cent cinquante sapèques'
+			)
+		)}`
+	}
 ];
 const FAVOURED_YEN = BIS_1943('so fixed as to give a high purchasing power to the Japanese yen');
 const PIASTRE_FRANC = BIS_1943('corresponds to a rate of Fr.fcs 175.64 = £1');
@@ -4174,7 +4216,7 @@ export const ORI_PER_GUILDER = [1948.5, 1949.5].map(
 export const ORI_END = LIGANDA('Indonesia', 'ID', '1 : 175 Indonesian (ORI) Rupiah');
 const ORI_NOTE =
 	'An estimate that could be several times out: as if the Republic of Indonesia’s money had fallen at a steady pace from July 1947, when a guilder was worth 3⅓, to March 1950, when it was exchanged at 175 (derived). No dated rate was found between.';
-const CHINA_1945 = LIGANDA('China', 'CN', [
+export const CHINA_1945 = LIGANDA('China', 'CN', [
 	'1 Chinese Dollar (1935) = 0.1 Manchurian Yuan',
 	'1 Chinese Dollar (1935) = 2.50 Meng-Chiang Yuan'
 ]);
@@ -4217,6 +4259,10 @@ export const MANCHURIA_1945 = LIGANDA(
 	'China',
 	'CN',
 	'1 Chinese Dollar (1935) = 0.1 Manchurian Yuan'
+);
+const KORUNA_1945 = doc(
+	'cs-91-1945',
+	'Československá koruna nahrazuje v poměru 1 : 1 dosavadní korunové měnové jednotky (Kč, K, Ks) ve všech právních poměrech'
 );
 export const PEIPING_1945 = FRUS(
 	'1945, vol. VII',
@@ -4350,6 +4396,26 @@ const LEFT: Peg[] = (
 			'E',
 			'An estimate. This was the money of Manchukuo, the state Japan had set up in occupied Manchuria. Ten of China’s national yuan, the Nationalist government’s rate for these notes from November 1945, after Japan’s surrender, and the national yuan’s yearly average (derived). The rate dates from the end of the year but is used for all of it. It could be many times out.',
 			MANCHURIA_1945
+		],
+		[
+			'X-CZB',
+			'X-CSR',
+			1,
+			1945,
+			1945,
+			'D',
+			'An estimate: at par with the new Czechoslovak koruna, which replaced it on 1 November 1945 and was officially 50 to the dollar. The German occupiers had fixed it at 10 to the Reichsmark, which had no steady value by 1945. Notes and deposits were blocked and released only in part, so it was worth less to most holders.',
+			KORUNA_1945
+		],
+		[
+			'X-SKS',
+			'X-CSR',
+			1,
+			1945,
+			1945,
+			'D',
+			'An estimate: at par with the new Czechoslovak koruna, which replaced it on 1 November 1945 and was officially 50 to the dollar. Under the wartime Slovak Republic, a client state of Nazi Germany, it was fixed at 11.62 to the Reichsmark, which had no steady value by 1945. Notes and deposits were blocked and released only in part, so it was worth less to most holders.',
+			KORUNA_1945
 		],
 		[
 			'X-CNF',

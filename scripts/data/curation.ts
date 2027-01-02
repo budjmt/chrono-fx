@@ -3,6 +3,7 @@
  * exists; the validation check (validate.ts) is there to catch new problems of the same kind.
  */
 import {
+	CHINA_1945,
 	GOLD_YUAN_FALL,
 	MANCHURIA_1945,
 	ORI_END,
@@ -11276,6 +11277,7 @@ export const EXPLAINED_MOVES: Record<string, Citation> = {
 	// R-174: 1944 rests on official prices; 1945 on what China's government gave for the notes after the war.
 	'fx.X-CNM:1945': MANCHURIA_1945,
 	'fx.X-CNF:1945': PEIPING_1945,
+	'fx.X-CNJ:1945': CHINA_1945,
 	// R-160: the peso of the notes gave way to the gold peso, at the decree's 249 for 100.
 	'cpi.CU:1893': book('roldan-2004', 146, 'es decir, 100 pesos oro por cada 249 pesos en bi'),
 	// R-096: the paper rouble's black-market price in gold, 105 then 523 for a gold rouble in 1919
