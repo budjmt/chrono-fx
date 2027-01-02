@@ -108,9 +108,6 @@
 	"100-cruzeiros-reais-carimbo-1993-anverso.png": {
 		"file": "100-cruzeiros-reais-carimbo-1993-reverso.png"
 	},
-	"100.000 Gold Yuan, Central Bank of China (1949) 01.jpg": {
-		"file": "100.000 Gold Yuan, Central Bank of China (1949) 02.jpg"
-	},
 	"100.000 Laotian kip in 2020 Obverse.jpg": {
 		"file": "100.000 Laotian kip in 2020 Reverse.jpg"
 	},
@@ -389,6 +386,15 @@
 	"Argentina 50 australes, 1986 (ANS 1992.117.270)": {
 		"file": "Argentina 50 australes, 1986, back (ANS 1992.117.270)"
 	},
+	"Armenia 10,000 roubles, 1919 (ANS 1943.147.87)": {
+		"file": "Armenia 10,000 roubles, 1919, back (ANS 1943.147.87)"
+	},
+	"Armenia 250 roubles, 1919 (ANS 0000.999.55034)": {
+		"file": "Armenia 250 roubles, 1919, back (ANS 0000.999.55034)"
+	},
+	"Armenia 50 roubles, 1919 (ANS 1943.147.88)": {
+		"file": "Armenia 50 roubles, 1919, back (ANS 1943.147.88)"
+	},
 	"Asper of John II of Trebizond (ANS 1947.3.100)": {
 		"file": "Asper of John II of Trebizond, back (ANS 1947.3.100)"
 	},
@@ -527,6 +533,9 @@
 	"Central America half escudo, 1825 (ANS 1960.166.243)": {
 		"file": "Central America half escudo, 1825, back (ANS 1960.166.243)"
 	},
+	"China 100,000 Gold Yuan 1949 obverse.jpg": {
+		"file": "CBC reverse.jpg"
+	},
 	"Continental Currency $20 banknote obverse (May 10, 1775).jpg": {
 		"file": "Continental Currency $20 banknote reverse (May 10, 1775).jpg",
 		"alt": "The back has the sun and a ship at sea, “Cessante vento conquiescemus” (when the wind drops, we shall rest)"
@@ -618,6 +627,12 @@
 	},
 	"Dirham of the Chagatai Khanate, 1278–79, front (ANS 1959.165.193)": {
 		"file": "Dirham of the Chagatai Khanate, 1278–79, back (ANS 1959.165.193)"
+	},
+	"Djibouti 10 francs, 1989 (ANS 2008.5.22)": {
+		"file": "Djibouti 10 francs, 1989, back (ANS 2008.5.22)"
+	},
+	"Djibouti 50 francs, 1989 (ANS 2008.5.23)": {
+		"file": "Djibouti 50 francs, 1989, back (ANS 2008.5.23)"
 	},
 	"Drachm in Alexander's name, Lampsacus (ANS 1972.158.1)": {
 		"file": "Drachm in Alexander's name, Lampsacus, back (ANS 1972.158.1)"
@@ -866,6 +881,18 @@
 	"Marinid dinar of Tlemcen (ANS 1944.100.39725)": {
 		"file": "Marinid dinar of Tlemcen, back (ANS 1944.100.39725)"
 	},
+	"Mauritania 1 ouguiya, 1995 (ANS 2008.5.24)": {
+		"file": "Mauritania 1 ouguiya, 1995, back (ANS 2008.5.24)"
+	},
+	"Mauritania 10 ouguiya, 2004 (ANS 2008.5.28)": {
+		"file": "Mauritania 10 ouguiya, 2004, back (ANS 2008.5.28)"
+	},
+	"Mauritania 20 ouguiya, 1999 (ANS 2008.5.29)": {
+		"file": "Mauritania 20 ouguiya, 1999, back (ANS 2008.5.29)"
+	},
+	"Mauritania 5 ouguiya, 1999 (ANS 2008.5.25)": {
+		"file": "Mauritania 5 ouguiya, 1999, back (ANS 2008.5.25)"
+	},
 	"Money cowrie from Thailand, underside (iNaturalist 379658619)": {
 		"file": "Money cowrie from Thailand, back (iNaturalist 379658619)"
 	},
@@ -922,6 +949,9 @@
 	},
 	"Parma 5 lire, 1832 (ANS 1920.147.522)": {
 		"file": "Parma 5 lire, 1832, back (ANS 1920.147.522)"
+	},
+	"Pattern for a Shanghai tael, 1867 (ANS 0000.999.26514)": {
+		"file": "Pattern for a Shanghai tael, 1867, back (ANS 0000.999.26514)"
 	},
 	"Piece deux dong avers.jpg": {
 		"file": "Piece deux dong revers.jpg",
@@ -1010,6 +1040,12 @@
 	"Rhodesia & Nyasaland 10s 1958 Obverse.png": {
 		"file": "Rhodesia & Nyasaland 10s 1958 Reverse.png"
 	},
+	"Riau 25 sen, 1962 (ANS 1968.10.4)": {
+		"file": "Riau 25 sen, 1962, back (ANS 1968.10.4)"
+	},
+	"Riau 50 sen, 1962 (ANS 1968.10.5)": {
+		"file": "Riau 50 sen, 1962, back (ANS 1968.10.5)"
+	},
 	"Russia-Far East Provisional Government-1920-Banknote-1-Obverse.png": {
 		"file": "Russia-Far East Provisional Government-1920-Banknote-1-Reverse.png"
 	},
@@ -1064,6 +1100,12 @@
 	},
 	"Southern Rhodesia 10s 1945 Obverse.png": {
 		"file": "Southern Rhodesia 10s 1945 Reverse.png"
+	},
+	"Sovereign of the Sydney mint, 1871 (ANS 2008.63.98)": {
+		"file": "Sovereign of the Sydney mint, 1871, back (ANS 2008.63.98)"
+	},
+	"Sovereign of the Sydney mint, 1886 (ANS 2008.63.87)": {
+		"file": "Sovereign of the Sydney mint, 1886, back (ANS 2008.63.87)"
 	},
 	"Soviet Armenia 100,000 roubles, 1922 (ANS 1943.147.94)": {
 		"file": "Soviet Armenia 100,000 roubles, 1922, back (ANS 1943.147.94)"
@@ -1154,6 +1196,9 @@
 	},
 	"Thaler of Christian I of Saxony, 1589 (ANS 1933.14.7)": {
 		"file": "Thaler of Christian I of Saxony, 1589, back (ANS 1933.14.7)"
+	},
+	"Third of a budju of Algiers, 1229 AH (ANS 1997.65.3010)": {
+		"file": "Third of a budju of Algiers, 1229 AH, back (ANS 1997.65.3010)"
 	},
 	"Tibetan 1 srang year 1.jpg": {
 		"file": "Tibetan 1 srang year 1, reverse.jpg"
@@ -1248,6 +1293,12 @@
 	},
 	"Vietnam 5000 Dong 1953 Averse.jpg": {
 		"file": "Vietnam 5000 Dong 1953 Reverse.jpg"
+	},
+	"West Irian 10 sen, 1962 (ANS 1970.254.5)": {
+		"file": "West Irian 10 sen, 1962, back (ANS 1970.254.5)"
+	},
+	"West Irian 50 sen, 1962 (ANS 1970.254.7)": {
+		"file": "West Irian 50 sen, 1962, back (ANS 1970.254.7)"
 	},
 	"Yarkand pul, 1727–45, front (ANS 1920.153.98)": {
 		"file": "Yarkand pul, 1727–45, back (ANS 1920.153.98)"

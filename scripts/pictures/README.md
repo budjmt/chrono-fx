@@ -792,7 +792,7 @@ was read, since a collection's own site may refuse automated requests.
 | Saint Pierre and Miquelon franc | 5, 10 and 20 francs of the Caisse Centrale de la France d'Outre-Mer, 1950–1960, front and back (British Museum 2005,1212.1–.3) | CC BY-NC-SA 4.0 (**NC**) | Each image's "Use this image" page (assets 1614486221, 1614632569, 1614632570), read through a browser. |
 | British Columbia dollar | Government of British Columbia gold 10 dollars, 1862, crown side (British Museum 1864,1203.2) | CC BY-NC-SA 4.0 (**NC**) | The image's "Use this image" page (asset 1614599737), read through a browser. |
 | Argentine peso of 1983–1985 | 1,000 and 500 pesos argentinos, 1984 (ANS 1992.117.261 and .260) | CC BY-NC 4.0 (**NC**) | ANS. |
-| Chinese gold yuan | (Commons) 100,000 and 1,000 gold yuan, 1949 | Public domain | Commons. |
+| Chinese gold yuan | (Commons) 100,000 gold yuan, 1949, both sides | CC BY-SA 4.0 | Commons, Desmaraijes's own photos (since 2027-01-02). |
 | Zambian pound | 1 shilling, 1964 (Museums Victoria 79479, photo: Heath Warwick) | CC BY 4.0 | Openverse's record. |
 | Lao kip of 1976–1979 | 1 kip, 1976 (Flickr: Vintage Printery) | CC BY-NC-SA 2.0 (**NC**) | Flickr. |
 | Portuguese Guinea escudo | 1 escudo, 1946 (Flickr: Numismatic Coins & History) | CC BY-NC-ND 2.0 (**NC**, ND: shown whole) | Flickr. |
@@ -1381,6 +1381,12 @@ The user asked for the Greek phoenix's scan to be replaced, then the stand-ins, 
   ([study of 2019](https://koreascience.kr/article/JAKO201964750650613.page)). No photograph of it under a free licence was found.
 - **Commons files from sources this file excludes:** all 2,809 Commons files in use were read for their stated source. 227 name a dealer, an auction, eBay or a collector's site: Banknote.ws 57, uCoin 31, Numista 20, eBay 19, greekbanknotes.com 16,
   banknoteworld 16, banknotes.it 11, others fewer. They are on 89 currencies' pages. Most predate the rule at the top of this file being applied. What to do with them is the user's decision.
+- **Free pictures beside the excluded ones, 2027-01-02:** of the 15 currencies that had nothing but such files, 13 now have a free picture as well; `GEK` and `X-DZF` don't.
+  - **Removed** (the user, 2027-01-02: "remove the dealer and ebay photos on those 13 if they are now redundant"): all such photos on 12 of the 13 pages. `X-CNT` keeps its two notes, as its only free picture is a pattern, not money that was used.
+  - **American Numismatic Society:** coins for `DJF`, `MRO`, `X-DZB`, `X-IDB` and `X-IDK` (the last two cropped and turned), Sydney sovereigns for `X-GBP-AU`, notes for `X-AMR`, and for `X-CNT` a coin of 1867 that its record calls a pattern.
+  - **Commons, own work:** `X-CNG` (Desmaraijes), a bond coin for `ZWL` (Hayko), a 40-franc note for `DJF` (Flosegura, CC0). **Flickr:** a bond note for `ZWL`.
+  - **Not used:** 1974.26.486, catalogued as a budju, whose photo is of a Greek coin; 1997.65.3009, a third of a budju whose date doesn't seem to match its record; 1943.147.89, whose front has the number of 1943.147.90; the Algerian scans "فئه العمله 78–102", which are dinars;
+    Transnistria's 1,000 roubles of 1994, with a portrait of Suvorov ([sensitivities](../../docs/sensitivities.md)); the Central Reserve Bank's two files (one in use, one uncertain).
 
 ## Three captions checked on 2026-12-25
 

@@ -8409,6 +8409,302 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
 		author: 'British Institute in Eastern Africa (cropped)',
 		via: 'the Archaeology Data Service'
+	},
+	'Djibouti 50 francs, 1989 (ANS 2008.5.23)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2008/2008.5.23.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/2008.5.23',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 2008.5.23. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Djibouti 50 francs, 1989, back (ANS 2008.5.23)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2008/2008.5.23.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/2008.5.23',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 2008.5.23. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Djibouti 10 francs, 1989 (ANS 2008.5.22)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2008/2008.5.22.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/2008.5.22',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 2008.5.22. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Djibouti 10 francs, 1989, back (ANS 2008.5.22)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2008/2008.5.22.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/2008.5.22',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 2008.5.22. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Mauritania 10 ouguiya, 2004 (ANS 2008.5.28)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2008/2008.5.28.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/2008.5.28',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 2008.5.28. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Mauritania 10 ouguiya, 2004, back (ANS 2008.5.28)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2008/2008.5.28.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/2008.5.28',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 2008.5.28. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Mauritania 20 ouguiya, 1999 (ANS 2008.5.29)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2008/2008.5.29.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/2008.5.29',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 2008.5.29. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Mauritania 20 ouguiya, 1999, back (ANS 2008.5.29)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2008/2008.5.29.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/2008.5.29',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 2008.5.29. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Mauritania 5 ouguiya, 1999 (ANS 2008.5.25)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2008/2008.5.25.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/2008.5.25',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 2008.5.25. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Mauritania 5 ouguiya, 1999, back (ANS 2008.5.25)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2008/2008.5.25.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/2008.5.25',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 2008.5.25. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Mauritania 1 ouguiya, 1995 (ANS 2008.5.24)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2008/2008.5.24.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/2008.5.24',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 2008.5.24. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Mauritania 1 ouguiya, 1995, back (ANS 2008.5.24)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2008/2008.5.24.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/2008.5.24',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 2008.5.24. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Pattern for a Shanghai tael, 1867 (ANS 0000.999.26514)': {
+		image: 'https://numismatics.org/collectionimages/00001899/0000/0000.999.26514.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/0000.999.26514',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 0000.999.26514. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Pattern for a Shanghai tael, 1867, back (ANS 0000.999.26514)': {
+		image: 'https://numismatics.org/collectionimages/00001899/0000/0000.999.26514.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/0000.999.26514',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 0000.999.26514. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Third of a budju of Algiers, 1229 AH (ANS 1997.65.3010)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1997/1997.65.3010.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1997.65.3010',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1997.65.3010. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Third of a budju of Algiers, 1229 AH, back (ANS 1997.65.3010)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1997/1997.65.3010.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1997.65.3010',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1997.65.3010. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Sovereign of the Sydney mint, 1886 (ANS 2008.63.87)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2008/2008.63.87.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/2008.63.87',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 2008.63.87. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Sovereign of the Sydney mint, 1886, back (ANS 2008.63.87)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2008/2008.63.87.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/2008.63.87',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 2008.63.87. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Sovereign of the Sydney mint, 1871 (ANS 2008.63.98)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2008/2008.63.98.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/2008.63.98',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 2008.63.98. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Sovereign of the Sydney mint, 1871, back (ANS 2008.63.98)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2008/2008.63.98.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/2008.63.98',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 2008.63.98. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'West Irian 50 sen, 1962 (ANS 1970.254.7)': {
+		image: 'scripts/pictures/originals/west-irian-50-sen-1962-ans-1970.254.7.jpg',
+		page: 'https://numismatics.org/collection/1970.254.7',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1970.254.7. American Numismatic Society (cropped and turned)',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'West Irian 50 sen, 1962, back (ANS 1970.254.7)': {
+		image: 'scripts/pictures/originals/west-irian-50-sen-1962-back-ans-1970.254.7.jpg',
+		page: 'https://numismatics.org/collection/1970.254.7',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1970.254.7. American Numismatic Society (cropped and turned)',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'West Irian 10 sen, 1962 (ANS 1970.254.5)': {
+		image: 'scripts/pictures/originals/west-irian-10-sen-1962-ans-1970.254.5.jpg',
+		page: 'https://numismatics.org/collection/1970.254.5',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1970.254.5. American Numismatic Society (cropped and turned)',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'West Irian 10 sen, 1962, back (ANS 1970.254.5)': {
+		image: 'scripts/pictures/originals/west-irian-10-sen-1962-back-ans-1970.254.5.jpg',
+		page: 'https://numismatics.org/collection/1970.254.5',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1970.254.5. American Numismatic Society (cropped and turned)',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Riau 50 sen, 1962 (ANS 1968.10.5)': {
+		image: 'scripts/pictures/originals/riau-50-sen-1962-ans-1968.10.5.jpg',
+		page: 'https://numismatics.org/collection/1968.10.5',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1968.10.5. American Numismatic Society (cropped and turned)',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Riau 50 sen, 1962, back (ANS 1968.10.5)': {
+		image: 'scripts/pictures/originals/riau-50-sen-1962-back-ans-1968.10.5.jpg',
+		page: 'https://numismatics.org/collection/1968.10.5',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1968.10.5. American Numismatic Society (cropped and turned)',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Riau 25 sen, 1962 (ANS 1968.10.4)': {
+		image: 'scripts/pictures/originals/riau-25-sen-1962-ans-1968.10.4.jpg',
+		page: 'https://numismatics.org/collection/1968.10.4',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1968.10.4. American Numismatic Society (cropped and turned)',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Riau 25 sen, 1962, back (ANS 1968.10.4)': {
+		image: 'scripts/pictures/originals/riau-25-sen-1962-back-ans-1968.10.4.jpg',
+		page: 'https://numismatics.org/collection/1968.10.4',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1968.10.4. American Numismatic Society (cropped and turned)',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Armenia 250 roubles, 1919 (ANS 0000.999.55034)': {
+		image: 'https://numismatics.org/collectionimages/00001899/0000/0000.999.55034.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/0000.999.55034',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 0000.999.55034. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Armenia 250 roubles, 1919, back (ANS 0000.999.55034)': {
+		image: 'https://numismatics.org/collectionimages/00001899/0000/0000.999.55034.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/0000.999.55034',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 0000.999.55034. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Armenia 100 roubles, 1919 (ANS 1943.147.90)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1943/1943.147.90.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1943.147.90',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1943.147.90. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Armenia 50 roubles, 1919 (ANS 1943.147.88)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1943/1943.147.88.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1943.147.88',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1943.147.88. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Armenia 50 roubles, 1919, back (ANS 1943.147.88)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1943/1943.147.88.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1943.147.88',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1943.147.88. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Armenia 10,000 roubles, 1919 (ANS 1943.147.87)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1943/1943.147.87.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1943.147.87',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1943.147.87. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Armenia 10,000 roubles, 1919, back (ANS 1943.147.87)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1943/1943.147.87.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1943.147.87',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1943.147.87. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Armenia 10 roubles, 1919 (ANS 1943.147.74)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1943/1943.147.74.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1943.147.74',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1943.147.74. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'5 dollars bond note of Zimbabwe, 2016 (Flickr, Wayan Vota)': {
+		image: 'https://live.staticflickr.com/65535/48071638771_082f060948_b.jpg',
+		page: 'https://www.flickr.com/photos/42925588@N00/48071638771',
+		license: 'CC BY-NC-SA 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/2.0/',
+		author: 'Wayan Vota',
+		via: 'Flickr'
 	}
 };
 
@@ -8646,9 +8942,9 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		alt: '10 yen note of military currency, series B, used in Okinawa'
 	},
 	'X-DZB': {
-		file: '1 Budju, 1239 (1824), Mahmud II Algeria - Bielik-coins 01.jpg',
+		file: 'Third of a budju of Algiers, 1229 AH (ANS 1997.65.3010)',
 		shape: 'coin',
-		alt: 'Silver budju of Algiers, 1239 AH (1823–24), in the name of Sultan Mahmud II'
+		alt: 'Silver third of a budju of Algiers, 1229 AH (1813–14), in the name of Sultan Mahmud II'
 	},
 	// R-086, 2026-12-25: units of account, shown by their own law or official table; X-XWA had notes.
 	'X-COA': {
@@ -9063,10 +9359,9 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		alt: 'Silver 8 reales of Peru, Lima, 1822'
 	},
 	'X-YEH': {
-		file: "'Amdan Bayyin coin.jpg",
+		file: 'Silver unit of Amdan Bayyin (ANS 1944.100.72244)',
 		shape: 'coin',
-		crop: 'left',
-		alt: 'Silver coin of ʿAmdan Bayyin, king of Himyar, the side with two heads facing outwards'
+		alt: 'Silver coin of ʿAmdan Bayyin, king of Himyar, Zafar, 100–120: a head on each side'
 	},
 	'X-UAC': {
 		file: 'Kırım Hanlığı döneminden kalma Tarak damgalı paralar.jpg',
@@ -9582,9 +9877,9 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 	'X-ZAP': { file: 'South African Pound.jpg', shape: 'note', alt: '1 pound note' },
 	// Its only other picture is a collage of several notes, fanned out.
 	ZWL: {
-		file: 'Reserve Bank of Zimbabwe 5 dollars 2019 obverse.jpg',
-		shape: 'note',
-		alt: '5 dollars banknote, 2019'
+		file: 'ZimbabweUSD1.jpg',
+		shape: 'coin',
+		alt: '1 dollar bond coin, 2016'
 	},
 	// The only one on Commons: the front note of a display case, photographed in a dark room.
 	XCG: {
@@ -10366,9 +10661,9 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 	},
 	// From outside Commons (OUTSIDE_FILES).
 	'X-CNG': {
-		file: '100.000 Gold Yuan, Central Bank of China (1949) 01.jpg',
+		file: 'China 100,000 Gold Yuan 1949 obverse.jpg',
 		shape: 'note',
-		alt: '100,000 gold yuan note of the Central Bank of China, 1949'
+		alt: '100,000 gold yuan note of the Central Bank of China, 1949: Chiang Kai-shek'
 	},
 	'X-ZMP': {
 		file: 'Coin, 1 shilling, Zambia, 1964 (Museums Victoria 79479)',
@@ -10820,14 +11115,14 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		alt: '10 akşa note of the Tuvan People’s Republic, 1940: a man ploughing'
 	},
 	'X-IDB': {
-		file: 'Indonesia (Irian Barat) 1960 100r o.jpg',
-		shape: 'note',
-		alt: '100 rupiah note of Bank Indonesia marked “Irian Barat”, dated 1960: President Sukarno'
+		file: 'West Irian 50 sen, 1962 (ANS 1970.254.7)',
+		shape: 'coin',
+		alt: '50 sen coin for West Irian, 1962: President Sukarno'
 	},
 	'X-IDK': {
-		file: 'Indonesia (Riau) 1960 5r o.jpg',
-		shape: 'note',
-		alt: '5 rupiah note of Bank Indonesia marked “Riau”, dated 1960: President Sukarno'
+		file: 'Riau 50 sen, 1962 (ANS 1968.10.5)',
+		shape: 'coin',
+		alt: '50 sen coin for the Riau islands, 1962: President Sukarno'
 	},
 	'X-AZR': {
 		file: 'Azerbaijanp5-100rubles-1919-donatedos f.jpg',
@@ -10840,9 +11135,24 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		alt: '5,000 roubles note of the Armenian Soviet Socialist Republic, 1921'
 	},
 	'X-AMR': {
-		file: 'ArmeniaP31-100Rubles1919-donatedoy f.jpg',
+		file: 'Armenia 100 roubles, 1919 (ANS 1943.147.90)',
 		shape: 'note',
 		alt: '100 roubles note of the Republic of Armenia, dated 1919: Mount Ararat'
+	},
+	DJF: {
+		file: 'Djibouti 10 francs, 1989 (ANS 2008.5.22)',
+		shape: 'coin',
+		alt: '10 francs coin, 1989: a dhow in front of a ship'
+	},
+	MRO: {
+		file: 'Mauritania 5 ouguiya, 1999 (ANS 2008.5.25)',
+		shape: 'coin',
+		alt: '5 ouguiya coin, 1999'
+	},
+	'X-GBP-AU': {
+		file: 'Sovereign of the Sydney mint, 1871 (ANS 2008.63.98)',
+		shape: 'coin',
+		alt: 'Gold sovereign struck at Sydney, 1871: Queen Victoria, and St George and the dragon on the other side'
 	}
 };
 
@@ -11655,13 +11965,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: '100B-yen.JPG',
 			shape: 'note',
 			alt: '100 yen note of military currency, series B, used in Okinawa'
-		}
-	],
-	'X-DZB': [
-		{
-			file: "Mahmud II, Budju, 1825 (1241 AH), Jaza'ir - Numis-corner 01.jpg",
-			shape: 'coin',
-			alt: 'Silver budju of Algiers, 1241 AH (1825–26)'
 		}
 	],
 	// R-086: only in the gallery, so that its letters, UVC, stay as its badge.
@@ -13670,13 +13973,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: '20 kyat front.jpg',
 			shape: 'note',
 			alt: '20 kyats note of the Central Bank of Myanmar'
-		}
-	],
-	'X-CNG': [
-		{
-			file: '1000 Gold Yuan, Central Bank of China (1949) 03.jpg',
-			shape: 'note',
-			alt: '1,000 gold yuan note of the Central Bank of China, 1949'
 		}
 	],
 	ZRN: [
@@ -18110,16 +18406,18 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-IDB': [
 		{
-			file: 'Indonesia (Irian Barat) 1960 5r o.jpg',
-			shape: 'note',
-			alt: '5 rupiah note of Bank Indonesia marked “Irian Barat”, dated 1960'
+			file: 'West Irian 10 sen, 1962 (ANS 1970.254.5)',
+			shape: 'coin',
+			icon: false,
+			alt: '10 sen coin for West Irian, 1962: President Sukarno'
 		}
 	],
 	'X-IDK': [
 		{
-			file: 'Indonesia (Riau) 1960 10r o.jpg',
-			shape: 'note',
-			alt: '10 rupiah note of Bank Indonesia marked “Riau”, dated 1960'
+			file: 'Riau 25 sen, 1962 (ANS 1968.10.4)',
+			shape: 'coin',
+			icon: false,
+			alt: '25 sen coin for the Riau islands, 1962: President Sukarno'
 		}
 	],
 	'X-AZR': [
@@ -18136,9 +18434,28 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-AMR': [
 		{
-			file: 'ArmeniaP30-50Rubles-1919-donatedoy f.jpg',
+			file: 'Armenia 250 roubles, 1919 (ANS 0000.999.55034)',
 			shape: 'note',
+			icon: false,
+			alt: '250 roubles note of the Republic of Armenia, dated 1919; a woman spinning on the other side'
+		},
+		{
+			file: 'Armenia 50 roubles, 1919 (ANS 1943.147.88)',
+			shape: 'note',
+			icon: false,
 			alt: '50 roubles note of the Republic of Armenia, dated 1919'
+		},
+		{
+			file: 'Armenia 10,000 roubles, 1919 (ANS 1943.147.87)',
+			shape: 'note',
+			icon: false,
+			alt: '10,000 roubles cheque of the State Bank’s Erivan branch, used as money, dated August 1919'
+		},
+		{
+			file: 'Armenia 10 roubles, 1919 (ANS 1943.147.74)',
+			shape: 'note',
+			icon: false,
+			alt: '10 roubles cheque of the State Bank’s Erivan branch, used as money, dated August 1919'
 		}
 	],
 	ARA: [
@@ -19154,11 +19471,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-YEH': [
 		{
-			file: 'Silver unit of Amdan Bayyin (ANS 1944.100.72244)',
-			shape: 'coin',
-			alt: 'Silver coin of ʿAmdan Bayyin, king of Himyar, Zafar, 100–120: a head on each side'
-		},
-		{
 			file: 'Himyarite coin with a bull’s head (ANS 1991.3.130)',
 			shape: 'coin',
 			alt: 'Silver coin of Himyar: a head under a crescent, and a bull’s head'
@@ -19288,6 +19600,64 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			drawing: true,
 			trim: false,
 			alt: 'A man ploughing with humped oxen, drawn from a Persian cylinder seal of the 5th century BCE, long before the Sasanians'
+		}
+	],
+	DJF: [
+		{
+			file: 'Djibouti 50 francs, 1989 (ANS 2008.5.23)',
+			shape: 'coin',
+			icon: false,
+			alt: '50 francs coin, 1989: two camels'
+		},
+		{
+			file: 'Banknote of Djibouti.jpg',
+			shape: 'note',
+			icon: false,
+			alt: '40 francs note for 40 years of independence, 2017: a whale shark'
+		}
+	],
+	MRO: [
+		{
+			file: 'Mauritania 10 ouguiya, 2004 (ANS 2008.5.28)',
+			shape: 'coin',
+			icon: false,
+			alt: '10 ouguiya coin, 2004'
+		},
+		{
+			file: 'Mauritania 20 ouguiya, 1999 (ANS 2008.5.29)',
+			shape: 'coin',
+			icon: false,
+			alt: '20 ouguiya coin, 1999'
+		},
+		{
+			file: 'Mauritania 1 ouguiya, 1995 (ANS 2008.5.24)',
+			shape: 'coin',
+			icon: false,
+			alt: '1 ouguiya coin, 1995'
+		}
+	],
+	'X-CNT': [
+		{
+			file: 'Pattern for a Shanghai tael, 1867 (ANS 0000.999.26514)',
+			shape: 'coin',
+			icon: false,
+			alt: 'Silver pattern for a coin of one Shanghai tael, made in Hong Kong, 1867: the British arms, and a dragon on the other side'
+		}
+	],
+	'X-GBP-AU': [
+		{
+			file: 'Sovereign of the Sydney mint, 1886 (ANS 2008.63.87)',
+			shape: 'coin',
+			icon: false,
+			alt: 'Gold sovereign struck at Sydney, 1886: Queen Victoria, and a crowned shield on the other side'
+		}
+	],
+	ZWL: [
+		{
+			file: '5 dollars bond note of Zimbabwe, 2016 (Flickr, Wayan Vota)',
+			shape: 'note',
+			icon: false,
+			alt: '5 dollars bond note of the Reserve Bank of Zimbabwe, dated 2016, both sides'
 		}
 	]
 };
@@ -19863,11 +20233,17 @@ export const TERRITORY_NAMES: Record<string, { name: string; cite: Citation }> =
  * - Phoenix coin.jpg: the Greek phoenix (X-GRP), an altered copy of a Classical Numismatic Group photograph; its
  *   page has another of the group's, from the file the group licensed on Commons.
  * - GEO-1maneti-anv.jpg: the Georgian maneti (X-GEA), copied from a collectors' database.
+ * - Notes of Rhodesia (X-RHP), Yugoslavia (YUR) and Zimbabwe (ZWL), from dealers' and collectors' sites or eBay:
+ *   their pages have free pictures.
  * - Cinco pesos moneda corriente.jpg: X-ARC's own curated picture, a note, which its infobox lists as a coin.
  */
 export const EXCLUDED_INFOBOX_FILES = new Set([
 	'Phoenix coin.jpg',
 	'GEO-1maneti-anv.jpg',
+	'Rhodesia one pound 1968.jpg',
+	'500-Dinara-1992b.jpg',
+	'Zimbabwean banknote collage, fifth dollar.png',
+	'Reserve Bank of Zimbabwe 5 dollars 2019 obverse.jpg',
 	'Cinco pesos moneda corriente.jpg'
 ]);
 

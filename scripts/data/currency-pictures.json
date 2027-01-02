@@ -1443,41 +1443,6 @@
 		],
 		"coins": []
 	},
-	"DJF": {
-		"notes": [],
-		"coins": [
-			{
-				"file": "Djibouti-1-franc-1977 (1).jpg",
-				"value": 1,
-				"label": "1 franc",
-				"year": 1977
-			},
-			{
-				"file": "Djibouti-2-francs-1996 (1).jpg",
-				"value": 2,
-				"label": "2 francs",
-				"year": 1996
-			},
-			{
-				"file": "Djibouti-5-francs-1991 (1).jpg",
-				"value": 5,
-				"label": "5 francs",
-				"year": 1991
-			},
-			{
-				"file": "Djibouti-10-francs-2007 (1).jpg",
-				"value": 10,
-				"label": "10 francs",
-				"year": 2007
-			},
-			{
-				"file": "Djibouti-20-francs-1991 (1).jpg",
-				"value": 20,
-				"label": "20 francs",
-				"year": 1991
-			}
-		]
-	},
 	"DKK": {
 		"notes": [
 			{
@@ -3019,41 +2984,6 @@
 				"value": 500,
 				"label": "500 tögrög",
 				"year": 2018
-			}
-		]
-	},
-	"MRO": {
-		"notes": [],
-		"coins": [
-			{
-				"file": "Mauritania-1-ouguiya-2009.jpg",
-				"value": 1,
-				"label": "1 ouguiya",
-				"year": 2009
-			},
-			{
-				"file": "Mauritania-5-ouguiya-2009.jpg",
-				"value": 5,
-				"label": "5 ouguiya",
-				"year": 2009
-			},
-			{
-				"file": "Mauritania-10-ouguiya-2009.jpg",
-				"value": 10,
-				"label": "10 ouguiya",
-				"year": 2009
-			},
-			{
-				"file": "Mauritania-20-ouguiya-2009.jpg",
-				"value": 20,
-				"label": "20 ouguiya",
-				"year": 2009
-			},
-			{
-				"file": "Mauritania-50-ouguiya-2010 (1).jpg",
-				"value": 50,
-				"label": "50 ouguiya",
-				"year": 2010
 			}
 		]
 	},
@@ -4997,23 +4927,6 @@
 				"value": 10000,
 				"label": "10,000 francs",
 				"year": 1956
-			}
-		],
-		"coins": []
-	},
-	"X-GBP-AU": {
-		"notes": [
-			{
-				"file": "AUS-Colonial Bank of Australasia 1 Pound Sterling 1-6-1886.jpg",
-				"value": 1,
-				"label": "1 pound",
-				"year": 1886
-			},
-			{
-				"file": "AUS-Mercantile Bank of Sydney 5 Pounds 1-1-1877.jpg",
-				"value": 5,
-				"label": "5 pounds",
-				"year": 1877
 			}
 		],
 		"coins": []
