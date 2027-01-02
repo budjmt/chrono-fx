@@ -1334,7 +1334,7 @@ export const TRADE_UNIT_SERIES: AncientSeries[] = [
 	{ id: 'X-VAT', hub: 'GBP', reach: 11, anchors: points('X-VAT', VIRGINIA_TOBACCO) },
 	{ id: 'X-MDT', hub: 'GBP', reach: 0, anchors: points('X-MDT', MARYLAND_TOBACCO) },
 	// 63 years part the prices of 1702 and 1765.
-	{ id: 'X-NFC', hub: 'GBP', reach: 63, anchors: points('X-NFC', NEWFOUNDLAND_COD) },
+	{ id: 'X-NFC', hub: 'GBP', reach: 17, anchors: points('X-NFC', NEWFOUNDLAND_COD) },
 	{ id: 'X-JPS', hub: 'X-JPR', reach: 5, anchors: points('X-JPS', STIPEND_RICE) },
 	{ id: 'X-UGC', hub: 'INR', reach: 0, anchors: points('X-UGC', UGANDA_COWRIES) },
 	{ id: 'X-SNG', hub: 'X-FRR', reach: 0, anchors: points('X-SNG', GUINEE) },

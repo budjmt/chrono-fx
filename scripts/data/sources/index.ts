@@ -4032,16 +4032,31 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://journals.lib.unb.ca/index.php/Acadiensis/article/download/11587/12336/15581'
 		}
 	},
-	'nlgenweb-voyages': {
-		id: 'nlgenweb-voyages',
-		name: 'NL GenWeb: Newfoundland’s catch of 1765 and its value',
-		url: 'https://nlgenweb.dreamhosters.com/pwr_earlynlvessels.htm',
+	'cspc-cod': {
+		id: 'cspc-cod',
+		name: 'Calendar of State Papers, Colonial: the price of cod at Newfoundland, 1700–29',
+		url: 'https://archive.org/details/calendarofstatep1721grea',
 		license: 'Figures cited as facts, with short quotes',
 		ref: {
 			type: 'webpage',
-			date: '2027-01-01',
-			title: 'Early Newfoundland Voyages',
-			url: 'https://nlgenweb.dreamhosters.com/pwr_earlynlvessels.htm'
+			title: 'Calendar of State Papers, Colonial Series: America and West Indies, 1700–1729',
+			detail: 'printed 1910–1937; the commodores’ yearly answers and returns',
+			url: 'https://archive.org/details/calendarofstatep1721grea'
+		}
+	},
+	'lydon-2008': {
+		id: 'lydon-2008',
+		name: 'Lydon: the price of cod at Newfoundland, 1722–75',
+		url: 'https://www.librarycompany.org/Economics/PDF%20Files/lydon_web.pdf',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Lydon, J. G.',
+			date: '2008',
+			title:
+				'Fish and Flour for Gold, 1600–1800: Southern Europe in the Colonial Balance of Payments',
+			detail: 'Library Company of Philadelphia, table 7-1',
+			url: 'https://www.librarycompany.org/Economics/PDF%20Files/lydon_web.pdf'
 		}
 	},
 	'hutcheson-2009': {

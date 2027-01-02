@@ -1342,10 +1342,17 @@ export const CONTEXT: Record<
 		tier: 'D',
 		context: 'Newfoundland’s cod in 1790, 1792 and 1798: shillings to the hundredweight.'
 	},
-	'nlgenweb-voyages': {
+	'cspc-cod': {
 		group: 'fx',
-		tier: 'E',
-		context: 'Newfoundland’s cod in 1765, as the governor valued it.'
+		tier: 'C',
+		context:
+			'Newfoundland’s cod, 1700–29: what the navy’s commodores reported fish was sold for there, mostly in rials of sixpence.'
+	},
+	'lydon-2008': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Newfoundland’s cod, 1722–75: shillings to the quintal there, from the yearly returns. Its figures before 1720 are not used, as the returns themselves differ from them.'
 	},
 	'carlos-lewis-2008': {
 		group: 'fx',

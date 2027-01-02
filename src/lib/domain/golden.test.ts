@@ -294,14 +294,18 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 			return r.ok && r.tier;
 		};
 		near(of('X-NFC', 1681, 'GBP'), 11.5 / 20, 1e-4);
-		near(of('X-NFC', 1765, 'GBP'), 13.5 / 20, 1e-4);
+		near(of('X-NFC', 1701, 'GBP'), 7.75 / 20, 1e-4);
+		near(of('X-NFC', 1709, 'GBP'), 12 / 20, 1e-4);
+		near(of('X-NFC', 1712, 'GBP'), 16.5 / 20, 1e-4);
+		near(of('X-NFC', 1719, 'GBP'), 13 / 20, 1e-4);
+		near(of('X-NFC', 1765, 'GBP'), 11.25 / 20, 1e-4);
 		near(of('X-NFC', 1798, 'GBP'), 9 / 20, 1e-4);
 		near(of('X-NFC', 1813, 'GBP'), 28 / 20, 1e-4);
 		near(of('X-NFC', 1833, 'GBP'), 9.5 / 20, 1e-4);
 		near(of('X-NFC', 1864, 'GBP'), 19 / 20, 1e-4);
 		near(of('X-NFC', 1865, 'GBP'), 4.23 / 4.8, 1e-4);
 		near(of('X-NFC', 1901, 'GBP'), 4.19 / 4.8667, 1e-4);
-		expect([1681, 1765, 1813, 1855, 1880].map(tier)).toEqual(['C', 'E', 'C', 'D', 'C']);
+		expect([1681, 1700, 1765, 1813, 1855, 1880].map(tier)).toEqual(['C', 'D', 'C', 'C', 'D', 'C']);
 		expect(run(1, 'X-NFC', 1902, 'GBP', 1902, 'cti').ok).toBe(false);
 	});
 

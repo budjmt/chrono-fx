@@ -393,7 +393,11 @@ export const OLDER_MONEY: Currency[] = [
 			'Hoysala',
 			'Yadava',
 			'Seuna',
-			'Devagiri'
+			'Devagiri',
+			'Kakatiya',
+			'Warangal',
+			'mada',
+			'māḍa'
 		],
 		minorUnits: 2,
 		issuers: [],
@@ -2604,6 +2608,23 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	],
 	[
 		'X-INU',
+		read(
+			'Hultzsch, E. (1913–14). Motupalli Pillar-Inscription of Ganapatideva, A.D. 1244–45. Epigraphia Indica XII, p. 197',
+			'https://jainqq.org/pagetext/Epigraphia_Indica_Vol_12/032566/238',
+			[
+				'The rate of this duty (is) one in thirty on (all) exports and imports.',
+				'On every lakh of areca-nuts, 1 pagoda'
+			]
+		),
+		read(
+			'Epigraphia Telanganica III (Dr. MCR HRD Institute of Telangana), nos. 58 and 163, and the commentary on p. 214',
+			'https://www.mcrhrdi.gov.in/images/epigraphia/Vol-III.pdf',
+			[
+				'States that Bachchu Narepasetti gave to god Alladanatha of Ipuru a gadyana per month for the merit of Rudradeva-Maharaja.',
+				'The inscription records the gift of remission of tax [viz.,] addavatta sumka, amounting to 80 madas per annum',
+				'It is a silver coin and ten rukas make one gadyana or mada which is a coin in base gold.'
+			]
+		),
 		LISTED.INUh,
 		wiki('Western Chalukya Empire', [
 			"The Western Chalukyas minted punch-marked gold pagodas with Kannada and Nagari legends which were large, thin gold coins with several varying punch marks on the obverse side. They usually carried multiple punches of symbols such as a stylised lion, Sri in Kannada, a spearhead, the king's title, a lotus and others.",

@@ -523,6 +523,7 @@ it('draws a unit of account over the countries that shared it', () => {
 	expect(Object.keys(map.notes).sort()).toEqual([
 		'X-EUA',
 		'X-GBV',
+		'X-INU',
 		'X-KGK',
 		'X-NFC',
 		'X-TRR',
@@ -712,6 +713,9 @@ it('has the coins of states that struck their own', () => {
 	expect(refs('X-XKH', 1000)).toContain('h:Chola Empire');
 	expect(refs('X-PKJ', 1150)).toEqual(['h:Ghaznavid Empire']);
 	expect(refs('X-INU', 1200)).toEqual(['h:Hoysala Kingdom', 'h:Yadava Dynasty']);
+	expect(refs('X-INU', 1227)).not.toContain('h:Kakatiya Dynasty');
+	for (const year of [1228, 1321]) expect(refs('X-INU', year)).toContain('h:Kakatiya Dynasty');
+	expect(refs('X-INU', 1322)).not.toContain('h:Kakatiya Dynasty');
 	expect(refs('X-UAC', 1445)).toEqual(['r:UA-43']);
 	expect(refs('X-UAC', 1600)).toEqual(['h:Crimean Khanate']);
 	expect(stateNoteAt(map, 'h:Zhao', -300)?.text).toContain('spades');

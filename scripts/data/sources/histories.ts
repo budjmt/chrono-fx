@@ -5,7 +5,7 @@
  * against the source by `pnpm data:citations`. Parts of one excerpt are shown joined by "[…]",
  * where a footnote mark or some words are left out.
  */
-import { POPE } from './newfoundland-cod.js';
+import { COD_1701, COD_1702, POPE } from './newfoundland-cod.js';
 import { ANU_SIGLOS, ELAYI_DEVALUED, PHOENICIAN_COINS, TARSUS_EGYPT } from './ancient.js';
 import { CATTLE_MONEY_PASSAGES } from './cattle-money.js';
 import { cigManchuria, slatin } from './collector-currencies.js';
@@ -855,6 +855,8 @@ export const HISTORIES: History[] = [
 					"Generally, however, Buckley's vessels took payment in fish."
 				])
 			),
+			en(COD_1701),
+			en(COD_1702),
 			en(
 				read(
 					'Carson, W. (1813). Reasons for Colonizing the Island of Newfoundland, in a Letter Addressed to the Inhabitants',

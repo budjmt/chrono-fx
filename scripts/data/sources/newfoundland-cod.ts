@@ -61,6 +61,221 @@ const SEVENTEENTH: [Year, number][] = [
 	[1702, 7.8]
 ];
 
+/** A volume of the printed state papers, which abstract what the commodores reported each year. */
+const PAPERS = (volume: string, id: string, page: string, quote: string | string[]): Citation =>
+	read(
+		`Calendar of State Papers, Colonial Series: America and West Indies, ${volume}, ${page}`,
+		`https://archive.org/details/${id}`,
+		quote
+	);
+const SIM = 'sim_great-britain-public-record-america-and-the-west-indies_';
+export const COD_1701 = PAPERS(
+	'1701',
+	'calendarofstate_1701grea',
+	'p. 530',
+	'The price of fish from 17 to 14 rials per quintal by bill, in truck 20 rials.'
+);
+export const COD_1702 = PAPERS('1702', 'calendarofstatep1702grea', 'pp. 723–724', [
+	'to pay their contracted debts at Bill price, which did not exceed 16 ryalls',
+	'upon it as a hardship to put of their fish at less than 24 ryalls for payment of such debts'
+]);
+const RIAL = PAPERS(
+	'August 1717 – December 1718',
+	`${SIM}august-1717-december-1718`,
+	'p. 414',
+	'sold in ye country at 14 to 16 rials, or from 7s. to 8s. pr. quintal'
+);
+
+/** The commodores' prices, in rials of sixpence: the lowest and the highest, or one. */
+const RETURNS: { year: Year; low: number; high: number; usual?: number; cites: Citation[] }[] = [
+	{
+		year: 1700,
+		low: 22,
+		high: 22,
+		cites: [
+			PAPERS(
+				'1700',
+				'calendarofstatep1700grea',
+				'p. 520',
+				'sold at (estimate) 22 royals per quintal'
+			),
+			RIAL
+		]
+	},
+	{ year: 1701, low: 14, high: 17, cites: [COD_1701] },
+	{
+		year: 1708,
+		low: 28,
+		high: 28,
+		cites: [
+			PAPERS(
+				'June 1708 – 1709',
+				`${SIM}june-1708-1709`,
+				'p. 167',
+				'The value of fish 14s. per quintal'
+			)
+		]
+	},
+	{
+		year: 1709,
+		low: 22,
+		high: 28,
+		usual: 24,
+		cites: [
+			PAPERS(
+				'June 1708 – 1709',
+				`${SIM}june-1708-1709`,
+				'p. 527',
+				'The prices of fish was 24 royalls per quintal, some have been sold for 22, and at the last of the year for 28.'
+			)
+		]
+	},
+	{
+		year: 1712,
+		low: 30,
+		high: 36,
+		cites: [
+			PAPERS(
+				'July 1712 – July 1714',
+				'calendarofstatep1714grea',
+				'p. 78',
+				'The price of fish this year is from 30 to 36 ryalls per quintall'
+			)
+		]
+	},
+	{
+		year: 1713,
+		low: 34,
+		high: 34,
+		cites: [
+			PAPERS(
+				'July 1712 – July 1714',
+				'calendarofstatep1714grea',
+				'p. 244',
+				'Fish proved dear being sold at 17s. per quintal.'
+			)
+		]
+	},
+	{
+		year: 1714,
+		low: 30,
+		high: 40,
+		cites: [
+			PAPERS(
+				'August 1714 – December 1715',
+				'calendarofstate_17141715grea',
+				'p. 27',
+				'this year it was very dear, it sould from 30 to 40 ryalls per quintall'
+			)
+		]
+	},
+	{
+		year: 1715,
+		low: 31,
+		high: 39,
+		cites: [
+			PAPERS(
+				'August 1714 – December 1715',
+				'calendarofstate_17141715grea',
+				'pp. 293–294',
+				'The first price broke at 39 ryals, and fell before I left to 31'
+			)
+		]
+	},
+	{
+		year: 1717,
+		low: 28,
+		high: 30,
+		cites: [
+			PAPERS(
+				'August 1717 – December 1718',
+				`${SIM}august-1717-december-1718`,
+				'p. 317',
+				'fish is commonly broke at 28 or 30 ryals pr. quintal'
+			)
+		]
+	},
+	{
+		year: 1719,
+		low: 26,
+		high: 26,
+		cites: [
+			PAPERS(
+				'January 1719 – February 1720',
+				'calendarofstatep1720grea',
+				'p. 236',
+				'Price of the fish 26 ryals pr. quintal'
+			)
+		]
+	},
+	{
+		year: 1720,
+		low: 28,
+		high: 28,
+		cites: [
+			PAPERS(
+				'March 1720 – December 1721',
+				'calendarofstatep1721grea',
+				'p. 178',
+				'price, 28 ryals pr. quintal of fish'
+			)
+		]
+	},
+	{
+		year: 1727,
+		low: 27,
+		high: 30,
+		cites: [
+			PAPERS('1726–1727', `${SIM}1726-1727`, 'p. 381', 'prices, fish 30 to 27 ryals per quintal')
+		]
+	},
+	{
+		year: 1729,
+		low: 25,
+		high: 28,
+		cites: [
+			PAPERS(
+				'1728–1729',
+				'calendarofstatep1729grea',
+				'pp. 509–510',
+				'from 28 to 25 ryals per quintal'
+			)
+		]
+	}
+];
+
+/**
+ * Lydon's table 7-1, "Price, Nfd.", in shillings. Its 13.0 for every year priced from 1701 to 1719 is left out: the
+ * commodores' own figures differ from it in seven years of eight. So is 1768, his average of other years. For 1720, 1727
+ * and 1729 the commodores' are used.
+ */
+const LYDON: [Year, number][] = [
+	[1722, 14],
+	[1723, 14],
+	[1724, 13.87],
+	[1725, 14.35],
+	[1726, 14.11],
+	[1730, 12.69],
+	[1731, 12.625],
+	[1734, 11],
+	[1736, 10.25],
+	[1748, 12.69],
+	[1749, 12.625],
+	[1750, 12],
+	[1751, 13.25],
+	[1764, 11.25],
+	[1765, 11.25],
+	[1766, 11.25],
+	[1767, 11],
+	[1769, 12.5],
+	[1770, 12],
+	[1771, 12.75],
+	[1772, 12.5],
+	[1773, 11],
+	[1774, 11.5],
+	[1775, 12]
+];
+
 /** Ryan's table 15, from C.O. 194: the lowest and the highest price of each year, in shillings. */
 const RANGES: [Year, number, number][] = [
 	[1801, 14.5, 22.5],
@@ -155,22 +370,43 @@ export const NEWFOUNDLAND_COD: Point[] = [
 			i ? [] : [POPE(24, ['Prices of Newfoundland merchantable cod', 'SHILLINGS per QUINTAL'])]
 		)
 	),
-	{
-		years: [1765, 1765],
-		value: quintals(13.5),
-		low: quintals(17),
-		high: quintals(10),
-		tier: 'E',
-		source: 'nlgenweb-voyages',
-		how: 'Governor Palliser valued the catch of 1765 at 10 to 17 shillings a quintal, here 13s 6d, the middle (derived). It is read from a local history’s copy, not from the governor’s own paper.',
+	...RETURNS.map(({ year, low, high, usual, cites }): Point => ({
+		years: [year, year],
+		value: quintals((usual ?? (low + high) / 2) / 2),
+		...(low === high ? {} : { low: quintals(high / 2), high: quintals(low / 2) }),
+		tier: year === 1700 ? 'D' : 'C',
+		source: 'cspc-cod',
+		how: `A quintal of cod was ${low === high ? said(low / 2) : `${said(low / 2)} to ${said(high / 2)}`} at Newfoundland in ${year}, as the navy’s commodore there reported${year === 1700 ? ', by his estimate' : ''}.${low === high ? '' : usual ? ` Most was ${said(usual / 2)}.` : ` This is the middle, ${said((low + high) / 4)} (derived).`}${year === 1708 || year === 1713 ? '' : ' He counts in rials, of sixpence each.'}${year === 1701 ? ' That is the price in bills of exchange. In truck, goods for fish, it was 10s.' : ''}`,
+		cites
+	})),
+	...LYDON.map(([year, s], i): Point => ({
+		years: [year, year],
+		value: quintals(s),
+		...(year === 1765 ? { low: quintals(17), high: quintals(10) } : {}),
+		tier: 'C',
+		source: 'lydon-2008',
+		how: `A quintal of cod was ${s} shillings at Newfoundland in ${year}, in a historian’s table from the yearly returns of the fishery.${year === 1765 ? ' Governor Palliser valued that year’s catch at 10 to 17 shillings, in a local history’s copy.' : ''}`,
 		cites: [
-			read(
-				'NL GenWeb, “Early Newfoundland Voyages”',
-				'https://nlgenweb.dreamhosters.com/pwr_earlynlvessels.htm',
-				'cured 136,840 quintals of cod, valued at from 10 shillings to 17 shillings per quintal'
-			)
+			...(i
+				? []
+				: [
+						read(
+							'Lydon, J. G. (2008). Fish and Flour for Gold, 1600–1800: Southern Europe in the Colonial Balance of Payments (Library Company of Philadelphia), table 7-1, pp. 102–103',
+							'https://www.librarycompany.org/Economics/PDF%20Files/lydon_web.pdf',
+							['Newfoundland Fishery Statistics, 1700-1775', 'Prices are in shillings per quintal.']
+						)
+					]),
+			...(year === 1765
+				? [
+						read(
+							'NL GenWeb, “Early Newfoundland Voyages”',
+							'https://nlgenweb.dreamhosters.com/pwr_earlynlvessels.htm',
+							'cured 136,840 quintals of cod, valued at from 10 shillings to 17 shillings per quintal'
+						)
+					]
+				: [])
 		]
-	},
+	})),
 	one(
 		1790,
 		14,

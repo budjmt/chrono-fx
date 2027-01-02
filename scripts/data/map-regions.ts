@@ -1128,7 +1128,9 @@ export const ALSO: Record<
 	'X-INU': [
 		['h:Western Chalukya Empire', 1015, 1187, true],
 		['h:Hoysala Kingdom', 1111, 1351, true],
-		['h:Yadava Dynasty', 1188, 1311, true]
+		['h:Yadava Dynasty', 1188, 1311, true],
+		// Dues on trade, land and shops in gadyāṇas and māḍas, in dated inscriptions of four reigns from 1228 to 1321
+		['h:Kakatiya Dynasty', 1228, 1321, true]
 	],
 	'X-UAC': [
 		// Before the khanate's borders are known
@@ -1879,6 +1881,11 @@ export const AREA_NOTES: Record<CurrencyId, MapNote> = {
 		text: 'Shown over all of today’s Newfoundland and Labrador. The settlers lived along the coast, the English ones on the east and south-east at first. They bought supplies on credit and paid in cod at the end of the season. Coin, mostly Spanish dollars, was not in common use about 1800–1812.',
 		source: 'Pope, The South Avalon Planters, pp. 386 and 470, and Anspach (1819), pp. 476–477',
 		url: 'https://memorial.scholaris.ca/bitstreams/c66122d2-4903-488a-98d8-cdedfd8df258/download'
+	},
+	'X-INU': {
+		text: 'In the Kakatiya kingdom, 1228–1321, inscriptions set taxes and dues in gadyāṇas, also called māḍas: on sea trade in 1244, for example, and a local tax of 80 māḍas a year in 1296. The weight of the Kakatiyas’ own gold coins isn’t settled. The value here is that of the Yadavas’ coins, next door.',
+		source: 'Epigraphia Indica XII, p. 197, and Epigraphia Telanganica III',
+		url: 'https://jainqq.org/pagetext/Epigraphia_Indica_Vol_12/032566/238'
 	},
 	'X-KGK': {
 		text: 'Shown over today’s Kyrgyzstan, as the map has no borders for the Kyrgyz of the 1850s. Travellers around Issyk-Kul and to its east saw goods priced in sheep, and the losses of a feud, people among them, reckoned in sheep. Coins were used a little, mostly those of Kokand.',

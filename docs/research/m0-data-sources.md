@@ -4853,6 +4853,50 @@ The user asked what the Xianbei used as money, and whether they used the Han's c
 - **Later:** in the Northern Wei, the state of the Tuoba Xianbei, coins "circulated nowhere" from its start to the Taihe years, 477–499 (魏初至於太和，錢貨無所周流, [_Wei shu_ 110](https://zh.wikisource.org/wiki/魏書/卷110)). The map has silk there to 494.
 - **Not read:** the excavation reports of Sandaowan, Dongdajing and Zhalainuoer; Ma Changshou, _Wuhuan yu Xianbei_ (1962), pp. 177–184, whom Yü cites on their economy and trade. A count of coins by grave, with their place on the body, would show whether they were ornaments.
 
+## Cod from 1700 to 1775, the Kakatiyas and Kashgar (2027-01-01, R-175)
+
+**Cod, 1700–75.** The gap of 63 years in the cod's prices is filled, and the longest is now 17. Two sources:
+
+- **The navy's commodores,** who reported the price each year, in the printed [_Calendar of State Papers, Colonial_](https://archive.org/details/calendarofstatep1721grea). Read in one scan and checked in another, except 1701, 1708, 1709 and 1727, which were read in one.
+- **Lydon,** _Fish and Flour for Gold, 1600–1800_ (Library Company of Philadelphia, 2008), table 7-1, pp. 102–103, read on the page images from a copy in the user's cache. He takes the prices from the same returns (C.O. 194 and 390).
+
+| Year | Reported                                           | Shillings        | Calendar page    |
+| ---- | -------------------------------------------------- | ---------------- | ---------------- |
+| 1700 | 22 rials, an estimate                              | 11 (D)           | 1700, 520        |
+| 1701 | 14–17 rials by bill; 20 in truck                   | 7.75             | 1701, 530        |
+| 1702 | 16 rials at most by bill; planters hold out for 24 | Pope's 7.8 stays | 1702, 723–724    |
+| 1708 | 14s                                                | 14               | 1708–9, 167      |
+| 1709 | 24 rials; some 22, at the end 28                   | 12               | 1708–9, 527      |
+| 1712 | 30–36 rials                                        | 16.5             | 1712–14, 78      |
+| 1713 | 17s                                                | 17               | 1712–14, 244     |
+| 1714 | 30–40 rials                                        | 17.5             | 1714–15, 27      |
+| 1715 | 39 rials, falling to 31                            | 17.5             | 1714–15, 293–294 |
+| 1717 | 28 or 30 rials                                     | 14.5             | 1717–18, 317     |
+| 1719 | 26 rials                                           | 13               | 1719–20, 236     |
+| 1720 | 28 rials                                           | 14               | 1720–21, 178     |
+| 1727 | 27–30 rials                                        | 14.25            | 1726–27, 381     |
+| 1729 | 25–28 rials                                        | 13.25            | 1728–29, 509–510 |
+
+- **The rial there was sixpence:** "14 to 16 rials, or from 7s. to 8s." (1717–18, p. 414).
+- **Lydon's figures before 1720 are not used.** He has 13.0 for every year he prices from 1701 to 1719. Of the eight of those years that could be checked, the commodores differ in seven, by up to five shillings. Where his figure comes from isn't said. His table is used for 24 years from 1722 to 1775; 1768 is left out, as he averaged it from other years.
+- **1765** was 13s 6d at tier E, the middle of Palliser's 10 to 17 shillings. It is now Lydon's 11.25 at C, with Palliser's as the range.
+- **Cod as payment, two more witnesses:** in 1701 a price by bill and a dearer one "in truck". In 1702 the planters objected to paying "their contracted debts at Bill price".
+
+**The Kakatiyas, 1228–1321: the Deccan gadyāṇa (`X-INU`), dotted.** Earlier they were left blank because it is disputed whose the gold coins are. Their inscriptions settle that the gadyāṇa, also called māḍa, was what taxes and dues were paid in:
+
+- **1228,** Warangal: merchants' dues by the māḍa of goods, and a grant in "Ciravida-gadyanas" (_Epigraphia Telanganica_ II, no. 151).
+- **1244–45,** Motupalli: Ganapati's own tariff on sea trade, in gadyāṇas and a smaller coin ([_Epigraphia Indica_ XII](https://jainqq.org/pagetext/Epigraphia_Indica_Vol_12/032566/238), p. 197).
+- **1269, 1278, 1296, 1321:** dues by the māḍa, a gadyāṇa a month to a temple, a tax of 80 māḍas a year, 10 māḍas of sales tax ([_Epigraphia Telanganica_ III](https://www.mcrhrdi.gov.in/images/epigraphia/Vol-III.pdf), nos. 24, 58, 163 and 309).
+- **The value is the Yadavas',** next door. The Kakatiya coin's own weight isn't settled; the same volume (p. 214) calls it "a coin in base gold" of ten small coins. The map's note says so. 1177–1227 stays blank.
+
+**The Eastern Karakhanids, 1046–1138: shown to be money, but without a value, so not drawn.** Land at Yarkand was sold between private people for dirhams or _yarmaqs_: 800 yarmaqs (late 11th century), [500 dirhams "in the currency of Kāshgar"](https://www.invisible-east.org/corpus/150/) (1096), 700 (1112), 4,600 (1114) and [27,000 "of the currency of the cities of Kāšġar and Yārkanda"](https://www.invisible-east.org/corpus/139/) (1135). That meets the rule on payment among themselves. No weight or metal was found for the coin. A currency without a value needs the user's decision (`build-summary.test.ts`).
+
+**The Maitrakas, 476–731: still blank.** A [charter](https://jainqq.org/pagetext/Epigraphia_Indica_Vol_30/032584/240) of 592, if its era is the Vikrama, sets fines and boat duties in silver _rūpakas_ (_Epigraphia Indica_ XXX, no. 30). It was issued at Lohāṭa, in Gujarat or Kathiawar, by a lord whose overlord isn't certain. Their coins weigh 1.8 to 2 g by catalogue entries seen only in search extracts. No fineness was found, and the later ones are said to be plated copper.
+
+**The Indo-Parthians, 1–90: still blank.** No assay was found outside Numista, and no payment inside the state.
+
+**Would strengthen it:** the returns of 1703–7, 1710–11, 1716 and 1718; Gronke (_BSOAS_ 49, 1986) and Erdal (_BSOAS_ 47, 1984) on the Yarkand deeds; a catalogue of Kashgar's copper coins with weights; an assay of Valabhi's silver.
+
 ## Newfoundland's cod (2027-01-01, R-175)
 
 **A new currency: dried cod by the quintal of 112 lb (`X-NFC`), 1681–1901, dotted over Newfoundland and Labrador.** Residents owed it to each other and to the merchants who supplied them, so it meets the rule on payment among themselves.
@@ -4866,20 +4910,20 @@ The user asked what the Xianbei used as money, and whether they used the Han's c
 | Years            | Price of a quintal                                                                                | Source                                                                                                                                                       | Tier |
 | ---------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---- |
 | 1681–1702        | 7.8 to 13.5 shillings sterling, best grade, six years                                             | Pope, table 1.1, p. 24, read on the page image                                                                                                               | C, D |
-| 1765             | 10 to 17 shillings; 13s 6d taken                                                                  | Governor Palliser, in [NL GenWeb's](https://nlgenweb.dreamhosters.com/pwr_earlynlvessels.htm) copy                                                           | E    |
+| 1765 (replaced)  | 10 to 17 shillings; 13s 6d taken                                                                  | Governor Palliser, in [NL GenWeb's](https://nlgenweb.dreamhosters.com/pwr_earlynlvessels.htm) copy                                                           | E    |
 | 1790, 1792, 1798 | 14s; 15s 6d; 9s                                                                                   | [Ryan 1983](https://journals.lib.unb.ca/index.php/Acadiensis/article/download/11587/12336/15581), from the Board of Trade's and the governors' papers        | D, C |
 | 1801–1833        | The middle of each year's lowest and highest; 1802 and 1806 blank                                 | [Ryan 1971](https://memorial.scholaris.ca/bitstreams/95c56296-a25d-4825-af33-1d1cc50638a3/download), table 15, p. 234, from C.O. 194, read on the page image | C    |
 | 1850–1864        | 10 to 19 shillings, the average of exports                                                        | Ryan 1971, table 36, p. 269, from the colony's _Journals_                                                                                                    | D    |
 | 1865–1901        | $2.56 to $5.32, the average of exports; 1892 blank. At $4.80 to the pound, then $4.8667 from 1895 | Ryan 1971, table 36, pp. 269–270                                                                                                                             | C    |
 
 - **Sterling or currency, 1850–64:** the table doesn't say. Sterling is assumed. In the island's currency, at 24 shillings to the sovereign, they would be a sixth less, which is the upper bound given.
-- **Between the points** the value is joined: 63 years from 1702 to 1765, and 17 from 1833 to 1850.
+- **Between the points** the value is joined, over at most 17 years (1833 to 1850), since the prices of 1700–75 were added (the section above).
 - **1813:** Ryan's table has 24 to 32 shillings, and his paper of 1983 has the best fish at 32 to 42. The table is used.
 - **Not used:** 18s in Anspach for 1795 and 20s in Griffith Williams (1765), which are values abroad or for export; Canso's 8 to 10s of the 1720s and 1730s, which is Nova Scotia.
 
 **The Spanish dollar there, 1775–1824: kept, but coin was scarce.** Anspach, on the island from 1799 to 1812, says of Christmas boxes that they are "not in coin, for this is not in common use there" ([1819](https://archive.org/details/ahistoryislandn00anspgoog), p. 476). That agrees with Chalmers, who calls the dollar almost the only _coin_, beside barter. No dated account of dollars passing was found.
 
-**Would strengthen it:** Lydon's table of Newfoundland prices, 1700–75, from C.O. 194 and C.O. 390 (_Fish and Flour for Gold_; the library's site refuses scripts); Palliser's own _Remarks_ of 18 December 1765 (on Canadiana, which bars AI tools, and on the Digital Archive of Ontario, which refuses scripts); the HMAP dataset of the returns of 1675–98 (Hull refuses scripts); Head, _Eighteenth Century Newfoundland_ (1976).
+**Would strengthen it:** Palliser's own _Remarks_ of 18 December 1765 (on Canadiana, which bars AI tools, and on the Digital Archive of Ontario, which refuses scripts); the HMAP dataset of the returns of 1675–98 (Hull refuses scripts); Head, _Eighteenth Century Newfoundland_ (1976).
 
 **Kazakhs.** Levshin's account of the laws kept under Tauke (khan from about 1680) is now on the page of the Kazakh sheep: a thousand sheep for a man's life, and a yearly twentieth of a man's goods to the khan and the chiefs ([French edition of 1840](https://archive.org/details/b33488174), pp. 399–401). It shows payment among themselves and to their own rulers. The sheep's years don't change. The blank of 1468–1599 stays: Kazakhs told him that the laws were much older than Tauke, but nothing dates them.
 
