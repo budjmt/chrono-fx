@@ -13720,6 +13720,52 @@ const abbasi = (
 	cites,
 	source: 'poole-1887'
 });
+/**
+ * The first Qajars, by Album's standards of the silver coinage in nokhod to the tūmān (R-174). He dates
+ * them by the Muslim year: 480 to AH 1213 (1798–99), 432 to 1232 (1816–17), 384 to 1240 (1824–25).
+ */
+const ALBUM_QAJAR = (page: number, quote: string | string[]) => book('album-2011', page, quote);
+const qajar = (years: [Year, Year], nokhod: number, how: string, cites: Citation[]): Standard => ({
+	years,
+	grams: nokhod * 0.192,
+	tier: 'C',
+	how: `${how} At 0.192 g to the nokhod that is ${(nokhod * 0.192).toFixed(1)} g of silver to the tūmān (derived, the silver taken as pure).`,
+	cites: [
+		...cites,
+		ALBUM_QAJAR(275, 'about 0.192g according to the present canonical mithqal of 4.61g')
+	],
+	source: 'album-2011'
+});
+const QAJAR_SILVER: Standard[] = [
+	qajar(
+		[1797, 1798],
+		480,
+		'The last coins of Agha Muhammad Khan and the first of Fath-ʿAli Shah were struck at 480 nokhod to the tūmān.',
+		[ALBUM_QAJAR(292, 'with the toman reduced to 480 nokhod')]
+	),
+	qajar(
+		[1799, 1816],
+		432,
+		'Fath-ʿAli Shah’s silver was struck at 432 nokhod to the tūmān. His gold tūmān fell from 6.14 g to 4.61 g in the same years: worth about 15% more than the silver at first and 14% less by the end, at 15½ to 1.',
+		[
+			ALBUM_QAJAR(293, [
+				'to standard of 432 nokhod for the toman (1 riyal = 10.36g), used 1213-1218',
+				'standard of 432 nokhod, used 1222-1232'
+			])
+		]
+	),
+	qajar(
+		[1817, 1824],
+		384,
+		'Fath-ʿAli Shah’s silver was struck at 384 nokhod to the tūmān, and his gold tūmān at 4.61 g, the same value within about 5%.',
+		[
+			ALBUM_QAJAR(
+				293,
+				'standard reduced to 384 nokhod for the toman (1 riyal = 9.21g), used 1232-1240'
+			)
+		]
+	)
+];
 const TUMAN_SILVER: Standard[] = [
 	abbasi(
 		[1629, 1641],
@@ -13773,7 +13819,8 @@ const TUMAN_SILVER: Standard[] = [
 		'E',
 		'Karim Khan began with Nader Shah’s rupee and ʿabbāsī and later changed them, in which year isn’t recorded; Nader’s 72 grains are carried on.',
 		[POOLE('but Kerim Khan after a time issued the')]
-	)
+	),
+	...QAJAR_SILVER
 ];
 
 const TUMAN_STANDARDS: Standard[] = [
@@ -13824,29 +13871,6 @@ const TUMAN_STANDARDS: Standard[] = [
 			])
 		],
 		source: 'fragner-1987'
-	},
-	{
-		years: [1800, 1816],
-		grams: 95 * GRAIN,
-		tier: 'D',
-		how: 'Fath-ʿAli Shah’s first gold tūmān weighs about 95 grains, 6.16 g (derived, the gold taken as fine). The coins are “of early dates”; the years are approximate.',
-		cites: [POOLE('be the piece which weighs about 95 grs.')],
-		source: 'poole-1887'
-	},
-	{
-		years: [1817, 1824],
-		grams: Math.sqrt(95 * 70) * GRAIN,
-		low: 70 * GRAIN,
-		high: 95 * GRAIN,
-		tier: 'E',
-		how: 'An estimate, 5.28 g of gold: midway between Fath-ʿAli Shah’s first tūmān, about 95 grains, and his second issue’s 70 grains, at the close of the 30th year of his reign (derived).',
-		cites: [
-			POOLE([
-				'be the piece which weighs about 95 grs.',
-				'the Tuman of 70 grs., soon reduced to 53 grs.'
-			])
-		],
-		source: 'poole-1887'
 	}
 ];
 const DUCAT = (quote: string | string[]) => doc('enwiki-ducat', quote);

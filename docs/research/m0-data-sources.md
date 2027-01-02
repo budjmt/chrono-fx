@@ -8221,8 +8221,10 @@ The converter was asked for every year from 1800 again. Years before 1800 are an
   Capt. Biscoe's report of 1879–80; read on the page image). 1837–56, D: Vigne's two-thirds. 1858–78 and 1881–97, D: midway.
 - **Tibetan tangka (`X-XTB`), 1800–1880.** 1879–80, C: six annas (Kishen Singh, in Rhodes 1983, p. 4). 1800–78, D: the same in silver, 4.01 g.
   The coins of about 5.2 g at two-thirds fine hold 3.5 g.
-- **Iranian tūmān (`X-IRT`), 1800–1824.** 95 grains of gold to 1816, D; midway to the later 70 grains, E (Poole 1887, pp. lxiv–lxv).
-  The series now also joins 1787–99 to 1786's coin.
+- **Iranian tūmān (`X-IRT`), 1797–1824, C** (1800–16 was D, 1817–24 E). Silver at 480 nokhod to the tūmān in 1797–98, 432 in 1799–1816 and 384 in 1817–24 (Album 2011, pp. 292–293,
+  who dates them by the Muslim year), at 0.192 g: 92.2, 82.9 and 73.7 g. It replaces Poole's gold coin of 95 grains "of early dates" and an estimate after it.
+  Album's gold tūmān fell from 6.14 g (to 1806) to 4.61 g (from 1815), 15% above the silver at first and 14% below it later, at 15½ to 1. 1787–96 joins 1786's coin to these.
+  Album's Zand and early Qajar standards (960, 800, 600 and 528 nokhod, AH 1181–1211) aren't used: he calls them "not yet fully understood" (p. 288), and Fragner's gold coin stands.
 - **Cowries.** `X-MLC`: 3,000 to the Spanish dollar (Barth, 1853–54) and 4,500 in 1880 (Lenz 1884, vol. 2, p. 156), D; 500 to the franc at
   Koulikoro in 1889–90 (Jaime 1894), D; between and after, E. In gold this is less than half of Hogendorn and Johnson's 1850 figure,
   since gold was cheap at Timbuktu. `X-NGC` 1896–1900 and `X-INW` 1846–60: the last rate carried forward, E.
@@ -8498,7 +8500,7 @@ found in sources (`FOUND`), known values carried up to about 50 years (`CARRIED`
 - **Persia's tūmān (`X-IRT`), 1501–1628, C.** Album's _Checklist_ (2011), pp. 275–279, gives each standard in nokhod to the tūmān:
   9,600, 8,100, 6,400, 5,400, 4,800, 3,000, 2,400 and 2,000. At his 0.192 g to the nokhod, 1,843 g falls to 384 g, next to Poole's
   389 g for 1629. This replaces the gold point of 1552, which would have made gold only five times as dear as silver. Album also has standards for
-  1719–1824, not used here.
+  1719–1824; those from 1797 are used [under R-174](#the-yang-the-kabul-rupee-and-others-18001900-2027-01-02-r-174).
 - **Poland's złoty (`X-PLO`), 1601–1700, C.** Mikołajczyk (1980), tables 5 and 10 (pp. 14, 35), read on the page images. The mint ordinances of 1604–1627
   take it from 18.9 g to 9.1 g. From 1627 it is the talar of 25.225 g at its market price: 3, then 6, 7 and 7½ złoty. From 1663 that is in copper money; in silver
   money it was 3½ to 4, the high end.

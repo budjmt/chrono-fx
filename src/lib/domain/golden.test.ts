@@ -4273,8 +4273,15 @@ describe('golden: data backlog (2026-11-30)', () => {
 		}
 		const grams = (id: string, y: number, metal: string) =>
 			amount(run(1, id, y, metal, y, 'cti')) * 31.1034768;
-		near(grams('X-IRT', 1810, 'XAU'), 95 * 0.0648, 1e-4);
-		near(grams('X-IRT', 1820, 'XAU'), Math.sqrt(95 * 70) * 0.0648, 1e-4);
+		// Album's silver standards, in nokhod of 0.192 g (R-174).
+		for (const [y, nokhod] of [
+			[1798, 480],
+			[1810, 432],
+			[1820, 384]
+		] as const) {
+			near(grams('X-IRT', y, 'XAG'), nokhod * 0.192, 1e-4);
+			expect(at('X-IRT', y, 'XAG')).toMatchObject({ tier: 'C' });
+		}
 		near(grams('X-XTB', 1850, 'XAG'), (6 / 16) * 165 * 0.0648, 1e-4);
 		for (const [id, y] of [
 			['X-MAF', 1815],
