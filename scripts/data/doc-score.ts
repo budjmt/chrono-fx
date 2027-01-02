@@ -136,8 +136,13 @@ export function scoreDoc(
 		c.validTo === undefined || !!s?.successors?.length || !!details.endings?.[c.id],
 		'what it became'
 	);
-	// 1: data to convert with.
-	add(1, !!s?.prices.length || !!s?.fx.length, 'price or exchange-rate data');
+	// 1: data to convert with: prices, a rate to the dollar, or what older money is valued by (its
+	// metal, wheat, barley or days of work).
+	add(
+		1,
+		!!s?.prices.length || !!s?.fx.length || !!Object.keys(s?.goods ?? {}).length,
+		'data to convert with'
+	);
 	void catalog;
 	return { id: c.id, name: c.name, score, grade: gradeOf(score), missing };
 }

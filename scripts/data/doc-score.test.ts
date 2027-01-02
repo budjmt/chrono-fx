@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { baseName, statesItsYears, yearInText } from './doc-score.js';
+import type { Catalog, Currency, Details, Summary } from '../../src/lib/domain/types.js';
+import { baseName, scoreDoc, statesItsYears, yearInText } from './doc-score.js';
 import { PLACES } from './overrides.js';
 
 describe('baseName', () => {
@@ -61,6 +62,24 @@ describe('statesItsYears', () => {
 		expect(statesItsYears(-322, -30, 'until 30 bc')).toBe(true);
 		expect(statesItsYears(1975, undefined, 'still in use')).toBe(false);
 		expect(statesItsYears(undefined, undefined, 'a troy ounce of silver')).toBe(true);
+	});
+});
+
+describe('scoreDoc', () => {
+	const lacks = (summary: object) =>
+		scoreDoc(
+			{ id: 'X', name: 'Shekel', issuers: [] } as unknown as Currency,
+			{} as Catalog,
+			{ articles: {} } as unknown as Details,
+			{ currencies: { X: { prices: [], fx: [], ...summary } } } as unknown as Summary,
+			(t) => t
+		).missing.includes('data to convert with');
+	it('counts prices, a rate, or a value in metal or grain as data to convert with', () => {
+		expect(lacks({})).toBe(true);
+		expect(lacks({ goods: {} })).toBe(true);
+		expect(lacks({ prices: [[1900, 1910, 'B']] })).toBe(false);
+		expect(lacks({ fx: [[1900, 1910, 'B']] })).toBe(false);
+		expect(lacks({ goods: { metal: [[-2599, -60, 'C']] } })).toBe(false);
 	});
 });
 
