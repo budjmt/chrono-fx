@@ -6268,7 +6268,23 @@ figure for 1809–1814 and states no licence. Van Riel collected the prices it i
 
 **Getting the files:** the dataset's site checks for bots, so scripts can't download it. They were downloaded in the user's own browser, where the check clears by itself. The copies are in `.cache/books/van-riel-2021/`.
 
-**Not checked:** Clio Infra's Dutch rates for 1499–1799. Van Zanden's own index for those years was on the IISH's site, which is now closed.
+**Checked later the same day: Clio Infra's Dutch rates for 1499–1799.** They are sound to about 1790, and miss part of a rise in 1795. So the join at 1800 sets everything before it too high. Nothing is changed yet: the better index has a share-alike licence, and the user decides.
+
+- **The check:** the consumer price index by which van Zanden and van Leeuwen deflate banking and trade in [Reconstruction National Accounts of Holland, 1500–1800](https://doi.org/10.24416/UU01-NCTC93) (Utrecht University, 2018; CC BY-SA 4.0), "estimatesHolland1510-1807.xlsx", sheet "banking", column B, marked "is cpi". It has every year from 1503 to 1807. The workbook doesn't say what it is made from. It may share its sources with Clio Infra's, so their agreement is not independent proof.
+- **1510s to 1780s:** with the two set level over 1750–1799, each decade's mean is within 5% of Clio Infra's, but for the 1680s (10% lower).
+- **1795:** van Zanden's prices for 1795–1799 stand 23% above those of 1785–1794, Britain's 27% and Clio Infra's 10%. His bread rises by 41% from 1794 to 1795.
+- **The overlap with van Riel, 1800–1807:** the two move together, within 2.6% in every year.
+- **So joined over those eight years,** prices of 1510–1794 would be 16% lower, and a guilder of those years would come to 1.20 times as much in today's money (1.24 in 1750, 1.04 in 1799). British prices, which give 1.41 times the guilder's own result, would then give about 1.18 (all **derived**).
+
+| Rise in prices, 1780–94 to 1800–07 | Factor |
+| ---------------------------------- | ------ |
+| Van Zanden                         | 1.46   |
+| The app (Clio Infra, van Riel)     | 1.25   |
+| Britain                            | 1.58   |
+
+**The choice:** (1) keep Clio Infra's yearly rates (CC0) to 1794 and take from van Zanden only the figures that carry them across 1795–1807, cited as facts; or (2) use the whole index for 1503–1799, which would put share-alike data in what the app ships, as was avoided for the Macrohistory database. Recommended: (1). The yearly figures it gives up differ little.
+
+**Getting the file:** the same site and the same check as for van Riel's, in the user's own browser. The copy is in `.cache/books/van-zanden-van-leeuwen-2018/`. The IISH's page with van Zanden's first index is closed, and the Internet Archive refused our requests as automated.
 
 ## Rates and prices for 2026 (2027-01-01, R-183)
 
