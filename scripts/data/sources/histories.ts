@@ -3654,6 +3654,15 @@ export const HISTORIES: History[] = [
 		id: 'X-XOX',
 		excerpts: [
 			en(
+				read(
+					'Homer, Iliad, book 2 (trans. A. Lang, W. Leaf and E. Myers), on Athena’s aegis as the Greeks are marshalled for battle',
+					'https://www.gutenberg.org/ebooks/3059',
+					[
+						'bright-eyed Athene in the midst, bearing the holy aegis that knoweth neither age nor death, whereon wave an hundred tassels of pure gold, all deftly woven and each one an hundred oxen worth.'
+					]
+				)
+			),
+			en(
 				doc(
 					'ridgeway-1892',
 					'in Homer, all values are expressed in so many oxen, as “golden arms for brazen, those worth one hundred beeves, for those worth nine beeves'
@@ -10436,6 +10445,17 @@ export const HISTORIES: History[] = [
 		id: 'X-GAC',
 		excerpts: [
 			en(
+				read(
+					'McCall, H. (1811–16). The History of Georgia (reprint, Atlanta: Caldwell, 1909), pp. 198, 350, 470 (on 1761, 1777 and 1780, when the governor was fleeing the British; a quire is 24 or 25 sheets; read on the page images)',
+					'https://archive.org/details/historyofgeorgia00mcca',
+					[
+						'bills of credit to the amount of seven thousand four hundred and ten pounds sterling were put in circulation, and ways and means applied for keeping up its credit. The good effects of this policy were soon experienced: thirty-seven vessels were fully freighted in one year',
+						'Another proclamation was issued, inflicting fines and penalties upon those who should be found guilty of undervaluing the state bills of credit; but as there was no fund for the ultimate redemption of the paper money, its value lessened every day.',
+						"The value of paper money was at that time so much reduced, that the governor dealt it out by the quire for a night's lodging of his party; and if the fare was any thing extraordinary, the landlord was compensated with two quires; for which the treasurer required a draft made out in due form, and signed by the governor."
+					]
+				)
+			),
+			en(
 				doc(
 					'enwiki-georgia-pound',
 					'The pound was the currency of Georgia until 1793. Initially, sterling coin circulated. This was supplemented from 1735 with local paper money denominated in £sd, with 1 pound = 20 shillings = 240 pence.'
@@ -14344,6 +14364,15 @@ export const HISTORIES: History[] = [
 					'in Greek was “white,” and it was consequently applied to “white” silver coins rather than to billon ones, which tend to be dark gray',
 					'Trapezuntine aspers had fallen in weight to 1.3 g and were seriously debased, so that in the 1430s they were reckoned between 30 and 40 to the hyperpyron'
 				])
+			),
+			en(
+				read(
+					'Wroth, W. (1911). Catalogue of the Coins of the Vandals, Ostrogoths and Lombards, and of the Empires of Thessalonica, Nicaea and Trebizond in the British Museum. London, p. lxxxvi (read on the page image)',
+					'https://archive.org/details/catalogueofcoins00britrich',
+					[
+						'The obverse type is always a figure of the reigning emperor. The reverse type, invariably on the aspers and its divisions, and often on the bronze, relates to St. Eugenius, who was a native of Trebizond martyred under Diocletian, and who had long been venerated as the patron-saint of the city. In the early days of the Empire, when under Andronicus I, Trebizond was beset by the Seljūk sultan, the city had been saved by the intervention of the saint, whose head was carried by the hegoumenos of his convent in solemn procession round the walls.'
+					]
+				)
 			)
 		]
 	},

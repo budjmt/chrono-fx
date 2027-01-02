@@ -75,6 +75,25 @@ export const GOODS_HISTORIES: Record<CurrencyId, Passage[]> = {
 				]
 			)
 		),
+		// 1823: a present to the ship's carpenter who had built the sheikh a chair.
+		en(
+			read(
+				'Denham, D., & Clapperton, H. (1826). Narrative of Travels and Discoveries in Northern and Central Africa. Boston: Cummings, Hilliard, p. 154 (at Kuka in Bornu in 1823; Hillman was the expedition’s carpenter; “gubbuk” is the gabaga; read on the page image)',
+				'https://archive.org/details/narrativetravel00browgoog',
+				[
+					"On one occasion, after he had finished a large chair, which pleased the sheikh excessively, he sent him a bag of gubbuk (money of the country): this, after inquiring what it was, he returned with the true and honest pride of an English seaman, saying, “No! the king of England pays me—I don't want that; but I am much obliged to the sheikh, nevertheless.”"
+				]
+			)
+		),
+		en(
+			read(
+				'Denham, D., & Clapperton, H. (1826). Narrative of Travels and Discoveries in Northern and Central Africa (2nd ed.), vol. II. London: John Murray, p. 157 (read on the page image)',
+				'https://archive.org/details/narrativetravel01salagoog',
+				[
+					'The money of Bornou is the manufacture of the country. Strips of cotton, about three inches wide, and a yard in length, are called gubbuk; and three, four, and five of these, according to their texture, go to a rottala. Ten rottala are now equal to a dollar.'
+				]
+			)
+		),
 		// 1851: a village market, then the capital's.
 		en(
 			read(

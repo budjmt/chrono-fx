@@ -8893,3 +8893,17 @@ The passages from books were read on the page images; the _Eryxias_ and Franklin
 | `X-ITR` | Story, 1876: the papal lottery’s stakes and prizes, and its dowries of 40 scudi                                            | 132, 150 |
 
 Opened without finding a usable passage: Clavijo (Markham, 1859) for Trebizond’s asper; Busbecq (1881), whose ducats aren’t said to be Hungarian.
+
+## Four more short pages, from Athena’s tassels to money by the quire (2027-01-02, R-128)
+
+Read on the page images, except the _Iliad_, which is Project Gutenberg’s text.
+
+| Page    | Added                                                                                                              | Pages         |
+| ------- | ------------------------------------------------------------------------------------------------------------------ | ------------- |
+| `X-XOX` | The _Iliad_, book 2: a hundred gold tassels, each worth a hundred oxen. Its prices of people in oxen were left out | –             |
+| `X-XTA` | Wroth, 1911: St Eugenius, whose figure every asper of Trebizond carries                                            | lxxxvi        |
+| `X-GAC` | McCall, 1811–16: Georgia’s bills in 1761, 1777 and 1780                                                            | 198, 350, 470 |
+| `X-NGK` | Denham, 1826: the strips’ size and count in Bornu, and a carpenter who turned down a bagful                        | 157; 154      |
+
+Denham’s 3 to 5 strips to a rottala and 10 rottala to a dollar make 30 to 50 strips to a dollar (derived). Opened without finding a usable passage: Finlay (1851) for Trebizond,
+Smyth (1824) for Sicily beyond its table of coins, Tooke (1800) for the assignat rouble, and Jones (1883) for Georgia.
