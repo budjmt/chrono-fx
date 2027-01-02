@@ -19474,6 +19474,36 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		)
 	},
 	// R-057
+	'X-XTA': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'The Vazelon monastery’s book of deeds, leaf 10 verso, act 24 (a sale of about 1260, copied in the early 15th century), photographed in Uspensky and Beneshevich, Вазелонские акты (Leningrad, 1927), plate 3',
+			'https://archive.org/details/vazelonskieakty42/page/n290',
+			'ζημιωθῆν(αι) ἄσπ(ρα) κδʹ'
+		)
+	},
+	// R-057
+	'X-XAD': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Receipt for poll tax, al-Ashmunein (Egypt), Babeh 344 AH (October 953), Papyrus Erzherzog Rainer no. 8347, in Karabacek, Mittheilungen aus der Sammlung der Papyrus Erzherzog Rainer II/III (Vienna, 1887), p. 162',
+			'https://archive.org/details/mittheilungenausoste_2/page/n169',
+			'نجم بابه د γʹηʹ'
+		)
+	},
+	// R-057
+	'X-XUD': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Tax account of Aphrodito (Egypt), 699–705, headed with the name of the Umayyad governor ʿAbd al-ʿAzīz, P. Lond. IV 1412, line 13, in Bell, Greek Papyri in the British Museum IV (London, 1910), p. 87',
+			'https://archive.org/details/greekpapyriinbri04brituoft/page/n138',
+			'αριᶿ νᵒ ͵αυλδ'
+		)
+	},
+	// R-057
 	'X-XTB': {
 		position: 'before',
 		space: true,
@@ -22503,6 +22533,51 @@ export const CITED_SYMBOLS: Record<
 			'Een klein Exemplaar, .. Rop. 5'
 		),
 		note: 'Short for ropyen, rupees; the same page has “Java Rupees” in English. The books were to be paid for in paper money. In English the Gazette also prints “Rs.” (21 January 1815), and the Bataviasche Courant of 7 September 1816 has the word in full, “2½ Ropy”.'
+	},
+	// R-057
+	'X-XTA': {
+		symbol: 'ἄσπ.',
+		cite: read(
+			'The Vazelon monastery’s book of deeds, leaf 10 verso, act 24 (a sale of about 1260, copied in the early 15th century), photographed in Uspensky and Beneshevich, Вазелонские акты (Leningrad, 1927), plate 3',
+			'https://archive.org/details/vazelonskieakty42/page/n290',
+			'ζημιωθῆν(αι) ἄσπ(ρα) κδʹ'
+		),
+		also: read(
+			'The same act in print: Uspensky and Beneshevich, Вазелонские акты (Leningrad, 1927), p. 10',
+			'https://archive.org/details/vazelonskieakty42/page/n19',
+			'οἷος δὲ φανεῖ εἰς ἀναζήτησιν, ὀφείλει ζημιωθῆναι ἄσπρα κδʹ.'
+		),
+		note: 'Short for aspra, aspers: the scribe writes ἄ with σπ above it and a stroke for the missing end. Leaves 55 verso and 57 verso of the book have it too. The app sets the letters on one line.'
+	},
+	// R-057
+	'X-XAD': {
+		symbol: 'د',
+		cite: read(
+			'Receipt for poll tax, al-Ashmunein (Egypt), Babeh 344 AH (October 953), Papyrus Erzherzog Rainer no. 8347, in Karabacek, Mittheilungen aus der Sammlung der Papyrus Erzherzog Rainer II/III (Vienna, 1887), p. 162',
+			'https://archive.org/details/mittheilungenausoste_2/page/n169',
+			'نجم بابه د γʹηʹ'
+		),
+		also: read(
+			'Karabacek on that receipt, the same volume, p. 163',
+			'https://archive.org/details/mittheilungenausoste_2/page/n170',
+			'Das د vor der ausgeworfenen Ratensumme ist die gebräuchliche Abkürzung für دينار Dînâr.'
+		),
+		note: 'The first letter of dīnār, before the sum: a third and an eighth of a dinar, in Greek numerals. Egypt’s rulers then recognised the Abbasid caliph. On the photograph (plate III, no. 2) the letter is a small stroke; the reading is the editor’s.'
+	},
+	// R-057
+	'X-XUD': {
+		symbol: 'νᵒ',
+		cite: read(
+			'Tax account of Aphrodito (Egypt), 699–705, headed with the name of the Umayyad governor ʿAbd al-ʿAzīz, P. Lond. IV 1412, line 13, in Bell, Greek Papyri in the British Museum IV (London, 1910), p. 87',
+			'https://archive.org/details/greekpapyriinbri04brituoft/page/n138',
+			'αριᶿ νᵒ ͵αυλδ'
+		),
+		also: read(
+			'Bell on the sign, the same volume, p. 86',
+			'https://archive.org/details/greekpapyriinbri04brituoft/page/n137',
+			'the symbol νᵒ for νομίσματα'
+		),
+		note: 'Short for nomismata, gold coins: the tax office in Egypt still kept its accounts in Greek, and used the Greek name for dinars and older solidi alike. The line counts 1,434 of them. Bell prints the letters without accents, as written.'
 	},
 	// R-057
 	'X-XTB': {

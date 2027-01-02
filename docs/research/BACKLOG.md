@@ -4864,6 +4864,24 @@ Gazette's issues on the Internet Archive are open; some of the Courant's are not
 - **Others:** the Madras Almanac of 1815 has "Arcot Rupees" in full (X-INQ). Two Russian books on Bukhara have "тенговъ" in full (X-UZB).
   Three Portuguese collections gave no short form of the libra (X-PTL), and Mertens and Torfs III none of the groot (X-BEB).
 
+**2027-01-01 by Claude Code (twelfth pass): three more signs**, each read on the page image. 101 currencies still have no sign
+(new currencies have joined the catalogue since the last count). Editions that photograph the manuscript are the way in: the printed text
+writes the word out, and the photograph shows how it was shortened.
+
+- **Trebizond asper (X-XTA) `ἄσπ.`:** the Vazelon monastery's book of deeds, main hand of the early 15th century, in Uspensky and Beneshevich
+  (1927), item `vazelonskieakty42`. The edition prints "ἄσπρα"; plates 3, 6 and 7 (leaves 10v, 55v, 57v) show ἄ with σπ above it and a stroke.
+- **Abbasid dinar (X-XAD) `د`:** a poll-tax receipt of October 953 from al-Ashmunein, in Karabacek, Mittheilungen Papyrus Erzherzog Rainer
+  II/III, pp. 162–163, who calls it the usual abbreviation. On plate III the letter is only a small stroke, so the reading is his.
+- **Umayyad dinar (X-XUD) `νᵒ`:** the Greek tax accounts of Aphrodito, 699–705, P. Lond. IV 1412, pp. 86–87. Unicode has no raised
+  Greek omicron, so the sign has the raised Latin o.
+
+Looked for and not found: **Serbian dinar (X-RSM)**: the charters in Stojanović and in Miklosich's Monumenta Serbica have "динара" in full, as far
+as their garbled text layers show. **Costa Rican real (X-CRR)**: the laws of 1839–40 and of the 1850s write "reales" in full; the volumes for
+1842–50 weren't found. **Hyperpyron and stavraton (X-XBH, X-XBT)**: the deeds of Mount Athos with plates aren't open on the Internet Archive.
+
+Leads: the Fatimid dinar (X-EGF) has the whole word; Karabacek no. 5 (1036, plate III) uses a shorter sign for it. For the Abbasid and Umayyad
+dirham (X-XAH, X-XDH), try the same volumes. Grohmann's Arabic Papyri in the Egyptian Library is lending-only on the Internet Archive.
+
 <a id="r-058"></a>
 
 ### R-058 · Pre-decimal subdivisions and former country names
