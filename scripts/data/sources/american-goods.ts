@@ -731,6 +731,30 @@ export const CHAQUIRA_NOT_SHELL = SALOMON(
 	175,
 	'Difícilmente uno puede suponer que cualquier observador, mucho menos todos ellos, confundiera concha con hueso'
 );
+/** Bone, in a report on a district that took in the Pasto towns of Carchi (Huaca, Tuza, Puntal and Tulcán). */
+export const CHAQUIRA_BONE = read(
+	`Paz Ponce de León, S. de (1582). Relación y descripción de los pueblos del partido de Otavalo, in ${QUITO_REPORTS}, p. 111`,
+	'https://archive.org/details/b24871771_0003/page/n158',
+	[
+		'Los pueblos de todo este corregimiento tenían antiguamente en cada pueblo ó parcialidad su cacique',
+		'eceto de los indios mercaderes, que estos no servian á sus caciques como los demas, sólo pagaban tributo de oro y mantas y chaquira de hueso blanco ó colorado.'
+	]
+);
+export const CHAQUIRA_BONE_TOWNS = read(
+	`Paz Ponce de León, S. de (1582). Relación y descripción de los pueblos del partido de Otavalo, in ${QUITO_REPORTS}, p. 107`,
+	'https://archive.org/details/b24871771_0003/page/n154',
+	'Hay en el distrito de mi corregimiento otros dos pueblos llamados Los Tulcanes'
+);
+/** Salomon quotes Cieza for the Pastos' beads; Cieza wrote it of Petecuy's people, in the chapter on Cali's towns. */
+export const CHAQUIRA_CIEZA = SALOMON(
+	362,
+	'descrita localmente por Cieza como “grandes ramales de pequeñas cuentas de hueso menudas, blancas y coloradas, que llaman chaquira”'
+);
+export const CHAQUIRA_CALI = read(
+	'Cieza de León, P. de (1553). La crónica del Perú, chapter 28, on the towns subject to Cali. Madrid: Calpe, 1922, p. 93',
+	'https://archive.org/details/lacrnicadelper00ciez/page/n132',
+	'Traen atados grandes ramales de cuentas de hueso menudas, blancas y coloradas, que llaman chaquira.'
+);
 /** The first of his passages on their page, which cites them all together. */
 export const CHAQUIRA_FIRST = SALOMON('174 and 361–62', RED_OR_WHITE);
 /** A settler's evidence of 1570, on the Pastos' markets. */

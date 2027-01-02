@@ -3654,6 +3654,7 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   be tied to the money with reasonable certainty. No rate changed. Leads left: Landázuri (1989) and the archive's papers.
   2027-01-01: bead pictures searched again. `X-ECQ` shows a string of bone beads from the Quijos' country (Paris, as fair use, the user's decision). `X-COQ`: still none. Berkeley's necklace from a Carchi grave is of shell and has no photograph (OUTREACH 38); Groot and Hooykaas (1991) have one bone bead, of about the 6th century. A shell string attributed to Nariño (Museo del Oro, K01110) is in the gallery, and not the main picture (the user's decision).
   2027-01-01: Cárdenas-Arroyo's _Arqueología del valle de Atríz_ (2020) read. It names bone beads from Maridíaz, in Pasto, without a picture, grave or date (OUTREACH 39). Its one dated grave with shell beads is of 1324–1440, so shell in the money's time is no longer supported. No rate or picture changed.
+  2027-01-02: looked for again, without a picture. The governor of Otavalo's report of 1582, on a district that took in the Pasto towns of Carchi, says "chaquira de hueso blanco ó colorado"; it is now in the app's note. Salomon's quotation from Cieza for the Pastos is about Cali. Leads: Bernal Vélez (1998, 2000), from the tribute books' microfilm, and the wills of Tuza in Landázuri (1995).
   <a id="r-044"></a>
 
 **Closed 2026-12-24 by Claude Code** (commit `R-037, …: …`). A verdict for each chain the question names:

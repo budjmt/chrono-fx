@@ -1277,6 +1277,7 @@ Currencies catalogued since the last pass (R-128).
   the Banco de la República (bone necklaces, Nariño); Sweden's museums (Carchi, Nariño; its shell strings are from Chimborazo); Uhle's report on the graves of Cuasmal (_Anales de la Universidad Central_ 40, 1928), which has no bone beads;
   a survey of Pupiales (1974); and the National Museum of the American Indian, whose 27 lots from El Ángel have none of bone, and whose pictures of them are "withheld, pending review".
   Not seen: the plates of González Suárez's _Los aborígenes de Imbabura y del Carchi_ (1910), of which no open copy was found, and Madrid's CER.es, which answered "Too Many Requests".
+- **And on 2027-01-02, without a find:** the Museo del Oro's whole online catalogue, Europeana and the Digital Public Library of America. A Spanish report of 1582 says that the beads were of bone, in a district that took in Pasto towns, so a shell string is the less likely to be the money.
 - **And again, for bone beads, without a find:** the Royal Museums of Art and History in Brussels (Carchi, Ecuador; its one American necklace with bone beads is Chimú, from Peru); the museums of Cleveland and Chicago and the Victoria and Albert;
   and excavation reports from Nariño (listed in axe-money.md). The Hearst Museum's necklace from a grave in Carchi, Berkeley, 16-13951, is of shell, and its record has no photograph of it (OUTREACH 38). CER.es refused again. Yale's
   catalogue gave no answer to a script.

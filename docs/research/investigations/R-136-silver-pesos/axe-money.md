@@ -130,6 +130,16 @@ chilli. The lists of tribute themselves give amounts and no values (a thesis of 
   under Quito, and no price was found there.
 - The beads were of bone, red or white, "intercambiables por bienes de todas clases" (Salomon, p. 174) and "cuasi-monetarios" (p. 361). He
   thinks the Quijos' strings and these too much alike for chance, but takes them for two things.
+- **A report of the time says bone, for a district with Pasto towns in it (read 2027-01-02).** Sancho de Paz Ponce de León, the Spanish governor (_corregidor_) of Otavalo, wrote in 1582 of "los pueblos de todo
+  este corregimiento" that the traders once paid their lords only "tributo de oro y mantas y chaquira de hueso blanco ó colorado"
+  ([_Relaciones geográficas_ III, p. 111](https://archive.org/details/b24871771_0003/page/n158), read on the page image). The district ran north to the border of Popayán and took in Tuza, Puntal, Huaca and the
+  Tulcanes (pp. 106–107, [n154](https://archive.org/details/b24871771_0003/page/n154)). A list in Salomon has "Tulcan de los Pastos" (p. 317), and Rappaport counts Tuza's lords among the Pastos (below). So this is the best evidence on the
+  material: an official who had visited the towns, within the money's dates. Its limits: the passage speaks of the whole district and not of the Pastos by name, and of former times ("antiguamente").
+- **Salomon's own proof for the Pastos is misplaced.** For them the book quotes Cieza's "grandes ramales de … cuentas de hueso menudas, blancas y coloradas, que llaman chaquira" as a local description (pp. 174 and 362, citing p. 99 of the
+  edition of 1962). Those words are in Cieza's chapter 28, on the towns subject to Cali, of the people of the lord Petecuy
+  ([1922 edition, p. 93](https://archive.org/details/lacrnicadelper00ciez/page/n132), read on the page image). They come nowhere else in the book. Cieza's chapters on the Pastos (33 and 34) have no word of beads, bone or shell, in a search of the scanned text.
+  Salomon's other witnesses for bone are of Quito: Atienza, and the report of 1573, "cuentas coloradillas ó de hueso blanco, que ellos hacen" ([_Relaciones_ III, p. 93](https://archive.org/details/b24871771_0003/page/n140)).
+  Salomon cites the tribute book of 1570–71 for the quantities, and quotes no word of it on the material.
 - **Calero disagrees on the material:** "seeds and seashells used for beads" (p. 74), without a source. Verneau and Rivet's digs in Carchi fit both:
   one bone bead, many of shell, and seed beads in a tomb ([below](#pictures-of-the-beads)). Groot and Hooykaas name both, "cuentas de hueso y concha" (1991, p. 76), also without a source. The note gives both views. Calero too finds that the beads had "a quasi-monetary value" (p. 33).
 - After the assessment of 1570 the beads went to the lords of the towns (_caciques_), and no longer to Spaniards (Calero, p. 74).
@@ -167,7 +177,14 @@ For the shell string:
   in the Pastos' country (p. 109), and says that _chaquiras_ were among the goods the Pastos and Quillacingas owed in tribute (p. 217). Pandiaco, the town by the cemetery, paid in them too (p. 21). But it doesn't say that the beads of the
   tribute were of shell, and it nowhere speaks of money (_Arqueología del valle de Atríz_, Alzani, 2020, read from a copy in the user's cache).
 
+- Landázuri takes _chaquira_ for sea shell, "concha marina (mullu o chaquira)", brought from the coast by the river Mira (_Los curacazgos pastos prehispánicos_, Quito, 1995, p. 96, read in a page preview). The tribute lists of 1558
+  that the book prints name no material (pp. 129, 133 and 136).
+- Red beads were worn by a Pasto noble in the money's time. The will of Doña Catalina Tuza, of 1605, has "varios collares y pulseras de chaquiras … rojas y cuentas de coral". It names no material. Don Cristóbal Cuatín, also of Tuza, left two sea snails
+  (Rappaport, "Cultura material a lo largo de la frontera septentrional", [_Revista de Antropología y Arqueología_ 6(2)](https://museoelchalguar.com/wp-content/uploads/2021/07/Arqueologia-2.pdf); the wills are printed in Landázuri, pp. 183–206, not read).
+
 Against it:
+
+- The report of 1582 says bone, of a district that took in the Pasto towns of Carchi (p. 111; [above](#the-pastos-fathoms-of-beads-x-coq)).
 
 - Salomon, who gives the price used here, finds the records unanimous for bone (p. 174). He holds it "casi imposible" that the metal, bone and shell beads were one thing, and
   says that hardly any observer would take shell for bone (p. 175). In his account the red and white shell beads, _mullu_, belong to the coast.
@@ -209,6 +226,20 @@ les mêmes raisons" (p. 250), so the lack of bone beads proves little.
   the cemetery was in use from the 14th century to the 17th (p. 120), and lies by the Pastos' country. But the book gives no grave, date or picture for them. The table of animal remains (pp. 243–247) has no bone bead, and the only bone objects
   described are snuff spoons. Many pieces noted in 1987 are no longer in the collection (p. 27). The author can be asked ([OUTREACH](../../OUTREACH.md) 39).
 - **Its photographs aren't used.** Fig. 6.3 d (p. 113) shows three round shell beads from grave 14. All rights are reserved (p. iv), the grave has no date, and the doubt about shell is the same.
+
+**Looked for once more, on 2027-01-02.** Still no picture of bone beads from the Pastos' country.
+
+- **Museums:** the Museo del Oro's whole online catalogue, about 1,116 objects, lists one of bone, a Tairona staff finial. Europeana has nothing from Carchi, and for Nariño only Galician papers. The Digital Public Library of America has nothing from either.
+  Web searches for bone beads from Carchi or Nariño at the Field Museum, Penn, the American Museum of Natural History, Yale, Vienna, Leipzig, Basel, and Ecuador's museums gave no record; their own databases were not opened.
+- **Graves:** three surveys of Nariño's graves name beads of sea shell or of plant resin (_mopa-mopa_). One adds bone: in graves of the Piartal style, of about the 9th to 13th centuries, it has necklaces "de coral, concha, madera, hueso, tumbaga, piedra, oro"
+  (Cerón Solarte and others, [_Tendencias_ 9(2)](https://dialnet.unirioja.es/servlet/articulo?codigo=2968784), citing "Groot 1988:91", which its list of sources lacks). That is centuries before the money, and it has no picture. Groot's report on the La Arboleda cemetery in
+  the city of Pasto (Colcultura, 1988) is a lead, and wasn't found.
+- **Old beads were traded at the time.** In 1563 Spanish merchants of Cuenca dealt in "chaquira de guaca", beads from old graves, which Indigenous buyers prized
+  ([Caillavet, _Bulletin de l'Institut français d'études andines_ 37, 2008, p. 65](https://www.redalyc.org/pdf/126/12611728006.pdf)). Cuenca is far to the south, and no material is given. It shows that a bead's age need not rule it out as money.
+- **Chaquira was a wide word.** A lady of Otavalo left "una chaquera de plata" and another "de verde" in the sixteenth century (Caillavet, p. 67). So the word alone doesn't tell the material.
+- **Not read:** Bernal Vélez, ["La circulación de productos entre los pastos en el siglo XVI"](https://www.academia.edu/34052996/Circulaci%C3%B3n_de_productos_entre_los_Pastos_en_el_siglo_XVI.pdf) (1998, and _Arqueología del Área Intermedia_ 2, 2000), from microfilm of the
+  tribute books (AGI, Quito 22 and 60). It needs a sign-in. Its excerpt asks whether the beads were money at all: "habría que esperar equivalencias fijas". Also Caillavet, "Conchas marinas y rutas de intercambio" (1998), and Blower, "The Many Facets of Mullu" (_Andean Past_ 6, 2000), whose
+  repository has closed.
 
 **A shell string shown in the gallery since 2027-01-01.** The Museo del Oro's online catalogue (read 2027-01-01) has 28 objects of late highland Nariño ("Nariño Tardío", 600–1700), and none is of bone. Two are necklaces of shell.
 Clark Manuel Rodríguez's photographs of them are under CC BY-NC-ND 4.0, so they may be shown, but only whole.
