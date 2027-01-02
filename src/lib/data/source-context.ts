@@ -3166,7 +3166,7 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'C',
 		context:
-			'German food prices for 1881–1913 (no wider index exists), and the official comparison of 1913/14 with 1924 that carries prices across the hyperinflation.'
+			'The official comparison of German prices in 1913/14 and 1924, which carries them across the hyperinflation.'
 	},
 	'hanke-kwok-2009': {
 		group: 'prices',
@@ -3629,7 +3629,7 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'C',
 		context:
-			'German prices by Rainer Metz. For 1850–1880 the app weights his eight groups of goods, from food to rent, by what people consumed in 1913; for 1834–1849 it uses his own index, mostly of food, whose averages move as Pfister’s do.'
+			'German prices by Rainer Metz. For 1850–1912 the app weights his eight groups of goods, from food to rent, by what people consumed in 1913; for 1834–1849 it uses his own index, mostly of food, whose averages move as Pfister’s do.'
 	},
 	'pfister-2010': {
 		group: 'prices',

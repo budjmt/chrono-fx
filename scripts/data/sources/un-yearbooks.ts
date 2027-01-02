@@ -738,21 +738,14 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 	// is 130.8 × 10¹² in marks. 1923 waits for monthly data (M6).
 	{
 		// The Federal Statistical Office's own join across the hyperinflation: 1913/14 = 100 and
-		// 1924 = 130.8. Before 1914 its series is food only, the mean of ten authors' indices (p. 245).
+		// 1924 = 130.8. Its series before 1914 is food only, the mean of ten authors' indices (p. 245), and isn't used:
+		// Metz's groups of goods cover 1850–1912 (R-192).
 		area: 'DE',
 		source: 'destatis-1972',
 		where: 'section XIX, table 8, p. 250 (1913 = 100, joined to 1913/14 = 100)',
-		// prettier-ignore
-		values: {
-			1881: 74, 1882: 73, 1883: 74, 1884: 72, 1885: 74, 1886: 75, 1887: 75, 1888: 75,
-			1889: 78, 1890: 80, 1891: 81, 1892: 81, 1893: 78, 1894: 77, 1895: 76, 1896: 75,
-			1897: 76, 1898: 79, 1899: 78, 1900: 78, 1901: 79, 1902: 80, 1903: 80, 1904: 81,
-			1905: 85, 1906: 88, 1907: 89, 1908: 90, 1909: 92, 1910: 93, 1911: 96, 1912: 102,
-			1913: 100, 1924: 130.8e12
-		},
-		separate: [1881, 1924],
-		tier: () => 'C',
-		scope: (y) => (y < 1913 ? 'Food prices only: no wider index exists before 1914.' : undefined)
+		values: { 1913: 100, 1924: 130.8e12 },
+		separate: [1913, 1924],
+		tier: () => 'C'
 	},
 	{
 		// The national cost-of-living index (food, housing, heating, lighting, clothing). It starts in
@@ -876,15 +869,16 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 	{
 		// R-192. Clio's rates are mostly of food and swing nearly three times as much as Metz's. Metz's own headline index
 		// rises 1.29 times over 1870–81, his prices of eight groups of goods 1.04 and the Macrohistory database 1.07, so
-		// the groups are used from 1850. The Bundesbank's 1873–80 are Nuremberg only.
+		// the groups are used from 1850. The Bundesbank's 1873–80 are Nuremberg only. Over 1881–1913 the official food index
+		// rises 1.35 times, the groups 1.18 and Macrohistory 1.22.
 		area: 'DE',
 		source: 'rahlf-2015',
 		where: 'tables 14.4 and 10.4',
 		values: GERMANY_CPI,
-		replaces: [1834, 1880],
+		replaces: [1834, 1912],
 		chain: 'end',
 		replaced:
-			'Replaces Clio Infra’s rates to 1872, mostly of food prices, and the Bundesbank’s figures for 1873–1880, from Nuremberg alone.',
+			'Replaces Clio Infra’s rates to 1872, mostly of food prices, the Bundesbank’s figures for 1873–1880, from Nuremberg alone, and the official index for 1881–1912, of food only.',
 		tier: () => 'C',
 		scope: (y) =>
 			y < 1850

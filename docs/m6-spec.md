@@ -121,8 +121,8 @@ by official figures (1913 = 100):
 
 | Years     | Source                                                                      | Rating             |
 | --------- | --------------------------------------------------------------------------- | ------------------ |
-| 1873–80   | Bundesbank purchasing power table (Nuremberg prices)                        | C                  |
-| 1881–1913 | Federal Statistical Office (1972), p. 250: food only                        | C                  |
+| 1873–1912 | Metz's groups of goods (Rahlf 2015), from 2027-01-02 (R-192)                | C                  |
+| 1913      | Federal Statistical Office (1972), p. 250                                   | C                  |
 | 1914–19   | Bundesbank table, marked "major uncertainty", rounded to one decimal        | C                  |
 | 1920–22   | Statistisches Reichsamt (1925), p. 5: 1,044, 1,337 and 15,036               | B; D in 1920, 1922 |
 | 1924      | Federal Statistical Office (1972), p. 250: 130.8 on 1913/14, in reichsmarks | joins to BIS       |

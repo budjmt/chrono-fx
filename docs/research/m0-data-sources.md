@@ -323,7 +323,7 @@ refuse automated clients):
   for August–December 1914, then 4.86, 5.52, 6.58, 6.01, 19.76, 63.06, 104.57, 1,885.78). 1923
   (534,914 million) is excluded. Prices, replacing Clio Infra's rates (98% in 1917, −200% in 1924) on
   2026-12-03: Bundesbank purchasing power table for 1873–80 and 1914–19, Statistisches Bundesamt (1972),
-  p. 250, for 1881–1913 (food) and 1924 (130.8 on 1913/14 = 100), and the 1925 report, p. 5, for 1920–22
+  p. 250, for 1881–1913 (food; 1881–1912 replaced 2027-01-02, R-192) and 1924 (130.8 on 1913/14 = 100), and the 1925 report, p. 5, for 1920–22
   (10.44, 13.37, 150.36 on 1913/14 = 1). `separate` runs are chained to the main series at a common year
   when no break is declared; that is how 1913 reaches 1924.
 - **The join across 1923.** The Statistisches Bundesamt's 130.8 for 1924 (1913/14 = 100) is a later
@@ -7705,16 +7705,19 @@ Journal de Monaco and gouv.mc refuse scripts.
 - Tiers are unchanged: C to 1819, B from 1820. 1811 is D for its own dates, as prices in paper rose 2.4 times in it, and C for an amount that only passes through it. The rule for high inflation no longer finds the year by itself, since the index steps down there with the unit, so it is named (`AUSTRIA_HIGH_YEAR`).
 - **On the timeline:** 1811 was there, and now says that five paper gulden became one. Two events are added: the rate of 2½ to the silver gulden, held from 1820 (p. 81, note 1 to table 8), and the gulden of Austrian currency of 1858, 45 to 500 g of fine silver (Conant 1915, p. 233). 1858 is a `peg`, a parity set by law. The ordinance is of 19 September 1857, and it took effect in Lombardy–Venetia on 1 November 1858 (Italian Wikipedia, “Lira austriaca”); no day was found for Austria itself, so the event has the year alone.
 
-### Germany before 1881, Japan and France (2027-01-02, R-192)
+<a id="germany-before-1881-japan-and-france-2027-01-02-r-192"></a>
+
+### Germany before 1913, Japan and France (2027-01-02, R-192)
 
 **Germany.** One thaler came out at 6.0 times the British result in 1825 and 4.5 in 1850. Clio Infra's rates were the cause:
 mostly food, with yearly changes 2.8 times as large as Metz's (1835–72; correlation 0.69 as dated, 0.15 and 0.30 a
 year either way). Replaced:
 
-- **1850–1880 (C):** eight groups of goods (food, rent, heating, household goods, clothing, health, education, transport) from
+- **1850–1912 (C):** eight groups of goods (food, rent, heating, household goods, clothing, health, education, transport) from
   [Rahlf (2015)](https://doi.org/10.6084/m9.figshare.1450809.v1), `14_Prices.xls`, table 14.4 (Metz), weighted by 1913's consumption in
   `10_…Standard_of_Living.xls`, table 10.4 (derived). Table 10.4 gives household goods and heating as one figure, halved here, and servants
-  are left out. Joined to the official index at 1881. This also replaces the Bundesbank's 1873–80 (Nuremberg only).
+  are left out. Joined to the official index at 1913. This also replaces the Bundesbank's 1873–80 (Nuremberg only) and, on the user's
+  decision, the official index for 1881–1912 (food only; see below).
 - **1834–1849 (C):** Metz's own consumer price index (table 14.4, x0655), mostly of food, joined on the average of 1850–1859.
   1850 alone was a cheap food year, and joining there would put the 1830s and 1840s too high. So the 15 per cent step from
   1849 to 1850 is uncertain.
@@ -7734,11 +7737,18 @@ year either way). Replaced:
 | ----------------------------------- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
 | Before                              | 20.8 | 25.6 | 7.8  | 84.1 | 39.9 | 76.6 | 21.9 | 30.8 |
 | After                               | 29.2 | 27.5 | 26.8 | 37.9 | 35.7 | 34.5 | 26.0 | 27.6 |
+| After, with 1881–1912 changed too   | 25.5 | 24.1 | 23.5 | 33.1 | 31.2 | 30.1 | 22.7 | 24.1 |
 | By British prices                   | 12.4 | 12.3 | 12.4 | 14.0 | 14.4 | 16.9 | 13.8 | 14.6 |
 
-The rest of the gap is steady, 1.8 to 2.7 times. Part of it is 1881–1913, where the official index is of food only and rises 1.35 times; the
-eight groups rise 1.18 and Macrohistory 1.22. So the note that "no wider index exists before 1914" is too strong, and the groups could
-replace it. Pfister's table also runs back to 1500 and could give Germany's older money its own prices. Neither is done.
+The rest of the gap is steady, 1.6 to 2.4 times.
+
+**1881–1912, replaced the same day.** The official index (`destatis-1972`) is of food only and rises 1.35 times over 1881–1913; the eight groups
+rise 1.18 and Macrohistory 1.22. The app's note that "no wider index exists before 1914" was wrong. Only 1913 and 1924 are still taken from
+`destatis-1972`, for the join across the hyperinflation. German money of 1800–1881 is worth 12.5 per cent less in later money than before, of 1900
+8 per cent less, and of 1912 2 per cent more. The Bundesbank's purchasing power table gives 8.5 euros for a mark of 1900 against 6.6 for
+1913, which is the food index's ratio (78 per cent); the groups give 85.
+
+**Open:** Pfister's table also runs back to 1500 and could give Germany's older money its own prices, at D. The user has not decided.
 
 **Japan (unchanged).** 2.5 to 4.5 times over 1873–1913, and 3.0 and 4.9 in 1925 and 1935, so 1873–95 doesn't stand out.
 The likely reasons are an inference: low prices for the exchange rate, and silver's fall against gold. No second index for these years was found.

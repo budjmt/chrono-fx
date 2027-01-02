@@ -1929,10 +1929,10 @@ describe('golden: data backlog (2026-11-30)', () => {
 		// Official comparison: 1913/14 = 100, 1924 = 130.8.
 		expect(history.cpi.DE!.breaks).toBeUndefined();
 		near(amount(run(100, 'X-DEG', 1913, 'X-DER', 1924)), 130.8, 0.001);
-		// The Bundesbank's euros of 2025 per mark: 6.6 (1913), 8.5 (1900), 0.84 (1999, per Deutsche
-		// Mark). Compared in 1999 because the app then follows euro-area prices, not Germany's.
+		// The Bundesbank's euros of 2025 per mark: 6.6 (1913), 0.84 (1999, per Deutsche Mark). Its 8.5 for 1900
+		// follows food prices alone; eight groups of goods were 85.0 per cent of 1913's (R-192). Compared in 1999 because the app then follows euro-area prices, not Germany's.
 		near(amount(run(1, 'X-DEG', 1913, 'EUR', 1999)), 6.6 / 0.84 / 1.95583, 0.04);
-		near(amount(run(1, 'X-DEG', 1900, 'EUR', 1999)), 8.5 / 0.84 / 1.95583, 0.04);
+		near(amount(run(1, 'X-DEG', 1900, 'EUR', 1999)), 6.6 / 0.8503 / 0.84 / 1.95583, 0.04);
 		// Cost of living 13.37 times 1913/14 in 1921 (Clio Infra's rates had given 50 times).
 		near(amount(run(100, 'X-DEG', 1913, 'X-DEP', 1921)), 1337, 0.001);
 		const years = [1919, 1920, 1921, 1922];
@@ -2757,19 +2757,21 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect([2006, 2007, 2015, 2016].map((y) => seg('AR', y)[3])).toEqual(['A', 'B', 'B', 'A']);
 	});
 
-	it('takes Germany’s prices before 1881 from Metz and Pfister (R-192)', () => {
+	it('takes Germany’s prices before 1913 from Metz and Pfister (R-192)', () => {
 		const s = history.cpi.DE!;
 		const at = (y: number) => s.values[y - s.start]!;
 		// Metz, 1834 = 100: 128.26 in 1843, 95.65 in 1849.
 		near(at(1843) / at(1834), 1.2826, 1e-4);
 		near(at(1849) / at(1834), 0.9565, 1e-4);
-		// Eight groups of goods at 1913's weights: 65.08 in 1850, 81.28 in 1870 and 84.57 in 1881 (1913 = 100).
+		// Eight groups of goods at 1913's weights: 65.08 in 1850, 81.28 in 1870, 84.57 in 1881 and 85.03 in 1900 (1913 = 100).
 		near(at(1870) / at(1850), 1.24885, 1e-3);
 		near(at(1881) / at(1870), 1.04047, 1e-3);
+		near(at(1900) / at(1913), 0.85029, 1e-3);
+		near(at(1913) / at(1881), 1.18249, 1e-3);
 		// Pfister, grams of silver a basket: 666.0 in 1800, 513.4 in 1825; equal steps between 1820's 638.0 and it.
 		near(at(1825) / at(1800), 513.4 / 666.0, 1e-4);
 		near(at(1823) / at(1820), (513.4 / 638.0) ** 0.6, 1e-4);
-		expect([1825, 1850, 1881].map((y) => tierAt(s, y))).toEqual(['D', 'C', 'C']);
+		expect([1825, 1850, 1881, 1912].map((y) => tierAt(s, y))).toEqual(['D', 'C', 'C', 'C']);
 	});
 
 	it('takes Chile’s prices before 1928 from Díaz and Wagner (R-192)', () => {

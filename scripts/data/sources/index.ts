@@ -9442,7 +9442,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'rahlf-2015': {
 		id: 'rahlf-2015',
-		name: 'Rahlf (2015), German Time Series Dataset, chapter 14 (Metz): German consumer prices, 1834–1880',
+		name: 'Rahlf (2015), German Time Series Dataset, chapter 14 (Metz): German consumer prices, 1834–1912',
 		url: 'https://doi.org/10.6084/m9.figshare.1450809.v1',
 		license: 'Open download, no licence stated; figures cited with attribution',
 		ref: {
