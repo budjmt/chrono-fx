@@ -6366,7 +6366,18 @@ The user supplied the three papers that Academia.edu keeps behind a check for ro
 - **The last years** take the middle of the heavy weight. [Head (1911)](https://snible.org/coins/hn/lycia.html), p. 692, says these coins keep to it. He also gives the end: Mausolus took Lycia in 362 BCE.
 - **The map** shows today's Antalya and Muğla, dotted.
 
-**Parthia before Mithridates I: nothing found.** Gordus's table has no coins of Arsaces I, Phriapatius or Phraates I. Its four under Arsaces II stay out, as before. The 98.65% in Caley's Table XXIX is a drachm of Alexander. The value stays D.
+**Parthia before Mithridates I: five more coins, which support the value.** Oliaiy, Afarideh and Agha-Aligol (2015), [Pazhoheshha-ye Bastan Shenasi Iran 8](https://nbsh.basu.ac.ir/article_1131.html), pp. 39–52, in Persian, measured 62 Parthian coins by PIXE. Table 1 (p. 42) has three of Arsaces I, one of Arsaces II and one of Phriapatius, all from Nisa. Table 3 (pp. 46–47) gives each coin's silver by number, **without its king**. The kings can be inferred:
+
+- **Samples 1–15** are the National Museum's, by the abstract's count. Samples 1–9 agree with nine coins of Orodes II in [Khademi Nadooshan and Khazaie (2011)](https://www.iansa.eu/papers/IANSA-2011-02-nadooshan.pdf), Table 1, in the same order (one reads 100% there, 91.96% here). Five of the next six agree by their copper with its five coins of Phraates IV, again in order, though their silver differs. Sample 14 has no match.
+- **Samples 16–62** are the 47 of Tehran's museum of money, and the kings left in Table 1 come to 47. In its order, 16–20 are the first three kings': 98.9, 94.8, 96.6, 96.9 and 90.5%, 95.5% on average (derived).
+- **The order is not chance.** Over these 47, silver falls with the sample number (Spearman −0.65; none of 20,000 random orders came as close), and as strongly with the kings' dates in Table 1's order (−0.64) (derived). But within samples 16–39, down to Mithridates II, there is hardly a trend (−0.15), so this shows that the list runs by date, not exactly where one king ends.
+- **The value doesn't depend on the exact places.** Samples 16–43, down to Mithridates III, average 94.1%. Any five of them average 91.3–96.5%, 19 times in 20 (derived).
+
+PIXE reads the surface, where silver is often enriched: Mithridates I would have 94.2% here and has 92.2% by Gordus. So the value keeps the 94.6% of the coin assayed, and stays D. Only the top of the range moves, from 97% to 98.9%.
+
+**What would settle it:** Oliaiy and others (1999), "Application of PIXE to study ancient Iranian silver coins", _International Journal of PIXE_ 9(3–4), pp. 495–500 ([doi:10.1142/S0129083599000619](https://doi.org/10.1142/S0129083599000619)). By its [abstract](https://www.osti.gov/etdeweb/biblio/20079104) it first published 47 coins of the same museum, of 247 BCE to 208 CE, and compared their metal with the time and place of minting. It has two tables. It is sold by the publisher, no open copy was found, and it has not been read.
+
+The same team's statistical study (_Motale'at-e Bastanshenasi_ 7, 2015) prints averages by period only. Gordus's table has no coins of Arsaces I, Phriapatius or Phraates I, and its four under Arsaces II stay out, as before. The 98.65% in Caley's Table XXIX is a drachm of Alexander. Both Persian papers were read from the Internet Archive's copies, as the journals' sites didn't answer.
 
 ## The yearly rebuild (2027-01-01, R-183)
 

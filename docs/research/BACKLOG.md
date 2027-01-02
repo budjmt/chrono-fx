@@ -8553,7 +8553,7 @@ P3 · Suited to: any · Origin: user questions of 2027-01-01 · No brief
 
 **Dead ends, and what would settle each:**
 
-- **Parthian silver before Mithridates I:** one assay, of a coin whose king is in doubt. Analyses of Sellwood's types 1–7. A second search found none.
+- **Parthian silver before Mithridates I:** one assay, of a coin whose king is in doubt, now supported by five coins measured in Tehran (2015). That study doesn't say which sample is which king's, though the order of its table shows it nearly, so it stays D. The same coins' first publication, Oliaiy and others (1999), _International Journal of PIXE_ 9, pp. 495–500, would settle it: a copy is needed (OUTREACH.md).
 
 **Settled 2027-01-01 (Claude Code):** Tyre's silver fell between 395 and 358 BCE, [from 98–99% to 66%](m0-data-sources.md#three-dead-ends-tried-again-2027-01-01-r-182-r-184). The shekel of 450–394 BCE was corrected.
 

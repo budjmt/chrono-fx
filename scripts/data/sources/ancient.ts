@@ -15613,6 +15613,15 @@ const TANDON_WEIGHT = read(
 	'https://people.bu.edu/ptandon/Paratarajas.pdf',
 	'The chart shows clearly the decline in the average weight of the Parthian drachm, from a high of around 4.1g at the time of Arsakes I'
 );
+/**
+ * 62 Parthian coins by PIXE. Table 3 gives each coin's silver without its king, so which are the first kings' is
+ * inferred from the order of Table 1 (m0-data-sources.md, R-184). It supports the value and widens the range only.
+ */
+const OLIAIY = read(
+	'Oliaiy, P., Afarideh, H., & Agha-Aligol, D. (2015). Elemental analysis of Achaemenid and Parthian silver coins by PIXE [in Persian]. Pazhoheshha-ye Bastan Shenasi Iran, 8, pp. 39–52, Tables 1 and 3',
+	'https://nbsh.basu.ac.ir/article_1131.html',
+	'ارشک اول ۳ نیسا … ارشک دوم ۱ نیسا … فریاپت ۱ نیسا'
+);
 const PARTHIAN_SILVER = 'gordus-parthian';
 /** Gordus's drachms of some kings: the median of each coin's weight times its silver, and the middle half. */
 const parthian = (
@@ -15645,11 +15654,12 @@ const PARTHIAN_STANDARDS: Standard[] = [
 		years: [-246, -171],
 		grams: 4.1 * 0.946,
 		low: 4.1 * 0.9,
-		high: 4.15 * 0.97,
+		high: 4.15 * 0.989,
 		tier: 'D',
-		how: `The first kings: about 4.1 g, and 94.6% silver in the one coin assayed, which may be a later king’s: ${(4.1 * 0.946).toFixed(2)} g of silver (derived). That coin was worth 7.2 silver groschen in 1874, about 4.0 g of silver (derived).`,
+		how: `The first kings: about 4.1 g, and 94.6% silver in the one coin assayed, which may be a later king’s: ${(4.1 * 0.946).toFixed(2)} g of silver (derived). That coin was worth 7.2 silver groschen in 1874, about 4.0 g of silver (derived). Five more coins, of Arsaces I, Arsaces II and Phriapatius, were measured at the surface: they seem to be the ones with 90.5–98.9%, about 95.5% on average (derived), but the study does not say which coin is whose.`,
 		cites: [
 			TANDON_WEIGHT,
+			OLIAIY,
 			RAUCH(37, 'Arsaces I. Rex Parth. Rv. Sitzend. Bogenschütze … 946'),
 			PARTHIAN_ASSAYS('the correctness of this attribution is very much in doubt')
 		],
