@@ -8782,7 +8782,7 @@ P3 · Suited to: any · Origin: the user, 2027-01-01 · No brief · [Report](inv
 The user's rule: none is added without an exchange rate, against a commodity if need be. The spec leaves out private currencies "unless trivially available", so each needs the user's yes.
 
 - **Found 2027-01-01:** the Łódź ghetto mark has dated rates against the Reichsmark, 1940–42 and 1944, at second hand. US coal scrip sold at about 75 cents on the dollar. Mackerel and stamps in US federal prisons have dollar values, 2010–2026. Radford's camp, probably Oflag 79 rather than Stalag VII-A, has prices in goods only: a loaf was about 40 cigarettes or 45 Bully Marks in early 1945. British truck has no common unit.
-- **Still open:** the pages of Poznański's diary that the Łódź rates of 1944 come from; a cigarette's price in pounds or Reichsmarks in any camp; a scrip price of the 1910s or 1920s.
+- **Still open:** the pages of Poznański's diary that the Łódź rates of 1944 come from; a cigarette's price in pounds or Reichsmarks in any camp.
 - **Prisons, 2027-01-01:** a mackerel pouch cost $0.95 to $1.40 at US federal prison shops, 2010–2026, with no trend to speak of. Vape capsules in England and Wales have a national shop price: £1.33 in 2017, £0.96 in 2024 and 2026. Tobacco is priced in Portugal (2023) and Western Australia (2015, 2021). The Lagermark was officially one Reichsmark, and Culion's coins were at par with the peso.
 - **Decided by the user, 2027-01-01:** the Made Beaver and the labour note are company or private money, a new kind (`private`).
 - **Added 2027-01-01, as the user asked:** the vape capsule of English and Welsh prisons (`X-GBV`), 2017–2026, D.
@@ -8794,7 +8794,8 @@ The user's rule: none is added without an exchange rate, against a commodity if 
 - **The Łódź mark, 2027-01-01:** the rates of 1942 were read in Dobroszycki and Trunk, in copies the user borrowed: 4 ghetto marks to the Reichsmark on 1 April, 8 to 10 in early May, 3 at its end. No rate was found for June 1942 to December 1943.
 - **Added 2027-01-01, as the user asked:** the Łódź ghetto mark (`X-PLE`), D, for 1940 and 1942, with March to May 1942 by month, tagged “Ghetto or camp money”. 1944 waits for Poznański's diary.
 - **Found on the way, 2027-01-01:** the Primorye rouble's monthly rates of 1920 ([R-096](#r-096)) were quoted in yen and used as dollars, so each was about half what it should be. Fixed.
-- **For the user:** which of the others, if any, to add to the app.
+- **The leftovers, 2027-01-02:** cigarettes in US prisons have cash rates: $3.50 a carton in 1966–68, $2 in 1976–77, and $2 a pack by 2001. Coal scrip sold at 80 to 90 cents in Alabama in 1922–23. Rosenfeld has the Łódź mark at 4 on 15 May 1942. A Polish article says the Germans proposed the ghetto's money. No rate was found for a camp's cigarettes, nor for Łódź in 1943–44.
+- **For the user:** whether to add US prison cigarettes, coal scrip's rate of 1922–23 and Łódź's of 15 May 1942; and which of the others, if any.
 - **Acceptance:** for each money, rates read in the source with page and quotation, and a tier, or the reason for leaving it out; the Łódź mark reviewed for sensitivity before it is added.
 
 ### R-192 · National price indices that disagree with British prices, 1500–1914
