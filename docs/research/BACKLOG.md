@@ -241,15 +241,16 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-200](#r-200) | Values for years before 1800 that have none                                      | P2  | done       | Claude Code | R-174                                        |
 | [R-201](#r-201) | The Łódź ghetto mark after May 1942                                              | P3  | open       |             |                                              |
 | [R-202](#r-202) | Cigarettes as money in US prisons after 1977                                     | P3  | open       |             |                                              |
+| [R-210](#r-210) | Prices of the Makassar mas, and money at Sulu in 1814                            | P3  | open       |             | R-208                                        |
 | [R-209](#r-209) | The dirhams of the taifas of al-Andalus, 1031 to the 1090s                       | P3  | open       |             | R-207                                        |
-| [R-208](#r-208) | Better evidence for eight weak reasons for a beginning                           | P3  | claimed    | Claude Code | R-203                                        |
+| [R-208](#r-208) | Better evidence for eight weak reasons for a beginning                           | P3  | done       | Claude Code | R-203                                        |
 | [R-207](#r-207) | First and last years that R-203's reading contradicts                            | P3  | done       | Claude Code | R-203                                        |
 | [R-206](#r-206) | Wrong Wikipedia sentences that the app still quotes                              | P2  | done       | Claude Code | R-205                                        |
 | [R-205](#r-205) | Log of errors found in outside sources                                           | P3  | done       | Claude Code |                                              |
 | [R-204](#r-204) | Venezuela's prices in December 2017, and Scotland's rent and cloth, 1547–1707    | P3  | open       |             | R-192                                        |
 | [R-203](#r-203) | Lineage reasons from history, not from what the catalogue holds                  | P2  | done       | Claude Code | R-199                                        |
 
-Next free ID: **R-210**.
+Next free ID: **R-211**.
 
 ---
 
@@ -9109,13 +9110,33 @@ P3 · Suited to: any · Origin: [R-191](#r-191), kept by the user, 2027-01-02 ·
 - **Not wanted:** the shop's price alone, or the price of a smuggled carton where tobacco was banned ($200 to $500), which is contraband's and not a currency's.
 - **Acceptance:** at least one dated rate between prisoners, read in the source with page and quotation, and added at a tier; or the reason for leaving the years after 1977 out.
 
+<a id="r-210"></a>
+
+### R-210 · Prices of the Makassar mas, and money at Sulu in 1814
+
+P3 · Suited to: Codex or Claude Code · Origin: [R-208](#r-208), 2027-01-02 · No brief
+
+- **Makassar:** `X-IDC` has one rate, Tavernier's guilder, given for 1648 (C) and carried to 1669 (E). Netscher and Van der Chijs (1864, [pp. 186–187](https://archive.org/details/verhandelingenv311864bata))
+  have a Spanish real in 1650 and 1½ guilders in 1669; Boxer (1967, [p. 108](https://library.oapen.org/handle/20.500.12657/32172)) has 30 stuivers in 1691; Andaya (1981, [p. 141](https://library.oapen.org/handle/20.500.12657/32242)) has
+  104,000 mas for 52,000 rixdollars. Decide which rates to use, and whether the mas should run past 1669, as it was still priced in 1691.
+- **Sulu:** Hunt's report of 1814, wanted in the [notes](m0-data-sources.md), is in a facsimile (archive.org `micro_IA40243709_1653`, p. 46 of Moor). By a blurred image, 4 sanampuries still made a kangan, and 450 to 500 Chinese
+  brass coins a Spanish dollar. Read it in a clearer copy. It could carry `X-PHK` from 1776 to 1814 and start Chinese cash there.
+- **Accept when:** each rate has a page read by eye and a tier, or the reason for leaving it out.
+
 <a id="r-208"></a>
 
 ### R-208 · Better evidence for eight weak reasons for a beginning
 
 P3 · Suited to: Claude Code · Origin: [R-203](investigations/R-203-lineage-reasons/REPORT.md#limits), 2027-01-02 · No brief
 
-**Claimed 2027-01-02 by Claude Code**, at the user's request. What was used before `X-PHK`, `X-IDC`, `X-INB`, `X-DMC`, `X-GDC`, `X-VCC`, `X-NOP` and `X-ITP`, and how the change came.
+**Done 2027-01-02 by Claude Code** (commit `R-208: …`), at the user's request. The eight reasons in `beginnings.ts` now rest on sources about each place. What stays unknown is said in the
+text: when Sulu's cloth became money, the year of Makassar's first gold coin, and what Kutch used before the kori.
+
+- **Corrected:** Dominica was officially neutral before 1763, not a French colony. `X-IDC` → `X-IDG` is two thirds of a mas to the guilder, not one (Speelman 1669, and the Company's table of 1691).
+- **Not settled:** the unit of account of the French settlers on Dominica and St Vincent. Livres are likely, but no source read says so.
+- **Left over:** [R-210](#r-210). First years that look late for Dominica (1778), St Vincent (1767) and Pisa (before 1155) went to the session of [R-207](#r-207).
+
+**Question.** What was used before `X-PHK`, `X-IDC`, `X-INB`, `X-DMC`, `X-GDC`, `X-VCC`, `X-NOP` and `X-ITP`, and how the change came.
 
 - **Accept when:** each reason says so from a source about that place, or says what historians hold to be unknown.
 

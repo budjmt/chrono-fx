@@ -63,7 +63,7 @@ Links that became a reason, since neither money replaced the other: `X-AFB` → 
 - Six research agents read the sources, one for each region. Every quotation was matched by script against a saved text.
   Those from books and documents listed in `cite.ts`, and from English Wikipedia, are also checked by `pnpm data:citations`. The
   others (`read`) are not checked again, and many rest on OCR that was not compared with the page image.
-- The weakest reasons: `X-PHK`, `X-IDC`, `X-INB`, `X-DMC`, `X-GDC`, `X-VCC`, `X-NOP` and `X-ITP`. Each says what it doesn't know, or rests on an inference.
+- The eight weakest reasons (`X-PHK`, `X-IDC`, `X-INB`, `X-DMC`, `X-GDC`, `X-VCC`, `X-NOP` and `X-ITP`) were rewritten from better sources in [R-208](../../BACKLOG.md#r-208).
 - Undated changeovers: `X-XGZ` → `X-MMS`, `X-IDC` → `X-IDG`, `X-DEO` → `X-DEF`. Their dates are where the known values end.
 - The terms of 23 newly cited works were not read (`licences.ts`).
 - Not opened: Woytek and Butcher (2015) on Trajan's drachms in Arabia (HTTP 429). Several Italian university repositories refused (403).

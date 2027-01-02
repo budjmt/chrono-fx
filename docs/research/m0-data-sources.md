@@ -9208,3 +9208,16 @@ The evidence is in the [report](investigations/R-207-first-last-years/REPORT.md)
 
 - **Kept:** the daric and siglos at 500 BCE, Córdoba's dirham to 1031 and the Almoravid dinar from 1058.
 - **Sources' terms:** Milbank (1925), Codrington (1895), Hamilton (1820) and the gazetteer are out of copyright in the United States.
+
+## Eight beginnings with better evidence (2027-01-02, R-208)
+
+What was used before each currency, in `beginnings.ts`. Pages marked * were read on the page image; the rest in a text layer or a scan's text.
+
+- **Sulu's cloth (`X-PHK`):** Zhang Xie 1617, juan 5 (Wikisource's text); Blair and Robertson vol. 4, p. 218*. Trade was by exchange; no date is known for the cloth's start, by 1761.
+- **Makassar's mas (`X-IDC`):** Cummings 2007, pp. 33 and 88; Reid 1993, p. 95. Link to the Company's guilder: Heeres and Stapel 1931, pp. 374–375*; Netscher and Van der Chijs 1864, p. 187*; Boxer 1967, p. 108*. The ratio is 60 mas to 90 guilders, **2/3**; it was 1, from Tavernier.
+- **Kutch (`X-INB`):** Codrington 1895, p. 65* and p. 69; the Kutch gazetteer of 1971, p. 288.
+- **Dominica (`X-DMC`):** Atwood 1791, p. 2 and p. 114*; Raynal 1783, vol. 6, p. 401*; Murphy 2016, p. 59. Neutral before 1763, not French.
+- **Grenada (`X-GDC`):** Labat 1742, vol. 6, p. 221*; Petit 1771, pp. 434–435 of the edition of 1911; Dessalles 1847, vol. 2, p. 28; Laws of Grenada, p. 2*.
+- **St Vincent (`X-VCC`):** _Authentic Papers_ 1773, pp. 10* and 30*; Raynal, p. 383*. The land price of 1767 was a proposal.
+- **Norway (`X-NOP`):** Gullbekk, O'Neill and Walsh 2025, pp. 194, 201 and 203.
+- **Pisa (`X-ITP`):** Vivoli, pp. 120* and 121; Zanetti, p. 416; _Annali genovesi_ vol. 2, p. 9*; Locatelli 2025, p. 57.

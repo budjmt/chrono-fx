@@ -2704,18 +2704,25 @@ export const EVIDENCE_LINKS: GapLink[] = [
 		from: 'X-IDC',
 		to: 'X-IDG',
 		date: '1669',
-		ratio: 1,
+		// Mas per guilder: 60 mas were 90 guilders, a mas 1½ (R-208).
+		ratio: 2 / 3,
 		tier: 'C',
-		note: 'The Dutch took Makassar’s gold mas for a florin. The Bongaya treaty of 1667 made Gowa their vassal. When Dutch money replaced the mas at Makassar is not known. The ratio is that price.',
+		note: 'The Bongaya treaty of 1667 made Batavia’s Dutch money current at Makassar. In 1669 the Dutch counted 60 mas as 90 guilders, a guilder and a half each, and still did in 1691 (derived). The gold mas went on passing beside Dutch money; when it went out of use is not known.',
 		cites: [
 			read(
-				'Tavernier, J.-B. (1684). Collections of Travels through Turky into Persia, and the East-Indies, part II, p. 7',
-				'https://archive.org/details/collectionsoftra15tave',
-				'the Hollanders take it for a Florin of our Money'
+				'Netscher, E., & Chijs, J. A. van der (1864). De munten van Nederlandsch Indië, p. 187, quoting Cornelis Speelman’s memoir of 1669 (read on the page image)',
+				'https://archive.org/details/verhandelingenv311864bata',
+				'is nog pro reste schuldig 60 maas of 90 gulden.'
 			),
-			wiki(
-				'Treaty of Bongaya',
-				'Gowa was reduced to a vassal and its dependencies were transferred to the VOC'
+			read(
+				'Boxer, C. R. (1967). Francisco Vieira de Figueiredo: A Portuguese Merchant-Adventurer in South East Asia, 1624–1667. Nijhoff, p. 108 (read on the page image)',
+				'https://library.oapen.org/handle/20.500.12657/32172',
+				'The Uytrekening of 1691 values the Macassar maes at ½ rixdollar or 30 stuivers'
+			),
+			read(
+				'Heeres, J. E., & Stapel, F. W. (eds.) (1931). Corpus Diplomaticum Neerlando-Indicum, vol. 2. Nijhoff, treaty of Bongaya, article 12, pp. 374–375 (read on the page images)',
+				'https://archive.org/details/corpus-diplomaticum-neerlando-indicum-complete-vols-1-6',
+				'De Hollantse munte, sodanigh als die op Batavia in rijcxdaelders, schellingen, dubbele stuijvers en pitjes gangbaar is, sal hier op Maccassar in eijgener waarde mede cours hebben'
 			)
 		]
 	}

@@ -729,11 +729,19 @@ export const BEGINNINGS: Beginning[] = [
 	),
 	by(
 		'X-INB',
-		'Kutch struck its silver kori from about 1617, long before 1879. The first coins were modelled on those of neighbouring Nawanagar.',
+		'Kutch is not known to have had coins of its own before, and probably used those of Gujarat and Delhi. Rao Bharmal I (1585–1631) struck the first known koris. They closely copied a silver coin of Gujarat’s last sultan, with the Rao’s own name added.',
 		read(
-			'Kutch AH 978 kori. Coin Varieties',
-			'https://coinvarieties.com/index.php/Kutch_AH_978_kori_KM-5',
-			'The first Kutch coins were modelled after those of Nawanagar, from which Kutch officially gained its autonomy in 1617 AD.'
+			'Codrington, O. (1895). The Coinages of Cutch and Kathiawar. Numismatic Chronicle, 3rd series, 15, pp. 65, 69 (read on the page images)',
+			'https://archive.org/details/numismaticser3v15royauoft/page/n80',
+			[
+				'We know of no special coinage in Cutch before the time of Bhārajī, and it is reasonable to conclude, after considering the circumstances of the country and times, that there was none, but that the currencies of Gujarāt and Dehli were in use there, together with some of Sind and Persia, immediately before then.',
+				'a close imitation of this Gujarāt coin, differing only in having the name of the Rāo in Nagari'
+			]
+		),
+		read(
+			'Gujarat State Gazetteers: Kutch District (1971). Ahmedabad: Government of Gujarat, p. 288',
+			'https://archive.org/details/dli.ministry.13697/page/n306',
+			'Even during his regime coins of the Sultan of Gujarat were legal tender in Kutch.'
 		)
 	),
 	by(
@@ -948,11 +956,21 @@ export const BEGINNINGS: Beginning[] = [
 	),
 	by(
 		'X-IDC',
-		'The Makassar chronicle says that the first Muslim king of Tallo, Makassar’s partner kingdom, was the first to strike gold dinars. What was used before them is not clear.',
+		'Before it had coins, Makassar reckoned large sums by weight: the Gowa chronicle counts payments by conquered lands, about 1550, in katti and taels. Karaeng Matoaya, ruler of Tallo from 1593 to 1623, was the first to make gold coins. The chronicle gives no year.',
 		read(
-			'Millies, H. C. (1871). Recherches sur les monnaies des indigènes de l’archipel indien et de la péninsule malaie. Nijhoff, p. 177',
-			'https://archive.org/details/recherchessurles00mill_0',
-			'aurait été aussi le premier qui fit frapper des dinars'
+			'Cummings, W. P. (ed. and trans.) (2007). A Chain of Kings: The Makassarese Chronicles of Gowa and Talloq. KITLV Press, pp. 33, 88 and the list of rulers',
+			'https://library.oapen.org/handle/20.500.12657/34660',
+			[
+				'made vassals of Saomata',
+				'Camba who were charged five katti and five taels.',
+				'It was he who first made gold coins, ordered tin coins made.',
+				'ruled 1593 to 1623 (advised son to 1636)'
+			]
+		),
+		read(
+			'Reid, A. (1993). Southeast Asia in the Age of Commerce, 1450–1680, vol. 2. Yale University Press, p. 95',
+			'https://archive.org/details/southeast-asia-in-the-age-of-commerce-1450-1680.-volume-2',
+			'Before the age of commerce gold and silver were evaluated primarily by weighing'
 		)
 	),
 	by(
@@ -978,7 +996,17 @@ export const BEGINNINGS: Beginning[] = [
 	),
 	by(
 		'X-PHK',
-		'Before Spanish dollars spread, Sulu reckoned in Chinese cotton cloths and paid small sums in rice. Alexander Dalrymple wrote that it had no money of its own. When the cloths began to serve so is not known.',
+		'Before cloth served as money, Sulu traded by exchange: a Chinese book of 1617 says its people paid foreign merchants in their own goods, pearls among them. In 1578 its ruler gave Spain gold counted in taels. Cloth was money by 1761, but no date is known for the change.',
+		read(
+			'Zhang Xie 張燮 (1617). Dong Xi yang kao 東西洋考, juan 5, Sulu 蘇祿, on trade (read in Wikisource’s text)',
+			'https://zh.wikisource.org/wiki/東西洋考/卷五',
+			'或別販旁國，歸乃以夷貨償我。彼國值歲多珠時，商人得一巨珠攜歸，可享利數十倍。'
+		),
+		read(
+			'Blair, E. H., & Robertson, J. A. (eds.) (1903). The Philippine Islands, 1493–1803, vol. 4, p. 218, a notary’s certificate of 14 June 1578 (read on the page image)',
+			'https://archive.org/details/afk2830.0001.004.umich.edu',
+			'In token of recognition and vassalage, he gave twelve pearls and thirty-five taes of gold for himself and his vassals'
+		),
 		read(
 			'Dalrymple, A. (1793). Oriental Repertory, vol. 1, pp. 569–570',
 			'https://archive.org/details/orientalrepertor01dalr',
@@ -1083,20 +1111,23 @@ export const BEGINNINGS: Beginning[] = [
 	),
 	by(
 		'X-NOP',
-		'Before it Norway paid mostly in silver by weight, including foreign coins. A few pennies on the English pattern were struck for Olaf Tryggvason from about 995. Harald Hardrada’s coinage, after 1047, was the first that took over from the scales.',
+		'Norwegians paid in goods such as cattle, butter and cloth, and in silver valued as metal, much of it foreign coins. The first Norwegian pennies, of the late 990s, were few. Harald Hardrada’s national coinage, from soon after 1047, had replaced foreign coins by about 1070.',
 		read(
-			'Science Norway, “Norway’s largest Viking Age coin hoard surpasses 4,000 coins…”',
-			'https://www.sciencenorway.no/archaeology-culture-the-viking-age/four-coins-make-the-viking-hoard-in-norway-truly-unique-very-exciting/2661206',
-			'Before Harald Hardrada, all coins in Norway came from abroad. What gave them value was that they were made of silver. The Vikings weighed and paid with silver.'
+			'Gullbekk, S. H., O’Neill, S., & Walsh, M. J. (2025). Measuring trust: identifying attitudes towards money in the Eleventh Century. Viking Special Volumes 3, pp. 194, 201, 203',
+			'https://doi.org/10.5617/vikingsv.12204',
+			[
+				'For the period before c.1050, foreign currencies constitute upwards of 99 % of the pool-of-currencies in circulation.',
+				'But this was limited in scope and scale.',
+				'King Harald Hardrada (r.1047–1066) would establish a standardised coinage along with an ambitious monetary system shortly after coming to the throne',
+				'Foreign coins in circulation disappear (nearly entirely).',
+				'within the prevailing bullion-economy, it was the precious metal (e.g., silver) and not the coin itself, that was valued.',
+				'also slaves, hides, textiles, livestock, and commodities such as butter, timber, various crops, iron and a multitude of other «valuables» were regularly adopted for monetary purposes.'
+			]
 		),
 		read(
-			'Gullbekk, S. H., & Andrews, M., “Was Norway rich or poor in the year 1000?”, in From Hoard to Archive (Muinasaja teadus 30), p. 146',
-			'https://discovery.ucl.ac.uk/id/eprint/10189141/1/Gullbekk_Andrews.pdf',
-			'within a couple of years he issued the first Norwegian coinage'
-		),
-		wiki(
-			'Norwegian penning',
-			'It was introduced the year 995 in the image of the Anglo-Saxon coinage'
+			'Norges Bank, “800–1397” (Norges Banks historie)',
+			'https://www.norges-bank.no/tema/Om-Norges-Bank/historie/norges-banks-historie/Epoke1-teaser/995-/',
+			'Mellomalderen var eit pengesamfunn basert på fleire ulike typar varepengar.'
 		)
 	),
 	by(
@@ -1424,11 +1455,30 @@ export const BEGINNINGS: Beginning[] = [
 	),
 	by(
 		'X-ITP',
-		'Before 1155 Pisa paid in the pennies of Lucca, for long the only mint in Tuscany. As those lost silver and trade needed more coin, Pisa opened a mint of its own.',
-		book('locatelli-2025', 57, [
-			'Tuscany had only one mint, that of Lucca, which had been operating almost uninterruptedly since the Lombard rule',
-			'Starting in the 1150s, due to the increasing demand for money and the progressive debasement of the circulating denari, other Tuscan centres began to produce their own coinage: new mints were opened first in Pisa in 1155'
-		])
+		'Before it had a mint, Pisa used the pennies of Lucca: in the 1140s a share of Livorno was sold for 1,000 shillings of them. Frederick I granted or confirmed its right to strike coins in 1155. Its early pennies copied Lucca’s, until he forbade that in 1175.',
+		read(
+			'Vivoli, G. (1842). Annali di Livorno, vol. I. Livorno, pp. 120–121, printing the deed (read on the page images)',
+			'https://archive.org/details/annalidilivorno01vivogoog/page/n136',
+			[
+				'a vobis pretium recepi bonorum denariorum Lucensium solidos mille in prefinito',
+				'Actum Pisa, Porta Maris'
+			]
+		),
+		read(
+			'Zanetti, G. A. (1779). Nuova raccolta delle monete e zecche d’Italia, vol. II. Bologna, p. 416, printing Frederick’s privilege (read on the page image)',
+			'https://archive.org/details/nuovaraccoltadel02zane',
+			'habeat Pisana Civitas nunc & in perpetuum jus & potestatem monetandi & cudendi proprium nummisma'
+		),
+		read(
+			'Annali genovesi di Caffaro e de’ suoi continuatori, vol. II. Fonti per la storia d’Italia, p. 9, year 1175 (read on the page image)',
+			'https://archive.org/details/annaligenovesidi02caff/page/n86',
+			'Pisanis uero monetam lucensem, quam maliciose cudebant et falsificabant, sub iuramenti debito interdixit'
+		),
+		book(
+			'locatelli-2025',
+			57,
+			'Tuscany had only one mint, that of Lucca, which had been operating almost uninterruptedly since the Lombard rule'
+		)
 	),
 	from(
 		'X-XFF',
@@ -2182,42 +2232,67 @@ export const BEGINNINGS: Beginning[] = [
 	),
 	by(
 		'X-DMC',
-		'Dominica was a French colony until 1763, and France’s colonies counted in livres. Under Britain it took the Leeward Islands’ currency, which valued Spanish dollars. A piece was cut from each dollar from 1798.',
-		wiki(
-			'History of Dominica',
-			"Dominica was a French colony from 1715 until the end of the Seven Years' War in 1763"
+		'Before Britain gained it in 1763 Dominica was officially neutral: Kalinago land where French planters had settled. In 1721 merchants from Martinique bought enslaved people there with coin, cacao and indigo. By 1778 sums were reckoned in pounds of the island’s “current money”.',
+		read(
+			'Atwood, T. (1791). The History of the Island of Dominica. London, pp. 2, 114 (p. 114 read on the page image)',
+			'https://archive.org/details/historyofislando06037atwo',
+			[
+				'Dominica was considered as a neutral island, by three Crowns',
+				'of four thousand four hundred pounds current money, which was distributed among them a few days after the surrender of the island.'
+			]
 		),
-		wiki(
-			'French colonial livre',
-			'The livre was the currency of various French colonies until the early 19th century.'
+		read(
+			'Raynal, G. T. F. (1783). A Philosophical and Political History of the Settlements and Trade of the Europeans in the East and West Indies, vol. 6. London, p. 401 (read on the page image)',
+			'https://archive.org/details/b2877100x_0006',
+			'They had obtained or purchased it from the Indians, and had been confirmed in their possession by the government of Martinico'
 		),
-		book('chalmers-1893', 74, 'Dominica proceeded to take measures to keep them in the island'),
-		book('chalmers-1893', 75, 'cut out of the centre of each')
+		read(
+			'Murphy, T. (2016). The Creole Archipelago: Colonization, Experimentation, and Community in the Southern Caribbean, c. 1700–1796. PhD thesis, University of Chicago, p. 59, quoting the Governor General of 1721',
+			'https://knowledge.uchicago.edu/records/c2nzh-8ye56',
+			'some with money, others with cacao and indigo to barter, according to their means, for the slaves that they wish to buy'
+		)
 	),
 	by(
 		'X-GDC',
-		'Grenada was ceded to Britain in 1763, and France’s colonies counted in livres. Its pound was then the Leeward Islands’ currency. In 1787 the coin in use was the Spanish dollar at 8s. 3d., and its cut bits.',
-		wiki(
-			'History of Grenada',
-			'Grenada was formally ceded to Britain by the Treaty of Paris on 10 February 1763.'
+		'French Grenada reckoned in livres, and most coin in France’s colonies was Spanish. In 1680 its governor was paid in sugar. France ceded the island to Britain in 1763, and by December 1766 its laws set sums in pounds, “Current Money of this Island”.',
+		read(
+			'Labat, J.-B. (1742). Nouveau voyage aux isles de l’Amérique, new ed., vol. 6. Paris, p. 221 (read on the page image)',
+			'https://archive.org/details/nouveauvoyageau06laba',
+			'M. du Parquet ayant vendu la Grenade au Comte de Cerillac en 1657. pour la somme de quatre-vingt-dix mille livres'
 		),
-		wiki(
-			'French colonial livre',
-			'The livre was the currency of various French colonies until the early 19th century.'
+		read(
+			'Petit, É. (1771). Droit public, ou Gouvernement des colonies françoises, ed. A. Girault (1911). Paris, pp. 434–435',
+			'https://archive.org/details/droitpublicougo00peti',
+			'La circulation n’est que de monnoies d’Espagne, dont la quantité, néanmoins, ne répond pas aux besoins.'
 		),
-		book('chalmers-1893', 82, [
-			'was derived from, and identical with, that of the Leewards',
-			'been by general consent suffered to circulate and pass in payment'
-		])
+		read(
+			'Dessalles, A. (1847). Histoire générale des Antilles, vol. 2. Paris, p. 28 (read on the page image)',
+			'https://archive.org/details/histoiregnraled02dessgoog',
+			'Les appointements du gouverneur de la Martinique se montaient, en 1680, à soixante-quatre mille livres de sucre. Le gouverneur de la Grenade n’en recevait que vingt-quatre mille.'
+		),
+		read(
+			'The Laws of Grenada and the Grenadines, from the Year 1766 to the Year 1852, No. I, 1 December 1766, clause III, p. 2 (read on the page image)',
+			'https://archive.org/details/lawsgrenadaandg00grengoog',
+			'shall forfeit for every offence, Thirty Pounds Current Money of this Island'
+		)
 	),
 	by(
 		'X-VCC',
-		'St Vincent’s pound was the Leeward Islands’ currency, a way of counting Spanish dollars, of 11 bits each, and Portuguese gold. What people there paid with before British rule in 1763 isn’t described in the histories of its currency.',
-		book('chalmers-1893', 82, [
-			'was derived from, and identical with, that of the Leewards',
-			'the unit of account was the dollar containing 11 " Bits "',
-			'the prevalence of the Portuguese Johannes as the standard coin'
-		])
+		'St Vincent was Kalinago and Garifuna land, with French settlers who sold crops at Martinique. The Garifuna bartered tobacco, food and hammocks for guns and powder, still in 1769. Britain gained it in 1763, and in 1767 one of its officials proposed a land price in pounds “currency”.',
+		read(
+			'Authentic Papers relative to the Expedition against the Charibbs, and the Sale of Lands in the Island of St. Vincent (1773). London, pp. 10, 30 (read on the page images)',
+			'https://archive.org/details/authenticpapersr00unse',
+			[
+				'there they sell tobacco, Indian provisions, hammocks, ozier baskets, in exchange for guns, cutlasses, gunpowder, and a few manufactures.',
+				'at the rate of four Johannes, or 13l. 4s. currency per acre'
+			]
+		),
+		read(
+			'Raynal, G. T. F. (1783). A Philosophical and Political History of the Settlements and Trade of the Europeans in the East and West Indies, vol. 6. London, p. 383 (read on the page image)',
+			'https://archive.org/details/b2877100x_0006',
+			'breeding poultry, and cultivating vegetables, cassava, maize, and tobacco, in order to sell them at Martinico.'
+		),
+		book('chalmers-1893', 82, 'was derived from, and identical with, that of the Leewards')
 	),
 	by(
 		'X-LCC',
