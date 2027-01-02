@@ -1562,6 +1562,22 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-10'
 		}
 	},
+	'us-mint-gold-1933': {
+		id: 'us-mint-gold-1933',
+		name: 'Annual Report of the Director of the Mint, 1935: the average price of gold in 1933',
+		url: 'https://fraser.stlouisfed.org/files/docs/publications/usmint/usmint_1935_annual-report.pdf',
+		license: 'Public domain (US federal government work)',
+		ref: {
+			type: 'report',
+			author: 'United States, Director of the Mint',
+			date: '1935',
+			title: 'Annual report of the Director of the Mint for the fiscal year ended June 30, 1935',
+			detail: 'p. 21',
+			publisher: 'Government Printing Office',
+			container: 'FRASER, Federal Reserve Bank of St. Louis',
+			url: 'https://fraser.stlouisfed.org/files/docs/publications/usmint/usmint_1935_annual-report.pdf'
+		}
+	},
 	'us-mint-silver': {
 		id: 'us-mint-silver',
 		name: 'Annual Reports of the Director of the Mint, 1950 and 1961 (price of silver in New York)',
@@ -2736,20 +2752,6 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.wto.org/gatt_docs/English/SULPDF/91850240.pdf'
 		}
 	},
-	'frus-yugoslavia-1947': {
-		id: 'frus-yugoslavia-1947',
-		name: 'US diplomatic papers (1947): the dinar outside Yugoslavia',
-		url: 'https://history.state.gov/historicaldocuments/frus1947v04/d568',
-		license: 'Public domain (US government work)',
-		ref: {
-			type: 'webpage',
-			author: 'US Department of State',
-			date: '1947',
-			title: 'Document 568',
-			container: 'Foreign Relations of the United States, 1947, vol. IV',
-			url: 'https://history.state.gov/historicaldocuments/frus1947v04/d568'
-		}
-	},
 	'imf-kabul-bazaar': {
 		id: 'imf-kabul-bazaar',
 		name: 'IMF, Annual Reports on Exchange Arrangements and Exchange Restrictions 1986–1993: the afghani in Kabul’s bazaar and at its commercial banks',
@@ -2905,7 +2907,7 @@ export const SOURCES: Record<string, Source> = {
 			title:
 				'Exchange Rate Regimes of the Dinar 1945–1990: An Assessment of Appropriateness and Efficiency',
 			container: 'Workshops: Proceedings of OeNB Workshops 13, Oesterreichische Nationalbank',
-			detail: 'p. 206',
+			detail: 'pp. 203 and 206',
 			url: 'https://web.archive.org/web/20251108220411/https://www.oenb.at/dam/jcr:dceeca43-b473-407e-8586-d81a3ae554cd/stojanovic_tcm16-80905.pdf'
 		}
 	},
@@ -3058,14 +3060,15 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'sl-early-fx': {
 		id: 'sl-early-fx',
-		name: 'The Somaliland shilling at its introduction, 1994',
+		name: 'The Somaliland shilling in its first months, 1994–95',
 		url: 'http://www.pjsymes.com.au/articles/somalia(part4).htm',
 		license: '© the authors; figures cited as facts, with short quotes',
 		ref: {
 			type: 'webpage',
 			author: 'Symes, P.',
 			title: 'The Bank Notes of Somalia, Part 4',
-			detail: 'The rate at which the notes were put into circulation',
+			detail:
+				'The rate at which the notes were put into circulation, and the official rate of August 1995',
 			url: 'http://www.pjsymes.com.au/articles/somalia(part4).htm'
 		}
 	},

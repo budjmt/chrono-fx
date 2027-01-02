@@ -5002,6 +5002,13 @@ export const BOOKS = {
 		ocrPages: [69],
 		offset: 3
 	},
+	'us-mint-ar-1935': {
+		citation:
+			'United States, Director of the Mint, Annual Report for the fiscal year ended June 30, 1935',
+		url: 'https://fraser.stlouisfed.org/files/docs/publications/usmint/usmint_1935_annual-report.pdf',
+		file: '.cache/research/R-174/op2/mint35.pdf',
+		offset: 4
+	},
 	'us-mint-ar-1950': {
 		citation:
 			'United States, Director of the Mint, Annual Report for the fiscal year ended June 30, 1950',

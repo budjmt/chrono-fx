@@ -1697,8 +1697,18 @@ describe('golden: data backlog (2026-11-30)', () => {
 			'E',
 			'C'
 		]);
-		for (const y of [1946, 1948, 1949, 1950, 1951])
-			expect(at(history.fx['X-YUF']!, y) ?? null, String(y)).toBeNull();
+		// What foreign trade worked out at, exports and imports averaged; the registered 50 was a fiction.
+		for (const [y, v] of [
+			[1946, 300.5],
+			[1947, 315],
+			[1948, 329],
+			[1949, 323],
+			[1950, 341.5],
+			[1951, 340]
+		] as const) {
+			near(at(history.fx['X-YUF']!, y)!, v, 1e-5);
+			expect(tierAt(history.fx['X-YUF']!, y)).toBe('D');
+		}
 		near(amount(run(632, 'X-YUF', 1957, 'USD', 1957)), 1, 0.001);
 		// The 1965 survey (1960 = 100) has 83 for 1956 and 140 for 1964.
 		near(amount(run(100, 'X-YUF', 1956, 'X-YUF', 1964)), 100 * (140 / 83), 0.001);
@@ -3647,6 +3657,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 	it('values the shilling used in Somaliland, with prices of its own (R-165)', () => {
 		const table: [number, number, string][] = [
 			[1994, 50, 'D'], // the rate at its introduction
+			[1995, 62.5, 'D'], // the official rate: 50, and 80 from August
 			[1996, 1689.3, 'D'], // from 501 in January to 4,000 in October
 			[1998, 3774.9, 'C'],
 			[2001, 6150, 'D'], // December alone
@@ -3662,7 +3673,6 @@ describe('golden: data backlog (2026-11-30)', () => {
 			near(amount(r), perUsd, 1e-4);
 			expect(r, String(y)).toMatchObject({ tier });
 		}
-		expect(run(1, 'USD', 1995, 'X-SOH', 1995, 'cti').ok).toBe(false); // nothing was found
 		expect(history.lineage.find((x) => x.from === 'SOS' && x.to === 'X-SOH')).toMatchObject({
 			ratio: 100,
 			date: '1994-10-18',
@@ -4234,8 +4244,7 @@ describe('golden: gold and silver by the troy ounce (M5)', () => {
 		expect(amount(bought)).toBeLessThan(1); // gold outpaced US prices
 	});
 
-	it('leaves out the years no source covers rather than guess', () => {
-		expect(run(1, 'XAU', 1933, 'USD', 1933, 'cti').ok).toBe(false); // the price was moved
+	it('takes the dollar of before 1792 by its silver, and sterling’s paper price of gold', () => {
 		// Before 1792 the US dollar is the Spanish dollar it was defined by: its silver, not a
 		// market price of silver in dollars (R-093).
 		near(amount(run(1, 'XAG', 1780, 'USD', 1780, 'cti')), 31.1034768 / 24.443, 1e-4);
@@ -6854,8 +6863,7 @@ describe('golden: gold against silver, 1344–1788 (M5)', () => {
 		// The metal method still values a pound of 1790 by gold, like 1789 and 1791.
 		const metal = (y: number) => amount(run(1, 'GBP', y, 'USD', 2020, 'metal'));
 		near(metal(1790), metal(1791), 0.02);
-		// 1933 stays a gap; gold in 1797–1820 is its paper price (R-066).
-		expect(run(1, 'XAU', 1933, 'USD', 1933, 'cti').ok).toBe(false);
+		// Gold in 1797–1820 is its paper price (R-066).
 		near(amount(run(1, 'XAU', 1800, 'GBP', 1800, 'cti')), (85 / 20) * (12 / 11), 1e-3);
 	});
 
@@ -10964,7 +10972,7 @@ describe('golden: currencies named in other currencies’ articles (2026-12-21)'
 		near(rate('DJF', 'USD', 1949), 214.392, 1e-3);
 	});
 
-	it('uses Kabul’s free market from 1985, and Liberia’s central bank for 2025 (R-174)', () => {
+	it('uses Kabul’s free market from 1985, and fills gold in 1933 and Liberia in 2025 (R-174)', () => {
 		for (const [y, v, tier] of [
 			[1985, 136.88, 'D'], // was the official 50.6, as to 1993
 			[1986, 148.44, 'D'],
@@ -10982,6 +10990,8 @@ describe('golden: currencies named in other currencies’ articles (2026-12-21)'
 			near(rate('AFA', 'USD', y), v, 1e-4);
 			expect(run(1, 'USD', y, 'AFA', y, 'cti')).toMatchObject({ tier });
 		}
+		near(1 / rate('XAU', 'USD', 1933), 25.56, 1e-4); // $20.67 to the spring, about $34 in December
+		expect(run(1, 'XAU', 1933, 'USD', 1933, 'cti')).toMatchObject({ tier: 'C' });
 		near(rate('LRD', 'USD', 2025), 192.94, 1e-5);
 		expect(run(1, 'USD', 2025, 'LRD', 2025, 'cti')).toMatchObject({ tier: 'A' });
 	});

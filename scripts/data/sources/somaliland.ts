@@ -11,7 +11,8 @@
  *   For 1996–2006, the monthly survey by FSNAU and FEWS NET ("SLS (Somaliland Shilling) per USD", public,
  *   with credit; a file the user downloaded on 2026-12-25). Its yearly averages are within 2.5% of the
  *   ministry's in 2007–15 and of the World Food Programme's in 2016–20, and its Junes of 1998 and 1999
- *   (3,850 and 3,528) match FAO and WFP's 3,875 and 3,525. Nothing was found for 1995.
+ *   (3,850 and 3,528) match FAO and WFP's 3,875 and 3,525. For 1995
+ *   only the official rate is known: 50, then 80 from August (Symes).
  *   In January 1996 the market gave 400–450 to the dollar and the bank about 80; in December 1996
  *   the market gave 4,500 to 5,600. So 1996 and 1997 have their months too, and
  *   1996's average is D.
@@ -21,7 +22,7 @@
  *   app's own code), never joined to Somalia's. The ministry's index of 2012–16 (2012 = 100: 107.70 in
  *   2013, 112.37 in 2014) can't be joined to it, as nothing readable covers 2016–19 in full, and is left out.
  */
-import { book, read, wiki, type Citation } from '../cite.js';
+import { book, citeText, read, wiki, type Citation } from '../cite.js';
 import { run, type CuratedRates } from './older-inflations.js';
 import type { Currency, Tier, Year } from '../../../src/lib/domain/types.js';
 
@@ -61,6 +62,11 @@ const SOMALILAND_1994 = read(
 	SYMES,
 	SYMES_URL,
 	'ultimately placed into circulation in November 1994 at an exchange rate of 50 Somaliland shillings to the US Dollar and one Somaliland shilling to 100 Somali shillings'
+);
+const SOMALILAND_1995 = read(
+	SYMES,
+	SYMES_URL,
+	'In August 1995 Somaliland authorities were forced to adjust the exchange rate to one US dollar to 80 Somaliland shillings'
 );
 const JUNES = read(
 	'FAO and WFP, Special Report on Somalia, 3 September 1999',
@@ -132,6 +138,12 @@ export const SOMALILAND_FX: Rate[] = [
 		'D',
 		'The rate at which the notes were put into circulation in November 1994. By January 1996 the market gave 400 to 450 for a dollar.',
 		[[1994, 50]]
+	),
+	...of(
+		'sl-early-fx',
+		'D',
+		`The official rate: 50 to the dollar, and 80 from August, weighted by months (derived). The market’s was probably weaker: it gave 400 to 450 by January 1996. ${citeText(SOMALILAND_1995)}`,
+		[[1995, (7 * 50 + 5 * 80) / 12]]
 	),
 	...of(
 		'sl-fews-fx',
@@ -207,6 +219,7 @@ export const SOMALILAND_PRICES = [3.8, 8.3, 9.2, 9.4, 8.6]
 
 export const SOMALILAND_CITES: { label: string; cite: Citation }[] = [
 	{ label: 'X-SOH 1994', cite: SOMALILAND_1994 },
+	{ label: 'X-SOH 1995', cite: SOMALILAND_1995 },
 	{ label: 'X-SOH 1998–99, a check', cite: JUNES },
 	{ label: 'X-SOH 2007–10', cite: YEARS_2010 },
 	{ label: 'X-SOH 2011–15', cite: YEARS_2015 },

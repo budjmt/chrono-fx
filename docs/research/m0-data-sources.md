@@ -7178,6 +7178,22 @@ Table 7 of the FAO paper was read on the page images. The IMF's and the CIA's fi
 - **1981–84 keep the official rate.** The bazaar's was "more depreciated" (IMF 1983–85), but no figure was found, so the step from 1984 to 1985 is partly a change of rate. A second official market stood at 55 to 56.25 at the end of 1984.
 - **Liberia:** the twelve monthly averages in the bank's Financial Statistics for 2026 (table 1.5, p. 17) give the same 192.94.
 
+### The dinar in 1946–51, gold in 1933 and Somaliland in 1995 (2027-01-01, R-174)
+
+The dinar's table and the Mint's page were read on the page images; Somaliland's passage in the text.
+
+| Code    | Years   | To the dollar                    | Was               | Tier | Source                                                                                                                                                                                                      |
+| ------- | ------- | -------------------------------- | ----------------- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `X-YUF` | 1946–51 | 300.5, 315, 329, 323, 341.5, 340 | none; 250 in 1947 | D    | [Stojanović (2008)](https://web.archive.org/web/20251108220411/https://www.oenb.at/dam/jcr:dceeca43-b473-407e-8586-d81a3ae554cd/stojanovic_tcm16-80905.pdf), p. 203, table 2, from Martinović (1973), p. 17 |
+| `XAU`   | 1933    | $25.56 an ounce                  | none              | C    | [US Mint report for 1935](https://fraser.stlouisfed.org/files/docs/publications/usmint/usmint_1935_annual-report.pdf), p. 21                                                                                |
+| `X-SOH` | 1995    | 62.5                             | none              | D    | [Symes](<https://web.archive.org/web/2024/http://www.pjsymes.com.au/articles/somalia(part4).htm>): 50, and 80 from August, by months (derived)                                                              |
+
+- **The dinar:** the figures are the middle of the yearly averages for exports and for imports, which are within 10% of each other. A fund of the state paid the difference from the official 50 on each good, so they are what trade worked out at, not a rate anyone could change cash at. The researcher of [R-015](investigations/R-015-yugoslavia-long-series/HANDOFF.md) advised against using them as a general rate until Martinović's own pages are read. They are used here at D, with that said in the note, because the user's rule of 2026-12-28 keeps a year empty only until there are better data. Martinović's weights are still unknown.
+- **1947** had 250, from a remark by the US embassy that dinars sold abroad at a fifth of their official price. It is now 315, so that the six years are of one kind, and the 250 is in the note. _Time_ of 7 January 1952 has a free market "as low as 700 to $1", without a date.
+- **Gold:** the Bureau of Mines weighted the price by what American mines sold. Averages of the market by day come out about 3% higher: MeasuringWorth's New York series reportedly has $26.33, which wasn't read.
+- **Somaliland:** the market's rate for 1995 wasn't found. It was 501 in January 1996 (FSNAU and FEWS NET), so the official average makes the shilling look too strong, and the step to 1996 is partly a change of rate.
+- **Poland in 1923** has no yearly rate on purpose: its months are in the app, and a dollar cost about 180 times as much in December as in January.
+
 ## Six more short pages, second batch (R-128, 2027-01-01)
 
 | Page    | Added                                                                                                     | Read                                                       |

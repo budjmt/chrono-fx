@@ -2868,6 +2868,12 @@ export const CONTEXT: Record<
 		context:
 			'What a workman at Deir el-Medina was paid in the New Kingdom: 4 sacks of emmer and 1½ of barley a month. At the notional 2 deben of copper a sack, 11 deben, or 2.7 days’ work a deben. The men were skilled, the grain kept a household and the price is notional, so it gives only an order of magnitude (E).'
 	},
+	'us-mint-gold-1933': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What gold from American mines sold for in 1933, when the dollar left gold and the price rose by two thirds. The US Bureau of Mines weighted it by the gold sold.'
+	},
 	'us-gold-reserve-1934': {
 		group: 'fx',
 		tier: 'B',
@@ -4768,11 +4774,6 @@ export const CONTEXT: Record<
 		context:
 			'What importers in Indonesia paid for a dollar in 1950–52: the official rate and the exchange certificate that went with it.'
 	},
-	'frus-yugoslavia-1947': {
-		group: 'fx',
-		tier: 'D',
-		context: 'The US embassy in Belgrade on what dinars cost outside the country in July 1947.'
-	},
 	'imf-kabul-bazaar': {
 		group: 'fx',
 		tier: 'D',
@@ -4835,7 +4836,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'The dinar on the market opened in 1952, where Yugoslav firms sold part of the foreign money they earned. Two rounded figures; the app’s 1953 is an estimate between them, rated E.'
+			'The dinar in Yugoslavia’s foreign trade from 1946 to 1951, far from its official rate, and on the market opened in 1952, where firms sold part of the foreign money they earned. For that market it has two rounded figures; the app’s 1953 is an estimate between them, rated E.'
 	},
 	'bsi-dinar-history': {
 		group: 'fx',
@@ -4895,7 +4896,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'What a dollar cost when Somaliland’s shilling was put into circulation in November 1994. No average for the year was found.'
+			'The official price of a dollar when Somaliland’s shilling was put into circulation in November 1994, and after the change of August 1995. No market average for those years was found.'
 	},
 	'sl-figures-fx': {
 		group: 'fx',

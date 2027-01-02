@@ -360,7 +360,7 @@ const SHORT: Record<string, string> = {
 	'southard-1946': 'Southard (1946)',
 	'bis-ar-notes-1944': 'the Bank for International Settlements (1944)',
 	'gatt-w7-16': 'the General Agreement on Tariffs and Trade (1952)',
-	'frus-yugoslavia-1947': 'US diplomatic papers',
+	'us-mint-gold-1933': 'the US Mint (1935)',
 	'oenb-ws13-2007': 'Stojanović (2008)',
 	'cia-factbook-1991': 'the CIA World Factbook (1991)',
 	'cia-factbook-1995': 'the CIA World Factbook',

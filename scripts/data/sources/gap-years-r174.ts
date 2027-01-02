@@ -1025,6 +1025,23 @@ const DINAR_1947 = FRUS(
 	'Belgrade, 22 July 1947, point 4',
 	['Yugoslav dinars can be purchased outside of the country at a fifth the official rate']
 );
+const DINAR_TRADE = read(
+	'Stojanović, B. (2008). Exchange Rate Regimes of the Dinar 1945–1990. Workshops: Proceedings of OeNB Workshops 13, Oesterreichische Nationalbank, p. 203, table 2, from F. Martinović (1973)',
+	'https://web.archive.org/web/20251108220411/https://www.oenb.at/dam/jcr:dceeca43-b473-407e-8586-d81a3ae554cd/stojanovic_tcm16-80905.pdf',
+	[
+		'calculated at official exchange rate, were covered from EFTF',
+		'The yearly average effective export and import rates for the period 1946–1951 are shown in table 2'
+	]
+);
+/** Dinars per dollar that the state's trade worked out at: exports and imports, each year's average. */
+const DINAR_EFFECTIVE: [year: number, exports: number, imports: number][] = [
+	[1946, 299, 302],
+	[1947, 320, 310],
+	[1948, 318, 340],
+	[1949, 328, 318],
+	[1950, 354, 329],
+	[1951, 354, 326]
+];
 const DINAR_MARKET = read(
 	'Stojanović, B. (2008). Exchange Rate Regimes of the Dinar 1945–1990. Workshops: Proceedings of OeNB Workshops 13, Oesterreichische Nationalbank, p. 206',
 	'https://web.archive.org/web/20251108220411/https://www.oenb.at/dam/jcr:dceeca43-b473-407e-8586-d81a3ae554cd/stojanovic_tcm16-80905.pdf',
@@ -2049,6 +2066,21 @@ const KABUL_LATER: CrossRate[] = [
 		};
 	})
 ];
+/** Gold in 1933: the dollar left gold in March, and the price rose from $20.67 to about $34. */
+const GOLD_1933_CITE = book(
+	'us-mint-ar-1935',
+	21,
+	'average price of gold, which was $34.95 compared with $25.56 in 1933'
+);
+const GOLD_1933: CrossRate = {
+	id: 'XAU',
+	to: 'USD',
+	year: 1933,
+	ratio: 1 / 25.56,
+	tier: 'C',
+	source: 'us-mint-gold-1933',
+	note: `What American mines got for an ounce on average, $25.56, by the Bureau of Mines’ reckoning. The price was $20.67 until the dollar left gold in the spring, and then rose to about $34, so the average says little about any one day. ${cited(GOLD_1933_CITE)}`
+};
 /** Liberia's central bank for 2025, which the databases don't have yet. */
 const LIBERIA_2025_CITE = book('cbl-ar-2025', 49, 'LRD 191.31 192.94');
 const LIBERIA_2025: CrossRate = {
@@ -2349,15 +2381,17 @@ export const R174_REPLACE: CrossRate[] = [
 	...GUINEA_70S
 ];
 
+const DINAR_1946_51: CrossRate[] = DINAR_EFFECTIVE.map(([year, exports, imports]) => ({
+	id: 'X-YUF',
+	to: 'USD',
+	year,
+	ratio: mean([exports, imports]),
+	tier: 'D',
+	source: 'oenb-ws13-2007',
+	note: `What the state’s foreign trade worked out at: ${exports} dinars for exports and ${imports} for imports, and halfway between them here (derived). A state fund made good the difference from the official 50, good by good, so nobody could simply change money at this rate. ${year === 1947 ? 'Dinars abroad sold in July 1947 at a fifth of their official price, 250 to the dollar. ' : ''}${cited(DINAR_TRADE, ...(year === 1947 ? [DINAR_1947] : []))}`
+}));
 const DINAR: CrossRate[] = (
 	[
-		[
-			1947,
-			250,
-			'D',
-			'frus-yugoslavia-1947',
-			`Outside Yugoslavia, in July 1947, a dinar cost a fifth of its official price: 250 to the dollar instead of 50 (derived). ${cited(DINAR_1947)}`
-		],
 		[
 			1952,
 			600,
@@ -3200,6 +3234,7 @@ export const R174_CROSS: CrossRate[] = [
 	...KABUL.filter((p) => p.year < 1955),
 	...KABUL_LATER.filter((p) => p.year > 1993),
 	LIBERIA_2025,
+	GOLD_1933,
 	...COUPON,
 	...BOLIVIA_KOREA.filter(isEarlyWon),
 	...SIAM,
@@ -3214,6 +3249,7 @@ export const R174_CROSS: CrossRate[] = [
 	...YUAN,
 	...DRACHMA,
 	...BAHT,
+	...DINAR_1946_51,
 	...DINAR,
 	{
 		id: 'X-XTS',
@@ -3509,7 +3545,10 @@ export const R174_CITES: { label: string; cite: Citation }[] = [
 	...[TIME_1945, CAFFERY_1947].map((cite) => ({ label: 'X-FRR 1945–47', cite })),
 	{ label: 'ITL 1945', cite: SOUTHARD },
 	...[GATT_RUPIAH, HANSARD_RUPIAH].map((cite) => ({ label: 'X-IDP 1950–52', cite })),
-	...[DINAR_1947, DINAR_MARKET, DINAR_SETTLEMENT].map((cite) => ({ label: 'X-YUF 1947–54', cite })),
+	...[DINAR_TRADE, DINAR_1947, DINAR_MARKET, DINAR_SETTLEMENT].map((cite) => ({
+		label: 'X-YUF 1946–54',
+		cite
+	})),
 	...[TICAL_1945, BAHT_1946, BAHT_1947].map((cite) => ({ label: 'THB 1945–47', cite })),
 	...[SWISS_NOTES, SWISS_CLEARING].map((cite) => ({ label: 'Notes in Switzerland 1941–44', cite })),
 	...[EGYPT_1976_RATES, EGYPT_1976_USE, EGYPT_1977_RATES, EGYPT_KEPT].map((cite) => ({
