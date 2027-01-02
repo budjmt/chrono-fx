@@ -1645,9 +1645,10 @@ export const ANCIENT: Currency[] = [
 		minorUnits: 0,
 		issuers: [],
 		region: 'africa',
-		// Al-Umari has them as money in Mali in 1337–38, and Ibn Battuta saw them at Mali and Gao in 1352–1353; still taken at Timbuktu and
+		// The emir who was with Mansa Musa at Cairo in 1324 told al-Umari that Mali's business was done in them;
+		// Ibn Battuta saw them at Mali and Gao in 1352–1353; still taken at Timbuktu and
 		// Jenne in the 19th century (Hogendorn and Johnson, Table 9.3, to 1902). Valued to 1850.
-		validFrom: 1337,
+		validFrom: 1324,
 		validTo: 1900,
 		kind: 'national',
 		metal: 'XAU',

@@ -797,6 +797,24 @@ it('has gold at Makassar and Chinese cloth at Sulu, for the years they are descr
 	expect(refs('X-XSD', 1775)).toContain('h:Sultanate of Maguindanao');
 });
 
+it('has silver by weight in Laos from its first king, and in Lan Na beside cowries (R-175)', () => {
+	for (const year of [1363, 1500, 1501, 1708]) expect(refs('XAG', year)).toContain('h:Lan Xang');
+	for (const year of [1709, 1827]) expect(refs('XAG', year)).toContain('h:Kingdom of Vientiane');
+	for (const year of [1709, 1885])
+		expect(refs('XAG', year)).toContain('h:Kingdom of Luang Phrabang');
+	expect(refs('XAG', 1374)).not.toContain('h:Lan Na Kingdom');
+	for (const year of [1375, 1563]) {
+		expect(refs('XAG', year)).toContain('h:Lan Na Kingdom');
+		expect(refs('X-THC', year)).toContain('h:Lan Na Kingdom');
+	}
+	expect(refs('X-THS', 1865)).not.toContain('h:Kingdom of Champasak');
+	for (const year of [1866, 1885]) {
+		expect(refs('X-THS', year)).toEqual(
+			expect.arrayContaining(['h:Kingdom of Champasak', 'h:Rattanakosin Kingdom'])
+		);
+	}
+});
+
 it('has Cambodia’s own silver from 1595, after silver by weight (R-175)', () => {
 	expect(refs('XAG', 1594)).toContain('h:Cambodia');
 	expect(refs('XAG', 1595)).not.toContain('h:Cambodia');
@@ -861,7 +879,8 @@ it('has money in Korea, the Pyu cities, Himyar and Bornu, and silver and gold fu
 	expect(refs('X-YEH', 110)).toEqual(['h:Himyarite Kingdom']);
 	expect(refs('X-NGK', 1350)).toEqual(['h:Empire of Kanem']);
 	expect(refs('X-NGK', 1650)).toEqual(['h:Bornu Empire']);
-	expect(refs('X-MLC', 1340)).toEqual(['h:Mali Empire']);
+	for (const year of [1324, 1340]) expect(refs('X-MLC', year)).toEqual(['h:Mali Empire']);
+	expect(refs('X-MLC', 1323)).toEqual([]);
 	// Paid to the Avars, and not known as money among them (Bollók)
 	expect(refs('X-XRS', 600)).not.toContain('h:Avar Khaganate');
 	expect(refs('X-YES', -200)).toEqual(expect.arrayContaining(['h:Sabaeans', 'h:Qataban']));

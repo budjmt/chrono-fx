@@ -4855,6 +4855,25 @@ The user asked what the Xianbei used as money, and whether they used the Han's c
 - **Later:** in the Northern Wei, the state of the Tuoba Xianbei, coins "circulated nowhere" from its start to the Taihe years, 477–499 (魏初至於太和，錢貨無所周流, [_Wei shu_ 110](https://zh.wikisource.org/wiki/魏書/卷110)). The map has silk there to 494.
 - **Not read:** the excavation reports of Sandaowan, Dongdajing and Zhalainuoer; Ma Changshou, _Wuhuan yu Xianbei_ (1962), pp. 177–184, whom Yü cites on their economy and trade. A count of coins by grave, with their place on the body, would show whether they were ornaments.
 
+## Silver in Laos and Lan Na, and Mali's cowries from 1324 (2027-01-02, R-175)
+
+Silver by weight (`XAG`) had rested on one museum page in Laos, and wasn't shown in Lan Na at all. Read as page images: Pavie pp. 31, 59 and 452 and inscription XII, Reinach p. 327, al-ʿUmari pp. 75–76 and Penth p. 91. The rest was read only in the files' text. All but Mali is dotted.
+
+| Money             | Map                       | Evidence                                                                                                                                                                                                                                                                                                                  |
+| ----------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Silver by weight  | Lan Xang, 1363–1708       | King Fa Ngum set a fine of "5 bats" for adultery, and forbade chiefs to take silver from men who wanted to stay home from war, "un ou deux bats" or 200 ([Pavie](https://archive.org/details/missionpaviei02pavi/page/n88), 1898, p. 31)                                                                                  |
+| The same          | Vientiane, 1709–1827      | Silver and copper money of their own, shaped like canoes, was "jadis en usage" in both kingdoms. Silver is given and taken "pour son poids" ([Reinach](https://archive.org/details/lelaos01rein_0/page/n340), 1911, p. 327)                                                                                               |
+| The same          | Luang Phrabang, 1709–1885 | As above. In 1836–37 a prince paid 8,202 _bat_ for the copying of scriptures ([Pavie](https://archive.org/details/missionpaviei02pavi/page/n417), inscription XII; year 1198 of the lesser era; the CE year is derived)                                                                                                   |
+| The same          | Lan Na, 1375–1563         | Beside cowries. A prince paid the king 2,000 stamped silver pieces for land in 1474; two temple funds of 1,100 and 5,700 silver were lent at interest from 1500; a field's tax was 10,000 silver in 1375 ([Penth 2003](https://thesiamsociety.org/knowledge-hub/uploads/research/133/663f453cd075e.pdf), pp. 91, 96, 104) |
+| Siamese tical     | Champasak, 1866–1885      | Each registered man paid 7½ ticals of head tax in three years, in 1883; 24 of the local copper _lat_ made a tical in 1866, by Garnier ([Aymonier](https://archive.org/details/voyagedanslelaos01aymo), 1895, I, p. 60)                                                                                                    |
+| Cowries (`X-MLC`) | Mali, 1324–1336           | "les transactions se font au moyen de cauries", said an emir who was with Mansa Musa at Cairo in 1324 ([al-ʿUmari](https://archive.org/details/india.history.resource.91094/page/n150), translated 1927, pp. 75–76). Shown from 1337 before                                                                               |
+
+- **Fa Ngum's law** is from a chronicle written down later. It gives no year for the speech. Pavie's other manuscripts have him king from 1353; Lan Xang's borders start in 1363.
+- **Lan Xang later on:** King Visoun (from 1501) forbade "demandes ou impositions d'or et d'argent" on a temple's men, and people brought him gold and silver "pour prix du terrain" (Pavie, p. 59). In October 1641 Lao sellers of gold refused Cambodian coin and wanted only money of their own land's alloy ([Muller](https://archive.org/details/deoostindischeco00mull) 1917).
+- **Lan Na's prices:** in 1502–03 (year 864, derived) families of bondsmen cost 50 to 640 pieces of silver each ([Pavie](https://archive.org/details/missionpaviei02pavi/page/n509), inscription XXVI, pp. 452–453). Another inscription counts a temple's costs in silver and cowries together (XXIX, p. 475). Penth says land tax was nearly always in cowries, so the two are shown side by side. The 1375 tax is from a chronicle; the oldest inscription here is of 1474.
+- **Not shown:** Lan Na under Burma (1600–1618, 1734–1761), as the Chiang Mai _bat_ of a letter of 1615 may have been Burma's ([Kneedler](https://thesiamsociety.org/knowledge-hub/uploads/research/27/65c8f524c6322.pdf), p. 10); Champasak in 1709–1865, for want of a source; the tical in Luang Prabang, which Reinach says replaced its own money, without a year.
+- **Iron money in Ethiopia's Muslim states:** in Dawaro, Arababni, Sarba and Hadya about 1340, needles of iron called _hakuna_, 3,000 to the dirham; a good cow was 5,000 (al-ʿUmari, pp. 14–15). The map has no borders for these states, so nothing was added.
+
 ## Cambodia's own coins (2027-01-02, R-175)
 
 Cambodia was blank from 1595 to 1865. It now has two coins of its own, both dotted. The pages below were read as images, except San Antonio's words, which Groslier quotes.
@@ -5255,7 +5274,7 @@ From [the report's section 15](incoming/2026-12-27-R-166-money-in-blank-states.m
 - The rows the report calls low: Eastern Ganga (`X-INW`), the Great Seljuks from 1158 (`X-XAD`), the Funj (`XAU`), the Dzungars' bodo.
 - The Yenisei Kyrgyz (`X-CNW`) are low.
 - The Lakhmids (`X-XSN`): nothing was read on al-Hira itself.
-- Mali's cowries from 1337 (`X-MLC`): al-ʿUmari's text has still to be read.
+- Mali's cowries from 1337 (`X-MLC`): al-ʿUmari's text was read on 2027-01-02, and they now start in 1324.
 - The ban liang: its official prices are in grain, cloth and labour, and one value can't serve while the coins grew lighter. The other 39 new currencies have no value yet.
 
 ## Livestock as a measure (2026-12-28, R-166)
@@ -5299,7 +5318,7 @@ Read as search extracts or through a page-fetching tool, not on the page images.
 
 - **Novgorod denga** `X-NVD`, 1420–1478, solid; D. 0.73 g of silver: 0.76 g by the standard of the first ones, at 96%, the fineness of almost all that Sotnikova examined ([Khan 2015](https://nkhan.ru/glava-iz-monografii-denezhnyie-sistemyi-drevney-rusi-i-zolotoy-ordyi-v-kontse-xiii-pervoy-polovine-xv-vv-vzaimovliyanie-i-protivostoyanie/), who cites her; her own work was not read). Range 0.60–0.78 g: 0.63 g ([Numista 353827](https://en.numista.com/353827)) to 0.81 g (Khan, after 1446), at 96%. Russian Wikipedia has about 0.94 g for the first ones, 216 from 204 g, which no weighed coin found comes near. The kuna was given up in 1410 ([HSE](https://publications.hse.ru/en/view/896371109)); what was used from 1400 to 1419 isn't shown.
 - **Ganza** `X-XGZ`, 1569–1727, dotted over the Toungoo state; D, one value. Federici in 1569: a viss was worth half a ducat; Fitch in 1586: half a crown or somewhat less; Hamilton in 1727: it passed "all over the Pegu Dominions".
-- **Silver by weight** in Lan Xang, 1501–1708, dotted: ingots called tiger tongues, 16th to 18th century ([MoneyMuseum](https://www.moneymuseum.com/en/coins?&id=1308)).
+- **Silver by weight** in Lan Xang, 1501–1708, dotted: ingots called tiger tongues, 16th to 18th century ([MoneyMuseum](https://www.moneymuseum.com/en/coins?&id=1308)). Since 2027-01-02 it starts in 1363 and rests on [better evidence](#silver-in-laos-and-lan-na-and-malis-cowries-from-1324-2027-01-02-r-175).
 
 Looked at and not shown:
 

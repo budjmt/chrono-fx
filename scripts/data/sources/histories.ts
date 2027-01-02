@@ -3327,6 +3327,13 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-MLC',
 		excerpts: [
+			fr(
+				read(
+					'Al-ʿUmarī (c. 1340). Masālik el abṣār, translated by M. Gaudefroy-Demombynes (1927), pp. 75–76, from an emir who was with Mansa Musa at Cairo in 1324; “Tekrūr” is Mali',
+					'https://archive.org/details/india.history.resource.91094/page/n150',
+					'au pays de Tekrūr, les transactions se font au moyen de cauries : les marchands, dont les cauries sont la principale importation, tirent de ce commerce un profit considérable.'
+				)
+			),
 			en(
 				doc('enwiki-shell-money', [
 					'In West Africa the cowrie shell was widely used, including regions far from the coast. By the early 16th century European traders were importing thousands of kilograms of cowries to trade for cloth, food, wax, hides, and other goods as well as slaves.',

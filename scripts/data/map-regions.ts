@@ -950,8 +950,13 @@ export const ALSO: Record<
 		['h:Scandinavian minor kingdoms', 960, 1002, true],
 		['h:Old Kingdom of Norway', 866, 1045, true],
 		['h:Icelandic Commonwealth', 936, 1271, true],
-		// "Tiger tongues", ingots of the 16th to the 18th century
-		['h:Lan Xang', 1501, 1708, true],
+		// Fines and bribes by the bat in Fa Ngum's law, and land paid for under Visoun; then the kingdoms it broke into,
+		// where silver passed by weight ("Silver in Laos and Lan Na")
+		['h:Lan Xang', 1363, 1708, true],
+		['h:Kingdom of Vientiane', 1709, 1827, true],
+		['h:Kingdom of Luang Phrabang', 1709, 1885, true],
+		// Beside cowries: a field's tax in 1375, land bought of the king in 1474, loans at interest in 1500
+		['h:Lan Na Kingdom', 1375, 1563, true],
 		// Weighed to the smallest units, by the History of the Song; and by the tael from China
 		// From 1280 to Ma Huan’s account of 1433: “pale gold of seven parts in ten, or silver”; and still in
 		// trade to Pires, about 1515, beside China’s cash for small sums
@@ -1809,6 +1814,8 @@ export const ALSO: Record<
 		['h:Sokoto Caliphate', 1805, 1885, true],
 		['h:Bornu Empire', 1849, 1885, true]
 	],
+	// 24 lat to the tical there in 1866 (Garnier, in Aymonier), and the head tax in ticals in 1883
+	'X-THS': [['h:Kingdom of Champasak', 1866, 1885, true]],
 	// Dori in 1853 (after Barth) and the Mossi in 1888, where silver coins were “jamais utilisées comme
 	// monnaie”; Kong, 1888 (Binger, Du Niger au golfe de Guinée, vol. 1). Niger is on the catalogue's own list.
 	'X-MLC': [
