@@ -136,6 +136,9 @@ function territorySubregions(): Map<string, string> {
 	return out;
 }
 
+/** Subregions under a commoner name than CLDR's: UN M49's "Middle Africa" (the user, 2027-01-02). */
+const SUBREGION_NAMES: Record<string, string> = { '017': 'Central Africa' };
+
 /**
  * Each currency's subregion: its primary issuer's (the one its ISO code names), or the one all
  * its issuers share; none for a currency used across subregions (the euro).
@@ -159,7 +162,7 @@ export function assignSubregions(currencies: Currency[]): void {
 				: n !== undefined && n * 3 >= c.issuers.length * 2
 					? top
 					: undefined);
-		if (code) c.subregion = { code, name: names.of(code) ?? code };
+		if (code) c.subregion = { code, name: SUBREGION_NAMES[code] ?? names.of(code) ?? code };
 	}
 }
 

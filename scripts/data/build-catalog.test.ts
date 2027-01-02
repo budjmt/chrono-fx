@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Currency } from '../../src/lib/domain/types.js';
 import {
+	assignSubregions,
 	infoboxSymbol,
 	leadSign,
 	localSymbol,
@@ -99,4 +100,18 @@ describe('the countries a currency is listed under', () => {
 		const missing = EXTRA_PERIODS.filter((p) => !issuers(p.id)?.includes(p.area));
 		expect(missing).toEqual([]);
 	});
+});
+
+it('names the region of Chad and Angola Central Africa, not UN M49’s Middle Africa', () => {
+	const currencies = [
+		{ id: 'AOA', issuers: ['AO'] },
+		{ id: 'XAF', issuers: ['CM', 'CF', 'CG', 'GA', 'GQ', 'TD'] },
+		{ id: 'BWP', issuers: ['BW'] }
+	] as Currency[];
+	assignSubregions(currencies);
+	expect(currencies.map((c) => c.subregion)).toEqual([
+		{ code: '017', name: 'Central Africa' },
+		{ code: '017', name: 'Central Africa' },
+		{ code: '018', name: 'Southern Africa' }
+	]);
 });
