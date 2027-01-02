@@ -6408,6 +6408,8 @@ PIXE reads the surface, where silver is often enriched: Mithridates I would have
 
 **What would settle it:** Oliaiy and others (1999), "Application of PIXE to study ancient Iranian silver coins", _International Journal of PIXE_ 9(3–4), pp. 495–500 ([doi:10.1142/S0129083599000619](https://doi.org/10.1142/S0129083599000619)). By its [abstract](https://www.osti.gov/etdeweb/biblio/20079104) it first published 47 coins of the same museum, of 247 BCE to 208 CE, and compared their metal with the time and place of minting. It has two tables. It is sold by the publisher, no open copy was found, and it has not been read.
 
+**Not the article of the same title of 2008.** Hajivaliei and others, _Nuclear Instruments and Methods in Physics Research B_ 266, pp. 1578–1582 ([doi:10.1016/j.nimb.2007.12.101](https://doi.org/10.1016/j.nimb.2007.12.101)), measured 30 drachms of the Sasanian king Khosrau II and no Parthian coin. It cites the article of 1999 as its reference 3. Its Table 2 gives 85.87–93.39% silver and 4.03–4.30 g. The median coin holds 3.72 g of silver (derived; a surface reading). The app takes the Sasanian drachm (`X-XSN`) as 4 g, fine, for all of 224–651, so that value looks too high for his reign. It has not been changed.
+
 The same team's statistical study (_Motale'at-e Bastanshenasi_ 7, 2015) prints averages by period only. Gordus's table has no coins of Arsaces I, Phriapatius or Phraates I, and its four under Arsaces II stay out, as before. The 98.65% in Caley's Table XXIX is a drachm of Alexander. Both Persian papers were read from the Internet Archive's copies, as the journals' sites didn't answer.
 
 ## The yearly rebuild (2027-01-01, R-183)
