@@ -1533,6 +1533,16 @@ export const DOCS: Record<
 		url: 'https://archive.org/details/Krieges',
 		text: 'https://archive.org/download/Krieges/Krieges_djvu.txt'
 	},
+	'mangi-yoram-4': {
+		citation: '萬機要覽 (Man’gi yoram, 1808), 財用編四 (Chinese Wikisource)',
+		url: 'https://zh.wikisource.org/wiki/萬機要覽/財用編四',
+		text: 'https://zh.wikisource.org/w/index.php?title=萬機要覽/財用編四&action=raw'
+	},
+	'mangi-yoram-5': {
+		citation: '萬機要覽 (Man’gi yoram, 1808), 財用編五 (Chinese Wikisource)',
+		url: 'https://zh.wikisource.org/wiki/萬機要覽/財用編五',
+		text: 'https://zh.wikisource.org/w/index.php?title=萬機要覽/財用編五&action=raw'
+	},
 	'sillokwiki-sangpyeong': {
 		citation: 'Academy of Korean Studies, Sillokwiki, “상평통보” (Sangpyeong Tongbo)',
 		url: 'https://dh.aks.ac.kr/sillokwiki/index.php/상평통보(常平通寶)',

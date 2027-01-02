@@ -6207,12 +6207,13 @@ export const CONTEXT: Record<
 		context:
 			'A newspaper’s account of a book on the money of the Azores: one silver coin passed for 240 réis on the mainland and 300 in the islands. That ratio is used from 1750, when the records begin, to 1792.'
 	},
-	'dallet-1874': {
+	'mangi-yoram-1808': {
 		group: 'fx',
-		tier: 'E',
+		tier: 'C',
 		context:
-			'A bishop’s letter of 1839 gives Korean yang in French francs. With no earlier rate after 1680, its silver is used back to 1750.'
+			'A handbook of government made for the king of Korea. It shows what the treasury counted a tael of silver at: 2 yang of coin in 1752, 2.6 in 1769, and about 2.7 to 3.8 in three embassies’ accounts, whose years are read as 1776, 1777 and 1784. These are official rates, not market prices.'
 	},
+
 	'hafsid-dinar': {
 		group: 'fx',
 		tier: 'D',

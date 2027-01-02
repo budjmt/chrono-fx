@@ -8,7 +8,7 @@
  * between (`REACH_TO`). `withGaps` adds them to the series of the other modules.
  */
 import type { Tier, Year } from '../../../src/lib/domain/types.js';
-import { book, citeText, doc, read, wiki, type Citation } from '../cite.js';
+import { book, citeText, doc, wiki, type Citation } from '../cite.js';
 import type { AncientAnchor, AncientSeries } from './ancient.js';
 import { TROY_OUNCE } from './bullion.js';
 
@@ -804,7 +804,71 @@ const akce = (
 	how,
 	cites: [ALBUM(page, quote)]
 });
+/** Korea's yang by the government's own accounts: taels of silver against yang of coin. */
+const YANG_TAEL = 37.5;
+const yang = (
+	year: Year,
+	perTael: number,
+	tier: Tier,
+	how: string,
+	id: 'mangi-yoram-4' | 'mangi-yoram-5',
+	quote: string[]
+): Found => ({
+	id: 'X-KRJ',
+	years: [year, year],
+	grams: YANG_TAEL / perTael,
+	tier,
+	source: 'mangi-yoram-1808',
+	how: `${how} ${perTael.toFixed(2)} yang to the tael of silver of 37.5 g: ${(YANG_TAEL / perTael).toFixed(1)} g (derived, the silver taken as pure).`,
+	cites: [doc(id, quote)]
+});
+/** A Chinese embassy's cost in silver and in coin, and the whole in coin: what the silver was counted at. */
+const embassy = (year: Year, silver: number, coin: number, all: number, quote: string[]) =>
+	yang(
+		year,
+		(all - coin) / silver,
+		'D',
+		`Receiving a Chinese embassy cost ${silver.toLocaleString('en')} taels of silver and ${coin.toLocaleString('en')} yang, ${all.toLocaleString('en')} yang in all. The book gives the year only in the sixty-year cycle, read here as ${year} (inference).`,
+		'mangi-yoram-5',
+		quote
+	);
+const KOREA: Found[] = [
+	yang(
+		1752,
+		3122.7 / 1561.35,
+		'C',
+		'The Board of Taxation kept a yearly 1,561.35 taels of silver and set aside 3,122.7 yang of coin in their place.',
+		'mangi-yoram-4',
+		[
+			'以銀子一千五百六十一兩三錢五分代納矣',
+			'壬申。因銀子出來之愆期',
+			'其代錢三千一百二十二兩七錢磨鍊'
+		]
+	),
+	yang(
+		1769,
+		2.6,
+		'C',
+		'The Board of Taxation took 2.6 yang of coin for each tael of silver due.',
+		'mangi-yoram-4',
+		['己丑。又因倭懇', '本銀每兩代錢二兩六錢式']
+	),
+	embassy(1776, 6750, 69_875, 88_007, [
+		'丙申。銀六千七百五十兩。錢六萬九千八百七十五兩。',
+		'都折價錢八萬八千七兩'
+	]),
+	embassy(1777, 6200, 64_073, 82_567, [
+		'丁酉。銀六千二百兩。錢六萬四千七十三兩。',
+		'都折價錢八萬二千五百六十七兩'
+	]),
+	embassy(1784, 7540, 69_684, 98_642, [
+		'甲辰。銀七千五百四十兩。錢六萬九千六百八十四兩。',
+		'都折價錢九萬八千六百四十二兩'
+	])
+];
+
 const OTHERS: Found[] = [
+	...KOREA,
 	akce(
 		[1441, 1479],
 		0.75,
@@ -1027,24 +1091,6 @@ const OTHERS: Found[] = [
 		]
 	},
 	{
-		id: 'X-KRJ',
-		years: [1750, 1799],
-		grams: 11.1,
-		low: 5.5,
-		high: 22.2,
-		hub: 'XAG',
-		tier: 'E',
-		source: 'dallet-1874',
-		how: 'An estimate: the value of 1800, which is itself 1839’s rate in French francs carried back, carried back again. It could be twice too high or too low.',
-		cites: [
-			read(
-				'Dallet, Ch. (1874). Histoire de l’Église de Corée, vol. 2. Paris: Palmé, p. 136',
-				'https://archive.org/details/histoiredeleglis0000parc',
-				'500 taëls coréens, environ 1,280 francs de notre monnaie'
-			)
-		]
-	},
-	{
 		id: 'X-PTI',
 		years: [1750, 1792],
 		value: 1.25,
@@ -1149,6 +1195,7 @@ const CARRIED: [id: string, at: Year, to: Year, alone?: 'alone'][] = [
 	['X-JPK', 722, 728],
 	['X-KHM', 1720, 1770],
 	['X-KRC', 1200, 1051],
+	['X-KRJ', 1784, 1799],
 	['X-MAF', 1700, 1664],
 	['X-MAI', 1633, 1631],
 	['X-MAI', 1685, 1686],

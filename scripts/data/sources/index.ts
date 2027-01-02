@@ -5555,22 +5555,22 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2027-01-02'
 		}
 	},
-	'dallet-1874': {
-		id: 'dallet-1874',
-		name: 'Dallet, Histoire de l’Église de Corée (1874): the yang in French francs, 1839',
-		url: 'https://archive.org/details/histoiredeleglis0000parc',
-		license: 'Public domain (1874)',
+	'mangi-yoram-1808': {
+		id: 'mangi-yoram-1808',
+		name: 'Man’gi yoram (1808): silver counted in coin by Korea’s government, 1752–1784',
+		url: 'https://zh.wikisource.org/wiki/萬機要覽',
+		license: 'Public domain (1808; Chinese Wikisource)',
 		ref: {
 			type: 'book',
-			author: 'Dallet, C.',
-			date: '1874',
-			title: 'Histoire de l’Église de Corée',
-			detail: 'vol. 2, p. 136',
-			publisher: 'Victor Palmé, Paris',
-			url: 'https://archive.org/details/histoiredeleglis0000parc',
+			author: 'Sim Sanggyu & Sŏ Yŏngbo (eds.)',
+			date: '1808',
+			title: '萬機要覽 (Man’gi yoram)',
+			detail: 'Finance (財用編), parts 4 and 5',
+			url: 'https://zh.wikisource.org/wiki/萬機要覽',
 			retrieved: '2027-01-02'
 		}
 	},
+
 	'hafsid-dinar': {
 		id: 'hafsid-dinar',
 		name: 'Berlin’s Münzkabinett and Classical Numismatic Group: two Hafsid dinars',

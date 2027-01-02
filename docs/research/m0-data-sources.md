@@ -8462,7 +8462,11 @@ found in sources (`FOUND`), known values carried up to about 50 years (`CARRIED`
   ounces fine, 46.7 g (Lindsay 1839, bound with Simon). 1601–03: a third of sterling, as the proclamation of 1603 called it down. Until then the law had it almost at par.
 - **Denmark and Norway (`X-DKM`, `X-NOP`).** Edvinsson et al. (2010), pp. 92 and 117–118. Their "2 Danish marks" to Lübeck's in 1424 would make 14 g; the treaty coin already
   used for that year gives 30.4 g, and stays. The old mark of 1336 is carried to 1385 and not joined to the new one.
-- **Korea's yang (`X-KRJ`).** 1678–80, D: 200, 400, then 800 mun to a nyang of silver (Sillokwiki). 1750–99, E: the value of 1800, itself 1839's, carried back.
+- **Korea's yang (`X-KRJ`).** 1678–80, D: 200, 400, then 800 mun to a nyang of silver (Sillokwiki). Then the
+  _Man'gi yoram_ (萬機要覽, 1808; a lead from R-174), finance, parts 4 and 5. 1752, C: 1,561.35 taels of silver became 3,122.7 yang, 2.00 to the tael. 1769, C:
+  本銀每兩代錢二兩六錢, 2.6. Both entries are under 英宗, so 壬申 and 己丑 can only be those years. 1776, 1777 and 1784, D: an embassy's cost in silver and coin against the whole in coin gives
+  2.69, 2.98 and 3.84 (derived). That line names no reign, so 丙申, 丁酉 and 甲辰 are read as those years (inference). 1681–1751 are read between, E: in 1727 a
+  minister complained that coin grew dearer by the day (錢貨日貴). 1785–99, E: 1784's rate, carried.
 - **Others found:** the Crimean akçe by the coins' weight (Album; taken as pure); the Chagatai dinar and the last caliphs' dirham (Album); Zurich's gulden
   (Wikipedia); Navarre's sanchete in 1244 (Ibáñez Artica); Tibet's Nepalese coins (Wikipedia, half to all of 5.4 g); the Azores' real at 1.25 to the mainland's;
   China's cash in 117–81 BCE and 860–907 (Peng); Carthage's shekel in Sicily, 264–241 BCE.
