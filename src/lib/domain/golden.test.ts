@@ -369,6 +369,19 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 		expect(run(1, 'X-LBN', 1835, 'GBP', 1835, 'cti').ok).toBe(false);
 	});
 
+	it('the Łódź ghetto mark against the Reichsmark (Dobroszycki, p. 140; Trunk, pp. 123, 143)', () => {
+		near(of('X-DER', 1940, 'X-PLE'), 1, 1e-4);
+		near(of('X-DER', 1942, 'X-PLE'), 4, 1e-4);
+		for (const [y, tier] of [
+			[1940, 'D'],
+			[1942, 'D']
+		] as const)
+			expect(run(1, 'X-PLE', y, 'X-DER', y, 'cti'), `${y}`).toMatchObject({ ok: true, tier });
+		// 1941 is blank: a forced rate and a secret market's aren't joined.
+		for (const y of [1939, 1941, 1943, 1944])
+			expect(run(1, 'X-PLE', y, 'X-DER', y, 'cti').ok, `${y}`).toBe(false);
+	});
+
 	it('a dollar of US coal scrip at what it sold for in cash, not its face', () => {
 		// 25 cents off in 1890; 65 to 85 percent about 1908; a loss of 15 to 25 percent in 1934.
 		for (const [y, usd] of [

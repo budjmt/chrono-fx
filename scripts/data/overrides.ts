@@ -3,6 +3,7 @@
  * Keep entries small and sourced where possible.
  */
 import { IMMIGRATION_1911 } from './sources/coal-scrip.js';
+import { USHMM_RECEIPT } from './sources/ghetto-money.js';
 import {
 	CAPSULE_DIARY,
 	CAPSULE_MONEY,
@@ -890,6 +891,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-USR': ['US'], // R-191
 	'X-USP': ['US'], // R-191
 	'X-UST': ['US'], // R-191
+	'X-PLE': ['PL'], // R-191
 	'X-ETS': ['ET'], // R-146
 	'X-NGM': ['NG'], // R-146
 	'X-UGC': ['UG'], // R-166
@@ -8271,6 +8273,11 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		file: 'Truck system of payment by order of Robert Owen and Benj Woolfield, July 22nd 1833 (1294620).jpg',
 		shape: 'note',
 		alt: 'Labour note for two hours, National Equitable Labour Exchange, Birmingham branch, 1833 (National Library of Wales)'
+	},
+	'X-PLE': {
+		file: '1 Marka-rewers.jpg',
+		shape: 'note',
+		alt: '1-mark receipt of the Łódź ghetto, dated 15 May 1940'
 	},
 	'X-UST': {
 		file: 'Peerless Coal Scrip.jpg',
@@ -18443,6 +18450,7 @@ export const FLAG_NOT_ICON = new Set(['SUR', 'X-SUB', 'X-SUL']);
  * no flag of their own that can be shown. Unlike FILED_UNDER, which also drops the country's notation.
  */
 export const NO_FLAG: Record<string, string> = {
+	'X-PLE': 'imposed on people held in the ghetto, not Poland’s money nor Germany’s', // R-191
 	'X-GBV': 'what prisoners use among themselves, not the state’s money', // R-191
 	'X-USR': 'what prisoners use among themselves, not the state’s money', // R-191
 	'X-USP': 'what prisoners use among themselves, not the state’s money', // R-191
@@ -18547,6 +18555,14 @@ export const ISSUED_BY: Record<string, { text: string; cites: Citation[] }> = {
 	'X-USP': {
 		text: 'No one, as money: the Postal Service sells them for letters, and prisoners pay each other with them',
 		cites: [STAMPS_2024('We can’t get dollars easily here, so we use stamps.')]
+	},
+	'X-PLE': {
+		text: 'Ordered by the German authorities; issued by the ghetto’s Jewish Council',
+		cites: [
+			USHMM_RECEIPT(
+				'the Jewish Council was ordered to create a system of Quittungen [receipts] for use only in the ghetto'
+			)
+		]
 	},
 	'X-UST': {
 		text: 'Coal companies, each its own, for use at its own store',
@@ -19151,6 +19167,15 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		position: 'after',
 		space: true,
 		cite: STAMPS_2024('which converts into 25 stamps (traded in books of five)')
+	},
+	'X-PLE': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Łódź ghetto, 1-mark receipt dated 15 May 1940, front; photograph on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:1_Marka-rewers.jpg',
+			'Quittung über Eine Mark'
+		)
 	},
 	'X-UST': {
 		position: 'before',
@@ -29294,6 +29319,15 @@ export const CITED_SYMBOLS: Record<
 		cite: STAMPS_2024('which converts into 25 stamps (traded in books of five)'),
 		also: PJP_2022('Mackerels have a value of three to four stamps, and soups a stamp or so.'),
 		note: 'The word prisoners use for them.'
+	},
+	'X-PLE': {
+		symbol: 'Mark',
+		cite: read(
+			'Łódź ghetto, 1-mark receipt dated 15 May 1940, front; photograph on Wikimedia Commons (public domain)',
+			'https://commons.wikimedia.org/wiki/File:1_Marka-rewers.jpg',
+			'Quittung über Eine Mark'
+		),
+		note: 'The receipts print the word in full.'
 	},
 	'X-UST': {
 		symbol: '$',

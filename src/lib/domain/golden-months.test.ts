@@ -145,6 +145,19 @@ describe('golden: months', () => {
 			near(amount(at('X-RUP', when)), perYen, 1e-3);
 	});
 
+	it('the Łódź ghetto mark, March to May 1942 (Dobroszycki, pp. 140, 161, 173; Trunk, pp. 123, 143)', () => {
+		const at = (when: string) => run(1, `X-DER@${when}`, `X-PLE@${when}`, 'cti');
+		// May is the mean of 8, 10, 7 and 3.
+		for (const [when, marks] of [
+			['1942-03', 3],
+			['1942-04', 4],
+			['1942-05', 7]
+		] as const) {
+			near(amount(at(when)), marks, 1e-3);
+			expect(at(when), when).toMatchObject({ tier: 'D' });
+		}
+	});
+
 	it('Chita and the Far Eastern Republic 1920–21, rates without prices (Pogrebetsky 1924; R-096, 2026-12-25)', () => {
 		const at = (id: string, when: string) => run(1, `USD@${when}`, `${id}@${when}`, 'cti');
 		// Roubles to the gold rouble, taken to the dollar by their gold.

@@ -21,9 +21,10 @@ export type Region = 'africa' | 'americas' | 'asia' | 'europe' | 'oceania' | 'in
 /**
  * `private`: issued by a company or a society, not a state (the Made Beaver, the labour note), or a
  * good that people made their own money, beside the state's (prisoners' vape capsules).
+ * `camp`: what the people held in a ghetto or a camp were made to use (the Łódź ghetto's receipts).
  */
 export type CurrencyKind =
-	'national' | 'union' | 'colonial' | 'private' | 'account' | 'other' | 'digital';
+	'national' | 'union' | 'colonial' | 'private' | 'camp' | 'account' | 'other' | 'digital';
 
 export type SourceId = string;
 

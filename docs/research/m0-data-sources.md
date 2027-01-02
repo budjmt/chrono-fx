@@ -7446,6 +7446,19 @@ Journal de Monaco and gouv.mc refuse scripts.
 - **Their last years** are the last with a value. Both are still in use.
 - **No picture:** stamps of these years are the Postal Service's copyright, and no picture of a pouch from a prison was looked for beyond the sources.
 
+## The Łódź ghetto mark (R-191, 2027-01-01)
+
+`X-PLE`, 1940–1944, in Reichsmarks, all D (`ghetto-money.ts`): the receipts that people held in the Łódź ghetto were made to use as money. The user asked for it, with months.
+
+- **Values:** 1 in 1940 (1 to 1.5), and 4 on 1 April 1942 (3 to 10). 1941 is left blank, as the rate at which people had to give up their money and a secret market's rate are different things. By month in 1942: March 3, April 4, May 7, the mean of 8, 10, 7 and 3 (derived).
+- **Sources:** Dobroszycki, _The Chronicle of the Łódź Ghetto_ (1984), pp. 140, 161 and 173, and Trunk, _Łódź Ghetto_ (2006), pp. 123 and 143. Both are in copyright, and were read in copies the user borrowed on archive.org; single figures and short quotations are used. 1940 is a student paper's inference (Gracia-Zhang), and March 1942 is the Chronicle's Polish edition as Hanke (2025) quotes it.
+- **Why D:** few dates, an illegal market, and a rate that more than doubled and fell back within May 1942.
+- **No value** for 1943 and 1944: no rate was found in either book for June 1942 to December 1943, and those of 1944 are at second hand.
+- **Taken to the dollar** at the Reichsmark's rate for the year, which for 1942 is what its notes fetched in Switzerland.
+- **Tag:** “Ghetto or camp money” (`kind: 'camp'`), as it was neither a state's nor a company's.
+- **Sign and picture:** the word Mark from the 1-mark receipt of 15 May 1940 (Wikimedia Commons, public domain as a scan; rights in the design were not settled). It is shown whole.
+- **Beside every result:** a line says that people were forced to use this money and what 100 of it bought in bread (`era-notes.ts`).
+
 ## US coal company scrip (R-191, 2027-01-01)
 
 `X-UST`, 1890–1934, in dollars, all D (`coal-scrip.ts`): what a dollar of scrip sold for in cash, not its face, which only the company's own store gave. The user asked for it.

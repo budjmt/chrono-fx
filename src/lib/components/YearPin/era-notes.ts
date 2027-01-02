@@ -5,6 +5,24 @@ import { isIsoCode } from '#lib/format/currency.js';
 import type { ConverterState } from '#lib/stores/converter.svelte.js';
 
 /**
+ * Money that people were forced to use, whose figure says little of what it could buy: said beside every
+ * result, as a reader may not open its page (R-191, the sensitivity review of 2027-01-01).
+ */
+const FORCED: Record<CurrencyId, { text: string; citation: string; url: string }> = {
+	'X-PLE': {
+		// 100 marks at 600 a kilogram: 167 g (derived).
+		text: 'People imprisoned in the Łódź ghetto were forced to use this money. The figure comes from what German marks cost there, not from what ghetto marks could buy. In May 1942, 100 ghetto marks bought about 170 grams of bread.',
+		citation: 'derived from Trunk, Łódź Ghetto, p. 123',
+		url: 'https://archive.org/details/odzghettohistory00trun/page/123'
+	}
+};
+
+export const forcedNotes = (conv: ConverterState) =>
+	[...new Set((['from', 'to'] as const).map((side) => conv.era(side)))].flatMap((id) =>
+		id && FORCED[id] ? [FORCED[id]] : []
+	);
+
+/**
  * A side whose year falls under an earlier code of its currency: say which, and when it gave
  * way ("In 1990 the Afghan Afghani was AFA; in 2002, 1,000 AFA became 1 AFN"), cited.
  */

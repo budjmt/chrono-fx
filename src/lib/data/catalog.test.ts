@@ -138,6 +138,22 @@ describe('CurrencyIndex.search (S1)', () => {
 		).toContain('DEM');
 	});
 
+	it('doesn’t put a currency first because its sign is the word searched for', () => {
+		for (const [word, id] of [
+			['mark', 'X-PLE'],
+			['peso', 'X-DOR'],
+			['rupee', 'X-MMJ']
+		] as const)
+			expect(
+				index
+					.search(word)
+					.slice(0, 5)
+					.map((c) => c.id),
+				word
+			).not.toContain(id);
+		expect(index.search('lek')[0]!.id).toBe('ALL');
+	});
+
 	it('finds historical currencies by country', () => {
 		expect(index.search('Germany').map((c) => c.id)).toEqual(
 			expect.arrayContaining(['EUR', 'DEM', 'DDM'])
@@ -1173,6 +1189,12 @@ describe('who issued a currency (R-163)', () => {
 		expect(by('X-LBN').issuedBy?.text).toContain('Robert Owen');
 		expect(by('X-GBV').issuedBy?.text).toContain('No one');
 		for (const id of ids) expect(by(id).issuedBy!.sources.length, id).toBeGreaterThan(0);
+	});
+
+	it('tags the Łódź ghetto’s receipts as ghetto money, under no flag', () => {
+		expect(catalog.currencies.filter((c) => c.kind === 'camp').map((c) => c.id)).toEqual(['X-PLE']);
+		expect(by('X-PLE').issuedBy?.text).toContain('Ordered by the German authorities');
+		expect(by('X-PLE').issuers).toEqual(['PL']);
 	});
 
 	it('names who issued the money of Biafra, Chita and the Far Eastern Republic', () => {

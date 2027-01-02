@@ -746,8 +746,9 @@ function currencyOf(area: string, year: number): Currency | undefined {
 	for (const p of periods.get(area) ?? []) {
 		if (p.from > year || year > p.to) continue;
 		const kind = byId.get(p.id)?.kind;
-		// Never a territory's own money: units of account, and what a company or a society issued.
-		if (kind === 'account' || kind === 'private' || SIDE_MONEY[area] === p.id) continue;
+		// Never a territory's own money: units of account, what a company or a society issued, and a camp's.
+		if (kind === 'account' || kind === 'private' || kind === 'camp' || SIDE_MONEY[area] === p.id)
+			continue;
 		if (!best || p.from > best.from) best = p;
 	}
 	return best && byId.get(best.id);
@@ -1804,6 +1805,7 @@ const OWN_NAMES: Record<string, string> = {
 	'US-CON': 'Revolutionary Philadelphia',
 	'ID-OCC': 'Japanese-occupied Java',
 	'PL-DZ': 'Free City of Danzig',
+	'PL-LDG': 'the Łódź ghetto',
 	'MD-SN': 'Transnistria',
 	'SO-SL': 'Somaliland'
 };

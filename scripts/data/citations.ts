@@ -88,6 +88,7 @@ import { HK_OCC_CITES } from './sources/hongkong-occupation.js';
 import { SIBERIA_CITES } from './sources/siberia.js';
 import { BIAFRA_CITES } from './sources/biafra.js';
 import { FAR_EAST_CITES } from './sources/far-east-roubles.js';
+import { LODZ_CITES } from './sources/ghetto-money.js';
 import { CIVIL_WAR_CITES } from './sources/civil-war-roubles.js';
 import { ID_OCC_CITES } from './sources/java-occupation.js';
 import { US_CON_CITES } from './sources/continental-prices.js';
@@ -268,6 +269,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...CH_PRICE_CITES,
 		...ES_PRICE_CITES,
 		...NL_PRICE_CITES,
+		...LODZ_CITES.map((cite) => ({ label: 'The Łódź ghetto mark by month', cite })),
 		...CAPE_PRICE_CITES.map((cite) => ({ label: 'The Cape’s prices', cite })),
 		...CORRECTED_PRICE_CITES.map((cite) => ({
 			label: 'Chile’s and Argentina’s corrected prices',

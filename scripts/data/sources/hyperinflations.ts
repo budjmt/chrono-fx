@@ -47,6 +47,7 @@ import { RU_MONTHLY_PRICES, RU_MONTHLY_RATES } from './soviet.js';
 import { PRIMORYE_MONTHLY } from './civil-war-roubles.js';
 import { CHITA_MONTHLY, FER_MONTHLY } from './far-east-roubles.js';
 import { HT_WAR_RATES } from './haiti-war.js';
+import { LODZ_GHETTO, LODZ_MONTHLY } from './ghetto-money.js';
 import { SO_SL, SOMALILAND_MONTHS } from './somaliland.js';
 import { CHILE_CPI_MONTHS } from './corrected-prices.js';
 import { VE_MONTHLY_RATES } from './venezuela-parallel.js';
@@ -637,6 +638,8 @@ export const HYPERINFLATIONS: Hyperinflation[] = [
 	{ economy: 'RU-PR', years: [1920, 1920], rates: [PRIMORYE_MONTHLY] },
 	{ economy: 'RU-ZB', years: [1920, 1920], rates: [CHITA_MONTHLY] },
 	{ economy: 'RU-DV', years: [1920, 1921], rates: FER_MONTHLY },
+	// March to May 1942 only, and no price index (R-191).
+	{ economy: LODZ_GHETTO, years: [1942, 1942], rates: LODZ_MONTHLY },
 	{
 		economy: 'YU',
 		years: [1987, 1994],

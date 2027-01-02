@@ -4208,6 +4208,7 @@ export interface AncientSeries {
 		| 'X-MXC'
 		| 'X-BBC'
 		| 'X-MAC'
+		| 'X-DER'
 		| 'X-SCC'
 		| 'X-PTR';
 	reach: number;

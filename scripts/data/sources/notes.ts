@@ -3,6 +3,14 @@
  * rate, shown in its details (Details.notes).
  */
 import {
+	BREAD,
+	DEPORTATIONS,
+	FOOD_MARKET,
+	TREASURY,
+	USHMM_LODZ,
+	USHMM_RECEIPT
+} from './ghetto-money.js';
+import {
 	FISHBACK_1986,
 	FRICK_1874,
 	IMMIGRATION_1911,
@@ -283,6 +291,26 @@ export const NOTES: Note[] = [
 				'Those who are caught bartering can end up in the "Special Housing Unit"'
 			]),
 			MORGANTOWN(['One pouch goes for $1.40', 'This usually runs for 1 mack per garment'])
+		]
+	},
+	{
+		id: 'X-PLE',
+		text: 'The German authorities forced about 210,000 people to live in the Łódź ghetto. Nearly all were Jews, and about 5,000 were Roma, who were kept apart. Most people had to work in German factories for very little food, and more than a fifth of the ghetto’s people died of the conditions. Between January and September 1942 the German authorities deported about 70,000 Jews and 4,300 Roma to Chełmno, where they were murdered. The German authorities forbade people in the ghetto to have German money. They ordered the Jewish Council to issue these receipts instead, and this helped them to take people’s money and belongings. The receipts were good only inside the ghetto. Its treasury at first changed them back into German marks, but by April 1942 it had stopped. The value shown is what German marks cost on a secret market, not what the receipts could buy. In May 1942 a kilogram of bread cost 600 ghetto marks on the ghetto’s food market.',
+		cites: [
+			USHMM_LODZ([
+				'approximately 210,000 people were forced to live in the Łódź ghetto',
+				'They were confined in a segregated block of buildings.',
+				'The overwhelming majority of ghetto residents worked in German factories and received only meager food rations.',
+				'More than 20 percent of the ghetto’s population died as a direct result of the harsh living conditions.'
+			]),
+			DEPORTATIONS,
+			USHMM_RECEIPT([
+				'Residents were forbidden to have German currency, and the Jewish Council was ordered to create a system of Quittungen [receipts] for use only in the ghetto.',
+				'facilitated the confiscation of money and goods from internees'
+			]),
+			TREASURY,
+			BREAD,
+			FOOD_MARKET
 		]
 	},
 	{

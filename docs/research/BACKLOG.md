@@ -8685,6 +8685,8 @@ The user's rule: none is added without an exchange rate, against a commodity if 
 - **Added 2027-01-01, as the user asked:** US coal company scrip (`X-UST`, 1890–1934), D, at what a dollar of it sold for in cash.
 - **Oflag 79's loaf, 2027-01-01:** 1,500 grams, from the diary's rations. At Brunswick's official bread price a Bully Mark was about 1 pfennig and a cigarette 1.1 to 1.4, but prisoners couldn't buy at it, so the report says to hold.
 - **The Łódź mark, 2027-01-01:** the rates of 1942 were read in Dobroszycki and Trunk, in copies the user borrowed: 4 ghetto marks to the Reichsmark on 1 April, 8 to 10 in early May, 3 at its end. No rate was found for June 1942 to December 1943.
+- **Added 2027-01-01, as the user asked:** the Łódź ghetto mark (`X-PLE`), D, for 1940 and 1942, with March to May 1942 by month, tagged “Ghetto or camp money”. 1944 waits for Poznański's diary.
+- **Found on the way, 2027-01-01:** the Primorye rouble's monthly rates of 1920 ([R-096](#r-096)) were quoted in yen and used as dollars, so each was about half what it should be. Fixed.
 - **For the user:** which of the others, if any, to add to the app.
 - **Acceptance:** for each money, rates read in the source with page and quotation, and a tier, or the reason for leaving it out; the Łódź mark reviewed for sensitivity before it is added.
 

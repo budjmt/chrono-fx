@@ -1401,6 +1401,12 @@ export const CONTEXT: Record<
 		context:
 			'Scrip that US coal companies issued, 1890–1934: what a dollar of it sold for in cash, not its face value, which only the company’s own store gave. The figure for 1934 also covers lumber, steel and textile companies.'
 	},
+	'lodz-ghetto-books': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The receipts that people imprisoned in the Łódź ghetto were forced to use as money. For 1940, the rate at which they had to give up their German marks. For March to May 1942, what German marks cost on a secret market.'
+	},
 	'podmore-1907': {
 		group: 'fx',
 		tier: 'C',

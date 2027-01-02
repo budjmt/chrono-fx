@@ -1,23 +1,23 @@
 # R-191: Company scrip, camp money and prison money that have an exchange rate
 
-2027-01-01, Claude Code. The vape capsule (`X-GBV`), mackerel pouches (`X-USR`), US prison stamps (`X-USP`) and US coal scrip (`X-UST`) have been added to the app, as the user asked. Nothing else has.
+2027-01-01, Claude Code. The vape capsule (`X-GBV`), mackerel pouches (`X-USR`), US prison stamps (`X-USP`), US coal scrip (`X-UST`) and the Łódź ghetto mark (`X-PLE`) have been added to the app, as the user asked. Nothing else has.
 
 **Question.** Which of these monies have a dated rate against a national currency, or failing that against a commodity? The user's rule (2027-01-01): none is added without one.
 
 ## Findings
 
-| Money                                                     | Dated rates                                                                       | Recommendation                                        |
-| --------------------------------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| Łódź ghetto mark, 1940–44                                 | Yes, against the Reichsmark: 1942 read in two books; 1940 and 1944 at second hand | Possible for 1940–42, D, after a sensitivity review   |
-| US coal scrip                                             | Yes, in dollars: 1890, about 1908, 1934                                           | Added, D: a typical price for many companies' scrip   |
-| Mackerel and stamps, US federal prisons                   | Yes, 2010–2026; trades below it                                                   | Added, D, at what each passed for                     |
-| Vape capsules, English and Welsh prisons                  | Shop price, 2017–2026, in pounds                                                  | Added, D: the same price in every public prison       |
-| Tobacco, prisons in Portugal and Western Australia        | Shop price: 2023 in euros; 2015 and 2021 in dollars                               | Possible, D: a commodity                              |
-| Lagermark, German camps for prisoners of war, 1939–44     | 1 Reichsmark, printed on the voucher                                              | Possible, B: a conversion equals the Reichsmark's     |
-| Culion leper colony’s coins, Philippines                  | At par with the peso, 1925                                                        | Possible, B: state money, not private                 |
-| Cigarettes and the Bully Mark, in Radford’s camp, 1944–45 | Against bread: a loaf of 1,500 g, 45 pfennigs at the official price (derived)     | Hold: prisoners couldn't buy at that price; E at best |
-| British truck: tickets, lines, goods                      | 1872, for goods; tickets at second hand                                           | Hold: no common unit                                  |
-| Cigarettes: Carandiru 2001, Urals 2020                    | One figure each, second hand                                                      | Hold                                                  |
+| Money                                                     | Dated rates                                                                       | Recommendation                                              |
+| --------------------------------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| Łódź ghetto mark, 1940–44                                 | Yes, against the Reichsmark: 1942 read in two books; 1940 and 1944 at second hand | Added for 1940 and 1942, D, with March to May 1942 by month |
+| US coal scrip                                             | Yes, in dollars: 1890, about 1908, 1934                                           | Added, D: a typical price for many companies' scrip         |
+| Mackerel and stamps, US federal prisons                   | Yes, 2010–2026; trades below it                                                   | Added, D, at what each passed for                           |
+| Vape capsules, English and Welsh prisons                  | Shop price, 2017–2026, in pounds                                                  | Added, D: the same price in every public prison             |
+| Tobacco, prisons in Portugal and Western Australia        | Shop price: 2023 in euros; 2015 and 2021 in dollars                               | Possible, D: a commodity                                    |
+| Lagermark, German camps for prisoners of war, 1939–44     | 1 Reichsmark, printed on the voucher                                              | Possible, B: a conversion equals the Reichsmark's           |
+| Culion leper colony’s coins, Philippines                  | At par with the peso, 1925                                                        | Possible, B: state money, not private                       |
+| Cigarettes and the Bully Mark, in Radford’s camp, 1944–45 | Against bread: a loaf of 1,500 g, 45 pfennigs at the official price (derived)     | Hold: prisoners couldn't buy at that price; E at best       |
+| British truck: tickets, lines, goods                      | 1872, for goods; tickets at second hand                                           | Hold: no common unit                                        |
+| Cigarettes: Carandiru 2001, Urals 2020                    | One figure each, second hand                                                      | Hold                                                        |
 
 ## Łódź ghetto mark
 
@@ -38,14 +38,14 @@ Ghetto marks for one Reichsmark. The pages of Dobroszycki's _Chronicle_ and Trun
 | January 1944                | up to 5 | Poznański, _Pamiętnik_, p. 135, in Hanke                                                                                                            | article |
 | February 1944               | 20      | Poznański, p. 145, in Hanke: "They pay 20 rumki for it"                                                                                             | article |
 
-- **Quotations:** only the two printed in full above were copied word for word. The other figures were read off the page. Each needs its short quotation before it goes into the data.
+- **Quotations:** the passages were read again on 2027-01-01, and each rate now has its own short quotation in `ghetto-money.ts`.
 - **Corrected:** the rate of 8 is in the entry of 5 May 1942, not 1 May. The rate of 4 is what the book prints as reached by then, as we had inferred from the article's misprint.
 - **A conflict:** Trunk has the rate rise from 1.6 to 10, and gives no date for 1.6. The Chronicle has 4 on 1 April. Trunk's 1.6 is taken for an earlier rate (inference), and is left out of 1942.
 - **Small notes** had their own rate, two points away from that of hundred-mark notes. The printed text says higher, and its footnote 45 says that another copy of the Chronicle corrects this to lower (p. 161).
-- **What the rate was.** Exchange was official in one direction only, into ghetto marks. By April 1942 the ghetto's treasury gave no German marks at all (Dobroszycki, p. 140). From then the rate is an illegal one. On 5 May those being deported accepted only food, soup tickets or German marks (p. 161).
+- **What the rate was.** People had to hand over German money for ghetto marks. The ghetto's treasury at first changed any amount back; then only 10 marks' worth; and by April 1942 nothing (Dobroszycki, p. 140). This report had said that the exchange was always one way: that was wrong. Possession of German money was forbidden ([US Holocaust Memorial Museum](https://collections.ushmm.org/search/catalog/irn521407)), so the rates of 1942 are an illegal market's. On 5 May those being deported accepted only food, soup tickets or German marks (p. 161).
 - **The gap:** searches inside both books found no rate for June 1942 to December 1943, nor for 1944.
-- **Bread rose faster than the Reichsmark.** A loaf was 3 marks in September 1941, 19–21 in January 1942, 180 in April and 600 in May (Gracia-Zhang, from Dobroszycki, pp. 78, 119 and 173), and 800 on 1944-02-09 (Rosenfeld, in Hanke). So a rate through the Reichsmark overstates what a ghetto mark bought.
-- **If it is added:** 1940 at 1 and 1942 at 4, with a range of 3 to 10, both D; 1941 joined, E. Leave out 1944 until Poznański's diary is read, as the rate went from 5 to 20 within two months. The `cultural-sensitivity-reviewer` comes first. A price converter must not make the ghetto's confiscation look like an ordinary exchange.
+- **Bread.** A loaf was 3 marks in September 1941, 19–21 in January 1942, 180 in April and 600 in May (Gracia-Zhang, from Dobroszycki, pp. 78, 119 and 173), and 800 on 1944-02-09 (Rosenfeld, in Hanke). Trunk (p. 123) has a kilogram at 360 in April and 600 in the first half of May. At 10 to the Reichsmark, 600 is about 60 Reichsmarks (derived), when German shops charged about 30 pfennigs (May 1944). So a value through the Reichsmark overstates what a ghetto mark bought.
+- **As added:** 1940 at 1 (1 to 1.5) and 1942 at 4 (3 to 10), both D; 1941 is blank, as a forced rate and a secret market's aren't joined. By month: March 3, April 4, May 7, the mean of 8, 10, 7 and 3 (derived), all D. 1944 is left out until Poznański's diary is read, as the rate went from 5 to 20 within two months.
 - **Articles:** Gracia-Zhang, [Money in the Łódź Ghetto, 1940–1944](https://history.princeton.edu/undergraduate/princeton-historical-review/issue-22-23/money-%C5%82o%CC%81dz%CC%81-ghetto) (_Princeton Historical Review_, a student paper); Hanke, [A Note on the Łódź Ghetto Hyperinflation](https://www.independent.org/article/2025/03/01/lodz-ghetto-hyperinflation/) (2025; its Table 1 is missing from the page).
 - **Not read:** Baranowski, p. 65; Poznański, pp. 135 and 145; _Preserved Evidence_, p. 127; and Blustein et al. (2022), _Studies in Applied Economics_ 222, which has the full data. Its address refused a script and gave "404" in a browser.
 

@@ -42,6 +42,7 @@ import {
 } from './american-goods-more.js';
 import { CAPSULES, MACKEREL, PRISON_MONEY, PRISON_STAMPS } from './prison-money.js';
 import { COAL_SCRIP, SCRIP_PRICES } from './coal-scrip.js';
+import { LODZ_MARK, LODZ_RATES } from './ghetto-money.js';
 import { RICE_AND_SILK, SILK } from './rice-silk.js';
 import { CROP_UNITS, MARYLAND_TOBACCO, STIPEND_RICE, VIRGINIA_TOBACCO } from './crop-units.js';
 
@@ -54,6 +55,7 @@ export const TRADE_UNITS: Currency[] = [
 	...RICE_AND_SILK,
 	...PRISON_MONEY,
 	COAL_SCRIP,
+	LODZ_MARK,
 	{
 		id: 'X-ISV',
 		name: 'Icelandic vaðmál (ell)',
@@ -1334,6 +1336,8 @@ export const TRADE_UNIT_SERIES: AncientSeries[] = [
 	{ id: 'X-USP', hub: 'USD', reach: 8, anchors: points('X-USP', PRISON_STAMPS) },
 	// 26 years part the prices of 1908 and 1934 (R-191).
 	{ id: 'X-UST', hub: 'USD', reach: 26, anchors: points('X-UST', SCRIP_PRICES) },
+	// 1941 is left blank: a forced rate and a secret market's aren't joined (R-191).
+	{ id: 'X-PLE', hub: 'X-DER', reach: 0, anchors: points('X-PLE', LODZ_RATES) },
 	{ id: 'X-TRR', hub: 'SUR', reach: 0, anchors: points('X-TRR', TRANSFERABLE) },
 	{ id: 'X-ETS', hub: 'X-ATT', reach: 10, anchors: points('X-ETS', SALT) },
 	{ id: 'X-NGM', hub: 'GBP', reach: 0, anchors: points('X-NGM', MANILLA) },

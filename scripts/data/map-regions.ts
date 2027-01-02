@@ -445,6 +445,7 @@ export const REGIONS: Record<CurrencyId, string[]> = {
 	'X-BRK': ['BR-PA'],
 	'X-MAI': ['US-MA'],
 	'X-UST': ['US-WV', 'US-KY', 'US-VA', 'US-TN', 'US-AL'], // R-191: where the survey of 1934 compared store prices, without South Carolina
+	'X-PLE': ['PL-LD'], // R-191: the ghetto, a small part of the city
 	'X-USK': ['US-OH', 'US-IN'],
 	'X-USL': ['US-MO'],
 	'X-USH': ['US-GA', 'US-AL'],
@@ -1901,6 +1902,11 @@ export const AREA_NOTES: Record<CurrencyId, MapNote> = {
 		text: 'Shown over the whole United States, but used as money only inside prisons. The values come from five accounts of federal prisons: Fort Dix, Duluth and three that don’t name theirs.',
 		source: 'Prison Journalism Project, 21 January 2022',
 		url: 'https://prisonjournalismproject.org/2022/01/21/prison-currency/'
+	},
+	'X-PLE': {
+		text: 'Shown over the whole of today’s Łódź province, which is as near as this map can come. The receipts were good only inside the ghetto, in the north-east of the city. Germany had occupied Łódź in September 1939 and annexed it.',
+		source: 'United States Holocaust Memorial Museum, “Łódź”',
+		url: 'https://encyclopedia.ushmm.org/content/en/article/lodz'
 	},
 	'X-UST': {
 		text: 'Shown over the whole of five states where the survey of 1934 compared prices at company stores in or near coal districts: West Virginia, Kentucky, Virginia, Tennessee and Alabama. It visited five more states, Pennsylvania among them. The prices of 1890 and 1908 are from West Virginia only. Other states had company scrip too.',

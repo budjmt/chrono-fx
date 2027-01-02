@@ -429,7 +429,7 @@
 					</dd>
 				{/if}
 				{#if ending}
-					<dt>Became</dt>
+					<dt>How it ended</dt>
 					<dd class="ending">
 						<CurrencyText text={ending.text} near={[c.id]} except={c.id} />
 						<!-- eslint-disable svelte/no-navigation-without-resolve -->

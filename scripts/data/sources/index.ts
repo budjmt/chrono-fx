@@ -2535,6 +2535,23 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2027-01-01'
 		}
 	},
+	'lodz-ghetto-books': {
+		id: 'lodz-ghetto-books',
+		name: 'The Łódź ghetto’s Chronicle and Trunk’s history: ghetto marks to the Reichsmark, 1940 and 1942',
+		url: 'https://archive.org/details/chronicleofdghet0000unse',
+		license:
+			'Single figures and short quotations from books in copyright, read in copies borrowed on archive.org',
+		ref: {
+			type: 'book',
+			author: 'Dobroszycki, L. (ed.)',
+			date: '1984',
+			title:
+				'The Chronicle of the Łódź Ghetto, 1941–1944, with the other sources named at their values',
+			publisher: 'Yale University Press',
+			url: 'https://archive.org/details/chronicleofdghet0000unse',
+			retrieved: '2027-01-01'
+		}
+	},
 	'podmore-1907': {
 		id: 'podmore-1907',
 		name: 'Podmore, Robert Owen (1907): what the labour exchange took for its notes, 1832',

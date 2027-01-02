@@ -7,6 +7,7 @@ import type { CurrencyId, CurrencyNote } from '../../../src/lib/domain/types.js'
 import { book, doc, read, wiki, type Citation } from '../cite.js';
 import { SYMES_END } from './biafra.js';
 import { CHITA_BARRED, FER_END } from './far-east-roubles.js';
+import { USHMM_LODZ } from './ghetto-money.js';
 
 interface Ending {
 	id: CurrencyId;
@@ -105,6 +106,17 @@ export const ENDINGS: Ending[] = [
 				'South Russia (1919–1920)',
 				'The Whites were defeated at the Siege of Perekop in November 1920'
 			)
+		]
+	},
+	{
+		id: 'X-PLE',
+		text: 'In the summer of 1944 the German authorities destroyed the ghetto. They deported almost everyone still there to the German killing centres at Chełmno and Auschwitz-Birkenau, and murdered most of them. The receipts had been good only inside the ghetto.',
+		cites: [
+			USHMM_LODZ([
+				'In June and July 1944 the Germans resumed deportations from Łódź, and about 7,000 Jews were sent to Chełmno.',
+				'The Germans deported almost all of the surviving ghetto residents to the Auschwitz-Birkenau killing center in August 1944.',
+				'murdering most of its remaining inhabitants at killing centers'
+			])
 		]
 	},
 	{

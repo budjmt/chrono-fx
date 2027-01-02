@@ -526,6 +526,7 @@ it('draws a unit of account over the countries that shared it', () => {
 		'X-INU',
 		'X-KGK',
 		'X-NFC',
+		'X-PLE',
 		'X-TRR',
 		'X-USP',
 		'X-USR',

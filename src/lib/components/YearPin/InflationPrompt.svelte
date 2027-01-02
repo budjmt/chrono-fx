@@ -24,7 +24,7 @@
 	const when = $derived(from === to ? `in ${from}` : `between ${from} and ${to}`);
 	const said = $derived(
 		ratesOnly
-			? `Exchange rates in ${economy} are known by the month from ${from} to ${to}.`
+			? `Exchange rates in ${economy} are known by the month ${from === to ? `in ${from}` : `from ${from} to ${to}`}.`
 			: `Prices in ${economy} rose very fast ${when}, ` +
 					(yearly === undefined
 						? 'so a yearly average is only a rough guide.'

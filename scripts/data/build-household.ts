@@ -129,7 +129,12 @@ async function main() {
 			if (p.area === place) list.push({ id: p.id, from: p.from, to: p.to ?? Infinity });
 		// This app's own entries of the years with factors (Syria's pound before 2026).
 		for (const c of PRE_ISO)
-			if (c.kind !== 'private' && c.issuers.includes(place) && (c.validTo ?? 0) >= FIRST)
+			if (
+				c.kind !== 'private' &&
+				c.kind !== 'camp' &&
+				c.issuers.includes(place) &&
+				(c.validTo ?? 0) >= FIRST
+			)
 				list.push({ id: c.id, from: c.validFrom ?? -Infinity, to: c.validTo! });
 		for (const p of list) {
 			const v = VALIDITY_FIXES[p.id];

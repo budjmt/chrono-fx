@@ -141,12 +141,16 @@ const SYMBOL = 90;
  */
 function score(entry: Indexed, q: string, key: string, raw: string): number {
 	if (entry.code === q || entry.id === q) return 100;
-	// As typed first: Ł is Litecoin's before it is an L.
-	if (entry.symbols.includes(raw.trim())) return SYMBOL + 1;
-	if (entry.symbolKeys.includes(key)) return SYMBOL;
+	// A sign that is only a word of the name ("Mark", "peso") is the word searched for, not a sign.
+	const isWord = q.length > 3 && entry.words.includes(q);
+	if (!isWord) {
+		// As typed first: Ł is Litecoin's before it is an L.
+		if (entry.symbols.includes(raw.trim())) return SYMBOL + 1;
+		if (entry.symbolKeys.includes(key)) return SYMBOL;
+	}
 	if (entry.name === q) return 85;
 	if (entry.code.startsWith(q)) return 80;
-	if (key && entry.looks.includes(looksOf(key))) return 75;
+	if (key && !isWord && entry.looks.includes(looksOf(key))) return 75;
 	if (entry.name.startsWith(q)) return 70;
 	if (entry.words.some((w) => w.startsWith(q))) return 60;
 	if (entry.aliases.some((a) => a === q)) return 55;

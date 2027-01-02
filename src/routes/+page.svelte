@@ -634,6 +634,7 @@
 	/** Amounts in shillings or annas: how they add up, and changes of code. */
 	const unitNotes = $derived<{ text: string; citation: string; url?: string; drawn?: string }[]>(
 		[
+			...(pins?.forcedNotes(conv) ?? []),
 			conv.multiple &&
 				(conv.edited === 'from' ? fromEra : toEra) &&
 				multipleNote(
