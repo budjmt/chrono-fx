@@ -10,7 +10,7 @@
 | --------------------------------------------------------- | --------------------------------------------------- | -------------------------------------------------------- |
 | Łódź ghetto mark, 1940–44                                 | Yes, against the Reichsmark: 1940–42 and 1944       | Add, once the printed Chronicle has been checked         |
 | US coal scrip                                             | 1890; 1934 at second hand; two undated              | Possible, D: find the 1935 article first                 |
-| Mackerel and stamps, US federal prisons                   | Yes, 2010–2026, in dollars                          | Possible, D: a commodity, not a scrip                    |
+| Mackerel and stamps, US federal prisons                   | Yes, 2010–2026; trades below it                     | Possible, D: a commodity, not a scrip                    |
 | Vape capsules, English and Welsh prisons                  | Shop price, 2017–2026, in pounds                    | Added, D: the same price in every public prison          |
 | Tobacco, prisons in Portugal and Western Australia        | Shop price: 2023 in euros; 2015 and 2021 in dollars | Possible, D: a commodity                                 |
 | Lagermark, German camps for prisoners of war, 1939–44     | 1 Reichsmark, 2 złoty: official, at second hand     | Possible, C, once an order or a catalogue is read        |
@@ -97,11 +97,30 @@ Cash or goods for a dollar of scrip. At the company's own store it was worth its
 - **Flat for about fifteen years.** The plain pouch ran from $0.95 to $1.40, with a mean of $1.14 over the 24 archived lists (derived), and the prison makes more difference than the year. Allenwood Low went from $1.00 in 2020 to $1.10 in 2025. A yearly series would mostly show which prisons were sampled, so one value, D, for 2010–2026 says as much.
 - **Checked:** each archived price was read from the page image, since a scan's text can put it beside the wrong item.
 - **What the table leaves out:** lists that couldn't be matched to an item without doubt, and the dearer kinds (jack mackerel, flavoured fillets). About five lists a year were sampled, not all.
-- **2004–08:** mackerel replaced cigarettes "since about 2004", when federal prisons banned smoking, and "each can (or pouch) costs about $1" (_Wall Street Journal_, 2 October 2008, as quoted by [Reason](https://reason.com/2008/10/03/the-fish-standard/); the article itself was not read).
+- **2004–08:** mackerel replaced cigarettes "since about 2004", when federal prisons banned smoking, and "each can (or pouch) costs about $1" (_Wall Street Journal_, 2 October 2008, read in a [reprint](http://pzacad.pitzer.edu/~lyamane/mackereleconomics.pdf)).
 
 **Stamps, what one passed for:** 30 cents, against 45 at the shop, at Duluth ([2013 account](https://fpcduluth.blogspot.com/2013/08/federal-prison-economics-101-currency.html) of an earlier stay; 45 cents was the postage of 2012); 35 cents, against 55, in [January 2022](https://prisonjournalismproject.org/2022/01/21/prison-currency/), when a mackerel was three to four stamps.
 
-- **Two prices, not one.** The shop's price is what a unit cost to get. The lower one is what it paid for. The second is the money's value, and only Duluth, the 2022 account and Morgantown give it.
+- **Two prices, not one.** The shop's price is what a unit cost to get. The lower one is what it paid for. The second is the money's value.
+
+**What they passed for between prisoners** (searched again 2027-01-01). Shares are derived.
+
+| Money    | Date             | Shop's price | Passed for                                                       | Share of the shop's price | Source                                                                                       |
+| -------- | ---------------- | ------------ | ---------------------------------------------------------------- | ------------------------- | -------------------------------------------------------------------------------------------- |
+| Mackerel | about 2003–05    | $1.05        | $0.70, a prisoners' "bank" paying dollars                        | 67%                       | Memoir of Fort Dix, [part 1](https://wanderingsteps.substack.com/p/mackerel-economics)       |
+| Mackerel | about 2003–05    | $1.05        | $0.57 (35 for $20), a seasonal low; $0.50 (200 for $100) in bulk | 48–54%                    | the same, [part 2](https://wanderingsteps.substack.com/p/mackerel-economics-part-two)        |
+| Mackerel | undated, by 2026 | $1.00        | $1.00 in trade; $0.60 when sold for money on an account          | 60–100%                   | [Former prisoner](https://brand316.org/prison-currency-101)                                  |
+| Mackerel | 2025-12          | $1.40        | "roughly $1.00"                                                  | 71%                       | [Morgantown](https://bitcoinmagazine.com/culture/samourai-letter-2-notes-from-the-inside)    |
+| Stamps   | before 2023      | not given    | "about 30¢", a worn stamp; a haircut is ten                      |                           | [Ashland](https://www.wealthsimple.com/en-ca/magazine/nico-walker-money-diaries)             |
+| Stamps   | 2020-08          | $0.55        | $0.30 in trade; $0.25 when bought for cash ($5 a book of 20)     | 45–55%                    | [Prisoner's account](https://prisondaddy.home.blog/2020/08/12/prison-economics/)             |
+| Stamps   | 2022-01          | $0.55        | $0.35, a worn stamp; $8.75 a new book sold at $11                | 64%; 80%                  | [Prison Journalism Project](https://prisonjournalismproject.org/2022/01/21/prison-currency/) |
+| Stamps   | 2027-01          | $0.82        | $0.41, from a dealer outside                                     | 50%                       | [Dealer's page](https://prisonstampexchange.com/)                                            |
+
+- **Both pass well below the shop's price:** mackerel for about half to seven tenths in dollars, stamps for about half to four fifths. An entry for either should use these values, not the shop's.
+- **Why:** cash can come from outside, but the shop limits what each prisoner may buy, and gamblers and sellers pile up more than they can use (the memoir's explanation).
+- **In services:** a haircut was two mackerel in about 2008 (_Wall Street Journal_), laundry one a garment in December 2025 (Morgantown).
+- **The memoir's date is inferred** from its 37-cent stamp (2002 to January 2006) and the new smoking ban. Its book of stamps, 20 at 37 cents, is given as $6.40, which should be $7.40: take its figures as recollection.
+- **Ohio, Arizona and other states:** ramen is well described, but no source gave what a packet passed for in money. Not resolved.
 - **Other states' lists:** The Appeal's database has lists from 46 states, for prices rather than money. Not used.
 
 **Cigarettes before the bans:** $1.25 to $2.25 a pack at the shops of six prisons and jails that sold them, and a pack "valued at $2" in trade ([Lankenau 2001](https://pmc.ncbi.nlm.nih.gov/articles/PMC2117377/), read in part). Where they were banned, a carton fetched $200 to $500. That is the price of contraband, not of a currency.
@@ -117,8 +136,25 @@ Cash or goods for a dollar of scrip. At the company's own store it was worth its
 | 2024-04 | £2.89    | £0.96                 | [Letter from Stafford](https://insidetime.org/mailbag/why-the-difference/), confirmed in the editor's note; £2.20 at Barlinnie, Scotland                        |
 | 2026-12 | £2.89    | £0.96                 | [National product list, winter 2026](https://www.gov.uk/government/publications/items-prisoners-can-buy-in-prison-national-product-list); two flavours at £2.00 |
 
-- The national list fixes one price for all public prisons, and has been published since December 2025: the lists of winter 2025 and spring 2026 have the same £2.89. That makes this the best-documented modern case. No source says whether a capsule passes below its shop price.
-- **Tobacco after the ban** was contraband: about £500 for a 30 g pouch, "which costs a tenner out there" ([_Prison Service Journal_ 254](https://www.crimeandjustice.org.uk//sites/default/files/PSJ%20254%2C%20Harm%20reduction.pdf), May 2021, PDF p. 4).
+- The national list fixes one price for all public prisons, and has been published since December 2025: the lists of winter 2025 and spring 2026 have the same £2.89. That makes this the best-documented modern case.
+
+**What capsules pass for between prisoners** (searched 2027-01-01). No cash rate was found. The trades below are from one anonymous prisoner's columns in _The Telegraph_, as carried by Yahoo News, unless another source is given. The value is derived from the shop's prices of winter 2025, the earliest national list: 1 litre of UHT milk £1.19, 1 kg of sugar £1.35.
+
+| Date    | Trade                                                        | One capsule (derived) | Source                                                                                            |
+| ------- | ------------------------------------------------------------ | --------------------- | ------------------------------------------------------------------------------------------------- |
+| 2024-09 | a week's milk ration (1.75 litres), one capsule, "a bargain" | £2.08                 | [23 September 2024](https://www.yahoo.com/news/diary-secret-prisoner-falling-debt-091500503.html) |
+| 2024-09 | a kilo of sugar, "a vape or two"                             | £0.68–1.35            | the same                                                                                          |
+| 2024-09 | a leg of chicken from the servery, "a cap or two"            | no shop price         | the same                                                                                          |
+| 2024-09 | a haircut, a box of three; two boxes for a better one        | no shop price         | the same                                                                                          |
+| 2024-09 | a quarter pint of hooch, 15–20 boxes                         | no shop price         | the same                                                                                          |
+| 2024-09 | one or two small tabs of spice, a box                        | no shop price         | [30 September 2024](https://www.yahoo.com/news/diary-secret-prisoner-rat-bait-123000124.html)     |
+| 2025-07 | a box resold at up to "five times the original price"        | up to £4.82           | [Letter from Wandsworth](https://insidetime.org/mailbag/refillable-vapes/)                        |
+
+- **Loans are paid back double.** A box owed this week is two the next ([2024](https://www.yahoo.com/news/diary-secret-prisoner-falling-debt-091500503.html)); "you have to pay two vapes back" ([Whatton, May 2025](https://insidetime.org/mailbag/a-nightmare-prison/)); "to borrow one, pay back two", a Scottish officer in 2019 ([study of prison staff](https://doi.org/10.1136/bmjopen-2021-051009), _BMJ Open_ 2022, box 3, read through PubMed Central).
+- **So the shop's price stands as the value**, inside a range of 68p to £2.08. Ordinary goods don't show the discount that American prison money has. This rests on one prisoner and one prison. The five-fold price is what a man without a capsule pays, not the capsule's usual worth.
+- **Assumed:** that "a vape" is one capsule, not a box, and that prices of winter 2025 were near those of September 2024.
+- **Not read:** the Manchester shop's sheet of 30 August 2024, released under Freedom of Information and linked from [Mancunian Matters](https://www.mancunianmatters.co.uk/news/25092024-strangeways-what-prisoners-are-buying-on-a-daily-basis/). It would give milk and sugar at the right date. The site refused the download.
+- **Tobacco after the ban** was contraband: £250 for a 30 g pack "on the landings" at Gartree in [August 2018](https://insidetime.org/mailbag/mailbites-august-2018/), and about £500 for a 30 g pouch, "which costs a tenner out there" ([_Prison Service Journal_ 254](https://www.crimeandjustice.org.uk//sites/default/files/PSJ%20254%2C%20Harm%20reduction.pdf), May 2021, PDF p. 4).
 
 **Portugal: tobacco by the ounce.** "What counts as exchange value is the price of an ounce in euros (roughly €7.00–€8.50)"; a pack is about €5, from a carton at €50 (Lopes, ["Behind bars"](https://doi.org/10.3989/arbor.2025.813.2893), _Arbor_ 201(813), 2025, pp. 8–9, CC BY 4.0; 73 interviews in five prisons, June–November 2023). He also finds "no stabilised pricing systems" (p. 11). This is the one study that says the shop's price is the value in exchange.
 

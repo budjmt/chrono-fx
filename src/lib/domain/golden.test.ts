@@ -376,6 +376,10 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 		);
 		near(amount(later), 2.89 / 3, 1e-4);
 		expect(run(1, 'X-GBV', 2024, 'GBP', 2024, 'cti')).toMatchObject({ tier: 'D' });
+		// What one bought in 2024: 1.75 litres of milk at £1.19, or half a kilo of sugar at £1.35.
+		const traded = history.fx['X-GBV']!.anchors!.find((a) => a.year === 2024)!;
+		near(traded.low!, 1 / (1.75 * 1.19), 1e-3);
+		near(traded.high!, 2 / 1.35, 1e-3);
 		expect(run(1, 'X-GBV', 2021, 'GBP', 2021, 'cti')).toMatchObject({ tier: 'E' });
 		expect(run(1, 'X-GBV', 2016, 'GBP', 2016, 'cti').ok).toBe(false);
 	});

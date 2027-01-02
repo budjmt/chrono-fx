@@ -1355,7 +1355,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'The vape capsules prisoners in England and Wales use as money, 2017–26: what the prison shop charges for them.'
+			'The vape capsules prisoners in England and Wales use as money, 2017–26: what the prison shop charges for them, with what they bought in 2024 as its range.'
 	},
 	'podmore-1907': {
 		group: 'fx',

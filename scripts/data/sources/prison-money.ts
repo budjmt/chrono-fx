@@ -35,11 +35,17 @@ export const STAFFORD_2024 = (quote: string | string[]) =>
 		'https://insidetime.org/mailbag/why-the-difference/',
 		quote
 	);
-const PRODUCT_LIST = (season: string, url: string) =>
+const PRODUCT_LIST = (season: string, url: string, quote: string | string[] = '3pk, £2.89') =>
 	read(
 		`HM Prison and Probation Service, Prison Retail: National Product List, ${season}`,
 		url,
-		'3pk, £2.89'
+		quote
+	);
+const WINTER_2025 = (quote: string | string[]) =>
+	PRODUCT_LIST(
+		'winter 2025',
+		'https://assets.publishing.service.gov.uk/media/694421579273c48f554cf61a/National_product_list-winter_2025.ods',
+		quote
 	);
 
 export const PRISON_MONEY: Currency[] = [
@@ -73,7 +79,10 @@ export const PRISON_MONEY: Currency[] = [
 
 /** What the shop's price is, and is not. */
 const SHOP =
-	'This is what a capsule cost at the prison shop, a third of a box of three. No source was found for what one passes for between prisoners, which may differ.';
+	'This is what a capsule cost at the prison shop, a third of a box of three. Between prisoners it can pass for more or less: in 2024, when its trades are known, for goods worth about 68p to £2.08 at the shop.';
+/** What one bought in 2024, at the shop's prices of the next year: the earliest national list. */
+const MILK = 1.75 * 1.19;
+const SUGAR = 1.35;
 /** Capsules to the pound: three for the price of a box. */
 export const CAPSULES = [
 	{
@@ -101,15 +110,21 @@ export const CAPSULES = [
 	{
 		years: [2024, 2024] as [number, number],
 		value: 3 / 2.89,
+		low: 1 / MILK,
+		high: 2 / SUGAR,
 		tier: 'D' as const,
 		source: 'hmpps-capsules',
-		how: `In April 2024 a box of three, by then of another brand, was £2.89 in every public prison of England and Wales, so 96p each (derived). A Scottish prison asked £2.20. ${SHOP} That September an anonymous prisoner, whose prison isn’t named, wrote in The Telegraph that a haircut cost a box of three, and a week’s ration of milk one capsule.`,
+		how: `In April 2024 a box of three, by then of another brand, was £2.89 in every public prison of England and Wales, so 96p each (derived). A Scottish prison asked £2.20. The range is what one bought between prisoners. That September an anonymous prisoner, whose prison isn’t named, wrote in The Telegraph that a week’s milk ration, 1.75 litres, went for one capsule, which he thought a bargain, and a kilo of sugar for “a vape or two”. At the shop’s prices of winter 2025 (£1.19 a litre, £1.35 a kilo), that makes a capsule worth £2.08 in milk, and 68p to £1.35 in sugar (derived). A haircut cost a box of three. A box owed this week was two boxes the next.`,
 		cites: [
 			STAFFORD_2024('capsules priced at £2.89.'),
 			CAPSULE_DIARY([
 				'They serve as the basic unit of currency for almost all transactions in a jail.',
-				'An innocent transaction would be a box (three vape caps) for a haircut.'
-			])
+				'An innocent transaction would be a box (three vape caps) for a haircut.',
+				"(a week's milk ration – seven-quarter-litre UHT cartons – seems a bargain for the going price of just one cap)",
+				'someone has agreed to give them a vape or two for a kilo of sugar',
+				'If you do owe a box this week, the price next week is two boxes.'
+			]),
+			WINTER_2025(['UHT Whole Milk', '1ltr', '£1.19', 'Sugar Granulated', '1kg', '£1.35'])
 		]
 	},
 	{
@@ -119,11 +134,13 @@ export const CAPSULES = [
 		high: 3 / 2,
 		tier: 'D' as const,
 		source: 'hmpps-capsules',
-		how: `The national list of winter 2025 has most boxes of three at £2.89, so 96p a capsule (derived), and two flavours at £2.00, which give the range. ${SHOP}`,
+		how: `The national list of winter 2025 has most boxes of three at £2.89, so 96p a capsule (derived), and two flavours at £2.00, which give the range. ${SHOP} In July 2025 a prisoner’s letter in Inside Time said that some charge up to five times the price for a box: about £4.80 a capsule (derived), which is the price of being short of one, and is left out of the range.`,
 		cites: [
-			PRODUCT_LIST(
-				'winter 2025',
-				'https://assets.publishing.service.gov.uk/media/694421579273c48f554cf61a/National_product_list-winter_2025.ods'
+			WINTER_2025('3pk, £2.89'),
+			read(
+				'Inside Time, “Refillable vapes”, letter from HMP Wandsworth, 7 July 2025',
+				'https://insidetime.org/mailbag/refillable-vapes/',
+				'charge as much as five times the original price for a box of caps.'
 			)
 		]
 	},

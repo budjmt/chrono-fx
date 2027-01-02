@@ -7133,7 +7133,7 @@ Journal de Monaco and gouv.mc refuse scripts.
 `X-GBV`, 2017–2026, in sterling, all D (`prison-money.ts`). The user asked for it, as it has a dated rate.
 
 - **Rates:** a third of the prison shop's price for a box of three. £3.99 in November 2017 (the prison service's factsheet) and April 2018 (a letter in _Inside Time_); £2.89 in April 2024 (the editor's note to another letter), and in the national product lists of winter 2025 and of spring and winter 2026. Two flavours at £2.00 give the range of 2025–26. 2019–23 is joined, E: the year the price fell wasn't found.
-- **Why D:** the shop's price is official, but no source says what a capsule passes for between prisoners.
+- **Why D:** the shop's price is official, but what a capsule passes for between prisoners is known from one prisoner's column. In September 2024 a week's milk ration was one capsule, a kilo of sugar one or two: 68p to £2.08 at the shop's prices of winter 2025 (derived), which is the range of 2024. No cash rate was found.
 - **That it is money:** Jayes and others (2023), from interviews with 28 staff and officials in 2019, and an anonymous prisoner in _The Telegraph_, 23 September 2024.
 - **Kind:** `private`, so it is never taken for Britain's own money, in `build-history.ts` or `build-household.ts`.
 - **2026 is its last year only because it has no daily rate.** Add a year when a new product list is out. The app therefore calls it historical, and a note says that it is still in use.
