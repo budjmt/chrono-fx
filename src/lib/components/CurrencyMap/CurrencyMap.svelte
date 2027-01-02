@@ -948,6 +948,12 @@
 									<a href={note.url} target="_blank" rel="noopener noreferrer">{note.source}</a>
 								{/if}
 							</p>
+						{:else if note}
+							<p class="hint">
+								{note.text}
+								<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+								<a href={note.url} target="_blank" rel="noopener noreferrer">{note.source}</a>
+							</p>
 						{/if}
 						<h3>{account && !alsoPaid ? 'Used for reckoning' : 'Used'} in {formatYear(year)}</h3>
 						{#if places.length}

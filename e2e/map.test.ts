@@ -218,6 +218,17 @@ test('a unit of account people paid in stays with the other currencies', async (
 	);
 });
 
+test('a good used as money has its note beside the map', async ({ page }) => {
+	const { dialog } = await openMap(page);
+	await setYear(dialog, '1790');
+	await dialog.getByRole('button', { name: /^Dried cod/ }).click();
+	await expect(dialog.getByText('paid in cod at the end of the season')).toBeVisible();
+	await dialog.getByRole('button', { name: 'All currencies' }).click();
+	await setYear(dialog, '150');
+	await dialog.getByRole('button', { name: /^Sheep/ }).click();
+	await expect(dialog.getByText('China paid the Xianbei in coins')).toBeVisible();
+});
+
 test('the SDR, which no country issues, is on the map over the IMF’s members', async ({ page }) => {
 	await page.goto('/');
 	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
