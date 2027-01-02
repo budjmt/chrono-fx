@@ -8236,13 +8236,15 @@ Now 110 rows for 55 places and 54 seizure rows. The user, 2027-01-01: disputed p
 Both are in the sample, with Israel and Transnistria added (112 rows, 57 places).
 
 **Done 2027-01-01** (the commits named R-176). The user's decision, 2027-01-01: build it. It opens from a digital asset's details (spec §4.6), and D8 is extended to allow it. The app carries facts, our sentences and links, and no source's own text.
-Still open: countries in neither ban list (Canada, Brazil, Australia and South Korea among them), Ukraine's law of December 2026, which wasn't read, and more seizures.
+Open then, and read in the fourth part: countries in neither ban list (Canada, Brazil, Australia and South Korea among them) and Ukraine's law of December 2026.
 
 **Claimed 2027-01-01 by Claude Code**, for the fourth part, at the user's word: the large countries still blank. First Canada, Brazil, Australia, South Korea and Ukraine; then Argentina, Mexico, Chile, Colombia, Peru,
 Venezuela, South Africa, Ethiopia, Angola, Kenya, Sudan, Iran, Mongolia, Uzbekistan, Belarus, the Philippines, Malaysia and New Zealand.
 
 **Fourth part done, 2027-01-01** ([report](investigations/R-176-digital-asset-legal-status/REPORT.md#fourth-part-2027-01-01)). All 23 are on the map: 164 rows for 80 places, and 101 countries and territories known for Bitcoin in 2026. Sudan and Ethiopia ban use and trade.
 Ukraine's new law applies only from July 2027. Regions that Russia and Ukraine each hold in part now show both rules. Still open: smaller countries, gaps before the first licensing laws, and more seizures.
+
+**Claimed 2027-01-01 by Claude Code**, for the fifth part, at the user's word: the blank years between rows. Brazil, Argentina, Chile, Ukraine, the US and the UK; then Turkey, India, Kazakhstan, Oman, Georgia, Malaysia and El Salvador.
 
 - **Question:** in which countries, and between which dates, was each of the eight digital assets legal tender, legal, restricted or banned? Is that well enough dated for the map?
 - **Why this:** it asks what the map asks of any money, where it could be used and when, and it rests on published law. Holders by country are only surveyed or modelled (R-173).
