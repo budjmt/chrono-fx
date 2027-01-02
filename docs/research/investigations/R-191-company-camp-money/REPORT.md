@@ -6,18 +6,18 @@
 
 ## Findings
 
-| Money                                                     | Dated rates                                         | Recommendation                                           |
-| --------------------------------------------------------- | --------------------------------------------------- | -------------------------------------------------------- |
-| Łódź ghetto mark, 1940–44                                 | Yes, against the Reichsmark: 1940–42 and 1944       | Add, once the printed Chronicle has been checked         |
-| US coal scrip                                             | 1890; 1934 at second hand; two undated              | Possible, D: find the 1935 article first                 |
-| Mackerel and stamps, US federal prisons                   | Yes, 2010–2026; trades below it                     | Added, D, at what each passed for                        |
-| Vape capsules, English and Welsh prisons                  | Shop price, 2017–2026, in pounds                    | Added, D: the same price in every public prison          |
-| Tobacco, prisons in Portugal and Western Australia        | Shop price: 2023 in euros; 2015 and 2021 in dollars | Possible, D: a commodity                                 |
-| Lagermark, German camps for prisoners of war, 1939–44     | 1 Reichsmark, 2 złoty: official, at second hand     | Possible, C, once an order or a catalogue is read        |
-| Culion leper colony’s coins, Philippines                  | At par with the peso, 1925                          | Possible, B: state money, not private                    |
-| Cigarettes and the Bully Mark, in Radford’s camp, 1944–45 | Against goods only: a loaf, in both                 | Possible, E or D, through bread: needs the loaf’s weight |
-| British truck: tickets, lines, goods                      | 1872, for goods; tickets at second hand             | Hold: no common unit                                     |
-| Cigarettes: Carandiru 2001, Urals 2020                    | One figure each, second hand                        | Hold                                                     |
+| Money                                                     | Dated rates                                         | Recommendation                                             |
+| --------------------------------------------------------- | --------------------------------------------------- | ---------------------------------------------------------- |
+| Łódź ghetto mark, 1940–44                                 | Yes, against the Reichsmark: 1940–42 and 1944       | Add, once the printed Chronicle has been checked           |
+| US coal scrip                                             | Yes, in dollars: 1890, about 1908, 1934             | Ready to add, D: a typical price for many companies' scrip |
+| Mackerel and stamps, US federal prisons                   | Yes, 2010–2026; trades below it                     | Added, D, at what each passed for                          |
+| Vape capsules, English and Welsh prisons                  | Shop price, 2017–2026, in pounds                    | Added, D: the same price in every public prison            |
+| Tobacco, prisons in Portugal and Western Australia        | Shop price: 2023 in euros; 2015 and 2021 in dollars | Possible, D: a commodity                                   |
+| Lagermark, German camps for prisoners of war, 1939–44     | 1 Reichsmark, printed on the voucher                | Possible, B: a conversion equals the Reichsmark's          |
+| Culion leper colony’s coins, Philippines                  | At par with the peso, 1925                          | Possible, B: state money, not private                      |
+| Cigarettes and the Bully Mark, in Radford’s camp, 1944–45 | Against goods only: a loaf, in both                 | Possible, E or D, through bread: needs the loaf’s weight   |
+| British truck: tickets, lines, goods                      | 1872, for goods; tickets at second hand             | Hold: no common unit                                       |
+| Cigarettes: Carandiru 2001, Urals 2020                    | One figure each, second hand                        | Hold                                                       |
 
 ## Łódź ghetto mark
 
@@ -41,21 +41,27 @@ Ghetto marks for one Reichsmark. The two articles were read on their own pages; 
 - **Bread rose faster than the Reichsmark.** A loaf was 3 marks in September 1941, 19–21 in January 1942, 180 in April and 600 in May (Gracia-Zhang, from Dobroszycki, pp. 78, 119 and 173), and 800 on 1944-02-09 (Rosenfeld, in Hanke). So a rate through the Reichsmark overstates what a ghetto mark bought.
 - **Proposed tier:** C for the dated rates of 1942 and 1944 once checked in print; D for 1940–41; E or no value for the gap.
 - **Needs:** Dobroszycki, pp. 140, 161 and 173; Baranowski, p. 65; Poznański, pp. 135 and 145; then the `cultural-sensitivity-reviewer`. A price converter must not make the ghetto's confiscation look like an ordinary exchange.
+- **Tried again 2027-01-01:** archive.org has Dobroszycki's _Chronicle_ and Trunk's _Łódź Ghetto_ for loan only, and refused a script's search inside them. Johns Hopkins's page for the working paper, which a search says also lists spreadsheets, refused a script too. A loan of both books would settle the rates of 1940–42.
 - **Not read:** Blustein et al. (2022), _Studies in Applied Economics_ 222, which has the full data. Its address refused a script and gave "404" in a browser.
 
 ## US coal scrip
 
-Cash or goods for a dollar of scrip. At the company's own store it was worth its face.
+What a dollar of scrip sold for in cash. At the company's own store it was "always worth its face value" (Immigration Commission, p. 202).
 
-| Date                            | Cents                                          | Source                                                                                                                                                                                                                            |
-| ------------------------------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1890-11-06, West Virginia       | 75                                             | [Letter to the Labor Commissioner](https://energyhistory.yale.edu/files/2023/06/Letter-on-Company-Stores-from-M.-F.-Moran-to-Edward-Robertson.pdf): miners "exchange the scrip for a discount of twenty-five cents on the dollar" |
-| undated, West Virginia          | 75 or less; 70–90 at independent stores        | [West Virginia Encyclopedia](https://wvencyclopedia.org/entries/190)                                                                                                                                                              |
-| undated, Kentucky and Tennessee | "about seventy-five"; 50–75 in Fentress County | [National Park Service](https://nps.gov/biso/learn/historyculture/scrip.htm). It also says "only twenty-five cents to the dollar", which may mean the discount                                                                    |
-| 1934, several industries        | 70–90                                          | A committee of the National Recovery Administration, as a search summary gives it from a University of Mississippi paper. Neither was read                                                                                        |
+| Date                            | Cents                                          | Source                                                                                                                                                                                                                                                                                                                     |
+| ------------------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1890-11-06, West Virginia       | 75                                             | [Letter to the Labor Commissioner](https://energyhistory.yale.edu/files/2023/06/Letter-on-Company-Stores-from-M.-F.-Moran-to-Edward-Robertson.pdf): miners "exchange the scrip for a discount of twenty-five cents on the dollar"                                                                                          |
+| about 1908, West Virginia       | 65–85                                          | US Immigration Commission, [_Immigrants in Industries_, part 1, vol. 2](https://archive.org/details/reportsofimmigra07unit) (Reports, vol. 7, 1911), p. 202: "individuals, saloons, and independent storekeepers buy the scrip at from 65 to 85 per cent of its face value". Small storekeepers paid 65 to 75              |
+| 1934, several industries        | 75–85; range 70–90                             | "Company Stores and the Scrip System", [_Monthly Labor Review_ 41(1)](https://archive.org/details/sim_monthly-labor-review_1935-07_41_1), July 1935, pp. 52–53: employees "customarily discount scrip for cash at a loss of from 15 to 25 percent and sometimes more"; "The rate of discount varies from 10 to 30 percent" |
+| undated, West Virginia          | 75 or less; 70–90 at independent stores        | [West Virginia Encyclopedia](https://wvencyclopedia.org/entries/190)                                                                                                                                                                                                                                                       |
+| undated, Kentucky and Tennessee | "about seventy-five"; 50–75 in Fentress County | [National Park Service](https://nps.gov/biso/learn/historyculture/scrip.htm). It also says "only twenty-five cents to the dollar", which may mean the discount                                                                                                                                                             |
 
-- **Each company's scrip was its own.** A single entry would stand for a typical discount, so D at best.
-- **Next:** "Company Stores and the Scrip System", _Monthly Labor Review_ 41 (July 1935), pp. 45–53; Fishback (1986), _Journal of Economic History_ 46(4); Timberlake (1987), _Journal of Money, Credit and Banking_ 19(4). None was read.
+- **The three dated sources were read in the source** (the two reports in archive.org's machine-read text). The year 1908 for the Commission's survey is Fishback's (1986, note 32, on the [publisher's page](https://www.cambridge.org/core/journals/journal-of-economic-history/article/abs/did-coal-miners-owe-their-souls-to-the-company-store-theory-and-evidence-from-the-early-1900s/F576B08F8DB66BDFBBA7D4E346B97873)); the volume's page doesn't give it.
+- **The 1934 study was the National Recovery Administration's.** It covered coal, lumber, iron and steel and southern textiles, so its range isn't coal's alone. The issue of December 1934 gives the same 10 to 30 percent.
+- **Proposed values (derived, the middle of each range):** $0.75 in 1890, $0.75 in 1908 (0.65–0.85), $0.80 in 1934 (0.75–0.85 as the usual range). D: each company's scrip was its own, and one entry stands for a typical price. The years between would be joined, E.
+- **Selling was often forbidden:** "In a majority of communities the selling of scrip is not allowed" (Immigration Commission, p. 202).
+- **The discount isn't the company store's mark-up.** Fishback: miners sold scrip for cash to buy services the company didn't offer. Food cost 2.1 to 10.4 percent more at company stores in 1934 (_Monthly Labor Review_, p. 53).
+- **No rate found for the 1910s or 1920s.** The Colorado hearings of 1914 have scrip cashed "at saloons at a discount" by hearsay, with no figure (p. 1799). The Coal Commission's report (1925) was not read.
 
 ## US federal prisons
 
@@ -174,6 +180,9 @@ Cash or goods for a dollar of scrip. At the company's own store it was worth its
 
 **Lagermark (Kriegsgefangenen-Lagergeld), 1939–44.** When a prisoner sent money out of the camp, "the purchase value of one Lagermark was one Reichsmark", and in the General Government two złoty; it was withdrawn from 1 October 1944 ([Central Museum of Prisoners of War, Opole](https://www.cmjw.pl/en/temporary-exhibitions/wystawa50/lagermarks--the-camp-currency17/)).
 
+- **The voucher says so itself.** It reads "Gutschein über 1 Reichsmark", and could be exchanged for legal tender only at the camp administration's pay office: "Der Umtausch dieses Gutscheines in gesetzliche Zahlungsmittel darf nur bei der zuständigen Kasse der Lagerverwaltung erfolgen" (the United States Holocaust Memorial Museum's transcriptions of the [1 Reichsmark](https://collections.ushmm.org/search/catalog/irn524871) and another [voucher of the series](https://collections.ushmm.org/search/catalog/irn524874)).
+- Wages were reckoned in Reichsmarks and paid out in Lagergeld: "Zwar wurde in Reichsmark verrechnet, ausgegeben wurde aber nur das sogenannte Lagergeld" ([AKuBiZ, Pirna](https://gedenkplaetze.info/akteur/akubiz-e-v-pirna/das-kriegsgefangenenwesen-der-deutschen-wehrmacht-und-der-wehrkreis-iv-dresden)).
+- The German order that set the rate was not found, nor what a Lagermark passed for between prisoners in money.
 - The same page says one Lagermark was worth one pound abroad. That can't be right beside one Reichsmark, and is rejected.
 - Par was for sending money out. In Radford's camp the marks "had no circulation save for gambling debts", since the canteen had little to sell.
 
