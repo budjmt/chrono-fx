@@ -8,8 +8,9 @@ Downloads were kept in `.cache/research/R-193/` and `.cache/books/`, not in the 
 
 ## Headline findings
 
-1. **30 of the 41 periods now have months**, three of them (Austria 1811, Poland 1940–44 and Syria 2020–24) since 2027-01-02. 11 have none,
-   for the reasons below. Of the app's 122 periods, 109 have months; Korea 1945–47 and Taiwan 1945–50 were added later by other work.
+1. **34 of the 41 periods now have months**, seven of them since 2027-01-02 (Austria 1811, Poland 1940–44, Syria 2020–24, then
+   Norway 1812–13, Romania 1945–47, Finland 1918 and Cuba 2021). 7 have none,
+   for the reasons below. Of the app's 122 periods, 113 have months; Korea 1945–47 and Taiwan 1945–50 were added later by other work.
 2. **Three have rates only, from a dataset the app already had** (Guyana, Lebanon and Mozambique, from the BIS).
    The pipeline asked for monthly prices or curated rates
    before it looked at the databases' monthly rates. It no longer does.
@@ -19,8 +20,9 @@ Downloads were kept in `.cache/research/R-193/` and `.cache/books/`, not in the 
    market existed.** They are C at best now, with the source. The figures are unchanged.
 5. **Meisel's "pesos per pound" is pesos per fifth of a pound** (derived: times 5 over 4.8665 it gives the yearly dollar
    rate of Mejía and Parra to 0.6% in all 20 years, 1886–1905).
+6. **Norway's prices of 1777–1829 were wrong.** They fell to a third in 1813, when prices rose 2.8 times. They now follow Norges Bank.
 
-## The 30 with months
+## The 34 with months
 
 Prices are scaled so that a year's months average to its yearly value, as everywhere in the app (m6-spec §3.3). A month
 that rose by more than half is C at best, and one that more than doubled is D.
@@ -28,6 +30,10 @@ that rose by more than half is C at best, and one that more than doubled is D.
 | Period                     | Prices                                                                          | Exchange rate                                                                        |
 | -------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | Austria 1811 | None | Vienna's exchange on Augsburg, Beer (1877), p. 395 (C) |
+| Cuba 2021 | None | Informal market, January to October, off a chart of elTOQUE’s figures in Miranda Parrondo (2021) (C) |
+| Finland 1918 | None | By way of Stockholm, without February to April, Bohlin (2010), pp. 373 and 391 (C) |
+| Norway 1812–13 | Wholesale prices, mostly Bergen’s, Klovland (2013), p. 155 (C) | None |
+| Romania 1945–47 | None | The National Bank’s rate with its premium, May 1945 – July 1947, SEEMHN workbook (D) |
 | Austria 1947               | Vienna cost of living, UN _Monthly Bulletin_, Feb. 1948 (B)                     | Parallel market, Reinhart and Rogoff                                                 |
 | Bosnia 1993–94             | The Federation, from Dec. 1993, IMF 96/104, table 15 (D)                        | None                                                                                 |
 | Guyana 1991                | None                                                                            | BIS monthly rate                                                              |
@@ -74,21 +80,17 @@ which is the coupon's; Nicaragua's July 1988 (4,500 between 200 and 755) and Ira
 **Still partial:** Sierra Leone 1987–88 and Vietnam before December 1986 have rates and no prices. Transnistria's rate
 for 2000 was found by month only as a chart.
 
-## The 11 without months
+## The 7 without months
 
 | Period         | Searched                                                                                                                                                         | Why none, and the best lead                                                                                                                        |
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Cuba 2021      | ONEI's monthly index; elTOQUE                                                                                                                                    | ONEI's index covers formal trade: +77% in the year, against the 5.4 times the app uses. elTOQUE's monthly history isn't openly published         |
-| Spain 1811     | The datasets in use; a brief search                                                                                                                              | No monthly source found for the war years. Not searched in archives                                                                               |
-| Finland 1918   | The statistics office's cost-of-living index; the League's bulletins                                                                                             | Annual only for 1918                                                                                                                               |
-| France 1524    | The datasets in use                                                                                                                                              | Grain prices only, and the yearly index is a basket                                                                                                |
+| Spain 1811 | The datasets in use; papers on grain prices by Guigó (2004) and by Martínez Vara and Guigó | Medina de Rioseco has wheat and barley by month from 1800, printed only as a small chart. Grain alone rose far more than the yearly index, which is a basket. Lead: the market books behind that chart |
+| France 1524 | The datasets in use; a search for Baulant and Meuvret, _Prix des céréales extraits de la mercuriale de Paris_ (1960) | Grain prices only, and the yearly index is a basket. No open copy of the book was found |
 | France 1565    | The same                                                                                                                                                         | The same                                                                                                                                           |
-| Italy 1944     | League and UN bulletins; Reinhart and Rogoff; ISTAT's historical volumes; Turin's yearbook                                                                       | The bulletins start in July 1945, the workbook in 1946. Turin has yearly averages only. Lead: ISTAT's _Bollettino mensile_ for 1944–45            |
-| Macao 1941 | The UN bulletins; the colonial yearbook for 1949, table 78, p. 117 (image-checked); the yearbook for 1943, pp. 66–68 | Table 78 has Macao's index for each year and “×”, not known, for every month of 1949. The 1943 yearbook prints average prices for its own year. No edition for 1941 was found |
-| Norway 1812    | Wilcke; Norges Bank's historical statistics                                                                                                                      | Wilcke's table is quarterly and starts in 1813. Norges Bank's rates start in 1819                                                                 |
-| Romania 1945–47 | The south-east European central banks' data volume and its workbook; League and UN bulletins                                                                   | The volume has neither retail prices nor rates by month for these years, and the bulletins print no Romanian index                               |
+| Italy 1944 | League and UN bulletins; Reinhart and Rogoff; ISTAT’s historical volumes, chapter 21 included; Turin’s yearbook; the BNL _Quarterly Review_ tables of 1947–48; US Bureau of Labor Statistics, Bulletin 851 (1946), pp. 26–27 | The bulletins start in July 1945, the workbook in 1946. Bulletin 851 says that “neither satisfactory indexes nor price lists are available”, and has two months of Rome’s: 400 in November 1943 and 1,070 in December 1944 (November 1940 = 100). Lead: ISTAT’s _Bollettino mensile_ for 1944–45 |
+| Macao 1941 | The UN bulletins; the colonial yearbook for 1949, table 78, p. 117 (image-checked); the yearbook for 1943, pp. 66–68 | Table 78 has Macao's index for each year and “×”, not known, for every month of 1949. The 1943 yearbook prints average prices for its own year. No edition for 1941 was found. Lead, not read: “Jack Braga’s notebook on the price of rice”, an appendix to _Wartime Macau_ (Hong Kong University Press) |
 | Thailand 1944 | Huff (2020); Huff and Anamwathana; an Oxford thesis, table 3.5; the World Bank's first report on Thailand, p. 16 (image-checked) | Yearly averages only: 411 for wholesale prices and 470 for the cost of living (1938–39 = 100). The report names single months from April 1947. Huff calls the data “annual for Thailand”. Lead, not read: the Bank of Thailand's report for 1945, p. 26 |
-| Bukhara 1870   | The sources of the yearly figure                                                                                                                                 | A single observation                                                                                                                               |
+| Bukhara 1870 | The sources of the yearly figure; a search for Russian and English prices | A single observation |
 
 **Poland 1982, found later the same day.** GUS's site answered "503, maintenance", so its table was read from the Internet
 Archive's copy of 2017-05-15. The office's data file, archived 2025-06-11 and 2026-04-05, has the same figures. Against the same months
@@ -154,6 +156,31 @@ Now each is the average of Kraków's months against January to August 1939 (**de
   January to March, May to July, September, November and December 1943; and 95 in January 1944. Occupation pegs stay, by the user's rule (2 złoty to the
   Reichsmark, about 5 to the dollar). Nothing covers 1941. The note on the rate now gives the range.
 
+## The eleven looked at again (2027-01-02)
+
+At the user's request, all eleven periods then without months were searched once more. Four gave months.
+
+- **Norway.** Klovland (2013) tabulates wholesale prices by month from 1777 (table A1, read as text). Norges Bank publishes the same
+  months in its workbook; 48 months of 1810–13 match at one scale to 0.3%. Monthly prices more than doubled within 1812, and 1813's average was 2.8 times 1812's, so the period is now 1812–13.
+- **Norway's yearly index** for 1777–1830 is now Norges Bank's own. Clio Infra's moves exactly as the bank's does before 1777 and from
+  1830 to 1865, and differs between. In 1813 it falls to a third. Six old rigsdaler became one rigsbankdaler that year, so it seems to change unit there (an inference).
+  The bank's index runs on through that and through ten to one in 1817 (Klovland, pp. 17 and 20).
+- **Romania: a correction.** This report said that the workbook had no rates by month. It does, in table RO 3_M, which was missed: the
+  dollar "with premium", from May 1945. The months average to the app's yearly rates. It is an official rate, behind what people paid.
+- **Finland.** 100 marks and the dollar in Stockholm, each as a month's average; the quotient is **derived**. The nine months average 7.97, against 8.10 for the year.
+- **Cuba.** The chart runs to 25 October. The dollar's line was measured on the image. Part of May is read from the card dollar's line, which
+  covers it, and 15 August to 18 September is a straight line from 60 to 64 pesos behind the chart's key. The text's own 166% and 279%
+  of the official 24 are 40 and 67 pesos, as the chart has. The ten months average 56.0, the app's yearly figure. elTOQUE's own site refuses scripts and was left alone.
+
+| Norway, each year over the one before | 1811 | 1812 | 1813 | 1814 | 1815 | 1816 |
+| ------------------------------------- | ---- | ---- | ---- | ---- | ---- | ---- |
+| Before (Clio Infra)                   | 1.64 | 2.52 | 0.32 | 1.19 | 0.99 | 0.98 |
+| Now (Norges Bank)                     | 1.76 | 1.62 | 2.78 | 1.43 | 0.91 | 1.55 |
+
+**What it changes:** no money before the speciedaler of 1816 uses Norway's prices in the app, so it is the speciedaler's purchasing power in 1816–29 that moves, and the chart of
+Norway's prices before 1830. The app's link from the rigsdaler courant to the speciedaler, 1.25 to 1, compares their silver and converts nothing. By the
+conversions Klovland gives, 6 and then 10 to 1, a speciedaler replaced 60 old rigsdaler.
+
 ## Comparison with the app
 
 | Figure                             | Before | Now    | Why                                               |
@@ -164,7 +191,7 @@ Now each is the average of Kraków's months against January to August 1939 (**de
 | Leone 1982–86, 1988–89             | A      | C      | The parallel dollar cost up to 3.8 times as much   |
 | Riel 1992                          | A      | C      | 16% more on the parallel market                   |
 
-Apart from Syria's rates and Poland's prices of 1940–44 (above), no other yearly price or rate changed. One more rating did: Tajik prices of 1994 go from D to C. Prices rose 2.8 times
+Apart from Syria's rates, Poland's prices of 1940–44 and Norway's before 1830 (above), no other yearly price or rate changed. One more rating did: Tajik prices of 1994 go from D to C. Prices rose 2.8 times
 in December 1993 and then hardly moved: 1994's average is 0.83 times that December (**derived** from `wb-fsu-1996-prices`).
 The app's rule for a calm year, which needs months, now applies to it.
 
@@ -175,6 +202,9 @@ Zimbabwe's months for 2019–24, which ended in January 2023, now run to Decembe
 
 | Key                       | Source                                                                       | Terms                               |
 | ------------------------- | ---------------------------------------------------------------------------- | ----------------------------------- |
+| `norges-bank-cpi` | Norges Bank, price index workbook, and Klovland, Working Paper 2013/23 | Figures cited with attribution, as the bank asks |
+| `bohlin-2010-ch7` | Bohlin, in _Exchange rates, prices, and wages, 1277–2008_ (Sveriges Riksbank, 2010) | Figures cited |
+| `miranda-2021` | Miranda Parrondo, _Horizonte Cubano_, Columbia Law School, 2021 | Figures read off a chart and cited |
 | `gus-cpi-months` | Statistics Poland, _Miesięczne wskaźniki cen towarów i usług konsumpcyjnych od 1982 r._, in the Internet Archive | Free use with the source named |
 | `beer-1877` | Beer, _Die Finanzen Oesterreichs im XIX. Jahrhundert_ (1877), notes III and V | Public domain |
 | `hanke-gg-2020` | Hanke, Krus and Gawlik, _World Economics_ 21(2), 2020; in the user's source library | Figures cited |

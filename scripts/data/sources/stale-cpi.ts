@@ -8,6 +8,7 @@ import {
 	SYDNEY_NOTE,
 	SYDNEY_PRICES
 } from './clio-redated.js';
+import { NORWAY_NOTE, NORWAY_PRICES } from './norway-prices.js';
 
 type TailSource =
 	| 'faostat-cp'
@@ -608,13 +609,21 @@ export const ZW_MONTHS = {
  * decision of 2026-12-20). Each run holds the index as printed: the rates are worked out from it, and years it skips stay blank.
  */
 export interface ClioReplaced {
-	source: 'un-syb-1955' | 'un-syb-1962' | 'un-syb-1970' | 'abs-retail-prices' | 'butlin-1986';
+	source:
+		| 'un-syb-1955'
+		| 'un-syb-1962'
+		| 'un-syb-1970'
+		| 'abs-retail-prices'
+		| 'butlin-1986'
+		| 'norges-bank-cpi';
 	index: Record<number, number>;
 	note: string;
 	/** The run's own tier, where Clio Infra's for those years doesn't suit it. */
 	tier?: Tier;
 }
 export const CLIO_REPLACED: Record<string, ClioReplaced[]> = {
+	// R-193: the central bank's own, where Clio Infra has an estimate that falls to a third in 1813, as prices rose.
+	NO: [{ source: 'norges-bank-cpi', index: NORWAY_PRICES, note: NORWAY_NOTE, tier: 'C' }],
 	// R-156: the last of the Dominican years that Clio Infra has a year late (clio-redated.ts).
 	DO: [
 		{

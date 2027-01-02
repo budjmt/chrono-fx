@@ -2682,6 +2682,13 @@ export const DOCS: Record<
 		url: 'https://archive.org/details/diefinanzenoeste00beeruoft',
 		text: 'https://archive.org/download/diefinanzenoeste00beeruoft/diefinanzenoeste00beeruoft_djvu.txt'
 	},
+	'miranda-2021': {
+		citation:
+			'Miranda Parrondo, M. de (2021). The “Monetary Reordering” and Exchange Rate Distortions. Horizonte Cubano, Columbia Law School',
+		url: 'https://horizontecubano.law.columbia.edu/news/monetary-reordering-and-exchange-rate-distortions',
+		text: 'https://horizontecubano.law.columbia.edu/news/monetary-reordering-and-exchange-rate-distortions',
+		html: true
+	},
 	'wb-rtfx-syr': {
 		citation:
 			'World Bank, Syrian Arab Republic – Real Time Prices: currency prices (Humanitarian Data Exchange, file of June 2026)',
@@ -5691,6 +5698,20 @@ export const BOOKS = {
 		url: 'https://www.elibrary.imf.org/view/journals/001/1999/065/article-A001-en.xml',
 		file: '.cache/research/R-174/ge2/wp9965.pdf',
 		offset: 1
+	},
+	'klovland-2013': {
+		citation:
+			'Klovland, J. T. (2013). Contributions to a history of prices in Norway: Monthly price indices, 1777–1920. Norges Bank Working Paper 2013/23',
+		url: 'https://www.norges-bank.no/contentassets/1b97b1aef77f49fd966608232b2d1274/norges_bank_working_paper_2013_23.pdf',
+		file: '.cache/books/klovland-2013.pdf',
+		offset: 3
+	},
+	'edvinsson-2010-vol1': {
+		citation:
+			'Bohlin, J. (2010). “From appreciation to depreciation – the exchange rate of the Swedish krona, 1913–2008”, in Edvinsson, Jacobson and Waldenström (eds.), Exchange rates, prices, and wages, 1277–2008 (Historical Monetary and Financial Statistics for Sweden, vol. 1). Stockholm: Ekerlids and Sveriges Riksbank',
+		url: 'https://www.historia.se/Riksbanken__nat_upplaga.pdf',
+		file: '.cache/books/edvinsson-2010-vol1.pdf',
+		offset: 0
 	},
 	'klovland-2004': {
 		citation:

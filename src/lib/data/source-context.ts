@@ -424,7 +424,7 @@ export const CONTEXT: Record<
 		tier: 'B',
 		tierNote: 'C or D for wartime and official rates; prices are B or C.',
 		context:
-			'Yearly averages from the central banks of south-eastern Europe: rates for Greece 1877–1914, Romania 1882–1914 and the 1940s, Bulgaria 1890–1918, Serbia 1892–1913, Albania 1927–1939 and single Ottoman and Yugoslav years, and prices for Greece 1914–1941, Bulgaria 1887–1941, Romania 1921–1940 and Albania 1928–1937. Those prices don’t connect to later ones.'
+			'Yearly averages from the central banks of south-eastern Europe: rates for Greece 1877–1914, Romania 1882–1914 and the 1940s, Bulgaria 1890–1918, Serbia 1892–1913, Albania 1927–1939 and single Ottoman and Yugoslav years, Romania’s by month from May 1945 to July 1947, and prices for Greece 1914–1941, Bulgaria 1887–1941, Romania 1921–1940 and Albania 1928–1937. Those prices don’t connect to later ones.'
 	},
 	'williams-1920': {
 		group: 'fx',
@@ -3223,6 +3223,24 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context: 'The Lithuanian litas’s parity of ten US cents in its first months, late 1922.'
+	},
+	'norges-bank-cpi': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Norway’s prices from 1777 to 1830, and by month in 1812–13, when they averaged 4.5 times 1811’s by the second year. They are wholesale prices, mostly in Bergen, and count in one unit through two changes of money.'
+	},
+	'bohlin-2010-ch7': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What Finland’s mark and the dollar cost in Sweden each month of 1918, which gives marks to the dollar. Nothing was quoted from February to April, during the civil war.'
+	},
+	'miranda-2021': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a US dollar cost on Cuba’s informal market each month from January to October 2021, read off a chart. Used because the official rate, 24 pesos, was far below what people paid.'
 	},
 	'norges-bank-fx': {
 		group: 'fx',

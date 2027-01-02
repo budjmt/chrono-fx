@@ -7912,9 +7912,9 @@ The user asked. In short: Babylonians grew, ate and priced barley.
 - **The céntimo's start:** the royal decree of 19 August 1853 (Gaceta no. 236, 24 August 1853), cited by Santiago Fernández, p. 386, n. 24, not read. The page uses 1854, the first year of the coins.
 - **Silver, unchanged:** the app has one value for about 1814–1864, 1.190 g fine a real (derived). The real of 1854 had 1.30 g at 900, or 1.17 g (derived), under 2% less.
 
-## Months for 30 periods of high inflation (2027-01-01 and 02, R-193)
+## Months for 34 periods of high inflation (2027-01-01 and 02, R-193)
 
-The [report](investigations/R-193-missing-months/REPORT.md) lists each period, its source and what was searched for the 11 without months.
+The [report](investigations/R-193-missing-months/REPORT.md) lists each period, its source and what was searched for the 7 without months.
 
 - **New sources:** World Bank reports on Kyrgyzstan (1995), Sierra Leone (1993) and Vietnam (1990); its handbooks of the former USSR for 1994 and 1996; the League's and the UN's _Monthly Bulletin of Statistics_ for 1944, 1948 and 1953; Terzi (2023) for Istanbul. All are cited for figures.
 - **Used further:** Reinhart and Rogoff's workbook by month (`derive/reinhart-months.py`), the IMF's table for Bosnia, Meisel's rate on London, the Bank of Japan's Rangoon and Batavia, and the Korea Development Institute's rice chart.
@@ -7922,6 +7922,8 @@ The [report](investigations/R-193-missing-months/REPORT.md) lists each period, i
 - **Austria 1811 (C):** Vienna's exchange on Augsburg by month, Beer (1877), p. 395, public domain. In gulden an ounce of silver, the year averages 5.826, against Pribram's 5.818.
 - **Poland 1940–44 (D):** Kraków's retail prices by month, off a chart in Hanke, Krus and Gawlik (2020), p. 123, in place of round multiples for Warsaw. Against 1939: 5.4, 11.3, 24.7, 42.4 and 58.8 times, before 4, 5, 7, 30 and 40. Figures cited as facts.
 - **Syria 2020–24 (C):** the World Bank's market rates by town, on the UN's data exchange, CC BY 4.0; the median of 24 to 55 towns a month (**derived**). The yearly rates are now these months' averages: 1,907, 3,351, 4,375, 10,486 and 14,695 a dollar, 4–23% above the World Bank's conversion factor used before. The Syrian Center for Policy Research has figures within 2% for 2020–23. 2019 is the market's 607.7 too, before the official 436.5.
+- **Norway 1777–1830 (C), corrected:** Norges Bank’s own index, from Klovland (2013), in place of Clio Infra’s, which falls to a third in 1813 as prices rose 2.8 times. It is wholesale prices, mostly Bergen’s, in one unit through 1813 and 1817. Months for 1812–13. The years before 1777 are rescaled with it, to a fifteenth of what they were. The speciedaler’s purchasing power in 1816–29 changes, by up to a quarter; no earlier money uses Norway’s prices in the app.
+- **Romania 1945–47 (D), Finland 1918 (C) and Cuba 2021 (C), exchange rates by month:** SEEMHN’s workbook, table RO 3_M, with premium; Bohlin (2010), by way of Stockholm; a chart of elTOQUE’s informal rate in Miranda Parrondo (2021), to October. No yearly rate changes.
 - **Units:** Meisel's column is headed pesos per pound and is pesos per fifth of a pound. Times 5 over 4.8665 it gives the yearly dollar rate to 0.6% in 20 years.
 - **Kyrgyz prices, corrected:** 1993 is 13.1 times 1992, not 11.9. The World Bank prints +1,311.5%, and the months average to it.
 - **Exchange controls added (C at best):** the metical 1986–89, the leone 1982–91, the riel 1990–92 and the dong 1986–88, each from a World Bank report that names the parallel rate.

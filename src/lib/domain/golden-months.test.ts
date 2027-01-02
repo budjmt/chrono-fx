@@ -822,3 +822,47 @@ describe('Kraków under the occupation by the month (R-193)', () => {
 		}
 	});
 });
+
+describe('Four more periods by the month (R-193)', () => {
+	const fx = (id: string, m: string) => monthPointAt(monthly.fx[id], parsePeriod(m)!);
+	const average = (id: string, months: string[]) =>
+		months.reduce((a, m) => a + fx(id, m)!.value, 0) / months.length;
+	const yearly = (id: string, y: number) => history.fx[id]!.values[y - history.fx[id]!.start]!;
+	const of = (y: number, from: number, to: number) =>
+		Array.from({ length: to - from + 1 }, (_, i) => `${y}-${String(from + i).padStart(2, '0')}`);
+
+	it('Norway 1812–13: Norges Bank’s index, in one unit through the change of money in 1813', () => {
+		const { values, start } = history.cpi.NO!;
+		const at = (y: number) => values[y - start]!;
+		// Klovland 2013, table A3: 13.93, 22.61, 62.78 and 126.62. Clio Infra had a fall to a third in 1813.
+		near(at(1812) / at(1811), 22.61 / 13.93, 1e-3);
+		near(at(1813) / at(1812), 62.78 / 22.61, 1e-3);
+		near(at(1816) / at(1813), 126.62 / 62.78, 1e-3);
+		// Before 1777 and from 1830 the bank and Clio Infra agree: 0.0228110 and 1.4498 (2015 = 100).
+		near(at(1830) / at(1777), 144.98 / 2.2811, 1e-3);
+		const month = (m: string) => monthPointAt(monthly.cpi.NO, parsePeriod(m)!)!;
+		near(month('1812-12').value / month('1812-01').value, 35.8 / 16.1, 1e-4);
+		near(month('1813-09').value / month('1812-12').value, 96.4 / 35.8, 2e-3);
+		expect(month('1812-06').tier).toBe('C');
+	});
+
+	it('Romania 1945–47: the National Bank’s dollar, whose months average to the yearly rate', () => {
+		near(fx('X-ROE', '1947-07')!.value, 450_187.6, 1e-5);
+		near(average('X-ROE', of(1946, 1, 12)), yearly('X-ROE', 1946), 1e-4);
+		expect(fx('X-ROE', '1946-05')!.tier).toBe('D');
+		expect(fx('X-ROE', '1945-04')).toBeUndefined();
+	});
+
+	it('Finland 1918: marks to the dollar by way of Stockholm, blank in the civil war', () => {
+		near(fx('X-FIR', '1918-10')!.value, 339 / 35.58, 1e-4);
+		for (const m of of(1918, 2, 4)) expect(fx('X-FIR', m)).toBeUndefined();
+		near(average('X-FIR', ['1918-01', ...of(1918, 5, 12)]), yearly('X-FIR', 1918), 0.03);
+	});
+
+	it('Cuba 2021: the informal dollar, 40 pesos in January and 67 late in October', () => {
+		near(fx('CUP', '2021-02')!.value, 47.6, 1e-4);
+		expect(fx('CUP', '2021-07')).toMatchObject({ tier: 'C' });
+		expect(fx('CUP', '2021-11')).toBeUndefined();
+		near(average('CUP', of(2021, 1, 10)), yearly('CUP', 2021), 0.02);
+	});
+});

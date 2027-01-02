@@ -335,6 +335,7 @@ const SHORT: Record<string, string> = {
 	'pwt-xr': 'the Penn World Table',
 	'lin-2013': 'Lin (2013)',
 	'norges-bank-fx': 'Norges Bank',
+	'norges-bank-cpi': 'Norges Bank',
 	'skrabo-2010': 'Škrabo (2010)',
 	'cribb-1981': 'Cribb (1981)',
 	'mk-nbrm-1993': 'Macedonia’s central bank',

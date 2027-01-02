@@ -18,6 +18,7 @@ import { MM_OCC, MM_OCC_MONTHLY_PRICES } from './burma-occupation.js';
 import type { Hyperinflation } from './hyperinflations.js';
 import { ID_OCC, ID_OCC_MONTHLY_PRICES } from './java-occupation.js';
 import { KRAKOW_CITES, KRAKOW_MONTHS, KRAKOW_NOTE } from './krakow-prices.js';
+import { NORWAY_CITES, NORWAY_MONTHS } from './norway-prices.js';
 import { type CuratedRates, run } from './older-inflations.js';
 import { CO_PAPER } from './second-pass-prices.js';
 import { MD_SN, TRANSNISTRIA_MONTHLY_PRICES, TRANSNISTRIA_MONTHLY_RATES } from './transnistria.js';
@@ -430,7 +431,87 @@ export const MISSING_MONTHS: Hyperinflation[] = [
 			note: () => KRAKOW_NOTE
 		}
 	},
+	{
+		// The yearly index is the bank's own average of these months.
+		economy: 'NO',
+		years: [1812, 1813],
+		prices: {
+			source: 'norges-bank-cpi',
+			values: NORWAY_MONTHS,
+			tier: () => 'C',
+			measures: 'wholesale',
+			note: () =>
+				'Wholesale prices, mostly the Bergen brokers’ quotations, evened out for the season. The old rigsdaler was changed for a new one in 1813, six to one; the index counts them as the same money.'
+		}
+	},
 	// Exchange rates only, for a period whose prices are known by year.
+	{
+		// What people paid in Cuba, off a chart of each day's rate to 25 October. The dollar's line was measured on the image,
+		// where a peso is 12.4 pixels; where the card dollar's line covers it, that one was used, to the middle of June. The
+		// chart's key hides 15 August to 18 September: a straight line from 60 to 64. Check: the text has the gap over
+		// the official 24 at 166% in January and 279% in October, which are 40 and 67 pesos.
+		economy: 'CU',
+		years: [2021, 2021],
+		rates: [
+			{
+				currency: 'CUP',
+				source: 'miranda-2021',
+				values: run(2021, 1, [43.6, 47.6, 48.4, 50.9, 58.3, 61.8, 60, 60.6, 63.5, 65.7]),
+				tier: 'C',
+				market: true,
+				note: 'What a dollar cost in cash on Cuba’s informal market, read off a chart of elTOQUE’s daily figures, which ends on 25 October. The official rate was 24.'
+			}
+		]
+	},
+	{
+		// Bohlin 2010, tables A7.10a (kronor for 100 marks, p. 391) and A7.2 (kronor to the dollar, p. 373). February to April,
+		// the months of the civil war, are blank. The nine average 7.97 marks, against 8.10 for the year.
+		economy: 'FI',
+		years: [1918, 1918],
+		rates: [
+			{
+				currency: 'X-FIR',
+				source: 'bohlin-2010-ch7',
+				values: new Map(
+					(
+						[
+							[1, 45.87, 3.02],
+							[5, 46.96, 2.96],
+							[6, 41.77, 2.91],
+							[7, 34.86, 2.82],
+							[8, 35.26, 2.83],
+							[9, 34.22, 3.02],
+							[10, 35.58, 3.39],
+							[11, 41.98, 3.55],
+							[12, 38.79, 3.48]
+						] as const
+					).map(([m, marks, dollar]) => [monthNumber(1918, m), (100 * dollar) / marks])
+				),
+				tier: 'C',
+				note: 'By way of Sweden: what 100 marks and a dollar each cost in kronor. There was no quotation from February to April, during the civil war.'
+			}
+		]
+	},
+	{
+		// SEEMHN's workbook Data_6_ROMANIA.xlsx, sheet "RO data tables M", table RO 3_M, column AJ (RO3G_M): the National
+		// Bank's rate with the premium. It starts in May 1945. Each year's months average to its yearly rate.
+		economy: 'RO',
+		years: [1945, 1947],
+		rates: [
+			{
+				currency: 'X-ROE',
+				source: 'seemhn',
+				values: run(1945, 5, [
+					...[3643.6, 3643.6, 3643.6, 3643.6, 3643.6, 3643.6, 3643.6, 3643.6],
+					...[3643.6, 10555.6, 10555.6, 14357.2, 15739.6, 15739.6],
+					...[15739.6, 15739.6, 15739.6, 17105.2774, 30427.6, 30427.6],
+					...[30427.6, 30427.6, 72923.0839, 150187.6, 150187.6, 290187.6, 450187.6]
+				]),
+				tier: 'D',
+				note: 'The National Bank’s rate with its premium, which it raised in steps behind prices. People paid more for a dollar.'
+			}
+		]
+	},
 	{
 		// Each month is the median of the 24 to 55 markets with a reading; the file's own "Market Average" rows have gaps.
 		// The years average 1,907, 3,351, 4,375, 10,486 and 14,695. The Syrian Center for Policy Research has 1,935, 3,393,
@@ -612,6 +693,26 @@ export const MISSING_MONTHS_CITES: { label: string; cite: Citation }[] = [
 	},
 	{ label: 'Months, SY 2020–24', cite: doc('wb-rtfx-syr', 'exchange_rate_unofficial') },
 	...KRAKOW_CITES,
+	...NORWAY_CITES,
+	{
+		label: 'Months, CU 2021 (and its chart)',
+		cite: doc('miranda-2021', [
+			'Evolution of the exchange rate of the Cuban peso (CUP) in the informal market',
+			'has increased from 166% in early January 2021 to 279% in October of that year'
+		])
+	},
+	{
+		label: 'Months, FI 1918, kronor for 100 marks',
+		cite: book('edvinsson-2010-vol1', 391, ['Monthly exchange rates on Finland', '46.96', '34.22'])
+	},
+	{
+		label: 'Months, FI 1918, kronor to the dollar',
+		cite: book('edvinsson-2010-vol1', 373, 'Monthly exchange rates on USA. SEK per USD')
+	},
+	{
+		label: 'Months, RO 1945–47: the series in the workbook',
+		cite: book('seemhn-romania-2014', 252, ['US dollar', 'Dec. 1935–Aug. 1947'])
+	},
 	{ label: 'Months, BA 1993–94', cite: book('imf-bosnia-1996', 86, ['35.5', '135.2', '181.9']) },
 	{
 		label: 'Months, KP 2011',

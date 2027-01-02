@@ -11458,6 +11458,53 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://deriv.nls.uk/dcn23/1903/1716/190317167.23.pdf'
 		}
 	},
+	'norges-bank-cpi': {
+		id: 'norges-bank-cpi',
+		name: 'Norges Bank, Price index for Norway (1777–1830 from Klovland, 2013)',
+		url: 'https://www.norges-bank.no/globalassets/upload/hms/data/cpi.xlsx',
+		license: 'Norges Bank; figures cited with attribution, as it asks',
+		ref: {
+			type: 'report',
+			author: 'Klovland, J. T.',
+			date: '2013',
+			title: 'Contributions to a history of prices in Norway: Monthly price indices, 1777–1920',
+			container: 'Norges Bank Working Paper 2013/23',
+			detail: 'table A1, wholesale prices; the yearly figures are the bank’s own workbook’s',
+			url: 'https://www.norges-bank.no/contentassets/1b97b1aef77f49fd966608232b2d1274/norges_bank_working_paper_2013_23.pdf'
+		}
+	},
+	'bohlin-2010-ch7': {
+		id: 'bohlin-2010-ch7',
+		name: 'Bohlin, The exchange rate of the Swedish krona, 1913–2008 (Sveriges Riksbank, 2010)',
+		url: 'https://www.historia.se/Riksbanken__nat_upplaga.pdf',
+		license: 'Facts from a published book (Sveriges Riksbank’s copy)',
+		ref: {
+			type: 'chapter',
+			author: 'Bohlin, J.',
+			date: '2010',
+			title:
+				'From appreciation to depreciation – the exchange rate of the Swedish krona, 1913–2008',
+			container: 'Exchange rates, prices, and wages, 1277–2008',
+			detail: 'tables A7.2 and A7.10a, pp. 373 and 391',
+			publisher: 'Sveriges Riksbank',
+			url: 'https://www.historia.se/Riksbanken__nat_upplaga.pdf'
+		}
+	},
+	'miranda-2021': {
+		id: 'miranda-2021',
+		name: 'Miranda Parrondo (2021): Cuba’s informal rate, a chart of elTOQUE’s figures',
+		url: 'https://horizontecubano.law.columbia.edu/news/monetary-reordering-and-exchange-rate-distortions',
+		license: 'No open licence; figures read off a chart and cited',
+		ref: {
+			type: 'webpage',
+			author: 'Miranda Parrondo, M. de',
+			date: '2021',
+			title: 'The “Monetary Reordering” and Exchange Rate Distortions',
+			container: 'Horizonte Cubano, Columbia Law School',
+			detail: 'graph 1, after elTOQUE. The monthly averages are ChronoFX’s',
+			url: 'https://horizontecubano.law.columbia.edu/news/monetary-reordering-and-exchange-rate-distortions'
+		}
+	},
 	'norges-bank-fx': {
 		id: 'norges-bank-fx',
 		name: 'Norges Bank, Historical exchange rates (from 1819)',

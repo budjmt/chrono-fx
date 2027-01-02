@@ -74,7 +74,7 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
 - **High-inflation episodes (spec §6.4, M6).** Years when prices more than double are rated D
   automatically. Episodes, stable years and monthly series are done (m6-spec.md, with what is left). **Austria 1921–24 done
   2026-12-10 (R-029)**: monthly prices and New York rates, curated through 1924. **Hungary and Poland 1921–24, Greece
-  1941–46 and China 1947–49 done 2026-12-24 (R-029).** **30 more periods have months since 2027-01-02 (R-193)**; 11 of those searched have none,
+  1941–46 and China 1947–49 done 2026-12-24 (R-029).** **34 more periods have months since 2027-01-02 (R-193)**; 7 of those searched have none,
   with the leads in the [report](investigations/R-193-missing-months/REPORT.md).
 
 ## 4. Citations to strengthen

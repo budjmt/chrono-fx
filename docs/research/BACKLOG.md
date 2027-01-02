@@ -8826,10 +8826,10 @@ P2 · Suited to: any · Origin: the user's question, 2027-01-01 · [Brief](inves
 
 **Claimed 2027-01-01 by Claude Code.**
 
-**Done 2027-01-01 by Claude Code** ([report](investigations/R-193-missing-months/REPORT.md)). 30 of the 41 have months, in
-`scripts/data/sources/missing-months.ts`. 11 are recorded as searched, with the reason and the best lead. Kyrgyz prices of
+**Done 2027-01-01 by Claude Code** ([report](investigations/R-193-missing-months/REPORT.md)). 34 of the 41 have months, in
+`scripts/data/sources/missing-months.ts`. 7 are recorded as searched, with the reason and the best lead. Kyrgyz prices of
 1992 and 1993 are corrected, and the official rates of Mozambique, Sierra Leone, Cambodia and Vietnam are C while a parallel market existed.
-Austria 1811 and Syria 2020–24 were added on 2027-01-02, from Beer (1877) and the World Bank's market rates; Syria's yearly rates follow the market too. Poland 1940–44 followed the same day: Kraków's prices by month, in place of Warsaw's round multiples.
+Austria 1811 and Syria 2020–24 were added on 2027-01-02, from Beer (1877) and the World Bank's market rates; Syria's yearly rates follow the market too. Poland 1940–44 followed the same day: Kraków's prices by month, in place of Warsaw's round multiples. Norway 1812–13, Romania 1945–47, Finland 1918 and Cuba 2021 came last, with Norway's yearly prices of 1777–1830 corrected from Norges Bank.
 
 - **Question:** 77 of the app's 118 periods of high inflation have months, and 41 have only years. Which of the 41 have a source for monthly prices or exchange rates?
 - **Not part of this:** the Łódź ghetto mark ([R-191](#r-191)).
