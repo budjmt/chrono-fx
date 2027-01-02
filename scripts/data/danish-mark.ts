@@ -92,7 +92,7 @@ const SOFT = 0.35;
 /** Clipper counts in whole numbers. */
 const UNIT = 100;
 
-type Pen = [x: number, y: number, width: number];
+export type Pen = [x: number, y: number, width: number];
 type Ring = { X: number; Y: number }[];
 const { Clipper, ClipperOffset, ClipType, EndType, JoinType, PolyFillType, PolyType } = clipper;
 
@@ -180,26 +180,54 @@ function offset(rings: Ring[], by: number): Ring[] {
 }
 
 export function danishMark(): { path: Path; advance: number } {
+	return inked([points(LETTER)], SWOOP, {
+		left: LEFT,
+		right: RIGHT,
+		baseline: BASELINE,
+		scale: SCALE,
+		side: SIDE,
+		soft: SOFT
+	});
+}
+
+/** Where a drawing lies in its picture, and how large it becomes in the font. */
+interface Frame {
+	left: number;
+	right: number;
+	baseline: number;
+	scale: number;
+	side: number;
+	/** How far corners where strokes join are rounded off. */
+	soft: number;
+}
+
+/** Outlines and one pen stroke, joined into one drawing for the font. */
+export function inked(
+	outlines: [number, number][][],
+	stroke: Pen[],
+	frame: Frame
+): { path: Path; advance: number } {
+	const { left, right, baseline, scale, side, soft: by } = frame;
 	const all = new Clipper();
 	const add = (ring: Ring) =>
 		all.AddPaths([Clipper.Area(ring) >= 0 ? ring : ring.reverse()], PolyType.ptSubject, true);
-	add(points(LETTER).map(([x, y]) => at(x, y)));
+	for (const outline of outlines) add(outline.map(([x, y]) => at(x, y)));
 	// A round nib from each point to the next: the outline around both of its places.
-	const pens = smooth(SWOOP);
+	const pens = smooth(stroke);
 	pens.slice(1).forEach((to, i) => add(around([...disc(pens[i]!), ...disc(to)])));
 	const joined: Ring[] = [];
 	all.Execute(ClipType.ctUnion, joined, PolyFillType.pftNonZero, PolyFillType.pftNonZero);
 	// Out, in past where it was, and out again: notches fill and burrs go, and the rest stays.
-	const soft = offset(offset(offset(joined, SOFT), -2 * SOFT), SOFT);
+	const soft = offset(offset(offset(joined, by), -2 * by), by);
 	const path = new opentype.Path();
 	for (const ring of Clipper.CleanPolygons(soft, 0.03 * UNIT)) {
 		if (ring.length < 3) continue;
 		ring.forEach(({ X, Y }, i) => {
-			const [x, y] = [(X / UNIT - LEFT) * SCALE + SIDE, (BASELINE - Y / UNIT) * SCALE];
+			const [x, y] = [(X / UNIT - left) * scale + side, (baseline - Y / UNIT) * scale];
 			if (i) path.lineTo(x, y);
 			else path.moveTo(x, y);
 		});
 		path.closePath();
 	}
-	return { path, advance: Math.round((RIGHT - LEFT) * SCALE + 2 * SIDE) };
+	return { path, advance: Math.round((right - left) * scale + 2 * side) };
 }

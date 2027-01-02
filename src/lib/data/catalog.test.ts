@@ -568,6 +568,8 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-TTS': 'dol.',
 			'X-TNC': '𐤔𐤒𐤋',
 			'X-XLC': '𐊖𐊆𐊜𐊍𐊀',
+			'X-EGR': 'δραχ',
+			'X-XMS': 'sol.',
 			'X-XPS': '𐡔',
 			'X-XNB': '𐢖𐢑𐢗𐢍𐢔',
 			'X-XWS': '𑀓𑀸𑀳𑀸𑀧𑀡',

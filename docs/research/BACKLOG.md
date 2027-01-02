@@ -4979,6 +4979,27 @@ Checked and left as they were:
 - **Medieval Serbian dinar (X-RSM):** none in Stojanović, vol. 1, part 1. These were all searched by text layer only.
 - **Persian daric (X-XPD):** an Aramaic word for the gold coin is still to be looked for.
 
+**2027-01-02 by Claude Code (seventeenth pass): a drachma for Roman Egypt, and the Merovingian solidus.** 68 of 871 currencies still have no sign (two were added the same day).
+
+- **Roman Egyptian drachma (X-EGR), drawn over `δραχ`.** The S-shaped stroke that earlier passes left out because Unicode lacks it. Kenyon (_Palaeography of Greek Papyri_,
+  p. 154) lists it among the Roman signs; the Ptolemaic one is 𐅂. Drawn (`scripts/data/egyptian-drachma.ts`) after BGU XV 2501 of 183 CE, line 6. BGU XV 2539 (149–151) and
+  BGU III 791 (205–206) have the same sign. "δραχ" is the scribes' short form, clear in line 12 of BGU XV 2501. The Berlin museum's site (berlpap.smb.museum) gives the photographs.
+- **Merovingian solidus (X-XMS) `sol.`**, in the will of Ermintrude on papyrus. Tardif took it for an original of 700. It is a copy of the will's own time (Barbier), and Laporte
+  puts the will between 590 and 630/645.
+
+Looked for and not used:
+
+- **Later copies:** `scill'` for the Kentish gold shilling (X-XEE; Liebermann I, p. 11) is in the Textus Roffensis, of the 12th century. `soł` in the Wolfenbüttel Lex Salica is
+  of the 8th.
+- **Hejaz and Nejd riyal (X-SAN):** the official paper _Umm al-Qura_ (`sim_umm-al-qura_1924-1926_*`, `UmAlquraNewspaper_*`) counts in Majidi, Indian and "French" riyals in the
+  issues whose text could be searched (to no. 70, by a poor text layer), never in the new state's own.
+- **Maria Theresa thaler (X-ATT):** "M. Th. Thaler" is in German and Dutch print (von Maltzan, 1873), which is foreign. Not found in four volumes of the Vienna ministry's _Nachrichten_
+  or three of the Vienna Geographical Society's _Mittheilungen_.
+- **Nummus (X-XRN):** "N XLII" is on the Vandals' bronze (Wroth, 1911), another kingdom's coin.
+- **Hungarian denár (X-HUA):** no "den." in Theiner's _Vetera monumenta_, vol. 2, by its text layer.
+
+Blocked or down: Nakala (no answer that day; its ostraca HGV 24005 and 29692 have the drachma sign), papyri.uni-koeln.de (refuses), digi.ub.uni-heidelberg.de (bot check).
+
 <a id="r-058"></a>
 
 ### R-058 · Pre-decimal subdivisions and former country names

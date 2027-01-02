@@ -20776,6 +20776,28 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		)
 	},
 	// R-057
+	'X-EGR': {
+		position: 'before',
+		space: true,
+		drawn:
+			'The drachma’s sign as Roman Egypt’s scribes wrote it before a figure, one stroke like an S, drawn after a tax receipt of 183 CE. Unicode has no character for it, so the text underneath is “δραχ”, the scribes’ short form of the word',
+		cite: read(
+			'BGU XV 2501 (Berlin, P. 25524), receipts for the beer tax, Bakchias, 183 CE, line 6; photograph by the Ägyptisches Museum und Papyrussammlung, Staatliche Museen zu Berlin',
+			'https://berlpap.smb.museum/05304/',
+			'(γίνονται) (δραχμαὶ) δ'
+		)
+	},
+	// R-057
+	'X-XMS': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Will of Ermintrude, a copy of its own time on papyrus (Paris, Archives nationales, K 4 no. 1), in Tardif, Monuments historiques (Paris, 1866), p. 33, no. 40, line 32',
+			'https://archive.org/details/monumentshistori00tard/page/n178',
+			'valente sol. quatuor'
+		)
+	},
+	// R-057
 	'X-MMS': {
 		position: 'after',
 		space: true,
@@ -24226,6 +24248,43 @@ export const CITED_SYMBOLS: Record<
 			'סלעין אלף חרתי'
 		),
 		note: 'The word selaʿin, selaʿs, in Nabataean letters, in the fine set on a tomb in the 13th year of Aretas IV, about 5 CE: “a thousand selaʿs of Aretas”. The edition prints it in Hebrew letters. Hill identified these selaʿs with the king’s drachms. No shorter sign was found.'
+	},
+	// R-057
+	'X-EGR': {
+		symbol: 'δραχ',
+		cite: read(
+			'BGU XV 2501 (Berlin, P. 25524), receipts for the beer tax, Bakchias, 183 CE, line 12, with the word shortened and then the sign; photograph and text by the Ägyptisches Museum und Papyrussammlung, Staatliche Museen zu Berlin',
+			'https://berlpap.smb.museum/05304/',
+			'κε δραχ(μὰς) τέσ(σαρας), (γίνονται) (δραχμαὶ) δ'
+		),
+		also: [
+			read(
+				'BGU XV 2539 (Berlin, P. 21944), Karanis, 149–151 CE, with the sign before the word for eight and before its figure',
+				'https://berlpap.smb.museum/04953/',
+				'(δραχμὰς) ὀκτώ, (γίνονται) (δραχμαὶ) η'
+			),
+			read(
+				'Kenyon, The Palaeography of Greek Papyri (Oxford, 1899), p. 154, symbols in non-literary papyri',
+				'https://archive.org/details/palaeographyofgr00kenyuoft/page/n210',
+				'δραχμή (Roman)'
+			)
+		],
+		note: 'Scribes in Roman Egypt wrote a sign like an S before the figure, which editors print as “(δραχμαί)”. It has no character in Unicode, so the app draws it over “δραχ”, their short form of the word.'
+	},
+	// R-057
+	'X-XMS': {
+		symbol: 'sol.',
+		cite: read(
+			'Will of Ermintrude, a copy of its own time on papyrus (Paris, Archives nationales, K 4 no. 1), in Tardif, Monuments historiques (Paris, 1866), p. 33, no. 40, line 32',
+			'https://archive.org/details/monumentshistori00tard/page/n178',
+			'valente sol. quatuor'
+		),
+		also: read(
+			'Barbier, Le testament d’Ermentrude, un acte de la fin du VIe siècle ?, Bulletin de la Société nationale des Antiquaires de France, 2003 (2009), pp. 130–144',
+			'https://www.persee.fr/doc/bsnaf_0081-1181_2009_num_2003_1_10665',
+			'est connu par une copie contemporaine'
+		),
+		note: 'In a list of gifts to the churches of Paris: a gold ring “worth four sol.”, for solidi. Tardif dated the will to 700; it is now put between 590 and 645.'
 	},
 	// R-057
 	'X-MMS': {
