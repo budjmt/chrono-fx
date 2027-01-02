@@ -192,12 +192,14 @@
 
 	// A sign too new for common fonts (⃁) is drawn by the app's own font (fonts.css).
 	const glyph = $derived(
-		glyphFor(currency.id, currency.sign?.char ?? currency.symbol, !!currency.drawn)
+		currency.badge
+			? { text: currency.badge.text, code: false }
+			: glyphFor(currency.id, currency.sign?.char ?? currency.symbol, !!currency.drawn)
 	);
 	const isCode = $derived(glyph.code);
 	const text = $derived(compact && isCode ? '' : glyph.text);
 	// Its sign drawn by the app's font ($ as the cifrão), not for a code in its place.
-	const drawn = $derived(!!currency.drawn && !isCode);
+	const drawn = $derived(currency.badge ? !!currency.badge.drawn : !!currency.drawn && !isCode);
 	const lang = $derived(isCode ? undefined : symbolLang(currency));
 	const fit = $derived(text ? fitGlyph(text, isCode, compact, drawn, lang) : undefined);
 </script>

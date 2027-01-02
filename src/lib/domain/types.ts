@@ -225,6 +225,11 @@ export interface Currency {
 	 */
 	drawn?: string;
 	/**
+	 * What the badge shows where `symbol` is a word too long for it: the currency's short sign, which
+	 * amounts don't use. `drawn`: by the app's own font.
+	 */
+	badge?: { text: string; drawn?: true };
+	/**
 	 * One currency under several codes over time, kept as one entry: a code change that kept the
 	 * name, usually a redenomination (AFA → AFN, 1000:1). On the entry, which is the latest code:
 	 * every code in order, each from the year it was in use for (`from`; the first, from the

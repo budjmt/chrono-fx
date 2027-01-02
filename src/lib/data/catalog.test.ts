@@ -122,6 +122,11 @@ describe('CurrencyIndex.search (S1)', () => {
 		expect(top('\u041a\u041c')).toBe('BAM'); // KM, typed in Cyrillic
 	});
 
+	it('finds the letters on a badge, not the strokes drawn there', () => {
+		expect(index.search('Kr').map((c) => c.id)).toContain('X-IRQ');
+		expect(index.search('—').map((c) => c.id)).not.toContain('X-IRT');
+	});
+
 	it('puts the most looked for first for a symbol many share', () => {
 		expect(index.search('$').slice(0, 3)).toEqual(['USD', 'CAD', 'AUD'].map((c) => index.get(c)));
 		expect(top('£')).toBe('GBP');
@@ -1125,6 +1130,13 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 		// Drawn over the word, as its own printers wrote it.
 		expect(index.get('X-DKM')).toMatchObject({ symbol: 'Marck', symbolSource: 'document' });
 		expect(index.get('X-DKM')?.drawn).toContain('1576');
+		// Short signs for the badge alone: amounts have the word (R-057).
+		for (const [id, word, badge] of [
+			['X-IRQ', 'قران', { text: 'Kr' }],
+			['X-IRT', 'تومان', { text: '—', drawn: true }],
+			['X-XIK', 'دینار', { text: '⁄', drawn: true }]
+		] as const)
+			expect(index.get(id), id).toMatchObject({ symbol: word, badge });
 		// Its text is letters, which can be copied and typed back.
 		const lubeck = index.get('X-DEL')!;
 		expect(formatMoney(5.5, moneyOf(lubeck), 'en-US')).toBe('Mk.\u00a05 8ß');

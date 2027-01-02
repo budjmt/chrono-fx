@@ -18,6 +18,8 @@
  *   Copenhagen book of 1576, as Unicode has no character for it (danish-mark.ts);
  * - the cowrie's character 貝 (U+8C9D) as Western Zhou bronzes write it, from the public-domain drawing on
  *   Wikimedia Commons, "貝-bronze.svg" (zhouCowrie);
+ * - the long dash and the slash that Iran's accountants wrote after tomans and dinars, for badges, for —
+ *   (U+2014) and ⁄ (U+2044), as Unicode has not encoded them (tomanMark, dinarMark);
  * - Ether's sign, for ⟠ (U+27E0), as Unicode has no character for it (etherSign);
  * - the deben's 𓄲𓈖 stacked as one group, for 𓄲 + VERTICAL JOINER + 𓈖 (debenGroup).
  *
@@ -435,6 +437,43 @@ function etherSign(): Path {
 }
 
 /**
+ * A closed outline from SVG path data, enlarged: these two strokes are only for badges, where they
+ * have the room that two or three letters would take.
+ */
+const outline = (d: string, scale: number) =>
+	opentype.Path.fromSVG(
+		d.replace(/-?[\d.]+/g, (n) => String(Math.round(Number(n) * scale))),
+		{ flipY: false }
+	);
+
+/**
+ * The stroke after a number of tomans in Persian accountants' script (siyaq), as the primer of 1906 has
+ * it on p. 16: level, cut square at the right where the pen starts, thinning to a point at the left, with
+ * two dots under it. A primer of 1923 has it without the dots.
+ */
+const tomanMark = (): Path => {
+	// Counterclockwise, as the stroke; 0.5523: a quarter circle as a cubic.
+	const dot = (x: number, y: number, r = 54, h = r * 0.5523) =>
+		`M${x + r} ${y} C${x + r} ${y + h} ${x + h} ${y + r} ${x} ${y + r} C${x - h} ${y + r} ${x - r} ${y + h} ${x - r} ${y} ` +
+		`C${x - r} ${y - h} ${x - h} ${y - r} ${x} ${y - r} C${x + h} ${y - r} ${x + r} ${y - h} ${x + r} ${y} Z`;
+	return outline(
+		'M690 358 L690 454 L150 454 C100 454 62 432 40 386 C84 364 138 358 196 358 Z ' +
+			`${dot(330, 250)} ${dot(480, 250)}`,
+		1.6
+	);
+};
+
+/**
+ * The stroke after a number of dinars, as in a primer of 1923 (Unicode L2/15-122R, p. 54): a short
+ * slant, heavy and round at the top, thinning to a point at the foot.
+ */
+const dinarMark = (): Path =>
+	outline(
+		'M282 692 C320 702 350 674 336 628 C298 508 218 380 122 284 C104 266 76 264 70 282 C66 296 74 308 84 322 C148 414 202 520 234 628 C242 662 256 685 282 692 Z',
+		2.05
+	);
+
+/**
  * Lübeck's sign for its mark, as the city's printers set it before "ß" for the schilling: a bar along the
  * baseline, then in one stroke from its right end up a thin diagonal, round a small loop, down a heavy
  * slanted stem, round the foot and up a thin line. The character is the "old flourish mark sign" of the
@@ -754,7 +793,9 @@ export async function buildDerivedFont(
 		}),
 		// The rest of the letters of "Marck", which the ligature below replaces.
 		...['a', 'r', 'c'].map(letterOf),
-		new opentype.Glyph({ name: 'danishMark', advanceWidth: danish.advance, path: danish.path })
+		new opentype.Glyph({ name: 'danishMark', advanceWidth: danish.advance, path: danish.path }),
+		new opentype.Glyph({ name: 'emdash', unicode: 0x2014, advanceWidth: 1168, path: tomanMark() }),
+		new opentype.Glyph({ name: 'fraction', unicode: 0x2044, advanceWidth: 840, path: dinarMark() })
 	];
 	const font = new opentype.Font({
 		familyName: 'Chrono Derived Signs',
@@ -775,7 +816,7 @@ export async function buildDerivedFont(
 	// "Marck" → the Danish mark.
 	font.substitution.add('liga', { sub: [16, 20, 21, 22, 17], by: 23 });
 	const otf = Buffer.from(font.toArrayBuffer());
-	return subsetFont(otf, '$₵ISMk.arc🫘⟠🐾貝\u{13132}\u{13430}\u{13216}', {
+	return subsetFont(otf, '$₵ISMk.arc—⁄🫘⟠🐾貝\u{13132}\u{13430}\u{13216}', {
 		targetFormat: 'woff2',
 		keepFeatures: ['liga', 'ss01']
 	});

@@ -5016,7 +5016,7 @@ Later that day, after the user asked for a more standard drachma sign:
   the papyrologists' proposal ([L2/12-034](https://www.unicode.org/wg2/docs/n4194.pdf), p. 2) says it "can have a variety of other meanings, including the drachma", and dates it from 30 BCE. F. W. G. Foat, "Sematography of the Greek
   Papyri", _Journal of Hellenic Studies_ 22 (1902), p. 157, prints the same curve, "used alone before numerals: drachmae"; on p. 159 he gives the normal form as an angled stroke with a small tail. Noto Sans Symbols 2 has the character, but
   `signs-symbols-2.woff2` left it out. Done: it is added there, X-EGR has `𐆌` in place of the drawn `δραχ`, and the drawing is gone.
-- **Persian siyaq (X-IRT, X-IRQ, X-XIK): not usable.** Accountants marked tomans with a long dash and dinars and qirans with a slash, beside siyaq numbers ([L2/15-122](https://www.unicode.org/L2/L2015/15122r-persian-siyaq.pdf), pp. 7–12,
+- **Persian siyaq (X-IRT, X-IRQ, X-XIK): not usable beside amounts; on badges since 2027-01-02 (below).** Accountants marked tomans with a long dash and dinars and qirans with a slash, beside siyaq numbers ([L2/15-122](https://www.unicode.org/L2/L2015/15122r-persian-siyaq.pdf), pp. 7–12,
   from a primer of 1923 and a modern manual). Beside the app's figures the dash would read as a minus sign. Unicode has not encoded them. Its Indic rupee mark 𞲰 is a slash too.
 - **Ottoman siyaq (X-OTA, X-OTK):** the proposal ([L2/17-348](https://www.unicode.org/L2/L2017/17348r-ottoman-siyaq.pdf)) has numbers only, no mark for the coin. Its text was searched, not its pictures of documents.
 - **Dirhams (X-XAH, X-XDH):** full-text search finds "د" for the dirham only in modern reference books; nothing in Becker's _Papyri Schott-Reinhardt_ (1906) or the Rainer collection's guide (1894), by text layer.
@@ -5031,6 +5031,14 @@ The Fatimid dinar's sign (X-EGF), letter by letter. The word is دينار, writ
 Persian accountants' script (siyaq): besides the slash and the dash, the primer of 1923 ends 10 to 90 dinars in a flat line with a tail. It looks like the Fatimid sign; that it is the same shortened word is an inference.
 
 No short form found: Seleucid drachm (P.Dura 15 writes "ἀργυρίου δραχμὰς ἑκατὸν εἴκοσι" in full; the tax receipt of Antimachus counts staters); lion dollar (sources on the Dutch exchange banks, vol. 2, by text search); hyperpyron; Hungarian and Alexandrian silver. State of Franklin pound: the 1785 salaries and prices are in words in three copies of Ramsey's Annals (1853; `annalsoftennesse00rams`, n320–n321), and its Franklin chapters have no £ by text search. Costa Rican real: the compilation of monetary laws (San José, 1900, `compilaciondeley00cost`) has no abbreviated amount in reales by text search. Lead: Sabaic `blṭ`, a coin name, for the Himyarite silver (Jamme 1962, Ja 608 and 609), if an inscription of 1–199 has it.
+
+**Badges of the Iranian moneys, decided by the user 2027-01-02.** Their words are too long for a badge, so each has a sign for the badge alone (`BADGE_SIGNS` in overrides.ts); amounts keep the word.
+
+- **Qiran (X-IRQ): `Kr`**, as Iran's stamps print it: 5 Kr of 1903 and 1909, 2 and 20 Kr of 1911, 1 Kr with the overprint 1333 (1915); all on Wikimedia Commons, read on the pictures.
+- **Tūmān (X-IRT): the accountants' dash**, here a long stroke over two dots, from p. 16 of a lithographed primer of 1906, Ashal al-hisab fi ilm al-siyaq (Commons, 81 pages). The primer of 1923 has it without the dots. No example from 1501–1824 was found: the Tadhkirat al-muluk (about 1726) writes its amounts in words on the pages looked at, and the decree of 1655–6 in L2/15-122R (pp. 79–80) has long lines that look like column rules.
+- **Ilkhanid dinar (X-XIK): the accountants' slash**, from the primer of 1923 (L2/15-122R, p. 54). No example from 1297–1346 was found; to look for: the Risala-yi Falakiyya (about 1363), which wasn't on archive.org.
+
+A page of Iran's military rules of 1865 in the same script (Commons, `Qanoun-Nezamieh-p5.jpg`) counts troops, not money. asnad.org's robots.txt disallows AI agents.
 
 papyri.info now shows a bot check; its texts are open at github.com/papyri/idp.data, under `DDbDP/`. persee.fr's robots.txt disallows all agents it doesn't name.
 

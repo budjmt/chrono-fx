@@ -52,6 +52,7 @@ import {
 	FLAG_FILES,
 	SIGNS_SINCE,
 	SYMBOLS_BEFORE,
+	BADGE_SIGNS,
 	NOTATIONS,
 	formerNames,
 	INCLUDE_NON_TENDER,
@@ -884,6 +885,7 @@ export async function enrichCatalog(catalog: Catalog): Promise<Catalog> {
 				// written before (Brazil's "Rs").
 				...(notation.decimal && !notation.lead ? { symbol: notation.decimal } : {}),
 				...(drawn ? { drawn } : {}),
+				...(BADGE_SIGNS[c.id] ? { badge: BADGE_SIGNS[c.id] } : {}),
 				...(icon ? { icon } : {}),
 				...(gallery ? { images: gallery } : {}),
 				...(wiki ? { wiki } : {})

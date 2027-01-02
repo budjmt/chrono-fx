@@ -70,7 +70,9 @@ function symbolsOf(c: Currency): string[] {
 		c.sign?.char,
 		...(c.symbolsBefore ?? []).map((s) => s.symbol),
 		c.notation?.plural,
-		c.notation?.lead
+		c.notation?.lead,
+		// A badge's letters (the qiran's Kr), not the accountants' strokes.
+		c.badge?.drawn ? undefined : c.badge?.text
 	].filter((s) => s !== undefined);
 }
 
