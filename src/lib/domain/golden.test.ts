@@ -288,6 +288,23 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 		near(of('X-MBV', 1908, 'GBP'), 1 / 3 / 4.8667, 1e-4);
 	});
 
+	it('dried cod in Newfoundland, by the quintal (R-175)', () => {
+		const tier = (y: number) => {
+			const r = run(1, 'X-NFC', y, 'GBP', y, 'cti');
+			return r.ok && r.tier;
+		};
+		near(of('X-NFC', 1681, 'GBP'), 11.5 / 20, 1e-4);
+		near(of('X-NFC', 1765, 'GBP'), 13.5 / 20, 1e-4);
+		near(of('X-NFC', 1798, 'GBP'), 9 / 20, 1e-4);
+		near(of('X-NFC', 1813, 'GBP'), 28 / 20, 1e-4);
+		near(of('X-NFC', 1833, 'GBP'), 9.5 / 20, 1e-4);
+		near(of('X-NFC', 1864, 'GBP'), 19 / 20, 1e-4);
+		near(of('X-NFC', 1865, 'GBP'), 4.23 / 4.8, 1e-4);
+		near(of('X-NFC', 1901, 'GBP'), 4.19 / 4.8667, 1e-4);
+		expect([1681, 1765, 1813, 1855, 1880].map(tier)).toEqual(['C', 'E', 'C', 'D', 'C']);
+		expect(run(1, 'X-NFC', 1902, 'GBP', 1902, 'cti').ok).toBe(false);
+	});
+
 	it('tobacco in Virginia and Maryland, by the pound (R-142)', () => {
 		const tier = (id: string, y: number, to: string) => {
 			const r = run(1, id, y, to, y, 'cti');

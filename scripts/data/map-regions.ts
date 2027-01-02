@@ -460,6 +460,7 @@ export const REGIONS: Record<CurrencyId, string[]> = {
 	'X-HIP': ['US-HI'],
 	'X-INJ': [KASHMIR],
 	'X-MBV': [RUPERTS_LAND],
+	'X-NFC': ['CA-NL'],
 	'X-NFD': ['CA-NL'],
 	'X-NFP': ['CA-NL'],
 	'X-NSC': ['CA-NS'],
@@ -1734,7 +1735,7 @@ export const ALSO: Record<
 	// and cloth (Burckhardt, Travels in Nubia); to the state's end, inferred.
 	'X-XSD': [
 		['h:Iberian Union', 1582, 1639, true],
-		// "Almost the entire metallic currency" (Chalmers, p. 170), beside cod and barter; from the act of 1775 that
+		// "Almost the entire metallic currency" (Chalmers, p. 170), though coin wasn't in common use; from the act of 1775 that
 		// made wages payable "in money, or in good bills of exchange"
 		['r:CA-NL', 1775, 1824, true],
 		['t:SL', 1800, 1826, true],
@@ -1873,6 +1874,11 @@ export const AREA_NOTES: Record<CurrencyId, MapNote> = {
 		text: 'Shown over the whole United Kingdom, which this map doesn’t divide, but used only inside prisons. The evidence of their use as money is from England, and the prices are those of England and Wales. This app has no figures for Scotland or Northern Ireland, which have their own prison services.',
 		source: 'Jayes and others (2023)',
 		url: 'https://doi.org/10.1093/ntr/ntac296'
+	},
+	'X-NFC': {
+		text: 'Shown over all of today’s Newfoundland and Labrador. The settlers lived along the coast, the English ones on the east and south-east at first. They bought supplies on credit and paid in cod at the end of the season. Coin, mostly Spanish dollars, was not in common use about 1800–1812.',
+		source: 'Pope, The South Avalon Planters, pp. 386 and 470, and Anspach (1819), pp. 476–477',
+		url: 'https://memorial.scholaris.ca/bitstreams/c66122d2-4903-488a-98d8-cdedfd8df258/download'
 	},
 	'X-KGK': {
 		text: 'Shown over today’s Kyrgyzstan, as the map has no borders for the Kyrgyz of the 1850s. Travellers around Issyk-Kul and to its east saw goods priced in sheep, and the losses of a feud, people among them, reckoned in sheep. Coins were used a little, mostly those of Kokand.',
@@ -2396,6 +2402,9 @@ export const SOMEWHERE_IN: Record<CurrencyId, true | string[]> = {
 	'X-ECQ': true,
 	'X-COQ': true,
 	'X-MAI': true,
+	// Debts to the merchants were paid in it along the coast, beside bills and a little coin ("Newfoundland's cod"
+	// in docs/research/m0-data-sources.md)
+	'X-NFC': true,
 	'X-USK': true,
 	'X-USL': true,
 	'X-USY': true,

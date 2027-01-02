@@ -8263,17 +8263,18 @@ P3 · Suited to: Claude Code · Origin: the user (2026-12-29), after R-166
 - **Done 2026-12-31, the thirteenth round, the Xiongnu's own taxes:** their sheep kept for 208 BCE – 91 CE on Miller (2024), whom Kradin contradicts, and for 92–105 as the Xianbei then held the land; taken off 106–153, with a note in place ([evidence](m0-data-sources.md#the-xiongnus-own-taxes-2026-12-31-r-175)). Han coins among the Xianbei were looked into and not drawn ([why](m0-data-sources.md#han-coins-among-the-xianbei-not-drawn)). Yü Ying-shih (1967), read since, has nothing on coins used among them. Would settle it: the coins counted by grave at Sandaowan.
 - **Done 2027-01-01, the fourteenth round:** early pennies for England, Frisia and Ribe (`X-XSC`), gold by weight for the Cholas, gold and silver for Funan, and notes on Makuria, Scythia, the Tuyuhun and Northumbria; Altan Khan's code for the Mongols' sheep ([evidence](m0-data-sources.md#early-pennies-and-more-of-the-largest-blanks-2027-01-01-r-175)). Would strengthen it: assays of Ribe's and Northumbria's pennies.
 - **Done 2027-01-01, the fifteenth round:** gold shillings (`X-XEE`) and Frankish gold in Kent and East Anglia, the Spanish dollar in Newfoundland from 1775, and rice prices of 729–772 for Japan's coins ([evidence](m0-data-sources.md#gold-shillings-dollars-and-the-price-of-rice-2027-01-01-r-175)). Would strengthen it: Metcalf's _Thrymsas and Sceattas_ (1993) for assays, and a dated account of dollars in Newfoundland.
+- **Done 2027-01-01, the sixteenth round:** Newfoundland's dried cod (`X-NFC`, 1681–1901) with its prices; the laws kept under Tauke Khan for the Kazakh sheep ([evidence](m0-data-sources.md#newfoundlands-cod-2027-01-01-r-175)). Would strengthen it: Lydon's table of cod prices for 1700–75, and Palliser's _Remarks_ of 1765.
 - **Next, the largest first** (millions of km² times years, derived):
   - The _srang_ of the Tibetan Empire, 655–848, in place of gold and silk: it needs a value through goods, not metal, and Dotson's _Old Tibetan Annals_ for the laws.
   - Tin among the Ghuzz at Saqsin, about 1131–53 (al-Gharnati), and what his _danik_ was.
   - Kush (461) and the Indus (464): only if new evidence turns up.
   - The Maya before 600 (417): cacao and cloth.
   - Scythia, 650–224 BCE (377, a note since 2027-01-01): Lucian's _Toxaris_, Khazanov, and what the arrowhead money was worth.
-  - The Rouran, 402–422 and 515–554 (307, nothing in the southern histories); the Kazakhs, 1468–1599 (288): their customary law, as Ibn Ruzbihan shows trade only.
+  - The Rouran, 402–422 and 515–554 (307, nothing in the southern histories); the Kazakhs, 1468–1599 (288): Ibn Ruzbihan shows trade only, and their laws, which reckon in sheep, can't be dated before Tauke (about 1680).
   - Alodia, 347–1506 (287): Welsby's reports on Soba and al-Aswani says nothing of its money (read 2027-01-01); Wadai before 1811; the Minaeans.
   - The Kimeks before 1055 (438): Gardizi, on sable given for salt.
   - Aceh's gold _mas_, from 1516: four to the Spanish dollar in the early 17th century; its weight and gold.
-  - More states with coins: the Chagatai Khanate after 1370 (156), the Eastern Karakhanids (86), the Maitrakas (72), the Indo-Parthians (45), the Kakatiyas (44); and a value for spades and knives.
+  - More states with coins: the Chagatai Khanate after 1370 (156; coins of about 1425–50 are known, but no weight was read at its source), the Eastern Karakhanids (86), the Maitrakas (72), the Indo-Parthians (45), the Kakatiyas (44); and a value for spades and knives.
 - **Acceptance:** S1–S3; each state is drawn with cited evidence, dotted where it shows payment and not price, or stays blank with what was searched.
 
 <a id="r-176"></a>

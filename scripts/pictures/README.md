@@ -1157,6 +1157,7 @@ Eleven gained an icon; Darfur's cloth has a picture in its gallery only.
   drachm was a quarter of it) and a gold coin of Someshvara I, all CC BY-SA 3.0, and a jital of Khusrau Malik, CC0. No free picture was found of a Crimean akçe (X-UAC).
 - **Coins of the Deccan, the Indo-Greeks and late Rome (X-INZ, X-XIG, X-XRN):** all from Commons: Krishnaraja's rupaka (CC BY-SA 3.0), a drachm of Menander I
   (CC BY-SA 4.0), and a small bronze of Theodosius II (public domain).
+- **Newfoundland cod (X-NFC):** from Commons, the one-cent stamp of 1932 captioned 'Codfish, "Newfoundland Currency"', and an engraving of 1887 of cod drying at St John's (both public domain).
 - **Gold shilling (X-XEE):** from Commons, a coin of the Witmen type from the Crondall hoard, about 620–645 (CC BY-SA 2.5).
 - **Early penny (X-XSC):** from Commons, a penny of Series A, about 685–690, recorded by the Portable Antiquities Scheme (CC BY-SA 4.0).
 - **Sable (X-XSB):** replaced on 2026-12-31, below.

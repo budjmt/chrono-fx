@@ -3973,6 +3973,61 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://coinweek.com/thrymsas-the-tiny-gold-coins-that-launched-anglo-saxon-englands-money/'
 		}
 	},
+	'pope-1992': {
+		id: 'pope-1992',
+		name: 'Pope: the price of cod at Newfoundland, 1623–1702',
+		url: 'https://memorial.scholaris.ca/bitstreams/c66122d2-4903-488a-98d8-cdedfd8df258/download',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Pope, P. E.',
+			date: '1992',
+			title:
+				'The South Avalon Planters, 1630 to 1700: Residence, Labour, Demand and Exchange in Seventeenth-Century Newfoundland',
+			detail: 'PhD thesis, Memorial University of Newfoundland, table 1.1',
+			url: 'https://memorial.scholaris.ca/bitstreams/c66122d2-4903-488a-98d8-cdedfd8df258/download'
+		}
+	},
+	'ryan-1971': {
+		id: 'ryan-1971',
+		name: 'Ryan: the price of Newfoundland’s dried cod, 1801–1901',
+		url: 'https://memorial.scholaris.ca/bitstreams/95c56296-a25d-4825-af33-1d1cc50638a3/download',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Ryan, S.',
+			date: '1971',
+			title: 'The Newfoundland cod fishery in the nineteenth century',
+			detail: 'MA thesis, Memorial University of Newfoundland, tables 15 and 36',
+			url: 'https://memorial.scholaris.ca/bitstreams/95c56296-a25d-4825-af33-1d1cc50638a3/download'
+		}
+	},
+	'ryan-1983': {
+		id: 'ryan-1983',
+		name: 'Ryan: cod at St John’s, 1790–1815',
+		url: 'https://journals.lib.unb.ca/index.php/Acadiensis/article/download/11587/12336/15581',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Ryan, S.',
+			date: '1983',
+			title: 'Fishery to Colony: A Newfoundland Watershed, 1793–1815',
+			detail: 'Acadiensis, 12(2)',
+			url: 'https://journals.lib.unb.ca/index.php/Acadiensis/article/download/11587/12336/15581'
+		}
+	},
+	'nlgenweb-voyages': {
+		id: 'nlgenweb-voyages',
+		name: 'NL GenWeb: Newfoundland’s catch of 1765 and its value',
+		url: 'https://nlgenweb.dreamhosters.com/pwr_earlynlvessels.htm',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			date: '2027-01-01',
+			title: 'Early Newfoundland Voyages',
+			url: 'https://nlgenweb.dreamhosters.com/pwr_earlynlvessels.htm'
+		}
+	},
 	'hutcheson-2009': {
 		id: 'hutcheson-2009',
 		name: 'Hutcheson: coins lost in East Anglia, 470–939',

@@ -524,6 +524,7 @@ it('draws a unit of account over the countries that shared it', () => {
 		'X-EUA',
 		'X-GBV',
 		'X-KGK',
+		'X-NFC',
 		'X-TRR',
 		'X-XHO',
 		'X-XOV',
@@ -729,6 +730,10 @@ it('has gold in Kent and East Anglia before the early penny, and dollars in Newf
 	expect(refs('X-XSD', 1774)).not.toContain('r:CA-NL');
 	expect(refs('X-XSD', 1775)).toContain('r:CA-NL');
 	expect(refs('X-XSD', 1825)).not.toContain('r:CA-NL');
+	// Dried cod, in which debts were paid, before, beside and after them
+	expect(refs('X-NFC', 1680)).toEqual([]);
+	for (const year of [1681, 1790, 1901]) expect(refs('X-NFC', year)).toEqual(['r:CA-NL']);
+	expect(rough('X-NFC', 1790)).toBe(true);
 });
 
 it('has early pennies about the North Sea until the broad ones, and metal for the Cholas and Funan', () => {

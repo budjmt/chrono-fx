@@ -884,6 +884,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-SNG': ['SN', 'MR', 'ML'], // R-166
 	'X-VAT': ['US'], // R-142
 	'X-MDT': ['US'], // R-142
+	'X-NFC': ['CA'], // R-175
 	'X-JPS': ['JP'], // R-143
 	// R-140
 	'X-MAM': ['MA'],
@@ -6652,6 +6653,11 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'object',
 		alt: 'Okpoho manilla of south-eastern Nigeria'
 	},
+	'X-NFC': {
+		file: 'Codstamp.jpg',
+		shape: 'object',
+		alt: 'One-cent stamp of Newfoundland, 1932: a heap of cod, captioned “Codfish, ‘Newfoundland Currency’”'
+	},
 	'X-MBV': {
 		file: "Hudson's Bay Company brass token set.jpg",
 		shape: 'object',
@@ -9586,6 +9592,19 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'ManillaOkhapos.JPG',
 			shape: 'object',
 			alt: 'Okpoho manillas of south-eastern Nigeria'
+		}
+	],
+	'X-NFC': [
+		{
+			file: 'Codstamp.jpg',
+			shape: 'object',
+			alt: 'One-cent stamp of Newfoundland, 1932, captioned “Codfish, ‘Newfoundland Currency’”'
+		},
+		{
+			file: 'FMIB 34059 Curing Cod at Newfoundland.jpeg',
+			shape: 'object',
+			trim: false,
+			alt: 'Cod drying on wooden flakes across the harbour from St John’s, with women at work, an engraving of 1887'
 		}
 	],
 	'X-MBV': [

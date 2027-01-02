@@ -9,6 +9,7 @@ import type { Currency, Tier, Year } from '../../../src/lib/domain/types.js';
 import { book, citeText, doc, read, wiki, type Citation } from '../cite.js';
 import type { AncientAnchor, AncientSeries } from './ancient.js';
 import { TROY_OUNCE } from './bullion.js';
+import { COD_UNIT, NEWFOUNDLAND_COD } from './newfoundland-cod.js';
 import { AFRICA_UNITS, GUINEE, UGANDA_COWRIES } from './africa-money.js';
 import {
 	AMERICAN_GOODS,
@@ -45,6 +46,7 @@ import { CROP_UNITS, MARYLAND_TOBACCO, STIPEND_RICE, VIRGINIA_TOBACCO } from './
 
 export const TRADE_UNITS: Currency[] = [
 	...CROP_UNITS,
+	COD_UNIT,
 	...AFRICA_UNITS,
 	...AMERICAN_GOODS,
 	...MORE_AMERICAN_GOODS,
@@ -1331,6 +1333,8 @@ export const TRADE_UNIT_SERIES: AncientSeries[] = [
 	// 11 years part the prices of 1720 and 1731.
 	{ id: 'X-VAT', hub: 'GBP', reach: 11, anchors: points('X-VAT', VIRGINIA_TOBACCO) },
 	{ id: 'X-MDT', hub: 'GBP', reach: 0, anchors: points('X-MDT', MARYLAND_TOBACCO) },
+	// 63 years part the prices of 1702 and 1765.
+	{ id: 'X-NFC', hub: 'GBP', reach: 63, anchors: points('X-NFC', NEWFOUNDLAND_COD) },
 	{ id: 'X-JPS', hub: 'X-JPR', reach: 5, anchors: points('X-JPS', STIPEND_RICE) },
 	{ id: 'X-UGC', hub: 'INR', reach: 0, anchors: points('X-UGC', UGANDA_COWRIES) },
 	{ id: 'X-SNG', hub: 'X-FRR', reach: 0, anchors: points('X-SNG', GUINEE) },

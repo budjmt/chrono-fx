@@ -1320,6 +1320,27 @@ export const CONTEXT: Record<
 		tier: 'C',
 		context: 'Iceland’s homespun in 1700–85: ells to the Danish specie dollar.'
 	},
+	'pope-1992': {
+		group: 'fx',
+		tier: 'C',
+		context: 'Newfoundland’s cod, 1681–1702: shillings to the quintal there.'
+	},
+	'ryan-1971': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Newfoundland’s cod, 1801–1901: its price by the quintal, in shillings and then in dollars.'
+	},
+	'ryan-1983': {
+		group: 'fx',
+		tier: 'D',
+		context: 'Newfoundland’s cod in 1790, 1792 and 1798: shillings to the hundredweight.'
+	},
+	'nlgenweb-voyages': {
+		group: 'fx',
+		tier: 'E',
+		context: 'Newfoundland’s cod in 1765, as the governor valued it.'
+	},
 	'carlos-lewis-2008': {
 		group: 'fx',
 		tier: 'D',

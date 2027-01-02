@@ -4853,6 +4853,38 @@ The user asked what the Xianbei used as money, and whether they used the Han's c
 - **Later:** in the Northern Wei, the state of the Tuoba Xianbei, coins "circulated nowhere" from its start to the Taihe years, 477–499 (魏初至於太和，錢貨無所周流, [_Wei shu_ 110](https://zh.wikisource.org/wiki/魏書/卷110)). The map has silk there to 494.
 - **Not read:** the excavation reports of Sandaowan, Dongdajing and Zhalainuoer; Ma Changshou, _Wuhuan yu Xianbei_ (1962), pp. 177–184, whom Yü cites on their economy and trade. A count of coins by grave, with their place on the body, would show whether they were ornaments.
 
+## Newfoundland's cod (2027-01-01, R-175)
+
+**A new currency: dried cod by the quintal of 112 lb (`X-NFC`), 1681–1901, dotted over Newfoundland and Labrador.** Residents owed it to each other and to the merchants who supplied them, so it meets the rule on payment among themselves.
+
+- **Named as money at the time:** Adam Smith lists "dried cod at Newfoundland" among "the common instrument[s] of commerce" ([_Wealth of Nations_, I.iv](https://www.gutenberg.org/ebooks/3300), 1776). Chalmers (1893, p. 6) has it too. The one-cent stamp of 1932 is captioned 'Codfish, "Newfoundland Currency"'.
+- **Debts collected in it by order, 1681:** the settlement of a London merchant's claim on planters in Trinity Bay, enforced by the navy, "enforced the custom that indebted planters were to supply 'merchantable Newfoundland Fish' to their creditors" ([Pope 1992](https://memorial.scholaris.ca/bitstreams/c66122d2-4903-488a-98d8-cdedfd8df258/download), p. 470). Hence the first year.
+- **In the accounts, 1693:** in a Salem merchant's ledger, goods sold to planters are mostly set against fish, and in a few cases against cash or a bill (Pope, p. 386).
+- **In 1813:** the residents buy from the merchants, "paying in fish, oil, and bills of exchange" ([Carson](https://archive.org/details/cihm_20985)).
+- **The end:** payment in kind was banned in 1944 ([Hakai Magazine](https://hakaimagazine.com/article-short/cod-currency/)). The entry stops in 1901, where the prices found do.
+
+| Years            | Price of a quintal                                                                                | Source                                                                                                                                                       | Tier |
+| ---------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---- |
+| 1681–1702        | 7.8 to 13.5 shillings sterling, best grade, six years                                             | Pope, table 1.1, p. 24, read on the page image                                                                                                               | C, D |
+| 1765             | 10 to 17 shillings; 13s 6d taken                                                                  | Governor Palliser, in [NL GenWeb's](https://nlgenweb.dreamhosters.com/pwr_earlynlvessels.htm) copy                                                           | E    |
+| 1790, 1792, 1798 | 14s; 15s 6d; 9s                                                                                   | [Ryan 1983](https://journals.lib.unb.ca/index.php/Acadiensis/article/download/11587/12336/15581), from the Board of Trade's and the governors' papers        | D, C |
+| 1801–1833        | The middle of each year's lowest and highest; 1802 and 1806 blank                                 | [Ryan 1971](https://memorial.scholaris.ca/bitstreams/95c56296-a25d-4825-af33-1d1cc50638a3/download), table 15, p. 234, from C.O. 194, read on the page image | C    |
+| 1850–1864        | 10 to 19 shillings, the average of exports                                                        | Ryan 1971, table 36, p. 269, from the colony's _Journals_                                                                                                    | D    |
+| 1865–1901        | $2.56 to $5.32, the average of exports; 1892 blank. At $4.80 to the pound, then $4.8667 from 1895 | Ryan 1971, table 36, pp. 269–270                                                                                                                             | C    |
+
+- **Sterling or currency, 1850–64:** the table doesn't say. Sterling is assumed. In the island's currency, at 24 shillings to the sovereign, they would be a sixth less, which is the upper bound given.
+- **Between the points** the value is joined: 63 years from 1702 to 1765, and 17 from 1833 to 1850.
+- **1813:** Ryan's table has 24 to 32 shillings, and his paper of 1983 has the best fish at 32 to 42. The table is used.
+- **Not used:** 18s in Anspach for 1795 and 20s in Griffith Williams (1765), which are values abroad or for export; Canso's 8 to 10s of the 1720s and 1730s, which is Nova Scotia.
+
+**The Spanish dollar there, 1775–1824: kept, but coin was scarce.** Anspach, on the island from 1799 to 1812, says of Christmas boxes that they are "not in coin, for this is not in common use there" ([1819](https://archive.org/details/ahistoryislandn00anspgoog), p. 476). That agrees with Chalmers, who calls the dollar almost the only _coin_, beside barter. No dated account of dollars passing was found.
+
+**Would strengthen it:** Lydon's table of Newfoundland prices, 1700–75, from C.O. 194 and C.O. 390 (_Fish and Flour for Gold_; the library's site refuses scripts); Palliser's own _Remarks_ of 18 December 1765 (on Canadiana, which bars AI tools, and on the Digital Archive of Ontario, which refuses scripts); the HMAP dataset of the returns of 1675–98 (Hull refuses scripts); Head, _Eighteenth Century Newfoundland_ (1976).
+
+**Kazakhs.** Levshin's account of the laws kept under Tauke (khan from about 1680) is now on the page of the Kazakh sheep: a thousand sheep for a man's life, and a yearly twentieth of a man's goods to the khan and the chiefs ([French edition of 1840](https://archive.org/details/b33488174), pp. 399–401). It shows payment among themselves and to their own rulers. The sheep's years don't change. The blank of 1468–1599 stays: Kazakhs told him that the laws were much older than Tauke, but nothing dates them.
+
+**The Chagatai Khanate, 1371–1462: still blank.** A dealer's [lot of five silver coins](https://www.spink.com/lot/CSS82C002128) of about 1425 and 1437, found near the Ili, shows that coins were struck. It gives no weights. Numista lists a tanka of Kashgar of 1450 at 5.11 g, seen only in a search extract, as its site refuses scripts.
+
 ## Gold shillings, dollars and the price of rice (2027-01-01, R-175)
 
 **Gold in Kent and East Anglia before the early penny, dotted.** A new currency, the gold shilling (`X-XEE`, 620–675), beside the Frankish gold (`X-XMS`).

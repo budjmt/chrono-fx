@@ -2739,6 +2739,20 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			]),
 			context:
 				'“Киргизы” here are the Kazakhs, whom Russian writers of the time called by that name.'
+		},
+		{
+			...read(
+				'Levchine, A. de (1840). Description des hordes et des steppes des Kirghiz-Kazaks, pp. 399 and 401, on the laws kept under Tauke Khan',
+				'https://archive.org/details/b33488174',
+				[
+					'L’assassin conservait la vie en payant le koun, c’est-à-dire mille moutons pour un homme, et cinq cents pour une femme.',
+					'le pouce vaut cent moutons, le petit doigt, vingt, etc.',
+					'Tout homme en état de porter les armes doit payer chaque année au khan et aux chefs de la nation un tribut de un vingtième de ses biens.'
+				]
+			),
+			lang: 'fr',
+			context:
+				'Tauke was khan from about 1680. Kazakhs of two of the three hordes told the author that their laws were much older.'
 		}
 	],
 	[

@@ -5,6 +5,7 @@
  * against the source by `pnpm data:citations`. Parts of one excerpt are shown joined by "[…]",
  * where a footnote mark or some words are left out.
  */
+import { POPE } from './newfoundland-cod.js';
 import { ANU_SIGLOS, ELAYI_DEVALUED, PHOENICIAN_COINS, TARSUS_EGYPT } from './ancient.js';
 import { CATTLE_MONEY_PASSAGES } from './cattle-money.js';
 import { cigManchuria, slatin } from './collector-currencies.js';
@@ -830,6 +831,46 @@ export const HISTORIES: History[] = [
 					"Nel 1808 la lira italiana del Regno d'Italia di Napoleone sostituì il franco alla pari.",
 					'Furono emesse le monete da 5 ed 1 franco in argento e quelle da 5 e 3 centesimi in rame.'
 				])
+			)
+		]
+	},
+	{
+		id: 'X-NFC',
+		excerpts: [
+			en(
+				read(
+					'Smith, A. (1776). An Inquiry into the Nature and Causes of the Wealth of Nations, book I, chapter IV',
+					'https://www.gutenberg.org/ebooks/3300',
+					'Salt is said to be the common instrument of commerce and exchanges in Abyssinia; a species of shells in some parts of the coast of India; dried cod at Newfoundland; tobacco in Virginia; sugar in some of our West India colonies; hides or dressed leather in some other countries'
+				)
+			),
+			en(
+				POPE(470, [
+					'The original credit arrangements and the settlement imposed by the Committee through the Royal Navy enforced the custom that indebted planters were to supply "merchantable Newfoundland Fish" to their creditors'
+				])
+			),
+			en(
+				POPE(386, [
+					'Here debits for the New England goods are generally offset by credits for fish, although in a few cases supplies are balanced by cash or a bill of exchange.',
+					"Generally, however, Buckley's vessels took payment in fish."
+				])
+			),
+			en(
+				read(
+					'Carson, W. (1813). Reasons for Colonizing the Island of Newfoundland, in a Letter Addressed to the Inhabitants',
+					'https://archive.org/details/cihm_20985',
+					'A numerous population has arisen, who carry on the principal part of the fishery, who have no immediate connection with the United Kingdom, and who purchase from the merchants in Newfoundland, every thing necessary for their comforts, and even their luxuries, paying in fish, oil, and bills of exchange.'
+				)
+			),
+			en(
+				read(
+					'Gamble, J. (2015). Cod Currency. Hakai Magazine',
+					'https://hakaimagazine.com/article-short/cod-currency/',
+					[
+						'For centuries in Newfoundland, the primary unit of currency was salted cod.',
+						'Finally, in 1944, the Newfoundland government passed legislation prohibiting payment in kind.'
+					]
+				)
 			)
 		]
 	},
