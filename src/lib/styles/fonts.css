@@ -331,8 +331,8 @@
 	src: url('../assets/fonts/signs-kharoshthi.woff2') format('woff2');
 	unicode-range: U+10A2F;
 }
-/* Ancient words for a coin in their own letters: the Carthaginian shekel's 𐤔𐤒𐤋, the Lycian ada 𐊀𐊅𐊀, the kāhāpaṇa's and the
-   dinar's Brahmi, and the letter 𐩬 on South Arabian silver. From Noto Sans. */
+/* Ancient words for a coin in their own letters: the Carthaginian shekel's 𐤔𐤒𐤋, the Lycian stater's 𐊖𐊆𐊜𐊍𐊀, the Nabataean 𐢖𐢑𐢗𐢍𐢔, the
+   Persian shekel's Aramaic 𐡔, the kāhāpaṇa's and the dinar's Brahmi, and the letter 𐩬 on South Arabian silver. From Noto Sans. */
 @font-face {
 	font-family: 'Last Signs';
 	font-style: normal;
@@ -347,7 +347,7 @@
 	font-display: swap;
 	font-weight: 100 900;
 	src: url('../assets/fonts/signs-lycian.woff2') format('woff2');
-	unicode-range: U+10280, U+10285;
+	unicode-range: U+10280, U+10286, U+1028D, U+10296, U+1029C;
 }
 @font-face {
 	font-family: 'Last Signs';
@@ -364,6 +364,22 @@
 	font-weight: 100 900;
 	src: url('../assets/fonts/signs-south-arabian.woff2') format('woff2');
 	unicode-range: U+10A6C;
+}
+@font-face {
+	font-family: 'Last Signs';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('../assets/fonts/signs-aramaic.woff2') format('woff2');
+	unicode-range: U+10854;
+}
+@font-face {
+	font-family: 'Last Signs';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('../assets/fonts/signs-nabataean.woff2') format('woff2');
+	unicode-range: U+1088D, U+10891, U+10894, U+10896-10897;
 }
 /* The silver kyat's ကျပ်, with every Burmese letter the catalogue has (မြန်မာကျပ်). From Noto Sans Myanmar. */
 @font-face {

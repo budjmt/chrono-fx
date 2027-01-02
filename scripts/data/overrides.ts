@@ -19829,12 +19829,12 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 	},
 	// R-057
 	'X-XLC': {
-		position: 'before',
+		position: 'after',
 		space: true,
 		cite: read(
-			'Kalinka, Tituli Asiae Minoris, vol. 1 (Vienna, 1901), p. 33, no. 36, tomb at Xanthos',
-			'https://archive.org/details/gri_33125010455224/page/n42',
-			'ada III–'
+			'Kalinka, Tituli Asiae Minoris, vol. 1 (Vienna, 1901), p. 56, no. 57, tomb at Antiphellos',
+			'https://archive.org/details/gri_33125010455224/page/n65',
+			'tupm̃me sikla'
 		)
 	},
 	// R-057
@@ -19915,6 +19915,26 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'Frähn, Recensio numorum Muhammedanorum (St Petersburg, 1826), p. 404, no. 13',
 			'https://archive.org/details/chmfraehniirece00muzegoog/page/n533',
 			'ضرب سراي الجديد اون التى دنك'
+		)
+	},
+	// R-057
+	'X-XPS': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Cowley, Aramaic Papyri of the Fifth Century B.C. (Oxford, 1923), p. 68, no. 22, line 62',
+			'https://archive.org/details/aramaicpapyrioff00ahikuoft/page/n103',
+			'מנחם בר מתן כ ש //'
+		)
+	},
+	// R-057
+	'X-XNB': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Euting, Nabatäische Inschriften aus Arabien (Berlin, 1885), p. 34, line 8 of a tomb at Hegra',
+			'https://archive.org/details/nabatischein00eutiuoft/page/n41',
+			'סלעין אלף חרתי'
 		)
 	},
 	// R-057
@@ -23256,13 +23276,18 @@ export const CITED_SYMBOLS: Record<
 	},
 	// R-057
 	'X-XLC': {
-		symbol: '𐊀𐊅𐊀',
+		symbol: '𐊖𐊆𐊜𐊍𐊀',
 		cite: read(
-			'Kalinka, Tituli Asiae Minoris, vol. 1 (Vienna, 1901), p. 33, no. 36, tomb at Xanthos',
-			'https://archive.org/details/gri_33125010455224/page/n42',
-			'ada III–'
+			'Kalinka, Tituli Asiae Minoris, vol. 1 (Vienna, 1901), p. 56, no. 57, tomb at Antiphellos',
+			'https://archive.org/details/gri_33125010455224/page/n65',
+			'tupm̃me sikla'
 		),
-		note: 'The word ada in Lycian letters, before a number, in the fine set on a tomb. The editor calls it the well-known name of a coin; which coin it was isn’t said. No shorter sign was found.'
+		also: read(
+			'eDiAna, Digital Philological-Etymological Dictionary of the Minor Ancient Anatolian Corpus Languages (Munich), sixla-',
+			'https://www.ediana-remake.gwi.uni-muenchen.de/dictionary/2009',
+			'Frei also cogently argues that sixla- specifically denotes the Lycian minted stater coin'
+		),
+		note: 'The word sixla in Lycian letters, after a number, in the prices on a tomb. The edition of 1901 spells it sikla. The dictionary explains it as the Lycian stater. No shorter sign was found.'
 	},
 	// R-057
 	'X-XWS': {
@@ -23343,6 +23368,26 @@ export const CITED_SYMBOLS: Record<
 			'ضرب سراي الجديد اون التى دنك'
 		),
 		note: 'The word dang, on the common copper coin of New Sarai: “sixteen, a dang”. One die spells it دانك. No shorter sign was found.'
+	},
+	// R-057
+	'X-XPS': {
+		symbol: '𐡔',
+		cite: read(
+			'Cowley, Aramaic Papyri of the Fifth Century B.C. (Oxford, 1923), p. 68, no. 22, line 62',
+			'https://archive.org/details/aramaicpapyrioff00ahikuoft/page/n103',
+			'מנחם בר מתן כ ש //'
+		),
+		note: 'The first letter of shekel in Aramaic, in a list of gifts at Elephantine, in Persian Egypt, about 419 BCE: after k for silver, “2 sh”. The edition prints it in Hebrew letters. Siglos is the Greek form of shekel; the list doesn’t say in what coin the silver was paid.'
+	},
+	// R-057
+	'X-XNB': {
+		symbol: '𐢖𐢑𐢗𐢍𐢔',
+		cite: read(
+			'Euting, Nabatäische Inschriften aus Arabien (Berlin, 1885), p. 34, line 8 of a tomb at Hegra',
+			'https://archive.org/details/nabatischein00eutiuoft/page/n41',
+			'סלעין אלף חרתי'
+		),
+		note: 'The word selaʿin, selaʿs, in Nabataean letters, in the fine set on a tomb in the 13th year of Aretas IV, about 5 CE: “a thousand selaʿs of Aretas”. The edition prints it in Hebrew letters. Hill identified these selaʿs with the king’s drachms. No shorter sign was found.'
 	},
 	// R-057
 	'X-MMS': {
@@ -23916,11 +23961,11 @@ export const CITED_SYMBOLS: Record<
 	'X-IRT': {
 		symbol: 'تومان',
 		cite: read(
-			'Laws passed by the National Consultative Assembly of Iran in its first four terms, 1906–1923, a penalty; image 396',
-			'https://archive.org/details/ldpd_in00033985292_002/page/n396',
-			'از ده تومان الی هزار تومان'
+			'Tadhkirat al-muluk, a manual of the Safavid state written about 1726, ed. Minorsky (London, 1943), facsimile p. 113, the revenue of Baku',
+			'https://archive.org/details/tadhkirat-al-muluk-1943-minorsky/page/n335',
+			'پانصد تومان'
 		),
-		note: 'The word itself: no shorter sign was found.'
+		note: 'The word itself: “five hundred tomans”. No shorter sign was found.'
 	},
 	// R-057
 	'X-ITH': {

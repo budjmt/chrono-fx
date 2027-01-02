@@ -4941,7 +4941,7 @@ test checks that each holds every letter of its script in the catalogue.
   p. 74): "ordeo den. I, sigalo den. II". It replaces `denarii`.
 - **A better date:** dirham of Córdoba (X-XCO): Lavoix lists coins of 775 to 781 as the same type as that of 767, so the legend falls within the
   app's years.
-- **In the coin's own script:** Carthaginian shekel (X-TNC) `𐤔𐤒𐤋`; Lycian stater (X-XLC) `𐊀𐊅𐊀`, the word _ada_, though which coin it was isn't said;
+- **In the coin's own script:** Carthaginian shekel (X-TNC) `𐤔𐤒𐤋`; Lycian stater (X-XLC), first given the word _ada_ and corrected in the next pass;
   Western Satraps drachm (X-XWS) `𑀓𑀸𑀳𑀸𑀧𑀡` and punch-marked kārṣāpaṇa (X-INA) `𑀓𑀸𑀳𑀸𑀧𑀦𑀸`, each spelt as its inscription has it; Gupta dinar (X-ING)
   `𑀤𑀻𑀦𑀸𑀭`, whose plate writes a later Brahmi than the font draws.
 - **A letter on the coin:** South Arabian silver unit (X-YES) `𐩬`. Hill leaves open whether it names the value or a mint. The Qatabanian word
@@ -4953,8 +4953,29 @@ Looked for and not found: a short form of the Crusader bezant (X-XCB) in Strehlk
 of about 1300 on Tunis (`bub_gb_t9l2VezCLp4C` n406–n409), which count Tunis's bezants, not Acre's.
 
 Leads: "δι" for διναρο, dinar, in an undated Bactrian letter, ac, line 3 (Sims-Williams, _Bactrian Documents_ II, p. 39), might suit the Kushan dinar (X-INK) if
-it is early enough. Shekels in Aramaic (X-XPS, X-XPD) and the Nabataean selaʿ (X-XNB) would need two more fonts. Tyre's first coins name their
+it is early enough. Tyre's first coins name their
 value in Phoenician (X-XTP), which the new font could show; Hill's catalogue of 1910 wasn't open to read.
+
+**2027-01-02 by Claude Code (sixteenth pass): the weak signs again.** Two new signs and two corrections; 68 of 869 currencies still have no sign. The user
+had two more small fonts downloaded, Noto Sans Imperial Aramaic and Noto Sans Nabataean.
+
+- **Corrected, Lycian stater (X-XLC) `𐊖𐊆𐊜𐊍𐊀`**, _sixla_, in place of _ada_. eDiAna glosses _sixla-_ as "Lycian stater (coin)", after Frei (1977), who takes _ada_ for
+  more likely the Persian siglos. Read on TL 57, which Kalinka (1901) spells _sikla_.
+- **Corrected, Iranian tūmān (X-IRT):** the word was cited to laws of 1906–1923, a century after the currency's last year. It now rests on the Safavid state manual
+  Tadhkirat al-muluk, about 1726, in facsimile.
+- **Persian siglos (X-XPS) `𐡔`**, one letter for shekel, in a list of gifts from Elephantine, about 419 BCE: "כ ש //", silver, 2 sh.
+- **Nabataean drachm (X-XNB) `𐢖𐢑𐢗𐢍𐢔`**, selaʿin, on a tomb at Hegra, about 5 CE. Hill identified these selaʿs with Aretas IV's drachms (see the page's note).
+
+Checked and left as they were:
+
+- **South Arabian silver unit (X-YES):** Hill repeats his doubt in the British Museum's catalogue of 1922. Munro-Hay's _Coinage of Arabia Felix_ (2003) is lending-only,
+  and the museum's site has a bot check.
+- **Livre of the Isles of France and Bourbon (X-MUL):** "5 liv. 8 s." to the piastre in February 1793 (d'Unienville, `bub_gb_IJE9AAAAMAAJ` n592) must be French livres: the
+  islands' own stood at 10 in coin by 1791 and at 25½ in paper that September. His other "liv." are pounds of sugar and grain.
+- **Dominican pesos (X-DOR, X-DOT):** "$ 150.000" (`geografafsicohi00gurigoog` n28, 1871) is the United States' rent for Samaná. A geography of 1866 has only "pesos fuertes".
+- **Crusader bezant (X-XCB):** no short form in Paoli's _Codice diplomatico_ (1733) or the charters of Josaphat (1880).
+- **Medieval Serbian dinar (X-RSM):** none in Stojanović, vol. 1, part 1. These were all searched by text layer only.
+- **Persian daric (X-XPD):** an Aramaic word for the gold coin is still to be looked for.
 
 <a id="r-058"></a>
 

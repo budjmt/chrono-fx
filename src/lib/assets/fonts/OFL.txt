@@ -19,6 +19,8 @@ Copyright 2022 The Noto Project Authors (https://github.com/notofonts/phoenician
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/lycian)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/brahmi)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/old-south-arabian)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/imperial-aramaic)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/nabataean)
 Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source': Noto Sans JP and KR
 Copyright 2013 Google LLC (https://github.com/googlefonts/noto-emoji)
 Copyright 2017 IBM Corp. with Reserved Font Name "Plex": derived.woff2, made from its
@@ -39,7 +41,8 @@ signs-hangul.woff2 2 of Noto Sans KR; signs-tibetan.woff2 holds U+0F44, U+0F4A, 
 Noto Serif Tibetan, and signs-thaana.woff2 U+0783, U+078A, U+0794, U+07A7, U+07A8 and U+07AA from Noto Sans Thaana;
 signs-devanagari.woff2 holds 21 characters of Noto Sans Devanagari, signs-kannada.woff2 U+0C97 from Noto Sans Kannada,
 signs-kawi.woff2 U+11F2A and U+11F34 from Noto Sans Kawi, signs-kharoshthi.woff2 U+10A2F from Noto Sans Kharoshthi,
-signs-phoenician.woff2 3 characters of Noto Sans Phoenician, signs-lycian.woff2 2 of Noto Sans Lycian,
+signs-phoenician.woff2 3 characters of Noto Sans Phoenician, signs-lycian.woff2 5 of Noto Sans Lycian,
+signs-aramaic.woff2 U+10854 from Noto Sans Imperial Aramaic, signs-nabataean.woff2 5 characters of Noto Sans Nabataean,
 signs-brahmi.woff2 9 of Noto Sans Brahmi, signs-south-arabian.woff2 U+10A6C from Noto Sans Old South Arabian,
 signs-myanmar.woff2 8 characters of Noto Sans Myanmar, and signs-cyrillic.woff2 U+0440 and U+2DE1 from Noto Sans). Modified: in currency-signs.woff2 the som sign (U+20C0) is scaled up uniformly to capital height, as in the
 official sign of the National Bank of the Kyrgyz Republic; Noto draws it at x-height.
