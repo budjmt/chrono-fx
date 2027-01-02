@@ -1397,6 +1397,22 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-14'
 		}
 	},
+	'allen-unger-barley': {
+		id: 'allen-unger-barley',
+		name: 'Allen–Unger Global Commodity Prices database (DANS edition): barley in Southern England, from Thorold Rogers',
+		url: 'https://doi.org/10.17026/dans-zsu-xavf',
+		license: 'CC0 1.0',
+		ref: {
+			type: 'dataset',
+			author: 'Allen, R. C., & Unger, R. W.',
+			date: '2026',
+			title: 'Allen–Unger Global Commodity Prices database',
+			detail: 'Commodities: Southern England, barley (Thorold Rogers), 1261–1280; Version 2',
+			publisher: 'DANS Data Station Social Sciences and Humanities',
+			url: 'https://doi.org/10.17026/dans-zsu-xavf',
+			retrieved: '2026-12-06'
+		}
+	},
 	'allen-unger-wheat': {
 		id: 'allen-unger-wheat',
 		name: 'Allen–Unger Global Commodity Prices database (DANS edition): wheat in Southern England, from Thorold Rogers',

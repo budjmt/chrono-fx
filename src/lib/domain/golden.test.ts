@@ -4362,8 +4362,35 @@ describe('golden: in wheat (M5)', () => {
 			expect(sold?.operation === 'fx' && sold.notes!.length).toBeLessThan(5);
 		});
 
+		it('goes in barley where no wheat price survives, and agrees with wheat beside it', () => {
+			// 2600–2101 BCE, 616–615 BCE and 419–416 BCE: silver has a price of barley and none of wheat.
+			for (const year of [-2599, -2101, -615, -614, -418, -415]) {
+				expect(run(1, 'XAG', year, 'X-XWT', year, 'cti').ok).toBe(false);
+				const r = run(1, 'XAG', year, 'USD', 2020, 'gb');
+				expect(r.ok && r.tier).toBe('E');
+				expect(r.ok && r.steps).toContainEqual(
+					expect.objectContaining({ operation: 'hold', good: 'X-XBL', handover: true })
+				);
+			}
+			// England's wheat cost 1.36 times its barley over the same 19 years (1.08–1.92).
+			const r = run(1, 'X-XBS', -2101, 'USD', 2020, 'gb');
+			const sold = r.ok
+				? r.steps.find((s) => s.operation === 'fx' && s.from === 'X-XBL')
+				: undefined;
+			const rate = sold?.operation === 'fx' ? sold.rate : NaN;
+			near(pounds() / rate, 1.37, 0.02);
+			// So a shekel isn't worth several times as much on the other side of 2100 BCE.
+			const next = amount(run(1, 'X-XBS', -2099, 'USD', 2020, 'gb'));
+			near(amount(r) / next, 1.21, 0.02);
+		});
+
+		it('leaves “In barley” to the Near East', () => {
+			expect(run(1, 'GBP', 1270, 'USD', 2019, 'barley').ok).toBe(false);
+		});
+
 		it('comes back to the same amount', () => {
 			for (const [id, year] of [
+				['XAG', -2200],
 				['X-XRD', 40],
 				['XAG', 40],
 				['XAU', 1100],

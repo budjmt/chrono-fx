@@ -55,7 +55,7 @@
 			<CurrencyText text="through US prices" glossary />, a rough guide only. Where US prices don’t
 			reach either, older money goes <CurrencyText text="through British prices" glossary />,
 			England’s being the longest price index there is. Money from before that index is carried to
-			England of about 1270 in wheat.
+			England of about 1270 in wheat, or in barley where no wheat price survives.
 		</p>
 
 		<h3>Digital assets</h3>

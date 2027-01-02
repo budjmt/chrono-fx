@@ -131,7 +131,7 @@ export const TERMS: readonly Term[] = [
 		term: 'Through British prices',
 		words: /through British prices/,
 		meaning:
-			'Exchange the amount into pounds, follow English and then British prices to the target year, then exchange the pounds at that year’s rate. Used only for money before 1915, when nothing nearer can be followed. Before England’s index begins in 1209, wheat carries the amount to about 1270.'
+			'Exchange the amount into pounds, follow English and then British prices to the target year, then exchange the pounds at that year’s rate. Used only for money before 1915, when nothing nearer can be followed. Before England’s index begins in 1209, wheat carries the amount to about 1270, or barley where no wheat price survives.'
 	},
 	{
 		id: 'through-us-prices',

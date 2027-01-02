@@ -1358,6 +1358,40 @@ export async function englishWheat(): Promise<AncientAnchor[]> {
 		}));
 }
 
+/** The years for which barley has a price in England: those of the hand-over (src/lib/domain/handover.ts). */
+const ENGLISH_BARLEY: [from: Year, to: Year] = [1260, 1280];
+/** A Winchester quarter, eight bushels, in hectolitres, as the database takes Rogers's quarter. */
+const QUARTER_HECTOLITRES = (8 * 35.239) / 100;
+
+/**
+ * Barley in Southern England, 1260–1280, in hectolitres a pound: Thorold Rogers's yearly prices in
+ * pence a quarter (1260 and 1265 have none). Only these years, and only for the hand-over from the
+ * Near East's barley to England's prices, where no wheat price survives: "In barley" stays Babylon's.
+ */
+export async function englishBarley(): Promise<
+	{ year: Year; value: number; tier: Tier; source: SourceId; note: string }[]
+> {
+	const [from, to] = ENGLISH_BARLEY;
+	const out = new Map<Year, number>();
+	for (const r of await commodityRows()) {
+		if (r.Commodity !== 'Barley' || r.Market !== 'Southern England') continue;
+		if (!r.Source_Raw?.includes('Thorold Rogers')) continue;
+		const year = Number(r.Item_Years);
+		const pence = Number(r.Item_Value_Original);
+		if (year >= from && year <= to && pence > 0) out.set(year, pence);
+	}
+	if (out.size !== 19) throw new Error(`Allen–Unger: ${out.size} years of English barley, not 19`);
+	return [...out]
+		.sort(([a], [b]) => a - b)
+		.map(([year, pence]) => ({
+			year,
+			value: (240 * QUARTER_HECTOLITRES) / pence,
+			tier: 'B',
+			source: 'allen-unger-barley',
+			note: `Barley in Southern England, ${year}: ${pence} pence a quarter of ${(QUARTER_HECTOLITRES * 100).toFixed(0)} litres (Thorold Rogers, A History of Agriculture and Prices in England, through Allen and Unger’s Global Commodity Prices).`
+		}));
+}
+
 /**
  * Clark's wheat as the database gives it is in shillings a bushel, not the pence its "Original
  * Currency" says: his own file heads the column "Wheat s/bu", and twelve times its values run with

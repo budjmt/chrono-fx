@@ -3231,7 +3231,7 @@ Grams of silver a hectolitre are derived, at 8.33 g a shekel, 300 litres a gur a
 
 - **2032 BCE is E for three reasons:** it is one account; its editor converted a price in copper into silver; and the year (Šu-Suen's 6th, from 2037 BCE) is
   derived. The same account has barley at 0.43 še a litre against wheat's 0.71, so wheat is 1.65 times barley, the ratio of the boundary stone of about 964 BCE.
-- **Wheat from barley now starts in 2100 BCE** (E), at 1.65 times Ur III's norm and Samsu-iluna's prices. Before 2100 BCE the barley norm is itself carried back, so no wheat is made of it.
+- **Wheat from barley now starts in 2100 BCE** (E), at 1.65 times Ur III's norm and Samsu-iluna's prices. Before 2100 BCE the barley norm is itself carried back, so no wheat is made of it. Since 2027-01-01 barley itself carries those years to England ([R-179](#barley-to-england-about-1270-2027-01-01-r-179)).
 - **699 CE:** Ashtor has ⅛ dinar an irdabb. Bell gives 20 artabas a solidus twice (p. xxxviii, and the note to P.Lond. 1335, line 11), naming the papyrus. Bell's is the value and Ashtor's the
   range's low end. Bell's rates of 706–707, 709 and 715–716 equal Ashtor's 1/12, 1/13 and 1/10.
   So for those rows Ashtor's irdabb is the artaba: they are now D, cited to Bell, without his 109.7 kg as the range's other end. The values are unchanged. 743 and the century's average stay E, with it.
@@ -7155,3 +7155,17 @@ Journal de Monaco and gouv.mc refuse scripts.
 - Hutchinson prints the gold ounce at "41,972" paper dollars. At his own twopence to the dollar it would be about 400 (derived), so the figure looks like a misprint, perhaps for 419.72. It is not quoted or used.
 - On `X-ING`, the sentence on the Guptas' "curtailed territory" is gone: alone, it didn't say whose or when.
 - `X-NOR` keeps its article section by `SECTION_FOR`.
+
+## Barley to England about 1270 (2027-01-01, R-179)
+
+**The question (the user's):** do other commodities need the hand-over that wheat, gold and silver got? Every money in use before 1915, commodities included, was converted to dollars of 2024 by the automatic choice, in about 60 years each.
+
+- **Commodities used as money need nothing.** Tobacco, sugar, cod, cacao, cloth, skins, shells, salt, cattle and sheep are exchanged for silver, gold or pounds of the same year, and go on from there. None is kept until today.
+- **Three stretches still kept a good until today.** Silver has a price of barley and none of wheat in 2600–2101, 616–615 and 419–416 BCE, so those years fell back on barley or on metal. A shekel of 2101 BCE came to $24 of 2019, and one of 2100 BCE to $182 (**derived**).
+- **Now barley is kept to 1270** and sold at England's price of barley. The same shekel comes to $222.
+
+**England's barley:** Thorold Rogers's yearly prices for Southern England, 1261–1280, in pence a quarter, from the Allen–Unger database's Commodities table (CC0), B. 1260 and 1265 have none. Over the 19 years wheat cost 1.36 times as much as barley (1.08–1.92; **derived**, geometric mean), against 1.65 in Mesopotamia. So barley gives about 1.21 times what wheat made from it would.
+
+- They are kept in `History.market`, in pounds, so "In barley" isn't offered for English money of those years.
+- The results are E, or D for barley itself. Before 2600 BCE there is no grain price in silver, and the Egyptian deben alone still goes by its metal.
+- **Not changed:** the methods a person chooses ("In wheat", "In barley", "In sheep", "In cattle", "By weight of metal"). They ask what the same good is worth later.

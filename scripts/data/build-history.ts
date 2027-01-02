@@ -138,6 +138,7 @@ import { ISK_PER_POUND, LON_CROSS, lonFx } from './sources/lon-fx.js';
 import { youngFx } from './sources/young.js';
 import { HONG_KONG_FX, SILVER_FX } from './sources/us-mint.js';
 import {
+	englishBarley,
 	ENGLISH_PRICES_C_FROM,
 	englishPrices,
 	JAPAN_RICE_FROM,
@@ -2654,6 +2655,22 @@ async function main() {
 		if (anchors.length)
 			market[id] = { start: anchors[0]!.year, values: [], segments: [], anchors, hub: b.hub };
 	}
+
+	// England's barley about 1270, where the Near East's hands over to its prices (handover.ts, R-179).
+	const barley = (await englishBarley()).map(({ source, note, value, ...b }): SeriesAnchor => ({
+		...b,
+		span: 0,
+		value: sig(value),
+		source: srcIdx(source),
+		note: noteIdx(note)
+	}));
+	market['X-XBL'] = {
+		start: barley[0]!.year,
+		values: [],
+		segments: [],
+		anchors: barley,
+		hub: 'GBP'
+	};
 
 	const wheat = await wheatRatios();
 	// Today's day of work, through the same last year as wheat's prices.

@@ -919,6 +919,12 @@ export const CONTEXT: Record<
 		context:
 			'Silver in old money of account, year by year, in Allen and Unger’s open database: the pound sterling of 240 pence, 1209–1791 (Robert Allen’s London series, carried back from 1259 along Gregory Clark’s); the Dutch guilder, 1450–1791 (van Zanden); the Florentine lira, 1252–1826 (Malanima); and the florin’s price in silver in Florence, 1252–1290 and 1324–1499 (Cipolla), which gives gold’s worth in silver. They let this money convert by weight of silver before a yearly rate to the dollar begins; each agrees with figures recorded elsewhere.'
 	},
+	'allen-unger-barley': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'The price of barley in Southern England, 1261–1280, as Thorold Rogers gathered it from manor and college accounts, in Allen and Unger’s open database. It is used only for money from the few ancient years with a barley price and no wheat price: barley carries the amount to England of about 1270, where a price index takes over.'
+	},
 	'allen-unger-wheat': {
 		group: 'prices',
 		tier: 'B',

@@ -8373,7 +8373,7 @@ index begins in 1209 (spec §4.2, `handover.ts`). "In wheat" and "by weight of m
 - **Check on other countries, 1695–1785 (France and the Netherlands 1505–1785):** each money against its own price index. British prices give 1.41 times the French result, 1.05 the Portuguese, 1.13 the
   Ottoman, 1.09 the American and 3.06 the Dutch. Metal kept to 2024 gives 0.47, 2.84, 0.54, 0.52 and 1.01.
 - **Settled 2027-01-01 ([R-185](#r-185)):** the guilder alone came to a third of the British result because Clio Infra's Dutch prices fall far too much over the 19th century. With a better index it is 1.41.
-- **Open:** Babylonian years with barley prices and no wheat still keep barley until today, which makes them look too small. They need a price of barley against wheat, or in England about 1270.
+- **Closed 2027-01-01:** in the years with a price of barley and none of wheat (2600–2101, 616–615 and 419–416 BCE), barley is now kept to 1270 and sold at England's price. No other commodity needed it. [Evidence](m0-data-sources.md#barley-to-england-about-1270-2027-01-01-r-179).
 
 ### R-180 · Kyrgyz sheep, horses and lambskins as money
 

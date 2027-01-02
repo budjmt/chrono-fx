@@ -419,9 +419,11 @@
 						it, in days of their work. Today’s day is eight hours at the UK’s national minimum wage
 						for adults.
 					{:else if step.handover}
-						No price index is older than England’s, so wheat stands in for all prices over these
-						years. It isn’t kept until today, because wheat is now very cheap beside other goods.
-						England’s wheat also stands in for other countries’, so this is a rough guide only.
+						No price index is older than England’s, so {good} stands in for all prices over these years{step.good ===
+						'X-XBL'
+							? ' (there is no price of wheat for the older one)'
+							: ''}. It isn’t kept until today, because {good} is now very cheap beside other goods. England’s
+						{good} also stands in for other countries’, so this is a rough guide only.
 					{:else if step.good === 'X-XWT'}
 						Wheat stands in for all prices: what the money would buy in bread, then and now. For
 						most of history bread was most of what most people spent; today wheat is a small part,

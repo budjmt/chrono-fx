@@ -1,7 +1,7 @@
 import { assetPrice, isAsset, isPriced, pricedDays, type AssetPack } from './assets.js';
 import { METALS } from './convert-now.js';
 import { currentCrossRate, pastCrossRate } from './fx.js';
-import { BRITISH, HANDOVER, handoverStep, reversed, WHEAT } from './handover.js';
+import { BRITISH, GRAINS, HANDOVER, handoverStep, reversed } from './handover.js';
 import { hubAt, seriesRange } from './history.js';
 import type { HouseholdKit } from './household.js';
 import { latestYear, pricePeriod, priceRatio } from './inflation.js';
@@ -465,7 +465,8 @@ function pricedAt(ctx: ConversionContext, good: CurrencyId, w: When): When {
 /**
  * Through British prices (R-179), from `a` in use at `w1` to `b` in use at `w2`: pounds at the
  * earlier year's rate, moved with British prices, and exchanged at the later year's. Before that
- * index begins, wheat carries the amount to it (handover.ts). Where both years are that old, there
+ * index begins, wheat carries the amount to it, or barley in a year without a price of wheat
+ * (handover.ts). Where both years are that old, there
  * is no index to hand over to.
  */
 function throughBritain(
@@ -482,7 +483,7 @@ function throughBritain(
 	if (goods.has(b)) w2 = pricedAt(ctx, b, w2);
 	const [y1, y2] = [yearOf(w1, ctx), yearOf(w2, ctx)];
 	const starts = seriesRange(ctx.history.cpi[economy])?.[0];
-	const none: Leg = {
+	const none: Fail = {
 		ok: false,
 		reason: 'no-price-index',
 		economy,
@@ -495,21 +496,36 @@ function throughBritain(
 	if ((old(y1) || old(y2)) && Math.max(y1, y2) <= HANDOVER.to) return none;
 
 	const steps: Step[] = [];
-	const hand = handoverStep(ctx.history);
-	if ((old(y1) || old(y2)) && !hand) return none;
+	const history = ctx.history;
+	/** The grain with a price in `id` then, and the exchange into or out of it. */
+	const grainAt = (id: CurrencyId, w: When, out = false) => {
+		let failed: Fail | undefined;
+		for (const good of GRAINS) {
+			const leg = out ? fxAt(ctx, good, id, w, true) : fxAt(ctx, id, good, w, true);
+			const hand = leg.ok ? handoverStep(history, good) : undefined;
+			if (leg.ok && hand) return { ok: true as const, good, steps: leg.steps, hand };
+			if (!leg.ok) failed ??= leg;
+		}
+		return failed ?? none;
+	};
 	/** One good for all prices, and England for the rest of the world: rough (D). */
-	const keep = (from: Year, to: Year): Step => ({
+	const keep = (good: CurrencyId, from: Year, to: Year): Step => ({
 		operation: 'hold',
-		good: WHEAT,
+		good,
 		fromYear: from,
 		toYear: to,
 		handover: true,
 		tier: 'D'
 	});
-	const there = fxAt(ctx, a, old(y1) ? WHEAT : pound, w1, true);
-	if (!there.ok) return there;
-	steps.push(...there.steps);
-	if (old(y1)) steps.push(keep(y1, HANDOVER.year), hand!);
+	if (old(y1)) {
+		const grain = grainAt(a, w1);
+		if (!grain.ok) return grain;
+		steps.push(...grain.steps, keep(grain.good, y1, HANDOVER.year), grain.hand);
+	} else {
+		const there = fxAt(ctx, a, pound, w1, true);
+		if (!there.ok) return there;
+		steps.push(...there.steps);
+	}
 	const turn: When = { year: HANDOVER.year };
 	const moved = travel(ctx, pound, old(y1) ? turn : w1, old(y2) ? turn : w2);
 	if (!moved.ok) return moved;
@@ -522,10 +538,15 @@ function throughBritain(
 				: s
 		)
 	);
-	if (old(y2)) steps.push(reversed(hand!), keep(HANDOVER.year, y2));
-	const back = fxAt(ctx, old(y2) ? WHEAT : pound, b, w2, true);
-	if (!back.ok) return back;
-	steps.push(...back.steps);
+	if (old(y2)) {
+		const grain = grainAt(b, w2, true);
+		if (!grain.ok) return grain;
+		steps.push(reversed(grain.hand), keep(grain.good, HANDOVER.year, y2), ...grain.steps);
+	} else {
+		const back = fxAt(ctx, pound, b, w2, true);
+		if (!back.ok) return back;
+		steps.push(...back.steps);
+	}
 	return { ok: true, id: b, steps };
 }
 
@@ -604,7 +625,7 @@ function reprice(
  *   through time in the target's economy.
  * Or through the reference economy ("ref"): convert to dollars at the source period's rate, move
  * them through time with US prices, then convert at the target period's rate.
- * Or through British prices ("gb"): the same with pounds, with wheat before England's price index
+ * Or through British prices ("gb"): the same with pounds, with wheat or barley before England's price index
  * begins (throughBritain).
  * Or by weight of metal ("metal"): buy the metal at the source period's rate, keep the ounces,
  * and sell them at the target period's (the bullion bridge, for money older than any price index).
@@ -810,8 +831,8 @@ function convertDated(req: ConversionRequest, ctx: ConversionContext): Conversio
 	// price): a metal parity all the same (R-054). Not the metal itself, whose price is a market one.
 	const throughMetal = (s: Step) =>
 		s.operation === 'fx' &&
-		// What wheat cost isn't a rate between two coins.
-		!(req.method === 'gb' && (s.from === WHEAT || s.to === WHEAT)) &&
+		// What grain cost isn't a rate between two coins.
+		!(req.method === 'gb' && GRAINS.some((g) => g === s.from || g === s.to)) &&
 		((s.via && METALS.has(s.via)) ||
 			(s.basis ?? []).some(
 				(b) => b.series === 'fx' && METALS.has(b.key) && b.key !== s.from && b.key !== s.to
