@@ -7773,6 +7773,27 @@ export const BOOKS = {
 		file: '.cache/books/crusafont-2013-preview.pdf',
 		offset: 36
 	},
+	'radic-2016': {
+		citation:
+			'Radić, V. R. (2016). Новац српске деспотовине. Doctoral thesis, University of Belgrade',
+		url: 'https://fedorabg.bg.ac.rs/fedora/get/o:15800/bdef:Content/get',
+		file: '.cache/books/radic-2016.pdf',
+		offset: 12
+	},
+	'huffman-1995': {
+		citation:
+			'Huffman, J. P. (1995). Documentary Evidence of Anglo-German Currency Movement in the Central Middle Ages: Cologne and English Sterling. British Numismatic Journal, 65, 32–45',
+		url: 'https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/1995_BNJ_65_5.pdf',
+		file: '.cache/books/huffman-1995.pdf',
+		offset: -31
+	},
+	'diepenbach-1940': {
+		citation:
+			'Diepenbach, W. (1940). Ein mittelalterlicher Münzfund am Fuße der rheinseitigen Stadtmauer zu Mainz. Deutsche Münzblätter, 453/454',
+		url: 'https://sbc.org.pl/Content/661786/PDF/Gd37-1940-453_454-0001.pdf',
+		file: '.cache/books/diepenbach-1940.pdf',
+		offset: -128
+	},
 	'zamanillo-1988': {
 		citation:
 			'Zamanillo Arizabalo, M. Á. (1988). Circulación monetaria y sistemas de pago en Navarra en los siglos X a XIII. Príncipe de Viana, Anejo 8, 239–245',

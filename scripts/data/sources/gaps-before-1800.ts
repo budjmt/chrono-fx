@@ -2040,6 +2040,221 @@ const OTHERS: Found[] = [
 	}
 ];
 
+// ── Serbia's dinar after 1345, by Radić's weights and assays ──────────────────
+const RADIC = (page: number, quote: string | string[]) => book('radic-2016', page, quote);
+const serbian = (
+	years: [Year, Year],
+	[weight, fineness]: [number, number],
+	tier: Tier,
+	how: string,
+	cites: Citation[],
+	range: { low?: number; high?: number } = {}
+): Found => ({
+	id: 'X-RSM',
+	years,
+	grams: weight * fineness,
+	...range,
+	tier,
+	source: 'radic-2016',
+	how: `${how} ${(weight * fineness).toFixed(2)} g of silver (derived).`,
+	cites
+});
+const DESPOT_ASSAYS = RADIC(95, 'Средња вредност 92,6 3,78');
+const SERBIA: Found[] = [
+	serbian(
+		[1346, 1355],
+		[1.385, 0.9175],
+		'D',
+		'Emperor Dušan’s dinars: 1.40 g at 93.4% for his coronation and 1.37 g at 90.1% on horseback. Their mean is taken.',
+		[
+			RADIC(83, [
+				'Проценат сребра крунидбеног динара је износио 93,4%, а врсте цар на коњу 90,1%',
+				'Крунидбени динар је тежио 1,40 грама'
+			])
+		],
+		{ low: 1.37 * 0.901, high: 1.4 * 0.934 }
+	),
+	serbian(
+		[1371, 1388],
+		[0.75, 0.93],
+		'E',
+		'Prince Lazar’s dinars weighed from 1 g to 0.50 g. The middle is taken, at the 93% silver of his son’s coins (inference).',
+		[RADIC(89, 'кнеза Лазара од 1 до 0,50 грама')],
+		{ low: 0.5 * 0.93, high: 0.93 }
+	),
+	serbian(
+		[1389, 1401],
+		[0.463, 0.9375],
+		'D',
+		'Prince Stefan Lazarević’s dinars: 0.38 to 0.53 g by type, 0.46 g on average, and 93.6% to 93.9% silver in analyses.',
+		[RADIC(89, 'средњих тежина између 0,53 до 0,38 грама'), RADIC(93, 'Средња вредност 93,9 3,17')],
+		{ low: 0.38 * 0.9375, high: 0.53 * 0.9375 }
+	),
+	serbian(
+		[1402, 1406],
+		[0.384, 0.928],
+		'E',
+		'Stefan’s first dinars as despot: 0.30 to 0.43 g, 92.8% silver. Between 1402 and 1407 he brought in a dinar about three times as heavy, the high end.',
+		[
+			RADIC(90, [
+				'Оне су се кретале у распону од 0,43 до 0,30 грама',
+				'Уведен између 1402. и 1407. године'
+			]),
+			RADIC(94, 'Средња вредност 92,8 4,08')
+		],
+		{ low: 0.3 * 0.928, high: 1.04 * 0.928 }
+	),
+	serbian(
+		[1407, 1426],
+		[1.04, 0.918],
+		'D',
+		'Despot Stefan’s reformed dinar: 0.80 to 1.30 g by type, 1.04 g on average, and 90.8% to 92.8% silver in analyses.',
+		[
+			RADIC(90, 'а кретала се између 1,23 и 0,80 грама'),
+			RADIC(94, ['Средња вредност 92,8 4,08', 'Средња вредност 90,79 5,39'])
+		],
+		{ low: 0.8 * 0.918, high: 1.3 * 0.918 }
+	),
+	serbian(
+		[1427, 1434],
+		[0.8, 0.926],
+		'D',
+		'Đurađ Branković’s dinars before his reform: 0.62 to 1.03 g by type, 0.80 g on average, and 92.6% silver in analyses. Those struck at Srebrenica in 1431 were two-thirds silver, the low end.',
+		[
+			RADIC(91, 'Тежине динара овог периода бележе вредности од 1,03 до 0,62 грама'),
+			RADIC(87, 'Они ковани у Сребреници 1431. године финоће 0.666'),
+			DESPOT_ASSAYS
+		],
+		{ low: 0.8 * 0.666, high: 1.03 * 0.926 }
+	),
+	serbian(
+		[1435, 1455],
+		[0.93, 0.926],
+		'D',
+		'The dinar of Đurađ’s reform of about 1435: 0.69 to 1.18 g by type, 0.93 g on average, and 92.6% silver in analyses.',
+		[
+			RADIC(
+				91,
+				'реформисани динари су повећали своју вредност која се кретала у распону од 1,10 до 0,69 грама'
+			),
+			DESPOT_ASSAYS
+		],
+		{ low: 0.69 * 0.926, high: 1.18 * 0.926 }
+	),
+	serbian(
+		[1456, 1459],
+		[0.96, 0.666],
+		'E',
+		'Lazar Branković’s dinars weighed 0.96 g, with much less silver than before. Two-thirds is assumed, as at Srebrenica in 1431.',
+		[
+			RADIC(91, 'издања деспота Лазара Бранковића (Каталог, тип 1 (0,96)'),
+			RADIC(205, 'са знатно смањеним процентом сребра')
+		],
+		{ low: 0.96 * 0.666, high: 0.96 * 0.926 }
+	)
+];
+
+// ── Germany's pfennigs by Cologne's, and Norway's penny, before 1300 ──────────
+/** Cologne's pfennig of 1.4 g, 92% fine, by Spufford. */
+const COLOGNE_PFENNIG = 1.4 * 0.92;
+const HUFFMAN = (page: number, quote: string | string[]) => book('huffman-1995', page, quote);
+const COLOGNE_WEIGHT = HUFFMAN(35, 'weighing 1.4 grams each, of silver 92% fine');
+const HALVED = book('diepenbach-1940', 133, 'im Werte auf die Hälfte abgesunkenen einheimischen');
+const LEXICON = (quote: string) =>
+	read(
+		'Love, J., Larsson, I., Djärv, U., Peel, C. and Simensen, E. (2020). A Lexicon of Medieval Nordic Law. Cambridge: Open Book Publishers, Appendix D1',
+		'https://books.openbookpublishers.com/10.11647/obp.0188/appendixD1.xhtml',
+		quote
+	);
+const counted = (
+	years: [Year, Year],
+	marks: number,
+	tier: Tier,
+	more: string,
+	quote: string,
+	low?: number
+): Found => ({
+	id: 'X-NOP',
+	years,
+	grams: SILVER_MARK / (marks * 240),
+	...(low ? { low, high: SILVER_MARK / (marks * 240) } : {}),
+	tier,
+	source: 'nordic-law-lexicon-2020',
+	how: `${marks} counted marks to a weighed mark of silver in this century: ${(SILVER_MARK / (marks * 240)).toFixed(2)} g a penny (derived, with 240 pennies to the mark and a mark of silver of 210.5 g).${more}`,
+	cites: [LEXICON(quote)]
+});
+const BEFORE_1300: Found[] = [
+	{
+		id: 'X-DEO',
+		years: [1101, 1299],
+		grams: COLOGNE_PFENNIG,
+		low: COLOGNE_PFENNIG / 2,
+		high: COLOGNE_PFENNIG,
+		tier: 'E',
+		source: 'huffman-1995',
+		how: 'Cologne’s pfennig, the chief one of the Rhineland: 1.4 g at 92%, 1.29 g of silver (derived). It kept its weight and fineness through these two centuries. Most other mints’ pfennigs held less, and some had sunk to half.',
+		cites: [
+			COLOGNE_WEIGHT,
+			HUFFMAN(34, 'the Cologne pfennig retained its weight and fineness'),
+			HALVED
+		]
+	},
+	{
+		id: 'X-DEF',
+		years: [1160, 1249],
+		grams: COLOGNE_PFENNIG,
+		low: COLOGNE_PFENNIG / 2,
+		high: COLOGNE_PFENNIG,
+		tier: 'E',
+		source: 'huffman-1995',
+		how: 'Frankfurt’s royal mint struck pfennigs after Cologne’s. They are taken to hold as much silver, 1.4 g at 92%: 1.29 g (derived). No Frankfurt coin’s weight is known here.',
+		cites: [COLOGNE_WEIGHT, HALVED]
+	},
+	{
+		id: 'X-DEF',
+		years: [1250, 1299],
+		grams: COLOGNE_PFENNIG / 2,
+		low: 0.216,
+		high: COLOGNE_PFENNIG,
+		tier: 'E',
+		source: 'diepenbach-1940',
+		how: 'In the later 13th century Frankfurt’s pfennig had sunk to half its value, while Cologne’s kept its own: half of 1.29 g, 0.64 g of silver (derived). The low end is the pfennig of 1349.',
+		cites: [HALVED, COLOGNE_WEIGHT]
+	},
+	{
+		id: 'X-NOP',
+		years: [1093, 1116],
+		grams: 0.44,
+		low: 0.396,
+		high: 0.44,
+		tier: 'D',
+		source: 'uio-magnus-penny',
+		how: 'Magnus Bareleg (1093–1103) halved the penny to about 0.44 g and made it of nearly pure silver, counted as pure (inference). The low end is 90% silver.',
+		cites: [
+			read(
+				'University Museum of Cultural Heritage, Oslo, “Magnus Berføtt’s coinage”',
+				'https://www.dokpro.uio.no/umk_eng/myntherr/mb_hist.html',
+				'The weight of the penny was reduced by one half (to ca. 0.44 g)'
+			)
+		]
+	},
+	counted(
+		[1117, 1200],
+		2,
+		'E',
+		' King Sverre’s thin pennies of about 1200 weighed as little as 0.06 g, the low end.',
+		'In the twelfth century, 1 weighed mark was equivalent to 2 counted merkr.',
+		0.06
+	),
+	counted(
+		[1201, 1274],
+		3,
+		'D',
+		'',
+		'In the thirteenth century Norway the ratio between the weighed mark and the current mark was 1:3'
+	)
+];
+
 const FOUND: Found[] = [
 	...IRAN,
 	...POLAND,
@@ -2049,6 +2264,8 @@ const FOUND: Found[] = [
 	...PRUSSIA,
 	...IRELAND,
 	...NORDIC,
+	...SERBIA,
+	...BEFORE_1300,
 	...OTHERS
 ];
 
@@ -2111,9 +2328,8 @@ const CARRIED: [id: string, at: Year, to: Year, alone?: 'alone'][] = [
 	['X-MAM', 1700, 1672],
 	['X-MLC', 1352, 1324],
 	['X-MYC', 1511, 1456],
-	['X-NOP', 1066, 1116],
+	['X-NOP', 1066, 1092],
 	['X-OTK', 1692, 1688],
-	['X-RSM', 1343, 1395],
 	['X-THC', 1690, 1688],
 	['X-TNC', -250, -190],
 	['X-UAC', 1570, 1595],

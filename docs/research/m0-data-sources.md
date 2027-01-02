@@ -8507,6 +8507,26 @@ From two leads of R-174. No year gained or lost a value; 28 złoty years go from
 - **Not used: Lin before 1798.** The line has no point for 1796–97, and from 1780 to 1793 it climbs by even steps of 15 to 20 a year, so those years are drawn between a few dates.
   The app's 1781–94 rest on two quotations, from Sichuan (1791: 1,550) and from Fujian and Zhejiang (1794: 1,400), well above Lin's 1,100 to 1,150. Lin's book, with its dated prices, would settle it.
 
+## Serbia 1346–1459, and the pfennigs and Norway's penny before 1300 (2027-01-02, R-200)
+
+All four sources are free to read online.
+
+- **Serbia (`X-RSM`), from [Radić's thesis](https://fedorabg.bg.ac.rs/fedora/get/o:15800/bdef:Content/get) (2016).** The app had used only its figures for 1276–1345. Pages 83–95 go on to the last dinar. Values are average weight by type times silver (derived).
+  - **1346–55, D:** 1.40 g at 93.4% and 1.37 g at 90.1%, so 1.27 g. **1371–88, E:** Lazar's 1–0.50 g, at 93% by inference, 0.70 g. 1356–70 is read between them.
+  - **1389–1401, D:** 0.46 g at 93.75%, 0.43 g. **1402–06, E:** 0.36 g. Stefan's heavier dinar came between 1402 and 1407.
+  - **1407–26, D:** 1.04 g at 91.8%, 0.95 g. **1427–34, D:** 0.74 g. The Srebrenica coins of 1431 were two-thirds silver. **1435–55, D:** 0.86 g.
+  - **1456–59, E:** 0.96 g “with much less silver” (p. 205); two-thirds is assumed, 0.64 g.
+  - **Corrected:** the app carried 1.13 g on to 1395, over twice what a dinar held after 1389.
+  - Ducat rates (24 dinars about 1350, 35–40 in 1435) are on Wikipedia only and aren't used.
+- **German pfennig (`X-DEO`), 1101–1299, E, new:** Cologne's, 1.4 g at 92%, 1.29 g ([Huffman 1995](https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/1995_BNJ_65_5.pdf), pp. 34–35, quoting Spufford). It kept its weight and fineness while most other mints' coins fell, so it is the high end. 1300–1400 stays empty: nothing found says what Cologne's pfennig held then.
+- **Frankfurt (`X-DEF`), 1160–1299, E, new:** its royal mint struck pfennigs after Cologne's (Schneider 2010, p. 103), so 1.29 g is assumed. In the later 13th century they had sunk to half while Cologne's held ([Diepenbach 1940](https://sbc.org.pl/Content/661786/PDF/Gd37-1940-453_454-0001.pdf), p. 133, after Hävernick), so 0.64 g from 1250. No Frankfurt coin was weighed. The heller, about 0.27 g of silver in [Nau 1960](https://journals.wlb-stuttgart.de/index.php/wfr/article/download/14064/14098/27186), was another coin and isn't used.
+- **Norway (`X-NOP`), 1093–1274:** [Magnus Bareleg's reform](https://www.dokpro.uio.no/umk_eng/myntherr/mb_hist.html) made the penny about 0.44 g of nearly pure silver (1093–1116, D). The carry of Harald Hardrada's last 0.27 g now ends in 1092.
+  The [_Lexicon of Medieval Nordic Law_](https://books.openbookpublishers.com/10.11647/obp.0188/appendixD1.xhtml) (CC BY 4.0), Appendix D1, has two counted marks to the weighed mark in the 12th century (1117–1200, 0.44 g, E) and three in the 13th (1201–74, 0.29 g, D). Edvinsson's three marks for 1275 agree.
+- **Karakhanid dirham (`X-XEK`), still 1062–68 only:** the silvered coin's rate isn't carried to other years, because the eastern khanate's other coins had no silver.
+  - Its mints, in Semirechye and Ferghana, turned to copper and lead early in the second half of the 11th century ([Mokrynin](https://kghistory.akipress.org/unews/un_post:1901)), and Fedorov has its coins after 1068 look like those.
+  - Kochnev's [dissertation abstract](https://cheloveknauka.com/karahanidskie-monety-istochnikovedcheskoe-i-istoricheskoe-issledovanie) (1993) dates copper-lead dirhams to the middle of the 11th century and low-silver ones from then to the middle of the 12th, but for the Karakhanids as a whole. If the eastern mints struck those too, the rate could run on.
+  - An excerpt without an author puts Samarkand's dirhams of 1046–47 at 15–16% silver. UNESCO's chapter, its likely source, no longer opens.
+
 ## Barcelona before 1000 and Navarre before 1244 (2027-01-02, R-200)
 
 From the publisher's free preview of Crusafont, Balaguer and Grierson, _Medieval European Coinage_ 6 (2013), which the user supplied. It has pp. 1–55 only.

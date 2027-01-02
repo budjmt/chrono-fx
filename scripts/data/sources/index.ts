@@ -5867,6 +5867,62 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.cambridge.org/9780521260145'
 		}
 	},
+	'huffman-1995': {
+		id: 'huffman-1995',
+		name: 'Huffman (1995): the silver of Cologne’s pfennig',
+		url: 'https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/1995_BNJ_65_5.pdf',
+		license: 'Copyright; a fact cited, with a short quote',
+		ref: {
+			type: 'article',
+			author: 'Huffman, J. P.',
+			date: '1995',
+			title:
+				'Documentary Evidence of Anglo-German Currency Movement in the Central Middle Ages: Cologne and English Sterling',
+			detail: 'British Numismatic Journal 65, pp. 34–35',
+			url: 'https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/1995_BNJ_65_5.pdf'
+		}
+	},
+	'diepenbach-1940': {
+		id: 'diepenbach-1940',
+		name: 'Diepenbach (1940): Frankfurt’s pfennig at half its old value',
+		url: 'https://sbc.org.pl/Content/661786/PDF/Gd37-1940-453_454-0001.pdf',
+		license: 'Copyright; a fact cited, with a short quote',
+		ref: {
+			type: 'article',
+			author: 'Diepenbach, W.',
+			date: '1940',
+			title: 'Ein mittelalterlicher Münzfund am Fuße der rheinseitigen Stadtmauer zu Mainz',
+			detail: 'Deutsche Münzblätter 453/454, p. 133',
+			url: 'https://sbc.org.pl/Content/661786/PDF/Gd37-1940-453_454-0001.pdf'
+		}
+	},
+	'nordic-law-lexicon-2020': {
+		id: 'nordic-law-lexicon-2020',
+		name: 'A Lexicon of Medieval Nordic Law (2020): Norway’s counted and weighed marks',
+		url: 'https://books.openbookpublishers.com/10.11647/obp.0188/appendixD1.xhtml',
+		license: 'CC BY 4.0',
+		ref: {
+			type: 'book',
+			author: 'Love, J., Larsson, I., Djärv, U., Peel, C. and Simensen, E.',
+			date: '2020',
+			title: 'A Lexicon of Medieval Nordic Law',
+			detail: 'Open Book Publishers, Appendix D1',
+			url: 'https://books.openbookpublishers.com/10.11647/obp.0188/appendixD1.xhtml'
+		}
+	},
+	'uio-magnus-penny': {
+		id: 'uio-magnus-penny',
+		name: 'University Museum of Cultural Heritage, Oslo: Magnus Bareleg’s penny',
+		url: 'https://www.dokpro.uio.no/umk_eng/myntherr/mb_hist.html',
+		license: 'Copyright; a fact cited, with a short quote',
+		ref: {
+			type: 'webpage',
+			author: 'University Museum of Cultural Heritage, Oslo',
+			title: 'Magnus Berføtt’s coinage',
+			detail: 'its weight and silver, 1093–1103',
+			url: 'https://www.dokpro.uio.no/umk_eng/myntherr/mb_hist.html'
+		}
+	},
 	'zamanillo-1988': {
 		id: 'zamanillo-1988',
 		name: 'Zamanillo (1988): the weight of Navarre’s pennies, 1134–1234',
@@ -6061,7 +6117,7 @@ export const SOURCES: Record<string, Source> = {
 			author: 'Radić, V. R.',
 			date: '2016',
 			title: 'Новац српске деспотовине',
-			detail: 'doctoral thesis, University of Belgrade, pp. 56 and 60',
+			detail: 'doctoral thesis, University of Belgrade, pp. 56, 60, 83–95 and 205',
 			url: 'https://fedorabg.bg.ac.rs/fedora/get/o:15800/bdef:Content/get'
 		}
 	},

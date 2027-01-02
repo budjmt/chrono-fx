@@ -7918,8 +7918,7 @@ describe('golden: old money for the map (R-166)', () => {
 		for (const [id, year] of [
 			['X-XGZ', 1650],
 			['X-XYU', -50],
-			['X-NOP', 1200],
-			['X-DEO', 1200],
+			['X-DEO', 1350],
 			['X-XMA', 1100]
 		] as const)
 			expect(run(1, id, year, 'XAG', year, 'cti').ok).toBe(false);
@@ -12365,6 +12364,24 @@ describe('golden: years the converter said had no rate (R-174, 2027-01-01)', () 
 			['X-ESN', 1240, 0.2008, 'E'],
 			['X-ESN', 1244, 0.3765, 'D'],
 			['X-ESN', 1264, 0.3393, 'C'],
+			// Serbia's dinar by ruler, average weight times silver.
+			['X-RSM', 1350, 1.2707, 'D'],
+			['X-RSM', 1380, 0.6975, 'E'],
+			['X-RSM', 1395, 0.4341, 'D'],
+			['X-RSM', 1404, 0.3564, 'E'],
+			['X-RSM', 1415, 0.9547, 'D'],
+			['X-RSM', 1430, 0.7408, 'D'],
+			['X-RSM', 1445, 0.8612, 'D'],
+			['X-RSM', 1458, 0.6394, 'E'],
+			// Cologne's pfennig of 1.4 g at 92%, and Frankfurt's at half of it.
+			['X-DEO', 1200, 1.288, 'E'],
+			['X-DEF', 1200, 1.288, 'E'],
+			['X-DEF', 1270, 0.644, 'E'],
+			// Norway's penny: 0.44 g of silver, then 2 and 3 counted marks to the weighed mark.
+			['X-NOP', 1080, 0.27, 'E'],
+			['X-NOP', 1100, 0.44, 'D'],
+			['X-NOP', 1150, 0.4385, 'E'],
+			['X-NOP', 1240, 0.2924, 'D'],
 			// Barcelona's penny of 1.2 g, 240 to the lliura.
 			['X-ESB', 935, 288, 'E'],
 			['X-ESB', 995, 288, 'E'],
@@ -12391,7 +12408,7 @@ describe('golden: years the converter said had no rate (R-174, 2027-01-01)', () 
 			const r = run(1, id, year, 'XAG', year, 'cti');
 			expect(r.ok && r.tier, `${id} ${year}`).toBe('E');
 		}
-		expect(run(1, 'X-DEO', 1150, 'XAG', 1150, 'cti').ok).toBe(false);
+		expect(run(1, 'X-DEO', 1310, 'XAG', 1310, 'cti').ok).toBe(false);
 		expect(run(1, 'X-XAH', 1100, 'XAG', 1100, 'cti').ok).toBe(false);
 	});
 });

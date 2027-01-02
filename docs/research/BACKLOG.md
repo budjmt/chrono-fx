@@ -9055,6 +9055,9 @@ more are in [REMAINING-GAPS.md](investigations/R-174-missing-rates/REMAINING-GAP
 **Fifth pass, 2027-01-02, by Claude Code:** Barcelona's lliura in 878–999 and Navarre's penny in 1134–1233 and 1264, from the preview of _Medieval European Coinage_ 6 and three works on Navarre. Evidence:
 [m0-data-sources.md](m0-data-sources.md#barcelona-before-1000-and-navarre-before-1244-2027-01-02-r-200).
 
+**Sixth pass, 2027-01-02, by Claude Code:** Serbia's dinar in 1346–1459 (1346–95 corrected), the German pfennig in 1101–1299, Frankfurt's in 1160–1299 and Norway's penny in 1093–1274, from sources free to read. Evidence:
+[m0-data-sources.md](m0-data-sources.md#serbia-13461459-and-the-pfennigs-and-norways-penny-before-1300-2027-01-02-r-200).
+
 <a id="r-201"></a>
 
 ### R-201 · The Łódź ghetto mark after May 1942

@@ -6427,6 +6427,31 @@ export const CONTEXT: Record<
 		context:
 			'Barcelona’s penny in 878–999: 1.2 g of silver, as under the last Franks to rule there, until the count’s new and much lighter penny of about 1000.'
 	},
+	'huffman-1995': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'The pfennig of Cologne in the 12th and 13th centuries, 1.4 g at 92% silver by Spufford, quoted here. It stands for the German pfennig in 1101–1299 and for Frankfurt’s in 1160–1249, which was struck after it. Most mints’ coins held less.'
+	},
+	'diepenbach-1940': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'That the pfennigs of Mainz, Frankfurt and the Wetterau had sunk to half their value in the later 13th century, while Cologne’s kept its own.'
+	},
+	'nordic-law-lexicon-2020': {
+		group: 'fx',
+		tier: 'D',
+		tierNote: 'E for 1117–1200, when many coins were much lighter.',
+		context:
+			'Norway’s counted marks to a weighed mark of silver: two in the 12th century and three in the 13th. They give the penny’s silver in 1117–1274.'
+	},
+	'uio-magnus-penny': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The weight of Norway’s penny after Magnus Bareleg’s reform (1093–1103), when it became nearly pure silver.'
+	},
 	'zamanillo-1988': {
 		group: 'fx',
 		tier: 'D',
@@ -6483,7 +6508,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'The weight of Harald Hardrada’s penny, and its silver at the start and the end of his reign. Later pennies have no value here.'
+			'The weight of Harald Hardrada’s penny, and its silver at the start and the end of his reign. The last is carried to 1092.'
 	},
 	'otto-adelheid': {
 		group: 'fx',
@@ -6513,7 +6538,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'The Serbian dinar’s weight and fineness in 1276–1345, which the thesis quotes from Ivanišević’s catalogue of 2001. Later coins have weights but no fineness, so they are not used.'
+			'The Serbian dinar’s weight and fineness in 1276–1459. Those to 1388 are quoted from Ivanišević’s catalogue of 2001 and older assays. From 1389 they are the thesis’s own average weights by type and its analyses of thirty coins.'
 	},
 	'vigne-1840': {
 		group: 'fx',

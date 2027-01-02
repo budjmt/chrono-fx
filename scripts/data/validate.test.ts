@@ -242,6 +242,7 @@ describe('checkContinuity', () => {
 						// Given values in these years by R-200: the German and Norwegian pennies, and the pounds of
 						// Barcelona, Genoa, Milan, Pisa and Venice, Navarre's penny, and Bengal's cowrie.
 						'X-DEO',
+						'X-DEF',
 						'X-NOP',
 						'X-ESB',
 						'X-ESN',
