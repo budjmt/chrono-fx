@@ -9,7 +9,7 @@
  * against Wikipedia's figures for the sterling penny of 1158 and the pound of 1601.
  */
 import { wartimeAnchors } from './state-scales.js';
-import type { Tier, Year } from '../../../src/lib/domain/types.js';
+import type { SourceId, Tier, Year } from '../../../src/lib/domain/types.js';
 import { book, citeText, ncColonialRecords, read, wiki } from '../cite.js';
 import type { AncientAnchor, AncientSeries } from './ancient.js';
 import { TROY_OUNCE } from './bullion.js';
