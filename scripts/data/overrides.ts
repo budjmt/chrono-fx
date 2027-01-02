@@ -15752,7 +15752,15 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: '20251026 Bronze Plate for Printing Huizi.jpg',
 			shape: 'object',
 			crop: { x: 0.1, y: 0.2, width: 0.8, height: 0.7 },
-			alt: 'Bronze plate for printing huizi (National Museum of China)'
+			alt: 'Bronze plate for printing huizi, Southern Song (National Museum of China). The writer Wu Gou doubts that it is genuine, as it is smaller and more crudely cut than Song records and printing would suggest'
+		},
+		{
+			// A print of the plate's design, not a note of the time; the icon stays the plate's.
+			file: 'Hui zi.jpg',
+			shape: 'object',
+			trim: false,
+			icon: false,
+			alt: 'The plate’s design printed on paper, undated, from a modern book: one guan, with the name of the huizi treasury and a warning that forgers will be beheaded. Not a note that circulated: no huizi is confirmed to survive'
 		}
 	],
 	'X-CNK': [
@@ -22282,7 +22290,7 @@ export const CITED_SYMBOLS: Record<
 			'https://commons.wikimedia.org/wiki/File:20251026_Bronze_Plate_for_Printing_Huizi.jpg',
 			'大壹貫文省'
 		),
-		note: 'The plate’s own value, one guan (string) of cash. Its characters are cut in reverse, to print the right way round.'
+		note: 'The plate’s own value, one guan (string) of cash. Its characters are cut in reverse, to print the right way round. One writer doubts that the plate is genuine.'
 	},
 	// R-057
 	'X-INU': {
