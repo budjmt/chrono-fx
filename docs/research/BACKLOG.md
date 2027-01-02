@@ -238,8 +238,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-197](#r-197) | The Portuguese real's gold in 1457–1688, for the Kongo's nzimbu                  | P3  | done       | Claude Code | R-195                                        |
 | [R-198](#r-198) | English wheat from 1157, and the step in wheat at 1177                           | P2  | done       | Claude Code | R-088, R-194                                 |
 | [R-199](#r-199) | Lineage gaps, and why a currency has no predecessor                              | P2  | done       | Claude Code |                                              |
+| [R-200](#r-200) | Values for years before 1800 that have none                                      | P2  | claimed    | Claude Code | R-174                                        |
 
-Next free ID: **R-200**.
+Next free ID: **R-201**.
 
 ---
 
@@ -8922,3 +8923,19 @@ P2 · Suited to: Claude Code · Origin: the user, 2027-01-01 and 2027-01-02 · [
 **Done 2027-01-02 by Claude Code** (commit `R-199: …`). Every ended currency now has a successor or a cited ending, and every dated one
 a predecessor or a cited beginning, a new line in its details. `pnpm data:validate` checks it, so a new currency needs one or
 the other. Six older links were corrected or replaced. All the new links are shown only and no conversion uses them.
+
+### R-200 · Values for years before 1800 that have none
+
+P2 · Suited to: Claude Code · Origin: R-174, 2027-01-02
+
+**Claimed 2027-01-02 by Claude Code**, in a worktree of its own.
+
+**Question.** On 2 January 2027, 118 currencies had a year before 1793 that the converter couldn't value
+([the list](investigations/R-174-missing-rates/REMAINING-GAPS.md#before-1793)). Find a standard, a rate or a price for each, and
+add it at the tier it supports. R-174 keeps 1800 onwards.
+
+**Acceptance criteria.**
+
+- Each gap has a cited value with a tier, or is recorded in REMAINING-GAPS.md with what was searched and what would fill it.
+- What was assumed is said in the note, and arithmetic is marked derived.
+- No year that had a value loses it.
