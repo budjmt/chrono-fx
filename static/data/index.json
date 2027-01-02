@@ -9,8 +9,8 @@
 			"bytes": 1674062
 		},
 		"core/history.json": {
-			"version": "history-cd0f6a72653b",
-			"bytes": 8775763
+			"version": "history-70f069d50585",
+			"bytes": 8811091
 		},
 		"core/household.json": {
 			"version": "household-39840c800257",
@@ -21,8 +21,8 @@
 			"bytes": 249762
 		},
 		"core/summary.json": {
-			"version": "summary-4a216df0bddd",
-			"bytes": 323968
+			"version": "summary-251eb0e04d8a",
+			"bytes": 324128
 		},
 		"map/1500.json": {
 			"version": "map-381e4dd7d5f5",
