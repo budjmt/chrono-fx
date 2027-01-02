@@ -229,8 +229,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-188](#r-188) | Context lines for three quotations: Sibir, Luxembourg, the Dzungars              | P3  | done       | Claude Code | R-180                                        |
 | [R-189](#r-189) | Cotton cloth as small change in the Dzungar Khanate                              | P3  | done       | Claude Code | R-175, R-180                                 |
 | [R-190](#r-190) | Wheat in Persia and Syria in their own coin, 300–700                             | P3  | open       |             | R-186                                        |
+| [R-191](#r-191) | Company scrip, camp money and prison money that have an exchange rate            | P3  | open       |             |                                              |
 
-Next free ID: **R-191**.
+Next free ID: **R-192**.
 
 ---
 
@@ -8506,3 +8507,16 @@ Egypt's wheat stands for every country in these years. Two sets of prices from e
 - **Leads, not read:** Weber, "Studies in some documents from the 'Pahlavi Archive'", _Bulletin of the Asia Institute_ 26, pp. 61–95, on rations; Weber (2013), "Taxation in Pahlavi documents from early Islamic times"; the price lists Berk. 46 and Berk. 97; Hinz, _Islamische Masse und Gewichte_; _Encyclopaedia Iranica_, "Weights and measures i" (it refused the download).
 - **Then propose** whether Persian silver should buy wheat at Persia's own price. The app has one wheat series, so this changes the model, and the user decides.
 - **Acceptance:** a size in litres from a named source, with its range; the prices restated at it; and a recommendation.
+
+<a id="r-191"></a>
+
+### R-191 · Company scrip, camp money and prison money that have an exchange rate
+
+P3 · Suited to: any · Origin: the user, 2027-01-01 · No brief · [Report](investigations/R-191-company-camp-money/REPORT.md)
+
+The user's rule: none is added without an exchange rate, against a commodity if need be. The spec leaves out private currencies "unless trivially available", so each needs the user's yes.
+
+- **Found 2027-01-01:** the Łódź ghetto mark has dated rates against the Reichsmark, 1940–42 and 1944, at second hand. US coal scrip sold at about 75 cents on the dollar. Mackerel and stamps in US federal prisons have dollar values, 2012–2026. Radford's camp, probably Oflag 79 rather than Stalag VII-A, has prices in goods only: a loaf was about 40 cigarettes or 45 Bully Marks in early 1945. British truck has no common unit.
+- **Still open:** the pages of the Łódź Chronicle and Poznański's diary that the rates come from; _Monthly Labor Review_, July 1935, pp. 45–53, for scrip; the weight of Oflag 79's loaf; a cigarette's price in pounds or Reichsmarks in any camp; federal prison shop lists before 2020.
+- **For the user:** whether to tag the Made Beaver and the labour note as company or private money, a new kind.
+- **Acceptance:** for each money, rates read in the source with page and quotation, and a tier, or the reason for leaving it out; the Łódź mark reviewed for sensitivity before it is added.
