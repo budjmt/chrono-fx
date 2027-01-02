@@ -101,9 +101,12 @@ describe('the app’s own sign fonts', () => {
 });
 
 // A letter missing from the small font would be set in another one, in the middle of its word.
-it('the Devanagari sign font has every Devanagari letter of the catalogue', () => {
+it.each([
+	['devanagari', /[\u0900-\u097f]/g, 'द'],
+	['myanmar', /[\u1000-\u109f]/g, 'က']
+])('the %s sign font has every letter of its script in the catalogue', (name, script, one) => {
 	const css = readFileSync(new URL('../../src/lib/styles/fonts.css', import.meta.url), 'utf8');
-	const face = css.split('@font-face').find((f) => f.includes('signs-devanagari'))!;
+	const face = css.split('@font-face').find((f) => f.includes(`signs-${name}.woff2`))!;
 	const has = /unicode-range:([^;]+);/
 		.exec(face)![1]!
 		.split(',')
@@ -113,8 +116,8 @@ it('the Devanagari sign font has every Devanagari letter of the catalogue', () =
 		new URL('../../static/data/core/catalog.json', import.meta.url),
 		'utf8'
 	);
-	const letters = [...new Set(catalog.match(/[\u0900-\u097f]/g))];
-	expect(letters).toContain('द');
+	const letters = [...new Set(catalog.match(script))];
+	expect(letters).toContain(one);
 	for (const ch of letters) {
 		const code = ch.codePointAt(0)!;
 		expect(

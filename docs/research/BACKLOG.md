@@ -4894,8 +4894,8 @@ have no sign. All five are single words: the sources have nothing shorter for th
 - **Abbasid dirham (X-XAH) `درهم`:** a lead poll-tax seal, perhaps of 900, in Karabacek (1887), p. 176.
 - **Mamluk ashrafi (X-EGA) `أشرفي`:** Ibn Iyas, Badai al-zuhur, vol. 2, p. 22, on 1438.
 
-Ready but held back: **Burmese kyat (X-MMS) `ကျပ်`**, Judson's dictionary (Maulmain, 1852), p. 163, `adictionaryburm01judsgoog` n164. The app has no
-Burmese font, so the sign could show as empty boxes. It needs က, ျ, ပ and ် from Noto Sans Myanmar.
+The same day, a sixth (100 of 869 currencies have none, as new ones have joined the catalogue): **Burmese kyat (X-MMS) `ကျပ်`**, Judson's dictionary (Maulmain, 1852), p. 163,
+`adictionaryburm01judsgoog` n164. It has a font of its own, signs-myanmar, with every Burmese letter of the catalogue, and a test keeps it so.
 
 Looked for and not found: **Hejaz and Nejd riyal (X-SAN)**: Umm al-Qura (Mecca; its issues are on the Internet Archive as
 `sim_umm-al-qura_1926-1928_N`) counts gifts in majidi riyals in May 1927 (no. 128, p. 4), which are Ottoman coins. About 27 issues were searched by text layer.

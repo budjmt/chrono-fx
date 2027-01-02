@@ -330,6 +330,15 @@
 	src: url('../assets/fonts/signs-kharoshthi.woff2') format('woff2');
 	unicode-range: U+10A2F;
 }
+/* The silver kyat's ကျပ်, with every Burmese letter the catalogue has (မြန်မာကျပ်). From Noto Sans Myanmar. */
+@font-face {
+	font-family: 'Last Signs';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('../assets/fonts/signs-myanmar.woff2') format('woff2');
+	unicode-range: U+1000, U+1014-1015, U+1019, U+102C, U+103A-103C;
+}
 /* The grivna's raised в (грⷡн), with the р it stands over, so that one font places it. */
 @font-face {
 	font-family: 'Last Signs';

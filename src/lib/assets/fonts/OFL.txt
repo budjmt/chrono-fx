@@ -33,7 +33,8 @@ and U+1F9AA from Noto Emoji; signs-han.woff2 holds 15 characters of Noto Sans JP
 signs-hangul.woff2 2 of Noto Sans KR; signs-tibetan.woff2 holds U+0F44, U+0F4A, U+0F58, U+0F66 and U+0FB2 from
 Noto Serif Tibetan, and signs-thaana.woff2 U+0783, U+078A, U+0794, U+07A7, U+07A8 and U+07AA from Noto Sans Thaana;
 signs-devanagari.woff2 holds 21 characters of Noto Sans Devanagari, signs-kannada.woff2 U+0C97 from Noto Sans Kannada,
-signs-kawi.woff2 U+11F2A and U+11F34 from Noto Sans Kawi, signs-kharoshthi.woff2 U+10A2F from Noto Sans Kharoshthi, and signs-cyrillic.woff2 U+0440 and U+2DE1 from Noto Sans). Modified: in currency-signs.woff2 the som sign (U+20C0) is scaled up uniformly to capital height, as in the
+signs-kawi.woff2 U+11F2A and U+11F34 from Noto Sans Kawi, signs-kharoshthi.woff2 U+10A2F from Noto Sans Kharoshthi,
+signs-myanmar.woff2 8 characters of Noto Sans Myanmar, and signs-cyrillic.woff2 U+0440 and U+2DE1 from Noto Sans). Modified: in currency-signs.woff2 the som sign (U+20C0) is scaled up uniformly to capital height, as in the
 official sign of the National Bank of the Kyrgyz Republic; Noto draws it at x-height.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

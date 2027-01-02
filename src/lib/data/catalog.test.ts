@@ -546,6 +546,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-YER': 'درهم',
 			'X-XAH': 'درهم',
 			'X-EGA': 'أشرفي',
+			'X-MMS': 'ကျပ်',
 			'X-TZZ': 'Rs.',
 			'X-UAN': 'карб.',
 			'X-LRL': '$',

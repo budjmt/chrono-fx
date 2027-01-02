@@ -19626,6 +19626,16 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		)
 	},
 	// R-057
+	'X-MMS': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Judson, A Dictionary, Burmese and English (Maulmain: American Mission Press, 1852), p. 163',
+			'https://archive.org/details/adictionaryburm01judsgoog/page/n164',
+			'ကျပ် 1, n. a kyat or tical, a weight equal to four mats'
+		)
+	},
+	// R-057
 	'X-XTB': {
 		position: 'before',
 		space: true,
@@ -22750,6 +22760,16 @@ export const CITED_SYMBOLS: Record<
 			'ثلاثون أشرفيا'
 		),
 		note: 'The word itself, after the number: the sultan paid each mamluk “thirty ashrafis”. No shorter sign was found.'
+	},
+	// R-057
+	'X-MMS': {
+		symbol: 'ကျပ်',
+		cite: read(
+			'Judson, A Dictionary, Burmese and English (Maulmain: American Mission Press, 1852), p. 163',
+			'https://archive.org/details/adictionaryburm01judsgoog/page/n164',
+			'ကျပ် 1, n. a kyat or tical, a weight equal to four mats'
+		),
+		note: 'The word itself, one syllable. The kyat was the weight by which silver was paid, and then the coin of that weight. No shorter sign was found.'
 	},
 	// R-057
 	'X-XTB': {
