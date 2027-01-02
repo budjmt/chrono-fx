@@ -3021,6 +3021,14 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	],
 	[
 		'X-XMK',
+		read(
+			'Diodorus of Sicily, Library of History, book 16, chapter 8, on 358 BCE, trans. G. Booth (London, 1814), vol. 2, p. 85 (read on the page image)',
+			'https://archive.org/details/historicallibra00diodgoog',
+			[
+				'he so improved the gold mines that were in those parts, (which before were but inconsiderable and obscure), that by building of work-houses he advanced them to bring in a yearly revenue of above a thousand talents.',
+				'for he coined pieces of gold, (called from him Philippics), and by the help thereof, raised a great army of mercenaries, and bribed many of the Grecians to betray their country.'
+			]
+		),
 		book('hill-1899', 9, [
 			'The exploitation by Philip II of Macedon of the mines of Crenides gave him a gold coinage',
 			'it was eagerly imitated by the barbarians who hovered above Greece.'
@@ -3088,7 +3096,17 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		),
 		KEBEK([
 			'Until 722 all Chaghatayid (Jagatai) coins are anonymous, with only the mint and sometimes the date stated. Kibak Khan became first Chaghatayid to place his name on the coinage. He introduced a new denomination, the dinar Kebeki of about eight grams and a sixth (about 1.3 grams) the coin above, which was also known as a dirhem.'
-		])
+		]),
+		{
+			...read(
+				'Voyages d’Ibn Batoutah, trans. C. Defrémery and B. R. Sanguinetti, vol. 3 (Paris: Imprimerie nationale), pp. 38–39, on his stay with the khan Tarmashirin (read on the page image)',
+				'https://archive.org/details/ldpd_5998008_002',
+				[
+					'Lorsque j’eus résolu de partir, après avoir séjourné près de ce sultan durant cinquante-quatre jours, il me donna sept cents dînârs d’argent et une pelisse de zibeline qui valait cent dînârs, et que je lui demandai, à cause du froid. Lorsque je la lui eus demandée, il prit mes manches et se mit à me la passer de sa propre main, marquant ainsi son humilité, sa vertu et la bonté de son caractère. Il me donna deux chevaux et deux chameaux.'
+				]
+			),
+			lang: 'fr'
+		}
 	],
 	[
 		'X-XBA',

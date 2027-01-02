@@ -410,6 +410,16 @@ export const GOODS_HISTORIES: Record<CurrencyId, Passage[]> = {
 			HOUCK('259 and 308', [
 				'the contract to build the church to Juan Cambas as the lowest bidder, the work to be completed for 1,480 livres, which was to be paid in shaved deer skins.'
 			])
+		),
+		en(
+			read(
+				'Stoddard, A. (1812). Sketches, Historical and Descriptive, of Louisiana. Philadelphia: Carey, p. 282 (read on the page image)',
+				'https://archive.org/details/sketcheshistoric00stod',
+				[
+					'Even the public officers and troops received their pay of the traders, generally in foreign produce, in exchange for bills drawn on the treasury at New Orleans. This deficiency of money induced the government to consider peltry as the medium of trade, and as a legal tender in the payment of debts, except in cases where it infringed the express stipulation of the parties.',
+					'A note, for instance, of one hundred dollars was payable in peltry, unless it expressly stipulated, that the payment should be in Spanish milled dollars. The specification in contracts was the more necessary, as one silver dollar was always deemed equal to one dollar and twenty five cents in peltry.'
+				]
+			)
 		)
 	],
 	'X-USH': [
@@ -484,6 +494,16 @@ export const GOODS_HISTORIES: Record<CurrencyId, Passage[]> = {
 				'an able preaching Orthodox Minister be procured',
 				'the just and full Quantity of fourteen thousand pounds of Sugar, or the value thereof in Tobacco'
 			])
+		),
+		en(
+			read(
+				'Jeaffreson, J. C. (1878). A Young Squire of the Seventeenth Century. London: Hurst and Blackett, vol. 1, pp. 74–75, on St Christopher’s in 1676 (read on the page images)',
+				'https://archive.org/details/ayoungsquiresev00jeafgoog',
+				[
+					'They had things in abundance, but no money. Trade, retail as well as wholesale, was for the most part done on long credits; and when a customer paid for goods delivered, he made payment in tobacco, indigo, or sugar.',
+					'When a planter bought a piece of cloth, or his wife a silk dress newly imported from London, the article was paid for in kind. Servants took their wages in sugar. Estates were sold for sugar or tobacco. When Christopher bought a choice mare for his own riding, he agreed to pay so many thousand pounds of sugar for the animal. With the same product of the soil he cleared his account with the agent of the Royal African Company, who supplied him with slaves. In barter any commodity did service for money; but indigo and sugar were the recognized currency of the Island, and universal substitutes for gold and silver—the pound of indigo being rated as two shillings, whilst the pound of sugar had the value of three halfpence.'
+				]
+			)
 		)
 	],
 	'X-BRA': [

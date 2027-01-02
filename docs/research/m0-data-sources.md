@@ -7538,7 +7538,7 @@ Journal de Monaco and gouv.mc refuse scripts.
 - **`X-XNB`, removed:** Wikipedia's sentence that the coins' local name isn't known. Nabataean tombs fine in selas of Aretas, and Hill identifies these with the drachm.
 - **`X-SUA`:** the same note of Fisher's makes a 1923 rouble 10,000 of 1922. The decree says 100 (Yurovsky), so that part isn't quoted.
 - **`X-CVR`:** the handbook describes the islands shortly after the real ended, in 1914. It is used for what was still current.
-- **Searched without result:** Mazzarosa's history of Lucca, vol. 1 (`X-ITB`), which doesn't reach the 1780s; Stoddard, Brackenridge and Houck's Spanish Regime on deerskins as money (`X-USL`); Buchanan on the Arcot rupee (`X-INQ`); Chelmicki on Cape Verde, whose text is too garbled to search.
+- **Searched without result:** Mazzarosa's history of Lucca, vol. 1 (`X-ITB`), which doesn't reach the 1780s; Brackenridge and Houck's Spanish Regime on deerskins as money (`X-USL`; Stoddard, first listed here too, does treat it on p. 282: see "ten more short pages" below); Buchanan on the Arcot rupee (`X-INQ`); Chelmicki on Cape Verde, whose text is too garbled to search.
   **Argentina, Chile and Venezuela: the gap is modern.** Each money's own prices were compared with US prices for every end year, not only 2019. The old prices are not the main cause: each gap opens in a few recent years.
 
 | Own prices over US prices, from 1913 to | 1970 | 1990 | 2000 | 2010 | 2014 | 2019 | 2024 |
@@ -7675,3 +7675,29 @@ The user asked. In short: Babylonians grew, ate and priced barley.
 **Cattle in the same source, not used:** at Baghdad in 772 an ox at 1 dirham (p. 50) and a cow at 4 or 5 (p. 51). Wheat that year had an "exceptional drop in prices" (p. 43), and a ewe cost 7 dirhams, more than the cow. The prices of 1056 follow the pillage of Baghdad. None is a normal price for [R-187](BACKLOG.md#r-187).
 
 **Could not be read:** Campopiano (2012), on Iraq's land tax; Michel's survey on HAL; _Chroniques bibliographiques 24_ (Cairn), which a search extract credits with 2 to 5 shekels for a sack of barley. Each refused automated reading. Shatzmiller's paper on price formation has moved.
+
+## Sugar, wedding dollars and a sable coat: ten more short pages (R-128, 2027-01-01)
+
+| Page    | Added                                                                                             | Read                                                                                                    |
+| ------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `X-AGS` | St Christopher's in 1676: wages, cloth and a mare paid in sugar                                   | Jeaffreson (1878), vol. 1, pp. 74–75, page images                                                       |
+| `X-DEL` | A meal at four Lübeck shillings in 1597, and the mark against English, Flemish and Hamburg money  | Moryson (1617, reprint 1907), vol. 1, pp. 114 and 144, page images                                      |
+| `X-NFP` | Guests at a fisherman's wedding paying the priest in dollars, counted in pounds                   | Jukes (1842), vol. 2, pp. 29–30, page images                                                            |
+| `X-USL` | Skins as legal tender, and a silver dollar worth $1.25 in them                                    | Stoddard (1812), p. 282, page image                                                                     |
+| `X-XKB` | The khan Tarmashirin's gift of 700 silver dinars, and a sable coat worth 100                      | Ibn Battuta, trans. Defrémery and Sanguinetti, vol. 3, pp. 38–39, page image of p. 39                   |
+| `X-XMK` | Philip II's mines at Philippi, and the soldiers and bribes the gold paid for                      | Diodorus 16.8, trans. Booth (1814), p. 85, page image                                                   |
+| `X-COA` | The banks' defence of the UPAC in June 1999, and the debtors' letters to the Constitutional Court | Asobancaria, Semana Económica 211; judgment C-700 of 1999                                               |
+| `HRD`   | The portrait and date on the notes, and 25-dinar notes on paper made for Swedish 5-kronor notes   | Gradski muzej Senj, exhibition panel                                                                    |
+| `X-ESE` | Seven money systems from 1772 to 1864, and 97 kinds of coin in circulation                        | Order of 23 March 1869, Gaceta no. 85, page image; Santiago Fernández (Universidad Complutense), p. 388 |
+| `MDC`   | Coupons for residents only, beside the rouble, in the worst of the inflation                      | US Library of Congress, Moldova: A Country Study                                                        |
+
+- **`X-AGS`:** Jeaffreson's figure of 1½d. a pound of sugar is 12s. 6d. for 100 lb (derived). It is the editor's summary of letters of 1676 and no rate was changed.
+- **`X-DEL`, left out:** Moryson says (p. 143) that no marks of Lübeck were coined. Lübeck had struck marks since the start of that century, so the sentence isn't quoted.
+- **`X-NFP`:** the priest calls a two-dollar note "a five pound note" to flatter the visitor. At 5s. to the dollar it was 10s. (derived).
+- **`X-USL`, for the rates:** the anchors take 40 cents a pound and say that goods in St. Louis cost more in skins than in coin. Stoddard gives the size: a silver dollar counted as $1.25 in peltry, so 40 cents of skins would buy 32 cents in coin (derived). The rates work (R-174) takes it up; this change touches no rate.
+- **`X-XKB`:** the Arabic has "dînâr darâhim", dinars of silver. Ibn Battuta doesn't say they were Kebek's, but the khan was one of Kebek's successors.
+- **`HRD`, left out:** the panel says the first notes went into circulation on 8 October 1991, the date printed on them. The official decisions put them into use on 23 December ([Narodne novine 71/1991](https://narodne-novine.nn.hr/clanci/sluzbeni/full/1991_12_71_1853.html)), as the page says.
+- **`HRD`, a lead:** Škrabo (2010), [Num. vijesti 63](https://hrcak.srce.hr/file/344665), pp. 163–168, tells how people brought Croatian dinars by boat into Mokošica, near Dubrovnik, while the Yugoslav army held it. Its terms for the two sides are partisan, so it isn't quoted.
+- **Searched without result:** Coleridge (1826) and Davy (1854) on Montserrat's and St Kitts's money; Milburn (1813) and Thornton (1825) on the Arcot rupee. The Central Bank of Kenya's site (`KES`) turned the download away with a redirect, so it was left alone.
+- **`X-ESE`, the seven systems and 97 coins:** the order of 1869 names neither. They were mostly new weights and fineness for coins counted in the same real de vellón, which the app keeps as one money (`X-ESR`) to 1864. Santiago Fernández tells of reforms in 1809 (one unit of account for gold and silver, under Joseph Bonaparte), 1848 (the real decimal, ending the maravedí), 1854 and 1864. The order's table of old coins, as [Francisco Olmos](https://www.ucm.es/data/cont/docs/446-2013-08-22-6%20peseta.pdf) reprints it (pp. 188–189), has 41 rows, not 97, and dates coins before and after 1772, 1786, 1848 and 1864. [Serrano Sanz](https://www.funcas.es/wp-content/uploads/Migracion/Articulos/FUNCAS_CIE/267art08.pdf) says the 97 included foreign coins. No list of them was found.
+- **`X-ESR`, a gap:** the app divides the real into 34 maravedís only. From 1848 it was 10 décimas, and from 1854 100 céntimos.

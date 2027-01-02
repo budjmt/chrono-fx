@@ -580,6 +580,16 @@ export const HISTORIES: History[] = [
 				book('shaw-1895', 384, [
 					'The Mint Union of the Wendish states continued until the beginning of the seventeenth century, when it expired unperceived.'
 				])
+			),
+			en(
+				read(
+					'Moryson, F. (1617). An Itinerary, on 1597 and his other journeys. Reprint, Glasgow: MacLehose, 1907, vol. 1, pp. 114 and 144 (read on the page images)',
+					'https://archive.org/details/cu31924028119950',
+					[
+						'In the middle Provinces of Germany, each of us paid for each meale commonly sixteene creitzers, that is, foure batzen, and in the parts upon the Northerne sea some foure Lubeck shillings.',
+						'Seven Lubecke shillings and a halfe, made an English Shilling sterling, and sixe Lubecke shillings made a Flemmish Shilling, and likewise a shilling of Hamburg. The Hamburgers coyned a peece of Gold called a Portegue, which was worth foure pounds and eight shillings of Hamburg, or three and thirty Markes of Lubecke, (a Marke being esteemed for two shillings eight pence of Hamburg).'
+					]
+				)
 			)
 		]
 	},
@@ -4326,6 +4336,24 @@ export const HISTORIES: History[] = [
 					'Spanish escudo',
 					'The second escudo was the currency of Spain between 1864 and 1869. It was subdivided into 100 céntimos de escudo. The escudo replaced the real at a rate of 10 reales = 1 escudo. It was itself replaced by the peseta, at a rate of 2+1⁄2 pesetas = 1 escudo, when Spain joined the Latin Monetary Union. The later silver escudo was worth one quarter of the earlier, gold escudo.'
 				)
+			),
+			es(
+				read(
+					'Order of 23 March 1869, Gaceta de Madrid no. 85, 26 March 1869, p. 1 (read on the page image)',
+					'https://www.boe.es/datos/pdfs/BOE//1869/085/A00001-00002.pdf',
+					[
+						'Nuestros anales monetarios no registran más refundición general que la dispuesta en Pragmática de 25 de Agosto de 1772, que tampoco se realizó por completo, como atestigua la cantidad no insignificante de monedas de años anteriores que todavía hay en circulación; y desde aquella época hasta la promulgación de la ley de 26 de Junio de 1864 se han sucedido siete sistemas monetarios diferentes, sin que á ninguna de tales reformas hayan acompañado las refundiciones propias del caso. Nuestra circulación, por esta causa, léjos de ser un conjunto homogéneo, se compone de 97 clases de monedas diferentes'
+					]
+				)
+			),
+			es(
+				read(
+					'Santiago Fernández, J. de. “Antecedentes del sistema monetario de la peseta”. Universidad Complutense de Madrid, p. 388',
+					'https://www.ucm.es/data/cont/docs/446-2013-08-22-13%20antecede.pdf',
+					[
+						'el político Vicente Ortí y Brull, cuando en 1893 afirmó que “los sencillos y fáciles cargos de cajero y cobrador” eran “una especie de ciencia oculta que muy pocos conocían y que no podía adquirirse sino después de largos años de experiencia y práctica en el mostrador”'
+					]
+				)
 			)
 		]
 	},
@@ -7260,7 +7288,22 @@ export const HISTORIES: History[] = [
 					'So far as can be gathered now, the early metallic standard of Newfoundland, as of other British Colonies on the mainland of America, was the Spanish dollar, rated at 5 s. currency, and forming almost the entire metallic currency.'
 				)
 			),
-			en(CHALMERS(172, 'By 1860 the Spanish dollar had ceased to circulate'))
+			en(
+				read(
+					'Jukes, J. B. (1842). Excursions in and about Newfoundland, during the Years 1839 and 1840. London: John Murray, vol. 2, pp. 29–30, on a fisherman’s wedding (read on the page images)',
+					'https://archive.org/details/excursionsinand01jukegoog',
+					[
+						'A plate of cake was next produced and put upon the table: the bride and bridegroom came forward, took a piece of cake, and deposited several dollars on the table before the priest. Each one in the room then came forward and took a piece of cake, leaving a dollar before the priest, who stood behind the table thanking them as they came up. I had nothing but two-dollar notes in my pocket, of which I laid down one, when Father D. took it up, looked at it, shook his head, and said, “Ah, sir, upon my word, that’s too much! A five pound note!”',
+						'When all had made their contributions, they stood round while he counted the money and declared its amount, stating it, if I recollect rightly, at something under 10l., which with my 5l., as he was pleased to call it, made nearly 15l.'
+					]
+				)
+			),
+			en(
+				CHALMERS(172, [
+					'By 1860 the Spanish dollar had ceased to circulate ; the currency consisted of British and American gold (the eagle passing at 49 s. 3d.)',
+					'Tokens formed the greater part of the copper currency.'
+				])
+			)
 		]
 	},
 	{
@@ -8713,7 +8756,18 @@ export const HISTORIES: History[] = [
 					'enwiki-croatian-dinar',
 					"It was a transitional currency introduced following Croatia's declaration of independence. During its existence, the dinar declined in value by a factor of about 70. On 30 May 1994, the dinar was replaced by the kuna at a rate of 1 kuna = 1000 dinara. The currency was not used in the occupied territories comprising the Republic of Serbian Krajina."
 				)
-			}
+			},
+			en(
+				read(
+					'Gradski muzej Senj. “Croatian Dinar” (panel of its numismatic exhibition, 2024)',
+					'https://www.muzej-senj.hr/wp-content/uploads/2024/05/07-TABLA-NUMIZMATIKA-HRD-v06-EN.pdf',
+					[
+						"Croatian scientist Ruđer Bošković was on the face of the banknotes, and the façade of the Zagreb Cathedral and Ivan Meštrović's sculpture History of the Croats were on the reverse.",
+						"It is significant that 8th October 1991, as the official date of Croatia's independence, was printed (“8. LISTOPAD 1991”) on the banknotes.",
+						'Denominations of 25 dinars were printed on the same paper as banknotes of denominations of 5 Swedish kronor from the period from 1965 to 1981. This is why the number “5” is visible in the watermark.'
+					]
+				)
+			)
 		]
 	},
 	{
@@ -14240,6 +14294,25 @@ export const HISTORIES: History[] = [
 						'Como resultado, el 16 de septiembre de 1999 se creó una nueva unidad con la cual se calcularían y ajustarían los créditos. Aparece la Unidad de Valor Real (UVR).'
 					]
 				)
+			),
+			es(
+				read(
+					'Asobancaria. Semana Económica no. 211, 4 June 1999, “El fallo sobre el UPAC” (the view of the banks’ association)',
+					'https://asobancaria.com/ws/semanas-economicas/211-BE.pdf',
+					[
+						'El ahora vilipendiado sistema de valor constante creado en 1972 tuvo la enorme virtud de servir como instrumento de movilización del ahorro de la comunidad hacia la financiación de vivienda. Los resultados son ampliamente exitosos: un millón quinientas mil viviendas financiadas, ochocientos mil créditos vigentes soportados con los ahorros de casi once millones de colombianos.'
+					]
+				)
+			),
+			es(
+				read(
+					'Corte Constitucional de Colombia. Sentencia C-700 of 16 September 1999, on the letters it received',
+					'https://www.corteconstitucional.gov.co/relatoria/1999/C-700-99.htm',
+					[
+						'fueron remitidos numerosos escritos mediante los cuales los deudores del sistema UPAC informaron sobre sus obligaciones hipotecarias y acerca de las distorsiones causadas por la liquidación de las cuotas en valor constante y por los crecientes montos de los saldos.',
+						'Densos oficios constan en el expediente, mediante los cuales los peticionarios solicitaron a esta Corporación la eliminación del sistema UPAC'
+					]
+				)
 			)
 		]
 	},
@@ -14343,6 +14416,16 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Moldovan cupon',
 					'The cupon was the temporary currency of Moldova between 1992 and 1993. It replaced the Soviet rouble at par and was replaced by the leu at a rate of 1 leu = 1,000 cupoane. Notes issued included 50, 200, 1,000, and 5,000 cupoane. It was issued only in paper form.'
+				)
+			),
+			en(
+				read(
+					'US Library of Congress (1995). Moldova: A Country Study, “Banking and Finance”',
+					'https://countrystudies.us/moldova/29.htm',
+					[
+						'the annual inflation rate had been 105 percent in 1994, 415 percent in 1993, and a staggering 1,500 percent in 1992.',
+						'In the early years of its independence, Moldova used both the Russian ruble and the Moldovan coupon (issued only to residents of Moldova) as its currencies. The leu was introduced in November 1993 to replace these currencies and to escape the inflation in other former Soviet republics.'
+					]
 				)
 			),
 			en(
