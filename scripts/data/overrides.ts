@@ -2435,6 +2435,27 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'E-Cigarette Direct (ecigarettedirect.co.uk)',
 		via: 'Flickr'
 	},
+	// The prison service's own picture of the packs, used as fair use: an exception to D15, as the user decided 2027-01-02.
+	'Vape capsule packs in the prison service’s factsheet, November 2017': {
+		image: 'scripts/pictures/originals/uk-prison-vape-capsule-packs-hmpps-factsheet-2017.png',
+		page: 'https://assets.publishing.service.gov.uk/media/60a3868fe90e0735727c81d5/Factsheet.pdf',
+		license: 'Fair use',
+		author: 'HM Prison and Probation Service, factsheet for staff, November 2017, p. 1',
+		via: 'GOV.UK',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				'Shows the capsules sold in the prisons of England and Wales, which no freely licensed picture does.'
+		}
+	},
+	'Mackerel pouch, United States, 2026 (Open Food Facts 0071140302200)': {
+		image: 'https://images.openfoodfacts.org/images/products/007/114/030/2200/front_en.3.full.jpg',
+		page: 'https://world.openfoodfacts.org/product/0071140302200',
+		license: 'CC BY-SA 3.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+		author: 'Open Food Facts contributors',
+		via: 'Open Food Facts'
+	},
 	'Cigarette packs in a gift box, 1969 (Flickr, France1978)': {
 		image: 'scripts/pictures/originals/us-cigarette-packs-1969-gift-box-france1978.jpg',
 		page: 'https://www.flickr.com/photos/51764518@N02/8357970006',
@@ -11360,6 +11381,8 @@ export const PICTURE_YEARS: Record<string, number> = {
 	'کشاورز ایرانی.jpg': -450,
 	// A cloth of the 1920s, shown for the kind that was money in 1814: after the cloth of Darfur's weaving.
 	'Dammur cloth of Sennar, 1920s (Textile Research Centre, Leiden, TRC 2016.0034)': 1814,
+	// Another make's diagram, of 2019: after the packs sold in the prisons, of 2017.
+	'Diagram of an e-cigarette with refill capsules (Flickr, E-Cigarette Direct)': 2016,
 	// Its caption has the year it was proposed; it is the symbol in use.
 	'XRP symbol (XRP Ledger Dev Portal)': 2026,
 	'Monnaie - Haïti, Président Boyer, 100 centimes, An 26 - btv1b113370165 (1 of 2).jpg': 1829,
@@ -11468,6 +11491,13 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-GBV': [
 		{
+			file: 'Vape capsule packs in the prison service’s factsheet, November 2017',
+			shape: 'object',
+			icon: false,
+			trim: false,
+			alt: 'Packs of three vape capsules in the prison service’s factsheet for its staff, 2017'
+		},
+		{
 			file: 'Diagram of an e-cigarette with refill capsules (Flickr, E-Cigarette Direct)',
 			shape: 'object',
 			icon: false,
@@ -11499,6 +11529,13 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		}
 	],
 	'X-USR': [
+		{
+			file: 'Mackerel pouch, United States, 2026 (Open Food Facts 0071140302200)',
+			shape: 'object',
+			icon: false,
+			trim: false,
+			alt: 'A pouch of mackerel fillets of 3.53 ounces (100 g), as sold in the United States, 2026'
+		},
 		{
 			file: 'Shop list of the prison camp at Florence, Colorado: mackerel',
 			shape: 'object',
