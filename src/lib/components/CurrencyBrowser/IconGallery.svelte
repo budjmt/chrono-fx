@@ -3,7 +3,7 @@
 	import { SvelteSet } from 'svelte/reactivity';
 	import { listName } from '#lib/data/catalog.js';
 	import Dialog from '#lib/components/primitives/Dialog.svelte';
-	import { cellBackground } from '#lib/components/primitives/icons.svelte.js';
+	import { cellBackground, loadSprite } from '#lib/components/primitives/icons.svelte.js';
 	import PictureThumbs from './PictureThumbs.svelte';
 	import {
 		captionOf,
@@ -385,6 +385,7 @@
 		<!-- Offline, or the single-file build: the sprite's small picture, enlarged. -->
 		<span
 			class="cell sprite-cell"
+			{@attach () => void loadSprite()}
 			role="img"
 			aria-label={p.alt}
 			style:background-size={cellBackground(c.icon.cell).size}

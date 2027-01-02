@@ -8,6 +8,7 @@
 import firstUrl from '#lib/assets/first-icons.webp';
 import spriteUrl from '#lib/assets/icons.webp';
 import { firstCells } from '#lib/data/first-icons.js';
+import { spriteInFile } from '#lib/data/in-file.js';
 import { COMMON, type CurrencyIndex } from '#lib/data/catalog.js';
 import type { Catalog } from '#lib/domain/types.js';
 
@@ -72,13 +73,29 @@ async function decoded(url: string, then: () => void): Promise<void> {
 	}
 }
 
+/**
+ * The sprite as the background of every icon outside the small sheet: in one rule, so the browser
+ * reads the URL once. In the single-file build it is the whole image inline, 4 MB; set on each icon,
+ * or in a custom property each icon substitutes, it was read again for every icon styled. The rule is
+ * added here, not in app.css, where that build would have the image a second time.
+ */
+function paintSprite(url: string): void {
+	const style = document.createElement('style');
+	style.textContent = `.sprite-art.ready:not(.first)::after,.sprite-cell{background-image:url("${url}")}`;
+	document.head.append(style);
+	sprite.ready = true;
+}
+
 let after: () => Promise<void> = async () => {};
 let loading: Promise<void> | undefined;
 
 /** Load the sprite, once what the page is for is shown (browser only). */
 export async function loadSprite(): Promise<void> {
 	if (typeof Image === 'undefined') return;
-	loading ??= after().then(() => decoded(spriteUrl, () => (sprite.ready = true)));
+	loading ??= after().then(async () => {
+		const url = import.meta.env.MODE === 'file' ? await spriteInFile() : spriteUrl;
+		await decoded(url, () => paintSprite(url));
+	});
 	await loading;
 }
 

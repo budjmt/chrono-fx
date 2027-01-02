@@ -17,6 +17,7 @@ import type {
 } from '#lib/domain/types.js';
 
 import { DIGITAL_ASSETS } from './assets.js';
+import { dataInFile } from './in-file.js';
 import { OUTDATED_STATUS, OutdatedError } from '#lib/offline/outdated.js';
 import { update } from '#lib/offline/update.svelte.js';
 
@@ -59,12 +60,14 @@ type DataPath =
 const versioned = (path: DataPath) => `?v=${__DATA_VERSIONS__[path.replace(/^data\//, '')]}`;
 
 /**
- * The single-file build (`--mode file`) can't fetch its own files over file://, so its data is
- * bundled. Vite replaces `import.meta.env.MODE` statically, so other builds drop this branch.
+ * The single-file build (`--mode file`) can't fetch its own files over file://, so the page has its
+ * data inside (in-file.ts); what is prerendered reads it from disk. Vite replaces
+ * `import.meta.env.MODE` and `SSR` statically, so other builds drop these branches.
  */
 export const BUNDLED_DATA = import.meta.env.MODE === 'file';
 
 async function getJson<T>(fetch: Fetch, path: DataPath, query = ''): Promise<T> {
+	if (BUNDLED_DATA) return dataInFile<T>(path);
 	const res = await fetch(asset(path) + query);
 	const outdated = () => {
 		update.outdated = true;
@@ -83,7 +86,9 @@ async function getJson<T>(fetch: Fetch, path: DataPath, query = ''): Promise<T> 
 export async function loadCatalog(fetch: Fetch): Promise<Catalog> {
 	if (BUNDLED_DATA) {
 		return withAssetIcons(
-			(await import('../../../static/data/core/catalog.json')).default as unknown as Catalog
+			import.meta.env.SSR
+				? ((await import('../../../static/data/core/catalog.json')).default as unknown as Catalog)
+				: await dataInFile<Catalog>('data/core/catalog.json')
 		);
 	}
 	// Without its pictures, which `loadPictures` fetches.
@@ -129,7 +134,7 @@ export async function loadPictures(fetch: Fetch, catalog: Catalog): Promise<Imag
 
 /** The build-time fallback snapshot. Live rates come from `rates/live.ts`. */
 export async function loadRates(fetch: Fetch): Promise<RateSnapshot> {
-	if (BUNDLED_DATA) {
+	if (BUNDLED_DATA && import.meta.env.SSR) {
 		return (await import('../../../static/data/rates/latest.json')).default as RateSnapshot;
 	}
 	return getJson<RateSnapshot>(fetch, RATES_PATH);
@@ -140,28 +145,18 @@ export async function loadRates(fetch: Fetch): Promise<RateSnapshot> {
  * year is pinned or a historical currency is chosen, so it stays out of the initial page.
  */
 export async function loadHistory(fetch: Fetch): Promise<History> {
-	if (BUNDLED_DATA) {
-		return (await import('../../../static/data/core/history.json')).default as unknown as History;
-	}
 	return getJson<History>(fetch, HISTORY_PATH, versioned(HISTORY_PATH));
 }
 
 /** Monthly prices and exchange rates for periods of high inflation (docs/m6-spec.md). */
 export async function loadMonthly(fetch: Fetch): Promise<Monthly> {
-	if (BUNDLED_DATA) {
-		return (await import('../../../static/data/core/monthly.json')).default as unknown as Monthly;
-	}
 	return getJson<Monthly>(fetch, MONTHLY_PATH, versioned(MONTHLY_PATH));
 }
 
 /** Household purchasing-power factors, with the code that reads them, once that is chosen (R-063). */
 export async function loadHousehold(fetch: Fetch): Promise<HouseholdKit> {
 	const [data, { kitOf }] = await Promise.all([
-		BUNDLED_DATA
-			? import('../../../static/data/core/household.json').then(
-					(m) => m.default as unknown as Household
-				)
-			: getJson<Household>(fetch, HOUSEHOLD_PATH, versioned(HOUSEHOLD_PATH)),
+		getJson<Household>(fetch, HOUSEHOLD_PATH, versioned(HOUSEHOLD_PATH)),
 		import('#lib/domain/household.js')
 	]);
 	return kitOf(data);
@@ -169,49 +164,26 @@ export async function loadHousehold(fetch: Fetch): Promise<HouseholdKit> {
 
 /** Per-currency coverage and lineage for the browse dialog (scripts/data/build-summary.ts). */
 export async function loadSummary(fetch: Fetch): Promise<Summary> {
-	if (BUNDLED_DATA) {
-		return (await import('../../../static/data/core/summary.json')).default as unknown as Summary;
-	}
 	return getJson<Summary>(fetch, SUMMARY_PATH, versioned(SUMMARY_PATH));
 }
 
 /** Wikipedia lead sections for the detail view (scripts/data/build-details.ts). */
 export async function loadDetails(fetch: Fetch): Promise<Details> {
-	if (BUNDLED_DATA) {
-		return (await import('../../../static/data/core/details.json')).default as unknown as Details;
-	}
 	return getJson<Details>(fetch, DETAILS_PATH, versioned(DETAILS_PATH));
 }
 
 /** Daily closes of digital assets, once one is chosen (scripts/data/build-assets.ts; CC BY-NC 4.0). */
 export async function loadAssets(fetch: Fetch): Promise<AssetPack> {
-	if (BUNDLED_DATA) {
-		return (await import('../../../static/data/packs/digital-assets.json'))
-			.default as unknown as AssetPack;
-	}
 	return getJson<AssetPack>(fetch, ASSETS_PATH, versioned(ASSETS_PATH));
 }
 
 /** Where digital assets were allowed, and seizures (scripts/data/build-asset-map.ts). */
 export async function loadAssetMap(fetch: Fetch): Promise<AssetMapData> {
-	if (BUNDLED_DATA) {
-		return (await import('../../../static/data/packs/asset-map.json'))
-			.default as unknown as AssetMapData;
-	}
 	return getJson<AssetMapData>(fetch, ASSET_MAP_PATH, versioned(ASSET_MAP_PATH));
 }
 
-/** One of the map's files. The single-file build has them packed (scripts/build/map-files.ts). */
-async function getMapFile<T>(fetch: Fetch, path: DataPath): Promise<T> {
-	if (BUNDLED_DATA) {
-		const packed = (await import('virtual:map-files')).files[path];
-		if (!packed) throw new Error(`${path} is not in this file`);
-		const bytes = Uint8Array.from(atob(packed), (c) => c.charCodeAt(0));
-		const unpacked = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-		return (await new Response(unpacked).json()) as T;
-	}
-	return getJson<T>(fetch, path, versioned(path));
-}
+/** One of the map's files. */
+const getMapFile = <T>(fetch: Fetch, path: DataPath) => getJson<T>(fetch, path, versioned(path));
 
 /** Where each currency was used, and when. */
 export const loadMap = (fetch: Fetch) => getMapFile<MapData>(fetch, MAP_PATH);

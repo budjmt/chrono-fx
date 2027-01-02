@@ -3,8 +3,8 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import { firstPageGroups } from './scripts/build/first-page.js';
+import { inFile } from './scripts/build/in-file.js';
 import { leaveOut } from './scripts/build/leave-out.js';
-import { mapFilesPlugin } from './scripts/build/map-files.js';
 import { dataVersions, packsPlugin, resolvePacks } from './scripts/build/packs.js';
 
 /**
@@ -29,9 +29,13 @@ const plainPreview: Plugin = {
 	}
 };
 
+const toFolder = (folder: string) =>
+	adapter({ pages: folder, assets: folder, precompress: false, strict: true });
+
 /**
  * `vite build --mode file` produces a single self-contained index.html that works when opened
- * directly from disk (file://), with JS, CSS and data inlined. Browsers block module scripts
+ * directly from disk (file://), with JS, CSS and data inlined (the data apart from the JS:
+ * scripts/build/in-file.ts). Browsers block module scripts
  * and fetch() across file:// URLs, so the normal split build only works over HTTP.
  * See also `reroute` in src/hooks.ts.
  */
@@ -48,14 +52,8 @@ export default defineConfig(({ mode }) => {
 			plainPreview,
 			leaveOut,
 			packsPlugin(packs),
-			mapFilesPlugin(file),
 			sveltekit({
-				adapter: adapter({
-					pages: file ? 'build-file' : 'build',
-					assets: file ? 'build-file' : 'build',
-					precompress: false,
-					strict: true
-				}),
+				adapter: file ? inFile(toFolder('build-file'), 'build-file') : toFolder('build'),
 				prerender: {
 					// The sources list is drawn when its panel opens, which a link to an entry does
 					// (SourcesPanel's followHash): its entries aren't in the page until then.
@@ -87,11 +85,15 @@ export default defineConfig(({ mode }) => {
 				}
 			}
 		}),
-		// file:// pages can't load fonts or the icon sprite from sibling files either, so inline them.
+		// file:// pages can't load fonts or the small icon sheet from sibling files either, so inline them.
 		...(file && {
 			build: {
+				// Compressing the whole file only to print its size.
+				reportCompressedSize: false,
 				assetsInlineLimit: (path: string) =>
-					path.endsWith('.woff2') || path.endsWith('icons.webp') || path.includes('/assets/flags/')
+					path.endsWith('.woff2') ||
+					path.endsWith('first-icons.webp') ||
+					path.includes('/assets/flags/')
 						? true
 						: undefined
 			}

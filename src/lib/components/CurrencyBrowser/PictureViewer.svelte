@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Currency, ImageCredit } from '#lib/domain/types.js';
-	import { cellBackground } from '#lib/components/primitives/icons.svelte.js';
+	import { cellBackground, loadSprite } from '#lib/components/primitives/icons.svelte.js';
 	import PictureThumbs from './PictureThumbs.svelte';
 	import {
 		captionOf,
@@ -71,6 +71,7 @@
 				<!-- Offline, or the single-file build (no flag files): the sprite's copy, enlarged. -->
 				<span
 					class="cell sprite-cell"
+					{@attach () => void loadSprite()}
 					style:background-size={cellBackground(c.icon.cell).size}
 					style:background-position={cellBackground(c.icon.cell).position}
 				></span>
