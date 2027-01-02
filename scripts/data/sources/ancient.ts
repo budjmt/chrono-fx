@@ -14896,10 +14896,26 @@ const ALRAM_LATE = ALRAM(
 const SCHINDEL = read(
 	'Schindel, N. (2004). Sylloge Nummorum Sasanidarum III: Shapur II. – Kawad I. Vienna: Austrian Academy of Sciences, English summary',
 	'https://austriaca.at/0xc1aa5572%200x0022a204.pdf',
+	'it seems that the intended weight of the drachm was about 4.25 g.'
+);
+/** The drachm's weight from Ardashir I to the end: 4.25 g, and 4.15 g from Peroz on. */
+const SCHAAF = read(
+	'Schindel, N. (2014). Sylloge Nummorum Sasanidarum: The Schaaf collection. Vienna: Austrian Academy of Sciences, p. 16',
+	'https://www.ciando.com/img/books/extract/3700178794_lp.pdf',
 	[
-		'it seems that the intended weight of the drachm was about 4.25 g.',
-		'Under Peroz, the weight was slightly reduced, apparently by 1/4 siliqua.'
+		'its weight remains stable until Peroz, who reduces it by half a siliqua',
+		'This weight remains canonical until the end of Arab-Sasanian coinage.'
 	]
+);
+const LINKE_SHAPUR = read(
+	'Linke, R., & Schreiner, M. (2003). Metallurgie. In M. Alram & R. Gyselen, Sylloge Nummorum Sasanidarum I. Vienna: Austrian Academy of Sciences, pp. 81–82',
+	'https://austriaca.at/0xc1aa5572%200x000587f5.pdf',
+	'Die Drachmen Shapurs I. weisen einen durchschnittlichen Silbergehalt von 94,1±3,1% auf'
+);
+const KHUSRAU_I_WEIGHT = read(
+	'Schindel, N. (2019). A Kufic graffito citing al-Hajjaj? Journal of the Oriental Numismatic Society, 237, 12',
+	'https://coinindia.com/HunKings.pdf',
+	'the deviation from the ideal weight of ca. 4.15 g.'
 );
 const BACHARACH = (quote: string) =>
 	read(
@@ -14955,19 +14971,19 @@ const SASANIAN_STANDARDS: Standard[] = [
 	),
 	sasanian(
 		[240, 271],
-		[4.2, 89],
-		[4.2 * 0.22, 4.2 * 0.95],
+		[4.25, 94.1],
+		[4.25 * 0.12, 4.25 * 0.97],
 		'D',
-		'Shapur I’s good drachms: 89% silver, the median of 11 coins read from a figure, at Ardashir’s 4.20 g. He also struck very poor ones: 17 more of his coins had 4–66% silver, which is why the range goes so low.',
-		[ALRAM_LATE, GORDUS_SASANIAN]
+		'Shapur I’s good drachms: 94.1% silver, the average of 29 coins in Vienna, at a weight of about 4.25 g. He also struck very poor ones: seven more of the Vienna coins had only 12–62% silver, which is why the range goes so low.',
+		[SCHAAF, LINKE_SHAPUR, GORDUS_SASANIAN]
 	),
 	sasanian(
 		[272, 308],
-		[4.2, 88],
-		[3.9 * 0.82, 4.2 * 0.91],
-		'D',
-		'Hormizd I to Hormizd II: 88% silver, the median of 44 coins read from a figure, half of them 82–91%. No weight was found for these kings; Ardashir’s 4.20 g is used.',
-		[ALRAM_LATE, GORDUS_SASANIAN]
+		[4.25, 88],
+		[3.9 * 0.82, 4.25 * 0.91],
+		'C',
+		'Hormizd I to Hormizd II: 88% silver, the median of 44 coins read from a figure, half of them 82–91%. It was meant to weigh about 4.25 g:',
+		[SCHAAF, GORDUS_SASANIAN]
 	),
 	sasanian(
 		[309, 378],
@@ -14987,27 +15003,27 @@ const SASANIAN_STANDARDS: Standard[] = [
 	),
 	sasanian(
 		[457, 483],
-		[4.2, 96],
+		[4.15, 96],
 		[3.9 * 0.94, 4.2 * 0.97],
 		'C',
-		'Peroz: slightly lighter, about 4.20 g (derived), at 96% silver, the median of 12 coins read from a figure:',
-		[SCHINDEL, GORDUS_SASANIAN]
+		'Peroz: slightly lighter, about 4.15 g, at 96% silver, the median of 12 coins read from a figure:',
+		[SCHAAF, GORDUS_SASANIAN]
 	),
 	sasanian(
 		[484, 530],
-		[4.2, 92.5],
+		[4.15, 92.5],
 		[3.9 * 0.89, 4.2 * 0.96],
 		'C',
-		'Balash, Kavad I and Jamasp: Peroz’s 4.20 g, at 92.5% silver, the median of 14 coins read from a figure, half of them 89–96%:',
-		[SCHINDEL, GORDUS_SASANIAN]
+		'Balash, Kavad I and Jamasp: Peroz’s 4.15 g, at 92.5% silver, the median of 14 coins read from a figure, half of them 89–96%:',
+		[SCHAAF, GORDUS_SASANIAN]
 	),
 	sasanian(
 		[531, 578],
 		[4.15, 91.5],
 		[3.9 * 0.86, 4.2 * 0.94],
-		'D',
-		'Khusrau I: 91.5% silver, the median of 22 coins read from a figure, half of them 86–94%. The weight is Khusrau II’s, 4.15 g, as no better one was found.',
-		[GORDUS_SASANIAN, KHUSRAU_COINS]
+		'C',
+		'Khusrau I: 91.5% silver, the median of 22 coins read from a figure, half of them 86–94%. It was meant to weigh about 4.15 g:',
+		[KHUSRAU_I_WEIGHT, GORDUS_SASANIAN]
 	),
 	sasanian(
 		[579, 601],
