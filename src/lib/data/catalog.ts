@@ -130,7 +130,16 @@ interface Indexed {
 	looks: string[];
 	/** Keys of what is written before its amounts in sub-units ("l." for a pound, "mrk. b."). */
 	prefixKeys: string[];
+	/** Its subregion's names. */
+	regions: string[];
 }
+
+/** Subregions' other names, for the search: "Middle Africa" is UN M49's. */
+const SUBREGION_ALIASES: Record<string, string[]> = {
+	'013': ['Middle America'],
+	'017': ['Middle Africa'],
+	'143': ['Middle Asia']
+};
 
 /** The lowest score of a whole symbol. */
 const SYMBOL = 90;
@@ -160,6 +169,8 @@ function score(entry: Indexed, q: string, key: string, raw: string): number {
 	if (key && entry.symbolKeys.some((s) => s.startsWith(key))) return 40;
 	if (entry.name.includes(q)) return 30;
 	if (entry.aliases.some((a) => a.includes(q))) return 20;
+	// Only whole, and after everything else: "south" isn't a search for South America.
+	if (entry.regions.includes(q)) return 10;
 	return 0;
 }
 
@@ -198,7 +209,10 @@ export class CurrencyIndex {
 					prefixKeys: (c.preDecimal ?? [])
 						.flatMap((p) => p.prefixes ?? [])
 						.map(symbolKey)
-						.filter(Boolean)
+						.filter(Boolean),
+					regions: c.subregion
+						? [c.subregion.name, ...(SUBREGION_ALIASES[c.subregion.code] ?? [])].map(normalize)
+						: []
 				};
 			});
 	}

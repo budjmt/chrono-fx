@@ -1251,3 +1251,37 @@ describe('who issued a currency (R-163)', () => {
 		expect(catalog.territoryNames?.PS).toBe('Palestine');
 	});
 });
+
+describe('search by region', () => {
+	const c = (id: string, name: string, code: string, region: string) =>
+		({
+			id,
+			name,
+			aliases: [],
+			issuers: [],
+			minorUnits: 2,
+			subregion: { code, name: region }
+		}) as unknown as Catalog['currencies'][number];
+	const small = new CurrencyIndex([
+		c('AOA', 'Angolan Kwanza', '017', 'Central Africa'),
+		c('XAF', 'Central African CFA Franc', '017', 'Central Africa'),
+		c('BWP', 'Botswanan Pula', '018', 'Southern Africa')
+	]);
+	const ids = (q: string) => small.search(q).map((x) => x.id);
+
+	it('finds a region’s currencies by its whole name, after those named so', () => {
+		expect(ids('Central Africa')).toEqual(['XAF', 'AOA']);
+		expect(ids('southern africa')).toEqual(['BWP']);
+		expect(ids('southern')).toEqual([]);
+	});
+
+	it.each([
+		['Middle Africa', '017'],
+		['Middle America', '013'],
+		['Middle Asia', '143']
+	])('finds the central region as %s too', (name, code) => {
+		const found = index.search(name);
+		expect(found.length).toBeGreaterThan(10);
+		expect(new Set(found.map((x) => x.subregion?.code))).toEqual(new Set([code]));
+	});
+});
