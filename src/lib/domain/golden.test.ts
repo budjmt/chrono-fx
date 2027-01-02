@@ -288,6 +288,41 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 		near(of('X-MBV', 1908, 'GBP'), 1 / 3 / 4.8667, 1e-4);
 	});
 
+	it('the coins of Malacca, Pasai and Aceh, by what visitors gave for them (R-175)', () => {
+		const tier = (id: string, y: number, hub: string) => {
+			const r = run(1, id, y, hub, y, 'cti');
+			return r.ok && r.tier;
+		};
+		// A hundred cash for 11 réis and 4 ceitis; nine dramas to a cruzado of about 395 réis
+		near(of('X-MYC', 1511, 'X-PTR'), (11 + 4 / 6) / 100, 1e-4);
+		near(of('X-IDS', 1513, 'X-PTR') * 9, 395.06, 1e-4);
+		near(of('X-IDM', 1599, 'X-XSD'), 9.5 / 45, 1e-4);
+		near(of('X-IDM', 1602, 'X-XSD'), 1 / 6, 1e-4);
+		for (const y of [1613, 1617]) near(of('X-IDM', y, 'X-XSD'), 1 / 5, 1e-4);
+		near(of('X-IDM', 1688, 'X-XSD'), 1 / 4.5, 1e-4);
+		near(of('X-IDM', 1783, 'X-XSD'), 1 / 4, 1e-4);
+		near(of('X-IDM', 1820, 'X-XSD'), 4 / 13, 1e-4);
+		expect([1599, 1613, 1688, 1783, 1820].map((y) => tier('X-IDM', y, 'X-XSD'))).toEqual([
+			'D',
+			'C',
+			'C',
+			'D',
+			'D'
+		]);
+		for (const y of [1650, 1740]) expect(run(1, 'X-IDM', y, 'X-XSD', y, 'cti').ok).toBe(false);
+	});
+
+	it('Makassar’s gold mas, and the cloth of Sulu (R-175)', () => {
+		near(of('X-IDC', 1648, 'NLG'), 1, 1e-4);
+		// Twelve French grains, 0.64 g, can't have held more gold than it passed for by much
+		const grams = of('X-IDC', 1648, 'XAU') * 31.1034768;
+		expect(grams).toBeGreaterThan(0.5);
+		expect(grams).toBeLessThan(0.8);
+		near(of('X-PHK', 1762, 'X-XSD'), 1, 1e-4);
+		near(of('X-PHK', 1776, 'X-XSD'), 10 / 25, 1e-4);
+		for (const y of [1649, 1669]) expect(run(1, 'X-IDC', y, 'NLG', y, 'cti').ok).toBe(false);
+	});
+
 	it('dried cod in Newfoundland, by the quintal (R-175)', () => {
 		const tier = (y: number) => {
 			const r = run(1, 'X-NFC', y, 'GBP', y, 'cti');

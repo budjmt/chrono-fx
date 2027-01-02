@@ -5,6 +5,23 @@
  * against the source by `pnpm data:citations`. Parts of one excerpt are shown joined by "[…]",
  * where a footnote mark or some words are left out.
  */
+import {
+	DALRYMPLE_CLOTH,
+	DAMPIER_TRAFFIC,
+	DAVIS_MAS,
+	FORREST_CASH,
+	FORREST_CLOTH,
+	GOLD_AND_TIN,
+	HOUSE_TAX,
+	MAKASSAR_CLOTH,
+	MAKASSAR_KING,
+	MAKASSAR_RICE,
+	MALACCA_COINS,
+	PASAI_COINS,
+	PEDIR_COINS,
+	TAVERNIER_COIN,
+	TIN_PIECES
+} from './malay-coins.js';
 import { COD_1701, COD_1702, POPE } from './newfoundland-cod.js';
 import { ANU_SIGLOS, ELAYI_DEVALUED, PHOENICIAN_COINS, TARSUS_EGYPT } from './ancient.js';
 import { CATTLE_MONEY_PASSAGES } from './cattle-money.js';
@@ -939,6 +956,26 @@ export const HISTORIES: History[] = [
 				])
 			)
 		]
+	},
+	{
+		id: 'X-MYC',
+		excerpts: [en(MALACCA_COINS), en(TIN_PIECES)]
+	},
+	{
+		id: 'X-IDS',
+		excerpts: [en(PASAI_COINS), en(GOLD_AND_TIN), en(PEDIR_COINS)]
+	},
+	{
+		id: 'X-IDM',
+		excerpts: [en(DAVIS_MAS), en(DAMPIER_TRAFFIC), en(HOUSE_TAX)]
+	},
+	{
+		id: 'X-IDC',
+		excerpts: [en(MAKASSAR_KING), en(MAKASSAR_RICE), en(MAKASSAR_CLOTH), en(TAVERNIER_COIN)]
+	},
+	{
+		id: 'X-PHK',
+		excerpts: [en(DALRYMPLE_CLOTH), en(FORREST_CLOTH), en(FORREST_CASH)]
 	},
 	{
 		id: 'X-NFC',

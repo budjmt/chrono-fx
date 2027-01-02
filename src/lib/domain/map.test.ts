@@ -523,9 +523,13 @@ it('draws a unit of account over the countries that shared it', () => {
 	expect(Object.keys(map.notes).sort()).toEqual([
 		'X-EUA',
 		'X-GBV',
+		'X-IDC',
+		'X-IDM',
 		'X-INU',
 		'X-KGK',
+		'X-MYC',
 		'X-NFC',
+		'X-PHK',
 		'X-PLE',
 		'X-TRR',
 		'X-USP',
@@ -760,6 +764,43 @@ it('has dirhams at Kashgar while its khans ruled the east, and Persian silver at
 	for (const year of [579, 629]) expect(refs('X-XSN', year)).not.toContain('h:Lakhmid Kingdom');
 });
 
+it('has the sultans’ own coins on the Strait of Malacca, and dollars beside Aceh’s (R-175)', () => {
+	for (const [id, state, from, to] of [
+		['X-MYC', 'h:Sultanate of Malacca', 1456, 1511],
+		['X-IDS', 'h:Samudera Pasai Sultanate', 1416, 1520],
+		['X-IDM', 'h:Sultanate of Aceh', 1530, 1820]
+	] as const) {
+		for (const year of [from, to]) expect(refs(id, year)).toEqual([state]);
+		for (const year of [from - 1, to + 1]) expect(refs(id, year)).toEqual([]);
+		expect(rough(id, from)).toBe(true);
+	}
+	expect(refs('X-XSD', 1687)).not.toContain('h:Sultanate of Aceh');
+	for (const year of [1688, 1826]) expect(refs('X-XSD', year)).toContain('h:Sultanate of Aceh');
+	// Gold dust, in which most payments were made by then
+	for (const year of [1783, 1811]) expect(refs('XAU', year)).toContain('h:Sultanate of Aceh');
+	for (const year of [1782, 1812]) expect(refs('XAU', year)).not.toContain('h:Sultanate of Aceh');
+});
+
+it('has gold at Makassar and Chinese cloth at Sulu, for the years they are described', () => {
+	expect(refs('X-IDC', 1614)).toEqual([]);
+	for (const year of [1615, 1669]) expect(refs('X-IDC', year)).toEqual(['h:Sultanate of Gowa']);
+	expect(refs('X-PHK', 1760)).toEqual([]);
+	expect(refs('X-PHK', 1761)).toEqual(['h:Sultanate of Sulu']);
+	expect(refs('X-PHK', 1776).toSorted()).toEqual([
+		'h:Sultanate of Maguindanao',
+		'h:Sultanate of Sulu'
+	]);
+	expect(refs('X-PHK', 1777)).toEqual([]);
+	expect(rough('X-PHK', 1776)).toBe(true);
+	expect(refs('X-XSD', 1775)).toContain('h:Sultanate of Maguindanao');
+});
+
+it('says what Qocho used after silk, which has no value here', () => {
+	expect(refs('X-XSK', 1000)).toContain('h:Qocho Kingdom');
+	expect(stateNoteAt(map, 'h:Qocho Kingdom', 1000)).toBeUndefined();
+	for (const year of [1001, 1138]) expect(stateNoteAt(map, 'h:Qocho Kingdom', year)).toBeDefined();
+});
+
 it('has early pennies about the North Sea until the broad ones, and metal for the Cholas and Funan', () => {
 	const pennies = ['Kent', 'Sussex', 'Mercia', 'Wessex', 'East Anglia', 'Northumbria'];
 	// At 730, as the borders give Kent and Sussex to their neighbours for some years about 700
@@ -832,6 +873,7 @@ it('has money in Korea, the Pyu cities, Himyar and Bornu, and silver and gold fu
 	expect(refs('XAG', 1500)).toContain('h:Chámpa');
 	expect(refs('X-XAD', 950)).toContain('h:Sind-Habbari Dynasty');
 	expect(stateNoteAt(map, 'h:Sultanate of Malacca', 1420)?.text).toContain('tin');
+	expect(stateNoteAt(map, 'h:Sultanate of Malacca', 1456)).toBeUndefined();
 	expect(refs('X-CNW', 950)).toContain('h:Liao Dynasty');
 	expect(refs('XAG', -1700)).toContain('h:Elam');
 	expect(refs('XAG', -600)).toContain('h:Median Kingdom');

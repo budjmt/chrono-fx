@@ -770,6 +770,8 @@ export const ALSO: Record<
 	],
 	// Gold by weight ("The to-do list of the blank states" in docs/research/m0-data-sources.md)
 	XAU: [
+		// Aceh: “payments are commonly made in gold dust” (Marsden, 1783 and 1811), beside its mas (R-175)
+		['h:Sultanate of Aceh', 1783, 1811, true],
 		// "The to-do list of the blank states" in docs/research/m0-data-sources.md
 		// From the state's loans of gold by weight in 322 BCE, on the bamboo slips of Baoshan; stamped sheets,
 		// cut and weighed, beside small bronze coins
@@ -1154,6 +1156,15 @@ export const ALSO: Record<
 	],
 	'X-XYU': [['h:Yuezhi', -126, 29, true]],
 	'X-XEK': [['h:Eastern Kara-Khanids', 1046, 1138, true]],
+	// Three sultanates' own coins ("The Malay sultanates" in docs/research/m0-data-sources.md, R-175)
+	'X-MYC': [['h:Sultanate of Malacca', 1456, 1511, true]],
+	'X-IDS': [['h:Samudera Pasai Sultanate', 1416, 1520, true]],
+	'X-IDM': [['h:Sultanate of Aceh', 1530, 1820, true]],
+	'X-IDC': [['h:Sultanate of Gowa', 1615, 1669, true]],
+	'X-PHK': [
+		['h:Sultanate of Sulu', 1761, 1776, true],
+		['h:Sultanate of Maguindanao', 1775, 1776, true]
+	],
 	'X-XMD': [
 		// Before the khanate's borders are known
 		['t:UZ', 1271, 1293, true],
@@ -1763,7 +1774,11 @@ export const ALSO: Record<
 		['h:Sultanate of Darfur', 1803, 1811, true],
 		['h:Funj Sultanate', 1699, 1821, true],
 		['h:Sultanate of Johor', 1575, 1826, true],
-		['h:Sultanate of Brunei', 1575, 1826, true]
+		['h:Sultanate of Brunei', 1575, 1826, true],
+		// “Spanish pieces of Eight go here also” (Dampier, 1688), beside Aceh’s own mas (R-175)
+		['h:Sultanate of Aceh', 1688, 1826, true],
+		// 490 of them in a tax raised on 500 families (Forrest, 1775, p. 295)
+		['h:Sultanate of Maguindanao', 1775, 1776, true]
 	],
 	// The Mexican dollar: rated with Spain's in British West Africa in 1825, 1843 and 1875, until 1880
 	// (Chalmers, pp. 210–219; at Lagos in 1879 the dollars were “mainly Mexican”, p. 216). Madagascar: by
@@ -1918,6 +1933,28 @@ export const AREA_NOTES: Record<CurrencyId, MapNote> = {
 		source: 'Pope, The South Avalon Planters, pp. 386 and 470, and Anspach (1819), pp. 476–477',
 		url: 'https://memorial.scholaris.ca/bitstreams/c66122d2-4903-488a-98d8-cdedfd8df258/download'
 	},
+	'X-MYC': {
+		text: 'Small blocks of tin were Malacca’s money when a Chinese traveller described it in the early 15th century. Later sultans cast tin coins with their names, which a Portuguese writer called cash. They are drawn from the reign a museum gives for one, 1456–1477. Their worth is known only for 1511, when the city fell.',
+		source: 'Ying-yai Sheng-lan, in Groeneveldt (1880), p. 124, and Pires, Suma Oriental, p. 275',
+		url: 'https://archive.org/details/McGillLibrary-136388-15666'
+	},
+	'X-IDM': {
+		text: 'Under the queens of Aceh, from 1641, a large house paid two mas a year in tax and a small one one mas. The coins were struck for people’s “ordinary occasions in their Traffick one with another”. Foreign merchants took gold by weight, and by 1783 most payments were in gold dust. The coins’ gold was lowered more than once.',
+		source: 'Anderson, Acheen (1840), p. 212, and Dampier, Voyages and Descriptions (1705), p. 132',
+		url: 'https://archive.org/details/acheenandportso00andegoog/page/n234'
+	},
+	'X-IDC': {
+		text: 'Rice and cloth were sold for mas at Makassar in 1615–1617, and the king of Gowa took his weighing duties in them. The one rate found is for a coin of twelve grains, which the Dutch took for a guilder.',
+		source:
+			'Letters Received by the East India Company, V, p. 227, and VI, p. 61, and Tavernier (1684), p. 7',
+		url: 'https://archive.org/details/collectionsoftra15tave/page/n310'
+	},
+	'X-PHK': {
+		text: 'Chinese cotton cloth, brought by junk, was the money of Sulu and much of Maguindanao. In Maguindanao 160 pieces were part of a tax in 1775, with dollars, gold and rice. Small payments were made in unhusked rice. Sulu also cast its own copper cash, 170 to 200 to the piece of cloth.',
+		source:
+			'Forrest, A Voyage to New Guinea (1779), pp. 295–296, and Dalrymple, Oriental Repertory, I, p. 570',
+		url: 'https://archive.org/details/voyagetonewguine00forr/page/n332'
+	},
 	'X-XEK': {
 		text: 'People at Yarkand sold land for dirhams: 500 in 1096, and 27,000 in 1135 “of the currency of the cities of Kāšġar and Yārkanda”. Only 1062–1068 have a value here. It is that of a silvered coin struck at Balasaghun, where one of 1067–68 names the western khan. Documents of about 1066 at Samarkand count 47 of this kind to a mithqal of gold. Whether Kashgar struck it isn’t known.',
 		source: 'Invisible East, nos. 139 and 150, and Fedorov (2002)',
@@ -2018,6 +2055,16 @@ export const STATE_NOTES: Record<ShapeRef, StateNote[]> = {
 			url: 'https://www.gutenberg.org/ebooks/71129'
 		}
 	],
+	// Silk before this, and nothing that gives the cloth a value (R-175)
+	'h:Qocho Kingdom': [
+		{
+			from: 1001,
+			to: 1138,
+			text: 'Cotton cloth bearing the khan’s seal was used in trade in the 11th century. Every seven years it was patched, washed and sealed again. Prices and taxes were counted in it, but what it was worth in silver or gold isn’t known.',
+			source: 'Mahmud al-Kashghari, tr. Dankoff and Kelly, I, p. 317',
+			url: 'https://archive.org/details/CompendiumOfTheTurkicDialectsPart1-MahmudAl-Kashghari/page/n331'
+		}
+	],
 	'h:Scythia': [
 		{
 			from: -649,
@@ -2049,7 +2096,7 @@ export const STATE_NOTES: Record<ShapeRef, StateNote[]> = {
 	'h:Sultanate of Malacca': [
 		{
 			from: 1402,
-			to: 1510,
+			to: 1455,
 			text: 'Small blocks of tin, each of a set weight, were its money when a Chinese traveller described it in the early 15th century.',
 			source: 'Ma Huan, Yingya Shenglan (in Chinese)',
 			url: 'https://zh.wikisource.org/wiki/瀛涯勝覽'
@@ -2366,6 +2413,11 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 	'X-INU': [['t:IN', 1015, null]],
 	'X-UAC': [['t:UA', 1441, null]],
 	'X-XYU': (['AF', 'TJ', 'UZ'] as const).map((c) => [`t:${c}`, -126, null]),
+	'X-MYC': [['t:MY', 1456, null]],
+	'X-IDS': [['t:ID', 1416, null]],
+	'X-IDM': [['t:ID', 1530, null]],
+	'X-IDC': [['t:ID', 1615, null]],
+	'X-PHK': [['t:PH', 1761, null]],
 	'X-XEK': (['CN', 'KG', 'KZ'] as const).map((c) => [`t:${c}`, 1046, null]),
 	'X-XMD': [
 		['t:KZ', 1271, null],

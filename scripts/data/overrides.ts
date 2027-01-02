@@ -899,6 +899,11 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-VAT': ['US'], // R-142
 	'X-MDT': ['US'], // R-142
 	'X-NFC': ['CA'], // R-175
+	'X-MYC': ['MY'], // R-175
+	'X-IDS': ['ID'], // R-175
+	'X-IDM': ['ID'], // R-175
+	'X-IDC': ['ID'], // R-175
+	'X-PHK': ['PH'], // R-175
 	'X-JPS': ['JP'], // R-143
 	// R-140
 	'X-MAM': ['MA'],
@@ -8293,6 +8298,16 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		file: 'Manillaokhapo.JPG',
 		shape: 'object',
 		alt: 'Okpoho manilla of south-eastern Nigeria'
+	},
+	'X-MYC': {
+		file: 'MUS Koin pitis Kesultanan Melaka 1456-1477; 3.jpg',
+		shape: 'coin',
+		alt: 'Tin pitis of the Malacca Sultanate, reign of Mansur Shah, 1456–1477, by its label'
+	},
+	'X-IDM': {
+		file: 'Gold Mas of Safiyat al-Din Shah, Sumatra, 1641–1675. 1987.75.8 (Obverse).jpg',
+		shape: 'coin',
+		alt: 'Gold mas of Safiyat al-Din Shah, queen of Aceh, 1641–1675 (American Numismatic Society)'
 	},
 	'X-NFC': {
 		file: 'Codstamp.jpg',

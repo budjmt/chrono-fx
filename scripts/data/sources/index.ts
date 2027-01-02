@@ -4175,6 +4175,146 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://coinweek.com/thrymsas-the-tiny-gold-coins-that-launched-anglo-saxon-englands-money/'
 		}
 	},
+	'pires-suma': {
+		id: 'pires-suma',
+		name: 'Tomé Pires: coins of Malacca and Pasai, about 1511–1515',
+		url: 'https://archive.org/details/McGillLibrary-136385-182',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Pires, T.',
+			date: '1944',
+			title: 'The Suma Oriental of Tomé Pires',
+			detail: 'Translated by A. Cortesão, Hakluyt Society, pp. 140, 144 and 275',
+			url: 'https://archive.org/details/McGillLibrary-136385-182'
+		}
+	},
+	'davis-1600': {
+		id: 'davis-1600',
+		name: 'John Davis: Aceh’s gold coin in 1599',
+		url: 'https://archive.org/details/voyagesandworks00wriggoog/page/n255',
+		license: 'Public domain',
+		ref: {
+			type: 'webpage',
+			author: 'Davis, J.',
+			date: '1880',
+			title: 'The Voyages and Works of John Davis the Navigator',
+			detail: 'Hakluyt Society, p. 131, a letter of 1600',
+			url: 'https://archive.org/details/voyagesandworks00wriggoog/page/n255'
+		}
+	},
+	'crosse-1613': {
+		id: 'crosse-1613',
+		name: 'Ralph Crosse: money at Aceh in 1613',
+		url: 'https://archive.org/details/voyagesofsirjame00markrich/page/n293',
+		license: 'Public domain',
+		ref: {
+			type: 'webpage',
+			author: 'Crosse, R.',
+			date: '1877',
+			title: 'Journal of the Hoseander',
+			detail: 'In The Voyages of Sir James Lancaster, Hakluyt Society, pp. 258–259',
+			url: 'https://archive.org/details/voyagesofsirjame00markrich/page/n293'
+		}
+	},
+	'dampier-1705': {
+		id: 'dampier-1705',
+		name: 'William Dampier: coins at Aceh in 1688',
+		url: 'https://archive.org/details/bim_eighteenth-century_voyages-and-descriptions_dampier-william_1705/page/n143',
+		license: 'Public domain',
+		ref: {
+			type: 'webpage',
+			author: 'Dampier, W.',
+			date: '1705',
+			title: 'Voyages and Descriptions',
+			detail: 'Vol. II, part I, p. 132',
+			url: 'https://archive.org/details/bim_eighteenth-century_voyages-and-descriptions_dampier-william_1705/page/n143'
+		}
+	},
+	'marsden-1783': {
+		id: 'marsden-1783',
+		name: 'William Marsden: Aceh’s gold coin, 1783',
+		url: 'https://archive.org/details/10359716bsb',
+		license: 'Public domain',
+		ref: {
+			type: 'webpage',
+			author: 'Marsden, W.',
+			date: '1783',
+			title: 'The History of Sumatra',
+			detail: 'First edition, pp. 139 and 317',
+			url: 'https://archive.org/details/10359716bsb'
+		}
+	},
+	'anderson-acheen': {
+		id: 'anderson-acheen',
+		name: 'John Anderson: Aceh’s gold coin, 1820',
+		url: 'https://archive.org/details/acheenandportso00andegoog/page/n234',
+		license: 'Public domain',
+		ref: {
+			type: 'webpage',
+			author: 'Anderson, J.',
+			date: '1840',
+			title: 'Acheen, and the Ports on the North and East Coasts of Sumatra',
+			detail: 'P. 212, note to a record of 1820',
+			url: 'https://archive.org/details/acheenandportso00andegoog/page/n234'
+		}
+	},
+	'eic-letters': {
+		id: 'eic-letters',
+		name: 'East India Company letters: Aceh’s gold coin in 1602 and 1617',
+		url: 'https://archive.org/details/lettersreceivedb06east',
+		license: 'Public domain',
+		ref: {
+			type: 'webpage',
+			author: 'East India Company',
+			date: '1902',
+			title: 'Letters Received by the East India Company from its Servants in the East',
+			detail: 'Vol. III, p. 314 (editor’s note), and vol. VI, p. 20',
+			url: 'https://archive.org/details/lettersreceivedb06east'
+		}
+	},
+	'tavernier-money': {
+		id: 'tavernier-money',
+		name: 'Jean-Baptiste Tavernier: Makassar’s gold coin, 1648',
+		url: 'https://archive.org/details/collectionsoftra15tave/page/n310',
+		license: 'Public domain',
+		ref: {
+			type: 'webpage',
+			author: 'Tavernier, J.-B.',
+			date: '1684',
+			title: 'Collections of Travels through Turky into Persia, and the East-Indies',
+			detail: 'Part II, An Account of the Money of Asia, p. 7',
+			url: 'https://archive.org/details/collectionsoftra15tave/page/n310'
+		}
+	},
+	'dalrymple-sulu': {
+		id: 'dalrymple-sulu',
+		name: 'Alexander Dalrymple: cloth money at Sulu, 1761–1764',
+		url: 'https://archive.org/details/orientalrepertor01dalr/page/n609',
+		license: 'Public domain',
+		ref: {
+			type: 'webpage',
+			author: 'Dalrymple, A.',
+			date: '1793',
+			title: 'Oriental Repertory',
+			detail: 'Vol. I, pp. 569–570',
+			url: 'https://archive.org/details/orientalrepertor01dalr/page/n609'
+		}
+	},
+	'forrest-1779': {
+		id: 'forrest-1779',
+		name: 'Thomas Forrest: cloth money at Sulu and Maguindanao, 1775–1776',
+		url: 'https://archive.org/details/voyagetonewguine00forr/page/n332',
+		license: 'Public domain',
+		ref: {
+			type: 'webpage',
+			author: 'Forrest, T.',
+			date: '1779',
+			title: 'A Voyage to New Guinea and the Moluccas',
+			detail: 'Pp. 295–296 and 344',
+			url: 'https://archive.org/details/voyagetonewguine00forr/page/n332'
+		}
+	},
 	'pope-1992': {
 		id: 'pope-1992',
 		name: 'Pope: the price of cod at Newfoundland, 1623–1702',

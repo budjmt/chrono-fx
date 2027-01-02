@@ -9,6 +9,14 @@ import type { Currency, Tier, Year } from '../../../src/lib/domain/types.js';
 import { book, citeText, doc, read, wiki, type Citation } from '../cite.js';
 import type { AncientAnchor, AncientSeries } from './ancient.js';
 import { TROY_OUNCE } from './bullion.js';
+import {
+	ACEH_MAS,
+	MAKASSAR_MAS,
+	MALACCA_CASH,
+	MALAY_COINS,
+	PASAI_GOLD,
+	SULU_CLOTH
+} from './malay-coins.js';
 import { COD_UNIT, NEWFOUNDLAND_COD } from './newfoundland-cod.js';
 import { AFRICA_UNITS, GUINEE, UGANDA_COWRIES } from './africa-money.js';
 import {
@@ -49,6 +57,7 @@ import { CROP_UNITS, MARYLAND_TOBACCO, STIPEND_RICE, VIRGINIA_TOBACCO } from './
 export const TRADE_UNITS: Currency[] = [
 	...CROP_UNITS,
 	COD_UNIT,
+	...MALAY_COINS,
 	...AFRICA_UNITS,
 	...AMERICAN_GOODS,
 	...MORE_AMERICAN_GOODS,
@@ -1346,6 +1355,12 @@ export const TRADE_UNIT_SERIES: AncientSeries[] = [
 	{ id: 'X-MDT', hub: 'GBP', reach: 0, anchors: points('X-MDT', MARYLAND_TOBACCO) },
 	// 63 years part the prices of 1702 and 1765.
 	{ id: 'X-NFC', hub: 'GBP', reach: 17, anchors: points('X-NFC', NEWFOUNDLAND_COD) },
+	{ id: 'X-MYC', hub: 'X-PTR', reach: 0, anchors: points('X-MYC', MALACCA_CASH) },
+	{ id: 'X-IDS', hub: 'X-PTR', reach: 0, anchors: points('X-IDS', PASAI_GOLD) },
+	// The rates of 1599–1617 are 3 to 11 years apart, and the next comes 71 years later.
+	{ id: 'X-IDM', hub: 'X-XSD', reach: 11, anchors: points('X-IDM', ACEH_MAS) },
+	{ id: 'X-IDC', hub: 'NLG', reach: 0, anchors: points('X-IDC', MAKASSAR_MAS) },
+	{ id: 'X-PHK', hub: 'X-XSD', reach: 0, anchors: points('X-PHK', SULU_CLOTH) },
 	{ id: 'X-JPS', hub: 'X-JPR', reach: 5, anchors: points('X-JPS', STIPEND_RICE) },
 	{ id: 'X-UGC', hub: 'INR', reach: 0, anchors: points('X-UGC', UGANDA_COWRIES) },
 	{ id: 'X-SNG', hub: 'X-FRR', reach: 0, anchors: points('X-SNG', GUINEE) },

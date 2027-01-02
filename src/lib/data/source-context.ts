@@ -1345,6 +1345,62 @@ export const CONTEXT: Record<
 		tier: 'C',
 		context: 'Iceland’s homespun in 1700–85: ells to the Danish specie dollar.'
 	},
+	'pires-suma': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A Portuguese official at Malacca just after its conquest. He rates the sultans’ tin coins and Pasai’s gold ones in Portuguese money.'
+	},
+	'davis-1600': {
+		group: 'fx',
+		tier: 'D',
+		context: 'An English pilot’s letter: what Aceh’s gold mas was worth in pence when he was there.'
+	},
+	'crosse-1613': {
+		group: 'fx',
+		tier: 'C',
+		context: 'A ship’s purser: how many of Aceh’s gold mas went to the piece of eight.'
+	},
+	'dampier-1705': {
+		group: 'fx',
+		tier: 'C',
+		context: 'A traveller’s account of Aceh: how many gold mas the piece of eight bought.'
+	},
+	'marsden-1783': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'An East India Company officer on Sumatra: what the mas and the Spanish dollar were worth in English money.'
+	},
+	'anderson-acheen': {
+		group: 'fx',
+		tier: 'D',
+		context: 'A British agent’s note on a record of 1820: what Aceh’s mas was worth in dollars.'
+	},
+	'eic-letters': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Letters of English merchants in the East, with the editor’s notes: what Aceh’s mas was worth in reals of eight.'
+	},
+	'tavernier-money': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A French jewel merchant’s description of Asia’s coins, drawn and weighed, with what each passed for.'
+	},
+	'dalrymple-sulu': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'An East India Company officer who lived at Sulu: how its people paid, and what the cloth was reckoned at.'
+	},
+	'forrest-1779': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A sea captain’s account of Sulu and Maguindanao: the price of the cloth they used as money.'
+	},
 	'pope-1992': {
 		group: 'fx',
 		tier: 'C',
