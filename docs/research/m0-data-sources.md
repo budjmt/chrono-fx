@@ -4679,7 +4679,7 @@ The third round, asked for by the user: firmer ground for the Kipchaks, the Oghu
   - A monastery's register from Dunhuang under Tibet, before 848, has sums in _srang_ changed for barley and livestock, at 3.2–3.52 _khal_ of barley to the _srang_ ([Hatate 2025](https://www.jstage.jst.go.jp/article/ilcaajaas/2025/109/2025_89/_article/-char/en), abstract).
   - The realm of Dong Zhan, in the north-east in the 11th century, "mostly keeps Tibet's old customs", and its trade used "the five grains, frankincense, sal ammoniac, felt, and horses and cattle" (其國大抵吐蕃遺俗也 … 市易用五穀、乳香、硇砂、罽毯、馬牛以錢帛: [_Song shi_ 492](https://zh.wikisource.org/wiki/宋史/卷492)). This copy ends 以錢帛, "with coin and silk"; the sense may be "in place of" them, and another edition should be checked. Barley for the five grains is an inference, from the register.
 - **The note** ("Most trade was by barter") stays for 623–639 only.
-- **The _srang_ is not entered.** The Empire's laws set fines and blood money in it ([Dotson 2007](https://www.kingship.indologie.uni-muenchen.de/_assets/articles/dotson2007divination.pdf)), and laws were first written down in 655. He doesn't say of which metal. As a unit of account it was not plain silver by weight. It would be the better answer for 655–848 once it has a value.
+- **The _srang_ is not entered** (superseded 2027-01-01: [the metal is named](#the-srang-at-last-and-a-tanga-of-kashgar-2027-01-01-r-175)). The Empire's laws set fines and blood money in it ([Dotson 2007](https://www.kingship.indologie.uni-muenchen.de/_assets/articles/dotson2007divination.pdf)), and laws were first written down in 655. He doesn't say of which metal. As a unit of account it was not plain silver by weight. It would be the better answer for 655–848 once it has a value.
 
 **Blank states** fell from 27.9% to 27.1% of the map's area times years to 1885 (derived; those with a note count as blank).
 
@@ -4853,6 +4853,37 @@ The user asked what the Xianbei used as money, and whether they used the Han's c
 - **Later:** in the Northern Wei, the state of the Tuoba Xianbei, coins "circulated nowhere" from its start to the Taihe years, 477–499 (魏初至於太和，錢貨無所周流, [_Wei shu_ 110](https://zh.wikisource.org/wiki/魏書/卷110)). The map has silk there to 494.
 - **Not read:** the excavation reports of Sandaowan, Dongdajing and Zhalainuoer; Ma Changshou, _Wuhuan yu Xianbei_ (1962), pp. 177–184, whom Yü cites on their economy and trade. A count of coins by grave, with their place on the body, would show whether they were ornaments.
 
+## The srang at last, and a tanga of Kashgar (2027-01-01, R-175)
+
+**The Tibetan Empire: gold to 848, and silver from 787, both dotted.** The _srang_ was a weight, and the papers name the metal. Three documents in Thomas, [_Tibetan Literary Texts and Documents_ II](https://archive.org/details/in.gov.ignca.8655) (1951), read on the page images:
+
+- **Gold:** plasterers who had disobeyed an order were to pay "three ounces (_srań_) of gold and three loads (_khal_) of vegetables" (_chad pa gser srań gsum_, p. 405, no. 108, Ch. 73.xiii.18, from Dunhuang).
+- **Silver:** "not more than six _srań_ of silver has been levied" (p. 147, among the documents of the Nob region, which is Miran). Thomas queries other words in the passage, but not these.
+- **Copper:** a debt of "one _srań_ of copper", to double if it wasn't paid in time (p. 62, no. 11E, from Mazar Tagh). His word for copper is _dmar_, "red", whose metal is disputed (gold, silver or copper), so copper isn't drawn.
+
+The first is a fine and the second a levy by officials, so both were paid inside the Empire.
+
+- **The years:** the documents carry no date beyond the animal year. Dunhuang was Tibetan from [787 to 848](https://beckassets.blob.core.windows.net/product/toc/11745263/9783447067164_toc_001.pdf) (Taenzer 2012, the title), and Miran's documents are of the [8th and 9th centuries](https://en.wikipedia.org/wiki/Miran_fort). Silver starts at 787 by analogy with Dunhuang (inference). It may be older.
+- **Gold** was drawn to 799 and gave way to silk. It now runs beside silk to 848. Its evidence before 787 is as it was.
+- **This settles the question of the _srang_ as a currency of its own.** With the metal named it is gold or silver by weight, which the map has already. What a _srang_ weighed isn't needed. The bare _srang_ and the _dmar srang_ of the contracts stay open.
+- **Not settled:** the law on hunting accidents (PT 1071/1072). Pirie ([Oxford](https://ora.ox.ac.uk/objects/uuid:95fa943e-108b-4f78-a1a4-659d2d464b06)) describes its compensations by class, but gives no unit.
+
+**The Chagatai Khanate, 1429–1462: the Timurid tanga (`X-XTT`), dotted.**
+
+- **Its own silver:** Esen Buqa II, khan from 1429 to 1462, struck a tanka "closely modeled after a post-reform tanka of the Timurid Shahrukh", without mint or date, or at Kashgar in 854 AH, 1450 (Album, [_Checklist_](https://www.stevealbum.com/pdfs/ChecklistOfIslamicCoins3rdEdition2011Free.pdf), 2011, p. 217, type F2013, rated RRR, very rare). Numista's 5.11 g for one of them, seen in a search extract only, fits Shah Rukh's 5.15 g.
+- **Its own copper:** Kashgar struck _dangi_ dated 850 AH, 1446 ([ONS Newsletter 163](https://www.orientalnumismaticsociety.org/archive/ONS_163.pdf), 2000, pp. 15–16; the date is partly restored).
+- **In use together:** a hoard from Osh had 46 coins of Kashgar among 251, most of them Bukhara's. They passed "at the same time" as the Timurids' in the markets of Osh ([_Numismatic heritage of Kyrgyzstan_](https://karahanid.com/node/33), after Masson 1960). Another account dates the hoard's coins, Kashgar's among them, to [1420–1459](https://open.kg/about-kyrgyzstan/history/historical-records/chagatai-ulus-haidu-state-mogulistan/36293-torgovlya-naseleniya-mogulistana-i-mogulii.html).
+- **The limit:** the silver is very rare, and the herders of the north may have seen little of it. Hence the dots. No price inside the khanate was found. Mirza Haidar's [_Tarikh-i-Rashidi_](https://archive.org/details/tarikhirashidia00rossgoog) says that the peasantry of Khotan and Kashgar "pay their taxes to him yearly", and names no money.
+- **Still blank:** 1371–1428, for which no silver of its own was found; and Moghulistan, 1463–1518. Its khan Mahmud struck coins at Tashkent in 1493–94, but the borders give Tashkent to the Kazakh Khanate in those years.
+
+**The Kakatiyas, back to 1205** (`X-INU`, from 1228). In Śaka 1127, 1205–06, one Keti Setti gave "12 Gokana-gadyanas for a perpetual lamp" in the temple at Velpuru, Guntur district ([_South Indian Inscriptions_ X](https://www.whatisindia.com/inscriptions/south_indian_inscriptions/volume10/kakatiya_dynasty.html), no. 244, the editors' summary). The place is inside the kingdom as it is drawn. This _gadyāṇa_ bears a name of its own, Gokana, and its weight isn't known, so the value is still the Yadavas'. It is the earliest payment in coin among the volume's Kakatiya records, which begin in 1185. 1177–1204 stays blank.
+
+**The Maya before 600: looked at again and left.** What was found on cacao and cloth as money starts in the 7th century: Calakmul's market murals, then tribute scenes from 691 (reports of Baron 2018). The article itself wasn't read.
+
+**Also searched without result:** Mirza Haidar's history, for prices, wages and fines among the Moghuls and Kazakhs of 1463–1547. He values a silver _shahrukhi_ at one mithqal, but in an account of India, and his captives are ransomed with brides. And the Tibetans of 850–999, for gold paid among themselves.
+
+**Would strengthen it:** Takeuchi, _Old Tibetan Contracts_ (1995), on _dmar_; Dotson, "Introducing Early Tibetan Law" (2015), for the unit of the fines; Masson's paper on the Osh hoard (_Epigrafika Vostoka_ XIII, 1960); Baron in the _Journal of Anthropological Archaeology_ (2018).
+
 ## Kashgar's dirham and al-Hira (2027-01-01, R-175)
 
 **The Eastern Karakhanid dirham (`X-XEK`), 1046–1138, dotted.** The user's decision: add it, with a rate if one can be found. One was found for 1062–1068 alone.
@@ -4908,7 +4939,7 @@ The user asked what the Xianbei used as money, and whether they used the Han's c
 - **1228,** Warangal: merchants' dues by the māḍa of goods, and a grant in "Ciravida-gadyanas" (_Epigraphia Telanganica_ II, no. 151).
 - **1244–45,** Motupalli: Ganapati's own tariff on sea trade, in gadyāṇas and a smaller coin ([_Epigraphia Indica_ XII](https://jainqq.org/pagetext/Epigraphia_Indica_Vol_12/032566/238), p. 197).
 - **1269, 1278, 1296, 1321:** dues by the māḍa, a gadyāṇa a month to a temple, a tax of 80 māḍas a year, 10 māḍas of sales tax ([_Epigraphia Telanganica_ III](https://www.mcrhrdi.gov.in/images/epigraphia/Vol-III.pdf), nos. 24, 58, 163 and 309).
-- **The value is the Yadavas',** next door. The Kakatiya coin's own weight isn't settled; the same volume (p. 214) calls it "a coin in base gold" of ten small coins. The map's note says so. 1177–1227 stays blank.
+- **The value is the Yadavas',** next door. The Kakatiya coin's own weight isn't settled; the same volume (p. 214) calls it "a coin in base gold" of ten small coins. The map's note says so. 1177–1227 stays blank (from 1205 it was filled the same day, [above](#the-srang-at-last-and-a-tanga-of-kashgar-2027-01-01-r-175)).
 
 **The Eastern Karakhanids, 1046–1138: shown to be money, but without a value, so not drawn.** Land at Yarkand was sold between private people for dirhams or _yarmaqs_: 800 yarmaqs (late 11th century), [500 dirhams "in the currency of Kāshgar"](https://www.invisible-east.org/corpus/150/) (1096), 4,600 (1114) and [27,000 "of the currency of the cities of Kāšġar and Yārkanda"](https://www.invisible-east.org/corpus/139/) (1135). That meets the rule on payment among themselves. No weight or metal was found for the coin. A currency without a value needs the user's decision (`build-summary.test.ts`). **Corrected the same day:** a sum of 700 in 1112, listed here at first, is of gold by the dirham's weight and not of coins. **Now drawn:** see [Kashgar's dirham](#kashgars-dirham-and-al-hira-2027-01-01-r-175).
 
@@ -4948,7 +4979,7 @@ The user asked what the Xianbei used as money, and whether they used the Han's c
 
 **Kazakhs.** Levshin's account of the laws kept under Tauke (khan from about 1680) is now on the page of the Kazakh sheep: a thousand sheep for a man's life, and a yearly twentieth of a man's goods to the khan and the chiefs ([French edition of 1840](https://archive.org/details/b33488174), pp. 399–401). It shows payment among themselves and to their own rulers. The sheep's years don't change. The blank of 1468–1599 stays: Kazakhs told him that the laws were much older than Tauke, but nothing dates them.
 
-**The Chagatai Khanate, 1371–1462: still blank.** A dealer's [lot of five silver coins](https://www.spink.com/lot/CSS82C002128) of about 1425 and 1437, found near the Ili, shows that coins were struck. It gives no weights. Numista lists a tanka of Kashgar of 1450 at 5.11 g, seen only in a search extract, as its site refuses scripts.
+**The Chagatai Khanate, 1371–1462: still blank** (1429–1462 was filled the same day, [above](#the-srang-at-last-and-a-tanga-of-kashgar-2027-01-01-r-175)). A dealer's [lot of five silver coins](https://www.spink.com/lot/CSS82C002128) of about 1425 and 1437, found near the Ili, shows that coins were struck. It gives no weights. Numista lists a tanka of Kashgar of 1450 at 5.11 g, seen only in a search extract, as its site refuses scripts.
 
 ## Gold shillings, dollars and the price of rice (2027-01-01, R-175)
 

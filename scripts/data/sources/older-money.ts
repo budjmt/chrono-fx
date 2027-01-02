@@ -2599,6 +2599,11 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 				'After they had eaten, one of the Meerzas of the lord came with a silver basin, full of their silver coins, called Tagaes ; and they scattered them over the ambassadors, and over the rest of the company',
 				'They also put hats on their heads, and gave them a bag containing one thousand five hundred bits of silver, being money which they call tangaes, each piece worth two silver rials.'
 			]
+		),
+		read(
+			'Album, S. (2011). Checklist of Islamic Coins, 3rd edition, p. 217, on the tanka of Isan Buqa II, khan of the eastern Chaghatayids, 1429–1462',
+			'https://www.stevealbum.com/pdfs/ChecklistOfIslamicCoins3rdEdition2011Free.pdf',
+			'Type closely modeled after a post-reform tanka of the Timurid Shahrukh (#2405), normally without mint & date (specimens in the Beijing Museum) or Kashghar 854 (Zeno-30132).'
 		)
 	],
 	[

@@ -774,8 +774,9 @@ export const ALSO: Record<
 		// cut and weighed, beside small bronze coins
 		['h:Chu', -321, -223, true],
 		['h:Hunnic Empire', 430, 468, true],
-		// Sent to the Tang as a bride-gift about 640 and 702, and gathered as tax in 708–709; then silk (X-XSK)
-		['h:Tibetan Empire', 640, 799, true],
+		// Sent to the Tang as a bride-gift about 640 and 702, gathered as tax in 708–709, and set as a fine at
+		// Dunhuang, which was Tibetan from 787 to 848; then beside silver, and silk (X-XSK)
+		['h:Tibetan Empire', 640, 848, true],
 		['h:Tibetans', 1000, 1259, true],
 		['h:Tibet', 1363, 1649, true],
 		// Its king taxed each load of salt, copper and goods in gold, and left the gold dust to the people
@@ -935,6 +936,8 @@ export const ALSO: Record<
 		['h:Kingdom of Judah', -999, -599],
 		['h:Neo-Assyrian Empire', -716, -608, true],
 		['h:Khmer Empire', 1296, 1297, true],
+		// Levied by the srang, in a letter from the fort at Miran ("The srang at last" there)
+		['h:Tibetan Empire', 787, 848, true],
 		// By the klyap, or tical: in inscriptions from 1196, then in royal orders ("Known money, third round")
 		['h:Pagan Kingdom', 1196, 1293, true],
 		['h:Toungoo Dynasty', 1649, 1750, true],
@@ -1032,7 +1035,9 @@ export const ALSO: Record<
 		['h:Timurid Empire', 1406, 1507, true],
 		// Their own, of the same weight
 		['h:Qara Qoyunlu', 1440, 1467, true],
-		['h:Aq Qoyunlu', 1453, 1497, true]
+		['h:Aq Qoyunlu', 1453, 1497, true],
+		// Esen Buqa II's, after Shah Rukh's; Kashgar's copper passed at Osh beside Bukhara's ("The srang at last")
+		['h:Chagatai Khanate', 1429, 1462, true]
 	],
 	'X-XKB': [['h:Chagatai Khanate', 1318, 1370, true]],
 	'X-XSH': [
@@ -1139,7 +1144,7 @@ export const ALSO: Record<
 		['h:Hoysala Kingdom', 1111, 1351, true],
 		['h:Yadava Dynasty', 1188, 1311, true],
 		// Dues on trade, land and shops in gadyāṇas and māḍas, in dated inscriptions of four reigns from 1228 to 1321
-		['h:Kakatiya Dynasty', 1228, 1321, true]
+		['h:Kakatiya Dynasty', 1205, 1321, true]
 	],
 	'X-UAC': [
 		// Before the khanate's borders are known
@@ -1913,8 +1918,9 @@ export const AREA_NOTES: Record<CurrencyId, MapNote> = {
 		url: 'https://www.invisible-east.org/corpus/139/'
 	},
 	'X-INU': {
-		text: 'In the Kakatiya kingdom, 1228–1321, inscriptions set taxes and dues in gadyāṇas, also called māḍas: on sea trade in 1244, for example, and a local tax of 80 māḍas a year in 1296. The weight of the Kakatiyas’ own gold coins isn’t settled. The value here is that of the Yadavas’ coins, next door.',
-		source: 'Epigraphia Indica XII, p. 197, and Epigraphia Telanganica III',
+		text: 'In the Kakatiya kingdom, 1205–1321, inscriptions record gifts, taxes and dues in gadyāṇas, also called māḍas: 12 for a temple lamp in 1205, dues on sea trade in 1244, and a local tax of 80 a year in 1296. The weight of the Kakatiyas’ own gold coins isn’t settled. The value here is that of the Yadavas’ coins, next door.',
+		source:
+			'Epigraphia Indica XII, p. 197, Epigraphia Telanganica III, and South Indian Inscriptions X, no. 244',
 		url: 'https://jainqq.org/pagetext/Epigraphia_Indica_Vol_12/032566/238'
 	},
 	'X-KGK': {

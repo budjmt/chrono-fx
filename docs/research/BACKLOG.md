@@ -8341,17 +8341,17 @@ P3 · Suited to: Claude Code · Origin: the user (2026-12-29), after R-166
 - **Done 2027-01-01, the sixteenth round:** Newfoundland's dried cod (`X-NFC`, 1681–1901) with its prices; the laws kept under Tauke Khan for the Kazakh sheep ([evidence](m0-data-sources.md#newfoundlands-cod-2027-01-01-r-175)). Would strengthen it: Palliser's _Remarks_ of 1765.
 - **Done 2027-01-01, the seventeenth round:** the cod's prices for 1700–75, from the commodores' returns and Lydon's table; the Deccan gadyāṇa over the Kakatiyas, 1228–1321 ([evidence](m0-data-sources.md#cod-from-1700-to-1775-the-kakatiyas-and-kashgar-2027-01-01-r-175)).
 - **Done 2027-01-01, the eighteenth round:** the Eastern Karakhanids' dirham (`X-XEK`, 1046–1138), by the user's decision, with a value for 1062–1068 only; the Sasanian drachm at al-Hira under its last king, 580–601 ([evidence](m0-data-sources.md#kashgars-dirham-and-al-hira-2027-01-01-r-175)). Would strengthen it: the metal and weight of Kashgar's own coins.
+- **Done 2027-01-01, the nineteenth round:** gold to 848 and silver from 787 for the Tibetan Empire, from documents that name the metal of the _srang_; the Timurid tanga in the Chagatai Khanate, 1429–1462, which struck its own; the Deccan gadyāṇa in the Kakatiya kingdom from 1205, not 1228 ([evidence](m0-data-sources.md#the-srang-at-last-and-a-tanga-of-kashgar-2027-01-01-r-175)). Would strengthen it: Takeuchi's _Old Tibetan Contracts_ on the _dmar srang_.
 - **Next, the largest first** (millions of km² times years, derived):
-  - The _srang_ of the Tibetan Empire, 655–848, in place of gold and silk: it needs a value through goods, not metal, and Dotson's _Old Tibetan Annals_ for the laws.
   - Tin among the Ghuzz at Saqsin, about 1131–53 (al-Gharnati), and what his _danik_ was.
   - Kush (461) and the Indus (464): only if new evidence turns up.
-  - The Maya before 600 (417): cacao and cloth.
+  - The Maya before 600 (417): cacao and cloth. Baron's article of 2018 is still to be read.
   - Scythia, 650–224 BCE (377, a note since 2027-01-01): Lucian's _Toxaris_, Khazanov, and what the arrowhead money was worth.
   - The Rouran, 402–422 and 515–554 (307, nothing in the southern histories); the Kazakhs, 1468–1599 (288): Ibn Ruzbihan shows trade only, and their laws, which reckon in sheep, can't be dated before Tauke (about 1680).
   - Alodia, 347–1506 (287): Welsby's reports on Soba and al-Aswani says nothing of its money (read 2027-01-01); Wadai before 1811; the Minaeans; the Lakhmids before 580 (110).
   - The Kimeks before 1055 (438): Gardizi, on sable given for salt.
   - Aceh's gold _mas_, from 1516: four to the Spanish dollar in the early 17th century; its weight and gold.
-  - More states with coins: the Chagatai Khanate after 1370 (156; coins of about 1425–50 are known, but no weight was read at its source), the Maitrakas (72; no fineness), the Indo-Parthians (45; no assay), the Kakatiyas before 1228; and a value for spades and knives.
+  - More states with coins: the Chagatai Khanate, 1371–1428, and Moghulistan, 1463–1518 (92; coins of Tashkent only), the Maitrakas (72; no fineness), the Indo-Parthians (45; no assay), the Kakatiyas before 1205; and a value for spades and knives.
 - **Acceptance:** S1–S3; each state is drawn with cited evidence, dotted where it shows payment and not price, or stays blank with what was searched.
 
 <a id="r-176"></a>

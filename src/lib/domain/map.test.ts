@@ -693,9 +693,15 @@ it('has herds on the steppe after antiquity, up to the bodo', () => {
 	expect(stateNoteAt(map, 'h:Nogai Horde', 1700)).toBeDefined();
 });
 
-it('has gold, silk and gold again in Tibet, with none known between', () => {
-	expect(refs('XAU', 700)).toContain('h:Tibetan Empire');
-	expect(refs('XAU', 800)).not.toContain('h:Tibetan Empire');
+it('has the eastern Chagatai khan’s own tanga, after Shah Rukh’s, in his reign alone', () => {
+	for (const year of [1428, 1463]) expect(refs('X-XTT', year)).not.toContain('h:Chagatai Khanate');
+	for (const year of [1429, 1462]) expect(refs('X-XTT', year)).toContain('h:Chagatai Khanate');
+});
+
+it('has gold, silver and silk in Tibet, then gold again, with none known between', () => {
+	for (const year of [700, 800, 848]) expect(refs('XAU', year)).toContain('h:Tibetan Empire');
+	expect(refs('XAG', 786)).not.toContain('h:Tibetan Empire');
+	for (const year of [787, 848]) expect(refs('XAG', year)).toContain('h:Tibetan Empire');
 	expect(refs('X-XSK', 800)).toContain('h:Tibetan Empire');
 	for (const id of ['X-XBL', 'X-XHO']) expect(refs(id, 970)).not.toContain('h:Tibetans');
 	expect(refs('XAU', 1000)).toContain('h:Tibetans');
@@ -717,8 +723,8 @@ it('has the coins of states that struck their own', () => {
 	expect(refs('X-XKH', 1000)).toContain('h:Chola Empire');
 	expect(refs('X-PKJ', 1150)).toEqual(['h:Ghaznavid Empire']);
 	expect(refs('X-INU', 1200)).toEqual(['h:Hoysala Kingdom', 'h:Yadava Dynasty']);
-	expect(refs('X-INU', 1227)).not.toContain('h:Kakatiya Dynasty');
-	for (const year of [1228, 1321]) expect(refs('X-INU', year)).toContain('h:Kakatiya Dynasty');
+	expect(refs('X-INU', 1204)).not.toContain('h:Kakatiya Dynasty');
+	for (const year of [1205, 1321]) expect(refs('X-INU', year)).toContain('h:Kakatiya Dynasty');
 	expect(refs('X-INU', 1322)).not.toContain('h:Kakatiya Dynasty');
 	expect(refs('X-UAC', 1445)).toEqual(['r:UA-43']);
 	expect(refs('X-UAC', 1600)).toEqual(['h:Crimean Khanate']);
