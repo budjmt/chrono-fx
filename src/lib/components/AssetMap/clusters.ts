@@ -159,11 +159,19 @@ export interface Shape {
 }
 export const heightOf = (quarters: Quarters) => 4 + 3.5 * quarters;
 
-/** A peaked tag with a hole for its string. */
-const tag = (h: number): Shape => ({
-	path: `M-3.9 0V${3.4 - h}L-1.5 ${-h}H1.5L3.9 ${3.4 - h}V0Z`,
-	detail: `M-1.3 ${3.5 - h}a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0Z`
-});
+/** An auction paddle: a round head on a thin handle, unlike the padlock's block. */
+const paddle = (h: number) => {
+	/** The head of the shortest is smaller, which leaves it a handle. */
+	const r = Math.min(4.4, (h - 1.7) / 2);
+	const middle = r - h;
+	const neck = middle + Math.sqrt(r * r - 1);
+	const at = (x: number, y: number) => `${(x * r) / 4.4} ${middle + (y * r) / 4.4}`;
+	return {
+		path: `M-1 0V${neck}A${r} ${r} 0 1 1 1 ${neck}V0Z`,
+		/** A tick: sold. */
+		tick: `M${at(-2.6, 0.1)}L${at(-1.7, -0.9)}L${at(-0.7, 0.2)}L${at(1.8, -2.3)}L${at(2.7, -1.3)}L${at(-0.7, 2.1)}Z`
+	};
+};
 
 /** Each kind's shape at a height, and its colour's name in AssetMap's styles. */
 export const SYMBOLS: Record<
@@ -205,9 +213,16 @@ export const SYMBOLS: Record<
 		}),
 		colour: '--ev-held'
 	},
-	/** A price tag. */
-	sold: { shape: tag, colour: '--ev-sold' },
-	'sale ordered': { shape: tag, colour: '--ev-sold', open: true },
+	/** An auction paddle, and without its tick until the sale is known. */
+	sold: {
+		shape: (h) => ({ path: paddle(h).path, detail: paddle(h).tick }),
+		colour: '--ev-sold'
+	},
+	'sale ordered': {
+		shape: (h) => ({ path: paddle(h).path, detail: '' }),
+		colour: '--ev-sold',
+		open: true
+	},
 	/** An arrow that turns back. */
 	returned: {
 		shape: (h) => {
