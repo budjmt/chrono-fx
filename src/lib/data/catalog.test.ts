@@ -684,7 +684,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-SBP': '£',
 			'X-PMF': 'fr.',
 			'X-EGM': 'دينار',
-			'X-EGF': 'دينار',
+			'X-EGF': 'ينر',
 			'X-EGD': '𐅂',
 			'X-XAR': '𐅂',
 			'X-KRJ': '兩',

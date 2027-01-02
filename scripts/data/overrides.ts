@@ -21174,6 +21174,16 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		)
 	},
 	// R-057
+	'X-EGF': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Receipt for poll tax, el-Ashmunein (Egypt), 8 July 1036, Papyrus Erzherzog Rainer no. 7379, line 1, on the photograph in Karabacek, Mittheilungen aus der Sammlung der Papyrus Erzherzog Rainer II/III (Vienna, 1887), plate III, no. 5; his reading, p. 170',
+			'https://archive.org/details/mitteilungenausd23karauoft/page/n183',
+			'Die Sigle für دينر enthält nur den contrahirten Zug von ينر mit Weglassung des د'
+		)
+	},
+	// R-057
 	'X-MMS': {
 		position: 'after',
 		space: true,
@@ -25134,13 +25144,18 @@ export const CITED_SYMBOLS: Record<
 	},
 	// R-057
 	'X-EGF': {
-		symbol: 'دينار',
+		symbol: 'ينر',
 		cite: read(
+			'Receipt for poll tax, el-Ashmunein (Egypt), 8 July 1036, Papyrus Erzherzog Rainer no. 7379, line 1, on the photograph in Karabacek, Mittheilungen aus der Sammlung der Papyrus Erzherzog Rainer II/III (Vienna, 1887), plate III, no. 5; his reading, p. 170',
+			'https://archive.org/details/mitteilungenausd23karauoft/page/n183',
+			'Die Sigle für دينر enthält nur den contrahirten Zug von ينر mit Weglassung des د'
+		),
+		also: read(
 			'Cambridge University Library, T-S Misc.22.280 verso: a receipt for land tax (kharāj), Egypt, 4 Shaʿbān 438 AH (3 February 1047), line 5, read on the image with Geoffrey Khan’s transcription (Princeton Geniza Project, document 35282)',
 			'https://cudl.lib.cam.ac.uk/view/MS-TS-MISC-00022-00280/2',
 			'ومبلغه من العين اثنا عشر دينارا'
 		),
-		note: 'The word itself, after the number: “twelve dinars”. No shorter sign was found.'
+		note: 'A clerk’s sign for dinar, before the sum: the end of the word in one joined stroke, without its first letter. Another receipt, of 1047, writes the word in full (دينار).'
 	},
 	// R-057
 	'X-EGD': {

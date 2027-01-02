@@ -4998,6 +4998,14 @@ Looked for and not used:
 - **Nummus (X-XRN):** "N XLII" is on the Vandals' bronze (Wroth, 1911), another kingdom's coin.
 - **Hungarian denár (X-HUA):** no "den." in Theiner's _Vetera monumenta_, vol. 2, by its text layer.
 
+The same day, the dinars and dirhams that have only the whole word:
+
+- **Changed, Fatimid dinar (X-EGF) `ينر`**, in place of the whole word. It is the sign on a poll-tax receipt of 1036: the end of the word in one stroke, without its first letter. Karabacek (1887, p. 170) says
+  several papers confirm it, and it is clear on his plate III, no. 5.
+- **Abbasid and Umayyad dirham (X-XAH, X-XDH):** no sign for the dirham in Karabacek's volumes of 1887, or in vols 3–5 of Grohmann's _Arabic Papyri in the Egyptian Library_, whose scans
+  `grohmann-arabic-papyri-in-the-egyptian-library-vol.-3.-administrative-texts` and the next two are open. Searched by text layer only, and it is poor.
+- **Not searched:** the Ayyubid and Mamluk, Maghribi, Ilkhanid and Rasulid coins, and the later rials, rupees and tengas. Lead: the accountants' siyaq script, for the tūmān and the Ilkhanid dinar.
+
 Blocked or down: Nakala (no answer that day; its ostraca HGV 24005 and 29692 have the drachma sign), papyri.uni-koeln.de (refuses), digi.ub.uni-heidelberg.de (bot check).
 
 <a id="r-058"></a>
