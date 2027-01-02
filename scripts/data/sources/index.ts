@@ -7423,9 +7423,39 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/northwestcompan00davigoog'
 		}
 	},
+	'carlos-1981': {
+		id: 'carlos-1981',
+		name: 'Carlos: “fine” beaver at the Hudson’s Bay Company’s sales in London, 1804–08',
+		url: 'https://www.cambridge.org/core/journals/journal-of-economic-history/article/causes-and-origins-of-the-north-american-fur-trade-rivalry-18041810/F2B6B70FE77B8080CB03065CCCE5724A',
+		license: 'Copyright; figures cited as facts, with a short quote',
+		ref: {
+			type: 'article',
+			author: 'Carlos, A.',
+			date: '1981',
+			title: 'The Causes and Origins of the North American Fur Trade Rivalry: 1804–1810',
+			container: 'Journal of Economic History',
+			volume: '41(4)',
+			pages: '777–794',
+			url: 'https://www.cambridge.org/core/journals/journal-of-economic-history/article/causes-and-origins-of-the-north-american-fur-trade-rivalry-18041810/F2B6B70FE77B8080CB03065CCCE5724A'
+		}
+	},
+	'hbc-token-letter': {
+		id: 'hbc-token-letter',
+		name: 'Hudson’s Bay Company, letter on its Made Beaver tokens: their value as late as 1910',
+		url: 'https://www.coinbooks.org/v22/esylum_v22n01a26.html',
+		license: 'Copyright; one figure cited as a fact, with a short quote',
+		ref: {
+			type: 'webpage',
+			author: 'Hudson’s Bay Company',
+			title: 'H.B.C. “Made Beavers” (undated letter, transcribed in January 2019)',
+			container: 'The E-Sylum, 22(1)',
+			url: 'https://www.coinbooks.org/v22/esylum_v22n01a26.html',
+			retrieved: '2027-01-02'
+		}
+	},
 	'gray-1809': {
 		id: 'gray-1809',
-		name: 'Gray, Letters from Canada (1809): beaver skins shipped to Britain, 1803–05',
+		name: 'Gray, Letters from Canada (1809): beaver skins shipped to Britain, 1803',
 		url: 'https://archive.org/details/lettersfromcanad00gray_0',
 		license: 'Public domain',
 		ref: {

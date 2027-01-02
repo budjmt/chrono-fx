@@ -1988,6 +1988,18 @@ export const CONTEXT: Record<
 		tier: 'D',
 		context: 'Japan: the koku of stipend rice at Edo in gold ryō in 1866.'
 	},
+	'carlos-1981': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Made Beaver in 1804–07: London prices of a higher grade of beaver, brought down to the usual grade by the two prices of 1808.'
+	},
+	'hbc-token-letter': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Made Beaver in 1896–1907: the company’s own later recollection that its tokens were worth about 50 cents until about 1910.'
+	},
 	'hope-2016': {
 		group: 'fx',
 		tier: 'D',
@@ -2065,7 +2077,7 @@ export const CONTEXT: Record<
 	'gray-1809': {
 		group: 'fx',
 		tier: 'D',
-		context: 'The Made Beaver in 1803–05: a beaver skin’s value at Quebec, bound for Britain.'
+		context: 'The Made Beaver in 1803: a beaver skin’s value at Quebec, bound for Britain.'
 	},
 	'mcloughlin-1941': {
 		group: 'fx',

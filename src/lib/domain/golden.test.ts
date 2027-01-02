@@ -273,22 +273,25 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 		near(of('X-MBV', 1802, 'GBP'), 62 / 3 / 20, 1e-4);
 		// From 1837 a fixed unit of the company's accounts: 2 shillings, in the years between its witnesses too (R-174).
 		for (const y of [1849, 1855, 1872, 1883]) near(of('X-MBV', y, 'GBP'), 2 / 20, 1e-4);
-		near(of('X-MBV', 1804, 'GBP'), 16.8 / 20, 1e-4);
-		// 1806–07 between London's prices of 1802 and 1808, not from Quebec's of 1803–05.
-		const [y1802, y1808] = [62 / 3 / 20, ((22 + 1 / 12) * 1.25) / 20];
-		near(of('X-MBV', 1807, 'GBP'), y1802 * (y1808 / y1802) ** (5 / 6), 1e-4);
+		near(of('X-MBV', 1803, 'GBP'), 16.8 / 20, 1e-4);
+		// 1804–07: "fine" beaver in London, 21s 7d to 28s 7d, at 1808's proportion of the good grade to it, 22s 1d to 27s 1d.
+		const good = ((22 + 1 / 12) * 1.25) / 20 / (27 + 1 / 12);
+		near(of('X-MBV', 1804, 'GBP'), (21 + 7 / 12) * good, 1e-4);
+		near(of('X-MBV', 1806, 'GBP'), (28 + 7 / 12) * good, 1e-4);
+		near(of('X-MBV', 1807, 'GBP'), (27 + 11 / 12) * good, 1e-4);
 		near(of('X-MBV', 1818, 'GBP'), 30 / 20, 1e-4);
 		near(of('X-MBV', 1820, 'GBP'), 25 / 20, 1e-4);
 		// A skin's price to 1836, and the company's unit after.
 		for (const y of [1828, 1836]) near(of('X-MBV', y, 'GBP'), (37 + 10 / 12) / 20, 1e-4);
 		for (const y of [1837, 1845, 1851]) near(of('X-MBV', y, 'GBP'), 2 / 20, 1e-4);
-		for (const y of [1775, 1791, 1812, 1823, 1900])
+		for (const y of [1775, 1791, 1812, 1823])
 			expect(run(1, 'X-MBV', y, 'GBP', y, 'cti')).toMatchObject({ tier: 'E' });
-		for (const y of [1855, 1873])
+		for (const y of [1804, 1807, 1855, 1873, 1900])
 			expect(run(1, 'X-MBV', y, 'GBP', y, 'cti')).toMatchObject({ tier: 'D' });
 		for (const y of [1862, 1868, 1878]) near(of('X-MBV', y, 'GBP'), 2 / 20, 1e-4);
 		expect(run(1, 'X-MBV', 1864, 'GBP', 1864, 'cti')).toMatchObject({ tier: 'C' });
-		for (const y of [1888, 1889, 1894, 1895]) near(of('X-MBV', y, 'GBP'), 0.5 / 4.8667, 1e-4);
+		for (const y of [1888, 1889, 1894, 1895, 1896, 1907])
+			near(of('X-MBV', y, 'GBP'), 0.5 / 4.8667, 1e-4);
 		near(of('X-MBV', 1908, 'GBP'), 1 / 3 / 4.8667, 1e-4);
 	});
 

@@ -465,6 +465,17 @@ const HOPE_BEAVER: [Year, number, boolean][] = [
 	[1801, 10 + 4 / 12, false],
 	[1808, 22 + 1 / 12, true]
 ];
+/**
+ * Shillings for "fine" beaver, a higher grade, from the company's auction catalogues. Good parchment beaver is
+ * taken to have kept the proportion to it that it had in 1808: 22s 1d to 27s 1d.
+ */
+const FINE_BEAVER: [Year, number][] = [
+	[1804, 21 + 7 / 12],
+	[1805, 23.75],
+	[1806, 28 + 7 / 12],
+	[1807, 27 + 11 / 12]
+];
+const PARCHMENT_TO_FINE = (22 + 1 / 12) / (27 + 1 / 12);
 /** A skin's weight in pounds, and the most given for it: what a price by the pound is multiplied by. */
 const SKIN_POUNDS = 1.25;
 const HEAVY_SKIN_POUNDS = 1.5;
@@ -529,6 +540,26 @@ const BEAVER: Point[] = [
 			)
 		]
 	})),
+	...FINE_BEAVER.map(([year, fine]): Point => {
+		const s = fine * PARCHMENT_TO_FINE;
+		return {
+			years: [year, year],
+			value: perPound(s * SKIN_POUNDS),
+			low: perPound(s * HEAVY_SKIN_POUNDS),
+			high: perPound(s),
+			tier: 'D',
+			source: 'carlos-1981',
+			how: `“Fine” beaver, a higher grade, made ${shillings(fine)} at the Hudson’s Bay Company’s sales in London in ${year}. In 1808 it made 27s 1d and good parchment beaver 22s 1d. At that proportion the good grade made ${shillings(s)} in ${year}, taken as a pound’s price (inference): ${shillings(s * SKIN_POUNDS)} for a skin of 1¼ lb (derived).${year === 1804 || year === 1805 ? ' At Quebec, before the sale in London, a skin was put at 16s 10d on average in 1803–05.' : ''}`,
+			cites: [
+				read(
+					'Carlos, A. (1981). The Causes and Origins of the North American Fur Trade Rivalry: 1804–1810. Journal of Economic History, 41(4), n. 28',
+					'https://www.cambridge.org/core/journals/journal-of-economic-history/article/causes-and-origins-of-the-north-american-fur-trade-rivalry-18041810/F2B6B70FE77B8080CB03065CCCE5724A',
+					'Fine beaver prices were: 1804, 21/7; 1805, 23/9; 1806, 28/7; 1807, 27/11; 1808, 27/1.'
+				),
+				HOPE(174, 'the average price that the Company received for one parchment beaver skin')
+			]
+		};
+	}),
 	...NWC_INVOICES.map(([year, skins, pounds]): Point => ({
 		years: [year, year],
 		value: skins / pounds,
@@ -556,7 +587,7 @@ const BEAVER: Point[] = [
 		]
 	},
 	{
-		years: [1803, 1805],
+		years: [1803, 1803],
 		value: perPound((14 * 4 * 0.9) / 3),
 		// Quebec's value: the London prices either side join without it.
 		alone: true,
@@ -719,6 +750,24 @@ const BEAVER: Point[] = [
 				ia('onsnowshoestobar00whituoft', 'n177'),
 				'is equal to about fifty cents, though it fluctuates throughout the country'
 			)
+		]
+	},
+	{
+		years: [1896, 1907],
+		value: 4.8667 * 2,
+		low: 4.8667 * 2,
+		high: 4.8667 * 4,
+		region: 'unit',
+		tier: 'D',
+		source: 'hbc-token-letter',
+		how: 'About 50 cents, as in 1888–95. A letter the Hudson’s Bay Company sent out in the mid-20th century says its tokens were still used in some districts as late as 1910, “valued at about fifty cents”. On the Athabasca about 1908 they went for 25 to 50 cents. In sterling at 4.8667 dollars to the pound (derived).',
+		cites: [
+			read(
+				'Hudson’s Bay Company, letter on its Made Beaver tokens, undated (1940s or 1950s by its editor); transcribed in The E-Sylum, 22(1), 6 January 2019',
+				'https://www.coinbooks.org/v22/esylum_v22n01a26.html',
+				'when they were valued at about fifty cents'
+			),
+			doc('russell-1898', 'fixed value equivalent to about fifty cents in Canadian money')
 		]
 	},
 	{

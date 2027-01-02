@@ -8524,8 +8524,8 @@ pan to 4 kahans 10 pan to the rupee.
   discount before 1816 as for the other islands. His "exchange with London is generally about 200 per cent" has no date, so it is only a check. The rise to 10s falls between
   1821 and 1825, which stays E for 1822–24. His facts could be some years older than the book.
 - **The Made Beaver (`X-MBV`), 1848–50, 1852–61, 1869–77 and 1879–87, D** (was E). The app already had it at 2 shillings or 50 cents in 1841–47, 1851, 1862–68,
-  1878 and 1888–95, by eleven witnesses. From 1837 it was a fixed unit of the company's accounts, not a skin's price, so the years between keep it. 1896–1907 stay E: by
-  1908 it was nearer 33 cents.
+  1878 and 1888–95, by eleven witnesses. From 1837 it was a fixed unit of the company's accounts, not a skin's price, so the years between keep it. 1896–1907 were filled
+  later the same day ([below](#the-made-beaver-in-180407-and-18961907-2027-01-02-r-174)).
 
 ## Chinese cash, 1800–1869, and the złoty of Prussian Warsaw (2027-01-02, R-174)
 
@@ -9141,3 +9141,18 @@ The price of a quintal (`X-NFC`), for years that were joined, E. All the pages w
 - **Not used:** Bonnycastle's "export price about 10s. 9d." in _Newfoundland in 1842_ (vol. 2, p. 189). It is the average of 1832 in Martin's appendix, copied. His own retail price, 12s 6d in the island's currency, is some 10s 10d sterling (derived), below the export values of 1840 and 1845.
 - **Still joined, E:** 1800, 1802, 1806, 1837–39, 1841–44, 1846–47 and 1892. Prowse's history (1895) has no price for them. Next: the Board of Trade's _Tables of the Revenue, Population, Commerce_, of which archive.org has only part 1.
 - **Searched on the same day, nothing new:** Stearns, "Aboriginal Shell Money" (1877) for `X-USB`: a necklace of 1,160 large beads at $232, which is not the small bead. Jonveaux, _Two Years in East Africa_ (1875), and _Sport in Abyssinia_ (1876) for Ethiopia's salt bars.
+
+## The Made Beaver in 1804–07 and 1896–1907 (2027-01-02, R-174)
+
+| Years      | Value of one                                 | Source                                                                                                                                                                                                                                             | Tier |
+| ---------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
+| 1804, 1805 | 22s, 24s 2d (was 16s 10d, D, Quebec's value) | "fine" beaver in London, 21s 7d and 23s 9d: [Carlos 1981](https://www.cambridge.org/core/journals/journal-of-economic-history/article/causes-and-origins-of-the-north-american-fur-trade-rivalry-18041810/F2B6B70FE77B8080CB03065CCCE5724A), n. 28 | D    |
+| 1806, 1807 | 29s 2d, 28s 5d (was joined, E)               | the same, 28s 7d and 27s 11d                                                                                                                                                                                                                       | D    |
+| 1896–1907  | 50 cents (was joined, E)                     | the company's own letter on its tokens, in [The E-Sylum](https://www.coinbooks.org/v22/esylum_v22n01a26.html)                                                                                                                                      | D    |
+
+- **From fine to good (derived):** the two grades made 27s 1d and 22s 1d in 1808, so each year's fine price is multiplied by 0.815, then by 1¼ lb a skin, as Hope's are. That the proportion held from 1804 is an assumption. The footnote was read on the journal's page; the article itself was not.
+- **Why 1804–05 changed:** to 1836 the unit is a skin at its price in London, and Gray's figure is the value at Quebec. His is kept for 1803, for which no London price was found.
+- **1896–1907:** the letter is undated, and its editor guesses the 1940s or 1950s. It says that the tokens were in use in some districts "as late [as] 1910, when they were valued at about fifty cents". Russell (1892–94) and Whitney (1895) have the same. Cameron has 25 to 50 cents about 1908, which is the range given; 1908 itself is unchanged.
+- **Check, not used:** Lambert's [table of exports from Quebec](https://archive.org/details/travelsthroughc03lambgoog) in 1808 has 126,927 beavers at 18s 9d sterling, the value there, against 27s 7d here for a skin in London.
+- **Still joined, E:** 1809–17 and 1821–26. Next: Hammond's thesis, ["Any Ordinary Degree of System"](https://dspace.library.uvic.ca/items/18b3d5f0-8736-4708-9b52-ad9524fb182c) (University of Victoria), p. 151, which has auction prices of the Columbia's beaver for 1825–49. The university's archive is closed to outsiders until 3 January 2027.
+- **Read without a rate:** Hanbury (1904), Seton (1911), Stewart (1913), Mair (1908), Cowie (1913), Stefansson (1922), Bell (1931), Preble (1908), Footner (1912), the report on Treaty no. 9; for 1809–26, Simpson's Athabasca journal, the _Minutes of Council_, Wallace's _Documents_ and two pamphlets of 1811 and 1816. Tyrrell's pay of eighty skins a month in 1893 seems to read $40, 50 cents each, in the scan's poor text, which agrees.
