@@ -230,7 +230,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-189](#r-189) | Cotton cloth as small change in the Dzungar Khanate                              | P3  | done       | Claude Code | R-175, R-180                                 |
 | [R-190](#r-190) | Wheat in Persia and Syria in their own coin, 300–700                             | P3  | open       |             | R-186                                        |
 | [R-191](#r-191) | Company scrip, camp money and prison money that have an exchange rate            | P3  | done       | Claude Code |                                              |
-| [R-192](#r-192) | National price indices that disagree with British prices, 1500–1914              | P2  | open       | Claude Code | R-179, R-185                                 |
+| [R-192](#r-192) | National price indices that disagree with British prices, 1500–1914              | P2  | done       | Claude Code | R-179, R-185                                 |
 | [R-193](#r-193) | Months for the high-inflation periods that have only years                       | P2  | done       | Claude Code |                                              |
 | [R-194](#r-194) | Wheat at Kanesh about 1900 BCE, and in Iraq from the 9th century                 | P3  | done       | Claude Code | R-090                                        |
 | [R-195](#r-195) | The Portuguese real's gold in 1511–1515, for Malacca's and Pasai's coins         | P3  | done       | Claude Code | R-175                                        |
@@ -241,6 +241,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-200](#r-200) | Values for years before 1800 that have none                                      | P2  | done       | Claude Code | R-174                                        |
 | [R-201](#r-201) | The Łódź ghetto mark after May 1942                                              | P3  | open       |             |                                              |
 | [R-202](#r-202) | Cigarettes as money in US prisons after 1977                                     | P3  | open       |             |                                              |
+| [R-204](#r-204) | Venezuela's prices in December 2017, and Scotland's rent and cloth, 1547–1707    | P3  | open       |             | R-192                                        |
 
 Next free ID: **R-203**.
 
@@ -8872,11 +8873,12 @@ Each money was taken to dollars of 2019 two ways: by its own country's prices, a
 - **The Cape, done 2027-01-01** (the commit named R-192: South Africa): Clio Infra's rates for 1653–1911 divide each change by the later price. De Zwart's own basket replaces them, in the money in use.
 - **Argentina, done 2027-01-01** (the commit named R-192: Argentina and Chile): the national index of 2007–2015 rose too slowly. San Luis province's replaces it, as the statistics office itself recommended. Older money is worth 2.9 times what it was.
 - **Chile, done 2027-01-01** (the commits named R-192 that name Chile): the official index of 1962–1980 used set prices. Díaz and Wagner's corrected one makes money of 1961 and before worth 2.67 times what it was. Before 1928, done 2027-01-02: Díaz and Wagner's index replaces Clio Infra's, whose rates seem a year late to about 1880.
-- **Venezuela, done 2027-01-01** (the commits named R-192 that name Venezuela): the gap opens in 2014–2017, when the official index counted controlled prices. A family's basket priced in shops (Cendas-FVM, in press reports) replaces it for those years, C, as the user decided; 2011–2013 are A. Money of 2013 and before is worth 5.33 times what it was. **Open:** the bulletins themselves, and a second report of December 2017, which is nearly half of that year's average.
-- **Scotland, done 2027-01-02** (the commit named R-192: Scotland): bear alone rose 4½ times where bread, ale, mutton and candles rose 1.8 to 2.6. A basket of food, drink, shoes and candles, 1547–1707, weighted by a family budget, [replaces it](m0-data-sources.md#scotlands-prices-15471707-a-basket-in-place-of-bear-2027-01-02-r-192). Own prices of 1570–1595 are now about half to four fifths of the British result. Clothing (Aberdeen's shoes and boots) was added from the authors' database the same day. **Open:** rent and cloth, which have no prices there.
+- **Venezuela, done 2027-01-01** (the commits named R-192 that name Venezuela): the gap opens in 2014–2017, when the official index counted controlled prices. A family's basket priced in shops (Cendas-FVM, in press reports) replaces it for those years, C, as the user decided; 2011–2013 are A. Money of 2013 and before is worth 5.33 times what it was. The bulletins themselves and a second report of December 2017 are left to [R-204](#r-204).
+- **Scotland, done 2027-01-02** (the commit named R-192: Scotland): bear alone rose 4½ times where bread, ale, mutton and candles rose 1.8 to 2.6. A basket of food, drink, shoes and candles, 1547–1707, weighted by a family budget, [replaces it](m0-data-sources.md#scotlands-prices-15471707-a-basket-in-place-of-bear-2027-01-02-r-192). Own prices of 1570–1595 are now about half to four fifths of the British result. Clothing (Aberdeen's shoes and boots) was added from the authors' database the same day. Rent and cloth, which have no prices there, are left to [R-204](#r-204).
 - **Slightly over four, done 2027-01-02:** Germany's prices before 1913 now come from Metz's groups of goods and Pfister's basket in place of Clio Infra's food prices; a Prussian thaler is 1.6 to 2.4 times the British result. The groups also replace the official food-only index for 1881–1912, as the user decided. Japan 1873–1895 and France 1590 are unchanged ([notes](m0-data-sources.md#germany-before-1881-japan-and-france-2027-01-02-r-192)). Pfister's index, in silver, prices Germany's older money from 1500 ([notes](m0-data-sources.md#germany-before-1800)), as the user decided.
 - **Wheat's region, settled 2027-01-02** ([R-198](#r-198)): wheat stays one series, England's from 1157, averaged over nearby years where it carries value.
 - **The pound Scots, 1136–1208, done** (R-174): it is now quoted in the English penny before 1209, and gives a result through British prices.
+- **Closed 2027-01-02:** every country on the list is corrected, or was checked and left with the reason. Germany's last part, 1500–1799, is commit `ae7cc747`.
 
 <a id="r-193"></a>
 
@@ -9032,3 +9034,15 @@ P3 · Suited to: any · Origin: [R-191](#r-191), kept by the user, 2027-01-02 ·
 - **Lead:** Lankenau (2001) has a pack "valued at $2" in trade, and $1.25 to $2.25 at the shops of six prisons and jails. The article was read in part. How the $2 was found, and for which prisons and years, isn't checked.
 - **Not wanted:** the shop's price alone, or the price of a smuggled carton where tobacco was banned ($200 to $500), which is contraband's and not a currency's.
 - **Acceptance:** at least one dated rate between prisoners, read in the source with page and quotation, and added at a tier; or the reason for leaving the years after 1977 out.
+
+<a id="r-204"></a>
+
+### R-204 · Venezuela's prices in December 2017, and Scotland's rent and cloth, 1547–1707
+
+P3 · Suited to: any · Origin: what [R-192](#r-192) left open, 2027-01-02 · No brief
+
+- **Venezuela:** the app's prices for 2014–2017 are Cendas-FVM's family basket, from press reports (C). One report gives December 2017, which is nearly half of
+  that year's average. **Needed:** a second report of that month, or the bulletins themselves.
+- **Scotland:** the basket for 1547–1707 has food, drink, shoes and candles. Gibson and Smout's book and their database give no prices of rent or cloth.
+  **Needed:** a run of either, in Scots money, from a named source.
+- **Acceptance:** each figure read in its source, with page or link and quotation, and added with its tier; or the searches made, if nothing is found.
