@@ -152,6 +152,7 @@ export const SECTION_FOR: Partial<Record<string, string>> = {
 	// Chosen, since their pages are no longer short enough to get a section unasked (R-128).
 	'X-TZZ': 'History',
 	'X-NOR': 'Norwegian speciedaler',
+	'X-CWP': 'History',
 	'X-SVR': 'History',
 	'X-IDJ': '1944 (ND) Roepiah Issue',
 	'X-HUT': 'Adópengő', // R-141: in the pengő's article

@@ -7169,3 +7169,22 @@ Journal de Monaco and gouv.mc refuse scripts.
 - They are kept in `History.market`, in pounds, so "In barley" isn't offered for English money of those years.
 - The results are E, or D for barley itself. Before 2600 BCE there is no grain price in silver, and the Egyptian deben alone still goes by its metal.
 - **Not changed:** the methods a person chooses ("In wheat", "In barley", "In sheep", "In cattle", "By weight of metal"). They ask what the same good is worth later.
+
+## Eight more short pages (R-128, 2027-01-01)
+
+| Page    | Added                                                                                                          | Read                                                            |
+| ------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| `X-CWP` | The dollars cut in four in 1799, called guillotines: "yotin kòrtá"                                             | Curaçao History, web page, which names the Money Museum         |
+| `X-GQP` | Spanish emblems replaced by the new state's; the ekwele of 1975 meant to wipe out the colonial past            | El Orden Mundial, web page                                      |
+| `X-ALF` | Many foreign coins in use in 1925 and a people who disliked paper; a run to change notes for gold in the slump | Bank of Albania's history (2003), pp. 23 and 34                 |
+| `X-SVP` | American scrip and black-market dollars in Saigon, 1968                                                        | Time, 1 November 1968, web archive                              |
+| `X-CNQ` | The merchants' notes before 1024: most were issued at harvest, and some couldn't be redeemed                   | Peng (1994), p. 370                                             |
+| `BAN`   | The mark as a second legal tender; Mostar's bridge on the notes of 1994                                        | Sulejmanagić (2004), p. 67, page image; Klotz (2004), pp. 69–70 |
+| `X-CHR` | Merchants who meant to use the franc before the law did; public pressure for decimals                          | Demole (1892), pp. 52–53, page images                           |
+| `BRB`   | The name went back to cruzeiro in 1970, and three families of coins                                            | Correios and the central bank's Money Museum (2023)             |
+
+- **`BAN`:** Sulejmanagić and _Večer_ put the mark's legal tender in July 1994; the governor's book has autumn 1993 (R-125). The quote gives July 1994. Klotz blames one side for the bridge's destruction in 1993; the quote leaves that out, as the page is about the money.
+- **`X-CHR`:** two Wikipedia lines were dropped, since the third says the same.
+- **`X-SVP`:** two clauses of Time's are cut, for dated wording about the Vietnamese (sensitivity review).
+- **`X-CWP`** keeps its article section by `SECTION_FOR`.
+- **Not found:** anything on daily life with the Moldovan cupon (`MDC`). CASE's study no. 192 is gone from its address, and the other pages repeat the same dates.

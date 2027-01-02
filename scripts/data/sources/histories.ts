@@ -3290,6 +3290,18 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-ALF',
 		excerpts: [
+			sq(
+				book('bank-of-albania-history', 23, [
+					'Në vitin 1925 kur u krijua banka, në Shqipëri qarkullonin një mori monedhash të vendeve të ndryshme',
+					'Si njësi monetare zyrtare u caktua frangu ar.',
+					'në Shqipëri qarkullonin monedha prej ari dhe argjendi dhe populli nuk i preferonte kartëmonedhat.'
+				])
+			),
+			sq(
+				book('bank-of-albania-history', 34, [
+					'frangu shqiptar dha shenjat e para të zhvleftësimit në masën 5-6 për qind. Kjo u bë shkas për alarm në radhët e tregtarëve dhe të industrialistëve. Firma të ndryshme kapitaliste u turrën në sportelin e bankës për të këmbyer kartëmonedhat me monedha prej ari të Shtetit Shqiptar.'
+				])
+			),
 			en(
 				wiki(
 					'Albanian lek',
@@ -4257,6 +4269,24 @@ export const HISTORIES: History[] = [
 					'After suffering from high inflation, a second dinar was introduced in August 1994, replacing the first at a rate of 1 "new" dinar = 10,000 "old" dinara. Both these dinars were restricted in their circulation to the areas under Bosniak control. The Croat areas used the Croatian dinar and kuna, whilst the Serb areas used the Republika Srpska dinar.'
 				)
 			),
+			{
+				lang: 'bs',
+				cite: book('sulejmanagic-2004', 67, [
+					'Ovakvo monetarno šarenilo na teritorijima pod kontrolom Armije RBiH i vlade u Sarajevu, kreirano u vrijeme najžešćih ratnih razaranja, privedeno je kraju u periodu od oktobra 1994. do novembra 1995. godine.',
+					'Vlada RBiH je od januara 1994. razmatrala, a u julu iste godine uvela i proglasila bivalutni monetarni sistem kojim je uz BH dinar i njemačka marka postala legalno sredstvo plaćanja.'
+				])
+			},
+			{
+				lang: 'sr',
+				cite: read(
+					'Klotz, J. (2004). “Mostarski most”. Dinar (Belgrade) 22, pp. 69–70',
+					'https://www.serbianmedievalcoins.com/resources/Numizmaticki%20Casopis%20Dinar%20(22).pdf',
+					[
+						'Stari most je razrušen u bosanskom ratu',
+						'Narodna banka je 1994. godine pustila u opticaj novu seriju novčanica. Na njoj se opet našao motiv starog mosta u Mostaru, koji, nasuprot novčanicama iz 1992. godine nije predstavljao simbol već opomenu.'
+					]
+				)
+			},
 			en(
 				wiki(
 					'Bosnia and Herzegovina dinar',
@@ -4338,9 +4368,21 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
+				read(
+					'“South Viet Nam: C-Day”. Time, 1 November 1968',
+					'https://time.com/archive/6633711/south-viet-nam-c-day/',
+					[
+						'Although scrip was not supposed to be tendered off the base, G.I.s who were short of Vietnamese piastres often used it to pay bills',
+						'generally exchanging it near the official rate of 118 piastres to the dollar.',
+						'“Green” dollars',
+						'brought about 200 piastres in illicit dealing.'
+					]
+				)
+			),
+			en(
 				wiki(
 					'South Vietnamese đồng',
-					'Following the defeat of South Vietnam by North Vietnamese forces, the first đồng was replaced by a new currency, known as the "liberation đồng", at a rate of 1 liberation đồng = 500 first đồng on September 22, 1975.'
+					'Following the defeat of South Vietnam by North Vietnamese forces, the first đồng was replaced by a new currency, known as the "liberation đồng", at a rate of 1 liberation đồng = 500 first đồng on September 22, 1975. The liberation đồng circulated until May 2, 1978, when the two Vietnamese currencies merged'
 				)
 			)
 		]
@@ -5707,6 +5749,16 @@ export const HISTORIES: History[] = [
 						'As cédulas de 10.000, 5.000, 1.000, 500, 100, 50 e 10 cruzeiros serão, paulatinamente, e a partir da data a que se refere o item I da presente Resolução, substituídas por outras que conservarão as mesmas características, porém com impressão sobreposta, na metade direita do anverso e em forma circular, dos dizeres "Banco Central" e os relativos ao novo valor'
 					]
 				)
+			),
+			pt(
+				read(
+					'Correios & Museu de Valores do Banco Central do Brasil (2023). “Do Réis ao Real: Padrões Monetários Brasileiros”. Edital 02/2023',
+					'https://www.correios.com.br/educacao-e-cultura/filatelia/arquivos/editais-2023/2_moedas_brasileiras',
+					[
+						'O cruzeiro novo foi criado em 1965, mas entrou em circulação apenas em 1967.',
+						'Em maio de 1970 entrou em vigor novo padrão, que voltou a se chamar cruzeiro, concluindo a reforma iniciada em 1967. Circulando até 1986, o cruzeiro teve três famílias de moedas: as do mesmo tipo do cruzeiro novo, as emitidas entre 1979 e 1985, e as lançadas em 1985, com as Armas Nacionais no reverso e valores elevados, de 100, 200 e 500 cruzeiros.'
+					]
+				)
 			)
 		]
 	},
@@ -7070,6 +7122,15 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-CWP',
 		excerpts: [
+			en(
+				read(
+					'Curaçao History (with the Money Museum, Willemstad), “1799: Yotin Kòrtá”',
+					'https://www.curacaohistory.com/1799-yotin-korta',
+					[
+						'Governor Johan Lauffer had 8,000 Spanish silver pesos (8 reales) cut into four pieces and gave each quarter piece the value of 3 reales. Because of the unorthodox production method, these new coins were named guillotine after the decapitation instrument of the French revolution. In time these guillotines were referred to as “Yotín Kòrtá” (Cut Guillotines).'
+					]
+				)
+			),
 			nl(
 				simons1868(
 					124,
@@ -13370,6 +13431,12 @@ export const HISTORIES: History[] = [
 				])
 			),
 			en(
+				book('peng-1994', 370, [
+					'Every year when the silk worms matured and the rice and wheat ripened, merchants and others demanded circulatory media and means of payment, and so these were the times when the most Exchange Notes were issued.',
+					'Later, however, these rich merchants used the cash they took in to expand their shops, homes, farms and holdings of precious goods. Their management deteriorated, and their wealth decayed. When holders of Exchange Notes brought them in for redemption, the merchants were sometimes unable to cash them, resulting in law suits.'
+				])
+			),
+			en(
 				wiki('Jiaozi (currency)', [
 					'In 1024, the first series of standard government notes was issued',
 					'Emperor Huizong decided in 1105 to replace the Jiaozi with a new form of banknote called the Qianyin (錢引).'
@@ -13737,15 +13804,15 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-CHR',
 		excerpts: [
-			en(
-				wiki('Swiss franc', [
-					'Geneva had its own currency, the florin petite monnaie, with 3+1⁄2 florins equal to the livre courant.'
-				])
-			),
-			en(
-				wiki('Geneva thaler', [
-					'The florin & livre were replaced in 1839 by the Geneva franc, and after 1848 by the Swiss franc.'
-				])
+			fr(
+				read(
+					'Demole, E. (1892). Histoire monétaire de Genève de 1792 à 1848. Genève, pp. 52–53',
+					'https://archive.org/details/memoiresetdocusocidarcgeninqu2',
+					[
+						'les négociants de la ville, impatients de voir se réaliser un changement qui, aux yeux de plusieurs, ne pouvait présenter que des avantages, formèrent une association pour substituer le 1er janvier 1836 le franc à la livre courante dans toutes leurs transactions',
+						'le Conseil d’État genevois désormais certain de ne pas rester isolé, cédait enfin au mouvement croissant de l’opinion publique qui réclamait le système monétaire décimal.'
+					]
+				)
 			),
 			en(
 				wiki('Geneva franc', [
@@ -13794,6 +13861,16 @@ export const HISTORIES: History[] = [
 					'The coins were the same size as the corresponding Spanish peseta coins and were minted by Madrid.',
 					'Three denominations of banknotes were issued dated 12 DE OCTUBRE DE 1969. These were 100, 500 and 1000 pesetas. In 1975, notes denominated in ekuele replaced the peseta guineana at par.'
 				])
+			),
+			es(
+				read(
+					'El Orden Mundial, “¿Por qué dejó Guinea Ecuatorial de usar la peseta?”',
+					'https://elordenmundial.com/por-que-dejo-guinea-ecuatorial-de-usar-la-peseta/',
+					[
+						'No obstante, esta utilizaba la peseta española como referencia, por lo que su valor era idéntico y su diseño muy similar, sustituyendo los emblemas españoles —escudos o retratos de figuras ilustres— por otros propios de Guinea Ecuatorial.',
+						'Sin embargo, Guinea dio un nuevo cambio en 1975, cuando empezó a acuñarse una nueva moneda en un esfuerzo por africanizar el país y borrar el pasado colonial: el ekwele.'
+					]
+				)
 			)
 		]
 	},
