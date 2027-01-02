@@ -8418,6 +8418,18 @@ Almanac_ for 1848. McCulloch has 10 shillings a quintal at Labrador for 1832. Ne
 **For the years before 1800:** the [_Sylhet District Records_](https://archive.org/details/in.ernet.dli.2015.135622) have market rates at Dacca for the early 1780s, 4 kahans 4
 pan to 4 kahans 10 pan to the rupee.
 
+## Bornu's cotton strips in 1823–24 (2027-01-02, R-174)
+
+`X-NGK`, 40 strips to the Spanish dollar (range 24 to 50), D, derived. It had only Barth's rate of 1851. The lead came from R-128.
+
+- **The rate:** Denham (_Narrative of Travels and Discoveries_, 2nd ed., 1826, [vol. 2, p. 157](https://archive.org/details/narrativetravel01salagoog/page/n177), page image): strips "about three inches wide, and a yard in
+  length"; "three, four, and five of these, according to their texture, go to a rottala. Ten rottala are now equal to a dollar."
+- **Which dollar:** the Spanish one. Clapperton, in Bornu in December 1823 ([p. 189](https://archive.org/details/narrativetravel01salagoog/page/n209), page image): "the rotal is now merely nominal, and represents a pound of
+  copper, eight or ten of which are equivalent to a Spanish dollar".
+- **The same unit as Barth's (inference):** he has four gábagá to the rotl, also once a pound of copper and by then only a name. He doesn't give the strip's size. The rotl is what fell: 8 to
+  10 to the dollar in 1823, 45 to 100 in 1851, about 120 to 130 and then 190 to the thaler in Nachtigal's time (vol. 3).
+- **1825–49 stays empty.** The rotl moved about sevenfold, no source dates the fall, and Barth blames speculation for the swings of 1851. Nachtigal reckons the rotl in shells, not strips, so he gives no rate for them.
+
 ## Dominica's pound to 1821, and the Made Beaver from 1848 (2027-01-02, R-174)
 
 - **Dominica (`X-DMC`), 1800–21, D** (was E). Its act of 1798 rated the dollar at 9s. Kelly's _Universal Cambist_ of 1821 (p. 362) still names it among the

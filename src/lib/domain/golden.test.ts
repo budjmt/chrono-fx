@@ -7813,6 +7813,14 @@ describe('golden: old money for the map (R-166)', () => {
 		near(amount(r), 6.25, 1e-4);
 		expect(r).toMatchObject({ ok: true, tier: 'D' });
 	});
+	it('has 40 of Bornu’s cotton strips to the Spanish dollar in 1823–24 (R-174)', () => {
+		for (const y of [1823, 1824]) {
+			const r = run(1, 'X-XSD', y, 'X-NGK', y, 'cti');
+			near(amount(r), 40, 1e-4);
+			expect(r).toMatchObject({ ok: true, tier: 'D' });
+		}
+		expect(run(1, 'X-XSD', 1835, 'X-NGK', 1835, 'cti').ok).toBe(false);
+	});
 	it('has 270 of Bornu’s cotton strips to the thaler in 1851', () => {
 		const r = run(1, 'X-ATT', 1851, 'X-NGK', 1851, 'cti');
 		near(amount(r), 270, 1e-4);

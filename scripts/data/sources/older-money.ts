@@ -1634,7 +1634,33 @@ const YEH_POINTS: Point[] = [
 	}
 ];
 CITES.push({ label: 'OLDER X-NGK 1851', cite: LISTED.NGK });
+/** The strip in 1823–24 (R-174): still a quarter of the rotl of account, which was ten to the dollar then. */
+const DENHAM_STRIPS = [
+	read(
+		'Denham, D. and Clapperton, H. (1826). Narrative of Travels and Discoveries in Northern and Central Africa (2nd ed.), vol. 2. London: Murray, p. 157, read on the page image',
+		'https://archive.org/details/narrativetravel01salagoog',
+		'three, four, and five of these, according to their texture, go to a rottala'
+	),
+	read(
+		'The same, p. 189 (Clapperton, December 1823), read on the page image',
+		'https://archive.org/details/narrativetravel01salagoog',
+		'eight or ten of which are equivalent to a Spanish dollar'
+	)
+];
+for (const cite of DENHAM_STRIPS) CITES.push({ label: 'OLDER X-NGK 1823–24', cite });
 const GABAGA: AncientAnchor[] = [
+	{
+		alone: true,
+		hub: 'X-XSD',
+		value: 40,
+		low: 24,
+		high: 50,
+		tier: 'D',
+		source: 'denham-1826',
+		year: 1823.5,
+		span: 0.5,
+		note: `Three to five strips to the rotl of account, by their texture, and ten rotls to the dollar in Bornu in 1823–24, by Dixon Denham: 40 at the middle (derived). Hugh Clapperton, on the same journey, has eight or ten rotls to the Spanish dollar, so the range is 24 to 50. By 1851 the rotl had fallen to 45 to 100 to the dollar. ${DENHAM_STRIPS.map(citeText).join(' ')}`
+	},
 	{
 		alone: true,
 		value: 270,

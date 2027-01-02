@@ -4629,6 +4629,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/saharaundsudaner03nach'
 		}
 	},
+	'denham-1826': {
+		id: 'denham-1826',
+		name: 'Denham and Clapperton, Narrative of Travels (1826): Bornu’s cotton strips to the dollar, 1823–24',
+		url: 'https://archive.org/details/narrativetravel01salagoog',
+		license: 'Public domain (published 1826)',
+		ref: {
+			type: 'book',
+			author: 'Denham, D. and Clapperton, H.',
+			date: '1826',
+			title: 'Narrative of Travels and Discoveries in Northern and Central Africa',
+			detail: '2nd ed., vol. 2, pp. 157, 189',
+			publisher: 'John Murray',
+			url: 'https://archive.org/details/narrativetravel01salagoog'
+		}
+	},
 	'barth-bornu': {
 		id: 'barth-bornu',
 		name: 'Barth’s Travels, vol. 2: money at Kukawa in 1851',

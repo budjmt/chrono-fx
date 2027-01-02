@@ -5889,6 +5889,12 @@ export const CONTEXT: Record<
 		context:
 			'What a traveller found at the market of Wadai’s capital in 1873. Sellers often wanted beads instead, and his own figures for the dollar differ.'
 	},
+	'denham-1826': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Bornu’s cotton strips in 1823–24: Dixon Denham has three to five to the rotl of account and ten rotls to the dollar. Hugh Clapperton, with him, names the Spanish dollar.'
+	},
 	'barth-bornu': {
 		group: 'fx',
 		tier: 'D',
