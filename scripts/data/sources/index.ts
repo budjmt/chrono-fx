@@ -8428,6 +8428,38 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://en.wikipedia.org/wiki/Gold_Reserve_Act'
 		}
 	},
+	'beer-1877': {
+		id: 'beer-1877',
+		name: 'Beer, Die Finanzen Oesterreichs im XIX. Jahrhundert (1877)',
+		url: 'https://archive.org/details/diefinanzenoeste00beeruoft',
+		license: 'Public domain (published 1877)',
+		ref: {
+			type: 'book',
+			author: 'Beer, A.',
+			date: '1877',
+			title: 'Die Finanzen Oesterreichs im XIX. Jahrhundert',
+			detail: 'Notes III and V, the exchange on Augsburg and the Bankozettel’s rate, pp. 394–397',
+			publisher: 'F. Tempsky',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/diefinanzenoeste00beeruoft'
+		}
+	},
+	'wb-rtfx-syr': {
+		id: 'wb-rtfx-syr',
+		name: 'World Bank, Real Time Prices: Syria’s market exchange rate',
+		url: 'https://data.humdata.org/dataset/syrian-arab-republic-real-time-prices',
+		license: 'CC BY 4.0',
+		ref: {
+			type: 'dataset',
+			author: 'World Bank',
+			title: 'Syrian Arab Republic – Real Time Prices: exchange rate (unofficial)',
+			detail:
+				'The middle figure of the markets surveyed each month, and the yearly averages, are ChronoFX’s. CC BY 4.0',
+			container: 'Humanitarian Data Exchange',
+			url: 'https://data.humdata.org/dataset/syrian-arab-republic-real-time-prices',
+			retrieved: '2027-01-02'
+		}
+	},
 	'phillips-1866': {
 		id: 'phillips-1866',
 		name: 'Phillips, Continental Paper Money (1866)',

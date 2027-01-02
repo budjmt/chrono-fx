@@ -42,6 +42,7 @@ import { book, doc } from '../cite.js';
 
 export const MARKET_YEAR_SOURCES = [
 	'wfp-market-years',
+	'wb-rtfx-syr',
 	'so-fews-fx',
 	'wb-mem-2022',
 	'ebrd-tr-2018-tkm',
@@ -175,6 +176,11 @@ const survey = (where: string, value: number, other: Other, months = 'twelve', m
 	value,
 	source: 'wfp-market-years',
 	note: `What a dollar cost on the market ${where}: the average of ${months} monthly figures of the World Food Programme’s survey. ${more}${official(other)}`
+});
+const syria = (value: number, other: Other) => ({
+	value,
+	source: 'wb-rtfx-syr',
+	note: `What a dollar cost on Syria’s markets: the average of twelve months, each the middle figure of the markets surveyed. ${official(other)}`
 });
 const somalia = (value: number, other: Other, months = 'twelve') => ({
 	value,
@@ -434,6 +440,14 @@ const YEARS: Record<
 	// printed (p. 116), its 2023 8,325 against 8,332, and its 2022 7,308 against the 7,302 that the printed
 	// rise to 2023 gives. AsiaPress's own reports average 8,501, 8,224, 5,968 and 7,221 for 2019–22: within
 	// 5% of it. In 2010 the monthly rate went from about 200 to 2,000, and the rice line is near the axis.
+	// The months are in missing-months.ts; the official averages of 2020–22 are the IMF's twelve months. The Syrian Center for Policy Research has 1,935, 3,393, 4,392 and 10,565 for 2020–23.
+	'X-SYL': {
+		2020: syria(1907.4, [877.942]),
+		2021: syria(3350.8, [1256]),
+		2022: syria(4375.4, [2505.75]),
+		2023: syria(10485.9, [9644.62, 'estimate']),
+		2024: syria(14694.8, [14144.8, 'estimate'])
+	},
 	KPW: {
 		2010: kdiChart(
 			1260,

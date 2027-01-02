@@ -763,3 +763,42 @@ describe('Bolivia’s and Suriname’s free and black markets by the month (R-17
 		expect(month('SRG', 1994, 7).value).toBeCloseTo(185.6, 3);
 	});
 });
+
+describe('Syria’s market and Vienna’s exchange by the month (R-193)', () => {
+	const month = (id: string, y: number, m: number) =>
+		monthPointAt(monthly.fx[id], monthAt(monthNumber(y, m)))!;
+	const yearMean = (id: string, y: number) =>
+		Array.from({ length: 12 }, (_, i) => month(id, y, i + 1).value).reduce((a, b) => a + b, 0) / 12;
+
+	it('Syria 2020–24: the market’s dollar, and years that are the months’ averages', () => {
+		// World Bank Real Time Prices, the median of the markets with a reading.
+		expect(month('X-SYL', 2020, 1)).toMatchObject({ value: 1025, tier: 'C' });
+		near(month('X-SYL', 2024, 12).value, 14083.3, 1e-3);
+		const { values, start } = history.fx['X-SYL']!;
+		for (const y of [2020, 2021, 2022, 2023, 2024])
+			near(yearMean('X-SYL', y), values[y - start]!, 1e-4);
+		// The Syrian Center for Policy Research's yearly averages, from its own survey.
+		for (const [y, v] of [
+			[2020, 1935],
+			[2021, 3393],
+			[2022, 4392],
+			[2023, 10565]
+		] as const)
+			near(values[y - start]!, v, 0.02);
+	});
+
+	it('Vienna 1811: gulden for an ounce of silver, from the exchange on Augsburg (Beer 1877, p. 395)', () => {
+		expect(monthly.fx['X-AHG']!.hub).toBe('XAG');
+		// 285 paper gulden for 100 of convention coin, 11.6928 g of silver each.
+		near(month('X-AHG', 1811, 7).value, (2.85 * 31.1034768) / 11.6928, 1e-5);
+		expect(month('X-AHG', 1811, 7).tier).toBe('C');
+		// The year's average against Pribram's.
+		const year = history.fx['X-AHG']!.anchors!.find((a) => a.year === 1811)!;
+		near(yearMean('X-AHG', 1811), year.value, 0.002);
+		near(
+			amount(run(100, 'X-AHG@1811-07', 'XAG@1811-07', 'cti')),
+			11.6928 / 31.1034768 / 0.0285,
+			1e-4
+		);
+	});
+});

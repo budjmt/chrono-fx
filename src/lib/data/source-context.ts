@@ -3918,6 +3918,18 @@ export const CONTEXT: Record<
 		context:
 			'Poland’s official yearly inflation from 1951, used instead of the World Bank’s and Clio Infra’s. Up to 1989 most prices were set by the state, and shortages hid part of the rise.'
 	},
+	'beer-1877': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What Vienna’s paper gulden was worth in silver coin in each month of 1811, the year the old notes were cut to a fifth. Beer took the figures from the Austrian archives.'
+	},
+	'wb-rtfx-syr': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a US dollar cost on Syria’s markets by month, 2020–24, from surveys in 24 to 55 towns. Used because the official rate was lower than what people paid.'
+	},
 	'gus-cpi-months': {
 		group: 'prices',
 		tier: 'A',

@@ -2662,6 +2662,19 @@ export const DOCS: Record<
 		text: 'https://celt.ucc.ie/published/T100001A.html',
 		html: true
 	},
+	// R-193: the Vienna exchange by month, 1805–1813, and the Bankozettel's rate, 1799–1811.
+	'beer-1877': {
+		citation:
+			'Beer, A. (1877). Die Finanzen Oesterreichs im XIX. Jahrhundert. Nach archivalischen Quellen. Prag: F. Tempsky, pp. 394–397',
+		url: 'https://archive.org/details/diefinanzenoeste00beeruoft',
+		text: 'https://archive.org/download/diefinanzenoeste00beeruoft/diefinanzenoeste00beeruoft_djvu.txt'
+	},
+	'wb-rtfx-syr': {
+		citation:
+			'World Bank, Syrian Arab Republic – Real Time Prices: currency prices (Humanitarian Data Exchange, file of June 2026)',
+		url: 'https://data.humdata.org/dataset/syrian-arab-republic-real-time-prices',
+		text: 'https://data.humdata.org/dataset/cdbab3d0-c155-4420-a154-8b116f5fd6ad/resource/4fa1a398-17f6-41f4-be05-40505c8691e0/download/real-time-currency-prices-for-syrian-arab-republic.csv'
+	},
 	'phillips-1866': {
 		citation:
 			'Phillips, H. (1866). Continental Paper Money: Historical Sketches of American Paper Currency, Second Series. Roxbury, Mass.: W. Elliot Woodward, pp. 25, 183 and 206–207 (Appendix D)',

@@ -13,6 +13,7 @@ import { monthNumber } from '../../../src/lib/domain/period.js';
 import type { CurrencyId, Year } from '../../../src/lib/domain/types.js';
 import { book, type Citation, doc } from '../cite.js';
 import type { Months } from '../monthly.js';
+import { TROY_OUNCE } from './bullion.js';
 import { MM_OCC, MM_OCC_MONTHLY_PRICES } from './burma-occupation.js';
 import type { Hyperinflation } from './hyperinflations.js';
 import { ID_OCC, ID_OCC_MONTHLY_PRICES } from './java-occupation.js';
@@ -20,6 +21,9 @@ import { type CuratedRates, run } from './older-inflations.js';
 import { CO_PAPER } from './second-pass-prices.js';
 import { MD_SN, TRANSNISTRIA_MONTHLY_PRICES, TRANSNISTRIA_MONTHLY_RATES } from './transnistria.js';
 import { GOLD_DOLLARS_PER_POUND } from './us-mint.js';
+
+/** Silver in a gulden of convention coin, in grams. */
+const CONVENTION_GULDEN = 11.6928;
 
 /** An index from each month's figure as a percentage of the month before; the month before the first is 100. */
 const chain = (year: Year, steps: readonly number[]): Months => {
@@ -417,6 +421,58 @@ export const MISSING_MONTHS: Hyperinflation[] = [
 	},
 	// Exchange rates only, for a period whose prices are known by year.
 	{
+		// Each month is the median of the 24 to 55 markets with a reading; the file's own "Market Average" rows have gaps.
+		// The years average 1,907, 3,351, 4,375, 10,486 and 14,695. The Syrian Center for Policy Research has 1,935, 3,393,
+		// 4,392 and 10,565 for 2020–23.
+		economy: 'SY',
+		years: [2020, 2024],
+		rates: [
+			{
+				currency: 'X-SYL',
+				source: 'wb-rtfx-syr',
+				values: run(2020, 1, [
+					...[1025, 1033.8, 1078.2, 1255.6, 1584.5, 2517],
+					...[2234, 2166.7, 2213, 2332.2, 2645.3, 2803],
+					...[2901.6, 3305, 4029, 3248.3, 3109.2, 3156.2],
+					...[3204.4, 3321.1, 3460, 3463.6, 3481, 3530.7],
+					...[3582, 3644.8, 3855.5, 3875.7, 3930.7, 3979.2],
+					...[4027.7, 4342.7, 4561.2, 5055.2, 5444.4, 6205.5],
+					...[6900, 7045.3, 7422, 7460, 8728.6, 8868.2],
+					...[10799.8, 13283.2, 13674.6, 13528.9, 13971.2, 14148.7],
+					...[14773.6, 14942.9, 14017.9, 14445.8, 14971, 14875],
+					...[14898.9, 14778.8, 14750, 14853.3, 14946.7, 14083.3]
+				]),
+				tier: 'C',
+				market: true,
+				note: 'What a dollar cost on Syria’s markets: the middle figure of the 24 to 55 markets surveyed that month. The official rate was 436.5 until June 2020, then 1,256 to the end of 2021 and 2,512.5 in 2022.'
+			}
+		]
+	},
+	{
+		// Beer 1877, p. 395: Vienna gulden for 100 of Augsburg's, which were convention coin (11.6928 g of silver a
+		// gulden). January to March are printed in the new money too: a fifth of the Bankozettel's 882¼, 835 5/16 and
+		// 819 1/16 on p. 397. The twelve average the printed 219, or 5.826 an ounce, against Pribram's 5.818 for the year.
+		economy: 'AT',
+		years: [1811, 1811],
+		rates: [
+			{
+				currency: 'X-AHG',
+				quotedIn: 'XAG',
+				source: 'beer-1877',
+				values: run(
+					1811,
+					1,
+					[178, 168, 169, 181, 213, 264, 285, 260, 249, 230, 214, 217].map(
+						(per100) => ((per100 / 100) * TROY_OUNCE) / CONVENTION_GULDEN
+					)
+				),
+				tier: 'C',
+				market: true,
+				note: 'The exchange on Augsburg, in Vienna’s paper gulden for 100 in silver coin. All in the new notes (Wiener Währung), though until 15 March the old ones were still in use, at five for one.'
+			}
+		]
+	},
+	{
 		// The markers of figure 3-4 (1), p. 107: won for a kilogram of rice over dollars for one, measured on the image
 		// (52 won and 0.008 dollars to a pixel) and rounded to 50. They average 3,188, against the year's 3,210.
 		economy: 'KP',
@@ -539,6 +595,11 @@ export const MISSING_MONTHS_CITES: { label: string; cite: Citation }[] = [
 			'1982 153,2 206,4 210,7'
 		])
 	},
+	{
+		label: 'Months, AT 1811',
+		cite: doc('beer-1877', ['Wechselcours auf Augsburg', '178 225 140', '169 255 139', '285 216'])
+	},
+	{ label: 'Months, SY 2020–24', cite: doc('wb-rtfx-syr', 'exchange_rate_unofficial') },
 	{ label: 'Months, BA 1993–94', cite: book('imf-bosnia-1996', 86, ['35.5', '135.2', '181.9']) },
 	{
 		label: 'Months, KP 2011',
