@@ -319,6 +319,16 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 			'D',
 			'D'
 		]);
+		// By the coins' own gold (Leyten 2004, R-200): about 0.6 g, at 19, 15 and 17 carats.
+		for (const [id, y, carats] of [
+			['X-IDS', 1430, 19],
+			['X-IDS', 1490, 15],
+			['X-IDM', 1535, 17],
+			['X-IDM', 1598, 17]
+		] as const) {
+			near(gold(id, y), (0.6 * carats) / 24, 1e-3);
+			expect(tier(id, y, 'XAU')).toBe('C');
+		}
 		// Estimated between the visits (R-200).
 		for (const y of [1650, 1740])
 			expect(run(1, 'X-IDM', y, 'X-XSD', y, 'cti')).toMatchObject({ ok: true, tier: 'E' });
@@ -544,17 +554,40 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 		expect(run(1, 'X-ETS', 1915, 'X-ATT', 1915, 'cti')).toMatchObject({ ok: true, tier: 'D' });
 		// 1770's rate, carried to 1799 (R-200).
 		expect(run(1, 'X-ETS', 1771, 'X-ATT', 1771, 'cti')).toMatchObject({ ok: true, tier: 'E' });
-		// Alvares at court, 1520–27: 6.5 bars to a drachm of gold of 300 reais. Poncet at Gondar, 1699–1700: ten to three livres (R-200).
-		near(of('X-ETS', 1524, 'X-PTR'), 300 / 6.5, 2e-2);
+		// Round Gondar: Almeida, 1624–33, 27.5 bars to the pataca; Poncet, 1699–1700, ten to three livres (R-200).
+		near(of('X-ETS', 1630, 'X-XSD'), 1 / 27.5, 1e-2);
 		near(of('X-ETS', 1700, 'X-XLT'), 0.3, 3e-2);
 		for (const [y, tier] of [
-			[1524, 'D'],
+			[1524, 'E'],
 			[1600, 'E'],
+			[1630, 'C'],
 			[1650, 'E'],
 			[1700, 'C'],
 			[1730, 'E']
 		] as const)
 			expect(run(1, 'X-ETS', y, 'XAG', y, 'cti'), `${y}`).toMatchObject({ ok: true, tier });
+		// Vienna's pound in silver, by Luschin: 1203, 1302 and 1328; (R-200).
+		for (const [id, y, grams, tier] of [
+			['X-ATP', 1203, 245.453, 'D'],
+			['X-ATP', 1302, 140.003, 'C'],
+			['X-ATP', 1316, 140.003, 'C'],
+			['X-ATP', 1328, 124.447, 'C'],
+			// Hungary's pennies, by Hóman: Stephen I, Géza II, Béla IV, Ladislaus IV, and Charles I's order of 1323.
+			['X-HUA', 1030, 0.72, 'C'],
+			['X-HUA', 1100, 0.3991, 'C'],
+			['X-HUA', 1160, 0.144, 'C'],
+			['X-HUA', 1250, 0.4773, 'C'],
+			['X-HUA', 1285, 0.4092, 'C'],
+			['X-HUA', 1324, 0.8525, 'C']
+		] as const) {
+			near(of(id, y, 'XAG') * 31.1034768, grams, 1e-3);
+			expect(run(1, id, y, 'XAG', y, 'cti'), `${id} ${y}`).toMatchObject({ ok: true, tier });
+		}
+		for (let y = 1194; y < 1354; y++)
+			near(of('X-ATP', y + 1, 'XAG') / of('X-ATP', y, 'XAG'), 1, 0.05);
+		// No step between the travellers: their rates were for different places.
+		for (let y = 1528; y < 1769; y++)
+			near(of('X-ETS', y + 1, 'XAG') / of('X-ETS', y, 'XAG'), 1, 0.05);
 		for (const y of [1816, 1825, 1850, 1868, 1880, 1890])
 			expect(run(1, 'X-ETS', y, 'X-ATT', y, 'cti').ok).toBe(false);
 	});
@@ -4464,6 +4497,10 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(of('X-PLT', 1409), 66.387, 1e-3);
 		near(of('X-XAM', 1100, 'XAU'), 3.687, 1e-3);
 		near(of('X-INY', 1550, 'XAU'), 2.887, 1e-3);
+		// 52.4 grains from the start, at the later fineness; then the old pagoda at 8s 4d, the Spanish dollar at 5s (R-200).
+		near(of('X-INY', 1400, 'XAU'), 2.865, 1e-3);
+		expect(run(1, 'X-INY', 1400, 'XAU', 1400, 'cti')).toMatchObject({ tier: 'D' });
+		near(amount(run(1, 'X-INY', 1632, 'X-XSD', 1632, 'cti')), 5 / 3, 1e-3);
 		for (const [id, y, tier] of [
 			['X-CNZ', 1265, 'C'],
 			['X-DEI', 1600, 'B'],
@@ -7621,7 +7658,6 @@ describe('golden: old money for the map (R-166)', () => {
 		['X-XHF', 1450, 'XAU', 4.75],
 		['X-NOP', 1047, 'XAG', 0.81],
 		['X-NOP', 1066, 'XAG', 0.27],
-		['X-HUA', 1100, 'XAG', 0.35],
 		['X-DEO', 1000, 'XAG', 1.375],
 		['X-XMA', 850, 'XAG', 2.4]
 	] as const)('has the metal in %s in %i', (id, year, metal, grams) => {
@@ -7749,11 +7785,6 @@ describe('golden: old money for the map (R-166)', () => {
 			['X-INW', 1430],
 			['X-INW', 1580],
 			['X-XGZ', 1540],
-			['X-INY', 1400],
-			['X-INY', 1485],
-			['X-INY', 1640],
-			['X-IDS', 1430],
-			['X-IDM', 1535],
 			['X-XYP', 1640],
 			['X-XHF', 1570],
 			['X-XSH', 1660],
@@ -7770,7 +7801,6 @@ describe('golden: old money for the map (R-166)', () => {
 			['X-XYU', -50],
 			['X-INW', 1000],
 			['X-NOP', 1200],
-			['X-HUA', 1200],
 			['X-DEO', 1200],
 			['X-XMA', 1100]
 		] as const)

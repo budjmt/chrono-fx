@@ -5586,6 +5586,97 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2027-01-02'
 		}
 	},
+	'almeida-1954': {
+		id: 'almeida-1954',
+		name: 'Almeida: salt bars to the pataca across Ethiopia, 1624–1633',
+		url: 'https://archive.org/details/30081001257033',
+		license: 'In copyright; figures cited as facts, with a short quote',
+		ref: {
+			type: 'book',
+			author: 'Almeida, Manoel de',
+			date: '1954',
+			title: 'Some Records of Ethiopia, 1593–1646',
+			detail: 'tr. and ed. C. F. Beckingham & G. W. B. Huntingford, Hakluyt Society, p. 44',
+			url: 'https://archive.org/details/30081001257033',
+			retrieved: '2027-01-02'
+		}
+	},
+	'leyten-2004': {
+		id: 'leyten-2004',
+		name: 'Leyten: weight and gold of the coins of Samudra-Pasai and Aceh',
+		url: 'https://jaarboekvoormuntenpenningkunde.nl/jaarboek/2004/2004a.pdf',
+		license: 'Free to read; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Leyten, J.',
+			date: '2004',
+			title:
+				'Gold Coins of Samudra-Pasai and Acheh: Their Origin, Name and Weight in a Historical Context',
+			detail: 'Jaarboek voor Munt- en Penningkunde 91, pp. 5, 12, 197',
+			url: 'https://jaarboekvoormuntenpenningkunde.nl/jaarboek/2004/2004a.pdf',
+			retrieved: '2027-01-02'
+		}
+	},
+	'moreland-1923': {
+		id: 'moreland-1923',
+		name: 'Moreland: old and new pagodas in Spanish dollars, 1621–1656',
+		url: 'https://archive.org/details/in.ernet.dli.2015.178889',
+		license: 'Public domain in the US (1923); figures cited as facts',
+		ref: {
+			type: 'book',
+			author: 'Moreland, W. H.',
+			date: '1923',
+			title: 'From Akbar to Aurangzeb',
+			detail: 'Appendix D, pp. 332–333',
+			url: 'https://archive.org/details/in.ernet.dli.2015.178889',
+			retrieved: '2027-01-02'
+		}
+	},
+	'ganesh-2009': {
+		id: 'ganesh-2009',
+		name: 'Ganesh: the weight of Vijayanagara’s gold coin',
+		url: 'https://archive.org/details/studies-in-vijayanagar-coins',
+		license: 'In copyright; figures cited as facts, with a short quote',
+		ref: {
+			type: 'book',
+			author: 'Ganesh, K.',
+			date: '2009',
+			title: 'Studies in Vijayanagar Coins',
+			detail: 'pp. 24–26',
+			url: 'https://archive.org/details/studies-in-vijayanagar-coins',
+			retrieved: '2027-01-02'
+		}
+	},
+	'luschin-1876': {
+		id: 'luschin-1876',
+		name: 'Luschin: the Vienna pfennig’s silver, 1203–1328',
+		url: 'https://archive.org/details/numismatische-zeitschrift_1876_8',
+		license: 'Public domain (published 1876)',
+		ref: {
+			type: 'article',
+			author: 'Luschin von Ebengreuth, A.',
+			date: '1876',
+			title: 'Die Wiener Pfenninge',
+			detail: 'Numismatische Zeitschrift 8, pp. 292 and 305–306',
+			url: 'https://archive.org/details/numismatische-zeitschrift_1876_8',
+			retrieved: '2027-01-02'
+		}
+	},
+	'homan-1916': {
+		id: 'homan-1916',
+		name: 'Hóman: the silver in Hungary’s pennies, 1000–1325',
+		url: 'https://archive.org/details/magyarpnztrt00hm',
+		license: 'Public domain (published 1916)',
+		ref: {
+			type: 'book',
+			author: 'Hóman, B.',
+			date: '1916',
+			title: 'Magyar pénztörténet, 1000–1325',
+			detail: 'pp. 187, 212, 263–267, 304–309, 326–328, 404 and 425',
+			url: 'https://archive.org/details/magyarpnztrt00hm',
+			retrieved: '2027-01-02'
+		}
+	},
 	'alvares-1881': {
 		id: 'alvares-1881',
 		name: 'Alvares: salt bars to the drachm of gold in Ethiopia, 1520–1527',
@@ -5631,36 +5722,7 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2027-01-02'
 		}
 	},
-	'major-1857': {
-		id: 'major-1857',
-		name: 'Abd-er-Razzak: Vijayanagara’s gold coin in 1443',
-		url: 'https://archive.org/details/in.ernet.dli.2015.11543',
-		license: 'Public domain (1857)',
-		ref: {
-			type: 'book',
-			author: 'Major, R. H. (ed.)',
-			date: '1857',
-			title: 'India in the Fifteenth Century',
-			detail: 'Hakluyt Society; the journey of Abd-er-Razzak, p. 26',
-			url: 'https://archive.org/details/in.ernet.dli.2015.11543',
-			retrieved: '2027-01-02'
-		}
-	},
-	'ma-huan-1451': {
-		id: 'ma-huan-1451',
-		name: 'Ma Huan: the gold coin of Samudra-Pasai in the early 15th century',
-		url: 'https://zh.wikisource.org/wiki/瀛涯勝覽',
-		license: 'Public domain (15th century; Chinese Wikisource)',
-		ref: {
-			type: 'book',
-			author: 'Ma Huan (馬歡)',
-			date: '1451',
-			title: '瀛涯勝覽 (Yingya shenglan)',
-			detail: '蘇門答剌國 (Samudra)',
-			url: 'https://zh.wikisource.org/wiki/瀛涯勝覽',
-			retrieved: '2027-01-02'
-		}
-	},
+
 	'mangi-yoram-1808': {
 		id: 'mangi-yoram-1808',
 		name: 'Man’gi yoram (1808): silver counted in coin by Korea’s government, 1752–1784',
@@ -5701,19 +5763,6 @@ export const SOURCES: Record<string, Source> = {
 			title: 'Year 1055',
 
 			url: 'https://www.dokpro.uio.no/umk_eng/tidsreise/1055.html'
-		}
-	},
-	'coinweek-hungary': {
-		id: 'coinweek-hungary',
-		name: 'CoinWeek, “Coins of Medieval Hungary”: Coloman’s penny',
-		url: 'https://coinweek.com/world-coins/coins-of-medieval-hungary-part-i/',
-		license: 'Copyright; figures cited as facts, with short quotes',
-		ref: {
-			type: 'webpage',
-			author: 'Markowitz, M.',
-			title: 'Coins of Medieval Hungary: Part I',
-
-			url: 'https://coinweek.com/world-coins/coins-of-medieval-hungary-part-i/'
 		}
 	},
 	'otto-adelheid': {

@@ -9013,6 +9013,10 @@ add it at the tier it supports. R-174 keeps 1800 onwards.
 **Second pass, 2027-01-02, by Claude Code:** 1,236 more currency-years, and the tūmān of 1695–1767 by Album's dated standards. Evidence:
 [m0-data-sources.md](m0-data-sources.md#more-years-before-1800-and-the-tūmān-from-1695-2027-01-02-r-200).
 
+**Third pass, 2027-01-02, by Claude Code:** the salt bar's step and the long carries, at the user's request, and 295 more currency-years (Vienna from 1194,
+Hungary from 1020). Evidence: [m0-data-sources.md](m0-data-sources.md#long-carries-before-1800-and-the-salt-bar-2027-01-02-r-200). The books that would fill
+more are in [REMAINING-GAPS.md](investigations/R-174-missing-rates/REMAINING-GAPS.md#books-that-would-fill-gaps-before-1800).
+
 <a id="r-201"></a>
 
 ### R-201 · The Łódź ghetto mark after May 1942

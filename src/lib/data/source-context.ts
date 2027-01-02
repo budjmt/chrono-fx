@@ -6268,11 +6268,48 @@ export const CONTEXT: Record<
 		context:
 			'A newspaper’s account of a book on the money of the Azores: one silver coin passed for 240 réis on the mainland and 300 in the islands. That ratio is used from 1750, when the records begin, to 1792.'
 	},
-	'alvares-1881': {
+	'almeida-1954': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A Jesuit who was in Ethiopia from 1624 to 1633 gives the price of a salt bar by region: 80 to 100 to the pataca near the mines, 25 or 30 round Lake Tana, 6 to 10 in the far south-west. Values between his and the next traveller’s are read in between.'
+	},
+	'leyten-2004': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A study of surviving coins. It finds that they weighed about 0.6 g for four centuries, at 19 carats in Pasai until 1475 and 15 after, and 17 in Aceh. Single coins vary.'
+	},
+	'moreland-1923': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'An economic historian’s summary of the English company’s records. The old pagodas of Vijayanagara passed for a quarter more than new ones with the same gold.'
+	},
+	'ganesh-2009': {
 		group: 'fx',
 		tier: 'D',
 		context:
-			'A chaplain with Portugal’s embassy to Ethiopia wrote that six or seven bars of salt were worth a drachm of gold at court, and 120 or 130 where the salt was dug. A bar’s price depended on the distance, so one rate can’t stand for the whole country.'
+			'A study of the coins and inscriptions. It gives the varaha’s weight from the kingdom’s founding, and no fineness, which is taken from later coins.'
+	},
+	'luschin-1876': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A study of the Vienna pfennig from documents. It gives a steward’s exchange of 1203 and the pfennigs to a Prague groschen from 1302. Years between are read in between.'
+	},
+	'homan-1916': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A history of Hungary’s coinage that weighed thousands of pennies and assayed a sample of each type. Its silver contents are the intended ones, a little above what worn coins hold. Kings struck several types, and few can be dated to a year.'
+	},
+
+	'alvares-1881': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'A chaplain with Portugal’s embassy to Ethiopia wrote that six or seven bars of salt were worth a drachm of gold at court, and 120 or 130 where the salt was dug. A bar’s price depended on the distance, so the value for Gondar’s region is an estimate from his rate near the mines.'
 	},
 	'leo-africanus-1896': {
 		group: 'fx',
@@ -6286,18 +6323,7 @@ export const CONTEXT: Record<
 		context:
 			'A French physician who treated the emperor of Ethiopia at Gondar wrote that ten bars of salt were worth three French livres.'
 	},
-	'major-1857': {
-		group: 'fx',
-		tier: 'E',
-		context:
-			'An envoy from Herat described Vijayanagara’s coins in 1443: the varaha, of gold mixed with alloy, weighed about a mithqal. He doesn’t say how much alloy, so he gives the most that it can have held.'
-	},
-	'ma-huan-1451': {
-		group: 'fx',
-		tier: 'E',
-		context:
-			'An interpreter with Zheng He’s fleets described the gold coin of Samudra, in Sumatra, as seven tenths fine. The weight he gives is more than twice that of the coins the Portuguese found a century later.'
-	},
+
 	'mangi-yoram-1808': {
 		group: 'fx',
 		tier: 'C',
@@ -6316,12 +6342,6 @@ export const CONTEXT: Record<
 		tier: 'D',
 		context:
 			'The weight of Harald Hardrada’s penny, and its silver at the start and the end of his reign. Later pennies have no value here.'
-	},
-	'coinweek-hungary': {
-		group: 'fx',
-		tier: 'D',
-		context:
-			'A round weight for the pennies of King Coloman, 1095–1116, counted as pure silver. Those of other kings have single coins’ weights only, which are not used.'
 	},
 	'otto-adelheid': {
 		group: 'fx',

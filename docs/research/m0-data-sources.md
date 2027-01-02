@@ -8683,7 +8683,7 @@ The user asked for every page under about 600 characters, those of other tasks i
 
 A second pass over what stayed empty. It adds 1,236 currency-years. None lost its value.
 
-- **Persia's tūmān (`X-IRT`), 1695–1767, C** (was D and E). Album's _Checklist_ (2011), pp. 280–282 and 290: 1,925 nokhod in 1695–1710, 1,800 in 1711–16, 1,400 in
+- **Persia's tūmān (`X-IRT`), 1695–1767, C** (was D and E). Album's _Checklist_ (2011), pp. 281–283 and 291: 1,925 nokhod in 1695–1710, 1,800 in 1711–16, 1,400 in
   1717–37 and 1,200 in 1738–67. They replace a guess halfway between two weights (1695–1717) and Hanway's undated weights, which agree within 2%. Isfahan struck 1,200 from the
   siege of 1722 until 1729: that is the low end of the range. Fragner's gold keeps 1718 and 1768–86. Album's silver for those years (960 nokhod from 1181, 800 from 1190) would put gold at about 17 and 14 times silver.
 - **Ethiopia's salt bar (`X-ETS`), 1520–1740.** 1520–27, D: Alvares (1881), p. 99, has six or seven bars to a drachm of gold at court and five in winter, and the drachm at 300 reais. On p. 117 he puts a drachm at a cruzado, which
@@ -8696,6 +8696,30 @@ A second pass over what stayed empty. It adds 1,236 currency-years. None lost it
 - **Pasai's drama (`X-IDS`), 1416–62, E:** the coin of 1511–15. Ma Huan (瀛涯勝覽) has it seven tenths fine (以七成淡金鑄造) and 0.035 of a liang (官秤三分五釐), the high end.
 - **Carried further, E:** `X-IDM` to 1530, `X-XYP` to 1635 and `X-XHF` to 1574: 69, 65 and 86 years from the last known value.
 - **Looked at, no rate:** Ludolf's _New History of Ethiopia_ (1684).
+
+## Long carries before 1800, and the salt bar (2027-01-02, R-200)
+
+The user asked for the salt bar's step at 1613/14 to go, and for the carries of more than about 50 years to be fixed. 295
+currency-years were also filled. None lost its value, and nothing changed from 1800 on. This replaces what the section above
+says of these currencies.
+
+- **Ethiopia's salt bar (`X-ETS`), 1520–1768.** The step came from two places: Alvares's court lay far south of Gondar, where salt was
+  dear. Almeida, in Ethiopia 1624–33, gives the price by region (_Some Records of Ethiopia_, 1954, p. 44): 80 or 100 bars to the pataca near
+  the mines, 25 or 30 in Dembiya, 6 to 10 in the far south-west. The series is now for Gondar's region throughout. C in 1624–33 (27.5 to
+  the Spanish dollar) and 1699–1700 (Poncet). 1520–27, E: Alvares's 120 bars at Corcora, near the mines, times Almeida's
+  ratio of 90 to 27.5. His court rate is the high end. Between them the value moves in steps of under 3%, E.
+- **Vijayanagara's varaha (`X-INY`).** 1336–1509, D: 52.4 grains from the founding (Ganesh 2009, pp. 24–26; a coin of Bukka I in Elliot 1886, p. 95), at the
+  fineness of 1510–65. 1616–46, C: the old pagoda at 8s 4d with the Spanish dollar at 5s (Moreland 1923, pp. 332–333). 1566–1615 is still carried, 50 years.
+- **Pasai's drama and Aceh's mas (`X-IDS`, `X-IDM`), C:** Leyten (2004) weighed the coins, about 0.6 g, and gives 19 carats for Pasai, 15 after 1475, and 17 for Aceh.
+- **Hafsid dinar (`X-XHF`).** 1489–1526, D: Muhammad V struck dinars (Album 2011, p. 83), at 4.7 g (Oriental Numismatic Society, Information Sheet 22). 1527–74, E: carried 48 years. No
+  gold of Ahmad III (1542–69) is known.
+- **Vienna's pound (`X-ATP`), 1194–1353.** Luschin (1876): 245.45 g of silver in 1203, D (p. 306, an exchange at Krems); two pounds to the fine mark of 280.006 g in 1302 and 1316, and 2¼ in
+  1328, C (p. 292). The text layer garbles the fractions; they were read on the page image (7½, 6⅔, 7½). It had been carried back from 1354 at 100.9 g, which was too low.
+- **Hungary's denár (`X-HUA`), 1020–1325, C and D.** Hóman (1916) weighed and assayed the coins by reign. His silver falls from 0.72 g under Stephen I to under 0.1 g about 1140, and is back at 0.41–0.67 g in the 13th century. The tables of pp.
+  263, 309 and 326 were checked on the page images. They replace a weight of 0.35 g from a magazine. Steps between reigns are real changes of coin.
+- **Yarkand's pul (`X-XYP`), 1635–99, E:** still carried 65 years. No earlier rate was found. The range now runs to the official 50 to the tael.
+- **Left at 54–55 years:** `X-XIS`, `X-XLP` and `X-XLT`, and `X-MYC`, which waits for R-197.
+- **Looked at, no rate:** Telles (1710), Lobo (1789) and Ludolf (1684) on Ethiopia; Réthy's _Corpus_ (1899), which has one weight and no fineness. The _Liber iurium_ of Genoa (1854) has no Pisan parity that its text layer shows.
 
 ## Seven short pages, from Crete’s oil to Cartago’s cacao (2027-01-02, R-128)
 

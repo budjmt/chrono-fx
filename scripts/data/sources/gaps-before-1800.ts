@@ -139,7 +139,7 @@ const IRAN: Found[] = [
 		'C',
 		'Sultan Husayn kept to his father’s 1,925 nokhod to the tūmān from 1105 to 1123 of the Muslim calendar.',
 		[
-			ALBUM(280, 'First standard (1 toman = 1925 nokhod, as in previous reign), used 1105-1123'),
+			ALBUM(281, 'First standard (1 toman = 1925 nokhod, as in previous reign), used 1105-1123'),
 			NOKHOD_CITE
 		]
 	),
@@ -148,10 +148,10 @@ const IRAN: Found[] = [
 		1800,
 		'C',
 		'Sultan Husayn struck 1,800 nokhod to the tūmān from 1123 to 1129.',
-		[ALBUM(280, 'Second standard (1 toman = 1800 nokhod), used 1123-1129'), NOKHOD_CITE]
+		[ALBUM(281, 'Second standard (1 toman = 1800 nokhod), used 1123-1129'), NOKHOD_CITE]
 	),
 	tuman([1717, 1717], 1400, 'C', 'Sultan Husayn struck 1,400 nokhod to the tūmān from 1129.', [
-		ALBUM(281, 'Third standard (1 toman = 1400 nokhod), used 1129-1135'),
+		ALBUM(282, 'Third standard (1 toman = 1400 nokhod), used 1129-1135'),
 		NOKHOD_CITE
 	]),
 	tuman(
@@ -160,8 +160,8 @@ const IRAN: Found[] = [
 		'C',
 		'The tūmān was 1,400 nokhod until 1150 of the Muslim calendar. Isfahan struck 1,200 in the siege of 1722, and so did its Afghan rulers until 1729.',
 		[
-			ALBUM(281, 'Third standard (1 toman = 1400 nokhod), used 1129-1135'),
-			ALBUM(282, 'until once again lowered to the 1200-nokhod by Nadir Shah in 1150'),
+			ALBUM(282, 'Third standard (1 toman = 1400 nokhod), used 1129-1135'),
+			ALBUM(283, 'until once again lowered to the 1200-nokhod by Nadir Shah in 1150'),
 			NOKHOD_CITE
 		],
 		[1200, 1400]
@@ -172,7 +172,7 @@ const IRAN: Found[] = [
 		'C',
 		'Nadir Shah lowered the tūmān to 1,200 nokhod in 1150 of the Muslim calendar, and it stayed there until 1181.',
 		[
-			ALBUM(290, '1200-nokhod standard used generally throughout Iran from 1150 to 1181'),
+			ALBUM(291, '1200-nokhod standard used generally throughout Iran from 1150 to 1181'),
 			NOKHOD_CITE
 		]
 	)
@@ -915,29 +915,102 @@ const KOREA: Found[] = [
 const DRACHM_OF_300_REAIS = 2.634;
 /** Silver in the French livre of 1699 and 1700 in this app, the mean, in grams. */
 const LIVRE_1700 = 7.1;
+/** The Spanish dollar, 25.56 g of silver. */
+const PATACA = 25.56;
+/** What gold was worth in silver about 1524 in this app, by weight. */
+const GOLD_IN_SILVER_1524 = 11.25;
+/**
+ * A bar of salt round Gondar: about 1524 in grams of gold, by Alvares's 119.5 to the drachm at Corcora and Almeida's ratio of
+ * 90 at the first markets to 27.5 in Dembiya; then in silver by Almeida, Poncet and Bruce's time (8 to the thaler).
+ */
+const SALT_1524 = DRACHM_OF_300_REAIS / ((119.5 * 27.5) / 90);
+const SALT_1630 = PATACA / 27.5;
+const SALT_1700 = (3 * LIVRE_1700) / 10;
+const SALT_1770 = 23.39 / 8;
+const ALMEIDA = paged('almeida-1954-44', 'p. 44', [
+	'In the first they give 80 or 100 for a drime',
+	'in Dambeâ 25, 30'
+]);
+/**
+ * Silver between two known values, in steps of under 3%, for series whose points the app doesn't join so far apart. The salt
+ * bar's joins only 10 years, so that years after 1800 between quite different rates stay empty.
+ */
+function slide(
+	id: string,
+	source: string,
+	[from, to]: [Year, Year],
+	[start, end]: [number, number],
+	between: string
+): Found[] {
+	const steps = Math.ceil(Math.abs(Math.log(end / start)) / 0.03);
+	const edge = (i: number) => from + Math.round((i * (to + 1 - from)) / steps);
+	return Array.from({ length: steps }, (_, i): Found => ({
+		id,
+		years: [edge(i), edge(i + 1) - 1],
+		grams: start * (end / start) ** ((i + 0.5) / steps),
+		hub: 'XAG',
+		tier: 'E',
+		source,
+		how: `No figure is known for these years. The value is read between those of ${between}.`,
+		cites: []
+	}));
+}
+const LEYTEN = (page: number, quote: string | string[]) => book('leyten-2004', page, quote);
+const HAFSID_WEIGHTS = doc('ons-is-22', [
+	'approximate weights 4.7',
+	'No gold coins issued by him are known'
+]);
 const TRAVELLERS: Found[] = [
 	{
 		id: 'X-ETS',
 		years: [1520, 1527],
-		grams: DRACHM_OF_300_REAIS / 6.5,
-		low: DRACHM_OF_300_REAIS / 7,
-		high: ((DRACHM_OF_300_REAIS / 300) * 400) / 5,
+		grams: SALT_1524,
+		low: DRACHM_OF_300_REAIS / ((130 * 30) / 80),
+		high: DRACHM_OF_300_REAIS / 6.5,
 		hub: 'XAU',
-		tier: 'D',
+		tier: 'E',
 		source: 'alvares-1881',
-		how: 'At the emperor’s court six or seven bars of salt were worth a drachm of gold, and in winter five. Alvares puts the drachm at 300 reais, and once at a cruzado (400). The middle, 6.5 bars to 300 reais, is 0.41 g of gold (derived). Where the salt was dug, 120 or 130 bars were worth a drachm.',
+		how: 'An estimate for the land round Gondar, which Alvares gives no rate for. At Corcora, a day from the salt, about 120 bars were worth a drachm of gold, of 300 reais. In the 1620s the bar was worth 3.3 times as much round Gondar as at the first markets (Almeida: 25 to 30 to the drachm, against 80 to 100), so about 37 bars to the drachm are taken here: 0.07 g of gold (derived). At the emperor’s court, far to the south, six or seven bars were worth a drachm. That is the high end.',
 		cites: [
 			paged('alvares-1881', 'p. 99', [
 				'a hundred and thirty stones are worth a drachm',
 				'is worth three hundred reals, according to our account',
+				'it already is worth five or six stones less',
 				'six or seven stones are worth a drachm'
-			])
+			]),
+			ALMEIDA
 		]
 	},
+	...slide(
+		'X-ETS',
+		'almeida-1954',
+		[1528, 1623],
+		[SALT_1524 * GOLD_IN_SILVER_1524, SALT_1630],
+		'about 1524 and about 1630, for the land round Gondar'
+	),
+	{
+		id: 'X-ETS',
+		years: [1624, 1633],
+		grams: SALT_1630,
+		low: PATACA / 30,
+		high: PATACA / 25,
+		hub: 'XAG',
+		tier: 'C',
+		source: 'almeida-1954',
+		how: 'In Dembiya, where Gondar was founded soon after, 25 to 30 bars of salt were worth a drachm of gold or a pataca, the Spanish dollar: at 27.5, 0.93 g of silver a bar (derived). Near the salt it was 80 to 100 to the pataca, and in the far south-west 6 to 10. Almeida was in Ethiopia from 1624 to 1633.',
+		cites: [ALMEIDA, wiki('Dembiya', 'on the north-east Gondar, the metropolis')]
+	},
+	...slide(
+		'X-ETS',
+		'almeida-1954',
+		[1634, 1698],
+		[SALT_1630, SALT_1700],
+		'about 1630 and 1700, for the land round Gondar'
+	),
 	{
 		id: 'X-ETS',
 		years: [1699, 1700],
-		grams: (3 * LIVRE_1700) / 10,
+		grams: SALT_1700,
 		hub: 'XAG',
 		tier: 'C',
 		source: 'poncet-1709',
@@ -946,6 +1019,13 @@ const TRAVELLERS: Found[] = [
 			paged('poncet-1709', 'pp. 55–56', ['which they call Amouli', 'worth three French Livres'])
 		]
 	},
+	...slide(
+		'X-ETS',
+		'almeida-1954',
+		[1701, 1768],
+		[SALT_1700, SALT_1770],
+		'1700 and 1770, for the land round Gondar'
+	),
 	{
 		id: 'X-MLC',
 		years: [1510, 1526],
@@ -964,31 +1044,335 @@ const TRAVELLERS: Found[] = [
 	{
 		id: 'X-INY',
 		years: [1336, 1509],
-		grams: 2.887,
-		low: 2.887,
-		high: 4.25,
-		tier: 'E',
-		source: 'major-1857',
-		how: 'The coin of 1510–65, 2.887 g of gold, carried back to the first kings. Abd-er-Razzak found a coin of this name in 1443, of gold mixed with alloy and about a mithqal in weight, which at 4.25 g is the most it can have held.',
+		grams: (52.4 * 0.0648 * 20.25) / 24,
+		low: (52.4 * 0.0648 * 20.25) / 24,
+		high: 52.4 * 0.0648,
+		tier: 'D',
+		source: 'ganesh-2009',
+		how: 'The varaha weighed 52.4 grains from the founding of the kingdom. A coin of Bukka I (1356–77), 51 or 52 grains, bears it out. Its fineness isn’t recorded, so that of 1510–65 is taken, 20¼ carats: 2.87 g of gold (derived). Abd-er-Razzak in 1443 says only that the gold was mixed with alloy, so pure gold is the high end.',
 		cites: [
-			paged('major-1857', 'p. 26', ['made of gold mixed with alloy', 'varahah weighs about one'])
+			paged('ganesh-2009', 'pp. 24–26', [
+				'the weight of the varaha had become established at 52.4 grains (3.4 gm)'
+			]),
+			paged('elliot-1886', 'p. 95', 'weighing fifty-one or fifty-two grains'),
+			paged('major-1857', 'p. 26', 'made of gold mixed with alloy')
+		]
+	},
+	{
+		id: 'X-INY',
+		years: [1616, 1646],
+		value: 3 / 5,
+		low: 3 / 5,
+		high: 3 / 4,
+		hub: 'X-XSD',
+		tier: 'C',
+		source: 'moreland-1923',
+		how: 'The old pagoda, Vijayanagara’s own coin, still passed on the coast, above its gold. English merchants took it at 8s 4d, with the Spanish dollar at 5s: a dollar and two thirds (derived). About 1632 a hundred were worth 125 new pagodas, which held as much gold. The new pagoda’s 6s 8d, 0.75 to the dollar, is the low end of its worth.',
+		cites: [
+			paged('moreland-1923', 'pp. 332–333', [
+				'in this order the rial was taken as 5s.',
+				'the old pagodas were the surviving coins of',
+				'8s. 4d. when the new pagoda was 6s. 8d.'
+			])
 		]
 	},
 	{
 		id: 'X-IDS',
-		years: [1416, 1462],
-		grams: 0.39526,
-		low: 0.39526,
-		high: 0.035 * 37.3 * 0.7,
+		years: [1416, 1474],
+		grams: (0.6 * 19) / 24,
+		low: 0.6 * 0.7,
+		high: 0.615 * 0.8,
 		hub: 'XAU',
+		tier: 'C',
+		source: 'leyten-2004',
+		how: 'Pasai’s coins weighed about 0.6 g, at 19 carats until 1475: 0.475 g of gold (derived). Ma Huan, who came with the Chinese fleets, makes the gold seven tenths fine, the low end.',
+		cites: [
+			LEYTEN(5, 'leaving an average weight for this period of ca. 0.6 grams'),
+			LEYTEN(12, '80% gold (8 mutu or 19 carat)'),
+			doc('ma-huan-1451', '以七成淡金鑄造')
+		]
+	},
+	{
+		id: 'X-IDS',
+		years: [1475, 1511],
+		grams: (0.6 * 15) / 24,
+		low: 0.58 * 0.6,
+		high: 0.39526,
+		hub: 'XAU',
+		tier: 'C',
+		source: 'leyten-2004',
+		how: 'After 1475 Pasai’s coins of about 0.6 g were cut to 15 carats: 0.375 g of gold (derived). Pires’s rate of 1512–15 makes it 0.395 g, the high end.',
+		cites: [
+			LEYTEN(5, 'leaving an average weight for this period of ca. 0.6 grams'),
+			LEYTEN(12, 'after 1475, are debased to 60 % (15 carat)')
+		]
+	},
+	{
+		id: 'X-IDM',
+		years: [1530, 1598],
+		grams: (0.6 * 17) / 24,
+		low: 0.595 * 0.7,
+		high: (0.6 * 17) / 24,
+		hub: 'XAU',
+		tier: 'C',
+		source: 'leyten-2004',
+		how: 'Aceh’s coins of 1537–79 weighed 0.595 to 0.6 g, at 17 carats, which was kept from the first sultans to the last: 0.425 g of gold (derived).',
+		cites: [
+			LEYTEN(12, 'the coins of Acheh 70 % (7 mutu, or 17 carat)'),
+			LEYTEN(197, '(1537-1571) 0.600')
+		]
+	},
+	{
+		id: 'X-XHF',
+		years: [1489, 1526],
+		grams: 4.7,
+		tier: 'D',
+		source: 'hafsid-dinar',
+		how: 'The dinars of Muhammad V (1494–1526), by the series’ usual weight of 4.7 g, counted as pure gold (inference).',
+		cites: [ALBUM(83, '899-932 / 1494-1526'), HAFSID_WEIGHTS]
+	},
+	{
+		id: 'X-XHF',
+		years: [1527, 1574],
+		grams: 4.7,
 		tier: 'E',
-		source: 'ma-huan-1451',
-		how: 'The coin of 1511–15, 0.395 g of gold, carried back. Ma Huan, who came with the Chinese fleets, describes the gold coin of these years as seven tenths fine. The weight he gives, 0.035 of a liang, would be 0.91 g of gold (derived), the most it can have held.',
-		cites: [doc('ma-huan-1451', ['以七成淡金鑄造', '官秤三分五釐'])]
+		source: 'hafsid-dinar',
+		how: 'The dinar of Muhammad V (to 1526), carried on. The gold given to the rulers after him is doubtful, and none is known of Ahmad III (1542–69), who struck silver. Older dinars are taken to have passed by weight.',
+		cites: [
+			ALBUM(84, 'allegedly struck gold coins, but their attributions remain insecure'),
+			HAFSID_WEIGHTS
+		]
 	}
 ];
 
+/** Vienna's pound of 240 pfennigs: two to the fine mark of 280.006 g, then two and a quarter. */
+const VIENNA_1302 = 280.006 / 2;
+const VIENNA_1328 = (280.006 * 240) / (72 * 7.5);
+const VIENNA_1203 = 245.453;
+const LUSCHIN = (page: string, quote: string | string[]) => paged('luschin-1876', page, quote);
+const VIENNA: Found[] = [
+	{
+		id: 'X-ATP',
+		years: [1194, 1203],
+		grams: VIENNA_1203,
+		low: 216.58,
+		high: VIENNA_1203,
+		tier: 'D',
+		source: 'luschin-1876',
+		how: 'In autumn 1203 a bishop’s steward changed silver into Passau pfennigs, and those into Vienna’s. A pound of Vienna’s came to 245.45 g of silver, with the changer’s gain and if the silver was pure. The Passau pound’s 216.58 g is the low end. Carried back to 1194.',
+		cites: [LUSCHIN('pp. 305–306', 'dem Wechselgewinne auf 245')]
+	},
+	...slide('X-ATP', 'luschin-1876', [1204, 1301], [VIENNA_1203, VIENNA_1302], '1203 and 1302'),
+	{
+		id: 'X-ATP',
+		years: [1302, 1316],
+		grams: VIENNA_1302,
+		tier: 'C',
+		source: 'luschin-1876',
+		how: 'In 1302 a Prague groschen, 64 to the fine Vienna mark, was worth 7½ pfennigs; in 1316 a lighter one, 72 to the mark, 6⅔. Both make 480 pfennigs, two pounds, to the mark of 280.006 g: 140 g of silver a pound (derived).',
+		cites: [
+			LUSCHIN('p. 292', ['der besten Sorte (zu 64 auf die', '(72 auf die feine Wiener Mark)']),
+			LUSCHIN('p. 268', '280.006 Grm')
+		]
+	},
+	...slide('X-ATP', 'luschin-1876', [1317, 1327], [VIENNA_1302, VIENNA_1328], '1316 and 1328'),
+	{
+		id: 'X-ATP',
+		years: [1328, 1328],
+		grams: VIENNA_1328,
+		tier: 'C',
+		source: 'luschin-1876',
+		how: 'A Prague groschen, 72 to the fine mark, was worth 7½ old Vienna pfennigs: 540 to the mark of 280.006 g, so 124.4 g of silver a pound (derived).',
+		cites: [LUSCHIN('p. 292', 'der leichteren Sorte (zu 72 Stück auf die feine')]
+	},
+	...slide('X-ATP', 'luschin-1876', [1329, 1353], [VIENNA_1328, 100.8913], '1328 and 1354')
+];
+
+/** Hungary's royal pennies by reign: silver in grams by Hóman's weighings and assays (1916). */
+const homan = (
+	years: [Year, Year],
+	grams: number,
+	tier: 'C' | 'D',
+	how: string,
+	page: string,
+	quote: string,
+	range?: [number, number]
+): Found => ({
+	id: 'X-HUA',
+	years,
+	grams,
+	...(range ? { low: range[0], high: range[1] } : {}),
+	hub: 'XAG',
+	tier,
+	source: 'homan-1916',
+	how,
+	cites: [paged('homan-1916', page, quote)]
+});
+const HUNGARY: Found[] = [
+	homan(
+		[1020, 1038],
+		0.72,
+		'C',
+		'The penny of Stephen I: 0.8 g at 0.9 fine, 0.72 g of silver (derived), from 158 coins weighed and ten assayed.',
+		'p. 187',
+		'átlagsúlyát 158 darab pénz alapján'
+	),
+	homan(
+		[1039, 1095],
+		0.644,
+		'D',
+		'The heavy penny of these kings, struck with few breaks: 0.644 g of silver. Béla I (1060–63) and others also struck lighter ones of 0.483 g, the low end.',
+		'pp. 212 and 221–222',
+		'Ez obolusok kiverési',
+		[0.483, 0.644]
+	),
+	homan(
+		[1096, 1116],
+		0.3991,
+		'C',
+		'Coloman’s lighter penny, 920 to the pound of 408 g at 0.9 fine: 0.399 g of silver. A heavier one held 0.471 g.',
+		'p. 263',
+		'Kálmán (C. N. H. 38., 42',
+		[0.3991, 0.4707]
+	),
+	homan(
+		[1117, 1131],
+		0.3079,
+		'C',
+		'The middle one of Stephen II’s pennies: 0.308 g of silver. The others held 0.399 and 0.257 g.',
+		'p. 263',
+		'II. Béla (59.)',
+		[0.2566, 0.3991]
+	),
+	homan(
+		[1132, 1145],
+		0.0962,
+		'D',
+		'The worst of the debasement, under Béla II and early in Géza II’s reign. The pennies held from 0.033 to 0.173 g of silver, and 0.096 g is used. Few can be dated.',
+		'pp. 263–267',
+		'II. Bélának C. N. H. 83., 56., 69., 88., 90.',
+		[0.0327, 0.1728]
+	),
+	homan(
+		[1146, 1175],
+		0.144,
+		'C',
+		'The small penny, two thirds fine and 0.216 g: 0.144 g of silver, struck for about thirty years. The years are read from that (inference).',
+		'p. 267',
+		'mindig azonos pénzláb alapján vertek pénzt'
+	),
+	homan(
+		[1176, 1196],
+		0.162,
+		'D',
+		'Béla III’s light penny: 0.162 g of silver. His coins held from 0.114 to 0.456 g, and were raised by steps that can’t be dated.',
+		'p. 425',
+		'400 Béla-f. könnyű bracteáta',
+		[0.1143, 0.456]
+	),
+	homan(
+		[1197, 1205],
+		0.144,
+		'C',
+		'Emeric’s penny, and the first of Andrew II: back to 0.144 g of silver, as under Géza II.',
+		'p. 264',
+		'Imre (113), II. András (116.)'
+	),
+	homan(
+		[1206, 1214],
+		0.4167,
+		'C',
+		'Andrew II’s first heavier penny, after those of Friesach: 420 to the mark of 233.35 g at 0.75 fine, 0.417 g of silver. The best held 0.5 g.',
+		'pp. 308–309',
+		'Finomság tekintetében az első csoport',
+		[0.4167, 0.5]
+	),
+	homan(
+		[1215, 1222],
+		0.4605,
+		'C',
+		'Andrew II’s second group of pennies, about 1215–22: 380 to the mark at 0.75 fine, 0.461 g of silver.',
+		'pp. 304 and 308–309',
+		'Finomság tekintetében az első csoport'
+	),
+	homan(
+		[1223, 1229],
+		0.6731,
+		'C',
+		'Andrew II’s third group, after 1222: 260 to the mark at 0.75 fine, 0.673 g of silver.',
+		'pp. 306 and 308–309',
+		'Finomság tekintetében az első csoport'
+	),
+	homan(
+		[1230, 1235],
+		0.5833,
+		'C',
+		'Andrew II’s last group, about 1230–35: 300 to the mark at 0.75 fine, 0.583 g of silver.',
+		'pp. 306 and 308–309',
+		'(1230—1235 táján)'
+	),
+	homan(
+		[1236, 1270],
+		0.4773,
+		'C',
+		'Béla IV’s usual penny: 440 to the mark at 0.9 fine, 0.477 g of silver. His first ones were heavier, 0.644 g.',
+		'pp. 321 and 326',
+		'IV. Béla első, nehezebb éremfajai',
+		[0.4773, 0.6437]
+	),
+	homan(
+		[1271, 1272],
+		0.4242,
+		'C',
+		'Stephen V’s penny, of the same weight but 0.8 fine: 0.424 g of silver.',
+		'pp. 326–327',
+		'A pénzek finomsága és értéke V. István idején'
+	),
+	homan(
+		[1273, 1299],
+		0.4092,
+		'C',
+		'The penny of Ladislaus IV and Andrew III: 480 to the mark of Buda, 245.54 g, at 0.8 fine, 0.409 g of silver.',
+		'pp. 326–327',
+		'az új pénzverési alapsúly, a budai márka'
+	),
+	homan(
+		[1300, 1301],
+		0.3452,
+		'C',
+		'Andrew III’s last penny, lighter and finer: 640 to the mark at 0.9 fine, 0.345 g of silver.',
+		'pp. 326–327',
+		'korábbi és IV. László pénzeinél finomabb'
+	),
+	homan(
+		[1302, 1307],
+		0.3507,
+		'C',
+		'The penny of Wenceslas and Otto: 560 to the mark at 0.8 fine, 0.351 g of silver.',
+		'pp. 326–328',
+		'14 pensás pénzláb alapján, ötödrészig'
+	),
+	homan(
+		[1308, 1322],
+		145.503 / 400,
+		'D',
+		'The small penny on Vienna’s model that Hungary struck and used: 400 held 145.5 g of silver, 0.364 g each (derived). It stands for all the pennies of these years.',
+		'p. 404',
+		'400 bécsi denáros márka színsúlya'
+	),
+	homan(
+		[1323, 1325],
+		170.5 / 200,
+		'C',
+		'Charles I’s new penny by his order of 1323: 200 held 170.5 g of silver, 0.853 g each (derived).',
+		'p. 425',
+		'1323. évi rendelete szerint 1 budai'
+	)
+];
+
 const OTHERS: Found[] = [
+	...VIENNA,
+	...HUNGARY,
 	...TRAVELLERS,
 	...KOREA,
 	akce(
@@ -1268,7 +1652,6 @@ const CARRIED: [id: string, at: Year, to: Year, alone?: 'alone'][] = [
 	['X-AGS', 1685, 1716],
 	['X-AGS', 1717, 1731],
 	['X-AGS', 1746, 1732],
-	['X-ATP', 1354, 1305],
 	['X-BBS', 1652, 1640],
 	['X-BBS', 1685, 1715],
 	['X-BRA', 1642, 1669],
@@ -1296,18 +1679,10 @@ const CARRIED: [id: string, at: Year, to: Year, alone?: 'alone'][] = [
 	['X-ESB', 1000, 950],
 	['X-ESB', 870, 927],
 	['X-ESV', 1351, 1347],
-	['X-ETS', 1520, 1613],
-	['X-ETS', 1700, 1614],
-	['X-ETS', 1700, 1740],
-	['X-ETS', 1769, 1741],
 	['X-ETS', 1769, 1799],
-	['X-HUA', 1105, 1045],
-	['X-HUA', 1105, 1166],
 	['X-IDC', 1648, 1615],
 	['X-IDC', 1648, 1669],
 	['X-IDG', 1620, 1602],
-	['X-IDM', 1599, 1530],
-	['X-IDS', 1513, 1463],
 	['X-IDS', 1513, 1520],
 	['X-IEO', 1543, 1551],
 	['X-INC', 960, 890],
@@ -1317,7 +1692,7 @@ const CARRIED: [id: string, at: Year, to: Year, alone?: 'alone'][] = [
 	['X-INW', 1513, 1463],
 	['X-INW', 1513, 1565],
 	['X-INW', 1670, 1619],
-	['X-INY', 1540, 1646],
+	['X-INY', 1540, 1615],
 	['X-ITP', 1283, 1202],
 	['X-JPK', 721, 712],
 	['X-JPK', 722, 728],
@@ -1354,7 +1729,6 @@ const CARRIED: [id: string, at: Year, to: Year, alone?: 'alone'][] = [
 	['X-XCO', 1013, 1031],
 	['X-XDF', 1803, 1793],
 	['X-XGZ', 1569, 1619],
-	['X-XHF', 1450, 1574],
 	['X-XIS', -42, -57],
 	['X-XIS', -42, 20],
 	['X-XKB', 1340, 1370],
@@ -1424,7 +1798,10 @@ const REACH_TO: Record<string, number> = {
 };
 
 /** Points these replace: the tūmān of 1552, whose gold coin "worth about 200 dinars" would make gold 5 times silver, and the ʿabbāsī's weights of 1695–1767, undated or carried, for which Album has dated standards. */
-const REPLACED: Record<string, Year[]> = { 'X-IRT': [1552, 1706, 1720.5, 1746.5, 1759] };
+const REPLACED: Record<string, Year[]> = {
+	'X-HUA': [1105.5],
+	'X-IRT': [1552, 1706, 1720.5, 1746.5, 1759]
+};
 
 const foundAnchor = (f: Found): AncientAnchor => {
 	const [from, to] = f.years;
@@ -1449,18 +1826,29 @@ const first = (a: AncientAnchor) => a.year - a.span;
 const last = (a: AncientAnchor) => a.year + a.span;
 const yearName = (y: Year) => (y <= 0 ? `${1 - y} BCE` : y < 1000 ? `${y} CE` : `${y}`);
 
+/** How far off a carried value may be, in grams a unit, and why. */
+const CARRIED_RANGE: Record<string, { low: number; high: number; why: string }> = {
+	'X-XYP': {
+		low: 0.355,
+		high: 37.3 / 50,
+		why: 'This is a long way to carry a rate: the 50 pul that made a tenge, officially a tael, are taken as the high end, 0.75 g.'
+	}
+};
+
 function carried(id: string, at: Year, to: Year, anchors: AncientAnchor[]): AncientAnchor {
 	const a = anchors.find((x) => first(x) <= at && at <= last(x));
 	if (!a) throw new Error(`gaps-before-1800: ${id} has no point in ${at}`);
 	const on = to > at;
 	const [from, until] = on ? [last(a) + 1, to] : [to, first(a) - 1];
 	if (from > until) throw new Error(`gaps-before-1800: ${id} ${at} → ${to} carries nothing`);
+	const range = CARRIED_RANGE[id];
 	return {
 		...a,
+		...(range ? { low: TROY_OUNCE / range.high, high: TROY_OUNCE / range.low } : {}),
 		year: (from + until) / 2,
 		span: (until - from) / 2,
 		tier: 'E',
-		note: `No figure is known for these years. This is the one for ${yearName(on ? last(a) : first(a))}, carried ${on ? 'on' : 'back'}. ${a.note}`
+		note: `No figure is known for these years. This is the one for ${yearName(on ? last(a) : first(a))}, carried ${on ? 'on' : 'back'}. ${range ? `${range.why} ` : ''}${a.note}`
 	};
 }
 

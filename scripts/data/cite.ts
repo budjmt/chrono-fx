@@ -1533,6 +1533,45 @@ export const DOCS: Record<
 		url: 'https://archive.org/details/Krieges',
 		text: 'https://archive.org/download/Krieges/Krieges_djvu.txt'
 	},
+	'almeida-1954-44': {
+		citation:
+			'Almeida, The History of High Ethiopia, in Beckingham & Huntingford (eds.), Some Records of Ethiopia 1593–1646 (1954)',
+		url: 'https://archive.org/details/30081001257033',
+		text: 'https://archive.org/download/30081001257033/00000154.txt'
+	},
+	'moreland-1923': {
+		citation: 'Moreland, From Akbar to Aurangzeb (1923), Appendix D',
+		url: 'https://archive.org/details/in.ernet.dli.2015.178889',
+		text: 'https://archive.org/download/in.ernet.dli.2015.178889/2015.178889.From-Akbar-To-Aurangzeb_djvu.txt'
+	},
+	'ganesh-2009': {
+		citation: 'Ganesh, Studies in Vijayanagar Coins (2009)',
+		url: 'https://archive.org/details/studies-in-vijayanagar-coins',
+		text: 'https://archive.org/download/studies-in-vijayanagar-coins/Studies%20in%20Vijayanagar%20Coins_djvu.txt'
+	},
+	'elliot-1886': {
+		citation: 'Elliot, Coins of Southern India (1886)',
+		url: 'https://archive.org/details/in.ernet.dli.2015.33608',
+		text: 'https://archive.org/download/in.ernet.dli.2015.33608/2015.33608.Coins-Of-Southern-India_djvu.txt'
+	},
+	'ons-is-22': {
+		citation:
+			'Oriental Numismatic Society, Information Sheet 22 (1980), on the Hafsid coins of Tunisia',
+		url: 'https://esnible.github.io/jons/IS_022.html',
+		text: 'https://esnible.github.io/jons/IS_022.html',
+		html: true
+	},
+	'luschin-1876': {
+		citation: 'Luschin von Ebengreuth, Die Wiener Pfenninge, Numismatische Zeitschrift 8 (1876)',
+		url: 'https://archive.org/details/numismatische-zeitschrift_1876_8',
+		text: 'https://archive.org/download/numismatische-zeitschrift_1876_8/numismatische-zeitschrift_1876_8_djvu.txt'
+	},
+	'homan-1916': {
+		citation: 'Hóman, Magyar pénztörténet 1000–1325 (1916)',
+		url: 'https://archive.org/details/magyarpnztrt00hm',
+		text: 'https://archive.org/download/magyarpnztrt00hm/magyarpnztrt00hm_djvu.txt'
+	},
+
 	'alvares-1881': {
 		citation:
 			'Alvares, Narrative of the Portuguese Embassy to Abyssinia 1520–1527 (tr. Stanley, 1881)',
@@ -9513,6 +9552,13 @@ export const BOOKS = {
 	},
 	// R-139: the mark penningar, 1277–1533. The Riksbank's copy; PDF page 1 is printed page 67.
 	// R-200: standards before 1800. Printed page p is PDF page p plus the offset.
+	'leyten-2004': {
+		citation:
+			'Leyten, J. (2004). Gold coins of Samudra-Pasai and Acheh. Jaarboek voor Munt- en Penningkunde, 91',
+		url: 'https://jaarboekvoormuntenpenningkunde.nl/jaarboek/2004/2004a.pdf',
+		file: '.cache/books/leyten-2004.pdf',
+		offset: 18
+	},
 	'album-2011': {
 		citation: 'Album, S. (2011). Checklist of Islamic Coins, 3rd edition',
 		url: 'https://www.stevealbum.com/pdfs/ChecklistOfIslamicCoins3rdEdition2011Free.pdf',
