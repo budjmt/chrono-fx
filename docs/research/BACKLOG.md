@@ -241,12 +241,13 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-200](#r-200) | Values for years before 1800 that have none                                      | P2  | done       | Claude Code | R-174                                        |
 | [R-201](#r-201) | The Łódź ghetto mark after May 1942                                              | P3  | open       |             |                                              |
 | [R-202](#r-202) | Cigarettes as money in US prisons after 1977                                     | P3  | open       |             |                                              |
+| [R-207](#r-207) | First and last years that R-203's reading contradicts                            | P3  | open       |             | R-203                                        |
 | [R-206](#r-206) | Wrong Wikipedia sentences that the app still quotes                              | P2  | open       |             | R-205                                        |
 | [R-205](#r-205) | Log of errors found in outside sources                                           | P3  | done       | Claude Code |                                              |
 | [R-204](#r-204) | Venezuela's prices in December 2017, and Scotland's rent and cloth, 1547–1707    | P3  | open       |             | R-192                                        |
-| [R-203](#r-203) | Lineage reasons from history, not from what the catalogue holds                  | P2  | claimed    | Claude Code | R-199                                        |
+| [R-203](#r-203) | Lineage reasons from history, not from what the catalogue holds                  | P2  | done       | Claude Code | R-199                                        |
 
-Next free ID: **R-207**.
+Next free ID: **R-208**.
 
 ---
 
@@ -9149,9 +9150,11 @@ P3 · Suited to: any · Origin: what [R-192](#r-192) left open, 2027-01-02 · No
 
 ### R-203 · Lineage reasons from history, not from what the catalogue holds
 
-P2 · Suited to: Claude Code · Origin: the user, 2027-01-02, on R-199 · No brief
+P2 · Suited to: Claude Code · Origin: the user, 2027-01-02, on R-199 · [Report](investigations/R-203-lineage-reasons/REPORT.md)
 
-**Claimed 2027-01-02 by Claude Code.**
+**Done 2027-01-02 by Claude Code** (commit `R-203: …`). No reason or note rests on the catalogue, and `pnpm data:validate` checks it. Liberia went to
+sterling itself, and its British coins were bought in for US dollars in 1942–43. Italian Somaliland's lira is 480 to the pound in 1941, no longer
+Italy's official 71.25. Decisions and limits: the [report](investigations/R-203-lineage-reasons/REPORT.md).
 
 R-199 explained many beginnings, endings and regional links by what the catalogue lacks ("the app has no earlier money of…").
 The user's rule: a reason is always a fact of history, and where history doesn't settle it, the text says what is and isn't known.
@@ -9159,3 +9162,20 @@ The user's rule: a reason is always a fact of history, and where history doesn't
 - **Wanted:** a historical reason or a real predecessor for each of them; evidence for the regional successions; what Liberia used after
   its dollar in 1907; and what the lira of Italian Somaliland was exchanged for in 1941.
 - **Accept when:** no reason or regional note rests on the catalogue, and `data:validate` checks it.
+
+<a id="r-207"></a>
+
+### R-207 · First and last years that R-203's reading contradicts
+
+P3 · Suited to: Codex or Claude Code · Origin: [R-203](investigations/R-203-lineage-reasons/REPORT.md), 2027-01-02
+
+**Question.** The sources read for R-203 put some first or last years elsewhere than the catalogue does. Check each and propose a change:
+
+- `X-XPD`, `X-XPS`: the daric and siglos began "probably around 515 BC"; the links are dated 500 BCE.
+- `X-XMK`: Head puts Macedon's first royal coins at about 480 BCE; the catalogue starts in 498 BCE.
+- `X-XGA`: Aegina struck staters again from 404 to about 350 BCE; the catalogue ends in 431 BCE.
+- `X-UAC`: the khanate struck akçes until 1783; the catalogue ends in 1774.
+- `X-XCO`, `X-XAM`: the Almoravids struck at Seville from about 1096; the catalogue starts them in 1058, in the Maghreb. The taifas' dirhams fill 1031 to the 1090s.
+- `X-INB`, `X-INS`, `X-NPM`: Kutch's kori (about 1617), Baroda's rupee (about 1800) and Nepal's mohar are older than the catalogue's first year.
+
+**Accept when:** each has a source with a page, and a year to use or a reason to keep the present one.

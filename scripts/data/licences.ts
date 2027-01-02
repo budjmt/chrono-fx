@@ -65,10 +65,15 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 		licence: 'CC BY-SA 4.0',
 		read: 'The footer of every Wikipedia article',
 		ids: [
+			'lineage-%D0%91%D1%8A%D0%BB%D0%B3%D0%B0%D1%80%D1%81%D0%BA%D0%B8_%D0%BB%D0%B5%D0%B2',
+			'lineage-Taler-leu',
+			'lineage-Morabetino',
+			'lineage-%E7%A7%A9%E7%A6%84%E5%87%A6%E5%88%86',
+			'lineage-Pra%C5%BEsk%C3%BD_gro%C5%A1',
+			'lineage-%D0%A2%D0%B0%D0%B2%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D0%BE%D0%BD%D0%B5%D1%82%D0%BD%D1%8B%D0%B9_%D0%B4%D0%B2%D0%BE%D1%80',
 			'lineage-Somaliland_shilling',
 			'lineage-etwiki-eesti-mark',
 			'lineage-ruwiki-assignat',
-			'lineage-rowiki-leu',
 			'lineage-eswiki-tarja',
 			'lineage-dewiki-reichstaler',
 			'lineage-nlwiki-leeuwendaalder',
@@ -78,7 +83,6 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 			'lineage-jawiki-chogin',
 			'lineage-enwiki-mz-real',
 			'lineage-itwiki-franco-lucca',
-			'lineage-enwiki-hungarian-forint',
 			'lineage-eswiki-peso-pr'
 		]
 	},
@@ -523,14 +527,12 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 	old(
 		1895,
 		'lineage-bullock-1895',
-		'lineage-shaw-1895',
 		'event-shaw-1895',
 		'event-laughlin-1895',
 		'event-muhleman-1895'
 	),
 	oldInUs(1901, 'event-willis-1901'),
-	oldInUs(1907, 'lineage-wright-1907'),
-	oldInUs(1911, 'lineage-head-1911-aegina', 'lineage-head-1911-corinth'),
+	oldInUs(1911, 'lineage-head-1911-aegina'),
 	oldInUs(1912, 'lineage-foltz-1912'),
 	oldInUs(1915, 'event-conant-1915'),
 	oldInUs(1916, 'event-kemmerer-1916-text'),
@@ -835,18 +837,10 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 	old(1786, 'lineage-falkjpbeytragezurtopographischenkenntn54'),
 	old(1812, 'lineage-sketcheshistoric00stod'),
 	old(1848, 'lineage-pioneerhistorybe00hild'),
-	old(1874, 'lineage-macgahan-1874-money'),
 	old(1884, 'lineage-lazeccadimodena0cres'),
-	old(1894, 'lineage-india.history.resource.110895'),
-	oldInUs(1908, 'lineage-n187'),
-	oldInUs(1909, 'lineage-dai-ichiginkolimited_reportoncurrencyadjustmentinkorea_1909'),
 	oldInUs(1909, 'lineage-welshmedievallaw00howeuoft'),
 	oldInUs(1909, 'lineage-n188'),
 	oldInUs(1911, 'lineage-lemonetedelreame00cagi'),
-	oldInUs(1912, 'lineage-monedasusadaspor00medi'),
-	oldInUs(1912, 'lineage-periplus.asp'),
-	// Groslier, `groslier-1921` in index.ts (R-175).
-	oldInUs(1921, 'lineage-n58'),
 	oldInUs(1924, 'lineage-665b3eb232e03.pdf'),
 	{
 		licence: 'Public domain (a work of the US government)',
@@ -869,16 +863,6 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 		'lineage-bolzon-2014'
 	),
 	copyright(
-		'C. M. Vanegas Durán',
-		'The author or publisher of the work; its terms were not read',
-		'lineage-0745627.pdf'
-	),
-	copyright(
-		'The Online Nahuatl Dictionary',
-		'The author or publisher of the work; its terms were not read',
-		'lineage-cuachtli'
-	),
-	copyright(
 		'Hakai Magazine',
 		'The author or publisher of the work; its terms were not read',
 		'lineage-cod-currency'
@@ -886,18 +870,8 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 	copyright(
 		'Bank Al-Maghrib',
 		'The author or publisher of the work; its terms were not read',
-		'lineage-The-great-gold-empires'
-	),
-	copyright(
-		'Bank Al-Maghrib',
-		'The author or publisher of the work; its terms were not read',
 		'lineage-The-cherifian-empires'
 	),
-	{
-		licence: 'CC BY-SA (Perseus Digital Library); short quotes',
-		read: 'As in the same document’s other entry',
-		ids: ['lineage-perrin-solon']
-	},
 	{
 		licence: 'Public domain (Frank 1923; the Loeb Gellius of 1927); short quotes',
 		read: 'As in the same document’s other entry',
@@ -906,13 +880,7 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 	{
 		licence: 'Figures cited as facts, with short quotes',
 		read: 'As in the same document’s other entry',
-		ids: [
-			'lineage-galleries-apollodotus1.html',
-			'lineage-text18.htm',
-			'lineage-zapiski-o-kirgizah',
-			'lineage-ChecklistOfIslamicCoins3rdEdition2011Free.pdf',
-			'lineage-79165'
-		]
+		ids: ['lineage-zapiski-o-kirgizah']
 	},
 	{
 		licence: 'Public domain (Seebohm 1902)',
@@ -933,9 +901,7 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 		licence: 'Copyright; figures cited as facts, with short quotes',
 		read: 'As in the same document’s other entry',
 		ids: [
-			'lineage-coinage',
 			'lineage-60.full.pdf',
-			'lineage-_The_African_Native_Has_No_Pocket_Monetary_Practices_and_Currency_Transitions_in_Early_Colonial_Uganda',
 			'lineage-dorothy_hosler_discusses_metal_production_in_postclassic_mesoamerica',
 			'lineage-OL987283M',
 			'lineage-5745',
@@ -951,21 +917,9 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 		ids: ['lineage-vol_V%20silk%20road_monetary%20systems%20and%20prices.pdf']
 	},
 	{
-		licence: 'Out of copyright; quoted at Burmese History',
-		read: 'As in the same document’s other entry',
-		ids: ['lineage-federicis-most-quoted-passage-is-on.html']
-	},
-	{
-		licence: 'No terms found; figures cited as facts, with short quotes',
-		read: 'As in the same document’s other entry',
-		ids: ['lineage-china-year-book-1935']
-	},
-	{
 		licence: 'Public domain',
 		read: 'As in the same document’s other entry',
 		ids: [
-			'lineage-n255',
-			'lineage-n310',
 			'lineage-76317-h.htm',
 			'lineage-nachtigal-1889-3',
 			'lineage-historicalstatis05scho',
@@ -973,11 +927,6 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 			'lineage-n332',
 			'lineage-n234'
 		]
-	},
-	{
-		licence: 'Public domain (published 1896)',
-		read: 'As in the same document’s other entry',
-		ids: ['lineage-fireswordinsuda00slat']
 	},
 	{
 		licence: 'Public domain (US government work)',
@@ -1011,14 +960,127 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 			'lineage-coinweek-ancient-coin-series-ancient-coinage-of-yemen',
 			'lineage-chapter6.htm',
 			'lineage-chronica_007_008.pdf',
-			'lineage-90',
-			'lineage-rjh4.pdf',
-			'lineage-1748',
 			'lineage-t20180806_929563.html',
-			'lineage-%E5%BC%B5%E3%82%8A%E7%B4%99%E5%80%A4%E6%AE%B5-2075801',
 			'lineage-2236216',
 			'lineage-books?id=DncLAAAAIAAJ&q=mitayos',
 			'lineage-Commisioners%20of%20the%20Indian%20Trade_Vol1_Chapter2%20,%20Pages%20218%20thru%20321.pdf'
+		]
+	},
+	// ── R-203: what came before and after each currency (2027-01-02) ───────────────
+	{
+		licence: 'Public domain (Crown copyright, published 1948, expired)',
+		read: 'As the entry rennell-1948',
+		ids: ['lineage-rennell-1948-africa']
+	},
+	{
+		licence: 'Copyright Stephen Album; facts and short quotes cited',
+		read: 'As the entry album-2011',
+		ids: ['lineage-album-2011']
+	},
+	{
+		licence: 'Copyright; figures cited as facts, with short quotes',
+		read: 'As the entry gardner-2014',
+		ids: ['lineage-gardner-liberia-2014']
+	},
+	{
+		licence: 'Copyright; figures cited as facts, with short quotes',
+		read: 'As the entry dartevelle-1953',
+		ids: ['lineage-ap-64_p99-p120.pdf']
+	},
+	{
+		licence: 'Copyright; figures cited as facts, with short quotes',
+		read: 'As the entry hansen-wang-2013',
+		ids: ['lineage-VALERIE%20HANSEN%20and%20HELEN%20WANG%20intro.pdf']
+	},
+	{
+		licence: 'Copyright; figures cited as facts, with short quotes',
+		read: 'As the entry peng-1994-yuan',
+		ids: ['lineage-peng-1994-early']
+	},
+	{
+		licence:
+			'Oxford University Research Archive, terms of use; figures cited as facts, with short quotes',
+		read: 'As the entry jonson-2014',
+		ids: ['lineage-jonson-2014-2', 'lineage-m394c4dd38be04439a7eb62ecfea8af32']
+	},
+	{
+		licence: 'CC BY-SA (Perseus Digital Library); short quotes',
+		read: 'As the entry perrin-solon',
+		ids: ['lineage-text?doc=Perseus:text:2008.01.0063:chapter=23']
+	},
+	{
+		licence: 'Persée, free access; figures cited as facts, with short quotes',
+		read: 'As the entry blet-lemarquand-2010',
+		ids: ['lineage-blet-lemarquand-2010']
+	},
+	{
+		licence: '© Cambridge University Press, 2017; figures cited as facts, with short quotes',
+		read: 'As the entry naismith-2017',
+		ids: ['lineage-naismith-2017']
+	},
+	{
+		licence: '© Cambridge University Press, 2020; figures cited as facts, with short quotes',
+		read: 'As the entry huff-2020',
+		ids: ['lineage-huff-2020']
+	},
+	{
+		licence: 'Free for academic and personal use; figures cited as facts, with short quotes',
+		read: 'As the entry pheru-dravyapariksha',
+		ids: ['lineage-The_Dravyapariksa_of_Thakkura_Pheru.pdf']
+	},
+	{
+		licence: 'Figures cited as facts, with short quotes',
+		read: 'As the entry pires-suma',
+		ids: ['lineage-McGillLibrary-136385-182']
+	},
+	{
+		licence: 'Encyclopædia Iranica; figures cited as facts',
+		read: 'As the entry iranica-dirham',
+		ids: ['lineage-kushan-dynasty-04']
+	},
+	{
+		licence: 'Free to read; figures cited as facts, with short quotes',
+		read: 'As the entry leyten-2004',
+		ids: ['lineage-2004a.pdf', 'lineage-1940a.pdf']
+	},
+	old(1684, 'lineage-collectionsoftra15tave'),
+	old(1882, 'lineage-internationalnu01marsgoog'),
+	old(1886, 'lineage-in.ernet.dli.2015.189148'),
+	old(1890, 'lineage-economicsocialhi01weed'),
+	old(1898, 'lineage-indiancoins00raps'),
+	oldInUs(1908, 'lineage-catalogueofcoins00brit'),
+	oldInUs(1911, 'lineage-head-1911-phoenicia', 'lineage-macedon.html'),
+	oldInUs(1914, 'lineage-152'),
+	oldInUs(1916, 'lineage-cu31924013734508'),
+	oldInUs(1921, 'lineage-recherchessurles01gros_0'),
+	oldInUs(1922, 'lineage-subercaseaux-1922', 'lineage-in.ernet.dli.2015.106920'),
+	{
+		licence: 'Terms not checked; facts cited, with short quotes',
+		read: 'Not read: the passages were read, the site’s or book’s terms were not',
+		ids: [
+			'lineage-365',
+			'lineage-heidemann-jerusalem-2009-economic-growth.pdf',
+			'lineage-171375',
+			'lineage-in.ernet.dli.2015.190322',
+			'lineage-SB122290720439096481',
+			'lineage-compendiodelahis04garc',
+			'lineage-articulo.oa?id=380370401002',
+			'lineage-?p=44154',
+			'lineage-ajdler-metrology-4',
+			'lineage-coinweek-ancient-coin-series-coins-of-the-nabataeans',
+			'lineage-coins-of-medieval-hungary-part-2',
+			'lineage-UZBK_monhist.html',
+			'lineage-UZKV_monhist.html',
+			'lineage-CN_ccyunit.html',
+			'lineage-2072-8166.2013.4.174.190',
+			'lineage-vol_IVa%20silk%20road_coinage%20and%20the%20monetary%20system.pdf',
+			'lineage-content',
+			'lineage-kurt-2019',
+			'lineage-paszkiewicz-2008',
+			'lineage-9781316506745_excerpt.pdf',
+			'lineage-fabris-2015',
+			'lineage-Sarawak-Working-Paper.pdf',
+			'lineage-Sapeques_et_ligatures.pdf'
 		]
 	}
 ];

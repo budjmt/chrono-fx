@@ -40,10 +40,6 @@ const groslier = (page: number, quote: string | string[]): Citation =>
 		`https://archive.org/details/recherchessurles01gros_0/page/n${page + 27}`,
 		quote
 	);
-export const NO_EARLIER_COINS = groslier(
-	30,
-	'Au Cambodge, l’usage des monnaies ne paraît pas remonter à une époque bien lointaine ou du moins, jusqu’au XVe siècle, les documents en notre possession n’en soufflent mot.'
-);
 export const NO_LONGER_CURRENT = groslier(
 	35,
 	'Depuis le règne de Norodom, cette monnaie n’a plus cours.'

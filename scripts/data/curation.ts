@@ -3124,7 +3124,7 @@ export const FX_PEGS: Peg[] = [
 		id: 'X-SOL',
 		to: 'ITL',
 		ratio: 1,
-		years: [1925, 1941],
+		years: [1925, 1940],
 		tier: 'B',
 		// Wikipedia has the colony's own coins circulating beside Italy's. The colonial yearbooks of 1927 to 1935 say
 		// they were struck but not put into circulation, and Sessa (2021, p. 8) that they never were (R-167).
@@ -3140,6 +3140,21 @@ export const FX_PEGS: Peg[] = [
 				'sono state coniate, ma non è stato necessario porre in circolazione'
 			)
 		]
+	},
+	{
+		id: 'X-SOL',
+		to: 'GBP',
+		ratio: 480,
+		years: [1941, 1941],
+		tier: 'B',
+		// R-203: not Italy's official rate (71.25 to the pound), which Rennell calls fictitious.
+		note: 'The British occupation’s rate, set for all Italy’s African territories in March 1941: 480 lire to the pound, or 24 to the East African shilling. Italy’s official rate had been 71.25, but bazaars in the region were already giving over 300.',
+		cite: doc('rennell-1948-africa', [
+			'Italian lira was fixed in March, 1941, at 480',
+			'1 shilling East African = 1/- = 24 lire',
+			'71.25 lire',
+			'had brought the rate'
+		])
 	},
 	{
 		id: 'X-INQ',

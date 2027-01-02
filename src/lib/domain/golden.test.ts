@@ -11865,9 +11865,26 @@ describe('golden: currencies named in other currencies’ articles (2026-12-21)'
 		const lira = history.fx['X-SOL']!;
 		for (const seg of lira.segments) {
 			const note = history.notes![seg[4]!]!;
-			expect(note).toContain('not been necessary to put them into circulation');
+			if (seg[0] < 1941) expect(note).toContain('not been necessary to put them into circulation');
 			expect(note).not.toMatch(/circulat(ing|ed) (beside|alongside)/);
 		}
+	});
+
+	it('rates Italian Somaliland’s lira at the British occupation’s 480 to the pound in 1941 (R-203)', () => {
+		// Rennell of Rodd (1948): set in March 1941; Italy’s 71.25 was “fictitious”.
+		const pound = run(1, 'GBP', 1941, 'X-SOL', 1941);
+		expect(pound).toMatchObject({ tier: 'B' });
+		near(amount(pound), 480, 1e-3);
+		const shilling = history.lineage.find((l) => l.from === 'X-SOL' && l.to === 'X-EAS')!;
+		expect(shilling).toMatchObject({ ratio: 24, tier: 'B', informational: true });
+	});
+
+	it('takes Liberia from its dollar to sterling, and from sterling to the US dollar (R-203)', () => {
+		const link = (from: string, to: string) =>
+			history.lineage.find((l) => l.from === from && l.to === to);
+		expect(link('X-LRL', 'GBP')).toBeDefined();
+		// Gardner (2014): the British coins were bought in at $4 to the pound in 1942–43.
+		expect(link('GBP', 'LRD')).toMatchObject({ date: '1943-06-30', ratio: 0.25, tier: 'B' });
 	});
 
 	it('links them to what came before and after', () => {

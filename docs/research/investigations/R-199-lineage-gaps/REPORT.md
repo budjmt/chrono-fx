@@ -4,6 +4,9 @@
 links that a newer entry now improves; then, for a currency with no predecessor, show a cited reason. The counts and
 candidates it started from are in the [audit](AUDIT.md).
 
+> **Superseded in part by [R-203](../R-203-lineage-reasons/REPORT.md) (2027-01-02):** reasons and notes that rested on what the app holds were
+> rewritten from history, and several links below were replaced. What is said here of Liberia and of the 1941 lira is corrected there.
+
 ## Result
 
 Every dated currency now has a predecessor or a cited reason for having none (`scripts/data/sources/beginnings.ts`), and

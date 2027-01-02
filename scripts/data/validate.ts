@@ -315,6 +315,17 @@ export function validateData(files: DataFiles): string[] {
 		checkSeries('cpi', e, s, history, problems);
 	}
 
+	// R-203: what came before or after a currency is a fact of history. What this catalogue holds, or what
+	// a search found, never explains it (sourcing-guide, "Currency changes").
+	const OURS =
+		/\b(the|this) (app|catalogue|catalog) (has|does|counts|goes|follows|starts|ends|begins)|\bnot in the (app|catalogue)|\b(app|catalogue)’s (first|last|next|own|earliest)\b|\b(app|catalogue) has no\b|next (currency|money|unit|coin) in the (app|catalogue)|last account found/i;
+	for (const { id, text } of [...BEGINNINGS, ...ENDINGS])
+		if (OURS.test(text) || /\b(app|catalogue|catalog)\b/i.test(text))
+			problems.push(`lineage ${id}: its reason is about the catalogue, not history: “${text}”`);
+	for (const l of history.lineage)
+		if (l.note && OURS.test(l.note))
+			problems.push(`lineage ${l.from} → ${l.to}: its note is about the catalogue, not history`);
+
 	// Lineage: endpoints exist, ratios positive, dates parse, sources known, no cycles.
 	const sourceIds = new Set(history.sources.map((s) => s.id));
 	// A reference's date is cited by year (citation.ts), so it must parse.
@@ -381,7 +392,7 @@ export function validateData(files: DataFiles): string[] {
 		if (l.alongside && (!l.informational || l.regional))
 			problems.push(`${name}: alongside needs informational, and can't be regional`);
 		// The note's wording and the flag say the same thing; keep them together.
-		if (/regional successor shown for the lineage/.test(l.note ?? '') !== Boolean(l.regional))
+		if (/regional successor/i.test(l.note ?? '') !== Boolean(l.regional))
 			problems.push(
 				`${name}: a note calling it a regional successor needs regional, and the reverse`
 			);

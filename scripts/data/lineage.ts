@@ -58,12 +58,28 @@ import { NORTH_OLD } from './sources/civil-war-roubles.js';
 import { CHITA_LAW, FER_EXCHANGE, FER_SOVIET } from './sources/far-east-roubles.js';
 import { OLDER, OLDER_CURRENCIES } from './older-currencies.js';
 import { held } from './sources/held.js';
+import { EVIDENCE_LINKS } from './sources/lineage-evidence.js';
 import { GAP_LINKS, type GapLink } from './sources/lineage-gaps.js';
 import { PRB_CHRONOLOGY_1994, PRB_CHRONOLOGY_2001 } from './sources/transnistria.js';
 import { SOMALILAND_INTRODUCED } from './sources/somaliland.js';
 
 /** The quotes behind the older money's links (in their notes), for the citation check. */
 export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
+	// R-203
+	[
+		'Maltese lira',
+		'were used concurrently on banknotes until 1986, when "lira" became the official name'
+	],
+	[
+		'Fijian pound',
+		'From its earliest days as a British colony, sterling coinage circulated in Fiji'
+	],
+	[
+		'Fijian pound',
+		'In 1934, as a result of the break in parity with sterling, Fiji began to issue its own coins.'
+	],
+	['Falkland Islands pound', 'Initially, sterling coins circulated'],
+	['Falkland Islands pound', 'has always been pegged to sterling (GBP) at par'],
 	// R-130
 	[
 		'Conventionsthaler',
@@ -2127,7 +2143,7 @@ export const LINEAGE: LineageLink[] = [
 		),
 		// R-069: the catalog's MTP ends and MTL starts in 1968, where the World Bank's rates under MTL
 		// begin (the Central Bank of Malta opened on 17 April 1968); this link is the decimalisation.
-		note: 'The same currency at par. Malta decimalised on 16 May 1972: the pound, until then 20 shillings of 12 pence, became 100 cents of 10 mils. In Maltese the act already calls it the lira. The catalog starts the lira in 1968, where the World Bank’s rates for it begin, so the rates for 1968–1971 are the pound’s, under the lira’s code; nothing converts differently.'
+		note: 'One money under two names: “pound” in English, “lira” in Maltese. On 16 May 1972 Malta went over from 20 shillings of 12 pence to 100 cents of 10 mils, with the pound itself unchanged. “Lira” became its name in both languages in 1986. The World Bank’s rates under the lira’s code begin in 1968, and until 1972 they are the pound’s.'
 	}),
 	// R-113: a change of name on 1 July 1981 (IMF); ISO listed the rupee's code until December 1989.
 	link('MVP', 'MVR', '1981-07-01', 1, 'A', {
@@ -2518,7 +2534,7 @@ export const LINEAGE: LineageLink[] = [
 	link('HKD', 'X-HKJ', '1941-12-26', 2, 'C', {
 		...WIKI('Japanese military currency (1937–1945)', '2026-12-17'),
 		informational: true,
-		note: 'The military yen became Hong Kong’s legal tender on 26 December 1941, at 2 Hong Kong dollars to the yen; the rate was changed to 4 to 1 in 1942, and the yen became the only legal tender in June 1943. Hong Kong’s own law of 1948 valued it far lower for settling debts, and the app converts by that; not through this link.'
+		note: 'The military yen became Hong Kong’s legal tender on 26 December 1941, at 2 Hong Kong dollars to the yen; the rate was changed to 4 to 1 in 1942, and the yen became the only legal tender in June 1943. Hong Kong’s own law of 1948 valued it far lower for settling debts, and it converts by that, not through this link.'
 	}),
 	// R-095: the korunas of the Protectorate and of Slovakia, between Czechoslovakia's two. The
 	// pre-war koruna's own link to the post-war one (older-currencies.ts) is the one that converts.
@@ -2796,7 +2812,7 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Penny (English coin)', '2026-12-07'),
 		// The pound's own line, not the Irish pound that joined it in 1826.
 		primary: true,
-		note: 'The pound was 240 pennies throughout: “Pennies of the same nominal value, 1⁄240 of a pound sterling, were in circulation continuously until the creation of the Kingdom of Great Britain in 1707.” The app’s pound starts in 1209, where its figures do.'
+		note: 'The pound was 240 pennies throughout: “Pennies of the same nominal value, 1⁄240 of a pound sterling, were in circulation continuously until the creation of the Kingdom of Great Britain in 1707.” Nothing changed in 1209: it is only the year from which yearly prices are known.'
 	}),
 	link('X-XSD', 'MXP', '1822', 1, 'B', {
 		...WIKI('Spanish dollar', '2026-12-07'),
@@ -2807,7 +2823,7 @@ export const LINEAGE: LineageLink[] = [
 	link('X-JPR', 'JPY', '1871-06-27', 1, 'B', {
 		...WIKI('Ryō (Japanese coin)', '2026-12-10'),
 		informational: true,
-		note: 'The yen replaced the ryō by name, for accounts: “On June 27, 1871, with the introduction of currency reforms after the Meiji Restoration, the ryō was abolished, and replaced one-for-one with the Yen.” Old coins were exchanged for the new by the gold and silver in each (Japanese Wikipedia, “Koban” (小判): “それぞれの含有金銀量に基づいて定められた交換比率で新貨幣と交換された”), so the app converts the ryō by the gold in its koban, not through this link.'
+		note: 'The yen replaced the ryō by name, for accounts: “On June 27, 1871, with the introduction of currency reforms after the Meiji Restoration, the ryō was abolished, and replaced one-for-one with the Yen.” Old coins were exchanged for the new by the gold and silver in each (Japanese Wikipedia, “Koban” (小判): “それぞれの含有金銀量に基づいて定められた交換比率で新貨幣と交換された”), so the ryō converts by the gold in its koban, not through this link.'
 	}),
 	link('X-THS', 'THB', '1902-11-27', 1, 'B', {
 		...WIKI('Thai baht', '2026-12-13'),
@@ -2820,7 +2836,7 @@ export const LINEAGE: LineageLink[] = [
 	link('X-INM', 'INR', '1835-09-01', 1, 'C', {
 		...WIKI('Mughal currency', '2026-12-11'),
 		informational: true,
-		note: 'The Company’s rupee took the name from 1 September 1835 at 180 grains troy, 165 of them silver (Act XVII of 1835, as quoted in Thurston 1890, p. 66: “the weight of the said rupee shall be 180 grains troy”), a little lighter in silver than the Mughal rupee of 178 grains at about 99% (Haider 2024). “The company would continue to issue coins in the name of the Mughal emperors until 1835.” The app converts the Mughal rupee by its silver, not through this link (R-042).'
+		note: 'The Company’s rupee took the name from 1 September 1835 at 180 grains troy, 165 of them silver (Act XVII of 1835, as quoted in Thurston 1890, p. 66: “the weight of the said rupee shall be 180 grains troy”), a little lighter in silver than the Mughal rupee of 178 grains at about 99% (Haider 2024). “The company would continue to issue coins in the name of the Mughal emperors until 1835.” The Mughal rupee converts by its silver, not through this link (R-042).'
 	}),
 	link('X-ESM', 'X-XSD', '1497', 272, 'C', {
 		source: 'shaw-1895',
@@ -2837,7 +2853,7 @@ export const LINEAGE: LineageLink[] = [
 		} satisfies Reference,
 		informational: true,
 		alongside: true,
-		note: 'The ordinance of Medina del Campo (1497) set the silver real at 34 maravedís (“it was issued at an equivalence of 34 maravedis, at which it ever after remained”), and the dollar was eight reales: 272 maravedís (derived). The maravedí stayed Castile’s money of account; the app converts both by their silver, not through this link (R-024).'
+		note: 'The ordinance of Medina del Campo (1497) set the silver real at 34 maravedís (“it was issued at an equivalence of 34 maravedis, at which it ever after remained”), and the dollar was eight reales: 272 maravedís (derived). The maravedí stayed Castile’s money of account; both convert by their silver, not through this link (R-024).'
 	}),
 	link('X-RUM', 'X-RUE', '1704', 1, 'C', {
 		source: 'ruwiki-kopek',
@@ -2851,7 +2867,7 @@ export const LINEAGE: LineageLink[] = [
 			retrieved: '2026-12-14'
 		} satisfies Reference,
 		informational: true,
-		note: 'Peter’s reform kept the ruble of 100 kopeks and struck it as a coin of about 28 g (“То есть вес счётного рубля (28 г) был уравнен с весом европейского талера”); wire kopeks went on circulating beside the new coins until 1717. The app converts the Muscovite ruble by its silver, not through this link (R-024).'
+		note: 'Peter’s reform kept the ruble of 100 kopeks and struck it as a coin of about 28 g (“То есть вес счётного рубля (28 г) был уравнен с весом европейского талера”); wire kopeks went on circulating beside the new coins until 1717. The Muscovite ruble converts by its silver, not through this link (R-024).'
 	}),
 	// R-024: the thirteen colonies' pounds, by the shillings each rated the Spanish dollar at
 	// Independence (Robert Morris, 15 January 1782, quoted by Chalmers). Shown, not used to convert:
@@ -3074,7 +3090,7 @@ export const LINEAGE: LineageLink[] = [
 	link('X-OTA', 'X-OTK', '1688', 120, 'C', {
 		...WIKI('Akçe', '2026-12-11'),
 		informational: true,
-		note: 'The kuruş took over as the unit of account: “Later after 1687 the kuruş became the main unit of account, replacing the akçe.” and “One-Hundred and twenty akçes equalled one kuruş.” The 120 was a reckoning, fixed by the grand vizier Kara Mustafa Pasha after the kuruş had passed at 80 akçe (Turkish Wikipedia, “Akçe”: “Sadrâzam Merzifonlu Kara Mustafa Paşa, kuruşu 120 akçe, esedîyi 110, parayı 3 akçe değerlerinde sabit tutup”), so the app converts both by their silver, not through this link (R-041).'
+		note: 'The kuruş took over as the unit of account: “Later after 1687 the kuruş became the main unit of account, replacing the akçe.” and “One-Hundred and twenty akçes equalled one kuruş.” The 120 was a reckoning, fixed by the grand vizier Kara Mustafa Pasha after the kuruş had passed at 80 akçe (Turkish Wikipedia, “Akçe”: “Sadrâzam Merzifonlu Kara Mustafa Paşa, kuruşu 120 akçe, esedîyi 110, parayı 3 akçe değerlerinde sabit tutup”), so both convert by their silver, not through this link (R-041).'
 	}),
 	link('X-JPC', 'JPY', '1871-06-27', 10_000, 'C', {
 		...OFFICIAL(
@@ -3147,7 +3163,7 @@ export const LINEAGE: LineageLink[] = [
 			138
 		),
 		informational: true,
-		note: 'The Funding Act of 4 August 1790 took the Continental bills still held into the national debt “at the rate of one cent on the dollar” (Bullock 1895, p. 138). The bills had stopped passing in 1781; the app values them by Pennsylvania’s scale of depreciation, not through this link.'
+		note: 'The Funding Act of 4 August 1790 took the Continental bills still held into the national debt “at the rate of one cent on the dollar” (Bullock 1895, p. 138). The bills had stopped passing in 1781; they convert by Pennsylvania’s scale of depreciation, not through this link.'
 	}),
 	link('X-XRD', 'X-XRS', '0312', 275_000, 'D', {
 		...WIKI('Solidus (coin)', '2026-12-07'),
@@ -3475,7 +3491,7 @@ export const LINEAGE: LineageLink[] = [
 	link('X-XMS', 'X-XFD', '0675', 0.06112, 'D', {
 		...WIKI('Denier (coin)', '2026-12-16'),
 		informational: true,
-		note: 'The Frankish denier, “first issued in the late seventh century”: “The appearance of the penny represents the end of gold coinage”. The ratio is the two coins’ metal in the app’s data for 675, about 16 deniers to the debased solidus (derived). Each converts by its own value, not through this link.'
+		note: 'The Frankish denier, “first issued in the late seventh century”: “The appearance of the penny represents the end of gold coinage”. The ratio is the two coins’ metal in 675, about 16 deniers to the debased solidus (derived). Each converts by its own value, not through this link.'
 	}),
 	// R-024 (2026-12-16): predecessors found for four more currencies.
 	link('X-PTR', 'X-BRS', '1747', 6400 / 7040, 'B', {
@@ -3506,191 +3522,16 @@ export const LINEAGE: LineageLink[] = [
 	link('X-XLT', 'CHF', '1799', 1.5, 'C', {
 		...WIKI('Swiss franc', '2026-12-16'),
 		informational: true,
-		note: 'The Helvetic Republic’s franc of 1798, “modelled on the Bern livre worth 1⁄4 the écu”, “was initially worth 1+1⁄2 livres tournois or 1.48 French francs”. Before it some 75 Swiss mints struck coin, and “foreign coins like French francs and kronenthalers were more recognized as currency all over Switzerland”; none of the cantonal units is in the catalogue. Each converts by its own value, not through this link.'
-	}),
-	link('X-OTL', 'X-RSN', '1868', 0.043908, 'D', {
-		...WIKI('Serbian dinar', '2026-12-16'),
-		informational: true,
-		regional: true,
-		note: 'Before the dinar Serbia reckoned in the groš, the Turkish kuruş: Prince Miloš set “exchange rates based on the groat (Serbian groš, French and English piastre, Turkish kuruş, قروش) as money of account”. The Ottoman lira (100 kuruş) stands for it here. A regional successor shown for the lineage, not a changeover: no source gives a rate. The ratio is the two currencies’ values in the app’s data for 1875 (derived).'
-	}),
-	link('X-OTL', 'BGO', '1880', 0.043281, 'D', {
-		...WIKI('Bulgarian lev', '2026-12-16'),
-		informational: true,
-		regional: true,
-		note: 'Bulgaria’s first currency of its own; before it the principality, Ottoman until 1878, used Ottoman and other foreign money. The lev “was introduced as Bulgaria’s currency in 1881 with a value equal to the French franc”. A regional successor shown for the lineage, not a changeover: no source gives a rate. The ratio is the two currencies’ values in the app’s data for 1890, the lev’s first (derived).'
-	}),
-	link('X-OTK', 'X-ROW', '1774', 1.2434, 'D', {
-		...OFFICIAL(
-			'X-OTK → X-ROW',
-			doc(
-				'rowiki-leu',
-				'Pe teritoriul românesc pătrund foarte multe monede, de-a lungul secolelor circulând: taleri turcești'
-			)
-		),
-		informational: true,
-		regional: true,
-		note: 'Wallachia, under Ottoman suzerainty, used Ottoman and other foreign coin (“taleri turcești”, Romanian Wikipedia); its leu of account, of 40 para like the kuruş, is the catalogue’s next unit for the region. A regional successor shown for the lineage, not a changeover: no source gives a rate. The ratio is the two units’ values in the app’s data for 1774 (derived), about 1¼ kuruş to the leu.'
+		note: 'The Helvetic Republic’s franc of 1798, “modelled on the Bern livre worth 1⁄4 the écu”, “was initially worth 1+1⁄2 livres tournois or 1.48 French francs”. Before it some 75 Swiss mints struck coin, and “foreign coins like French francs and kronenthalers were more recognized as currency all over Switzerland”, so the franc took the place of many cantonal coins. Each converts by its own value, not through this link.'
 	}),
 	link('X-HTL', 'X-HTA', '1813', 8.25, 'C', {
 		...WIKI('Haitian gourde', '2026-12-16'),
 		note: 'The first gourde “replaced the livre at a rate of G 1 = 8 livres and 5 sous”: the island’s old rating of the piastre gourde, the Spanish dollar, which a price list of 1786 gives as 8 livres 5 sous of Saint-Domingue (McCusker, Money and Exchange in Europe and America, p. 286, n. 90).'
 	}),
 	// R-024 (2026-12-16): regional successors for currencies that end with no named heir.
-	link('X-EGB', 'X-EGD', '-0322', 2.3407, 'D', {
-		...WIKI('Ptolemaic coinage', '2026-12-16'),
-		informational: true,
-		regional: true,
-		note: 'Egypt’s next money of its own in the catalogue. “The Ptolemaic dynasty introduced standard coinage to Egypt, where pre-existing native dynasties made only very limited use of coins.” A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the copper deben’s silver value at its last point (c. 1085 BCE) with the drachm’s at its first (c. 230 BCE) (derived).'
-	}),
-	link('X-EGG', 'X-EGD', '-0322', 0.10115, 'D', {
-		...WIKI('Ptolemaic coinage', '2026-12-16'),
-		informational: true,
-		regional: true,
-		note: 'Egypt’s next money of its own in the catalogue, after the Ptolemies “introduced standard coinage to Egypt”. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the gold deben’s silver value (c. 2125 BCE, its only point) with the drachm’s first (c. 230 BCE) (derived).'
-	}),
-	link('X-XBS', 'X-XPA', '-0060', 0.35595, 'D', {
-		...WIKI('Iran', '2026-12-16'),
-		informational: true,
-		regional: true,
-		note: 'Babylonia’s money after its last price records: “The Parthians gradually challenged Seleucid rule over Iran, eventually securing control through the 142 BC conquest of Babylonia.” A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio is the two coins’ silver in the app’s data for 60 BCE (derived).'
-	}),
-	link('X-ING', 'X-INV', '0750', 0.03038, 'D', {
-		...WIKI('Coinage of India', '2026-12-16'),
-		informational: true,
-		regional: true,
-		note: 'North India’s next currency in the catalogue. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the Gupta dinar’s gold (461) with the dramma’s silver (c. 790), at the app’s gold–silver ratio of about 8.45 to 1 around 750 (derived).'
-	}),
-	link('X-INV', 'X-IND', '1100', 0.625, 'D', {
-		...WIKI('Coinage of India', '2026-12-16'),
-		informational: true,
-		regional: true,
-		note: 'North India’s next currency in the catalogue. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the two coins’ silver at the dramma’s last point (c. 956) and the Delhi coin’s first (c. 1145) (derived).'
-	}),
-	link('X-INC', 'X-INT', '1299', 8.1159, 'D', {
-		...WIKI('Coinage of India', '2026-12-16'),
-		informational: true,
-		regional: true,
-		note: 'Gujarat’s next currency in the catalogue, the Delhi Sultanate’s tanka. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio is the two coins’ silver in the app’s data for 1299 (derived).'
-	}),
-	link('X-XAD', 'X-EGM', '1258', 1.0811, 'D', {
-		...WIKI('Mamluk Sultanate', '2026-12-16'),
-		informational: true,
-		regional: true,
-		note: '“the Mongols under Hulagu Khan had sacked Baghdad, the intellectual and spiritual center of the Islamic world, in 1258”; “Baybars also reestablished the Abbasid dynasty of caliphs in Cairo, though their role was ceremonial.” The Mamluk dinar is the catalogue’s next caliphal gold. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio is the two dinars’ gold in the app’s data for 1258 (derived).'
-	}),
-	link('X-XAH', 'X-EGM', '1258', 15.29, 'D', {
-		...WIKI('Mamluk Sultanate', '2026-12-16'),
-		informational: true,
-		regional: true,
-		note: 'Baghdad fell to the Mongols in 1258, and the Abbasid caliphs were restored in Mamluk Cairo; the Mamluk dinar is the catalogue’s next currency for the region (the Mamluk dirham is not in it). A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the dirham’s silver (c. 875) with the Mamluk dinar’s gold, at the app’s gold–silver ratio of about 10.7 to 1 for 1258 (derived).'
-	}),
+
 	// 2026-12-20: regional successors for the ended currencies whose cards had no “Became”, at the user's word.
-	link('X-XGA', 'X-XAR', '-0430', 0.35714, 'D', {
-		...OFFICIAL(
-			'X-XGA → X-XAR',
-			doc(
-				'head-1911-aegina',
-				'in B.C. 431 the inhabitants were expelled en masse, and the island was occupied by Athenian kleruchs'
-			)
-		),
-		informational: true,
-		regional: true,
-		note: 'Athens took Aegina in 431 BCE: “the inhabitants were expelled en masse, and the island was occupied by Athenian kleruchs”. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio is the two coins’ silver in the app’s data for 430 BCE (derived).'
-	}),
-	link('X-XGK', 'X-XAR', '-0242', 0.53942, 'D', {
-		...OFFICIAL(
-			'X-XGK → X-XAR',
-			doc('head-1911-corinth', 'until it became a member of the Achaean League')
-		),
-		informational: true,
-		regional: true,
-		note: 'Corinth struck its staters “until it became a member of the Achaean League”, in 243 BCE. Athens’s drachma is the catalogue’s next currency for Greece; the League’s own coins are not in it. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio is the two coins’ silver in the app’s data for 243 BCE (derived).'
-	}),
-	link('X-XTY', 'X-XRD', '0066', 0.20703, 'D', {
-		...WIKI('Tyrian shekel', '2026-12-20'),
-		informational: true,
-		regional: true,
-		note: 'The shekels “were replaced by the First Jewish Revolt coinage in 66 AD”, which is not in the catalogue; the denarius, the money of Roman Syria and Judaea, is its next currency for the region. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio is the two coins’ silver in the app’s data for 66 CE (derived).'
-	}),
-	link('X-XVT', 'X-XUD', '0711', 3.9248, 'D', {
-		...WIKI('Visigothic coinage', '2026-12-20'),
-		informational: true,
-		regional: true,
-		note: 'The kings’ coinage went on until “Visigothic rule was ended by the Islamic conquest of Iberia”, then ruled from Damascus. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the tremissis’s gold (c. 710) with the Umayyad dinar’s (from 697) (derived).'
-	}),
-	link('X-XFD', 'X-XLT', '1203', 50.156, 'D', {
-		...WIKI('Livre tournois', '2026-12-20'),
-		informational: true,
-		regional: true,
-		note: 'France’s next currency in the catalogue, whose pound of 240 deniers followed the Frankish one: “The livre tournois was, in common with the original livre of Charlemagne, divided into 20 sols”. The deniers of the years between are not in it. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the denier’s silver (c. 870) with the livre’s (1258) (derived).'
-	}),
-	link('X-XAK', 'X-ESM', '1269', 0.0687, 'D', {
-		...WIKI('Almohad dinar', '2026-12-20'),
-		informational: true,
-		regional: true,
-		note: 'Spain’s next currency in the catalogue. In the Maghreb the Hafsid and Marinid dinar followed. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the dinar’s gold with the maravedí’s silver at its first point (1312), at the app’s gold–silver ratio of about 10.7 to 1 for 1269 (derived).'
-	}),
-	link('X-XCB', 'X-EGM', '1291', 1.8222, 'D', {
-		...WIKI('Bezant', '2026-12-20'),
-		informational: true,
-		regional: true,
-		note: 'The Mamluks of Egypt took Acre, the kingdom’s last city, in 1291. The crusaders’ bezants “were modelled on the Fatimid dinar”, and the Mamluk dinar is the catalogue’s next currency for the region. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio is the two coins’ gold in the app’s data for 1270 (derived).'
-	}),
-	link('X-XFF', 'X-XFL', '1533', 0.1321, 'D', {
-		...WIKI('Florentine florin', '2026-12-20'),
-		informational: true,
-		regional: true,
-		note: 'Florence reckoned in both: “the lira was used for smaller transactions (wages, food purchases), the florin was for larger transactions”. The lira went on after the florin’s last coins in 1533. A regional successor shown for the lineage, not a changeover. The ratio is the two units’ values in the app’s data for 1533, about 7½ lire to the florin (derived).'
-	}),
-	link('X-CNZ', 'X-CNW', '1368', 0.030001, 'D', {
-		...WIKI('Jiaochao', '2026-12-20'),
-		informational: true,
-		regional: true,
-		note: 'The Yuan dynasty fell in 1368. Copper cash, which the notes had been counted in, is what people went back to; the Ming’s own notes, from 1375, are in the catalogue beside it. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the silver a guan of notes was worth at its last point (1346) with the cash’s in 1368 (derived), about 33 cash to the guan.'
-	}),
-	link('X-XVD', 'X-XVL', '1797', 0.044167, 'D', {
-		...WIKI('Ducat', '2026-12-20'),
-		informational: true,
-		regional: true,
-		note: 'The Republic of Venice ended in 1797; the lira, which Venice had long counted in, went on until 1848. A regional successor shown for the lineage, not a changeover. The ratio is the two units’ values in the app’s data for 1797, about 22.6 lire to the ducat (derived).'
-	}),
-	link('X-BEG', 'NLG', '1484', 0.16799, 'D', {
-		...WIKI('Dutch guilder', '2026-12-20'),
-		informational: true,
-		regional: true,
-		note: 'The guilder was made the Low Countries’ unit in 1434, at 6 to the Flemish pound, and is the catalogue’s next currency for Flanders. A regional successor shown for the lineage, not a changeover. The ratio is the two units’ silver in the app’s data for 1484 (derived).'
-	}),
-	link('X-BEB', 'NLG', '1601', 63.444, 'D', {
-		...WIKI('Dutch guilder', '2026-12-20'),
-		informational: true,
-		regional: true,
-		note: 'The guilder was made the Low Countries’ unit in 1434, at 60 Brabant groats, and is the catalogue’s next currency for Brabant. A regional successor shown for the lineage, not a changeover. The ratio is the two units’ silver in the app’s data for 1601 (derived).'
-	}),
-	link('X-CZG', 'X-DEI', '1566', 20.622, 'D', {
-		...WIKI('Prague groschen', '2026-12-20'),
-		informational: true,
-		regional: true,
-		note: 'Ferdinand I “abruptly ended the minting of Prague groschen” in 1547. Bohemia’s own tolar “replaced the Prague groschen both internally and abroad”; the Reichsthaler, the Empire’s standard thaler from 1566, stands for it here. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the groschen’s silver at its last point (1485–1526) with the Reichsthaler’s (derived).'
-	}),
-	link('X-XRG', 'X-DEI', '1626', 0.73559, 'D', {
-		...WIKI('Reichsthaler', '2026-12-20'),
-		informational: true,
-		regional: true,
-		note: 'The Empire’s standard silver coin, introduced “in 1566 for use in all German states”, went on after the gold gulden. A regional successor shown for the lineage, not a changeover. The ratio compares the gulden’s gold with the thaler’s silver in the app’s data for 1626 (derived).'
-	}),
-	link('X-NLL', 'NLG', '1713', 0.46716, 'D', {
-		...WIKI('Dutch guilder', '2026-12-20'),
-		informational: true,
-		regional: true,
-		note: 'The lion dollar was a coin rated in guilders, which went on as the Republic’s unit. A regional successor shown for the lineage, not a changeover. The ratio is the two units’ silver in the app’s data for 1713, about 2.14 guilders to the dollar (derived).'
-	}),
-	link('X-USW', 'X-NJC', '1710', 1440, 'D', {
-		...WIKI('Wampum', '2026-12-20'),
-		informational: true,
-		regional: true,
-		note: 'The colonies’ pounds took wampum’s place; New Jersey’s stands for them, as its proclamation set “the rate at six white or three black to one penny”. A regional successor shown for the lineage, not a changeover. The ratio is that rate, 1,440 white beads to the pound (derived), not one of 1710.'
-	}),
+
 	link('X-XTB', 'X-XTS', '1909', 20 / 3, 'B', {
 		...WIKI('Tibetan srang', '2026-12-25'),
 		informational: true,
@@ -3709,45 +3550,6 @@ export const LINEAGE: LineageLink[] = [
 		),
 		informational: true,
 		note: 'On 10 August 1959 China’s authorities in Tibet abolished its own money, and called in the notes at 50 srang to the yuan. Each converts by its own value, not through this link.'
-	}),
-	link('X-UZB', 'X-SUB', '1924', 91.799, 'D', {
-		...WIKI('Soviet ruble', '2026-12-20'),
-		informational: true,
-		regional: true,
-		note: 'Bukhara’s lands became part of the Soviet Union in 1924, whose rouble of that year is the catalogue’s next currency for the region. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the tenga’s value in US dollars in 1918, the last it has, with the rouble’s in 1924 (derived).'
-	}),
-	link('X-UZV', 'X-SUB', '1924', 1544.2, 'D', {
-		...WIKI('Soviet ruble', '2026-12-20'),
-		informational: true,
-		regional: true,
-		note: 'Khiva’s lands became part of the Soviet Union in 1924, whose rouble of that year is the catalogue’s next currency for the region. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the tenga’s value in US dollars in 1919, the last it has and far below that of 1918, with the rouble’s in 1924 (derived).'
-	}),
-	link('X-VNQ', 'X-ICP', '1945', 4.5, 'D', {
-		...WIKI('Vietnamese cash', '2026-12-20'),
-		informational: true,
-		regional: true,
-		note: 'Cash was official “until the Nguyễn dynasty in 1945, and remained in circulation in North Vietnam until 1948”. The French piastre, used beside it from 1885, is the catalogue’s currency for Vietnam after it. A regional successor shown for the lineage, not a changeover. The ratio is the two units’ values in the app’s data for 1939, the quan’s last (derived).'
-	}),
-	link('X-DOR', 'X-DOT', '1865', 404.6, 'D', {
-		...WIKI('Dominican peso', '2026-12-20'),
-		informational: true,
-		regional: true,
-		note: 'Spain ruled again from 1861 to 1865; the restored republic’s paper is the catalogue’s next currency for the country. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the two papers’ values in US dollars in 1861 and 1865 (derived).'
-	}),
-	link('X-DOT', 'X-DOS', '1877', 400, 'D', {
-		...WIKI('Dominican peso', '2026-12-20'),
-		informational: true,
-		regional: true,
-		note: 'The paper had left circulation by the time “The Dominican Republic decimalized in 1877”. A regional successor shown for the lineage, not a changeover. The ratio is the paper’s last legal rate, 400 to the hard peso (García, Compendio, vol. 4); the silver peso of 1877 stands for that coin.'
-	}),
-	link('X-RUS', 'X-SUA', '1922', 1.8236, 'D', {
-		...OFFICIAL(
-			'X-RUS → X-SUA',
-			doc('pogrebetsky-1924', 'аннулированы, без какой-либо компенсации держателей')
-		),
-		informational: true,
-		regional: true,
-		note: 'The Soviet government annulled the Siberian notes in February 1920, “without any compensation to the holders” (Pogrebetsky, translated). The Soviet rouble of 1922 is the catalogue’s next currency for the region. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares their values in US dollars in 1920 and 1922 (derived).'
 	}),
 	// R-171. The first Northeast notes replaced Manchukuo's one for one.
 	link('X-CNM', 'X-CNE', '1945-12', 1, 'B', {
@@ -3779,27 +3581,6 @@ export const LINEAGE: LineageLink[] = [
 		),
 		note: 'The unit was fixed at 20 yuan, and the gold yuan took 3,000,000 of them: 150,000 units (derived)'
 	}),
-	link('X-CNJ', 'X-CNU', '1945', 0.22654, 'D', {
-		...WIKI('Mengjiang Bank', '2026-12-20'),
-		informational: true,
-		regional: true,
-		note: 'The bank’s notes ended with the Japanese occupation; the Nationalist yuan is the catalogue’s next currency for the region. A regional successor shown for the lineage. The ratio is the two units’ values in the app’s data for 1941 (derived); both fell far before November 1945, when the Mengjiang notes were called in at 2½ to the yuan.'
-	}),
-	link('X-PEB', 'PES', '1887', 26.13, 'D', {
-		...OFFICIALS(
-			'X-PEB → PES',
-			dargent2021(180, 'el cambio libre era de un sol metálico por 33.33 de papel')
-		),
-		informational: true,
-		regional: true,
-		note: 'The silver sol, which the paper had parted from in 1875, went on as Peru’s money. A regional successor shown for the lineage, not a changeover. The ratio is the two units’ values in the app’s data for 1886 (derived). Dargent gives two other rates for the paper’s last days: 33.33 to the silver sol in the market and 25.50 officially.'
-	}),
-	link('X-MYJ', 'X-MYD', '1945', 52.725, 'D', {
-		...WIKI('Japanese government–issued dollar in Malaya and Borneo', '2026-12-20'),
-		informational: true,
-		regional: true,
-		note: 'The occupation’s notes were not exchanged: “After the surrender of Japan, the currency became entirely worthless”. The Malayan dollar, which they had displaced, came back. A regional successor shown for the lineage, not a changeover. The ratio is the two units’ values in the app’s data for 1945 (derived), not a rate at which anyone could change them.'
-	}),
 	link('X-ESN', 'X-XSD', '1524', 1088, 'C', {
 		...OFFICIAL(
 			'X-ESN → X-XSD',
@@ -3810,13 +3591,7 @@ export const LINEAGE: LineageLink[] = [
 			])
 		),
 		informational: true,
-		note: 'Navarre, conquered by Castile in 1512, kept its own money of account, which Charles V’s ordinances of 1524 tied to Castile’s: the silver real at 11 sueldos 4 dineros of Navarre (Heiss, 1869, as Spanish Wikipedia’s “Tarja” quotes him). At 12 dineros to the sueldo that is 136 pennies to the real, and 1,088 to the dollar of 8 reales (derived). The Real Provisión of 30 March 1524 agrees: a libra of 120 cornados (240 pennies) to 60 Castilian maravedís (Spanish Wikipedia, “Moneda en Navarra”). The app’s penny of 1446 held about 0.038 g of silver, the 1524 rate implies about 0.023 g: the coinage was debased between. Each converts by its own value, not through this link.'
-	}),
-	link('X-DEA', 'X-DET', '1815', 16.704 / ((0.176 * 154) / 147), 'D', {
-		...WIKI('Cologne', '2026-12-16'),
-		informational: true,
-		regional: true,
-		note: 'Cologne reckoned in albus through the French years (1794–1814): Metz’s yearly rate of the thaler in albus runs to 1815 (154 from 1790 to 1814, 147 in 1815). “In 1815, at the Congress of Vienna, Cologne was made part of the Kingdom of Prussia”, whose thaler is the albus’s regional successor. A regional successor shown for the lineage, not a changeover: no source found names a rate between the albus and the Prussian thaler. The ratio is the two units’ silver in 1815 (derived): the thaler’s 16.704 g over the albus’s 0.184 g, about 91 albus.'
+		note: 'Navarre, conquered by Castile in 1512, kept its own money of account, which Charles V’s ordinances of 1524 tied to Castile’s: the silver real at 11 sueldos 4 dineros of Navarre (Heiss, 1869, as Spanish Wikipedia’s “Tarja” quotes him). At 12 dineros to the sueldo that is 136 pennies to the real, and 1,088 to the dollar of 8 reales (derived). The Real Provisión of 30 March 1524 agrees: a libra of 120 cornados (240 pennies) to 60 Castilian maravedís (Spanish Wikipedia, “Moneda en Navarra”). The penny of 1446 held about 0.038 g of silver, the 1524 rate implies about 0.023 g: the coinage was debased between. Each converts by its own value, not through this link.'
 	}),
 	// R-097 (2026-12-16): Puerto Rico's peso into the dollar, by statute.
 	link('X-PRP', 'USD', '1900-04-12', 1 / 0.6, 'A', {
@@ -3957,7 +3732,7 @@ export const LINEAGE: LineageLink[] = [
 	link('X-ITB', 'X-FRR', '1800', 1.303, 'D', {
 		...WIKI('Luccan lira', '2026-12-24'),
 		informational: true,
-		note: 'The lira circulated “until 1800, when the French franc was introduced”. No source gives the rate; the ratio is the two moneys’ silver in the app’s data, 4.5 g to 3.45 g (derived).'
+		note: 'The lira circulated “until 1800, when the French franc was introduced”. No source gives the rate; the ratio is the two moneys’ silver, 4.5 g to 3.45 g (derived).'
 	}),
 	link('X-XCA', 'X-SVR', '1828', 1 / 8, 'C', {
 		...WIKI('Salvadoran real', '2026-12-24'),
@@ -4022,7 +3797,7 @@ export const LINEAGE: LineageLink[] = [
 	link('X-PHF', 'PHP', '1903', 1.1957, 'D', {
 		...WIKI('Philippine peso', '2026-12-16'),
 		informational: true,
-		note: 'The Spanish-Filipino peso, by then worth little more than its silver, stayed legal tender “until 1904, when the American authorities demonetized them in favor of the new US-Philippine peso”, a peso of 50 US cents in gold. The ratio is the app’s own rates for 1903 (derived).'
+		note: 'The Spanish-Filipino peso, by then worth little more than its silver, stayed legal tender “until 1904, when the American authorities demonetized them in favor of the new US-Philippine peso”, a peso of 50 US cents in gold. The ratio is the two pesos’ dollar rates in 1903 (derived).'
 	}),
 	// R-097 (2026-12-16): predecessors from the cached articles, shown only.
 	link('GBP', 'X-IEO', '1460', 0.8, 'C', {
@@ -4039,7 +3814,7 @@ export const LINEAGE: LineageLink[] = [
 	link('EGP', 'X-LSP', '1919', 0.3844, 'D', {
 		...WIKI('Syrian pound', '2026-12-16'),
 		informational: true,
-		note: '“The Egyptian pound was used in the territories under French and British mandates, including Lebanon”, until the Lebanese–Syrian pound, “introduced in 1919 and was set at a value of 20 francs”. The ratio is the app’s own rates for 1920, the first year both have (derived).'
+		note: '“The Egyptian pound was used in the territories under French and British mandates, including Lebanon”, until the Lebanese–Syrian pound, “introduced in 1919 and was set at a value of 20 francs”. The ratio is the two pounds’ dollar rates in 1920, the first year known for both (derived).'
 	}),
 	link('X-DEP', 'X-LVU', '1919-03-27', 2, 'B', {
 		...WIKI('Latvian ruble', '2026-12-16'),
@@ -4121,12 +3896,12 @@ export const LINEAGE: LineageLink[] = [
 	link('X-TNC', 'X-XRD', '-0145', 0.1101, 'D', {
 		...WIKI('Carthaginian currency', '2026-12-16'),
 		informational: true,
-		note: '“After the Punic Wars, Carthaginian coinage was replaced by Roman currency.” By metal, the Carthaginian gold shekel’s 3.24 g at the app’s gold–silver ratio of about 10.4 in 146 BCE against a denarius of 3.70 g, about 9.1 denarii to the shekel (derived).'
+		note: '“After the Punic Wars, Carthaginian coinage was replaced by Roman currency.” By metal, the Carthaginian gold shekel’s 3.24 g at a gold–silver ratio of about 10.4 in 146 BCE against a denarius of 3.70 g, about 9.1 denarii to the shekel (derived).'
 	}),
 	link('X-EGD', 'X-XRD', '-0029', 3.1268, 'D', {
 		...WIKI('Ptolemaic coinage', '2026-12-16'),
 		informational: true,
-		note: '“After Egypt was annexed into the Roman Empire and the Ptolemaic dynasty ceased to exist, its currency still remained in circulation”; Roman Egypt kept a closed system of tetradrachms reckoned equal to the denarius. By the app’s values in 30 BCE, about 3.1 Ptolemaic drachms to the denarius (derived).'
+		note: '“After Egypt was annexed into the Roman Empire and the Ptolemaic dynasty ceased to exist, its currency still remained in circulation”; Roman Egypt kept a closed system of tetradrachms reckoned equal to the denarius. By their metal in 30 BCE, about 3.1 Ptolemaic drachms to the denarius (derived).'
 	}),
 	link('X-XSE', 'X-XPA', '-0140', 0.86543, 'D', {
 		...WIKI('Parthian coinage', '2026-12-16'),
@@ -4166,37 +3941,20 @@ export const LINEAGE: LineageLink[] = [
 	link('X-INW', 'INR', '1860', 6685.8, 'D', {
 		...WIKI('Shell money', '2026-12-16'),
 		informational: true,
-		note: '“Cowries or kaudi were used as means of exchange in India since ancient times up to around 1830”; in Orissa the East India Company abolished them “in favour of silver” in 1805. By the app’s values for 1845 (Elliot’s 6,600 to the rupee), about 6,700 cowries to the rupee (derived).'
+		note: '“Cowries or kaudi were used as means of exchange in India since ancient times up to around 1830”; in Orissa the East India Company abolished them “in favour of silver” in 1805. By the rates of 1845 (Elliot’s 6,600 to the rupee), about 6,700 cowries to the rupee (derived).'
 	}),
 	link('X-ITP', 'X-XFL', '1406', 0.98925, 'D', {
 		...WIKI('Republic of Pisa', '2026-12-16'),
 		informational: true,
 		note: 'Pisa “lost its independence to Florence in 1406”. By silver that year, the Pisan and Florentine lire were about equal: 0.99 Pisan lira to the Florentine (derived).'
 	}),
-	link('X-BEG', 'NLG', '1434', 1 / 6, 'B', {
-		...WIKI('Dutch guilder', '2026-12-16'),
-		informational: true,
-		alongside: true,
-		note: 'Philip the Good’s reform of 1434 made the stuiver “equal to 2 Flemish grote or 3 Brabant grote” and the gulden “equal to 20 stuiver”: the Flemish pound of 240 groats was 6 gulden.'
-	}),
-	link('X-BEB', 'NLG', '1434', 60, 'B', {
-		...WIKI('Dutch guilder', '2026-12-16'),
-		informational: true,
-		alongside: true,
-		note: 'Philip the Good’s reform of 1434 made the stuiver “equal to 2 Flemish grote or 3 Brabant grote” and the gulden “equal to 20 stuiver”: 60 Brabant groats to the gulden.'
-	}),
 	// R-138: display only.
-	link('X-ESM', 'X-ESR', '1497', 34, 'B', {
-		...WIKI('Spanish real', '2026-12-20'),
-		informational: true,
-		regional: true,
-		note: 'The ordinance of 1497 kept the silver real, “subdivided into 34 maravedíes”. The maravedí stayed the small unit of account; the app’s own figures for it stop in 1496, and from then it is a 34th of the real. A regional successor shown for the lineage, not a changeover. Each converts by its own value, not through this link.'
-	}),
+
 	link('X-XSD', 'X-ESR', '1737', 1 / 20, 'B', {
 		...WIKI('Spanish real', '2026-12-20'),
 		informational: true,
 		alongside: true,
-		note: 'Two units side by side, not one replacing the other. The dollar was a coin of eight silver reales; the real de vellón, the money of account, parted from silver after 1600 and “was finally fixed in 1737 at 1⁄20 dollar”. Before then, by the app’s silver values, the dollar was worth 8 reales in 1550, about 12 in 1640 and 26 in 1679 (derived). Each converts by its own value, not through this link.'
+		note: 'Two units side by side, not one replacing the other. The dollar was a coin of eight silver reales; the real de vellón, the money of account, parted from silver after 1600 and “was finally fixed in 1737 at 1⁄20 dollar”. Before then, by its silver, the dollar was worth 8 reales in 1550, about 12 in 1640 and 26 in 1679 (derived). Each converts by its own value, not through this link.'
 	}),
 	link('X-ESR', 'X-ESE', '1864', 10, 'B', {
 		...WIKI('Spanish escudo', '2026-12-20'),
@@ -4223,7 +3981,7 @@ export const LINEAGE: LineageLink[] = [
 			)
 		),
 		informational: true,
-		note: 'Rome’s tetradrachms of Alexandria, from 20 CE, replaced the Ptolemies’ slowly: their coins leave the hoards only under Nero. No rate is known; by the app’s values half a century apart, about 0.78 Ptolemaic drachm to the Roman Egyptian (derived). Each converts by its own value, not through this link.'
+		note: 'Rome’s tetradrachms of Alexandria, from 20 CE, replaced the Ptolemies’ slowly: their coins leave the hoards only under Nero. No rate is known; by their values half a century apart, about 0.78 Ptolemaic drachm to the Roman Egyptian (derived). Each converts by its own value, not through this link.'
 	}),
 	link('X-EGR', 'X-XRD', '0296', 4, 'C', {
 		...OFFICIALS(
@@ -4251,16 +4009,6 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Jiaochao', '2026-12-19'),
 		informational: true,
 		note: 'The notes were counted in guan (strings), nominally 1,000 cash, but were set against silver and not paid out in coin, so the ratio is nominal. Each converts by its own value, not through this link.'
-	}),
-	link('X-XRG', 'X-DEI', '1566', 68 / 75, 'C', {
-		...OFFICIALS(
-			'X-XRG → X-DEI',
-			book('shaw-1895', 367, 'the gold gulden was put at 75 kreutzers'),
-			doc('dewiki-reichstaler', 'im Wert von 68 Kreuzer als offizielles Geld des Reiches')
-		),
-		informational: true,
-		alongside: true,
-		note: 'The Reichsthaler was set at 68 kreuzer in 1566, against 75 for the gold gulden in the ordinance of 1559: 0.91 gold gulden to the thaler (derived, from two ordinances seven years apart). Each converts by its own value, not through this link.'
 	}),
 	link('X-DEI', 'X-ATT', '1750', 23.39 / 25.746, 'C', {
 		...WIKI('Conventionsthaler', '2026-12-19'),
@@ -4387,7 +4135,7 @@ export const LINEAGE: LineageLink[] = [
 			doc('jawiki-chogin', '純銀の含有量に応じて金貨単位（両・分・朱）で交換比率が定められ')
 		),
 		informational: true,
-		note: 'Silver money of account was abolished in May 1868, and in October chōgin and mameitagin were exchanged into gold units (ryō, bu, shu) by their pure silver, with no single rate. The ratio is the official rating of 60 monme to the ryō, which the app’s own metal values also give in 1863–65 (derived).'
+		note: 'Silver money of account was abolished in May 1868, and in October chōgin and mameitagin were exchanged into gold units (ryō, bu, shu) by their pure silver, with no single rate. The ratio is the official rating of 60 monme to the ryō, which the two moneys’ metal also gives in 1863–65 (derived).'
 	}),
 	link('X-RUG', 'X-RUM', '1400', 1, 'D', {
 		...WIKI('Russian ruble', '2026-12-16'),
@@ -5616,7 +5364,24 @@ export const LINEAGE: LineageLink[] = [
 	}),
 	link('USD', 'LRD', '1943', 1, 'B', {
 		...WIKI('Liberian dollar'),
-		note: 'The Liberian dollar of 1943 was pegged to the US dollar at par, which had been Liberia’s money since 1935'
+		seeAlso: ALSO(
+			'USD → LRD',
+			book('gardner-liberia-2014', 31, 'to withdraw British coins and to adopt U.S currency')
+		),
+		note: 'The Liberian dollar of 1943 was pegged to the US dollar at par. A notice of 7 December 1942 had announced that US money would take the place of British coins'
+	}),
+	// R-203: what Liberia used between its two dollars.
+	link('GBP', 'LRD', '1943-06-30', 0.25, 'B', {
+		...OFFICIALS(
+			'GBP → LRD',
+			book('gardner-liberia-2014', 31, [
+				'British coins would be redeemed in U.S. dollars at the rate of $4.00 to the',
+				'They could also be used to pay'
+			]),
+			book('gardner-liberia-2014', 19, 'in use is almost entirely British Gold and Silver Coin')
+		),
+		informational: true,
+		note: 'Liberia’s money was mostly British coin from the 1900s until 1943. The government then bought the coins in at 4 US dollars to the pound, and took them for taxes until 30 June 1943. In Britain sterling went on. Each converts by its own value, not through this link.'
 	}),
 	link('CSK', 'SKK', '1993-02-08', 1, 'A', {
 		...OFFICIALS(
@@ -5778,7 +5543,7 @@ export const LINEAGE: LineageLink[] = [
 	link('GBP', 'X-BSP', '1838', 1, 'B', WIKI('Bahamian pound', '2026-12-15')),
 	link('GBP', 'X-FJP', '1873', 1, 'C', {
 		...WIKI('Fijian pound', '2026-12-15'),
-		note: 'Fiji became a colony in 1874; the catalogue starts its pound in 1873.'
+		note: 'British coin was Fiji’s money from its first days as a colony (1874), with local paper notes in pounds beside it, the first of them issued in 1871. The Fijian pound stood at par with sterling until 1933, and Fiji struck its own coins from 1934.'
 	}),
 	link('GBP', 'FKP', '1901', 1, 'B', {
 		...WIKI('Falkland Islands pound', '2026-12-15'),
@@ -5789,7 +5554,7 @@ export const LINEAGE: LineageLink[] = [
 				'The Falkland Islands Currency Note Order, 1899 came into operation 16 October 1899'
 			)
 		),
-		note: 'The Currency Note Order came into operation on 16 October 1899. The link stays at 1901, where the app’s years for the pound begin, because no Falkland prices reach the years before'
+		note: 'Sterling coin was the islands’ money from 1833, when Britain took control of them. The colony’s own notes, at par with sterling and used beside it, began with an order that came into force on 16 October 1899. Yearly prices for the islands are known only from 1901.'
 	}),
 	link('GBP', 'X-XWP', '1912', 1, 'B', WIKI('British West African pound', '2026-12-15')),
 	link('GBP', 'CYP', '1879', 1, 'B', WIKI('Cypriot pound', '2026-12-25')),
@@ -5893,9 +5658,12 @@ export const LINEAGE: LineageLink[] = [
 	link('X-PTR', 'X-MZR', '1801', 1, 'B', {
 		...OFFICIAL(
 			'X-PTR → X-MZR',
-			doc('enwiki-mz-real', 'It was equivalent to and circulated alongside the Portuguese real')
+			doc('enwiki-mz-real', [
+				'It was equivalent to and circulated alongside the Portuguese real',
+				'Coins specific for Mozambique were issued until 1853'
+			])
 		),
-		note: 'The Mozambican real “was equivalent to and circulated alongside the Portuguese real”; the app starts it, as the other colonies’ réis, with the Portuguese real’s rates in 1801.'
+		note: 'Mozambique counted in the Portuguese real, and the two were one unit. What was its own were the coins: local copper, silver and gold pieces struck for the colony until 1853, which passed beside Portuguese ones. Yearly rates for the real are known from 1801.'
 	}),
 	link('X-FRR', 'X-DZR', '1848', 1, 'B', WIKI('Algerian franc', '2026-12-15')),
 	link('X-FRR', 'MCF', '1960-01-01', 100, 'B', {
@@ -5966,12 +5734,6 @@ export const LINEAGE: LineageLink[] = [
 		),
 		note: 'From the law’s publication the dollar and the peso oro were both legal tender, and the central bank exchanged one for the other without limit, at par'
 	}),
-	link('X-XRS', 'X-XMS', '0575', 1, 'C', {
-		...WIKI('Solidus (coin)', '2026-12-15'),
-		informational: true,
-		alongside: true,
-		note: 'The Frankish solidus copied the Roman one. Each converts by its own gold, not through this link.'
-	}),
 	link('X-XRS', 'X-XUD', '0697', 1, 'C', {
 		...WIKI('Gold dinar', '2026-12-15'),
 		informational: true,
@@ -5990,20 +5752,11 @@ export const LINEAGE: LineageLink[] = [
 	}),
 	// The Spanish dollar of 8 reales to the pesos that replaced the reales (2026-12-15). Display only:
 	// the reales were each country’s own by then, and each peso converts by its own value.
-	link('X-XSD', 'X-CLS', '1817', 1, 'C', {
-		...WIKI('Chilean peso (1817–1960)', '2026-12-15'),
-		informational: true,
-		note: 'The new unit replaced the reales of the Spanish system, 8 to the dollar: “the Spanish currency system continued to be used, in which 8 reales were equal to 1 peso and 16 reales to 1 escudo.” So one dollar of 8 reales to the peso. The catalogue ends the Spanish dollar in 1821; the reales went on as the local reckoning.'
-	}),
+
 	link('X-XSD', 'COP', '1819', 1, 'C', {
 		...WIKI('Colombian peso', '2026-12-15'),
 		informational: true,
 		note: 'The new unit replaced the reales of the Spanish system, 8 to the dollar: “In 1837, the Colombian real was replaced by the current peso at a rate of 1 peso = 8 reales.” So one dollar of 8 reales to the peso. The peso of 8 reales was counted before 1837 too: the republic’s own were struck from 1819.'
-	}),
-	link('X-XSD', 'X-BOS', '1827', 1 / 8, 'C', {
-		...WIKI('Bolivian sol', '2026-12-15'),
-		informational: true,
-		note: 'The sol “replaced the real at par”: one real, an eighth of the dollar of 8 reales (derived). The catalogue ends the Spanish dollar in 1821; the reales went on as the local reckoning.'
 	}),
 	link('X-XCA', 'X-HNP', '1862', 1, 'C', {
 		...WIKI('Honduran peso', '2026-12-15'),
@@ -6014,21 +5767,6 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Salvadoran peso', '2026-12-15'),
 		informational: true,
 		note: '“The peso replaced the Salvadoran and Central American Republic reales, at a rate of 8 reales = 1 peso.” The reales were the Central American Republic’s, then each state’s own, often of worse silver, so each converts by its own value, not through this link.'
-	}),
-	link('X-XSD', 'X-ECP', '1856', 1, 'C', {
-		...WIKI('Ecuadorian peso', '2026-12-15'),
-		informational: true,
-		note: '“The peso was the name of the eight real coins that have been circulating in Ecuador since the Spanish colonial period”, and it was “formally adopted as the currency of Ecuador in 1871, replacing the real at a rate of 1 peso = 8 reales.” So one dollar of 8 reales to the peso. The catalogue ends the Spanish dollar in 1821.'
-	}),
-	link('X-XSD', 'X-SSD', '1898', 1, 'C', {
-		...WIKI('Straits dollar', '2026-12-15'),
-		informational: true,
-		note: 'The Straits Settlements counted in dollars of 100 cents “with the dollar equal to the Spanish dollar or its regional successors” from 1844, before the board’s own Straits dollar of 1903. The catalogue ends the Spanish dollar in 1821; its successors went on circulating.'
-	}),
-	link('X-XSD', 'X-ESE', '1864', 1 / 2, 'C', {
-		...WIKI('Spanish peseta', '2026-12-15'),
-		informational: true,
-		note: 'The peseta of 1868 replaced the silver escudos and reales “at a rate of 5 pesetas = 1 peso duro = 2 silver escudos = 20 reales de vellón”, so two escudos to the dollar (derived). The catalogue ends the Spanish dollar in 1821; in Spain the peso duro went on as the reckoning. This silver escudo is not the gold escudo of 1537–1833, a coin of 16 reales: “The later silver escudo was worth one quarter of the earlier, gold escudo.” The app counts that coin among the Spanish dollar’s, as the escudo and the doubloon (two escudos).'
 	}),
 	link('X-XCA', 'X-NIP', '1878', 1, 'C', {
 		...WIKI('Nicaraguan peso', '2026-12-15'),
@@ -6046,7 +5784,7 @@ export const LINEAGE: LineageLink[] = [
 			undefined,
 			'2026-12-28'
 		),
-		note: 'Derived: the phoenix was set at a sixth of the Spanish dollar, and a dollar was about 12.29 kuruş in 1828 (this app’s rate for that year), so about 2 kuruş to the phoenix. Wikipedia gives “6 phoenixes = 1 kuruş”, but the coin’s 3.75 g of fine silver was about a sixth of a dollar’s. Few were minted, and most trade went on in foreign coin.'
+		note: 'Derived: the phoenix was set at a sixth of the Spanish dollar, and a dollar was about 12.29 kuruş in 1828 (the average rate of that year), so about 2 kuruş to the phoenix. Wikipedia gives “6 phoenixes = 1 kuruş”, but the coin’s 3.75 g of fine silver was about a sixth of a dollar’s. Few were minted, and most trade went on in foreign coin.'
 	}),
 	link('PES', 'X-PEB', '1875-08-01', 1, 'B', {
 		...OFFICIALS('PES → X-PEB', dargent2021(159, 'un decreto del 1 de agosto de 1875')),
@@ -6160,27 +5898,8 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The libra was “fixed in value to 10 soles de plata”, and went out of use when Peru left the gold standard. The sol had gone on beside it.'
 	}),
-	link('X-XSD', 'X-PYP', '1856', 1, 'C', {
-		...WIKI('Paraguayan peso', '2026-12-15'),
-		informational: true,
-		note: 'The new unit replaced the reales of the Spanish system, 8 to the dollar: “It replaced the real at a rate of 8 reales = 1 peso.” So one dollar of 8 reales to the peso. The catalogue ends the Spanish dollar in 1821; the reales went on as the local reckoning.'
-	}),
-	link('X-XSD', 'ARM', '1881', 1, 'C', {
-		...WIKI('Argentine peso moneda nacional', '2026-12-15'),
-		informational: true,
-		note: 'The new unit replaced the reales of the Spanish system, 8 to the dollar: “The peso moneda nacional replaced the Argentine real at a rate of one to eight.” So one dollar of 8 reales to the peso. The catalogue ends the Spanish dollar in 1821; the reales went on as the local reckoning.'
-	}),
 	// Ancient coins added for the lineage timeline (2026-12-15). Display only.
-	link('X-XLY', 'X-XPD', '-0499', 1, 'D', {
-		...WIKI('Croeseid', '2026-12-15'),
-		informational: true,
-		note: 'The daric replaced the light gold stater of 8.1 g with about 8.05 g of gold, so about one for one (derived). The catalogue starts the daric in 500 BCE. Each converts by its own gold, not through this link.'
-	}),
-	link('X-XLS', 'X-XPS', '-0499', 0.501, 'D', {
-		...WIKI('Croeseid', '2027-01-01'),
-		informational: true,
-		note: 'Darius’s siglos kept the weight of the Lydian half-stater: “20 silver coins of 5.35 grams (weight of the future Achaemenid Siglos)”. By silver, 10.7 g against about 5.36 g, half a stater to the siglos (derived). The catalogue starts the Persian siglos in 500 BCE. Each converts by its own silver, not through this link.'
-	}),
+
 	link('X-XPS', 'X-XCI', '-0385', 2, 'C', {
 		source: 'silver-kbr',
 		citation: TARSUS_DOUBLE.citation,
@@ -6288,11 +6007,6 @@ export const LINEAGE: LineageLink[] = [
 			])
 		),
 		note: '4s 2d is 50 pence of the pound’s 240 (derived). The Board’s first notes came out on 15 August 1951. The dollar of 4s 2d was older: Trinidad, British Guiana and Barbados had their own.'
-	}),
-	link('X-PTR', 'MOP', '1901', 450, 'B', {
-		...WIKI('Macanese pataca', '2026-12-15'),
-		informational: true,
-		note: 'The pataca was introduced as a unit of account in 1894; the catalogue starts it in 1901. Each converts by its own value, not through this link.'
 	}),
 	link('MXP', 'X-ICP', '1885', 1, 'C', {
 		...WIKI('Cambodian riel', '2026-12-15'),
@@ -6493,7 +6207,7 @@ export const LINEAGE: LineageLink[] = [
 			556
 		),
 		informational: true,
-		note: 'Sun Kewang, in Yunnan from 1647, “prohibited use of the bazi cowry by the people”; after Wu Sangui’s request to mint coins in 1660 the cowry “reverted to serving as an article of adornment” (Peng). At Peng’s late-Ming 0.0025 ounce of silver a string of 80 and about 700 cash to the ounce (the app’s figure for 1644), about 46 cowries to the cash (derived).'
+		note: 'Sun Kewang, in Yunnan from 1647, “prohibited use of the bazi cowry by the people”; after Wu Sangui’s request to mint coins in 1660 the cowry “reverted to serving as an article of adornment” (Peng). At Peng’s late-Ming 0.0025 ounce of silver a string of 80 and about 700 cash to the ounce (1644), about 46 cowries to the cash (derived).'
 	}),
 	link('BEF', 'X-LUR', '1854', 1, 'B', {
 		...WIKI('Luxembourg franc', '2026-12-16'),
@@ -6613,24 +6327,6 @@ export const LINEAGE: LineageLink[] = [
 		),
 		informational: true,
 		note: 'The Mongols redeemed the last Song paper money at fifty to a guan of Zhongtong notes. Peng takes the old notes to be Jia Sidao’s guanzi of 1264, each worth three huizi of the 18th term, so 150 huizi to the guan (derived). Each converts by its own value, not through this link.'
-	}),
-	link('X-CNZ', 'X-CNP', '1375', 30, 'D', {
-		...WIKI('Great Ming Treasure Note', '2026-12-20'),
-		informational: true,
-		regional: true,
-		note: 'The Ming issued its own notes from 1375; the Yuan’s were not exchanged for them. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the silver a guan of Yuan notes was worth at its last point (1346, 1.243 g) with a string of Ming notes at issue (37.3 g) (derived), thirty to one.'
-	}),
-	link('X-CNP', 'X-CNW', '1505', 1.0717, 'D', {
-		...OFFICIALS(
-			'X-CNP → X-CNW',
-			book('peng-1994', 577, [
-				'Therefore a 1-string Certificate was equal to 1 copper cash.',
-				'after the hongzhi period [1488-1506], Treasure Certificates no longer had any significance in the monetary economy'
-			])
-		),
-		informational: true,
-		regional: true,
-		note: 'After the Hongzhi reign the notes no longer counted in trade; silver and copper cash took their place, and cash is the catalogue’s next currency for China. A regional successor shown for the lineage, not a changeover. The ratio is the two currencies’ values in the app’s data for 1505, about one string to the cash (derived); Peng has a string worth one cash in 1488.'
 	}),
 	// R-139; converts since R-192.
 	link('X-DEB', 'X-DEG', '1872-07-01', (3 + 1 / 93) / 10, 'A', {
@@ -6872,7 +6568,7 @@ export const LINEAGE: LineageLink[] = [
 			book('edvinsson-2010', 142, 'In the 1530s, one silver daler was worth between 3 and 4 marks')
 		),
 		informational: true,
-		note: 'The daler of account was 4 marks. Edvinsson dates the fixed count to the 1570s; in the 1530s the silver daler went for 3 to 4 marks. The app counts the daler as 4 marks from 1534. Each converts by its own value, not through this link.'
+		note: 'The daler of account was 4 marks. Edvinsson dates the fixed count to the 1570s; in the 1530s the silver daler went for 3 to 4 marks. The ratio is the fixed count of 4. Each converts by its own value, not through this link.'
 	}),
 	link('X-PTL', 'X-PTR', '1435', 35, 'C', {
 		...OFFICIALS(
@@ -6893,24 +6589,7 @@ export const LINEAGE: LineageLink[] = [
 		note: 'From 1435 the real branco replaced the libra as the money of account. It was struck at 35 libras, as ten reais of three and a half; the copper real preto, a tenth of it, was 3½ libras. Each converts by its own value, not through this link.'
 	}),
 	// R-139: display only.
-	link('X-AMT', 'X-OTA', '1375', 1.335, 'D', {
-		...WIKI('Armenian Kingdom of Cilicia', '2026-12-20'),
-		informational: true,
-		regional: true,
-		note: 'The kingdom’s silver, “called dram and tagvorin”, ended with the fall of Sis to the Mamluks in 1375. Cilicia passed to the Mamluks and the Ramazanids, and to the Ottomans in the 16th century; the akçe is the catalogue’s next silver unit for the land. A regional successor shown for the lineage, not a changeover: no source gives a rate. The ratio is the two units’ silver in the app’s data for 1375 (derived; the takvorin’s figure is a rough bound).'
-	}),
-	link('X-XTA', 'X-OTA', '1461', 2.746, 'D', {
-		...OFFICIALS(
-			'X-XTA → X-OTA',
-			book('grierson-doc5-1999', 38, [
-				'they were reckoned between 30 and 40 to the hyperpyron',
-				'they were reckoned 14 to the hyperpyron instead of 16'
-			])
-		),
-		informational: true,
-		regional: true,
-		note: 'The Ottomans took Trebizond in 1461. In the 1430s its aspers went 30 to 40 to the hyperpyron, and the Ottoman akçe 14, so an akçe was worth 2 to 3 of them (derived). A regional successor shown for the lineage, not a changeover: no source gives a rate at the conquest. The ratio is the two units’ silver in the app’s data for 1461 (derived).'
-	}),
+
 	link('X-INT', 'X-BDT', '1338', 0.95, 'D', {
 		...OFFICIALS(
 			'X-INT → X-BDT',
@@ -6922,20 +6601,10 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'Bengal’s governors struck the Delhi Sultanate’s tanka until Fakhruddin Mubarak Shah made himself independent in 1338; the sultans kept its form, at 166 grains. No source gives a rate between the two. By silver, about 0.95 Delhi tanka to Bengal’s (derived).'
 	}),
-	link('X-BDT', 'X-INM', '1576', 1.0772, 'D', {
-		...OFFICIALS(
-			'X-BDT → X-INM',
-			doc('wright-1907', [
-				'Bengal was subdued by Munim',
-				'and was absorbed into the Mughal Empire.'
-			])
-		),
-		informational: true,
-		regional: true,
-		note: 'In 1576 Bengal was conquered by Akbar’s general and absorbed into the Mughal Empire. A regional successor shown for the lineage, not a changeover: no source gives a rate. The ratio is the two coins’ silver in the app’s data for 1576 (derived).'
-	}),
 	// R-199: successors for the currencies that had none.
-	...GAP_LINKS.map(gapLink)
+	...GAP_LINKS.map(gapLink),
+	// R-203: links with the history between the two currencies.
+	...EVIDENCE_LINKS.map(gapLink)
 ];
 
 /**

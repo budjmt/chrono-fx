@@ -51,6 +51,13 @@ export const DOCS: Record<
 	string,
 	{ citation: string; url: string; text: string; html?: true; workbook?: string }
 > = {
+	// R-203. The Internet Archive's own text of its scan.
+	'rennell-1948-africa': {
+		citation:
+			'Rennell of Rodd, Lord (1948). British Military Administration of Occupied Territories in Africa during the Years 1941–1947. London: HMSO',
+		url: 'https://archive.org/details/brit-mil-admin-africa',
+		text: 'https://archive.org/download/brit-mil-admin-africa/BritMilAdminAfrica_djvu.txt'
+	},
 	// R-194: one page of an open book whose reader needs a browser: save the page's own text from
 	// one as .cache/sources/texts/<id>.txt. Quoted only.
 	'bates-metcalf-1989-p424': {
@@ -4367,6 +4374,14 @@ const lon = (edition: string, scan: string, offset: number): Book => ({
 });
 
 export const BOOKS = {
+	// R-203. The author's accepted version: its own page numbers, not the journal's.
+	'gardner-liberia-2014': {
+		citation:
+			'Gardner, L. (2014). The rise and fall of sterling in Liberia, 1847–1943. Economic History Review, 67 (4), 1089–1112 (accepted version)',
+		url: 'https://researchonline.lse.ac.uk/id/eprint/88849/',
+		file: '.cache/books/gardner-liberia-2014.pdf',
+		offset: 1
+	},
 	// R-192. Its tables were read on the page images: several are printed sideways, which garbles the text.
 	// Working paper (R-192).
 	'pfister-2010': {

@@ -260,6 +260,11 @@ Each link in [lineage.ts](../../scripts/data/lineage.ts) is `link(from, to, date
   applied (name the one used in `note`), D when no source states it (avoid).
 - **A better source for the day alone doesn't replace the source of the ratio.** List it beside it (`ALSO`).
 - **Date only to the precision the source gives.** A year if it gives a year.
+- **The reason is history, never the catalogue.** A link's note, and the reason shown where a currency has no predecessor
+  or successor (`sources/beginnings.ts`, `sources/endings.ts`), says what people used before or after, with a source. "The
+  app has no earlier money", "the next currency in the catalogue" and "no source found" are not reasons (the user,
+  2027-01-02, R-203). If a money came between two that are linked, name it. If history doesn't settle it, say what is known
+  and what isn't, with a source. `data:validate` rejects the commonest wordings.
 - **Several successors:** a currency that split (RUR → RUB, KGS, KZT, AMD) needs one link marked
   `primary: true`, or amounts in it can't reach the present.
 - **Validity years:** where CLDR has a currency's years wrong, fix them in `VALIDITY_FIXES`, citing the

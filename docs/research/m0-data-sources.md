@@ -8822,6 +8822,13 @@ the currencies' histories (`held.ts` looks them up); the others are English Wiki
 currencies' values in this app's data. Nothing converts through these links. Choices and limits:
 [report](investigations/R-199-lineage-gaps/REPORT.md).
 
+## Lineage reasons from history (2027-01-02, R-203)
+
+The reasons and notes of R-199 that rested on what the catalogue holds were rewritten from sources: `beginnings.ts`, `endings.ts` and the new
+`lineage-evidence.ts` in `scripts/data/sources/`. One value changed: the lira of Italian Somaliland in 1941 is the British occupation's 480 to the
+pound (Rennell of Rodd 1948, B), not Italy's official rate. Liberia's money before 1943 is sterling (Gardner 2014). Choices and limits:
+[report](investigations/R-203-lineage-reasons/REPORT.md).
+
 ## Six short pages: cut coins in Saint-Domingue, and a Persian drachm in Ceylon (2027-01-02, R-128)
 
 | Page    | Added                                                                                                | Read                      |

@@ -1594,12 +1594,10 @@
 									<strong>
 										{ratioText(l.ratio, code(l.from), code(l.to), num, l.tier)}
 									</strong>{#if l.regional}
-										(a regional successor: the next currency in the catalogue for the region. No
-										source names it as the heir, so this ratio is only for comparison and isn't used
-										to convert){:else if l.alongside}
+										(a regional successor: the money that came next there, not an exchange of one
+										for the other. This ratio is only for comparison and isn't used to convert){:else if l.alongside}
 										(for reference: each converts by its own value){:else if l.informational}
-										(for reference: the data doesn't cover these years yet, so it isn't used to
-										convert){/if}.
+										(for reference: it isn't used to convert){/if}.
 								</p>
 							{:else}
 								<ul class="ratios">
@@ -1610,10 +1608,7 @@
 									{/each}
 								</ul>
 								{#if l.informational}
-									<p>
-										For reference: the data doesn't cover these years yet, so they aren't used to
-										convert.
-									</p>
+									<p>For reference: they aren't used to convert.</p>
 								{/if}
 							{/if}
 							<p class="rating">

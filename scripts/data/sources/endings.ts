@@ -159,11 +159,17 @@ export const ENDINGS: Ending[] = [
 	// last year here is that of the last account found.
 	{
 		id: 'X-CNS',
-		text: 'Nothing was exchanged for it. It was a measure of value in bronze inscriptions, and the app’s last ones are of about 900 BCE.',
+		text: 'Cowries gave way slowly to bronze. Under the Western Zhou, raw copper passed by weight beside them. Bronze coins shaped like spades and knives followed from about the 5th century BCE.',
 		cites: [
-			held(
-				'X-CNS',
-				'cowries began to assume the role of a standard of value only during the Middle Western Zhou period'
+			book(
+				'peng-1994-early',
+				20,
+				'the early years of Western Zhou, raw copper had become an important instrument'
+			),
+			book(
+				'von-glahn-1996',
+				25,
+				'The earliest currencies issued by a ruling authority were made of bronze and cast in the shapes of spades and knives.'
 			)
 		]
 	},
@@ -174,8 +180,19 @@ export const ENDINGS: Ending[] = [
 	},
 	{
 		id: 'X-IRO',
-		text: 'Nothing was exchanged for it. It was a measure in religious law for contracts and fees, beside silver coins, and the app follows it to the end of Sasanian rule.',
-		cites: [held('X-IRO', 'the fourth is the contract to the amount of an ox')]
+		text: 'It was a measure, not a coin, so nothing replaced it. Religious law valued contracts and fees by the ox, and silver money did the paying. Silver drachms were still struck after the Arab conquest.',
+		cites: [
+			read(
+				'The Zend-Avesta, part I: The Vendîdâd (J. Darmesteter, Trans., 1880). Sacred Books of the East IV. Oxford, p. 35',
+				'https://archive.org/details/MullerSacredBooksOfTheEastVolIV1880TheZendAvesta',
+				'the fourth is the contract to the amount of an ox'
+			),
+			read(
+				'Bates, M. L. (1995). Dirham ii. In the Islamic period. Encyclopædia Iranica, p. 1 of the online text',
+				'https://www.iranicaonline.org/articles/dirham/dirham-ii-in-the-islamic-period/',
+				'it was natural that they allowed minting of silver coins like those of the Sasanians to continue when they conquered Persia in the mid-7th century'
+			)
+		]
 	},
 	{
 		id: 'X-ITE',
@@ -209,40 +226,62 @@ export const ENDINGS: Ending[] = [
 	},
 	{
 		id: 'X-BRC',
-		text: 'The app’s last year for it is that of the book its value comes from. The prison closed in 2002.',
+		text: 'It was the money of one prison, Carandiru in São Paulo, which closed in 2002.',
 		cites: [wiki('Carandiru Penitentiary', 'It was deactivated and partially demolished in 2002')]
 	},
 	{
 		id: 'X-PTT',
-		text: 'It may still be in use. The app’s only year for it is that of the study its value comes from.',
+		text: 'It may still be in use. Prisoners were paying each other in it in 2023, when it was studied, and nothing is known to have replaced it since.',
 		cites: [held('X-PTT', 'the tobacco used in prison is divisible')]
 	},
 	{
 		id: 'X-GBT',
-		text: 'Tickets were used after 1869, the app’s last year with a value: a commission of 1871 still found them at a colliery in South Wales.',
-		cites: [held('X-GBT', 'Instead you were given tommy tickets')]
-	},
-	{
-		id: 'X-USG',
-		text: 'It went on after 1977, the app’s last year with a value. Federal prisons banned smoking in about 2004, and mackerel took its place there.',
-		cites: [held('X-USR', 'the cigarette pack, which was the earlier gold standard')]
+		text: 'Paying wages in tickets was illegal in many trades from 1831, yet a commission of 1871 still found them at a colliery in South Wales. In 1887 the law was widened to nearly all manual workers, who had to be paid in coin.',
+		cites: [
+			wiki(
+				'Truck Acts',
+				'made this practice illegal in many trades, and the law was extended to cover nearly all manual workers in 1887'
+			),
+			held('X-GBT', 'Instead you were given tommy tickets')
+		]
 	},
 	{
 		id: 'X-USP',
-		text: 'It may still be in use. The app’s last year for it is that of the last account found.',
-		cites: [held('X-USP', 'they are all prison currency that is the most commonly used')]
+		text: 'Stamps were still money when federal prisoners last described them, in 2022 and December 2024. Neither account says that anything had replaced them. New supply was falling, as stamps were taken off incoming mail.',
+		cites: [
+			read(
+				'Prison Journalism Project, “Prison Currency”, 21 January 2022',
+				'https://prisonjournalismproject.org/2022/01/21/prison-currency/',
+				'Incoming mail in the BOP has the stamps removed, pretty much eliminating any “new” used stamps.'
+			),
+			read(
+				'More Than Our Crimes, “Prisonomics: the Economy of Necessity”, a federal prisoner’s account, 9 December 2024',
+				'https://morethanourcrimes.org/?p=2328',
+				'We can’t get dollars easily here, so we use stamps.'
+			)
+		]
 	},
 	{
 		id: 'X-USR',
-		text: 'It may still be in use. The app’s last year for it is that of the last account found.',
-		cites: [held('X-USR', 'pouches of Mackerel, and they are worth roughly $1.00')]
+		text: 'Mackerel pouches were still money when last described: a prisoner at Morgantown wrote in December 2025 that trade there “runs on pouches of mackerel”. The account names nothing that had replaced them. Some other prisons used stamps.',
+		cites: [
+			read(
+				'Bitcoin Magazine, “Samourai Letter #2: Notes From The Inside”, from Morgantown, written 26 December 2025',
+				'https://bitcoinmagazine.com/culture/samourai-letter-2-notes-from-the-inside',
+				[
+					'The shadow economy of FPC Morgantown runs on pouches of mackerel.',
+					'like other prisons, stamps'
+				]
+			)
+		]
 	},
 	{
 		id: 'X-GBV',
-		text: 'It may still be in use. The app’s last year for it is that of the last account found.',
+		text: 'Capsules were still money when last described. A prisoner wrote in September 2024 that they were “the basic unit of currency for almost all transactions in a jail”, and named nothing that had replaced them.',
 		cites: [
-			held(
-				'X-GBV',
+			read(
+				'“Diary of a Secret Prisoner: Falling in debt inside can be fatal”, The Telegraph, 23 September 2024, as carried by Yahoo News',
+				'https://www.yahoo.com/news/diary-secret-prisoner-falling-debt-091500503.html',
 				'They serve as the basic unit of currency for almost all transactions in a jail.'
 			)
 		]
@@ -252,6 +291,176 @@ export const ENDINGS: Ending[] = [
 		id: 'X-KHT',
 		text: 'No exchange for other money was found. Groslier, writing in 1921, says it had not been current since King Norodom’s reign. Moura still gave its value in 1883.',
 		cites: [NO_LONGER_CURRENT, MOURA_COINS]
+	},
+	{
+		id: 'X-XBD',
+		text: 'The bodo never gave way to another money. Herders went on counting livestock in it beside money, and still do in Mongolia and Tuva. In Tuva a tax before 1925 took two lan of silver a bodo.',
+		cites: [
+			read(
+				'Tyukhteneva, S. P. (2017). One Hyphen – One Hundred: Revisiting the Issue of Livestock Count among the Turko-Mongolian Peoples (in Russian). Bulletin of the Kalmyk Institute for Humanities of the RAS, 33(5), p. 136',
+				'https://kigiran.elpub.ru/jour/article/download/533/1748',
+				'2 лана с одного бодо скота'
+			),
+			read(
+				'Tyukhteneva, S. P. (2017). One Hyphen – One Hundred: Revisiting the Issue of Livestock Count among the Turko-Mongolian Peoples (in Russian). Bulletin of the Kalmyk Institute for Humanities of the RAS, 33(5), p. 130',
+				'https://kigiran.elpub.ru/jour/article/download/533/1748',
+				'Since earliest times to the present days Central Asian livestock breeders have been using the term bodo'
+			)
+		]
+	},
+	{
+		id: 'X-DOR',
+		text: 'It ended under Spanish rule (1861–1865). A witness told the American commission of 1871 that Spain guaranteed the old paper, and that it was redeemed at 250. The paper decreed on 23 October 1865 was a new issue.',
+		cites: [
+			read(
+				'Report of the Commission of Inquiry to Santo Domingo (1871). Washington: Government Printing Office, p. 274',
+				'https://archive.org/details/cu31924021083344',
+				'the Spaniards guaranteed the Dominican currency, which was afterward redeemed at 250.'
+			),
+			read(
+				'García, J. G. Compendio de la historia de Santo Domingo, vol. 4, p. 190',
+				'https://archive.org/details/compendiodelahis04garc',
+				'de las emisiones correspondientes á las decretadas el 23: de octubre de 1865'
+			)
+		]
+	},
+	{
+		id: 'X-MXQ',
+		text: 'Cloaks didn’t give way to the dollar directly. They were valued in cacao beans, which went on as small money beside Spanish silver until the end of colonial rule. When cloaks stopped serving as money isn’t settled.',
+		cites: [
+			book('seeger-1978', 172, [
+				'Cacao continued to use as money to the end of the colonial period',
+				'Markets throughout the colonial period dealt in simple barter, cacao, and metallic coins simultaneously'
+			]),
+			book(
+				'seeger-1978',
+				168,
+				'lists gold as third most important medium of exchange after cacao and cotton cloth'
+			)
+		]
+	},
+	{
+		id: 'X-BOC',
+		text: 'Coca did not turn into silver money. At Potosí, a silver town, it was money beside silver and was itself priced in Spanish pesos. Silver was there before 1587 and went on.',
+		cites: [
+			read(
+				'Acosta, J. de (1590), quoted in Medina, J. T. (1912). Las monedas usadas por los indios de América al tiempo del descubrimiento. Buenos Aires: Coni, p. 14',
+				'https://archive.org/details/monedasusadaspor00medi',
+				'á los principios no había moneda sino la plata por peso era el'
+			),
+			read(
+				'Acosta, J. de (1590), quoted in Medina, J. T. (1912). Las monedas usadas por los indios de América al tiempo del descubrimiento. Buenos Aires: Coni, p. 11',
+				'https://archive.org/details/monedasusadaspor00medi',
+				'En el Perú sirve de lo mismo la coca'
+			)
+		]
+	},
+	{
+		id: 'X-XGK',
+		text: 'Corinth struck its own staters until it joined the Achaean League in 243 BCE. It then struck the League’s coins, which became the chief money of the Peloponnese. Rome destroyed the city in 146 BCE and its coinage ceased.',
+		cites: [
+			doc('head-1911-corinth', 'until it became a member of the Achaean League'),
+			read(
+				'Head, B. V. (1911). Historia Numorum (2nd ed.). Oxford: Clarendon Press, p. 408',
+				'https://snible.org/coins/hn/peloponnesus.html',
+				'the Federal coinage of the Achaean League became little by little the chief currency in Peloponnesus'
+			),
+			read(
+				'Coupar, S.-A. (2000). The chronology and development of the coinage of Corinth to the Peloponnesian War (PhD thesis, University of Glasgow), pp. 40–41',
+				'https://theses.gla.ac.uk/2557/1/2000couper1phd.pdf',
+				'The coinage ceased altogether in 146BC when the Romans destroyed the city of Corinth'
+			)
+		]
+	},
+	{
+		id: 'X-YEH',
+		text: 'South Arabian coins “had already gone out of use” when Aksum first took part in the region’s affairs, about 200. Aksum’s gold, struck from about 270, later circulated there, with late Roman gold: most of it has been found in South Arabia.',
+		cites: [
+			wiki(
+				'Kingdom of Aksum',
+				'Gedara (c. 200–230), who was the first king to be involved in South Arabian affairs'
+			),
+			wiki('Aksumite currency', [
+				'they had already gone out of use by the time of certain Aksumite involvement in South Arabia under GDRT',
+				'A majority of these coins were found in South Arabia and not Aksum.'
+			]),
+			read(
+				'CoinWeek, “The Coinage of Aksum”',
+				'https://coinweek.com/ancient-coins/the-coinage-of-aksum/',
+				'The al-Madhariba hoard of 868 Aksumite and 326 late Roman coins–discovered in Yemen in the 1980s–was buried sometime after the year 550.'
+			)
+		]
+	},
+	{
+		id: 'X-INZ',
+		text: 'Krishnaraja’s coins were still used in 711. What replaced them there is not settled. In Gujarat and Rajasthan, base silver coins of Sasanian type were the main currency by then.',
+		cites: [
+			wiki(
+				'Kalachuris of Mahishmati',
+				'These coins seem to have remained in circulation for nearly 150 years after his death, as evident from the 710-711 CE'
+			),
+			read(
+				'Brown, C. J. (1922). The Coins of India. Association Press, p. 52',
+				'https://archive.org/details/in.ernet.dli.2015.106920',
+				'must have served as currency for the early Rajput states there for centuries'
+			),
+			read(
+				'Rapson, E. J. (1898). Indian Coins. Trübner, p. 29',
+				'https://archive.org/details/indiancoins00raps',
+				'became predominant in the coinages of Gujarat, Rajputana'
+			)
+		]
+	},
+	{
+		id: 'X-XKH',
+		text: 'Under Chola rule the island’s own coinage probably stopped. Vijaya Bahu then struck very debased gold, and his successors copper. Larins, fanams and Portuguese and Dutch coins followed, long before the rix-dollar.',
+		cites: [
+			book(
+				'codrington-1924',
+				63,
+				'It is likely that no coins were struck by the Sinhalese during the Tamil occupation of the capital'
+			),
+			book(
+				'codrington-1924',
+				73,
+				'By the fourteenth century the word masuran was applied to copper.'
+			),
+			book(
+				'codrington-1924',
+				95,
+				'was the current coin of the interior when Sebald de Wirt visited Ceylon in 1602'
+			),
+			book(
+				'codrington-1924',
+				174,
+				'these coins remained in circulation in the Kandyan kingdom for very many years after the Dutch occupation of the coast side by side with Portuguese money'
+			)
+		]
+	},
+	{
+		id: 'X-MMP',
+		text: 'Burma stopped using coins under the Pagan kings. People paid in lumps of silver, gold or copper by weight, and with cowries and barter. Pegu’s ganza, lumps of base metal, came centuries later.',
+		cites: [
+			wiki('Pagan Kingdom', [
+				'The Pyu practice of issuing gold and silver coinage was not retained.',
+				'The common medium of exchange was lump silver "coinage", followed by gold and copper lump coinage.'
+			]),
+			read(
+				'Gutman, P. (1978). The ancient coinage of Southeast Asia. Journal of the Siam Society, 66(1), 8–21, p. 9',
+				'https://thesiamsociety.org/wp-content/uploads/1978/03/JSS_066_1c_Gutman_AncientCoinageOfSoutheastAsia.pdf',
+				'use of a coin currency apparently dwindled to nothing during the Pagan period'
+			)
+		]
+	},
+	{
+		id: 'X-EGG',
+		text: 'The separate gold deben gave way to one deben for every metal: “From the New Kingdom one deben was equal to about 90 g”. Goods were then valued by that weight of silver or copper.',
+		cites: [
+			wiki('Deben (unit)', [
+				'From the New Kingdom one deben was equal to about 90 g',
+				'by comparing their worth to a weight of metal, generally silver or copper'
+			])
+		]
 	}
 ];
 

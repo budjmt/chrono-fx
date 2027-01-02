@@ -1,5 +1,5 @@
 /**
- * Successor links for currencies that had none, and the links that newer entries in the catalogue
+ * Successor links for currencies that had none, and the links that newer currencies
  * made possible (R-199, 2027-01-02). All are shown and none converts (`informational`): each
  * currency converts by its own value. Three kinds:
  * - `regional`: the next money of the place, with no changeover and no rate between the two;
@@ -8,9 +8,8 @@
  * lineage.ts adds them to its list. Their quotes are checked with the others (LINEAGE_CITES).
  */
 import type { CurrencyId, Tier } from '../../../src/lib/domain/types.js';
-import { book, wiki, type Citation } from '../cite.js';
+import { book, doc, wiki, type Citation } from '../cite.js';
 import { NORTH_FORTY, NORTH_WITHDRAWN } from './civil-war-roubles.js';
-import { cyb1935 } from './collector-currencies.js';
 import { held } from './held.js';
 
 export interface GapLink {
@@ -31,26 +30,6 @@ const iso = (y: number): string => (y < 0 ? '-' : '') + String(Math.abs(y)).padS
 const OWN = 'Each converts by its own value, not through this link.';
 
 type Cites = [Citation, ...Citation[]];
-/** `years`: the years of the two values compared, the older currency's first. */
-const regional = (
-	from: CurrencyId,
-	to: CurrencyId,
-	date: number,
-	ratio: number,
-	tier: Tier,
-	years: number | [number, number],
-	lead: string,
-	...cites: Cites
-): GapLink => ({
-	from,
-	to,
-	date: iso(date),
-	ratio,
-	tier,
-	regional: true,
-	note: `${lead} A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares their values in the app’s data, ${typeof years === 'number' ? `both in ${yr(years)}` : `the older one’s in ${yr(years[0])} and the newer one’s in ${yr(years[1])}`} (derived).`,
-	cites
-});
 const valued = (
 	from: CurrencyId,
 	to: CurrencyId,
@@ -66,7 +45,7 @@ const valued = (
 	date: iso(date),
 	ratio,
 	tier,
-	note: `${lead} The ratio is the two units’ values in the app’s data for ${yr(year)} (derived). ${OWN}`,
+	note: `${lead} The ratio is the two units’ values in ${yr(year)} (derived). ${OWN}`,
 	cites
 });
 const stated = (
@@ -81,25 +60,7 @@ const stated = (
 
 export const GAP_LINKS: GapLink[] = [
 	// The ancient world.
-	stated(
-		'X-XOX',
-		'X-XAR',
-		-593,
-		1 / 5,
-		'D',
-		'Homer and Draco’s laws count in oxen. Solon’s laws already have prices in drachmas: five “was the price of an ox”, says Plutarch, after Demetrius of Phalerum. The app’s Athenian coins begin later, about 545 BCE.',
-		held('X-XOX', 'was the price of an ox')
-	),
-	regional(
-		'X-XMK',
-		'X-XAL',
-		-334,
-		0.3035,
-		'D',
-		[-335, -334],
-		'Philip II’s silver staters gave way under his son to coins of Athens’ weight: “Alexander the Great also minted on the Attic standard during his reign.”',
-		held('X-XAL', 'Alexander the Great also minted on the Attic standard during his reign.')
-	),
+
 	valued(
 		'X-XAL',
 		'X-XSE',
@@ -119,181 +80,6 @@ export const GAP_LINKS: GapLink[] = [
 		-322,
 		'In Egypt the Ptolemies went over to a lighter drachm of their own, “smaller than the dominant Attic weight”.',
 		wiki('Ptolemaic coinage', 'was smaller than the dominant Attic weight')
-	),
-	regional(
-		'X-XRB',
-		'X-XRD',
-		-210,
-		0.01673,
-		'E',
-		[-429, -210],
-		'Rome turned its fines in oxen and sheep into bronze: by the Aternian law a sheep was ten pieces of brass and cattle “a hundred apiece”. The app has no entry for the bronze, so the line goes on with the silver denarius.',
-		held('X-XRB', 'of the cattle at a hundred apiece')
-	),
-	regional(
-		'X-XNB',
-		'X-XRD',
-		106,
-		1.6,
-		'D',
-		[70, 106],
-		'The Nabataean kingdom “remained an independent political entity” until “it was annexed in AD 106 by the Roman Empire”.',
-		wiki('Nabataean Kingdom', 'it was annexed in AD 106 by the Roman Empire')
-	),
-	regional(
-		'X-CNO',
-		'X-CNW',
-		-117,
-		1.093,
-		'E',
-		[-185, -79],
-		'The ban liang went on “under the Western Han dynasty until they were finally replaced by the Wu Zhu cash coins in 118 BC”. The app’s Chinese cash begins with the Wu Zhu.',
-		wiki('Banliang', 'until they were finally replaced by the Wu Zhu cash coins in 118 BC')
-	),
-	regional(
-		'X-YES',
-		'X-YEH',
-		1,
-		0.4012,
-		'E',
-		[-66, 1],
-		'South Arabia’s silver passed from Saba and Qataban to the kings of Himyar, whose early coins bear “a crude image of Emperor Augustus”.',
-		held('X-YEH', 'an extensive issue of coins bearing a crude image of Emperor Augustus')
-	),
-	regional(
-		'X-YEH',
-		'X-ETA',
-		270,
-		13.41,
-		'E',
-		[199, 270],
-		'Aksum, across the Red Sea, began to strike gold about 270. It is the next coin in the app for Yemen.',
-		wiki('Aksumite currency', 'from the reign of King Endybis around AD 270')
-	),
-	regional(
-		'X-XBR',
-		'X-ETA',
-		270,
-		5.362,
-		'E',
-		[269, 270],
-		'Aksum used brass “in cut pieces instead of coin” in the first century. It began to strike its own coins about 270.',
-		held('X-XBR', 'in cut pieces instead of coin'),
-		wiki('Aksumite currency', 'from the reign of King Endybis around AD 270')
-	),
-	regional(
-		'X-AFB',
-		'X-XIG',
-		-125,
-		0.6076,
-		'D',
-		[-199, -125],
-		'The Greek kings of Bactria were followed south of the Hindu Kush by “their successors the Indo-Greeks”.',
-		held('X-AFB', 'their successors the Indo-Greeks')
-	),
-	regional(
-		'X-AFB',
-		'X-XYU',
-		-126,
-		3.199,
-		'D',
-		[-199, 1],
-		'The Yuezhi, who took Bactria from its Greek kings, went on copying the kings’ coins.',
-		held('X-XYU', 'As they had done in Bactria with their copying of Greco-Bactrian coinage')
-	),
-	regional(
-		'X-XYU',
-		'X-INK',
-		95,
-		6.237,
-		'D',
-		[29, 95],
-		'The Yuezhi’s copied coins ran on “up to around 40 AD, when the design blends into the coinage of the Kushan king Kujula Kadphises”. The gold dinara came under a later Kushan king.',
-		held('X-XYU', 'the design blends into the coinage of the Kushan king Kujula Kadphises')
-	),
-	regional(
-		'X-XIG',
-		'X-XIS',
-		-57,
-		3.918,
-		'D',
-		[-77, -50],
-		'The Indo-Scythians spread “over the north-western subcontinent, conquering the Indo-Greeks and other local peoples”.',
-		wiki('Indo-Scythians', 'conquering the Indo-Greeks and other local peoples')
-	),
-	regional(
-		'X-XIS',
-		'X-INK',
-		95,
-		8.381,
-		'D',
-		[-34, 95],
-		'The Indo-Scythians of the north-west were “apparently subjugated by the Kushan Empire”.',
-		wiki('Indo-Scythians', 'apparently subjugated by the Kushan Empire')
-	),
-	regional(
-		'X-INA',
-		'X-XIG',
-		-125,
-		0.7424,
-		'D',
-		-125,
-		'In the north-west the Indo-Greek king Apollodotus I struck square coins “reflecting the shape of the Mauryan karshapanas”.',
-		held('X-XIG', 'a square format coin reflecting the shape of the Mauryan karshapanas')
-	),
-	regional(
-		'X-INA',
-		'X-XWS',
-		43,
-		0.58,
-		'D',
-		[0, 43],
-		'In western India the Satraps’ lighter silver coins took over the old name: they too were “called ‘kārṣāpaṇas’”.',
-		held('X-XWS', 'these silver coins, though called ‘kārṣāpaṇas,’ only weigh from 34 to 36 grains')
-	),
-	regional(
-		'X-XWS',
-		'X-ING',
-		409,
-		53.84,
-		'E',
-		409,
-		'The last of the Western Satraps “was defeated by the Gupta emperor Chandragupta II”, who took their lands.',
-		wiki('Indo-Scythians', 'was defeated by the Gupta emperor Chandragupta II')
-	),
-	regional(
-		'X-XWS',
-		'X-INZ',
-		550,
-		0.9818,
-		'E',
-		[409, 550],
-		'The silver coin of the Kalachuri king Krishnaraja, found “from Rajasthan in north to Satara district in the south”, is the next silver coin in the app for western India.',
-		held('X-INZ', 'from Rajasthan in north to Satara district in the south')
-	),
-	regional(
-		'X-INZ',
-		'X-INV',
-		750,
-		0.9738,
-		'E',
-		[711, 750],
-		'Krishnaraja’s coins were still used in 711. The Pratiharas’ dramma is the next silver coin in the app for western India.',
-		held(
-			'X-INZ',
-			'These coins seem to have remained in circulation for nearly 150 years after his death'
-		)
-	),
-	regional(
-		'X-XRD',
-		'X-XRN',
-		395,
-		5721,
-		'D',
-		[388, 395],
-		'After the denarius was no longer struck “it continued to be used as a unit of account”. The app goes on with the nummus, “the lowest denomination of Byzantine coinage”.',
-		wiki('Denarius', 'it continued to be used as a unit of account'),
-		held('X-XRN', 'forming the lowest denomination of Byzantine coinage')
 	),
 	stated(
 		'X-XRN',
@@ -321,7 +107,7 @@ export const GAP_LINKS: GapLink[] = [
 		765,
 		1.88,
 		'D',
-		'The sceat was probably called a penny too, “much like their successor silver coins”. The ratio compares the sceat of 760 CE with the penny of 765 CE, by their values in the app’s data (derived).',
+		'The sceat was probably called a penny too, “much like their successor silver coins”. The ratio compares the sceat of 760 CE with the penny of 765 CE, by their values (derived).',
 		held('X-XSC', 'much like their successor silver coins')
 	),
 	stated(
@@ -332,29 +118,6 @@ export const GAP_LINKS: GapLink[] = [
 		'C',
 		'The Saxons’ law of 797 set a yearling ox at one solidus, and the solidus at twelve pennies: “In silver let them make twelve pence the solidus.”',
 		held('X-DEY', 'In silver let them make twelve pence the solidus.')
-	),
-	regional(
-		'X-XFD',
-		'X-DEO',
-		962,
-		0.8586,
-		'D',
-		[877, 983],
-		'In Germany the mints’ own pfennigs followed the single penny of Charlemagne’s empire: they “began to appear in the 10th century after the period of the supra-regional pfennigs”.',
-		wiki(
-			'Regional pfennig',
-			'began to appear in the 10th century after the period of the supra-regional pfennigs'
-		)
-	),
-	regional(
-		'X-DEO',
-		'X-DEF',
-		1400,
-		0.1571,
-		'D',
-		[1050, 1349],
-		'The medieval pfennig “basically remained a state coin of only regional significance”. The app follows one of these on, Frankfurt’s.',
-		wiki('Regional pfennig', 'which basically remained a state coin of only regional')
 	),
 	stated(
 		'X-GBK',
@@ -382,51 +145,6 @@ export const GAP_LINKS: GapLink[] = [
 		'C',
 		'The cow-value and the hundred, “120 ells of vaðmál”, were equal in the 14th century. Iceland went on counting in ells.',
 		held('X-ISG', 'in the fourteenth century these two units were equal')
-	),
-	regional(
-		'X-HUA',
-		'X-HUD',
-		1325,
-		135.6,
-		'D',
-		[1116, 1325],
-		'Hungary’s gold florin “was used from 1325 under Charles Robert”.',
-		held('X-HUD', 'was used from 1325 under Charles Robert')
-	),
-	regional(
-		'X-NOP',
-		'X-DKM',
-		1387,
-		112.6,
-		'D',
-		[1066, 1424],
-		'“Margaret became regent of Denmark and Norway when Olaf died in 1387”. The two later shared a coinage, “dansk-norsk mynt”.',
-		wiki('Kalmar Union', 'Margaret became regent of Denmark and Norway when Olaf died in 1387'),
-		held('X-DKM', 'Forholdet mellom lybsk og dansk-norsk mynt')
-	),
-	regional(
-		'X-RSM',
-		'X-OTA',
-		1459,
-		0.8925,
-		'D',
-		[1345, 1459],
-		'Serbia’s rulers struck dinars until the fall of 1459. “Following the Ottoman conquest, different foreign currencies were used up to the mid-19th century.”',
-		wiki(
-			'Serbian dinar',
-			'Following the Ottoman conquest, different foreign currencies were used up to the mid-19th century.'
-		)
-	),
-	regional(
-		'X-XRP',
-		'X-AHG',
-		1808,
-		2.712,
-		'D',
-		1808,
-		'The perpera was struck until 1803. The republic was “formally annexed by the Napoleonic Kingdom of Italy in 1808”. The Austrian gulden is the nearest later money in the app; the French years between are left out.',
-		wiki('Republic of Ragusa', 'formally annexed by the Napoleonic Kingdom of Italy in 1808'),
-		held('X-XRP', 'It was minted between 1683 and 1803')
 	),
 	// Russia and the steppe.
 	valued(
@@ -459,37 +177,6 @@ export const GAP_LINKS: GapLink[] = [
 		'Siberia’s people paid Moscow’s tribute in furs counted as sables, and went on doing so under Russian rule. Trade with Russians was priced in roubles.',
 		held('X-XSB', 'При сборе ясаков слово соболь')
 	),
-	regional(
-		'X-XGH',
-		'X-UAC',
-		1441,
-		0.4314,
-		'D',
-		[1410, 1480],
-		'The Crimean khanate struck its own money from early on: “The first known silver coin minted by the Crimean khans goes back to 1441–42.”',
-		held('X-UAC', 'The first known silver coin minted by the Crimean khans goes back to 1441–42.')
-	),
-	regional(
-		'X-UAC',
-		'X-RUE',
-		1774,
-		251.5,
-		'E',
-		[1570, 1774],
-		'“In 1783, the khanate was annexed by the Russian Empire.” The app’s akçe stops in 1774.',
-		wiki('Crimean Khanate', 'In 1783, the khanate was annexed by the Russian Empire.'),
-		held('X-UAC', 'until 1774, issuing coins with the names of the Crimean khans')
-	),
-	valued(
-		'X-XKS',
-		'X-RUE',
-		1847,
-		0.5806,
-		'E',
-		1827,
-		'The Kazakhs counted prices in sheep, “вместо денег” (instead of money). They traded at Russia’s border markets, and the app goes on with the rouble.',
-		held('X-XKS', 'Овца служит ему для определения цены вещам вместо денег')
-	),
 	stated(
 		'X-KGK',
 		'X-RUE',
@@ -514,72 +201,15 @@ export const GAP_LINKS: GapLink[] = [
 		)
 	),
 	// Central Asia and Iran.
-	regional(
-		'X-XEK',
-		'X-XMD',
-		1271,
-		1.462,
-		'E',
-		[1068, 1271],
-		'In 1271 Mas‘ūd Beg “led a currency reform in Central Asia, minting coins with a high percentage of silver”.',
-		held(
-			'X-XMD',
-			'led a currency reform in Central Asia, minting coins with a high percentage of silver'
-		)
-	),
+
 	stated(
 		'X-XMD',
 		'X-XKB',
 		1318,
 		4.762,
 		'D',
-		'The Chagatai khan Kebek reformed the coinage again, with a dinar “equivalent to six smaller silver coins (dirhams) with a new weight”. The ratio compares the older dirham of 1317 with the dinar of 1318, by their values in the app’s data (derived).',
+		'The Chagatai khan Kebek reformed the coinage again, with a dinar “equivalent to six smaller silver coins (dirhams) with a new weight”. The ratio compares the older dirham of 1317 with the dinar of 1318, by their values (derived).',
 		held('X-XKB', 'equivalent to six smaller silver coins (dirhams) with a new weight')
-	),
-	regional(
-		'X-XKB',
-		'X-XTT',
-		1392,
-		0.775,
-		'D',
-		[1326, 1392],
-		'“In 1392–94, Timur introduced a silver denomination called the tanga across most of his growing realm”. “From 1363, the Chagatais progressively lost Transoxiana to the Timurids.”',
-		wiki('Chagatai Khanate', 'the Chagatais progressively lost Transoxiana to the Timurids'),
-		held('X-XTT', 'In 1392–94, Timur introduced a silver denomination called the tanga')
-	),
-	regional(
-		'X-XAD',
-		'X-XIK',
-		1297,
-		0.2977,
-		'D',
-		[1258, 1297],
-		'The Mongol Il-khans kept the dinar’s name for something else: “the dinar, formerly a gold coin of 4.25 grams, was defined as six silver dirhams”.',
-		held(
-			'X-XIK',
-			'the dinar, formerly a gold coin of 4.25 grams, was defined as six silver dirhams'
-		)
-	),
-	regional(
-		'X-XIK',
-		'X-XTT',
-		1392,
-		1.513,
-		'D',
-		[1346, 1392],
-		'Timur’s tanga followed in Iran: he “introduced a silver denomination called the tanga across most of his growing realm”.',
-		held('X-XTT', 'In 1392–94, Timur introduced a silver denomination called the tanga')
-	),
-	regional(
-		'X-XTT',
-		'X-IRT',
-		1501,
-		416.1,
-		'D',
-		[1507, 1552],
-		'In Iran the Safavids followed: the country “was ruled by the Safavid dynasty from 1501”. Large sums were counted in tūmāns.',
-		wiki('Safavid Iran', 'It was ruled by the Safavid dynasty from 1501 to 1736'),
-		held('X-IRT', 'worth fifty Abassis')
 	),
 	valued(
 		'X-XTT',
@@ -591,68 +221,8 @@ export const GAP_LINKS: GapLink[] = [
 		'In Central Asia the Uzbek ruler Shaybānī Khān kept the tanga and reformed it: “Shaybānī Khān’s reforms, which were begun in 1507”.',
 		held('X-XSH', 'Shaybānī Khān’s reforms, which were begun in 1507')
 	),
-	regional(
-		'X-XSH',
-		'X-UZB',
-		1785,
-		3.395,
-		'D',
-		[1758, 1785],
-		'In Bukhara the coin was reformed in 1785: “No subsequent ruler managed to repeat this achievement until 1785”.',
-		held('X-XSH', 'No subsequent ruler managed to repeat this achievement until 1785')
-	),
-	regional(
-		'X-XSH',
-		'X-UZQ',
-		1813,
-		0.504,
-		'D',
-		[1758, 1813],
-		'The khanate of Kokand, founded in 1709, had its own tenga: “The tenga was the currency of Kokand until 1876.”',
-		wiki('Kokand tenga', 'The tenga was the currency of Kokand until 1876.'),
-		wiki('Khanate of Kokand', 'thus starting the Khanate of Kokand')
-	),
-	regional(
-		'X-XSH',
-		'X-UZV',
-		1819,
-		2.706,
-		'D',
-		[1758, 1819],
-		'In Khiva too “the standard of money” was the silver tenga.',
-		held('X-UZV', 'The standard of money in Khiva is the silver kokan, or tenga')
-	),
 	// India, Ceylon and Burma.
-	regional(
-		'X-AFS',
-		'X-PKJ',
-		1031,
-		0.2969,
-		'E',
-		[1001, 1031],
-		'The Ghaznavids, who conquered the Shahis, kept their coin: “the Bull and Horseman types were continued by the Ghaznivide conquerors”.',
-		held('X-PKJ', 'the Bull and Horseman types were continued by the Ghaznivide conquerors')
-	),
-	regional(
-		'X-PKJ',
-		'X-IND',
-		1186,
-		5.729,
-		'E',
-		1186,
-		'The same coin type was “simultaneously issued by Ghaznavids, Tomaras and Chauhans from different mints”. The app follows Delhi’s on.',
-		held('X-PKJ', 'simultaneously issued by Ghaznavids, Tomaras and Chauhans from different mints')
-	),
-	regional(
-		'X-INU',
-		'X-INY',
-		1351,
-		0.9214,
-		'D',
-		[1351, 1510],
-		'Vijayanagara’s gold coin kept the name: “The Varaha was also called the Honnu, Gadyana or a Ponnu”.',
-		wiki('Vijayanagara coinage', 'The Varaha was also called the Honnu, Gadyana or a Ponnu')
-	),
+
 	valued(
 		'X-INQ',
 		'X-INM',
@@ -660,80 +230,14 @@ export const GAP_LINKS: GapLink[] = [
 		0.9949,
 		'D',
 		1818,
-		'In 1818 Madras struck a new standard rupee in place of the pagoda and the Arcot rupee. The app counts it with the rupees struck in the Mughal emperors’ names until 1835.',
+		'In 1818 Madras struck a new standard rupee in place of the pagoda and the Arcot rupee. It belonged with the rupees struck in the Mughal emperors’ names until 1835.',
 		held(
 			'X-INQ',
 			'proclamation was issued in Madras giving currency to the new standard coin, in lieu of the gold pagoda'
 		)
 	),
-	regional(
-		'X-XKH',
-		'X-LKR',
-		1785,
-		0.6914,
-		'E',
-		[1017, 1785],
-		'Coins like the kahavanu were struck for Vijayabahu, who reigned until 1110. The app has no money of Sri Lanka between them and the rix-dollar, which “derived from the Dutch rijksdaalder and stuiver”.',
-		wiki('Ceylonese rixdollar', 'The currency derived from the Dutch rijksdaalder and stuiver')
-	),
-	regional(
-		'X-MMP',
-		'X-XGZ',
-		1512,
-		1.481,
-		'E',
-		[832, 1512],
-		'The app has no money of Burma between the Pyu cities’ silver coins and the ganza, lumps of copper, tin and lead, the current money of Pegu about 1512.',
-		held('X-XGZ', 'is called Gansa or Ganza, which is made of Copper and Lead')
-	),
-	regional(
-		'X-XGZ',
-		'X-MMS',
-		1752,
-		0.664,
-		'E',
-		[1569, 1752],
-		'Ganza still passed “all over the Pegu Dominions for Money” in 1727. Silver by weight is the next money in the app there, from 1752; it was “the medium of their transactions” a century later.',
-		held('X-XGZ', 'plenty of ganse lead, which passeth all over the Pegu Dominions for Money'),
-		held('X-MMS', 'the medium of their transactions')
-	),
-	regional(
-		'X-MMA',
-		'X-MMS',
-		1784,
-		1.438,
-		'D',
-		1784,
-		'Arakan had its own coins until “it was conquered by the Konbaung dynasty of Burma” in 1785.',
-		wiki('Kingdom of Mrauk U', 'it was conquered by the Konbaung dynasty of Burma')
-	),
 	// China, Mongolia, Korea and Japan.
-	regional(
-		'X-XSK',
-		'X-CNW',
-		1149,
-		0.0004229,
-		'E',
-		[838, 1149],
-		'Coins took the place of silk and other cloth: in eastern Japan, “until the twelfth and thirteenth centuries silk and cloth had circulated as currency”.',
-		held(
-			'X-XSK',
-			'until the twelfth and thirteenth centuries silk and cloth had circulated as currency'
-		)
-	),
-	regional(
-		'X-CNQ',
-		'X-CNH',
-		1256,
-		2.674,
-		'E',
-		1210,
-		'In 1256 a reform “replaced the leftover Jiaozi banknotes and remaining iron cash coins with the Huizi”.',
-		wiki(
-			'Jiaozi (currency)',
-			'a currency reform replaced the leftover Jiaozi banknotes and remaining iron cash coins with the Huizi'
-		)
-	),
+
 	valued(
 		'X-XBA',
 		'X-CNZ',
@@ -744,16 +248,6 @@ export const GAP_LINKS: GapLink[] = [
 		'The balish was a silver ingot and “the monetary standard of the Mongol fiscal system”. Persian writers used the word of China’s paper money too.',
 		held('X-XBA', 'became the monetary standard of the Mongol fiscal system'),
 		held('X-XBA', 'the balish cháo, or of paper money')
-	),
-	regional(
-		'X-XBD',
-		'X-CNL',
-		1699,
-		0.13,
-		'D',
-		[1571, 1699],
-		'Mongols counted wealth in head of livestock. The app’s last value is of 1699, and the silver tael of the Qing is the next money there.',
-		held('X-XBD', 'Bodo is both an economic and financial term acting as universal equivalent')
 	),
 	stated(
 		'X-XYP',
@@ -775,62 +269,8 @@ export const GAP_LINKS: GapLink[] = [
 		'The Dzungars priced goods in pieces of cotton cloth, for want of coin. Cloth still counted “in den Chinesischen Tributkassen” (the Chinese tribute offices) afterwards.',
 		held('X-XZD', 'in den Chinesischen Tributkassen')
 	),
-	regional(
-		'X-KRC',
-		'X-KRJ',
-		1633,
-		0.9942,
-		'D',
-		[1391, 1894],
-		'Cloth was “the most widely used currency for everyday transactions” in the Goryeo period. Lasting coins came in 1633, with an order “to manufacture a copper coin, circular in form”.',
-		held('X-KRJ', 'to manufacture a copper coin, circular in form'),
-		held('X-KRC', 'the most widely used currency for everyday transactions')
-	),
-	regional(
-		'X-JPK',
-		'X-JPC',
-		1336,
-		0.3823,
-		'E',
-		[722, 1336],
-		'By the end of the 10th century Japan had given up its own coins, “with the return to rice as a currency medium”. Coins became a common means of exchange “when the Japanese started importing Chinese coins”. The app’s mon begins in 1336.',
-		wiki('Japanese mon (currency)', 'when the Japanese started importing Chinese coins'),
-		held('X-JPK', 'with the return to rice as a currency medium')
-	),
-	valued(
-		'X-JPS',
-		'X-JPR',
-		1866,
-		0.4375,
-		'D',
-		1866,
-		'The shogun’s retainers had their stipends set in rice and partly paid in gold, at a posted price. The app’s rice stipends end in 1866; gold ryō went on until 1871.',
-		held('X-JPS', '旗本・御家人の俸禄米を金で支給する際の公定換算値段')
-	),
-	stated(
-		'X-CNK',
-		'X-CNC',
-		1930,
-		1 / 1.5,
-		'B',
-		'“In 1930 the Customs gold unit was adopted for the payment of duties”. Old duties were turned into the new unit at 1.50 to a Haikwan tael from 1 February, and at 1.75 from 16 March. That converted the tariff; the two were not exchanged as money. The app’s tael ends in 1933.',
-		cyb1935(166, 'on the basis of Haikwan tael one equal 1.50 of the new unit'),
-		held('X-CNK', 'In 1930 the Customs gold unit was adopted for the payment of duties')
-	),
 	// South-east Asia.
-	regional(
-		'X-KHM',
-		'X-KHT',
-		1847,
-		7.306,
-		'D',
-		[1720, 1847],
-		'Ang Duong’s coins were the last that the Cambodians struck before the French protectorate. The app has no value for the small silver mas after 1720.',
-		held(
-			'X-KHT',
-			'la dernière exécutée par les Cambodgiens avant l’établissement du Protectorat français'
-		)
-	),
+
 	stated(
 		'X-THC',
 		'X-THS',
@@ -849,123 +289,8 @@ export const GAP_LINKS: GapLink[] = [
 		'A Portuguese account rates Malacca’s tin coins in the money of Portugal: “A hundred were worth eleven reis and four ceitis”, so 8.57 to the real (derived, with six ceitis to the real).',
 		held('X-MYC', 'A hundred were worth eleven reis and four ceitis')
 	),
-	{
-		from: 'X-IDS',
-		to: 'X-IDM',
-		date: '1530',
-		ratio: 1,
-		tier: 'E',
-		regional: true,
-		note: 'The mas of Aceh, Pasai’s neighbour, was a small gold coin too, and is the next one in the app for the north of Sumatra. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two, and the app has no year with a value for both. The ratio is nominal.',
-		cites: [held('X-IDM', 'That of Gold is named a Mas')]
-	},
-	regional(
-		'X-XMA',
-		'X-IDG',
-		1602,
-		4.462,
-		'D',
-		[899, 1608],
-		'Java’s silver coins “lasted from the early 9th until the 14th century”. The Dutch company’s guilder is the next money in the app there.',
-		held('X-XMA', 'The silver coins lasted from the early 9th until the 14th century.')
-	),
-	stated(
-		'X-IDC',
-		'X-IDG',
-		1669,
-		1,
-		'C',
-		'The app’s mas of Makassar ends in 1669. The Dutch took it “for a Florin of our Money”.',
-		held('X-IDC', 'the Hollanders take it for a Florin of our Money')
-	),
 	// Africa and Arabia.
-	regional(
-		'X-XDH',
-		'X-XCO',
-		772,
-		0.899,
-		'D',
-		[750, 772],
-		'In Spain the Umayyads of Córdoba went on striking dirhams.',
-		held('X-XCO', 'The economy of al-Andalus had been monetized by the end of the 8th century')
-	),
-	regional(
-		'X-XCO',
-		'X-XAM',
-		1058,
-		22.64,
-		'E',
-		[1013, 1058],
-		'The app’s dirham of Córdoba ends in 1031. The Almoravids, whose rule reached Spain from the Maghreb, struck gold dinars.',
-		wiki(
-			'Almoravid dinar',
-			'a gold dinar coin minted under the Almoravid dynasty in the Maghreb and Iberia'
-		)
-	),
-	regional(
-		'X-XAK',
-		'X-XHF',
-		1269,
-		2.099,
-		'D',
-		1249,
-		'In the Maghreb the Marinids and the Hafsids followed the Almohads. At Fez the Marinids struck “full-fledged dinars” “like Almohad Dobla”.',
-		held('X-XHF', 'like Almohad Dobla, full-fledged dinars')
-	),
-	regional(
-		'X-XHF',
-		'X-MAM',
-		1672,
-		0.6595,
-		'D',
-		[1488, 1690],
-		'In Morocco the next unit in the app is the mithqal of the Alawi sultans, ten of their dirhams.',
-		held(
-			'X-MAM',
-			'The standard dirham was introduced as well as its tenfold equivalent, the Mithqal.'
-		)
-	),
-	regional(
-		'X-XHF',
-		'X-TNR',
-		1847,
-		0.05641,
-		'D',
-		[1488, 1855],
-		'The dinar was the Hafsids’ coin at Tunis. The Tunisian rial is the next money in the app there.',
-		wiki('Tunisian rial', 'was the currency of Tunisia until 1891')
-	),
-	regional(
-		'X-XHF',
-		'X-DZB',
-		1822,
-		0.1677,
-		'D',
-		[1488, 1822],
-		'The app has no money of Algiers between the Hafsid and Marinid dinar and the budju.',
-		wiki('Algerian budju', 'was the currency of Algeria until 1848')
-	),
-	regional(
-		'X-XAH',
-		'X-YER',
-		1236,
-		0.6219,
-		'D',
-		[999, 1236],
-		'The Rasulid sultans of Yemen struck dirhams like the caliphs’, at “4 or 5 mints simultaneously”.',
-		held('X-YER', 'The Rasulids normally operated 4 or 5 mints simultaneously.')
-	),
-	regional(
-		'X-YER',
-		'X-YEM',
-		1924,
-		12.64,
-		'D',
-		[1458, 1924],
-		'The Rasulids “ruled Yemen from 1229 to 1454”. The next money of Yemen’s own in the app is the riyal of its 20th-century kingdom; the Maria Theresa thaler was used there before it.',
-		wiki('Rasulid dynasty', 'who ruled Yemen from 1229 to 1454'),
-		wiki('Maria Theresa thaler', 'was also formerly the currency of the Hejaz, Yemen')
-	),
+
 	valued(
 		'X-MAF',
 		'X-MAR',
@@ -980,26 +305,6 @@ export const GAP_LINKS: GapLink[] = [
 		),
 		wiki('Moroccan rial', 'in 1902, bronze 1, 2, 5 and 10 mazunas were introduced')
 	),
-	regional(
-		'X-NGK',
-		'X-XWP',
-		1912,
-		2818,
-		'D',
-		[1852, 1912],
-		'Cotton strips were still asked for in Bornu in the 1850s. The coins of the West African Currency Board are the next money in the app there.',
-		held('X-NGK', 'wanted gábagá, or cotton stripes')
-	),
-	regional(
-		'X-TDT',
-		'X-FRR',
-		1885,
-		1.254,
-		'D',
-		1874,
-		'Cloth strips were Wadai’s money in the 1870s. The franc is the next money in the app there.',
-		held('X-TDT', '4 Teqäqi oder den Werth derselben')
-	),
 	valued(
 		'X-ETS',
 		'X-ETM',
@@ -1011,16 +316,6 @@ export const GAP_LINKS: GapLink[] = [
 		held('X-ETS', 'The most widely used medium of exchange was blocks of salt called amole tchew')
 	),
 	valued(
-		'X-AOZ',
-		'X-AOM',
-		1782,
-		20,
-		'C',
-		1782,
-		'The Portuguese counted the shells in réis. The app’s Angolan real begins in 1750 and went on after them.',
-		held('X-AOZ', 'for use as currency in the Kingdom of Kongo')
-	),
-	valued(
 		'X-SNG',
 		'X-FRR',
 		1907,
@@ -1029,16 +324,6 @@ export const GAP_LINKS: GapLink[] = [
 		1895,
 		'“In 1907, the use of commodity currency for tax payments was prohibited”, and the franc took its place.',
 		held('X-SNG', 'In 1907, the use of commodity currency for tax payments was prohibited')
-	),
-	regional(
-		'X-UGC',
-		'X-KER',
-		1906,
-		901.6,
-		'C',
-		[1905, 1906],
-		'The British ruled that “cowries would cease to be accepted for the payment of taxes”. Rupees took their place.',
-		held('X-UGC', 'cowries would cease to be accepted for the payment of taxes')
 	),
 	valued(
 		'X-NGM',
@@ -1053,26 +338,6 @@ export const GAP_LINKS: GapLink[] = [
 			'nearly 32 million manillas were bought against money issued by the West African Currency Board'
 		)
 	),
-	regional(
-		'X-XDF',
-		'X-EGQ',
-		1876,
-		0.2227,
-		'D',
-		[1811, 1876],
-		'The app’s last year for the cloth is under Egyptian rule, and Egypt’s piastre is the next money.',
-		held('X-XDF', 'Quatre toukkiyéh de chykéh valent un talari')
-	),
-	valued(
-		'X-SDM',
-		'EGP',
-		1898,
-		56.19,
-		'D',
-		1898,
-		'The Mahdist dollar ends in 1898 with the state that struck it. Egypt’s pound is the next money in the app there.',
-		held('X-SDM', 'the last dollar, coined by the Khalifa about a year ago')
-	),
 	valued(
 		'X-LRL',
 		'GBP',
@@ -1080,11 +345,11 @@ export const GAP_LINKS: GapLink[] = [
 		8.833,
 		'D',
 		1907,
-		'The dollar circulated “until 1907, when Liberia adopted the British West African pound, which was pegged to sterling”. The app has that pound from 1912, so the link goes to sterling.',
-		wiki(
-			'Liberian dollar',
-			'until 1907, when Liberia adopted the British West African pound, which was pegged to sterling'
-		)
+		'British silver was already wanted more than the country’s own dollars in 1906, when customs began to be collected in gold. By 1919 the money in use was “almost entirely British Gold and Silver Coin”. This was sterling itself: the separate West African coins came after 1912, and Liberians at first objected to them.',
+		book('gardner-liberia-2014', 15, 'greater demand for pounds, shillings'),
+		book('gardner-liberia-2014', 19, 'almost entirely British Gold and Silver Coin'),
+		book('gardner-liberia-2014', 23, 'strongly objected to the Colonial coins'),
+		wiki('Liberian dollar', 'until 1907, when Liberia adopted the British West African pound')
 	),
 	stated(
 		'X-SOL',
@@ -1092,7 +357,12 @@ export const GAP_LINKS: GapLink[] = [
 		1941,
 		24,
 		'B',
-		'“In 1941, as a result of World War II, Britain regained control and introduced the shilling, at a rate of 1 shilling to 24 Lire.” That was the occupiers’ rate; before the war the lira was worth about six times as much.',
+		'The British fixed 24 lire to the East African shilling (480 to the pound) in March 1941, for all Italy’s African territories. They chose one lira to a halfpenny because it was easy to reckon in every currency their troops used, and because the official rate of 71.25 to the pound was, they held, fictitious: bazaars had been giving over 300.',
+		doc('rennell-1948-africa', [
+			'1 shilling East African = 1/- = 24 lire',
+			'which made it readily calculable in terms of all the',
+			'that the Italian official rate was fictitious'
+		]),
 		wiki('East African shilling', 'introduced the shilling, at a rate of 1 shilling to 24 Lire')
 	),
 	// Spanish and Portuguese America.
@@ -1104,26 +374,6 @@ export const GAP_LINKS: GapLink[] = [
 		'D',
 		'In 1548 four copper axes “were worth 5 reales”, so 6.4 to the dollar of eight (derived).',
 		held('X-MXH', '4 of these were worth 5 reales')
-	),
-	valued(
-		'X-MXQ',
-		'X-XSD',
-		1554,
-		6.325,
-		'E',
-		1554,
-		'Cloaks were counted in cacao beans, and the beans passed at a rate to the Spanish real after the conquest. The app’s last value for a cloak is of 1554.',
-		held('X-MXQ', 'The value of one small cape was one hundred cacao beans')
-	),
-	valued(
-		'X-COT',
-		'X-XSD',
-		1603,
-		0.4187,
-		'D',
-		1603,
-		'Cotton cloths did the work of money “en un espacio de escasez de metálico” (where coin was scarce). The app’s last year for them is 1603.',
-		held('X-COT', 'en un espacio de escasez de metálico')
 	),
 	valued(
 		'X-COQ',
@@ -1146,16 +396,6 @@ export const GAP_LINKS: GapLink[] = [
 		'D',
 		'A string of these beads was worth “un tomín (= un real)”, so eight to the dollar (derived).',
 		held('X-ECQ', 'correspondía al valor de un tomín (= un real)')
-	),
-	valued(
-		'X-BOC',
-		'X-XSD',
-		1649,
-		0.1815,
-		'D',
-		1649,
-		'Coca served as money beside silver at Potosí, a silver town. 1649 is the last price the app has for it.',
-		held('X-BOC', 'En el Perú sirve de lo mismo la coca')
 	),
 	stated(
 		'X-VER',
@@ -1208,16 +448,6 @@ export const GAP_LINKS: GapLink[] = [
 			'the creditors will be forced to accept it in payment of debts as if it was current money'
 		)
 	),
-	regional(
-		'X-BRP',
-		'X-BRS',
-		1749,
-		0.01033,
-		'D',
-		[1741, 1747],
-		'Cloth was called the only money of Maranhão, “única moeda instituída no Estado”. The réis of Brazil are the next money in the app there.',
-		held('X-BRP', 'única moeda instituída no Estado')
-	),
 	valued(
 		'X-BRK',
 		'X-BRS',
@@ -1229,16 +459,7 @@ export const GAP_LINKS: GapLink[] = [
 		held('X-BRK', 'o cacau, que é a moeda corrente do país')
 	),
 	// British America and the United States.
-	valued(
-		'X-VAT',
-		'X-VAC',
-		1788,
-		78.43,
-		'D',
-		1788,
-		'Tobacco could be used “as legal tender” beside Virginia’s pound. The app’s last price for it is of 1788; the pound went on to 1793.',
-		held('X-VAT', 'intended for export or for use as legal tender')
-	),
+
 	valued(
 		'X-MDT',
 		'X-MDC',
@@ -1290,16 +511,6 @@ export const GAP_LINKS: GapLink[] = [
 		held('X-NFC', 'the Newfoundland government passed legislation prohibiting payment in kind')
 	),
 	valued(
-		'X-MBV',
-		'CAD',
-		1908,
-		3.001,
-		'D',
-		1908,
-		'The Hudson’s Bay Company counted in beaver skins. The app’s last value for one is of 1908, in Canadian dollars.',
-		wiki('Made beaver', "The made beaver was a unit of account used in the Hudson's Bay Company")
-	),
-	valued(
 		'X-USS',
 		'X-SCC',
 		1765,
@@ -1317,19 +528,6 @@ export const GAP_LINKS: GapLink[] = [
 		'C',
 		'In the Ohio country “the value of property was estimated in bucks, instead of dollars, or pounds — a buck was valued at one dollar”.',
 		held('X-USK', 'a buck was valued at one dollar')
-	),
-	valued(
-		'X-USL',
-		'USD',
-		1807,
-		3.18,
-		'C',
-		1805,
-		'Upper Louisiana used skins for want of coin. The app’s last rate is of 1805, under the United States, and the dollar went on.',
-		held(
-			'X-USL',
-			'consider peltry as the medium of trade, and as a legal tender in the payment of debts'
-		)
 	),
 	valued(
 		'X-USF',
@@ -1397,16 +595,6 @@ export const GAP_LINKS: GapLink[] = [
 		'C',
 		'The dollar here was a cut or whole Spanish dollar counted in Trinidad’s currency: “After 1811, it was worth 9 shillings.” So 2.22 to the pound (derived).',
 		wiki('Trinidadian dollar', 'After 1811, it was worth 9 shillings.')
-	),
-	regional(
-		'X-TTB',
-		'X-TTC',
-		1814,
-		1.732,
-		'D',
-		1814,
-		'Tobago’s dollar, of 11 bits of nine pence, ended in 1814. The app has no pound of Tobago; Trinidad’s is the nearest.',
-		wiki('Tobagonian dollar', 'The dollar was subdivided into 11 bits, each of nine pence.')
 	),
 	stated(
 		'X-PHK',
