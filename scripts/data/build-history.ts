@@ -273,7 +273,7 @@ import {
 	type YearbookCpi
 } from './sources/un-yearbooks.js';
 import { AUSTRIA_HIGH_YEAR } from './sources/oenb-cpi.js';
-import { moveCapePrices } from './sources/cape-prices.js';
+import { capePrices } from './sources/cape-prices.js';
 import { china1912, polandOccupied } from './sources/city-prices.js';
 import { bulgaria1948, greeceBefore1914 } from './sources/second-pass-prices.js';
 import { imfPars } from './sources/imf-par.js';
@@ -3445,7 +3445,7 @@ async function main() {
 		}
 		if (e === 'CN') china1912(base);
 		if (e === 'GR') greeceBefore1914(base);
-		if (e === 'ZA') moveCapePrices(base);
+		if (e === 'ZA') capePrices(base);
 		// Again, for the runs added since: a doubt about one of their years was ignored.
 		doubtCpi(e, base);
 		if (splits.length)

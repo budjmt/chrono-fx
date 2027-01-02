@@ -10727,11 +10727,37 @@ describe('golden: prices from yearbooks and national offices (2026-12-24)', () =
 		expect(tier('CN', 1913)).toBe('C');
 	});
 
-	it('has the Cape’s prices a year later than Clio Infra (R-007)', () => {
+	it('takes the Cape’s prices from De Zwart’s own basket, in the money in use (R-192)', () => {
 		const s = history.cpi.ZA!;
 		expect(s.start).toBe(1653);
-		near(at('ZA', 1654)! / at('ZA', 1653)!, 36.9077 / 36.5503, 1e-4);
-		expect([tier('ZA', 1902), tier('ZA', 1903), tier('ZA', 1904)]).toEqual(['C', 'D', 'C']);
+		// In sterling the basket's silver moves as its price does: 604.1 g in 1839, 520.9 in 1840.
+		near(at('ZA', 1840)! / at('ZA', 1839)!, 520.9 / 604.1, 1e-3);
+		// 1823 is in rix-dollars of £0.078 and 1830 in pounds, 40 rix-dollars to £3.
+		near(at('ZA', 1830)! / at('ZA', 1823)!, (361 / 284) * 0.078 * (40 / 3), 1e-3);
+		expect([1805, 1806, 1810, 1811, 1903].map((y) => tier('ZA', y))).toEqual([
+			'C',
+			'D',
+			'D',
+			'C',
+			'C'
+		]);
+		expect(s.segments.some(([a, , n]) => a < 1912 && history.sources[n]!.id === 'clio-cpi')).toBe(
+			false
+		);
+		// Within three times of British prices, where the rix-dollar was 21 to 210 times under.
+		for (const [c, y] of [
+			['X-ZAR', 1788],
+			['X-ZAR', 1804],
+			['X-ZAR', 1818],
+			['X-ZAR', 1823],
+			['X-GBP-ZA', 1830],
+			['X-GBP-ZA', 1870]
+		] as const) {
+			const usd = (m: 'itc' | 'gb') => amount(run(1, c, y, 'USD', 2019, m));
+			const share = usd('itc') / usd('gb');
+			expect(share, `${c} ${y}`).toBeGreaterThan(1 / 3);
+			expect(share, `${c} ${y}`).toBeLessThan(3);
+		}
 	});
 
 	it('takes Iran, Burma and Belgium back before the war (R-018)', () => {

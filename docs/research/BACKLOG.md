@@ -497,7 +497,7 @@ Codex filed the [partial extreme-price handoff](investigations/R-007-extreme-pri
   It stays at D, with the doubt in its note.
 - **South Africa 1902: a year early in Clio Infra.** Clio credits 1653–1912 to De Zwart. Its changes match his Cape basket (GPIH, 1837–1913) one year later:
   the correlation over 1840–1908 is 0.97, against 0.14 unmoved. 1653–1911 now stand a year later, and 1652 is dropped. 1903, the year of the large
-  move, is D. Before 1837 the move is inferred.
+  move, is D. Before 1837 the move is inferred. **Replaced 2027-01-01 (R-192)** by his basket itself.
 - **Still open:** a second series for Thailand 1913, 1920 and 1931, Cuba 1932, Venezuela 1921, Colombia 1902, 1921 and 1930, and Greece 1902. They stay at D.
 
 **Second search, 2026-12-24, Claude Code** (commit `R-007, R-020: a second series …`):
@@ -8648,7 +8648,7 @@ P2 · Suited to: any · Origin: Claude Code's check of 2027-01-01, after R-179 a
 Each money was taken to dollars of 2019 two ways: by its own country's prices, and through British prices. Fourteen differ more than four times over. [Figures and method](m0-data-sources.md#national-prices-against-british-prices-2027-01-01-r-192).
 
 - **Austria, done 2027-01-01** (the commit named R-192): the index left out the gulden's changes of unit in 1811 and 1858. A gulden of 1811–1857 was 2.4 times too high, and one of 1800–1810 11.9 times.
-- **The Cape, before 1825, next:** a rix-dollar's own prices give a 21st to a 210th of the British result. Clio Infra's run falls about eightfold over 1813–1825, and the app then also divides by 13⅓ rix-dollars to the pound. The change of unit looks counted twice. Needs De Zwart's own figures, and their unit, before 1837.
+- **The Cape, done 2027-01-01** (the commit named R-192: South Africa): Clio Infra's rates for 1653–1911 divide each change by the later price. De Zwart's own basket replaces them, in the money in use.
 - **Venezuela, 1832–1878 (a 25th to a 40th):** first check whether the year compared, 2019, is the cause: its prices and rate are both hyperinflation's.
 - **Chile, 1817–1913 (an eighth to a fifth), Argentina, 1864–1885 (a seventh to a quarter), and the South African pound, 1825–1883 (a seventh to a quarter):** part is today's exchange rate, at which goods in these countries are cheap. The rest is unexplained.
 - **Scotland, 1570–1595 (a ninth to a quarter):** one grain stands for all prices there.

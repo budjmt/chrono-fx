@@ -1463,6 +1463,37 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-24'
 		}
 	},
+	'de-zwart-2013': {
+		id: 'de-zwart-2013',
+		name: 'De Zwart, Real wages at the Cape of Good Hope, 1652–1912',
+		url: 'https://doi.org/10.18352/tseg.198',
+		license: 'CC BY 4.0',
+		ref: {
+			type: 'article',
+			author: 'Zwart, P. de',
+			date: '2013',
+			title: 'Real wages at the Cape of Good Hope: a long-term perspective, 1652–1912',
+			detail: 'Figure A1, p. 57; tables A1 and A2, pp. 53–54',
+			container: 'Tijdschrift voor Sociale en Economische Geschiedenis, 10(2), 28–58',
+			url: 'https://doi.org/10.18352/tseg.198'
+		}
+	},
+	'gpih-cape': {
+		id: 'gpih-cape',
+		name: 'De Zwart, Cape Colony prices, 1836–1913 (GPIH file)',
+		url: 'https://gpih.ucdavis.edu/files/Cape_Colony_p%27s_1836-1913.xls',
+		license: 'No licence stated (GPIH); figures cited as facts',
+		ref: {
+			type: 'dataset',
+			author: 'Zwart, P. de',
+			date: '2011',
+			title: 'Cape Colony prices, 1836–1913',
+			detail: 'Sheet “Bare bones, w wheat”, column “basket” (grams of silver a year)',
+			publisher: 'Global Price and Income History Group, UC Davis',
+			url: 'https://gpih.ucdavis.edu/Datafilelist.htm',
+			retrieved: '2027-01-01'
+		}
+	},
 	'gpih-clark-wheat': {
 		id: 'gpih-clark-wheat',
 		name: 'Gregory Clark, England prices and wages since the 13th century (GPIH file): wheat in England 1208–1235',

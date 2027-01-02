@@ -7942,6 +7942,13 @@ export const BOOKS = {
 			['ofbarley', 'of barley']
 		]
 	},
+	'de-zwart-2013': {
+		citation:
+			'Zwart, P. de (2013). Real wages at the Cape of Good Hope: a long-term perspective, 1652–1912. Tijdschrift voor Sociale en Economische Geschiedenis, 10(2), 28–58',
+		url: 'https://doi.org/10.18352/tseg.198',
+		file: '.cache/books/de-zwart-2013.pdf',
+		offset: -27
+	},
 	'hubmann-jobst-maier-2020': {
 		citation:
 			'Hubmann, G., Jobst, C., & Maier, M. (2020). A new long-run consumer price index for Austria (1800–2018). Monetary Policy & the Economy, Q3/20, 61–88. Oesterreichische Nationalbank',

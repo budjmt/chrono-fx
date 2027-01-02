@@ -3558,7 +3558,7 @@ series (`scripts/data/household.test.ts`); and the file's invariants (`scripts/d
   They replace Clio Infra's rates, which have the same table from 1801 but before 1650 move with Valencia's prices. The table is in silver, and is put back in vellón by the maravedí's grams of silver
   (Allen–Unger), held from 1738, as the premium was fixed in 1737. Vellón index = silver index × 0.03631 ÷ the year's grams (derived). C, D for 1501–50; 1500 has no figure. An article under copyright, open to read; figures cited as facts.
 - **The Cape's prices moved a year (2026-12-24, R-007):** Clio Infra's run for South Africa, 1653–1911, now stands one year later (`sources/cape-prices.ts`), as its
-  source's own basket does. 1912 on is unchanged. C, and D for 1903; before 1837 inferred.
+  source's own basket does. 1912 on is unchanged. C, and D for 1903; before 1837 inferred. Replaced on 2027-01-01 by the basket itself (R-192, below).
 - **Liberia's market rates, 1986–94 (2026-12-24, R-016):** 1.4, 1.5, 2.1, 2.4, 5, 8, 6.5, 36 and 47 Liberian dollars to the US dollar, in place of the nominal 1.00 of
   1986–91 and the gaps of 1992–94; C, and D for 1990, 1993 and 1994. A parallel market began in late 1985, and by 1988 the IMF had "a much larger share of
   transactions" at its rate. 1992 is the IMF staff's own average; the other years are worked out from dated rates, 1990 and 1993 by interpolation.
@@ -7354,3 +7354,11 @@ Journal de Monaco and gouv.mc refuse scripts.
 - **`X-RUF`:** the declaration has no date. It follows a letter of 18 April 1921 in the book and speaks of the adopted constitution, so 1921 is inferred.
 - **`X-AGC`, left out:** Luffman's hire of an enslaved man and woman, since the app uses no price of an enslaved person.
 - **Searched without result:** Colletta (1858), vol. 2, on Murat's lira; Titsingh and Alcock on silver by weight; Nansen's Armenia and the Near East, which has only prices of 1924–25 in roubles (`X-AMS`).
+  **South Africa before 1912, replaced.** Clio Infra credits these years to De Zwart. His workbook (GPIH, 1836–1913) and article (2013, CC BY 4.0) have the basket itself.
+
+- **What was wrong:** over 1837–1911 Clio's rate for a year is the change from that year to the next, divided by the later price. The mean difference from that is 1.1 points, and 2.2 from a true rate (**derived**, on the sheet “Bare bones, w wheat”). Chained as rates they make a rise too small and a fall too large. R-007 had mended the dates, not this. Before 1826 the prices are silver's, while the app also divides by the rix-dollar's fall.
+- **Now:** the workbook's basket for 1836–1911, and for 1653–1835 the heavy line of Figure A1 (p. 57), read from the chart's own points in the PDF to the gram. Where both exist the chart is 1.5% above the workbook (median), and 9% off at most.
+- **The unit:** De Zwart turned guilders and pounds into silver. They are turned back by his own figures: silver to the guilder (table A1), 111.4 g to the pound to 1815 and 104.6 g after (p. 53), and pounds to the rix-dollar (table A2, p. 54). That table has nothing for 1796–1804, so those rates lie on a line between 1795 and 1805 (**derived**). A rix-dollar counts as 3/40 of a pound, as in the lineage.
+- **Effect on amounts inflated from those years by local prices:** a rix-dollar of 1795 is worth 47 times what it was, one of 1818 10 times, a pound of 1850 1.9 times, and one of 1900 1.1 times (**derived**).
+- **Tier C**, one basket, more than half of it wheat; wheat of 1870–1910 is worked out from bread (p. 54). D for 1806–1810, which have no prices (p. 57).
+- **Other countries:** Clio's rates for twelve others before 1914 were tested the same way against the app's other sources. The gaps are too large to tell which price it divided by, except for 1914 on, where the rates are true ones. Colombia and China come nearer the Cape's pattern than a true rate, and the Netherlands, Australia and the United States do not.

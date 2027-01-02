@@ -681,6 +681,19 @@ export const CONTEXT: Record<
 		context:
 			'What a pound of white bread, a pound of long-grain white rice and a kilowatt-hour cost in the United States: city averages, the mean of a year’s twelve months, in years that have them all (bread and rice from 1980, electricity from 1979). Used only by “In bread”, “In rice” and “In electricity”, for dollars against dollars.'
 	},
+	'de-zwart-2013': {
+		group: 'prices',
+		tier: 'C',
+		tierNote: 'D for 1806–1810, which have no prices.',
+		context:
+			'What a year’s subsistence cost at the Cape of Good Hope, 1653–1835, read from the chart in Pim de Zwart’s study. He gives it in silver; it is turned back into rix-dollars by his own rates.'
+	},
+	'gpih-cape': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'The same basket of goods year by year, 1836–1911, from Pim de Zwart’s workbook. It is South Africa’s price index until the official one of 1912.'
+	},
 	'gpih-allen-london': {
 		group: 'prices',
 		tier: 'C',

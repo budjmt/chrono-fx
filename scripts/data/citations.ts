@@ -79,6 +79,7 @@ import { REDATED_CITES } from './sources/clio-redated.js';
 import { TR_PRICE_CITES } from './sources/turkey-prices.js';
 import { ES_PRICE_CITES } from './sources/spain-prices.js';
 import { NL_PRICE_CITES } from './sources/dutch-prices.js';
+import { CAPE_PRICE_CITES } from './sources/cape-prices.js';
 import { AUSTRIA_UNIT_CITES } from './sources/oenb-cpi.js';
 import { MY_OCC_CITES } from './sources/malaya-occupation.js';
 import { MM_OCC_CITES } from './sources/burma-occupation.js';
@@ -266,6 +267,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...CH_PRICE_CITES,
 		...ES_PRICE_CITES,
 		...NL_PRICE_CITES,
+		...CAPE_PRICE_CITES.map((cite) => ({ label: 'The Cape’s prices', cite })),
 		...AUSTRIA_UNIT_CITES.map((cite) => ({ label: 'Austrian prices: the gulden’s units', cite })),
 		...CASTILE_CITES,
 		...TR_PRICE_CITES,
