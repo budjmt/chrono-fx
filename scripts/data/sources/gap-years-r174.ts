@@ -4466,8 +4466,23 @@ const LENZ = read(
 const JAIME = read(
 	'Jaime, G. (1894). De Koulikoro à Tombouctou. Paris: Les Libraires associés, chapter XI',
 	ia('dekoulikorotom00jaim'),
-	['2,000 cauris (4 francs)', 'cours de Koulikoro (89-90)']
+	['cours de Koulikoro (89-90)', 'ce qui fait que 1000 n’est que 800']
 );
+const PIETRI = read(
+	'Pietri, C. (1885). Les Français au Niger: voyages et combats. Paris: Hachette, p. 41, n. 1',
+	ia('lesfranaisaunig00pietgoog/page/n62'),
+	'Actuellement à Ségou trois mille cauris valent cinq francs en argent.'
+);
+const BAILLAUD_COWRIES = read(
+	'Baillaud, É. (1902). Sur les routes du Soudan. Toulouse: Privat, p. 71',
+	ia('surlesroutesduso00bail/page/n96'),
+	[
+		'lorsque nous disons que l’on a 5000 cauris pour 5 francs, il faut comprendre 50 fois 80, soit, dans notre numération, 4000'
+	]
+);
+/** Jaime’s 1,000 for 2 francs, by the Bambara count: 800 shells. */
+const JAIME_PER_FRANC = 800 / 2;
+const PIETRI_PER_FRANC = 3000 / 5;
 /** Travellers on cowries (R-174, 2027-01-02). In Bambara a "hundred" is 80 and a "thousand" 800. */
 const MAGE_COWRIES = doc('mage-1868', [
 	'Sa valeur sur les bords du haut Niger est d’à peu près 3 francs le mille',
@@ -5263,31 +5278,41 @@ const LEFT: Peg[] = (
 		[
 			'X-MLC',
 			'X-FRR',
-			between(640, 500),
+			PIETRI_PER_FRANC,
 			1882,
+			1885,
+			'D',
+			'600 cowries to the French franc at Ségou, by Camille Pietri, an officer on the Niger to 1883: “at present” 3,000 for five francs, in a book of 1885. In the Bambara count, which he doesn’t mention, that would be 2,400 shells. It was 640 in 1881.',
+			PIETRI
+		],
+		[
+			'X-MLC',
+			'X-FRR',
+			between(PIETRI_PER_FRANC, JAIME_PER_FRANC),
+			1886,
 			1888,
 			'E',
-			'An estimate, 566 cowries to the French franc: midway between the rates of 1881 and 1889 (derived).',
+			'An estimate, 490 cowries to the French franc: midway between the rates of about 1885 and of 1889 (derived).',
 			JAIME
 		],
 		[
 			'X-MLC',
 			'X-FRR',
-			500,
+			JAIME_PER_FRANC,
 			1889,
 			1890,
 			'D',
-			'500 cowries to the French franc at Koulikoro, on the Niger. They were worth less at Timbuktu.',
+			'400 cowries to the French franc at Koulikoro, on the Niger: 2 francs for a “thousand”, which was 800 shells. They were worth less at Timbuktu.',
 			JAIME
 		],
 		[
 			'X-MLC',
 			'X-FRR',
-			between(500, 600),
+			between(JAIME_PER_FRANC, 600),
 			1891,
 			1894,
 			'E',
-			'An estimate, 548 cowries to the French franc: midway between the rates of 1890 and 1895 (derived).',
+			'An estimate, 490 cowries to the French franc: midway between the rates of 1890 and 1895 (derived).',
 			DUBOIS
 		],
 		[
@@ -5313,12 +5338,12 @@ const LEFT: Peg[] = (
 		[
 			'X-MLC',
 			'X-FRR',
-			800,
+			4000 / 5,
 			1897,
 			1900,
-			'E',
-			'An estimate: the 800 cowries to the French franc of 1896, carried forward.',
-			HOURST
+			'D',
+			'800 cowries to the French franc, the usual rate inside the Niger’s bend and the French administration’s at Timbuktu, by Émile Baillaud, who was there in 1898–99: “5,000” for five francs, which was 4,000 shells. On the river’s plains it was 1,040, and at Dori and Say as few as 560.',
+			BAILLAUD_COWRIES
 		],
 		[
 			'X-NGC',

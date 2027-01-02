@@ -4407,7 +4407,9 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-XTB', 1879, 'INR', 16 / 6, 'C'], // six annas
 			['X-MLC', 1853, 'MXP', 3000, 'D'], // Barth at Timbuktu
 			['X-MLC', 1880, 'MXP', 4500, 'D'], // Lenz at Timbuktu
-			['X-MLC', 1890, 'X-FRR', 500, 'D'], // Jaime at Koulikoro
+			['X-MLC', 1890, 'X-FRR', 400, 'D'], // Jaime at Koulikoro: 2 francs for 800
+			['X-MLC', 1884, 'X-FRR', 600, 'D'], // Pietri at Ségou: 3,000 for five francs
+			['X-MLC', 1898, 'X-FRR', 800, 'D'], // Baillaud: 4,000 shells for five francs
 			['X-NGC', 1898, 'GBP', 80_000, 'E'],
 			['X-INW', 1850, 'INR', 6600, 'D'],
 			['X-INW', 1858, 'INR', 6500, 'D'], // Simmonds: 6,000 to 7,000

@@ -8387,7 +8387,7 @@ The converter was asked for every year from 1800 again. Years before 1800 are an
   (p. 292) calls likely "at the present state of research". They have to be in silver, since the app doesn't join a gold point to a silver one.
   For 1768–86 Fragner's gold coin stands; Album's 800 nokhod, 153.6 g, is within about 5% of it in 1786 at 15 to 1.
 - **Cowries.** `X-MLC`: 3,000 to the Spanish dollar (Barth, 1853–54) and 4,500 in 1880 (Lenz 1884, vol. 2, p. 156), D; 500 to the franc at
-  Koulikoro in 1889–90 (Jaime 1894), D; between and after, E. In gold this is less than half of Hogendorn and Johnson's 1850 figure,
+  Koulikoro in 1889–90 (Jaime 1894), D ([since corrected to 400](#the-niger-bends-cowries-188290-and-18971900-2027-01-02-r-174)); between and after, E. In gold this is less than half of Hogendorn and Johnson's 1850 figure,
   since gold was cheap at Timbuktu. `X-NGC` 1896–1900 and `X-INW` 1846–60: the last rate carried forward, E.
 - **Short extensions.** `X-IDM` 1800–19, midway, D. `X-ZAT` 1869, midway, D. `X-USL` 1806–07, 1805's rate, D. `X-MXC` 1819–21, 1818's price, E (since replaced, D).
   `X-MAF` 1806–20 and 1822–36: joined between 960, 1,296 and 1,536 to the dollar, E.
@@ -9173,3 +9173,22 @@ The price of a quintal (`X-NFC`), for years that were joined, E. All the pages w
   - Years between are read in between, at most 88 years apart. 530–579 and 642–691 are carried (E).
   - Left empty: 221–316, without a price.
 - **Japan's coins (`X-JPK`), not found:** a weight for the gold coin of 760, which was set at 1,000 old copper coins (_Shoku Nihongi_, book 22).
+
+## The Niger Bend's cowries, 1882–90 and 1897–1900 (2027-01-02, R-174)
+
+Shells to the French franc for `X-MLC`. The figures of Pietri and Baillaud were read on the page images.
+
+| Years     | Now    | Before | Source                                                                                                                                      |
+| --------- | ------ | ------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1882–85   | 600, D | 566, E | [Pietri 1885](https://archive.org/details/lesfranaisaunig00pietgoog/page/n62), p. 41: "at present" 3,000 for five francs at Ségou           |
+| 1886–88   | 490, E | 566, E | midway between the rows beside it (derived)                                                                                                 |
+| 1889–90   | 400, D | 500, D | Jaime 1894: 1,000 for 2 francs at Koulikoro, **corrected**, see below                                                                       |
+| 1891–94   | 490, E | 548, E | midway between 1890 and Dubois's 600 of 1895 (derived)                                                                                      |
+| 1897–1900 | 800, D | 800, E | [Baillaud 1902](https://archive.org/details/surlesroutesduso00bail/page/n96), p. 71: "5,000" for five francs, which he says is 4,000 shells |
+
+- **The correction:** in the Bambara count a "thousand" is 800 shells. Jaime's note to his rate says so ("encore faut-il s'entendre"), and the first reading missed it.
+- **Who says which count:** Mage, Gallieni, Jaime and Baillaud convert or explain. Pietri (1885), Dubois (1895) and Hourst (1896) give a number without saying. Theirs are taken as printed, and would be a fifth fewer shells in the Bambara count.
+- **Baillaud's range:** 6,500 on the plains of the Niger and Bani, 5,000 at Timbuktu by the administration's rate and mostly inside the bend, 3,500 at Dori and Say, all for five francs in the Bambara count: 1,040, 800 and 560 shells to the franc.
+- **Checks, not used:** the colony's [notice for the 1900 exhibition](https://archive.org/details/sngalsoudanagri00parigoog), p. 116, has 960 to 1,000 to the franc from Bamako to Timbuktu, without saying which count. Ancelle (1886) has 2,000 for five francs at Bamako. Clozel (1912) has about 1,000 to the franc.
+- **Read without a rate for the bend:** Frey (1888), Péroz (1895, 1896), Archinard (1891), Gatelet (1901). Monteil (1895) has 1,000 to the franc in 1891, but at the lower Niger and Kano. The scan of Bonnetain (1894) has no text.
+- **Bengal, 1819–33:** nothing new. Hamilton's _Hindostan_ (1820) has 5,760 to 5,920 to the rupee, but it repeats Buchanan's survey of Dinajpur of 1807–08; his _Gazetteer_ (1828) and Toynbee's _Orissa_ (1873) add no rate for those years.
