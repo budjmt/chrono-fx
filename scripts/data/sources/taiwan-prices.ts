@@ -11,6 +11,7 @@
  */
 import type { Tier } from '../../../src/lib/domain/types.js';
 import { citeText, read } from '../cite.js';
+import { run } from './older-inflations.js';
 
 const MONTHS: Record<number, number[]> = {
 	1940: [127.8, 131, 132.7, 136, 136.5, 135.2, 135.2, 134.5, 134.6, 136.1, 139.8, 140.3],
@@ -44,6 +45,13 @@ const MONTHS: Record<number, number[]> = {
 		52945625, 55873479.3, 57336590.6, 59782694.6
 	]
 };
+
+/** The same months from 1945 to 1950, the period of high inflation (R-193). */
+export const TAIPEI_MONTHS = run(
+	1945,
+	1,
+	[1945, 1946, 1947, 1948, 1949, 1950].flatMap((y) => MONTHS[y]!)
+);
 
 const WU = read(
 	'Wu, T.-M. (1992). 台灣戰後的惡性物價膨脹. National Taiwan University, table 1, p. 34, and p. 4',

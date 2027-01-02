@@ -18,9 +18,11 @@ import { MM_OCC, MM_OCC_MONTHLY_PRICES } from './burma-occupation.js';
 import type { Hyperinflation } from './hyperinflations.js';
 import { ID_OCC, ID_OCC_MONTHLY_PRICES } from './java-occupation.js';
 import { KRAKOW_CITES, KRAKOW_MONTHS, KRAKOW_NOTE } from './krakow-prices.js';
+import { BANK_OF_TAIWAN_MONTHS, TAIPEI_MARKET_MONTHS } from './midcentury-fx.js';
 import { NORWAY_CITES, NORWAY_MONTHS } from './norway-prices.js';
 import { type CuratedRates, run } from './older-inflations.js';
 import { CO_PAPER } from './second-pass-prices.js';
+import { TAIPEI_MONTHS } from './taiwan-prices.js';
 import { MD_SN, TRANSNISTRIA_MONTHLY_PRICES, TRANSNISTRIA_MONTHLY_RATES } from './transnistria.js';
 import { GOLD_DOLLARS_PER_POUND } from './us-mint.js';
 
@@ -444,6 +446,52 @@ export const MISSING_MONTHS: Hyperinflation[] = [
 				'Wholesale prices, mostly the Bergen brokers’ quotations, evened out for the season. The old rigsdaler was changed for a new one in 1813, six to one; the index counts them as the same money.'
 		}
 	},
+	{
+		// The yearly index is these months' average, and so are the yearly rates (R-174).
+		economy: 'TW',
+		years: [1945, 1950],
+		prices: {
+			source: 'wu-1992',
+			values: TAIPEI_MONTHS,
+			tier: () => 'C',
+			measures: 'wholesale',
+			note: () =>
+				'Wholesale prices in Taipei. They were mostly official prices until August 1945, when the index rose almost fivefold in a month. It runs on through the change of money in June 1949, 40,000 to one.'
+		},
+		rates: [
+			{
+				currency: 'X-TWL',
+				source: 'lin-2013',
+				values: TAIPEI_MARKET_MONTHS,
+				tier: 'C',
+				market: true,
+				note: 'What a dollar sold for on the market in Taipei. None is printed for March, April and May 1947.'
+			},
+			{
+				currency: 'TWD',
+				source: 'lin-2013',
+				values: BANK_OF_TAIWAN_MONTHS,
+				tier: 'C',
+				note: 'The Bank of Taiwan’s selling rate at the end of the month. A dollar cost more on the market.'
+			}
+		]
+	},
+	{
+		// Table 1, p. 26, read on the page image; August 1945 = 100. 1947 averages 2.51 times 1946, against 2.59 in the yearly
+		// index. Table 9's wholesale index rises 3.1 times. 1945 has no months but the base.
+		economy: 'KR',
+		years: [1945, 1947],
+		prices: {
+			source: 'skig-1947',
+			values: run(1946, 1, [
+				...[271, 328, 508, 527, 462, 519, 559, 620, 647, 689, 734, 880],
+				...[1185, 1405, 1392, 1266, 1212, 1214, 1315, 1395, 1444, 1476, 1681, 1916]
+			]),
+			tier: () => 'C',
+			note: () =>
+				'Open-market prices of 26 everyday goods in Seoul, gathered by the Bank of Chosun. Each counts the same, so it isn’t weighted by what families spent.'
+		}
+	},
 	// Exchange rates only, for a period whose prices are known by year.
 	{
 		// What people paid in Cuba, off a chart of each day's rate to 25 October. The dollar's line was measured on the image,
@@ -632,6 +680,18 @@ export const MISSING_MONTHS: Hyperinflation[] = [
 ];
 
 export const MISSING_MONTHS_CITES: { label: string; cite: Citation }[] = [
+	{
+		label: 'Months, KR 1946–47',
+		cite: book('skig-27', 26, ['Composite Index Numbers of Retail Prices for', 'August 1945 = 100'])
+	},
+	{
+		label: 'Months, KR 1946–47, the goods and the averaging',
+		cite: book(
+			'skig-27',
+			25,
+			'open market prices on 26 major items used from day to day by Korean fam'
+		)
+	},
 	{
 		label: 'Months, AT 1947',
 		cite: book('un-mbs-1948-02', 151, 'Cost of living in Vienna; base: April 1938 = 100')

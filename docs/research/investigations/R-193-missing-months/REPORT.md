@@ -10,7 +10,7 @@ Downloads were kept in `.cache/research/R-193/` and `.cache/books/`, not in the 
 
 1. **34 of the 41 periods now have months**, seven of them since 2027-01-02 (Austria 1811, Poland 1940–44, Syria 2020–24, then
    Norway 1812–13, Romania 1945–47, Finland 1918 and Cuba 2021). 7 have none,
-   for the reasons below. Of the app's 122 periods, 113 have months; Korea 1945–47 and Taiwan 1945–50 were added later by other work.
+   for the reasons below. Of the app's 122 periods, 115 have months. That includes Korea 1945–47 and Taiwan 1945–50, which were not among the 41.
 2. **Three have rates only, from a dataset the app already had** (Guyana, Lebanon and Mozambique, from the BIS).
    The pipeline asked for monthly prices or curated rates
    before it looked at the databases' monthly rates. It no longer does.
@@ -87,7 +87,7 @@ for 2000 was found by month only as a chart.
 | Spain 1811 | The datasets in use; papers on grain prices by Guigó (2004) and by Martínez Vara and Guigó | Medina de Rioseco has wheat and barley by month from 1800, printed only as a small chart. Grain alone rose far more than the yearly index, which is a basket. Lead: the market books behind that chart |
 | France 1524 | The datasets in use; a search for Baulant and Meuvret, _Prix des céréales extraits de la mercuriale de Paris_ (1960) | Grain prices only, and the yearly index is a basket. No open copy of the book was found |
 | France 1565    | The same                                                                                                                                                         | The same                                                                                                                                           |
-| Italy 1944 | League and UN bulletins; Reinhart and Rogoff; ISTAT’s historical volumes, chapter 21 included; Turin’s yearbook; the BNL _Quarterly Review_ tables of 1947–48; US Bureau of Labor Statistics, Bulletin 851 (1946), pp. 26–27 | The bulletins start in July 1945, the workbook in 1946. Bulletin 851 says that “neither satisfactory indexes nor price lists are available”, and has two months of Rome’s: 400 in November 1943 and 1,070 in December 1944 (November 1940 = 100). Lead: ISTAT’s _Bollettino mensile_ for 1944–45 |
+| Italy 1944 | League and UN bulletins; Reinhart and Rogoff; ISTAT’s historical volumes, chapter 21 included; Turin’s yearbook; the BNL _Quarterly Review_ tables of 1947–48; US Bureau of Labor Statistics, Bulletin 851 (1946), pp. 26–27 | The bulletins start in July 1945, the workbook in 1946. Bulletin 851 says that “neither satisfactory indexes nor price lists are available”, and has two months of Rome’s: 400 in November 1943 and 1,070 in December 1944 (November 1940 = 100). ISTAT’s _Bollettino mensile_ stopped in September 1943 and came back in September 1945, so it can’t have 1944. Lead: the food prices ISTAT collected twice a month in the centre and south from August 1944, and the _Compendio statistico_ for 1946 |
 | Macao 1941 | The UN bulletins; the colonial yearbook for 1949, table 78, p. 117 (image-checked); the yearbook for 1943, pp. 66–68 | Table 78 has Macao's index for each year and “×”, not known, for every month of 1949. The 1943 yearbook prints average prices for its own year. No edition for 1941 was found. Lead, not read: “Jack Braga’s notebook on the price of rice”, an appendix to _Wartime Macau_ (Hong Kong University Press) |
 | Thailand 1944 | Huff (2020); Huff and Anamwathana; an Oxford thesis, table 3.5; the World Bank's first report on Thailand, p. 16 (image-checked) | Yearly averages only: 411 for wholesale prices and 470 for the cost of living (1938–39 = 100). The report names single months from April 1947. Huff calls the data “annual for Thailand”. Lead, not read: the Bank of Thailand's report for 1945, p. 26 |
 | Bukhara 1870 | The sources of the yearly figure; a search for Russian and English prices | A single observation |
@@ -181,6 +181,23 @@ At the user's request, all eleven periods then without months were searched once
 Norway's prices before 1830. The app's link from the rigsdaler courant to the speciedaler, 1.25 to 1, compares their silver and converts nothing. By the
 conversions Klovland gives, 6 and then 10 to 1, a speciedaler replaced 60 old rigsdaler.
 
+## Korea and Taiwan (2027-01-02)
+
+These two periods came into the app after the 41 were counted, and had only years. No yearly figure changes.
+
+- **Taiwan 1945–50.** The app's yearly prices were already averages of Taipei's months (Wu 1992), and its yearly rates averages of the dollar's
+  months (Lin 2013). Both are now carried by month: prices for all 72, the market's rate in old dollars from June 1946 to May 1949 without March to
+  May 1947, and the Bank of Taiwan's rate in new dollars from June 1949. 1945 has no rate by month.
+- **Korea 1946–47.** The American military government printed the Bank of Chosun's index of 26 everyday goods on Seoul's open market (No. 27, table 1, p. 26,
+  image-checked; August 1945 = 100). Its 1947 is 2.51 times its 1946 (**derived**), against 2.59 in the yearly index of Kim and Park. It is a plain average of
+  the goods, without weights.
+- **The same report's wholesale index isn't used.** It rises 3.1 times between the two years (table 9, p. 32). The UN's yearbook for 1948 (p. 356) has another for
+  Seoul, by quarter. The yearly index is of consumer prices, so the retail index was preferred.
+- **Korea 1945 has no months**, only the base, August. The parallel dollar in Reinhart and Rogoff's workbook is one figure a year, repeated in each month of
+  1946–50, so it adds nothing.
+
+**Looked for again without result:** Italy 1944, where ISTAT's report on 1945–48 (pp. 65–67 of the file) explains the gap, and Thailand 1944.
+
 ## Comparison with the app
 
 | Figure                             | Before | Now    | Why                                               |
@@ -202,6 +219,7 @@ Zimbabwe's months for 2019–24, which ended in January 2023, now run to Decembe
 
 | Key                       | Source                                                                       | Terms                               |
 | ------------------------- | ---------------------------------------------------------------------------- | ----------------------------------- |
+| `skig-1947` | US Army Military Government in Korea, _South Korean Interim Government Activities_, No. 27 (December 1947), on the Internet Archive | Public domain |
 | `norges-bank-cpi` | Norges Bank, price index workbook, and Klovland, Working Paper 2013/23 | Figures cited with attribution, as the bank asks |
 | `bohlin-2010-ch7` | Bohlin, in _Exchange rates, prices, and wages, 1277–2008_ (Sveriges Riksbank, 2010) | Figures cited |
 | `miranda-2021` | Miranda Parrondo, _Horizonte Cubano_, Columbia Law School, 2021 | Figures read off a chart and cited |

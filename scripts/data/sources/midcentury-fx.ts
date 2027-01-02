@@ -28,6 +28,7 @@ import { book, citeText, read, type Citation } from '../cite.js';
 import type { CurrencyId, Tier } from '../../../src/lib/domain/types.js';
 import { HIGH_INFLATION_NOTE } from '../curation.js';
 import { RUPIAH_BE_1967, RUPIAH_BE_NOTE, WB_RUPIAH_1967 } from './rupiah-1967.js';
+import { run } from './older-inflations.js';
 
 const LIN =
 	'Lin Zi-Xin (2013), Encompassing Villages with Cities (doctoral thesis, National Taiwan University), appendix table 5';
@@ -182,6 +183,19 @@ const MARKET: Record<number, number[]> = {
 	1948: [1960, 2290, 2650, 3350, 3850, 6100, 7000, 7350, 7600, 21500, 18000, 33000],
 	1949: [42000, 59000, 73500, 165000, 233000] // January to May
 };
+
+/** The same rates by month, for Taiwan's period of high inflation (R-193). */
+export const TAIPEI_MARKET_MONTHS = new Map([
+	...run(1946, 6, MARKET[1946]!),
+	...run(1947, 1, MARKET[1947]!.slice(0, 2)),
+	...run(1947, 6, MARKET[1947]!.slice(2)),
+	...run(1948, 1, MARKET[1948]!),
+	...run(1949, 1, MARKET[1949]!)
+]);
+export const BANK_OF_TAIWAN_MONTHS = new Map([
+	...run(1949, 6, BANK[1949]!),
+	...run(1950, 1, BANK[1950]!)
+]);
 
 /** The IMF's yearly averages, which the pipeline otherwise reads only to 1956. */
 const TRADE: Record<number, number> = {

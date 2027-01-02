@@ -11473,6 +11473,20 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.norges-bank.no/contentassets/1b97b1aef77f49fd966608232b2d1274/norges_bank_working_paper_2013_23.pdf'
 		}
 	},
+	'skig-1947': {
+		id: 'skig-1947',
+		name: 'US Army Military Government in Korea, South Korean Interim Government Activities, No. 27 (December 1947)',
+		url: 'https://archive.org/details/south-korean-interim-government-activities-no-27-1947-12',
+		license: 'Public domain (a work of the US government)',
+		ref: {
+			type: 'report',
+			author: 'United States Army Military Government in Korea, National Economic Board',
+			date: '1947-12',
+			title: 'South Korean Interim Government Activities, No. 27',
+			detail: 'table 1, p. 26, from the Bank of Chosun',
+			url: 'https://archive.org/details/south-korean-interim-government-activities-no-27-1947-12'
+		}
+	},
 	'bohlin-2010-ch7': {
 		id: 'bohlin-2010-ch7',
 		name: 'Bohlin, The exchange rate of the Swedish krona, 1913–2008 (Sveriges Riksbank, 2010)',

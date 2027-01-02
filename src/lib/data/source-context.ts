@@ -3230,6 +3230,12 @@ export const CONTEXT: Record<
 		context:
 			'Norway’s prices from 1777 to 1830, and by month in 1812–13, when they averaged 4.5 times 1811’s by the second year. They are wholesale prices, mostly in Bergen, and count in one unit through two changes of money.'
 	},
+	'skig-1947': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Open-market prices in Seoul by month in 1946 and 1947, under the American military government. The Bank of Chosun averaged 26 everyday goods, from rice to soap. They show how prices moved within years known from another index.'
+	},
 	'bohlin-2010-ch7': {
 		group: 'fx',
 		tier: 'C',

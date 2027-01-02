@@ -5706,6 +5706,13 @@ export const BOOKS = {
 		file: '.cache/books/klovland-2013.pdf',
 		offset: 3
 	},
+	'skig-27': {
+		citation:
+			'United States Army Military Government in Korea, National Economic Board (1947). South Korean Interim Government Activities, No. 27, December 1947',
+		url: 'https://archive.org/details/south-korean-interim-government-activities-no-27-1947-12',
+		file: '.cache/books/skig-27.pdf',
+		offset: 7
+	},
 	'edvinsson-2010-vol1': {
 		citation:
 			'Bohlin, J. (2010). “From appreciation to depreciation – the exchange rate of the Swedish krona, 1913–2008”, in Edvinsson, Jacobson and Waldenström (eds.), Exchange rates, prices, and wages, 1277–2008 (Historical Monetary and Financial Statistics for Sweden, vol. 1). Stockholm: Ekerlids and Sveriges Riksbank',

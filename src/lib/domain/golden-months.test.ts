@@ -866,3 +866,31 @@ describe('Four more periods by the month (R-193)', () => {
 		near(average('CUP', of(2021, 1, 10)), yearly('CUP', 2021), 0.02);
 	});
 });
+
+describe('Taiwan 1945–50 and Korea 1946–47 by the month (R-193)', () => {
+	const fx = (id: string, m: string) => monthPointAt(monthly.fx[id], parsePeriod(m)!);
+	const price = (e: string, m: string) => monthPointAt(monthly.cpi[e], parsePeriod(m)!);
+	const ratio = (e: string, a: string, b: string) => price(e, b)!.value / price(e, a)!.value;
+
+	it('Taipei’s wholesale prices, through the peace of 1945 and the reform of 1949', () => {
+		near(ratio('TW', '1945-07', '1945-08'), 1171.7 / 242, 1e-3);
+		near(ratio('TW', '1948-01', '1949-06'), 14_036_938.2 / 101_097.8, 1e-3);
+		near(ratio('TW', '1949-05', '1949-07'), 15_062_619.8 / 9_096_439.1, 1e-3);
+		expect(price('TW', '1945-08')!.tier).toBe('D');
+	});
+
+	it('the dollar in Taipei: the market’s in old money, the Bank of Taiwan’s in new', () => {
+		near(fx('X-TWL', '1946-06')!.value, 103, 1e-6);
+		near(fx('X-TWL', '1949-05')!.value, 233_000, 1e-6);
+		for (const m of ['1947-03', '1947-04', '1947-05']) expect(fx('X-TWL', m)).toBeUndefined();
+		near(fx('TWD', '1949-06')!.value, 5, 1e-6);
+		near(fx('TWD', '1950-02')!.value, 7.5, 1e-6);
+	});
+
+	it('Seoul’s open market, whose two years agree with the yearly index within 4%', () => {
+		near(ratio('KR', '1946-01', '1946-12'), 880 / 271, 1e-3);
+		expect(price('KR', '1945-12')).toBeUndefined();
+		const { values, start } = history.cpi.KR!;
+		near(values[1947 - start]! / values[1946 - start]!, 16_901 / 6744, 0.04);
+	});
+});
