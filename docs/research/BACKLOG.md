@@ -6981,7 +6981,7 @@ P3 · Suited to: Claude Code, Deep Research · Origin: [R-120](#r-120), left for
 added, if the user decides so. The onza held about 57.8 g of fine silver; Liganda's 62 g is an error, and Commons has a free picture. Paper perpera went at two to the krone from 16 June
 1916, by the occupation army's order. No yearly value was found for 1915. Found on the way: the app's Neapolitan ducat may be 2.4% to 3.3% low in silver for 1784–1817.
 
-**Integrated 2026-12-19 by Claude Code** (commit `R-122: …`), both, as the user decided: the onza (`X-ITO`), 57.79 g of silver, B; the perper (`X-MEP`), C, with no value for 1915 or 1918.
+**Integrated 2026-12-19 by Claude Code** (commit `R-122: …`), both, as the user decided: the onza (`X-ITO`), 57.79 g of silver, B; the perper (`X-MEP`), C, with no value for 1915 or 1918. **2027-01-01 (R-174):** the user decided to fill 1918, at the occupation's rate (D); 1915 stays empty.
 
 **Strengthened 2026-12-19 by Claude Code:** Bianchini (1841) extends the onza to 1735–1839 and confirms its fineness, and both currencies have a sign from their own country's writing. Still no value for the perper in 1915 or 1918.
 
@@ -8355,7 +8355,7 @@ could change into dollars (estimates since 2027-01-01, below); `X-RUV` stays E. 
 could be made at the stated rate ([sourcing guide](sourcing-guide.md#when-to-leave-a-year-empty)). See
 [m0-data-sources.md](m0-data-sources.md#exchange-rates-for-years-that-lacked-one-2026-12-28-r-174).
 
-- **Done 2027-01-01, years the converter had no rate for:** 53 currencies, and Norway's speciedaler of 1819–74 at the Christiania exchange's own rates in place of a par that was up to 1.6 times off ([evidence](m0-data-sources.md#years-the-converter-had-no-rate-for-2027-01-01-r-174)). Still empty: [REMAINING-GAPS.md](investigations/R-174-missing-rates/REMAINING-GAPS.md). Would strengthen it: the rix-dollar's bills in Ceylon, 1806–24; the discount on Java's copper and paper, 1817–53; a dated rate for the Macedonian denar in 1992.
+- **Done 2027-01-01, years the converter had no rate for:** 54 currencies, and Norway's speciedaler of 1819–74 at the Christiania exchange's own rates in place of a par that was up to 1.6 times off ([evidence](m0-data-sources.md#years-the-converter-had-no-rate-for-2027-01-01-r-174)). Still empty: [REMAINING-GAPS.md](investigations/R-174-missing-rates/REMAINING-GAPS.md). Would strengthen it: the rix-dollar's bills in Ceylon, 1806–24; the discount on Java's copper and paper, 1817–53; a dated rate for the Macedonian denar in 1992.
 - **Done 2027-01-01, the lands Japan held, 1942–44,** by the user's decision: estimates for `PHP`, `HKD`, `X-MYD`, `X-SKD`, `X-MYN`, `X-MMR`, `X-NIG`, `JPY` 1942, `THB`, `X-ICP`, `X-KRY`, `X-TWY`, `X-CNM`, `X-CNF`, `X-CNJ` 1942, `X-MMJ` and `X-IDJ` (D and E). Korea's prices of 1910–39 joined to today's, and Taiwan's carried back to 1939 ([evidence](m0-data-sources.md#the-lands-japan-held-194244-and-prices-for-korea-and-taiwan-2027-01-01-r-174)). Would strengthen it: a black-market price of gold or dollars in any of these places, Kim and Park's own article, and Taiwanese consumer prices before 1951.
 - **Question:** which of these years can be given a rate? Each currency's missing years, from `history.json` against `catalog.json`:
   - `THB` 1903–07 (and 1942–47); `SAR` 1929–32, 1934–42 and 1944–51; `MNT` 1929–42; `HTG` 1903; `NPR` 1935–36 and 1940;

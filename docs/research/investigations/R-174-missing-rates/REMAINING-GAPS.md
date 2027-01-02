@@ -34,6 +34,6 @@ source gives one.
 
 ## Left empty on purpose
 
-- `X-MEP` 1915 and 1918: the user's decision (R-122, 2026-12-19).
+- `X-MEP` 1915: the user's decision (R-122, 2026-12-19). 1918 was filled by the user's decision of 2027-01-01.
 - `X-SKS` and `X-CZB` 1945: a test keeps them empty.
 - `BGO` 1879–80: no money of the Congo had been struck.

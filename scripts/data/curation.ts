@@ -3178,6 +3178,18 @@ export const FX_PEGS: Peg[] = [
 			'predviđen je kurs u odnosu 1 kruna = 1 kovani perper (srebrni, nikleni, bakarni novac) ili dva papirna perpera'
 		)
 	},
+	{
+		id: 'X-MEP',
+		to: 'X-AHK',
+		ratio: 2,
+		years: [1918, 1918],
+		tier: 'D',
+		note: 'Paper money, at the rate Austria-Hungary set as occupier in June 1916. An official rate: the paper’s real worth was probably lower. After the occupation ended, the new Yugoslav state took a paper dinar as two paper kronen or five paper perpera, so 2½ perpera to the krone (derived).',
+		cite: doc('novakovic-perper', [
+			'predviđen je kurs u odnosu 1 kruna = 1 kovani perper (srebrni, nikleni, bakarni novac) ili dva papirna perpera',
+			'papirni dinar vrijedi dvije papirne krune, a pet papirnih perpera'
+		])
+	},
 	// R-129 (2026-12-19): the Americas. Buenos Aires's paper is valued from the gold onza, 27 g at 875 thousandths
 	// (Casarino, p. 107), which is 3.22638 sovereigns of 7.32238 g fine.
 	{

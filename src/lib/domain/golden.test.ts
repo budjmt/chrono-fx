@@ -3610,11 +3610,13 @@ describe('golden: data backlog (2026-11-30)', () => {
 			expect(r).toMatchObject({ tier: 'C' });
 		}
 		near(at(history.fx['X-MEP']!, 1917)!, 17.2726, 1e-4);
+		// The occupation's rate to the end of the war (the user's decision of 2027-01-01, R-174).
+		const last = run(100, 'X-MEP', 1918, 'X-AHK', 1918, 'cti');
+		near(amount(last), 50, 1e-5);
+		expect(last).toMatchObject({ tier: 'D' });
 		// 1914 and 1916 are not joined.
-		for (const y of [1915, 1918]) {
-			expect(at(history.fx['X-MEP']!, y) ?? null).toBeNull();
-			expect(run(1, 'X-MEP', y, 'USD', y, 'cti').ok).toBe(false);
-		}
+		expect(at(history.fx['X-MEP']!, 1915) ?? null).toBeNull();
+		expect(run(1, 'X-MEP', 1915, 'USD', 1915, 'cti').ok).toBe(false);
 		// Shown, not used to convert.
 		for (const [from, to] of [
 			['X-ITO', 'X-ITN'],
@@ -8858,7 +8860,6 @@ describe('golden: gaps of the 1940s, and Yugoslavia’s prices 1952–55 (R-014,
 			near(at('X-TWL', y).value!, v, 1e-5);
 			expect(at('X-TWL', y).tier).toBe('D');
 		}
-		near(at('X-TWY', 1946).value!, at('X-TWL', 1946).value!, 1e-6); // one for one (R-174)
 		near(at('X-TWY', 1946).value!, at('X-TWL', 1946).value!, 1e-6); // one for one (R-174)
 	});
 	it('fills single years for Hungary, Ceylon, Uruguay and the British dollars', () => {

@@ -2702,7 +2702,7 @@ Added as the user decided; evidence in `docs/research/investigations/R-122-perpe
 
 - **Sicilian onza** (`X-ITO`, 1735–1839): 57.79 g of fine silver (56.41–57.79), B, in 1735–1820 (`bianchini-sicilia-1841`): 1,240 cocci (2 ounces, 17 trappesi, 8 cocci) at 10 ounces 3 sterlini fine in 12. Then 57.36 g, B, three ducats of 1818. It is in
   `SICILIAN_ONZA_STANDARDS` (`scripts/data/sources/ancient.ts`). Kelly's assay of scudi gives 56.41 g. Liganda's 61.9 g is not used: it comes out exactly if the gold coins' fineness is applied to the silver.
-- **Montenegrin perper** (`X-MEP`, 1906–1918): in `FX_PEGS` (`scripts/data/curation.ts`), C. One Austro-Hungarian krone in 1906–14; in 1916–17 two paper perpera to the krone, by the occupation army's order of 16 June 1916. Coins stayed at one.
+- **Montenegrin perper** (`X-MEP`, 1906–1918): in `FX_PEGS` (`scripts/data/curation.ts`), C. One Austro-Hungarian krone in 1906–14; in 1916–17 two paper perpera to the krone, by the occupation army's order of 16 June 1916. Coins stayed at one. 1918 has the same rate at D since 2027-01-01 (R-174).
 - **No value for the perper in 1915 or 1918.** Two prices of gold from late 1915 make about 8 paper perpera to the dollar, which is no yearly mean. The app's krone has no rate for 1918.
 - **Why 1735 and 1839:** Bianchini (1841, vol. 2, p. 209) gives the weights and fineness from 1735, the same as Carboneri's for 1785, and says that Ferdinand's reign changed nothing (p. 214). The decree of 1820 that ended
   onze in accounts was not carried out, and a second order took effect on 1 January 1840 (p. 220). Liganda's 10¼ deniers (58.36 g) is no longer used as the upper bound.
@@ -7882,7 +7882,7 @@ The [report](investigations/R-193-missing-months/REPORT.md) lists each period, i
 
 ## Years the converter had no rate for (2027-01-01, R-174)
 
-The app's own `convert()` was asked for every national currency and year from 1793 to 2025. That finds what comparing `history.json` with the catalogue misses. 53 currencies gained years. Evidence is in `gap-years-r174.ts` unless another file is named. What is still empty is in [REMAINING-GAPS.md](investigations/R-174-missing-rates/REMAINING-GAPS.md).
+The app's own `convert()` was asked for every national currency and year from 1793 to 2025. That finds what comparing `history.json` with the catalogue misses. 54 currencies gained years. Evidence is in `gap-years-r174.ts` unless another file is named. What is still empty is in [REMAINING-GAPS.md](investigations/R-174-missing-rates/REMAINING-GAPS.md).
 
 **Norway, 1819–1874, corrected as well as filled.** `X-NOR` was derived from the Danish rigsdaler at the coins' par (C). It now has the pound at the Christiania exchange: each year's average of the month-ends in Klovland (2004), table A1, divided by four (derived), and the pound's own rate to the dollar. B. Klovland has the printed krone figures as "the original quotations before 1877 have been multiplied by four" (p. 292). 1819 has nine months, from April. Until April 1842 the notes couldn't be changed for silver at their face, so the old values were too low: by 1.6 times in 1822. Norges Bank's table A3 gives yearly figures that differ from the average of the months in the first years (1819 and 1825). The months are used. 1816–18 are the coin's 25.28 g of silver, D: the notes were worth less, by an amount not found.
 
@@ -7906,4 +7906,6 @@ The app's own `convert()` was asked for every national currency and year from 17
 
 **Estimates between two known years (D):** `NLG` 1801 and 1810–12, `X-LKR` 1806–11 and 1814–24, `X-PEB` 1887, `X-MAM` 1880–81. Ceylon's are the weakest: eleven years rest on 18 rix-dollars to the pound in 1813 and about 15 in 1825.
 
-**Left empty:** `X-MEP` 1918, like 1915, by the user's decision of 2026-12-19 (R-122). A rate of two paper perpera to the krone is known. `X-IDP` 1948–49: a CIA note is said to have Batavia's free market at the end of 1948, but the scan wasn't read.
+**The Montenegrin perper in 1918** (`X-MEP`, `curation.ts`, D) was first left empty by the user's decision of 2026-12-19 (R-122), and filled by the user's decision of 2027-01-01. It has the occupation's two paper perpera to the krone. Novaković also has the new state's rate, set "odmah po stvaranju nove države" (as soon as it was formed): a paper dinar for two paper kronen or five paper perpera, 2½ to the krone (derived). The note gives it. 1915 stays empty. A lead for it: the same text quotes Andrija Radović in 1921, that early in 1916 the perper passed for a tenth more than the dinar.
+
+**Left empty:** `X-IDP` 1948–49: a CIA note is said to have Batavia's free market at the end of 1948, but the scan wasn't read.
