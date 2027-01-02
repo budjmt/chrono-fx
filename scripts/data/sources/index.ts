@@ -7185,6 +7185,24 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2027-01-01'
 		}
 	},
+	'ashton-2002': {
+		id: 'ashton-2002',
+		name: 'Ashton, Kinns, Konuk and Meadows (2002) and the KBR’s SILVER database: the coins of Caunus and the dynasts of Caria',
+		url: 'https://www.academia.edu/39601298/The_Hecatomnus_Hoard_CH_5_17_8_96_9_387_',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Ashton, R., Kinns, P., Konuk, K., & Meadows, A.',
+			date: '2002',
+			title: 'The Hecatomnus Hoard (CH 5.17, 8.96, 9.387)',
+			container: 'Coin Hoards',
+			volume: 'IX',
+			pages: '95–158',
+			detail: 'p. 115 for the silver; median weights from SILVER (KBR, Brussels)',
+			url: 'https://www.academia.edu/39601298/The_Hecatomnus_Hoard_CH_5_17_8_96_9_387_',
+			retrieved: '2027-01-01'
+		}
+	},
 	'petac-2011': {
 		id: 'petac-2011',
 		name: 'Petac, Niculescu and Georgescu (2011): the fineness of Persian silver coins',

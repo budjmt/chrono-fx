@@ -1992,6 +1992,47 @@ export const ANCIENT: Currency[] = [
 		metal: 'XAG'
 	},
 	{
+		id: 'X-XKN',
+		name: 'Caunus stater',
+		aliases: ['stater', 'Kaunos', 'Kbid', 'Caria', 'Karia', 'Iris'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// The city's own silver (R-182), in five periods from about 490 to 390 BCE.
+		validFrom: -489,
+		validTo: -389,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
+		id: 'X-XHE',
+		name: 'Carian tetradrachm',
+		aliases: [
+			'tetradrachm',
+			'Hecatomnid',
+			'Hekatomnid',
+			'Hecatomnus',
+			'Mausolus',
+			'Maussollos',
+			'Idrieus',
+			'Pixodarus',
+			'Orontopates',
+			'Halicarnassus',
+			'Mylasa',
+			'Karia',
+			'Achaemenid'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// The coin of Hecatomnus and his heirs, governors of Caria for Persia (R-182), until Alexander took
+		// Halicarnassus in 334 BCE.
+		validFrom: -391,
+		validTo: -333,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
 		id: 'X-XTP',
 		name: 'Early Tyrian shekel',
 		aliases: [
@@ -15071,6 +15112,95 @@ const SIDON_CHART = read(
 	'https://ora.ox.ac.uk/objects/uuid:d012fdb4-bd65-4a73-ae9b-db8fcaaf40d4',
 	'Fig. 12. Copper and lead (weight percentage) in the silver Persian period coinage or Sidon according to Elayi et al. 2007 (20 coins analysed)'
 );
+const HECATOMNUS_HOARD = (page: number, quote: string | string[]) =>
+	read(
+		`Ashton, R., Kinns, P., Konuk, K., & Meadows, A. (2002). The Hecatomnus Hoard. Coin Hoards, IX, p. ${page}`,
+		'https://www.academia.edu/39601298/The_Hecatomnus_Hoard_CH_5_17_8_96_9_387_',
+		quote
+	);
+const CARIA = 'ashton-2002';
+/** Eleven half-drachms of Caunus were analysed: 96.84 to 99.62% silver, with a median of 98.85% (derived). */
+const CAUNUS_ANALYSED = HECATOMNUS_HOARD(115, [
+	'The eleven specimens from the private collection have been analysed by proton activation by Jean-Noël Barrandon of the Centre Ernest-Babelon, CNRS.',
+	'The silver percentages are quite high and, except for no. 4, range from 97.12 to 99.62 %, with no. 13 just under 97 %.'
+]);
+/** The stater's own silver wasn't analysed, but small silver of the same city was, early and late (R-182). */
+const CAUNUS_STANDARDS: Standard[] = [
+	{
+		years: [-489, -389],
+		grams: 11.6 * 0.9885,
+		low: 11.13 * 0.9684,
+		high: 11.6 * 0.9962,
+		tier: 'C',
+		how: `The stater, 11.60 g, the median of the coins in a die study. Eleven half-drachms of the city were analysed, with a median of 98.85% silver: ${(11.6 * 0.9885).toFixed(2)} g of silver (derived). One of them is of about 490–470 BCE and ten are later. The staters are taken to be of the same silver.`,
+		cites: [
+			SILVER_MEDIAN(
+				'Caunus, silver, staters (Iris/triangle in incuse square) (490-390 BCE)',
+				'11.60'
+			),
+			CAUNUS_ANALYSED,
+			HECATOMNUS_HOARD(
+				115,
+				'The full weight hemidrachms will be earlier and belong with period I, while the lighter ones were struck well after 470 BC and may have continued into the fourth century.'
+			)
+		],
+		source: CARIA
+	}
+];
+/**
+ * No coin of the dynasts has been analysed, so D. Their silver is taken between Caunus's, which was in the same
+ * hoard as Hecatomnus's coins, and the 92–94% of other Persian governors' coins after 360 BCE.
+ */
+const CARIAN_FINENESS = 0.96;
+const carian = (
+	years: [Year, Year],
+	who: string,
+	median: number,
+	coins: number,
+	cites: Citation[]
+): Standard => ({
+	years,
+	grams: median * CARIAN_FINENESS,
+	low: median * 0.92,
+	high: median * 0.9962,
+	tier: 'D',
+	how: `${who}: a median of ${median.toFixed(2)} g, from a study of ${coins} coins. No analysis of their silver is known. Small coins of Caunus, a Carian city, had about 98.9%, and other Persian governors’ coins 92–94%. At 96%, between them: ${(median * CARIAN_FINENESS).toFixed(1)} g of silver (derived).`,
+	cites: [
+		...cites,
+		CAUNUS_ANALYSED,
+		PETAC(4, 'For the satrapal issues between 360/350-334 BC there is a recovery to 92-94% silver')
+	],
+	source: CARIA
+});
+const CARIAN_STANDARDS: Standard[] = [
+	carian([-391, -376], 'Struck for Hecatomnus', 14.5, 83, [
+		SILVER_MEDIAN(
+			'Mylasa (Hecatomnus), silver, tetradrachms (Zeus Labraundos/lion) (392-377 BCE)',
+			'14.50'
+		),
+		HECATOMNUS_HOARD(128, 'the recorded weights vary greatly between 14.3 and 15.2g')
+	]),
+	carian([-375, -336], 'Struck for Mausolus, Idrieus and Pixodarus', 15.2, 661, [
+		SILVER_MEDIAN(
+			'Halicarnassus (Mausolus), silver, tetradrachms (Apollo/Zeus Labraundos) (375-352 BCE)',
+			'15.20'
+		),
+		SILVER_MEDIAN(
+			'Halicarnassus (Idrieus), silver, tetradrachms (Apollo/Zeus Labraundos) (351-343 BCE)',
+			'15.20'
+		),
+		SILVER_MEDIAN(
+			'Halicarnassus (Pixodarus), silver, tetradrachms (Apollo/Zeus Labraundos) (340-335 BCE)',
+			'15.20'
+		)
+	]),
+	carian([-335, -333], 'Struck for Orontopates', 15, 11, [
+		SILVER_MEDIAN(
+			'Halicarnassus (Orontopates) silver, tetradrachms (Apollo/Zeus Labraundos) (336-334 BCE)',
+			'15.00'
+		)
+	])
+];
 /** Nunn's review of Elayi, Barrandon and Elayi (2008), who analysed 39 coins of Tyre. */
 const TYRE_ANALYSED = read(
 	'Nunn, A. (2011). Review of Elayi and others, The Change of Standard of Tyrian Silver Coinage (Numismatic Chronicle, 168, 2008, 15–20). Abstracta Iranica, 31, document 42',
@@ -18138,6 +18268,8 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XLS', hub: 'XAG', reach: 0, anchors: anchorsOf(LYDIAN_SILVER) },
 	{ id: 'X-XPS', hub: 'XAG', reach: 0, anchors: anchorsOf(SIGLOS_STANDARDS) },
 	{ id: 'X-XCI', hub: 'XAG', reach: 0, anchors: anchorsOf(TARSUS_STANDARDS) },
+	{ id: 'X-XKN', hub: 'XAG', reach: 0, anchors: anchorsOf(CAUNUS_STANDARDS) },
+	{ id: 'X-XHE', hub: 'XAG', reach: 0, anchors: anchorsOf(CARIAN_STANDARDS) },
 	{ id: 'X-XTP', hub: 'XAG', reach: 0, anchors: anchorsOf(EARLY_TYRE_STANDARDS) },
 	{ id: 'X-XSI', hub: 'XAG', reach: 0, anchors: anchorsOf(SIDON_STANDARDS) },
 	{ id: 'X-XBY', hub: 'XAG', reach: 0, anchors: anchorsOf(BYBLOS_STANDARDS) },

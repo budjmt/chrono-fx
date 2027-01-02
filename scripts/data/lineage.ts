@@ -697,6 +697,20 @@ const SIDON_TAKEN_REF: Reference = {
 	retrieved: '2027-01-01'
 };
 
+/** The coins of Caria's governors ended when Alexander took Halicarnassus (R-182). */
+const CARIA_TAKEN = doc('head-1911-caria', [
+	'this city rose to fame under the dynasts of Caria, Mausolus and his successors, from B.C. 367 until its destruction by Alexander, B.C. 334',
+	'was the place of mintage of the splendid series of coins struck by Mausolus, Hidrieus, Pixodarus, and Orontobates, dynasts of Caria'
+]);
+const CARIA_TAKEN_REF: Reference = {
+	type: 'book',
+	author: 'Head, B. V.',
+	date: '1911',
+	title: 'Historia Numorum: A Manual of Greek Numismatics',
+	detail: '2nd ed., pp. 617 and 628–630',
+	url: CARIA_TAKEN.url!,
+	retrieved: '2027-01-01'
+};
 /** Arwad's and Byblos's coins gave way to Alexander's (R-184). */
 const PHOENICIA_TAKEN = doc('head-1911-phoenicia', [
 	'On the Macedonian conquest all the old coinages, both Persian and Phoenician, were abolished, except at Tyre',
@@ -713,6 +727,13 @@ const PHOENICIA_TAKEN_REF: Reference = {
 };
 
 export const LINEAGE_SOURCES: Source[] = [
+	{
+		id: 'head-1911-caria',
+		name: 'Head, Historia Numorum (1911) — Caria',
+		url: CARIA_TAKEN.url!,
+		license: 'Public domain',
+		ref: CARIA_TAKEN_REF
+	},
 	{
 		id: 'head-1911-phoenicia',
 		name: 'Head, Historia Numorum (1911) — Phoenicia',
@@ -6149,6 +6170,19 @@ export const LINEAGE: LineageLink[] = [
 		ref: TARSUS_TAKEN_REF,
 		informational: true,
 		note: 'Alexander took Tarsus in 333 BCE: “He took over the mint at Tarsus and used its die engravers and facilities to produce first silver tetradrachms”. By silver, 4.31 g against about 10.1 g, 0.43 of a stater to his drachma (derived). His governor Balacrus went on striking staters of the Persian kind until about 323 BCE. Each converts by its own silver, not through this link.'
+	}),
+	link('X-XKN', 'X-XHE', '-0388', 1.21, 'D', {
+		...WIKI('Kaunos', '2027-01-01'),
+		informational: true,
+		note: 'Caunus’s own staters end about 390 BCE. “After the Peace of Antalcidas in 387 BC, Kaunos again came under Persian rule”, as part of Caria, whose governors struck this coin. By silver, 13.9 g against 11.5 g, 1.21 staters to a tetradrachm (derived). Each converts by its own silver, not through this link.'
+	}),
+	link('X-XHE', 'X-XAL', '-0332', 0.299, 'D', {
+		source: 'head-1911-caria',
+		citation: CARIA_TAKEN.citation,
+		url: CARIA_TAKEN.url,
+		ref: CARIA_TAKEN_REF,
+		informational: true,
+		note: 'Alexander took Halicarnassus, where the coin was struck, in 334 BCE. By silver, 4.31 g against about 14.4 g, 0.30 of a tetradrachm to his drachma (derived). Each converts by its own silver, not through this link.'
 	}),
 	link('X-XTP', 'X-XAL', '-0331', 0.506, 'D', {
 		source: 'ana-tyre-2021',

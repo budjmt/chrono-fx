@@ -1126,6 +1126,8 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-XBY': ['LB'], // Byblos (R-184)
 	'X-XAW': ['SY'], // Arwad (R-184)
 	'X-XCI': ['TR'], // the Persian governors' silver at Tarsus, in southern Turkey (R-182)
+	'X-XKN': ['TR'], // Caunus, in south-western Turkey (R-182)
+	'X-XHE': ['TR'], // Caria (R-182)
 	'X-XPS': ['IR', 'TR', 'IQ', 'EG'], // the Achaemenid empire, as the daric
 	'X-XSE': ['SY', 'IQ', 'IR', 'TR', 'LB'], // the Seleucid empire
 	'X-XPA': ['IR', 'IQ', 'TM'], // the Parthian empire
@@ -1310,6 +1312,8 @@ export const PLACES: Record<string, string[]> = {
 	'X-XLY': ['Lydia'],
 	'X-XLS': ['Lydia'],
 	'X-XCI': ['Tarsus', 'Cilicia'],
+	'X-XKN': ['Caunus', 'Caria'],
+	'X-XHE': ['Caria', 'Halicarnassus'],
 	'X-XTP': ['Tyre'],
 	'X-XSI': ['Sidon'],
 	'X-XBY': ['Byblos'],
@@ -7843,6 +7847,18 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		file: 'Monnaie - Sicle, argent, Arados (Arwad), Phénicie - btv1b10322867f (1 of 2).jpg',
 		shape: 'coin',
 		alt: 'Shekel of Arwad, 4th century BCE: the bearded head of a god in a laurel wreath (Bibliothèque nationale de France)'
+	},
+	'X-XKN': {
+		file: 'CARIA, Kaunos. Circa 470-450 BC.jpg',
+		shape: 'coin',
+		crop: { x: 0, y: 0, width: 0.51, height: 1 },
+		alt: 'Silver stater of Caunus, about 470–450 BCE: a winged goddess, Iris, kneeling as she runs (CNG)'
+	},
+	'X-XHE': {
+		file: 'SATRAPS of CARIA. Maussolos. Circa 377-6-353-2 BC.jpg',
+		shape: 'coin',
+		crop: { x: 0, y: 0, width: 0.495, height: 1 },
+		alt: 'Silver tetradrachm of Mausolus, about 377–353 BCE: the head of Apollo in a laurel wreath, turned a little to the right (CNG)'
 	},
 	'X-XCI': {
 		file: 'Persischer Satrap- Tarkuwarma-Datames - Münzkabinett, Berlin - 5477714.jpg',

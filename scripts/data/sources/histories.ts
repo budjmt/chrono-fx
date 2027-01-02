@@ -2615,6 +2615,28 @@ export const HISTORIES: History[] = [
 		excerpts: [en(TARSUS_EGYPT)]
 	},
 	{
+		id: 'X-XKN',
+		excerpts: [
+			en(
+				wiki('Kaunos', [
+					'the Persians were gradually withdrawn from the western Anatolian coast, Kaunos joined the Delian League',
+					'an obelisk has been found, which is also depicted on old Kaunian coins'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-XHE',
+		excerpts: [
+			en(
+				doc('head-1911-caria', [
+					'On the death of Tissaphernes, Hecatomnus of Mylasa became Satrap of Caria',
+					'his widow Artemisia succeeded him, and erected to his memory the famous Mausoleum'
+				])
+			)
+		]
+	},
+	{
 		id: 'X-XTP',
 		excerpts: [
 			en(

@@ -2279,6 +2279,12 @@ export const CONTEXT: Record<
 		context:
 			'The coins Tyre, Sidon, Byblos and Arwad struck under Persian rule, by median weight and measured silver. Sidon’s double shekel, 435–333 BCE: C, and D for 372–366, when it was debased, in the end to 74.2%. Tyre’s shekel, 450–333 BCE: C, and D for 393–358, when its silver fell from 98–99% to 66% at a pace that isn’t known. Byblos’s shekel, 450–333 BCE: C from 400, when it was of more than 99% silver; D before. Arwad’s, 440–333 BCE: C from 410, D before.'
 	},
+	'ashton-2002': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The silver of Caria, by median weight. The stater of Caunus, 490–390 BCE: C, as eleven small coins of the city were analysed, at about 98.9% silver, but no stater was. The tetradrachm of Hecatomnus, Mausolus and their heirs, 392–334 BCE: D, as no analysis of it is known; 96% is taken, between Caunus’s silver and that of other Persian governors.'
+	},
 	'petac-2011': {
 		group: 'fx',
 		tier: 'D',

@@ -3659,6 +3659,13 @@ export const DOCS: Record<
 		text: 'https://snible.org/coins/hn/syria.html',
 		html: true
 	},
+	'head-1911-caria': {
+		citation:
+			'Head, B. V. (1911). Historia Numorum (2nd ed.). Oxford: Clarendon Press, pp. 617 and 628–630',
+		url: 'https://snible.org/coins/hn/caria.html',
+		text: 'https://snible.org/coins/hn/caria.html',
+		html: true
+	},
 	'arrian-chinnock': {
 		citation: 'Arrian, The Anabasis of Alexander, book 2, chapter 20 (trans. E. J. Chinnock, 1884)',
 		url: 'https://en.wikisource.org/wiki/The_Anabasis_of_Alexander/Book_II/Chapter_XX',

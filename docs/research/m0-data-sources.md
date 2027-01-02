@@ -6267,7 +6267,7 @@ The open parts of both tasks. Two currencies were added and three values changed
 
 **Looked for and not found:**
 
-- **Caria and Lycia: no measured silver,** so no currency. Hammer (1907) has none, and searches for analyses found only later coins. The weights are known, as medians in SILVER:
+- **Caria and Lycia: no measured silver,** so no currency. (Caria was settled later the same day; [see below](#three-dead-ends-tried-again-2027-01-01-r-182-r-184).) Hammer (1907) has none, and searches for analyses found only later coins. The weights are known, as medians in SILVER:
 
   | Coin                                                        | Years (BCE) | Weight, g |
   | ----------------------------------------------------------- | ----------- | --------- |
@@ -6314,7 +6314,22 @@ The user supplied the three papers that Academia.edu keeps behind a check for ro
 - 393–358 keeps 72.5%, D: Duyrat and Ponting say “often around 25-30%” copper. The range is now the whole fall, 65.9–98%.
 - The article itself wasn't read. Its Table I would date the steps within the fall.
 
-**Caria: an analysis exists, but wasn't read.** Ashton, Kinns, Konuk and Meadows (2002), “The Hecatomnus Hoard”, _Coin Hoards_ IX, pp. 95–158, has coins tested at the Centre Ernest-Babelon. A search engine's summary says eleven coins, mostly of 97–99% silver. The hoard has coins of several cities, so which were tested matters. It is on [Academia.edu](https://www.academia.edu/39601298), behind a check for robots, and [HAL](https://hal.science/hal-01803344v1) has only the record. Nothing is added from a summary.
+**Caria: settled, in part.** Ashton, Kinns, Konuk and Meadows (2002), “The Hecatomnus Hoard”, _Coin Hoards_ IX, pp. 95–158, was read in a copy the user supplied. Its analysis (p. 115) is of eleven half-drachms of Caunus, not of the dynasts' coins: 96.84–99.62% silver, with a median of 98.85% (derived). Two currencies were added:
+
+| Coin                                    | Years (BCE) | Weight, g | Silver                     | Silver, g (derived) | Tier |
+| --------------------------------------- | ----------- | --------- | -------------------------- | ------------------- | ---- |
+| Caunus, stater (`X-XKN`)                | 490–390     | 11.60     | 98.85%, from its fractions | 11.47               | C    |
+| Caria, tetradrachm (`X-XHE`) Hecatomnus | 392–377     | 14.50     | Not measured; taken as 96% | 13.9                | D    |
+| Mausolus, Idrieus, Pixodarus            | 376–337     | 15.20     | The same                   | 14.6                | D    |
+| Orontopates                             | 336–334     | 15.00     | The same                   | 14.4                | D    |
+
+- **Weights** are SILVER's medians. Ten of the eleven coins share one die, and only one is from before 470 BCE.
+- **96%** lies between Caunus's silver and the 92–94% of other governors' coins after 360 BCE (Petac and others 2011, p. 4). The range is 92–99.6%.
+- **Hecatomnus's weight may be low:** cleaning took metal off the hoard's coins (p. 128). The standard was about 15.3 g.
+- **Ends:** Caunus's coins stop about 390 BCE. The dynasts' end when Alexander took Halicarnassus in 334.
+- **Left out:** the same rulers' coins of Milesian weight, and Pixodarus's didrachms and gold.
+- **Pictures** are coins of Caunus and of Mausolus, CC BY-SA 3.0, from Commons. The one Commons has for Hecatomnus is another kind of coin.
+- **The map** shows today's Muğla for Caunus, and Muğla and Aydın for Caria, dotted.
 
 **Lycia: nothing found.** [Bodzek (2024)](https://mnk.pl/wp-content/uploads/2026/05/NN-XIX-01-Bodzek.pdf), on a stater of Autophradates, gives a weight, 8.39 g, and no analysis.
 
