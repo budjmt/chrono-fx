@@ -241,7 +241,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-200](#r-200) | Values for years before 1800 that have none                                      | P2  | done       | Claude Code | R-174                                        |
 | [R-201](#r-201) | The Łódź ghetto mark after May 1942                                              | P3  | open       |             |                                              |
 | [R-202](#r-202) | Cigarettes as money in US prisons after 1977                                     | P3  | open       |             |                                              |
-| [R-207](#r-207) | First and last years that R-203's reading contradicts                            | P3  | open       |             | R-203                                        |
+| [R-207](#r-207) | First and last years that R-203's reading contradicts                            | P3  | claimed    | Claude Code | R-203                                        |
 | [R-206](#r-206) | Wrong Wikipedia sentences that the app still quotes                              | P2  | open       |             | R-205                                        |
 | [R-205](#r-205) | Log of errors found in outside sources                                           | P3  | done       | Claude Code |                                              |
 | [R-204](#r-204) | Venezuela's prices in December 2017, and Scotland's rent and cloth, 1547–1707    | P3  | open       |             | R-192                                        |
@@ -9167,6 +9167,8 @@ The user's rule: a reason is always a fact of history, and where history doesn't
 ### R-207 · First and last years that R-203's reading contradicts
 
 P3 · Suited to: Codex or Claude Code · Origin: [R-203](investigations/R-203-lineage-reasons/REPORT.md), 2027-01-02
+
+**Claimed 2027-01-02 by Claude Code**, in its own worktree (all nine).
 
 **Question.** The sources read for R-203 put some first or last years elsewhere than the catalogue does. Check each and propose a change:
 
