@@ -7765,6 +7765,34 @@ export const BOOKS = {
 	// The publisher's own scan, on Western Washington University's repository (R-043). Printed page
 	// p is PDF page p + 52.
 	// Printed page p is PDF page p - 174. The PDF names neither its journal nor its year.
+	// The publisher's free preview of 93 pages: the front matter and pp. 1–55.
+	'crusafont-2013': {
+		citation:
+			'Crusafont, M., Balaguer, A. M. & Grierson, P. (2013). Medieval European Coinage 6: The Iberian Peninsula. Cambridge: Cambridge University Press',
+		url: 'https://www.cambridge.org/9780521260145',
+		file: '.cache/books/crusafont-2013-preview.pdf',
+		offset: 36
+	},
+	'zamanillo-1988': {
+		citation:
+			'Zamanillo Arizabalo, M. Á. (1988). Circulación monetaria y sistemas de pago en Navarra en los siglos X a XIII. Príncipe de Viana, Anejo 8, 239–245',
+		url: 'https://www.culturanavarra.es/uploads/files/Anejo%208/APV8_25_239-245.pdf',
+		file: '.cache/books/zamanillo-1988.pdf',
+		offset: -238
+	},
+	'carrasco-2011': {
+		citation:
+			'Carrasco, J. (2011). El impuesto del monedaje en el reino de Navarra (ca. 1243–1355): fiscalidad, demografía, historia monetaria. Príncipe de Viana 252, 55–161',
+		url: 'https://www.culturanavarra.es/uploads/files/04_Carrasco%20RPV%20252%20WEB.pdf',
+		file: '.cache/books/carrasco-2011.pdf',
+		offset: -54
+	},
+	// No offset: the quotes are in the catalogue at the end, nos. 93–94.
+	'moneda-navarra-2001': {
+		citation: 'La moneda en Navarra (Gobierno de Navarra and Caja Navarra, 2001), catalogue',
+		url: 'https://www.fundacioncajanavarra.es/wp-content/uploads/sites/2/2026/08/navarra__la-moneda-en-navarra.pdf',
+		file: '.cache/books/moneda-navarra-2001.pdf'
+	},
 	'ibanez-navarra-2': {
 		citation:
 			'Ibáñez Artica, M. Catálogo numismático de Navarra II: Monetarios (Dialnet, article 78976)',

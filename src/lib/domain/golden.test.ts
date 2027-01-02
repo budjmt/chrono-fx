@@ -12325,7 +12325,16 @@ describe('golden: years the converter said had no rate (R-174, 2027-01-01)', () 
 			['X-KRJ', 1776, 13.96, 'D'],
 			['X-KRJ', 1784, 9.764, 'D'],
 			['X-CHZ', 1750, 10.63, 'D'],
+			// Navarre's pennies: 1.15 g, 1.1 g and 1.05 g by reign, a third silver; 216 to the mark in 1264.
+			['X-ESN', 1140, 0.3833, 'D'],
+			['X-ESN', 1170, 0.3667, 'D'],
+			['X-ESN', 1200, 0.35, 'E'],
+			['X-ESN', 1240, 0.2008, 'E'],
 			['X-ESN', 1244, 0.3765, 'D'],
+			['X-ESN', 1264, 0.3393, 'C'],
+			// Barcelona's penny of 1.2 g, 240 to the lliura.
+			['X-ESB', 935, 288, 'E'],
+			['X-ESB', 995, 288, 'E'],
 			['X-CNW', 880, 0.0373, 'D'],
 			['X-UAC', 1620, 0.33, 'D'],
 			['X-XTB', 1780, 4.05, 'E']

@@ -8476,6 +8476,21 @@ From two leads of R-174. No year gained or lost a value; 28 złoty years go from
 - **Not used: Lin before 1798.** The line has no point for 1796–97, and from 1780 to 1793 it climbs by even steps of 15 to 20 a year, so those years are drawn between a few dates.
   The app's 1781–94 rest on two quotations, from Sichuan (1791: 1,550) and from Fujian and Zhejiang (1794: 1,400), well above Lin's 1,100 to 1,150. Lin's book, with its dated prices, would settle it.
 
+## Barcelona before 1000 and Navarre before 1244 (2027-01-02, R-200)
+
+From the publisher's free preview of Crusafont, Balaguer and Grierson, _Medieval European Coinage_ 6 (2013), which the user supplied. It has pp. 1–55 only.
+
+- **Barcelona (`X-ESB`), 878–999, E:** the penny fell to 1.2 g by the end of the Franks' direct rule and kept that weight through the 10th century (p. 14), so 288 g to the lliura (derived).
+  Balaguer, in [_Catalunya romànica_](https://www.enciclopedia.cat/catalunya-romanica/la-moneda-del-comtat-de-barcelona), gives about 1.2 g of good silver for Ramon Borrell's penny, and dates the fall to 0.35 g at most between 992 and 1000.
+  The carries 870 to 927 and 1000 to 950 are gone. The second gave 950–999 about half the silver. 928–949 had no value.
+- **Navarre (`X-ESN`), 1134–93, D, new:** a third silver (_MEC_ 6, p. 15; [Carrasco 2011](https://www.culturanavarra.es/uploads/files/04_Carrasco%20RPV%20252%20WEB.pdf), p. 142). The weight is 1.10–1.20 g under García Ramírez
+  ([Zamanillo 1988](https://www.culturanavarra.es/uploads/files/Anejo%208/APV8_25_239-245.pdf), p. 242, from a handbook not seen). Sancho VI's 1.1 g is an inference between his father's and his son's.
+  Coins that survive are lighter: 1.04 g on average for five, 0.89 g for seven ([_La moneda en Navarra_](https://www.fundacioncajanavarra.es/wp-content/uploads/sites/2/2026/08/navarra__la-moneda-en-navarra.pdf), nos. 93–94). They set the low end, at 30% silver.
+- **Navarre, 1194–1233, E, corrected:** 1.05 g, a third silver, 0.35 g. The app carried the 0.20 g of 1244 back fifty years. It now starts in 1234, when the new sanchetes began.
+  **Unsettled:** why the old ones passed at 8 to 15 in 1244. Ibáñez Artica reports about 30% silver in both, so wear, clipping or a legal rate may explain it.
+- **Navarre, 1264, C, new:** 3 deniers 18 grains fine, 216 to the mark of Troyes (Carrasco, p. 142), 0.34 g (derived).
+- **Not found:** the text of Jarrett, “Currency Change in Pre-millennial Catalonia” (_Numismatic Chronicle_ 169), which White Rose lists without a copy. It may date Barcelona's reform more closely.
+
 ## Four borrowed books: cowries, Pisa and Gujarat (2027-01-02, R-200)
 
 Read page by page in the user's loans on archive.org; nothing was downloaded. The passages are cited with `read(...)`, so the build doesn't check them.

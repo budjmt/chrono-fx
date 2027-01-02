@@ -489,6 +489,45 @@ const CATALONIA: Found[] = [
 	},
 	{
 		id: 'X-ESB',
+		years: [878, 991],
+		grams: 1.2 * 240,
+		tier: 'E',
+		source: 'crusafont-2013',
+		how: 'The penny had fallen to 1.2 g of silver by the end of the Franks’ direct rule, and kept that weight through the 10th century: 288 g to the lliura of 240 (derived). None of Barcelona’s own pennies is known from these years.',
+		cites: [
+			book('crusafont-2013', 14, [
+				'at the end of the period of direct Carolingian intervention they fell to 1.2g',
+				'This system was maintained during the tenth century'
+			])
+		]
+	},
+	{
+		id: 'X-ESB',
+		years: [992, 999],
+		grams: 1.2 * 240,
+		low: 0.35 * 240,
+		high: 1.2 * 240,
+		tier: 'E',
+		source: 'crusafont-2013',
+		how: 'Count Ramon Borrell’s first penny, of good silver, weighed about 1.2 g: 288 g to the lliura of 240 (derived). At some date between 992 and 1000 a new penny of 0.35 g at most replaced it, which makes 84 g.',
+		cites: [
+			book(
+				'crusafont-2013',
+				14,
+				'Towards the end of the tenth century the denier suffered a sharp reduction in weight'
+			),
+			read(
+				'Balaguer, A. M. La moneda del comtat de Barcelona. In Catalunya romànica (Enciclopèdia Catalana)',
+				'https://www.enciclopedia.cat/catalunya-romanica/la-moneda-del-comtat-de-barcelona',
+				[
+					'L’aspecte és de bona plata i el pes voreja els 1, 2 g',
+					'es pot suposar un pes volgut màxim de 0, 35 g'
+				]
+			)
+		]
+	},
+	{
+		id: 'X-ESB',
 		years: [1000, 1000],
 		grams: (3.9 * 20) / 6,
 		hub: 'XAU',
@@ -1812,11 +1851,61 @@ const OTHERS: Found[] = [
 	},
 	{
 		id: 'X-ESN',
-		years: [1194, 1243],
+		years: [1134, 1149],
+		grams: 1.15 / 3,
+		low: 1.04 * 0.3,
+		high: 1.2 / 3,
+		tier: 'D',
+		source: 'zamanillo-1988',
+		how: 'García Ramírez’s pennies weighed 1.10 to 1.20 g, and Navarre’s were a third silver: 0.38 g each (derived). Five that survive average 1.04 g.',
+		cites: [
+			book('zamanillo-1988', 242, 'el dinero pasó a pesar 1,20 ó 1,10 gramos'),
+			book(
+				'crusafont-2013',
+				15,
+				'the coinage stabilised at 4 deniers fineness (33 per cent silver)'
+			),
+			book('moneda-navarra-2001', 335, 'Emisión tipo V (19 m m , 1.19 g.)')
+		]
+	},
+	{
+		id: 'X-ESN',
+		years: [1150, 1193],
+		grams: 1.1 / 3,
+		low: 0.89 * 0.3,
+		high: 1.15 / 3,
+		tier: 'D',
+		source: 'zamanillo-1988',
+		how: 'Sancho VI’s pennies were to be a third silver. Their weight is taken as 1.1 g, between his father’s 1.10 to 1.20 g and his son’s 1.05 g (inference): 0.37 g each (derived). Seven that survive average 0.89 g.',
+		cites: [
+			book('carrasco-2011', 142, 'de una ley teórica de un tercio de plata'),
+			book('zamanillo-1988', 242, 'Sancho VII fabricó los dineros con 1,05 gramos')
+		]
+	},
+	{
+		id: 'X-ESN',
+		years: [1194, 1233],
+		grams: 1.05 / 3,
+		low: (80.32 / 240) * (9 / 15),
+		high: 1.05 / 3,
+		tier: 'E',
+		source: 'zamanillo-1988',
+		how: 'Sancho VII’s pennies, the sanchetes, weighed 1.05 g and were to be a third silver: 0.35 g each (derived). By 1244 they passed at little more than half of the new ones, 0.20 g, though tests find much the same silver in both.',
+		cites: [
+			book('zamanillo-1988', 242, 'Sancho VII fabricó los dineros con 1,05 gramos'),
+			book('carrasco-2011', 142, 'de una ley teórica de un tercio de plata'),
+			book('ibanez-navarra-2', 176, '15 sanchetes viejos = 8 sanchetes nuevos = 9 torneses')
+		]
+	},
+	{
+		id: 'X-ESN',
+		years: [1234, 1243],
 		grams: (80.32 / 240) * (9 / 15),
+		low: (80.32 / 240) * (9 / 15),
+		high: 1.05 / 3,
 		tier: 'E',
 		source: 'ibanez-navarra-2',
-		how: 'Fifteen old sanchetes were nine deniers tournois in 1244: 0.20 g of silver (derived, at the tournois of 1258), carried back to the start of Sancho VII’s reign.',
+		how: 'Fifteen old sanchetes were nine deniers tournois in 1244: 0.20 g of silver (derived, at the tournois of 1258), carried back to 1234, when Theobald I began new ones.',
 		cites: [book('ibanez-navarra-2', 176, '15 sanchetes viejos = 8 sanchetes nuevos = 9 torneses')]
 	},
 	{
@@ -1827,6 +1916,18 @@ const OTHERS: Found[] = [
 		source: 'ibanez-navarra-2',
 		how: 'Eight new sanchetes were nine deniers tournois in 1244: 0.38 g of silver (derived, at the tournois of 1258).',
 		cites: [book('ibanez-navarra-2', 176, '15 sanchetes viejos = 8 sanchetes nuevos = 9 torneses')]
+	},
+	{
+		id: 'X-ESN',
+		years: [1264, 1264],
+		grams: (244.7529 / 216) * (3.75 / 12) * (23 / 24),
+		tier: 'C',
+		source: 'carrasco-2011',
+		how: 'The sanchete’s standard in Theobald II’s accounts: 3 deniers 18 grains fine in the king’s silver, 216 to the mark of Troyes. That is 0.34 g of silver (derived).',
+		cites: [
+			book('carrasco-2011', 142, '216 piezas el marco de Troyes'),
+			book('carrasco-2011', 81, 'de plata real o le roy (0,299)')
+		]
 	},
 	...(
 		[
@@ -1985,8 +2086,6 @@ const CARRIED: [id: string, at: Year, to: Year, alone?: 'alone'][] = [
 	['X-DEO', 1000, 962],
 	['X-DKC', 1714, 1713],
 	['X-DKM', 1325, 1385],
-	['X-ESB', 1000, 950],
-	['X-ESB', 870, 927],
 	['X-ESV', 1351, 1347],
 	['X-ETS', 1769, 1799],
 	['X-IDC', 1648, 1615],

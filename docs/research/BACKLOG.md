@@ -9049,6 +9049,9 @@ more are in [REMAINING-GAPS.md](investigations/R-174-missing-rates/REMAINING-GAP
 1155 and Gujarat's coin from 843. Leo Africanus's rate for cowries no longer stands for 1460–1575. Evidence:
 [m0-data-sources.md](m0-data-sources.md#four-borrowed-books-cowries-pisa-and-gujarat-2027-01-02-r-200).
 
+**Fifth pass, 2027-01-02, by Claude Code:** Barcelona's lliura in 878–999 and Navarre's penny in 1134–1233 and 1264, from the preview of _Medieval European Coinage_ 6 and three works on Navarre. Evidence:
+[m0-data-sources.md](m0-data-sources.md#barcelona-before-1000-and-navarre-before-1244-2027-01-02-r-200).
+
 <a id="r-201"></a>
 
 ### R-201 · The Łódź ghetto mark after May 1942

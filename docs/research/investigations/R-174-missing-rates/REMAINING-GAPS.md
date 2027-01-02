@@ -45,7 +45,6 @@ The books named are leads, not read.
 | --- | --- | --- |
 | `X-DEF`, `X-DEO` | 1160–1299, 1101–1400 | A weight and fineness for a regional pfennig |
 | `X-NOP` | 1117–1274 | Norwegian pennies assayed by reign (Gullbekk, Skaare) |
-| `X-ESN`, `X-ESB` | 1134–93, 928–49 | A fineness for Navarre's first pennies; Barcelona's 10th-century penny |
 | `X-PTR` | 1430–56 | Left to R-197 |
 | `X-RSM` | 1396–1459 | Serbian dinars of the Despotate, by weight |
 | `X-IRO`, `X-INX`, `X-ING` | 224–450; before 350 BCE and 451–600; 518–50 | Dated coins with a weight, or prices |
@@ -67,13 +66,13 @@ None of these is free to read in full, as far as a search of the Internet Archiv
 "Loan" means that the Archive lends it to a signed-in reader. Nobody has read them for this, so what they hold is expected, not known.
 
 Read on 2 January 2027 in the user's loans, and so off the list: Hogendorn and Johnson (cowries), Deyell (Gujarat), Herlihy's _Pisa_ and Pankhurst (no new rate). See m0-data-sources.md, "Four borrowed books".
+Also off the list: _Medieval European Coinage_ 6, whose free preview (pp. 1–55) had what was needed. Its chapters on each coinage, from p. 74, are still unread.
 
 | Book | For | Look for | Where |
 | --- | --- | --- | --- |
 | Kluge, _Numismatik des Mittelalters_ I (2007) | `X-DEF` 1160–1299, `X-DEO` 1101–1400 | Weight and fineness of regional pfennigs | Loan: `numismatikdesmit00klug` |
 | Gullbekk, _Pengevesenets fremvekst og fall i Norge i middelalderen_ (2009), or Skaare, _Norges mynthistorie_ (1995) | `X-NOP` 1117–1274 | Silver in the penny by reign | Library |
 | Herlihy, “Pisan Coinage and the Monetary Development of Tuscany, 1150–1250”, _ANS Museum Notes_ 6 (1954), 143–168 | `X-ITP` 1155–1201, E | The silver of the first Pisan pennies | Library |
-| Crusafont, Balaguer and Grierson, _Medieval European Coinage_ 6: _The Iberian Peninsula_ (2013) | `X-ESN` 1134–93, `X-ESB` 928–49 | Fineness of Navarre's first pennies; Barcelona's 10th-century penny | Loan: `medievaleuropean00crus` |
 | Ivanišević, _Novčarstvo srednjovekovne Srbije_ (2001) | `X-RSM` 1396–1459 | Weights of the Despotate's dinars | Library |
 | Kochnev, _Numizmaticheskaya istoriya Karakhanidskogo kaganata_ (2006) | `X-XEK` 1046–61, 1069–1138 | Silver in the dirham by decade | Library |
 | Hazard, _The Numismatic History of Late Medieval North Africa_ (1952) | `X-XHF` 1250–1574, now D and E | Dinar weights by ruler | Library |

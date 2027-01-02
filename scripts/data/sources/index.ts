@@ -5733,6 +5733,48 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/algebrawitharith00brahuoft'
 		}
 	},
+	'crusafont-2013': {
+		id: 'crusafont-2013',
+		name: 'Medieval European Coinage 6: The Iberian Peninsula (2013): Barcelona’s penny before 1000',
+		url: 'https://www.cambridge.org/9780521260145',
+		license: 'Copyright; a fact cited, with a short quote',
+		ref: {
+			type: 'book',
+			author: 'Crusafont, M., Balaguer, A. M. & Grierson, P.',
+			date: '2013',
+			title: 'Medieval European Coinage 6: The Iberian Peninsula',
+			detail: 'Cambridge University Press, pp. 14–15',
+			url: 'https://www.cambridge.org/9780521260145'
+		}
+	},
+	'zamanillo-1988': {
+		id: 'zamanillo-1988',
+		name: 'Zamanillo (1988): the weight of Navarre’s pennies, 1134–1234',
+		url: 'https://www.culturanavarra.es/uploads/files/Anejo%208/APV8_25_239-245.pdf',
+		license: 'Copyright; a fact cited, with a short quote',
+		ref: {
+			type: 'article',
+			author: 'Zamanillo Arizabalo, M. Á.',
+			date: '1988',
+			title: 'Circulación monetaria y sistemas de pago en Navarra en los siglos X a XIII',
+			detail: 'Príncipe de Viana, Anejo 8, p. 242, note 19',
+			url: 'https://www.culturanavarra.es/uploads/files/Anejo%208/APV8_25_239-245.pdf'
+		}
+	},
+	'carrasco-2011': {
+		id: 'carrasco-2011',
+		name: 'Carrasco (2011): the standard of Navarre’s sanchete in 1264',
+		url: 'https://www.culturanavarra.es/uploads/files/04_Carrasco%20RPV%20252%20WEB.pdf',
+		license: 'Copyright; a fact cited, with a short quote',
+		ref: {
+			type: 'article',
+			author: 'Carrasco, J.',
+			date: '2011',
+			title: 'El impuesto del monedaje en el reino de Navarra (ca. 1243–1355)',
+			detail: 'Príncipe de Viana 252, pp. 81 and 142',
+			url: 'https://www.culturanavarra.es/uploads/files/04_Carrasco%20RPV%20252%20WEB.pdf'
+		}
+	},
 	'herlihy-1958': {
 		id: 'herlihy-1958',
 		name: 'Herlihy, Pisa in the Early Renaissance (1958): the Pisan penny before 1250',

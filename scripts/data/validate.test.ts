@@ -240,10 +240,11 @@ describe('checkContinuity', () => {
 						// The pound Scots, at par with England's penny from 1136 (R-174).
 						'X-GBS',
 						// Given values in these years by R-200: the German and Norwegian pennies, and the pounds of
-						// Barcelona, Genoa, Milan, Pisa and Venice, and Bengal's cowrie.
+						// Barcelona, Genoa, Milan, Pisa and Venice, Navarre's penny, and Bengal's cowrie.
 						'X-DEO',
 						'X-NOP',
 						'X-ESB',
+						'X-ESN',
 						'X-ITG',
 						'X-ITM',
 						'X-ITP',

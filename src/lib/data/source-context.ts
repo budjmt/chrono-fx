@@ -6373,6 +6373,25 @@ export const CONTEXT: Record<
 		context:
 			'Bengal’s cowries in 850–1298, by the reckoning of an Indian textbook of 1150: 1,280 shells to a silver dramma, or purāṇa. It is a rule for accounts, not a market rate, and the coin’s silver is assumed.'
 	},
+	'crusafont-2013': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'Barcelona’s penny in 878–999: 1.2 g of silver, as under the last Franks to rule there, until the count’s new and much lighter penny of about 1000.'
+	},
+	'zamanillo-1988': {
+		group: 'fx',
+		tier: 'D',
+		tierNote: 'E for 1194–1233, since the coins later passed for much less than their silver.',
+		context:
+			'Navarre’s penny in 1134–1233, by the weight of each king’s coins. That they were a third silver comes from other works.'
+	},
+	'carrasco-2011': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Navarre’s penny in 1264: its fineness and its number to the mark, from the kingdom’s first surviving accounts.'
+	},
 	'herlihy-1958': {
 		group: 'fx',
 		tier: 'D',
