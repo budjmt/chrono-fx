@@ -839,6 +839,8 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 	oldInUs(1911, 'lineage-lemonetedelreame00cagi'),
 	oldInUs(1912, 'lineage-monedasusadaspor00medi'),
 	oldInUs(1912, 'lineage-periplus.asp'),
+	// Groslier, `groslier-1921` in index.ts (R-175).
+	oldInUs(1921, 'lineage-n58'),
 	oldInUs(1924, 'lineage-665b3eb232e03.pdf'),
 	{
 		licence: 'Public domain (a work of the US government)',
