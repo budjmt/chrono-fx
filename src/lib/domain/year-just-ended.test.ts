@@ -47,7 +47,6 @@ describe('a year just ended, its own figures not out', () => {
 	it.each(['itc', 'cti'] as const)('uses the latest rates and prices (%s)', (method) => {
 		for (const [from, to, asNow] of [
 			[side('GBP', ended), side('USD', ended), [side('GBP'), side('USD')]],
-			[side('GBP', ended), side('USD'), [side('GBP'), side('USD')]],
 			[side('GBP', 1990), side('USD', ended), [side('GBP', 1990), side('USD')]],
 			[side('GBP', ended), side('USD', 1990), [side('GBP'), side('USD', 1990)]]
 		] as const) {
@@ -59,6 +58,40 @@ describe('a year just ended, its own figures not out', () => {
 			expect(latestNote(now)).toBeUndefined();
 		}
 	});
+
+	it.each(['itc', 'cti'] as const)(
+		'rests on the latest prices where the other side is now (%s)',
+		(method) => {
+			// As much as now, by the tier of the index whose latest year stands for both.
+			for (const [from, to, economy] of [
+				[side('GBP', ended), side('USD'), method === 'itc' ? 'GB' : 'US'],
+				[side('USD'), side('GBP', ended), method === 'itc' ? 'US' : 'GB'],
+				[side('VES', ended), side('VES'), 'VE']
+			] as const) {
+				const r = run(from, to, method);
+				const now = run(side(from.currency), side(to.currency), method);
+				const s = full.cpi[economy]!;
+				const year = s.start + s.values.length - 1;
+				expect(r).toMatchObject({ ok: true, latestFor: ended });
+				expect(r.ok && r.factor).toBe(now.ok && now.factor);
+				const moved = r.ok ? r.steps.filter((x) => x.operation === 'inflate') : [];
+				expect(moved).toMatchObject([
+					{ economy, fromYear: year, toYear: year, factor: 1, latest: true }
+				]);
+			}
+			// The year after Venezuela's latest prices, as the year just ended.
+			const priced = full.cpi.VE!.start + full.cpi.VE!.values.length - 1;
+			const c = { ...ctx, snapshot: { ...ctx.snapshot, date: `${priced + 2}-01-01` } };
+			const tier = (id: string, year?: Year) => {
+				const r = run(side(id, year), side(id), method, c);
+				return r.ok && r.tier;
+			};
+			expect(tier('VES', priced + 1)).toBe(tier('VES', priced));
+			expect(tier('VES', priced + 1)).not.toBe('A');
+			expect(tier('GBP', priced + 1)).toBe('A');
+			expect(tier('VES')).toBe('A');
+		}
+	);
 
 	it('is an estimate of the year, not the same money as now', () => {
 		const r = run(side('USD', ended), side('USD'));

@@ -45,6 +45,11 @@ export interface ConversionContext {
 	 * (`convert`). For saying which years have data.
 	 */
 	ownFiguresOnly?: boolean;
+	/**
+	 * Set by `convert` for a year just ended taken as now, the other side being now: prices from one
+	 * to the other rest on the index's latest year (`travel`), where now to now would need none.
+	 */
+	endedAsNow?: boolean;
 }
 
 type Fail = { ok: false } & ConversionFailure;
@@ -252,7 +257,8 @@ function travel(
 	[from, to] = [settled(from), settled(to)];
 	const y1 = yearOf(from, ctx);
 	const y2 = yearOf(to, ctx);
-	if (sameWhen(from, to)) return { ok: true, id: start, steps: [] };
+	if (sameWhen(from, to) && !(ctx.endedAsNow && from === 'now'))
+		return { ok: true, id: start, steps: [] };
 	if (!ctx.lineage || !ctx.history) return { ok: false, reason: 'history-loading' };
 	const { lineage, history } = ctx;
 	// Within a year, two months (or a month and the year) are told apart by the currency.
@@ -664,7 +670,11 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 		const { pin, ...rest } = s;
 		return pin ? rest : s;
 	};
-	const latest = convertDated({ ...req, from: asNow(req.from), to: asNow(req.to) }, ctx);
+	const taken = { ...req, from: asNow(req.from), to: asNow(req.to) };
+	// The same year on both sides needs no prices, and money without an index has none to rest on.
+	const apart = !sides.every((s) => justEnded(s, ctx));
+	const priced = apart ? convertDated(taken, { ...ctx, endedAsNow: true }) : undefined;
+	const latest = priced?.ok ? priced : convertDated(taken, ctx);
 	return latest.ok ? { ...latest, latestFor: nowYear(ctx) - 1 } : result;
 }
 

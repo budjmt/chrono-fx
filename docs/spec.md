@@ -73,7 +73,7 @@ A year's average rates and prices come out in the months after it. Until then a 
 - Household purchasing power goes by the latest factors, until the year has its own.
 - Digital assets and one product's price stay without a result, as nothing is filled in for them.
 - The slider rates the year by those latest figures, and its caption says they stand in. The browse dialog's coverage lines show only years with figures of their own.
-- A conversion between that year and now in one currency gives the same amount back. It is shown with "≈", as an estimate.
+- A conversion between that year and now in one currency gives the same amount back. It is shown with "≈", as an estimate, and has the tier of the index's latest year, which stands for both (below).
 
 **The latest year with prices**
 
