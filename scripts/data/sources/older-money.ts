@@ -1357,11 +1357,12 @@ export const LISTED = {
 		]
 	),
 	XZDm: read(
-		'G. F. Müller, “Nachricht von der Handlung in Sibirien”, Sammlung Russischer Geschichte, vol. 3 (St Petersburg, 1758), pp. 599–600',
+		'G. F. Müller, “Nachricht von der Handlung in Sibirien”, Sammlung Russischer Geschichte, vol. 3 (St Petersburg, 1758), pp. 599–601',
 		'https://archive.org/details/mullergfsammlungrussischergeschichte42',
 		[
 			'In der Urga ist eben die Gewohnheit, wie zu Kiachta bey den Chinesern, im Schwange, daß in Ermangelung des gemünzten Geldes eine gewisse Waare zu Bestimmung der Preise für die übrigen Waaren angenommen wird. Diese Waare heisset Senden',
-			'Nach Rußischem Gelde wird eine Mata auf 10 Copeken gerechnet.'
+			'Nach Rußischem Gelde wird eine Mata auf 10 Copeken gerechnet.',
+			'Einige aber sind feiner, als andere, und daher ist der Unterscheid des Preises in der Urga von 3 bis 5 Mat.'
 		]
 	),
 	XZDb: read(
@@ -1946,7 +1947,7 @@ const XZD_POINTS: Point[] = [
 		grams: 2.07,
 		tier: 'D',
 		source: 'muller-cloth',
-		how: 'One mata, the small zenden: reckoned at 10 kopecks at the khan’s camp, at 20.74 g of silver to the ruble: 2.07 g (derived). Müller, who was in Siberia from 1733 to 1743, gives the figure, and Falk’s, published later, is the same. It is one round figure for the whole span. In 1762, just after the conquest, Qing officials put Yarkand cloth of about the same length at 0.41 to 0.42 tael, 15.5 g (derived): seven times as much. At the fair at Lake Yamysh in Siberia in 1674, “double” zenden sold at 50 den’gi, or 25 kopecks: at most 11.3 g (derived). So 2.07 g may be low for the cloth outside the khan’s camp. The prices of 1723 don’t say whether they are in the small zenden or the large, which was worth two.',
+		how: 'One mata, the small zenden: reckoned at 10 kopecks at the khan’s camp, at 20.74 g of silver to the ruble: 2.07 g (derived). Müller, who was in Siberia from 1733 to 1743, gives the figure, and Falk’s, published later, is the same. It is one round figure for the whole span. At the camp, other cottons about as long were worth up to five mata, or 10.4 g (derived). In 1762, just after the conquest, Qing officials put a Yarkand cloth of that length at 0.41 to 0.42 tael, 15.5 g (derived), without saying of which sort. At the Lake Yamysh fair in Siberia in 1674, “double” zenden sold at 25 kopecks. If that is Müller’s larger zenden, worth two, it is 12½ kopecks for one, though the ruble then held about twice the silver. The prices of 1723 don’t say whether they are in the small zenden or the large, which was worth two.',
 		cites: [LISTED.XZDm, LISTED.XZD, LISTED.XZDu, LISTED.XZDb, LISTED.XZDq]
 	}
 ];
