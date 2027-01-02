@@ -8380,3 +8380,35 @@ found in sources (`FOUND`), known values carried up to about 50 years (`CARRIED`
 
 **China's cash in the 9th century.** The gold price used for 836–859 reads as 0.079 g of silver, and Peng's silver price for the century as 0.037 g. Gold was
 five or six times silver in China then, not about seventeen, as the app's figures imply. The older points were left as they are.
+
+## Twenty-seven short pages, from a cow’s four teats to Łódź’s receipts (2027-01-02, R-128)
+
+The user asked for every page under about 600 characters, those of other tasks included.
+
+| Page                      | Added                                                                                     | Read                              |
+| ------------------------- | ----------------------------------------------------------------------------------------- | --------------------------------- |
+| `X-XLS`, `X-XKN`          | Herodotus: the Lydians as the first to coin, and the customs of Caunus                    | Project Gutenberg’s text          |
+| `X-XPS`                   | Xenophon: a measure of wheat at four shekels on the march of 401 BCE                      | Project Gutenberg’s text          |
+| `X-XHE`, `X-XLC`, `X-XCI` | The British Museum’s catalogues of Caria, Lycia and Cilicia                               | Page images, pp. lxiii, xxi, lxxx |
+| `X-XAW`                   | Strabo: Arwad’s tall houses, and the spring under the sea                                 | Project Gutenberg’s text          |
+| `X-XRB`                   | Pliny: the first stamp on copper was a sheep                                              | Project Gutenberg’s text          |
+| `X-GBB`                   | The Venedotian Code: a cow’s worth by age and part, and the test of her milk              | Page images, pp. 131–132          |
+| `X-GBK`                   | Skene on the same law: the sums for a carl, and for a killing in the king’s peace         | Page image, p. 218                |
+| `X-DEY`                   | The Lex Saxonum itself: oxen from one to four years old, in solidi                        | Page image, p. 34                 |
+| `X-ISG`                   | A Lexicon of Medieval Nordic Law: which cow counts as a cow-value                         | The lexicon’s site                |
+| `X-INX`                   | Rigveda 4.24: Indra offered for ten cows                                                  | A site with Griffith’s text       |
+| `X-IRO`                   | The Vendidad: what a healer of oxen and sheep is paid                                     | Page image, p. 85                 |
+| `X-CNS`                   | The Book of Poetry: a lord gives a hundred strings of cowries                             | Page image, p. 209                |
+| `X-MYC`, `X-IDS`          | Albuquerque’s Commentaries on who began Malacca’s tin cash; Ibn Battuta on tin in Sumatra | Page images, pp. 77–78 and 273    |
+| `X-INQ`, `X-ITB`          | Thurston on Madras’s rupees struck from dollars; Kelly on Lucca’s coins                   | Page images, pp. 44 and 243       |
+| `X-SNG`                   | Golberry: cloth told from its copies by smell                                             | Page images, pp. 249–250          |
+| `X-PLE`                   | The Holocaust Memorial Museum on who drew the receipts                                    | The museum’s site                 |
+| `X-HRN`                   | The state bank’s announcement of 26 July 1941                                             | Index.hr                          |
+| `X-XOP`, `GWE`, `BRN`     | The Australian War Memorial; the Portuguese bank’s archive; the central bank’s Resolution | Their sites                       |
+| `X-SOH`, `X-USR`          | The BBC and Radio Ergo on Hargeisa’s money changers; an inmate on the supply of mackerel  | Their sites                       |
+
+- **Links:** on the Lydian silver stater’s page, “sigloi” are Croesus’s own coins, not the later Persian siglos, and “gold stater” is his gold. “Attic obol” and “Attic drachma” now lead to Athens’s drachma.
+- **Searched without result:** `X-AMS`, `X-XMD`, `X-SOL`, `X-KNN`, `X-MSC` and `X-XBR`. Nansen’s book on Armenia, Barthold’s Four Studies and Davy’s West Indies have nothing on their money.
+- **Left alone:** `X-MXH`, which has five period quotes, each short.
+- **Left out:** Herodotus on the daughters of the Lydians, in the same sentence as their coins.
+- **Honório Barreto (`GWE`):** Wikipedia, citing Mendy and Lobban’s dictionary of Guinea-Bissau (2013), p. 46, says that his family’s business sold enslaved people. Nobody has read the dictionary for this, so the page doesn’t say it. Reading p. 46 would settle it.

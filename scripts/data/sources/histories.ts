@@ -238,6 +238,15 @@ export const HISTORIES: History[] = [
 				])
 			),
 			en(
+				read(
+					'The Takeout, “Why Prisoners Pay Each Other In Fish”, 28 November 2023 (an inmate’s words, from a video)',
+					'https://www.thetakeout.com/why-mackerel-fish-is-prison-currency-sam-bankman-fried-1851049253',
+					[
+						"A certain amount of macks came into circulation every day. Every inmate can only buy 14 mackerels per week. 14 times 500 inmates times 52 weeks is the amount of mackerels that are coming into circulation every year, and that's why it was a pretty good stable value of currency."
+					]
+				)
+			),
+			en(
 				MORGANTOWN([
 					'This usually runs for 1 mack per garment with some sort of volume discount for large orders.',
 					'In FPC Morgantown, that is pouches of Mackerel, and they are worth roughly $1.00'
@@ -1013,11 +1022,39 @@ export const HISTORIES: History[] = [
 	},
 	{
 		id: 'X-MYC',
-		excerpts: [en(MALACCA_COINS), en(TIN_PIECES)]
+		excerpts: [
+			en(
+				read(
+					'The Commentaries of the Great Afonso Dalboquerque, vol. III (1774 edition, trans. W. de G. Birch, Hakluyt Society, 1880), pp. 77–78 (on Malacca’s second king, “Xaquendarxa”, and the tin cash he had made after a visit to China)',
+					'https://archive.org/details/commentariesgre01bircgoog',
+					[
+						'became his vassal, and brought back with him a half seal in sign of vassalage, and obtained permission to coin small money of pewter, which money he ordered to be made as soon as he reached Malaca; and to it he gave the name of Caixes, which are like our ceitils, and a hundred of them go to the calaim',
+						'Silver and gold was not made into money, but only used by way of merchandise.'
+					]
+				)
+			),
+			en(MALACCA_COINS),
+			en(TIN_PIECES)
+		]
 	},
 	{
 		id: 'X-IDS',
-		excerpts: [en(PASAI_COINS), en(GOLD_AND_TIN), en(PEDIR_COINS)]
+		excerpts: [
+			en(
+				read(
+					'Ibn Battúta, Travels in Asia and Africa, 1325–1354 (trans. H. A. R. Gibb, 1929). London: Routledge, p. 273 (on reaching Sumatra in the 1340s, before the years shown here)',
+					'https://archive.org/details/the-travels-of-ibn-battuta-1929',
+					[
+						"We saw the island when we were still half a day's journey from it. It is verdant and fertile",
+						'The commerce of its inhabitants is carried on with pieces of tin and native Chinese gold, unsmelted.',
+						'When we reached the harbour its people came out to us in small boats with coconuts, bananas, mangoes, and fish. Their custom is to present these to the merchants, who recompense them, each according to his means.'
+					]
+				)
+			),
+			en(PASAI_COINS),
+			en(GOLD_AND_TIN),
+			en(PEDIR_COINS)
+		]
 	},
 	{
 		id: 'X-IDM',
@@ -2798,6 +2835,15 @@ export const HISTORIES: History[] = [
 		id: 'X-XLS',
 		excerpts: [
 			en(
+				read(
+					'Herodotus, The Histories, book I, chapter 94 (trans. G. C. Macaulay), on the Lydians',
+					'https://www.gutenberg.org/ebooks/2707',
+					[
+						'they were the first of men, so far as we know, who struck and used coin of gold or silver; and also they were the first retail-traders. And the Lydians themselves say that the games which are now in use among them and among the Hellenes were also their invention.'
+					]
+				)
+			),
+			en(
 				wiki('Croeseid', [
 					'The silver coins also were issued in 10.7 grams, together with many smaller denominations, from 1/3 to 1/48.',
 					'1 gold stater of 8.1 grams corresponded precisely in value to 10 silver staters of 10.7 grams',
@@ -2824,7 +2870,21 @@ export const HISTORIES: History[] = [
 	},
 	{
 		id: 'X-XCI',
-		excerpts: [en(TARSUS_EGYPT)]
+		excerpts: [
+			en(TARSUS_EGYPT),
+			en(
+				read(
+					'Hill, G. F. (1900). Catalogue of the Greek Coins of Lycaonia, Isauria, and Cilicia. London: British Museum, p. lxxx (on the satrap Datames’s staters, and one of Tarsus with knucklebones, “astragali”)',
+					'https://archive.org/details/in.ernet.dli.2015.279810',
+					[
+						'if the inscription (אנא) beside the figure on the left hand be supposed to give his name, then the figure on the right hand must be Datames, since that name is written beside him. True, he has not the satrapal dress; but neither has he any of the attributes of a deity',
+						'At this point may be mentioned two remarkable coins struck at Tarsus in the first half of the fourth century',
+						'Athena seated l., r. resting on spear, l. elbow on shield beside her; behind, olive-tree',
+						'Girl kneeling l., playing with astragali; behind, plant'
+					]
+				)
+			)
+		]
 	},
 	{
 		id: 'X-XLC',
@@ -2834,12 +2894,32 @@ export const HISTORIES: History[] = [
 					'Although the majority of the early coins represent individual dynasts, it is clear that there existed some sort of federation between these rulers, more or less under Persian suzerainty.',
 					'The abundant coinage testifies to the great prosperity of the country in the fifth and fourth centuries B.C.'
 				])
+			),
+			en(
+				read(
+					'Hill, G. F. (1897). Catalogue of the Greek Coins of Lycia, Pamphylia, and Pisidia. London: British Museum, p. xxi',
+					'https://archive.org/details/bub_gb_F2wCAAAAYAAJ',
+					[
+						'Pericles was apparently the last of the dynasts of Lycia. It was probably under him that the Lycians took part in the great revolt of the Satraps which came to an end in B.C. 362. Lycia then fell under the power of Maussollus, and remained under Caria until the middle of the century.',
+						'Lycia lost the right of coinage'
+					]
+				)
 			)
 		]
 	},
 	{
 		id: 'X-XKN',
 		excerpts: [
+			en(
+				read(
+					'Herodotus, The Histories, book I, chapter 172 (trans. G. C. Macaulay), on the people of Caunus',
+					'https://www.gutenberg.org/ebooks/2707',
+					[
+						'They have customs however in which they differ very much from all other men as well as from the Carians; for example the fairest thing in their estimation is to meet together in numbers for drinking, according to equality of age or friendship, both men, women, and children',
+						'the whole body of Caunian young men put on their armour and made pursuit as far as the borders of the Calyndians, beating the air with their spears; and they said that they were casting the foreign gods out of the land.'
+					]
+				)
+			),
 			en(
 				wiki('Kaunos', [
 					'the Persians were gradually withdrawn from the western Anatolian coast, Kaunos joined the Delian League',
@@ -2856,6 +2936,15 @@ export const HISTORIES: History[] = [
 					'On the death of Tissaphernes, Hecatomnus of Mylasa became Satrap of Caria',
 					'his widow Artemisia succeeded him, and erected to his memory the famous Mausoleum'
 				])
+			),
+			en(
+				read(
+					'Head, B. V. (1897). Catalogue of the Greek Coins of Caria, Cos, Rhodes, &c. London: British Museum, p. lxiii (on Zeus Labraundos, whose temple stood near Mylasa; the labrys is a double axe)',
+					'https://archive.org/details/ldpd_11897691_000',
+					[
+						'on the coins of Hecatomnus, the earliest coins struck at Mylasa, he is represented as walking, and clothed in a long chiton and himation, holding the labrys over his right shoulder and a long spear in his left hand. From the time when Mausolus removed the royal residence from Mylasa to Halicarnassus no coins were struck at Mylasa until after the age of Alexander the Great.'
+					]
+				)
 			)
 		]
 	},
@@ -2915,6 +3004,16 @@ export const HISTORIES: History[] = [
 					'arrian-chinnock-13',
 					'When Strato fell in with Alexander, he placed a golden crown upon his head, promising to surrender to him both the island of Aradus and the great and prosperous city of Marathus, situated on the mainland right opposite Aradus'
 				)
+			),
+			en(
+				read(
+					'Strabo, Geography, book XVI, chapter 2, section 13 (trans. H. C. Hamilton and W. Falconer), on Aradus, which is Arwad',
+					'https://www.gutenberg.org/ebooks/44886',
+					[
+						'It is a rock, surrounded by the sea, of about seven stadia in circuit, and covered with dwellings. The population even at present is so large that the houses have many stories.',
+						'In war time they obtain water a little in front of the city, from the channel (between the island and the mainland), in which there is an abundant spring. The water is obtained by letting down from a boat, which serves for the purpose, and inverting over the spring (at the bottom of the sea), a wide-mouthed funnel of lead'
+					]
+				)
 			)
 		]
 	},
@@ -2929,6 +3028,16 @@ export const HISTORIES: History[] = [
 			en(
 				ACHAEMENID(
 					'Although the gold Daric became an international currency which was found throughout the Ancient world, the circulation of the silver Sigloi remained very much limited to Asia Minor: important hoards of Sigloi are only found in these areas, and finds of Sigloi beyond are always very limited and marginal compared to Greek coins, even in Achaemenid territories.'
+				)
+			),
+			en(
+				read(
+					'Xenophon, Anabasis, book I, chapter 5 (trans. H. G. Dakyns), on a march along the Euphrates in 401 BCE',
+					'https://www.gutenberg.org/ebooks/1170',
+					[
+						"Corn failed the army, and was not to be got for money, except in the Lydian market open in Cyrus's Asiatic army; where a kapithe of wheat or barley cost four shekels; the shekel being equal to seven and a half Attic obols",
+						'the soldiers subsisted on meat alone for the whole period.'
+					]
 				)
 			)
 		]
@@ -3301,6 +3410,17 @@ export const HISTORIES: History[] = [
 		id: 'X-SNG',
 		excerpts: [
 			fr(
+				read(
+					'Golberry, S. M. X. (1802). Fragmens d’un voyage en Afrique, vol. I. Paris: Treuttel et Würtz, pp. 249–250 (on Senegal in 1785–87: Moorish gum sellers took only guinée cloth made in India, and told it from French copies by smell)',
+					'https://archive.org/details/fragmensdunvoyag11802golb',
+					[
+						'La gomme se paie aux Maures avec des pièces de toile de coton, teintes en bleu indigo, qui se fabriquent aux Indes, et qui portent, dans le commerce de l’Afrique occidentale, le nom de pièces de Guinée.',
+						'On a essayé en France de contrefaire ces pièces de Guinée',
+						'Les Maures ne s’y trompaient pas ; ils avaient à cet égard un tact qui leur faisait reconnaître sur le champ si une pièce de Guinée avait été fabriquée en France ou dans l’Inde ; ils ne s’en rapportaient ni au toucher, ni à la couleur ; ils portaient une pièce de Guinée au nez, et c’est par l’odorat qu’ils s’assuraient de sa véritable qualité.'
+					]
+				)
+			),
+			fr(
 				PASQUIER(
 					1,
 					258,
@@ -3454,9 +3574,61 @@ export const HISTORIES: History[] = [
 			)
 		]
 	},
+	{
+		id: 'X-ITB',
+		excerpts: [
+			en(
+				read(
+					'Kelly, P. (1821). The Universal Cambist, and Commercial Instructor (2nd ed.), vol. I. London, p. 243',
+					'https://archive.org/details/b22012060_0001',
+					[
+						'Accounts are kept in Lire of 20 Soldi or 240 Denari',
+						'The coins of Lucca are gold Pistoles, of 22 Lire; silver Scudi, of 7 Lire 10 Soldi, halves, thirds, and fifths, in proportion; Lire; Barboni, of 12 Soldi, halves and quarters in proportion; and copper Bolognini, Soldi, and Quattrini.',
+						'All the Florentine coins are current here; but they are 10 per cent. higher in value.'
+					]
+				)
+			)
+		]
+	},
+	{
+		id: 'X-PLE',
+		excerpts: [
+			en(
+				read(
+					'United States Holocaust Memorial Museum, “Łódź (Litzmannstadt) ghetto scrip, 1 mark note”, on the notes’ designer, the architect Ignacy Gutman, a prisoner of the ghetto who survived it',
+					'https://collections.ushmm.org/search/catalog/irn22',
+					[
+						'Ignacy was tasked by his friend, Judenrat Chairman, Chaim Mordechai Rumkowski, to design the paper scrip (currency) that would be used in the ghetto. He completed his designs in early 1940. The scrip was printed in May and issued in the ghetto in June. The Germans ordered the Jews to exchange their remaining valuables for ghetto currency, and used it as a modest payment for their forced labor.'
+					]
+				)
+			)
+		]
+	},
+	{
+		id: 'X-HRN',
+		excerpts: [
+			{
+				lang: 'hr',
+				cite: read(
+					'Index.hr, “U NDH uvedena kuna” (the first sentence is from a newspaper of 1941, under the Ustaše; the second is Index.hr’s own)',
+					'https://www.index.hr/clanak.aspx?id=2585810',
+					[
+						'Hrvatska državna banka stavlja počevši od 26. srpnja 1941. u kolanje novčanicu Nezavisne Države Hrvatske od 100 kuna, s nadnevkom izdanja 26. svibnja 1941. i novčanicu od 1000 kuna, s nadnevkom izdanja 26. svibnja 1941.',
+						'Kune su se tiskale već u svibnju, a u opticaj su puštene nešto kasnije.'
+					]
+				)
+			},
+			en(
+				wiki('Independent State of Croatia kuna', [
+					'The kuna replaced the Yugoslav dinar at par and was fixed to the Reichsmark with dual exchange rates, one fixed at 20 kuna = 1 RM',
+					'The kuna was withdrawn from circulation from 30 June to 9 July 1945 and replaced by the 1944 issue of the Yugoslav dinar at a rate of 40 kuna = 1 dinar.'
+				])
+			)
+		]
+	},
 	...['X-XRB', 'X-GBB', 'X-GBK', 'X-ISG', 'X-INX', 'X-IRO', 'X-DEY'].map((id) => ({
 		id,
-		excerpts: CATTLE_MONEY_PASSAGES[id]!.map((c) => en(c))
+		excerpts: CATTLE_MONEY_PASSAGES[id]!.map((c) => (c.lang ? { lang: c.lang, cite: c } : en(c)))
 	})),
 	{
 		id: 'X-INW',
@@ -5318,6 +5490,16 @@ export const HISTORIES: History[] = [
 					'In 1914, notes were issued by the Banco Nacional Ultramarino in denominations of 10, 20 and 50 centavos. In 1921, larger denominations, from 1 escudo up to 100 escudos, were introduced. 500 escudos notes were first issued in 1945, with 1000 escudos notes introduced in 1964.'
 				)
 			),
+			pt(
+				read(
+					'Carvalho, N. F. (2013). “Dois nativos nas emissões do BNU”. Lisbon: Gabinete do Património Histórico da Caixa Geral de Depósitos (Barreto, born in the colony, governed it for Portugal in the 1800s; the bank links the choice to the dictatorship’s claim that Portugal was one country “from Minho to Timor”)',
+					'https://www.cgd.pt/Institucional/Patrimonio-Historico-CGD/Estudos/Pages/Dois-nativos-nas-emissoes-do-BNU.aspx',
+					[
+						'outras das premissas do Estado Novo também se transcreveu numa alternativa para efígies que o BNU escolheu para duas das suas emissões: a defesa de um “Portugal uno do Minho a Timor”.',
+						'nas efígies das notas do BNU constavam regra geral portugueses. No entanto, existiram duas emissões que foram as únicas a representar um autóctone da ex-colónia onde essas notas circularam. Foram essas, a emissão Honório Barreto que foi lançada em 1964 na então Guiné Portuguesa; e a emissão Régulo D. Aleixo colocada a circular no então Timor Português também em 1964.'
+					]
+				)
+			),
 			en(
 				doc('symes-guinea-bissau', [
 					'The new Guinean peso was exchanged at par with the escudo. At the time of the exchange it was estimated that there were 340 million escudos circulating in Guinea-Bissau, of which more than 300 million were in bank notes. The coins remained unchanged and continued to be legal tender.'
@@ -6181,6 +6363,16 @@ export const HISTORIES: History[] = [
 	{
 		id: 'BRN',
 		excerpts: [
+			pt(
+				read(
+					'Banco Central do Brasil, Resolução nº 1.565, 16 January 1989 (1,000 cruzados became one new cruzado, and notes of the old design came out stamped with a triangle giving their new value)',
+					'https://www.bcb.gov.br/pre/normativos/res/1989/pdf/res_1565_v2_l.pdf',
+					[
+						'A partir de 16 de janeiro de 1989, a unidade do sistema monetário brasileiro passa a denominar-se "cruzado novo", equivalente a Cz$ 1.000,00 (mil cruzados).',
+						'Os carimbos de equivalência (formato triangular) serão impressos pela Casa da Moeda do Brasil no próprio ciclo produtivo das cédulas e estarão posicionados na área central da cédula, à esquerda da efígie.'
+					]
+				)
+			),
 			en(
 				wiki(
 					'Brazilian cruzado novo',
@@ -12487,6 +12679,15 @@ export const HISTORIES: History[] = [
 		id: 'X-XOP',
 		excerpts: [
 			en(
+				read(
+					'Australian War Memorial, three notes kept by an Australian captain (“JIM” is Japanese invasion money; the app also lists the British Solomon and Gilbert Islands)',
+					'https://www.awm.gov.au/collection/C1241119',
+					[
+						'JIM shilling and pound notes were issued by the Japanese Government for use in Australian mandated territories following the Japanese sweep through South East Asia during World War Two. The currencies were designed to approximate contemporary Australian monetary units, thus undermining existing financial structures and consolidating Japanese influence.'
+					]
+				)
+			),
+			en(
 				wiki('Japanese government–issued Oceanian pound', [
 					'Common among most issues of Japanese invasion money, the Oceania notes denote the issuer as "The Japanese Government" rather than the name of the region they were intended for. This is due to many of these notes having been printed ahead of time and intended to circulate in more than one country in a given region'
 				])
@@ -14294,6 +14495,16 @@ export const HISTORIES: History[] = [
 		id: 'X-INQ',
 		excerpts: [
 			en(
+				read(
+					'Thurston, E. (1890). History of the Coinage of the Territories of the East India Company in the Indian Peninsula. Madras: Government Press, p. 44',
+					'https://archive.org/details/india.history.resource.89602',
+					[
+						'In 1811 a coinage from Spanish dollars took place at the Madras Mint, consisting of double rupees, single rupees, halves and quarters, and one, two, three, and five fanam pieces. A silver coinage of half and quarter pagodas of dollar silver fineness also took place then. The silver half pagoda weighed 326·73 grs. troy, and was equal to 1¾ Arcot rupee.',
+						'The English inscription on the coins is sometimes blundered'
+					]
+				)
+			),
+			en(
 				CHALMERS(337, [
 					'Prior to 1818 the Madras Arcot rupee, of the Fort St. George Mint, as distinguished from other Arcot rupees of native coinage',
 					'the silver rupee in Madras was less important than either the gold pagoda',
@@ -14415,6 +14626,24 @@ export const HISTORIES: History[] = [
 					[
 						'In Hargeisa, the capital of Somaliland, a peculiar market scene unfolds daily, challenging stereotypical commercial transactions.',
 						'Amidst the typical transactions of vegetables and fruits, an unconventional exchange takes centre stage – the buying and selling money.'
+					]
+				)
+			),
+			en(
+				read(
+					'BBC Future, “Somaliland: the surprising place where cash is going extinct”, copy in the Horn Diplomat, 14 September 2017',
+					'https://www.horndiplomat.com/?p=12616',
+					[
+						'With denominations of 500 and 1,000 being the most common, just paying for a few groceries can require a wad of notes, while a medium-sized transaction requires a bag stuffed with the currency. As for moneychangers who make their living exchanging US dollars and euro to shillings on the street, wheelbarrows are often used to move the piles of notes from one street to the next.'
+					]
+				)
+			),
+			en(
+				read(
+					'Radio Ergo, “Somaliland closes black markets with outcry from informal local money changers”, 25 August 2026',
+					'https://radioergo.org/en/2026/08/somaliland-closes-black-markets-with-outcry-from-informal-local-money-changers/',
+					[
+						'Authorities said those exchanging money at rates not commensurate with the new official exchange rate of 11,000 (buying) to 11,100 (selling) Somaliland shillings per US dollar, were operating outside the law. Unlicensed money changers are no longer able to exchange cash through the popular Zaad and eDahab mobile money services.'
 					]
 				)
 			)

@@ -30,7 +30,15 @@ const NAMES: Record<CurrencyId, string[]> = {
 	'X-XCI': ['Achaemenid satrapal coinage', 'satrapal coinage'],
 	// The coins two weight standards are named for (R-184). “Phoenician weight, also known as Ptolemaic
 	// weight” (Wikipedia, “Ptolemaic coinage”): a drachm of 3.55 g.
-	'X-XAR': ['Attic standard', 'Attic weight', 'Attic weight standard'],
+	'X-XAR': [
+		'Attic standard',
+		'Attic weight',
+		'Attic weight standard',
+		'Attic drachma',
+		'Attic drachmae',
+		'Attic obol',
+		'Attic tetradrachm'
+	],
 	'X-EGD': [
 		'Phoenician standard',
 		'Phoenician weight',
@@ -253,8 +261,15 @@ const ON_PAGE: Record<CurrencyId, Record<string, CurrencyId>> = {
 	MNT: { 'chinese dollar': 'X-CNU' },
 	// The tsar's gold ten roubles, not the Soviet note.
 	'X-AMR': { chervonets: 'X-RUE' },
-	// "1 Daric = 20 Siglos".
-	'X-XPD': { siglos: 'X-XPS' },
+	// "1 Daric = 20 Siglos"; and Croesus's gold, whose weight the daric is set against.
+	'X-XPD': { siglos: 'X-XPS', 'croesus standard': 'X-XLY' },
+	// Croesus's silver beside his gold. The "sigloi" in its text are his own, not the later Persian ones.
+	'X-XLS': {
+		sigloi: 'X-XLS',
+		'achaemenid siglos': 'X-XPS',
+		'gold stater': 'X-XLY',
+		'gold staters': 'X-XLY'
+	},
 	// Babylon's measure of grain, not the Gulf rupee's code.
 	'X-XBL': { gur: 'X-XBL', GUR: 'X-XBL' },
 	// Its notes were French Equatorial Africa's, overprinted.

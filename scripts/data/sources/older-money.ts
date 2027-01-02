@@ -2465,6 +2465,13 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	[
 		'X-CNS',
 		read(
+			'The Book of Poetry, minor odes, “Ts‘ing-ts‘ing chay ngo” (trans. J. Legge, The She King, 1876, London: Trübner, p. 209), an ode of the Zhou period; each “set” is a peng, a string of cowries',
+			'https://archive.org/details/india.history.resource.78208',
+			[
+				'The aster on that lofty height In beauteous state luxuriant grows. An hundred sets of cowries bright Our noble lord on us bestows.'
+			]
+		),
+		read(
 			'Theobald, U., “Currencies” of the Zhou period, ChinaKnowledge (2019)',
 			'https://web.archive.org/web/20240226014027/http://www.chinaknowledge.de/History/Zhou/zhou-econ-currency.html',
 			'reports prices of "royal audience jades" (jinzhang 堇章) of 80 and of 20 peng'

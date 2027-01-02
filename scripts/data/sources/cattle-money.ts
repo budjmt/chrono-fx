@@ -301,6 +301,10 @@ const HEALER = VENDIDAD(
 	'85',
 	'he shall heal the master of a house for the value of an ox of low value; he shall heal the lord of a borough for the value of an ox of average value; he shall heal the lord of a town for the value of an ox of high value'
 );
+const HEALER_HERDS = VENDIDAD(
+	'85',
+	'he shall heal an ox of high value for the value of an ox of average value; he shall heal an ox of average value for that of an ox of low value; he shall heal an ox of low value for the value of a sheep; he shall heal a sheep for the value of a meal of meat.'
+);
 const CLEANSER = VENDIDAD(
 	'129',
 	'These are the different cattle that the worshippers of Mazda shall give to him who has cleansed them, if they can afford it; if they cannot afford it, they shall give him any other reward'
@@ -348,8 +352,27 @@ export const CATTLE_MONEY_QUOTES: Record<CurrencyId, Citation[]> = {
 	'X-DEY': [SAXON, SAXON_LAW]
 };
 export const CATTLE_MONEY_PASSAGES: Record<CurrencyId, Citation[]> = {
-	'X-XRB': [GELLIUS, FRANK],
+	'X-XRB': [
+		read(
+			'Pliny the Elder, Natural History, book 33, chapter 13 (trans. J. Bostock and H. T. Riley), on a king of the 6th century BCE',
+			'https://www.gutenberg.org/ebooks/62704',
+			[
+				'King Servius was the first to make an impress upon copper. Before his time, according to Timæus, at Rome the raw metal only was used. The form of a sheep was the first figure impressed upon money, and to this fact it owes its name, “pecunia.”'
+			]
+		),
+		GELLIUS,
+		FRANK
+	],
 	'X-GBB': [
+		read(
+			'The Venedotian Code, in Ancient Laws and Institutes of Wales, ed. A. Owen (1841), pp. 131–132 (“Of the worth of a cow, and her teithi”, her proper qualities)',
+			'https://archive.org/details/bub_gb_4_qi_6p1ZucC',
+			[
+				'A she calf, from the time she is calved until the calends of winter, is worth four legal pence.',
+				'The worth of her ear, her horn, her eye, and her tail, is four legal pence for each of them.',
+				'If there be a dispute concerning her milk, she is to be taken, on the ninth day of May, to a luxuriant place, wherein no animal has been before her, and the owner is to milk her, without leaving any for the calf, and put the milk in the measure vessel; and if it be full twice a day, that is sufficient'
+			]
+		),
 		{
 			...read(GALANAS.citation, GALANAS.url!, [GALANAS.quote as string, WELSH_COW.quote as string]),
 			context:
@@ -365,12 +388,56 @@ export const CATTLE_MONEY_PASSAGES: Record<CurrencyId, Citation[]> = {
 		{
 			...INNES,
 			context: 'These sums were compensation set by law according to rank, not sale prices.'
+		},
+		{
+			...read(
+				'Skene, W. F. (1880). Celtic Scotland, vol. III. Edinburgh: David Douglas, p. 218 (on the same law; the cro was the payment for a killing, and “ky” are cows)',
+				'https://archive.org/details/celticscotlandh03sken',
+				[
+					'the Cro of a Carl is sixteen ‘ky,’ that he has no Kelchyn, and that the ‘Blud’ of a Carl is one cow.',
+					'‘Giff ony man be slayn in the peis of our lord the Kyng, til him perteins nine score ky.’'
+				]
+			),
+			context: 'These sums were compensation set by law according to rank, not sale prices.'
 		}
 	],
-	'X-ISG': [SIGURDSON, MCCOOEY_USE],
-	'X-INX': [VEDIC_INDEX, KANE_COWS],
-	'X-IRO': [OX_CONTRACT, HEALER, CLEANSER],
-	'X-DEY': [SAXON, SAXON_LAW]
+	'X-ISG': [
+		read(
+			'A Lexicon of Medieval Nordic Law, “kúgildi”',
+			'https://www.dhi.ac.uk/lmnl/nordicheadword/displayPage/2861',
+			[
+				'A cow which was kúgildi is defined in Grg Misc 246; it had to be medium-sized, aged between three and ten winters, horned, without blemish and in milk. Interest-bearing loans could be assessed in kúgildi. Values of other animals could be expressed in kúgildi, such as twelve one-year-old sheep being worth one kúgildi, though some fluctuations on this standard are attested.'
+			]
+		),
+		SIGURDSON,
+		MCCOOEY_USE
+	],
+	'X-INX': [
+		read(
+			'Rigveda, book 4, hymn 24, verse 10 (trans. R. T. H. Griffith), where a seller offers the god Indra',
+			'https://rigveda-online.github.io/4/24.html',
+			[
+				'Who for ten milch-kine purchaseth from me this Indra who is mine? When he hath slain the Vṛtras let the buyer give him back to me.'
+			]
+		),
+		VEDIC_INDEX,
+		KANE_COWS
+	],
+	'X-IRO': [OX_CONTRACT, HEALER, HEALER_HERDS, CLEANSER],
+	'X-DEY': [
+		SAXON,
+		SAXON_LAW,
+		{
+			...read(
+				'Lex Saxonum, chapter 66, in Leges Saxonum und Lex Thuringorum, ed. C. von Schwerin (1918). Hannover: Hahn, p. 34 (a four-year-old ox is 2 solidi, a pair that can plough 5, a good ox 3, a cow with her calf 2½, a yearling calf 1)',
+				'https://archive.org/details/legessaxonumundl00schwuoft',
+				[
+					'Quadrimus bos duo solidi. Duo boves, quibus arari potest, V solidi. Bos bonus III solidi. Vacca cum vitulo solidi duo et semis. Vitulus anniculus solidus I.'
+				]
+			),
+			lang: 'la'
+		}
+	]
 };
 
 interface Value {

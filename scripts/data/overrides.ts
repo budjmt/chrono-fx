@@ -10679,7 +10679,7 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 	GWE: {
 		file: 'Portuguese Guinea 1 escudo, 1946 (Flickr, Numismatic Coins & History)',
 		shape: 'coin',
-		alt: '1 escudo coin of Portuguese Guinea, 1946 (fifth centenary of its discovery)'
+		alt: '1 escudo coin of Portuguese Guinea, 1946, marking 500 years since the Portuguese arrived'
 	},
 	ZRN: {
 		file: 'Zaire 100 nouveaux zaïres, 1993 (Flickr, Vintage Printery)',
