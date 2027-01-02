@@ -2328,6 +2328,12 @@ export const CONTEXT: Record<
 		context:
 			'The silver stater that Persian governors struck at Tarsus, 386–334 BCE: the median weight of 35 to 104 coins for each governor, 10.2 to 10.75 g. Its silver, about 94%, is from two assays of 1874 and the figure for the Persian siglos: C for Pharnabazus and Mazaeus, whose kinds of coin were assayed, and D for the others.'
 	},
+	'gordus-sasanian': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Sasanian silver drachm by reign, 224–651: its weight from the Vienna coin catalogues, and its silver from some 400 coins measured with neutrons, read from a figure. From about 3.3 g in the 220s to 3.7–4.0 g. Shapur I also struck very poor coins. C; D for 224–229, 240–308 and 531–578, where the weight is carried over or few coins were measured.'
+	},
 	'gordus-parthian': {
 		group: 'fx',
 		tier: 'C',
@@ -2339,12 +2345,6 @@ export const CONTEXT: Record<
 		tier: 'D',
 		context:
 			'The punch-marked silver kārṣāpaṇa of ancient India, about 600 BCE to the start of the common era: 32 ratti, 3.3 g of silver. An approximate weight, so D.'
-	},
-	'wiki-sasanian-coinage': {
-		group: 'fx',
-		tier: 'D',
-		context:
-			'The Sasanian silver drachm, 224–651, by its silver: a thin coin of about 4 g, of rather pure silver (taken as fine). An approximate weight and no assay, so D.'
 	},
 	'wiki-statute-labourers': {
 		group: 'fx',

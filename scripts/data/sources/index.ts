@@ -7393,6 +7393,22 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2027-01-01'
 		}
 	},
+	'gordus-sasanian': {
+		id: 'gordus-sasanian',
+		name: 'A. A. Gordus (1972), M. Alram and N. Schindel: the silver of the Sasanian drachm',
+		url: 'https://www.osti.gov/servlets/purl/4699888',
+		license: 'Figures cited as facts',
+		ref: {
+			type: 'report',
+			author: 'Gordus, A. A.',
+			date: '1972',
+			title: 'Neutron activation analysis of coins and coin-streaks',
+			container: 'University of Michigan, for the US Atomic Energy Commission',
+			detail: 'fig. 5, for the silver; weights from the Sylloge Nummorum Sasanidarum I and III',
+			url: 'https://www.osti.gov/servlets/purl/4699888',
+			retrieved: '2027-01-01'
+		}
+	},
 	'gordus-parthian': {
 		id: 'gordus-parthian',
 		name: 'A. A. Gordus (2008) and E. R. Caley (1955): the silver of the Parthian drachm',
@@ -7420,19 +7436,6 @@ export const SOURCES: Record<string, Source> = {
 			container: 'Wikipedia',
 			url: 'https://en.wikipedia.org/wiki/Coinage_of_India',
 			retrieved: '2026-12-15'
-		}
-	},
-	'wiki-sasanian-coinage': {
-		id: 'wiki-sasanian-coinage',
-		name: 'Wikipedia — Sasanian coinage (the silver drachm of about 4 g)',
-		url: 'https://en.wikipedia.org/wiki/Sasanian_coinage',
-		license: 'CC BY-SA 4.0',
-		ref: {
-			type: 'webpage',
-			title: 'Sasanian coinage',
-			container: 'Wikipedia',
-			url: 'https://en.wikipedia.org/wiki/Sasanian_coinage',
-			retrieved: '2026-12-14'
 		}
 	},
 	'wiki-statute-labourers': {

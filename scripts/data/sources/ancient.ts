@@ -14852,24 +14852,140 @@ const DARIC_STANDARDS: Standard[] = [
 	}
 ];
 /**
- * The Sasanian drachm (R-024, 2026-12-14): "about 4 grams" of "rather pure silver" (Wikipedia,
- * "Sasanian coinage"), taken as fine: D, the weight being approximate and the fineness unstated.
+ * The Sasanian drachm's silver by reign (R-184, 2027-01-01): weights from Alram and Schindel, and the share of
+ * silver from Gordus's figure 5, which plots each coin by king, read to about 1% (the medians are derived).
  */
-const SASANIAN = (quote: string | string[]) => wiki('Sasanian coinage', quote);
+const GORDUS_SASANIAN = read(
+	'Gordus, A. A. (1972). Neutron activation analysis of coins and coin-streaks. University of Michigan, for the US Atomic Energy Commission, p. 5 and fig. 5',
+	'https://www.osti.gov/servlets/purl/4699888',
+	'Shown in Fig. 5 are silver fineness data for over 400'
+);
+const ALRAM = (quote: string | string[]) =>
+	read(
+		'Alram, M., & Gyselen, R. (2003). Sylloge Nummorum Sasanidarum I: Ardashir I. – Shapur I. Vienna: Austrian Academy of Sciences, introduction',
+		'https://austriaca.at/3224-7inhalt1/alram_s021-045_einleitung.pdf',
+		quote
+	);
+const ALRAM_LATE = ALRAM(
+	'The weight of the drachm has been raised uniformly to ca. 4.20 g, and the average silver content in both groups/mints lies at around 90.6% (±2.1%).'
+);
+const SCHINDEL = read(
+	'Schindel, N. (2004). Sylloge Nummorum Sasanidarum III: Shapur II. – Kawad I. Vienna: Austrian Academy of Sciences, English summary',
+	'https://austriaca.at/0xc1aa5572%200x0022a204.pdf',
+	[
+		'it seems that the intended weight of the drachm was about 4.25 g.',
+		'Under Peroz, the weight was slightly reduced, apparently by 1/4 siliqua.'
+	]
+);
+const KHUSRAU_COINS = read(
+	'Hajivaliei, M., et al. (2008). Application of PIXE to study ancient Iranian silver coins. Nuclear Instruments and Methods in Physics Research B, 266, 1578–1582',
+	'https://doi.org/10.1016/j.nimb.2007.12.101',
+	'The weight of coins varied between 4.02 and 4.30 g.'
+);
+const sasanian = (
+	years: [Year, Year],
+	[weight, silver]: [number, number],
+	[low, high]: [number, number],
+	tier: Tier,
+	how: string,
+	cites: Citation[]
+): Standard => ({
+	years,
+	grams: (weight * silver) / 100,
+	low,
+	high,
+	tier,
+	how: `${how} ${((weight * silver) / 100).toFixed(2)} g of silver (derived).`,
+	cites,
+	source: 'gordus-sasanian'
+});
 const SASANIAN_STANDARDS: Standard[] = [
-	{
-		years: [224, 651],
-		grams: 4,
-		tier: 'D',
-		how: 'A thin silver coin of about 4 g, of “rather pure silver”, taken as fine (derived).',
-		cites: [
-			SASANIAN([
-				'It is a large thin coin (a novelty at the time) that weighs about 4 grams',
-				'It was made of rather pure silver and produced in large quantities by all Sasanian kings.'
+	sasanian(
+		[224, 229],
+		[3.75, 88.7],
+		[3.7 * 0.854, 3.8 * 0.918],
+		'D',
+		'Ardashir I’s first drachms as king of kings: 3.70–3.80 g on average, by mint, and 85.4–91.8% silver in the four coins analysed. At 3.75 g and 88.7%, the middle of the two mints:',
+		[
+			ALRAM([
+				'The mean weight of the drachms lies between 3.70 (Group/Mint B) and 3.80 g (Group/Mint C)',
+				'in one drachm analysed from Group/Mint B (Type IIa/3a; no. 11) is 91.8%',
+				'contain only between 85.4 and 85.8% silver'
 			])
-		],
-		source: 'wiki-sasanian-coinage'
-	}
+		]
+	),
+	sasanian(
+		[230, 239],
+		[4.2, 90.6],
+		[3.9 * 0.885, 4.2 * 0.96],
+		'C',
+		'Ardashir I, from about 230: the drachm was raised to about 4.20 g, at 90.6% silver on average:',
+		[ALRAM_LATE, GORDUS_SASANIAN]
+	),
+	sasanian(
+		[240, 271],
+		[4.2, 89],
+		[4.2 * 0.22, 4.2 * 0.95],
+		'D',
+		'Shapur I’s good drachms: 89% silver, the median of 11 coins read from a figure, at Ardashir’s 4.20 g. He also struck very poor ones: 17 more of his coins had 4–66% silver, which is why the range goes so low.',
+		[ALRAM_LATE, GORDUS_SASANIAN]
+	),
+	sasanian(
+		[272, 308],
+		[4.2, 88],
+		[3.9 * 0.82, 4.2 * 0.91],
+		'D',
+		'Hormizd I to Hormizd II: 88% silver, the median of 44 coins read from a figure, half of them 82–91%. No weight was found for these kings; Ardashir’s 4.20 g is used.',
+		[ALRAM_LATE, GORDUS_SASANIAN]
+	),
+	sasanian(
+		[309, 378],
+		[4.25, 94.5],
+		[3.9 * 0.91, 4.25 * 0.96],
+		'C',
+		'Shapur II: meant to weigh about 4.25 g, at 94.5% silver, the median of 42 coins read from a figure, half of them 91–96%:',
+		[SCHINDEL, GORDUS_SASANIAN]
+	),
+	sasanian(
+		[379, 456],
+		[4.25, 92],
+		[3.9 * 0.9, 4.25 * 0.95],
+		'C',
+		'Ardashir II to Yazdgerd II: meant to weigh about 4.25 g, at 92% silver, the median of 35 coins read from a figure, half of them 90–95%:',
+		[SCHINDEL, GORDUS_SASANIAN]
+	),
+	sasanian(
+		[457, 483],
+		[4.2, 96],
+		[3.9 * 0.94, 4.2 * 0.97],
+		'C',
+		'Peroz: slightly lighter, about 4.20 g (derived), at 96% silver, the median of 12 coins read from a figure:',
+		[SCHINDEL, GORDUS_SASANIAN]
+	),
+	sasanian(
+		[484, 530],
+		[4.2, 92.5],
+		[3.9 * 0.89, 4.2 * 0.96],
+		'C',
+		'Balash, Kavad I and Jamasp: Peroz’s 4.20 g, at 92.5% silver, the median of 14 coins read from a figure, half of them 89–96%:',
+		[SCHINDEL, GORDUS_SASANIAN]
+	),
+	sasanian(
+		[531, 578],
+		[4.15, 91.5],
+		[3.9 * 0.86, 4.2 * 0.94],
+		'D',
+		'Khusrau I: 91.5% silver, the median of 22 coins read from a figure, half of them 86–94%. The weight is Khusrau II’s, 4.15 g, as no better one was found.',
+		[GORDUS_SASANIAN, KHUSRAU_COINS]
+	),
+	sasanian(
+		[579, 651],
+		[4.15, 94],
+		[4.02 * 0.88, 4.2 * 0.963],
+		'C',
+		'Hormizd IV to Yazdgerd III: 4.15 g, the average of 30 coins of Khusrau II, at about 94% silver. The coins crowd too closely in the figure to count, most of them at 90–98%. The same 30 coins read 96% at the surface, leaving out the corrosion (derived).',
+		[GORDUS_SASANIAN, KHUSRAU_COINS]
+	)
 ];
 /**
  * Coins added for the lineage timeline's gaps (R-024, 2026-12-15), each by its metal from English

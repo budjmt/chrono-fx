@@ -6137,8 +6137,23 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		const OZ = 31.1034768;
 		near(amount(run(1, 'X-XPD', -400, 'XAU', -400, 'cti')) * OZ, 8.4 * 0.9583, 1e-5);
 		expect(run(1, 'X-XPD', -400, 'XAU', -400, 'cti')).toMatchObject({ tier: 'C' });
-		near(amount(run(1, 'X-XSN', 500, 'XAG', 500, 'cti')) * OZ, 4, 1e-5);
-		expect(run(1, 'X-XSN', 500, 'XAG', 500, 'cti')).toMatchObject({ tier: 'D' });
+		// Weight by reign (Alram, Schindel) times the median share of silver in Gordus's figure 5 (R-184).
+		for (const [year, grams, tier] of [
+			[224, 3.75 * 0.887, 'D'],
+			[235, 4.2 * 0.906, 'C'],
+			[260, 4.2 * 0.89, 'D'],
+			[300, 4.2 * 0.88, 'D'],
+			[350, 4.25 * 0.945, 'C'],
+			[420, 4.25 * 0.92, 'C'],
+			[470, 4.2 * 0.96, 'C'],
+			[500, 4.2 * 0.925, 'C'],
+			[550, 4.15 * 0.915, 'D'],
+			[620, 4.15 * 0.94, 'C']
+		] as const) {
+			const silver = run(1, 'X-XSN', year, 'XAG', year, 'cti');
+			near(amount(silver) * OZ, grams, 1e-5);
+			expect(silver, `X-XSN ${year}`).toMatchObject({ tier });
+		}
 	});
 
 	// The peg is applied through the franc's dollar rate from the source covering each year (Fed, IMF,

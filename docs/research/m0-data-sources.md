@@ -6283,7 +6283,7 @@ Each value is the median, over a reign's coins, of weight times silver (derived)
 - **Orodes II** has no good neutron figures. His value is the median of 144 coins of one hoard, which Caley measured in another way.
 - **Against an older view.** [Alram](https://www.kavehfarrokh.com/iranica/parthian-era/professor-m-alam-parthian-coinage/) has weight and fineness almost unchanged for four centuries outside the north-eastern mints. The coins measured don't bear that out.
 - **Limits.** The kings are those of Sellwood (1971), and some types have since been given to others. Collections favour good coins. Phraates II's one assay by Caley, 70.9%, is below Gordus's.
-- **Links** that compare silver were worked out again: Babylonian shekel, Seleucid drachm and Sasanian drachm. The Sasanian held about 1.7 times the last Parthian.
+- **Links** that compare silver were worked out again: Babylonian shekel, Seleucid drachm and Sasanian drachm. The Sasanian held about 1.7 times the last Parthian (1.4 since 2027-01-01, with [its silver by reign](#the-sasanian-drachms-silver-by-reign-2027-01-01-r-184)).
 
 **Pictures** of the Tarsus stater, both Phoenician coins and the Lydian silver stater (R-182) now show on their pages, from Commons. Their small icons need the full build.
 
@@ -6408,9 +6408,34 @@ PIXE reads the surface, where silver is often enriched: Mithridates I would have
 
 **What would settle it:** Oliaiy and others (1999), "Application of PIXE to study ancient Iranian silver coins", _International Journal of PIXE_ 9(3–4), pp. 495–500 ([doi:10.1142/S0129083599000619](https://doi.org/10.1142/S0129083599000619)). By its [abstract](https://www.osti.gov/etdeweb/biblio/20079104) it first published 47 coins of the same museum, of 247 BCE to 208 CE, and compared their metal with the time and place of minting. It has two tables. It is sold by the publisher, no open copy was found, and it has not been read.
 
-**Not the article of the same title of 2008.** Hajivaliei and others, _Nuclear Instruments and Methods in Physics Research B_ 266, pp. 1578–1582 ([doi:10.1016/j.nimb.2007.12.101](https://doi.org/10.1016/j.nimb.2007.12.101)), measured 30 drachms of the Sasanian king Khosrau II and no Parthian coin. It cites the article of 1999 as its reference 3. Its Table 2 gives 85.87–93.39% silver and 4.03–4.30 g. The median coin holds 3.72 g of silver (derived; a surface reading). The app takes the Sasanian drachm (`X-XSN`) as 4 g, fine, for all of 224–651, so that value looks too high for his reign. It has not been changed. A second study reads higher: Jozi and Saadatmehr (2024), _JAA_ 10, pp. 17–27 (doi:10.71647/jaa.2024.1130493), Tables 1 and 2, sixteen drachms of Hormizd IV from Darabgerd, 4.07–4.14 g and 95.15–95.37% silver, 3.91 g of silver in the median coin (derived). Use it with care: Table 1 dates eight of them to 560–563, before his reign, which the abstract gives as 582–591, and the readings are much closer together than the other studies'.
+**Not the article of the same title of 2008.** Hajivaliei and others, _Nuclear Instruments and Methods in Physics Research B_ 266, pp. 1578–1582 ([doi:10.1016/j.nimb.2007.12.101](https://doi.org/10.1016/j.nimb.2007.12.101)), measured 30 drachms of the Sasanian king Khosrau II and no Parthian coin. It cites the article of 1999 as its reference 3. Its Table 2 gives 85.87–93.39% silver and 4.03–4.30 g. The median coin holds 3.72 g of silver by these figures, but they count some 6% of chlorine from corrosion; of the metals alone, 96.3% is silver, 4.01 g (derived). [The Sasanian drachm by reign](#the-sasanian-drachms-silver-by-reign-2027-01-01-r-184) uses it.
 
 The same team's statistical study (_Motale'at-e Bastanshenasi_ 7, 2015) prints averages by period only. Gordus's table has no coins of Arsaces I, Phriapatius or Phraates I, and its four under Arsaces II stay out, as before. The 98.65% in Caley's Table XXIX is a drachm of Alexander. Both Persian papers were read from the Internet Archive's copies, as the journals' sites didn't answer.
+
+## The Sasanian drachm's silver by reign (2027-01-01, R-184)
+
+`X-XSN` was 4 g, taken as fine, for all of 224–651, from Wikipedia's "about 4 grams" of "rather pure silver". It now goes by reign:
+
+| Years   | Kings                      | Weight, g | Silver, % | Silver, g | Tier |
+| ------- | -------------------------- | --------- | --------- | --------- | ---- |
+| 224–229 | Ardashir I, first drachms  | 3.75      | 88.7      | 3.33      | D    |
+| 230–239 | Ardashir I, raised         | 4.20      | 90.6      | 3.81      | C    |
+| 240–271 | Shapur I, the good ones    | 4.20      | 89        | 3.74      | D    |
+| 272–308 | Hormizd I to Hormizd II    | 4.20      | 88        | 3.70      | D    |
+| 309–378 | Shapur II                  | 4.25      | 94.5      | 4.02      | C    |
+| 379–456 | Ardashir II to Yazdgerd II | 4.25      | 92        | 3.91      | C    |
+| 457–483 | Peroz                      | 4.20      | 96        | 4.03      | C    |
+| 484–530 | Balash, Kavad I and Jamasp | 4.20      | 92.5      | 3.89      | C    |
+| 531–578 | Khusrau I                  | 4.15      | 91.5      | 3.80      | D    |
+| 579–651 | Hormizd IV to Yazdgerd III | 4.15      | 94        | 3.90      | C    |
+
+- **Silver:** [Gordus (1972)](https://www.osti.gov/servlets/purl/4699888), a report for the US Atomic Energy Commission, fig. 5: "silver fineness data for over 400 Sasanian coins", by neutrons, each coin plotted by king. The neutrons go through the whole coin, so corrosion matters little; a coin's reading is within 1–1.5% (p. 5). There is no table. The medians are derived from the plotted points, read to about 1%. From 579 the points crowd too closely to count, and 94% is the middle of the cloud.
+- **Weights:** [Alram's introduction](https://austriaca.at/3224-7inhalt1/alram_s021-045_einleitung.pdf) to the _Sylloge Nummorum Sasanidarum_ I for Ardashir I, with his silver; [Schindel's summary](https://austriaca.at/0xc1aa5572%200x0022a204.pdf) of volume III for 309–531: about 4.25 g, and under Peroz "1/4 siliqua" less (0.05 g, so 4.20 g, derived). These are weights meant at the mint. Coins that circulated are lighter, so the low end of the range starts from 3.9 g. For 240–308 no weight was found and Ardashir's is used. For 531–651 it is the average of the 30 coins in Hajivaliei and others (2008).
+- **Shapur I** struck drachms of 4–66% silver beside good ones: 17 of the 28 in fig. 5. They look poor, and Gordus calls them "obvious debased-looking issues". The value is the good coin's, and the range goes down to 22%, below which lie a quarter of the 28.
+- **Ardashir's first coins, as king of Fars** (before 224), were at 61%, on the Parthian model (Alram). They are outside the currency's years.
+- **Checked against:** 26 coins by X-ray in Khademi Nadooshan and Khazaie (2011), Table 2, 15 of Peroz by PIXE ([Sodaei and Agha-Aligol 2026](https://doi.org/10.36868/ejmse.2026.11.03.221), 84.97–97.33%), and Jozi and Saadatmehr (2024). These are surface readings and run from about 72% up. One is lower on average: 66 Sasanian coins at 86.43% (Oliaiy and others 2015). Corrosion and the copper at a coin's surface can lower such a reading, as with Khusrau II's coins above, so Gordus's whole-coin figures were preferred.
+- **Not read:** Bacharach and Gordus, "The Purity of Sasanian Silver Coins", _JAOS_ 92 (1972), pp. 280–283 (on JSTOR); Gariboldi and others, _Journal of Cultural Heritage_ 70 (2024), whose open copy refused the request; the Encyclopaedia Iranica's "Sasanian coinage", likewise.
+- **Links:** 1.4 Parthian drachms to the Sasanian in 224 (was 1.7), and 0.72 Sasanian drachm to the dirham of 698 (was 0.70).
 
 ## The yearly rebuild (2027-01-01, R-183)
 
