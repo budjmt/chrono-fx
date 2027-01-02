@@ -137,7 +137,8 @@ export const LOPES_2025 = (page: number, quote: string | string[]) =>
 export const PRISON_MONEY: Currency[] = [
 	{
 		id: 'X-BRC',
-		name: 'Pack of cigarettes (Carandiru prison, São Paulo)',
+		// No comma: the links in texts don't join words across one (currency-links.ts).
+		name: 'Pack of cigarettes (Carandiru prison)',
 		aliases: [
 			'cigarette',
 			'cigarettes',
@@ -145,6 +146,7 @@ export const PRISON_MONEY: Currency[] = [
 			'maço de cigarro',
 			'cigarro',
 			'Brazil',
+			'São Paulo',
 			'Casa de Detenção',
 			'prison',
 			'jail'
