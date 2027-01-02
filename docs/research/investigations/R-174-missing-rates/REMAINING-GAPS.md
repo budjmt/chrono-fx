@@ -79,3 +79,4 @@ None of these is free to read in full, as far as a search of the Internet Archiv
 | Kochnev, _Numizmaticheskaya istoriya Karakhanidskogo kaganata_ (2006) | `X-XEK` 1046–61, 1069–1138 | Silver in the dirham by decade | Library |
 | Hazard, _The Numismatic History of Late Medieval North Africa_ (1952) | `X-XHF` 1250–1574, now D and E | Dinar weights by ruler | Library |
 | Pankhurst, _An Introduction to the Economic History of Ethiopia_ (1961) | `X-ETS` 1520–1768, mostly E | Salt bars to the ounce of gold or the dollar, by year | Loan: `introductiontoec0000pank` |
+| Lin Man-houng, _China Upside Down_ (2006), the table of silver prices | `X-CNW` 1781–97, weak | The dated prices behind her yearly series | Library |

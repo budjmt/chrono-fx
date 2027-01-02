@@ -8347,11 +8347,24 @@ two coins passed alike (_Chōsen Ihō_ 1893, image 155), and Seoul's 646 coins t
 - **1865–69:** the same table gives 1,216, 1,227, 1,365, 1,302 and 1,577 for North China, which set the low end.
 - **The złoty (`X-PLO`), 1800–06, C:** Kruse's _Contorist_ (Hamburg, 1808), [p. 552](https://archive.org/details/10227426bsb/page/n581), read on the
   page image: 84 złoty, or 14 thalers, to the Cologne mark of fine silver, 2.784 g each. The Duchy of Warsaw's złoty of 1807 has the same.
-- **For 1796–99**, before this task's years: both sources cover them. Kruse's rate is that of Prussian Warsaw; Lin has about 1,080 cash in
-  1798 and 1,040 in 1799, where the app has 1,450 from one quotation in Jiangsu.
+- **Before 1800:** both sources also cover 1796–99. See the next section.
 - **Searched without result:** Morocco's mithqal and falus for 1823–36, 1855–58, 1863–69 and 1874–76, in US consular reports
   (_Commercial Relations_, 1856–77), _Hespéris-Tamuda_ 1969, and the travel books of Richardson, Hodgkin, Rohlfs, Maltzan, Hooker and Ball,
   Watson, Trotter and Stutfield. Next: Miège's _Le Maroc et l'Europe_ and Schroeter's _Merchants of Essaouira_, neither free to read.
+
+## The złoty of 1772–1799 and Chinese cash in 1798–99 (2027-01-02, R-200)
+
+From two leads of R-174. No year gained or lost a value; 28 złoty years go from E to C.
+
+- **The złoty (`X-PLO`), 1772–99, C.** It had been a straight line from 1771 to 1807. Now it follows the mint's own standards, with the Cologne mark at 233.856 g:
+  80 złoty to the fine mark from 1766 (Kruse 1808, p. 442, read on the [page image](https://archive.org/details/10227426bsb/page/n471)), 2.923 g each;
+  83½ from 15 March 1787, 2.801 g, and 84½ from 13 June 1794, 2.768 g ([Polish Wikipedia](https://pl.wikipedia.org/wiki/Monety_Stanis%C5%82awa_Augusta_Poniatowskiego)); and 84 in Prussian Warsaw, 1796–99, 2.784 g (Kruse, p. 552).
+  Kruse gives the 83½ too, among the coins taken in Austria, without a date.
+- **1766–71 left as they were:** Allen and Unger have 2.87 to 3.05 g from Lwów's grosz, where the standard gives 2.923.
+- **Chinese cash (`X-CNW`), 1798–99, D:** 1,080 and 1,040 to the tael, from the chart of Lin's series. For 1799 this replaces one quotation from Jiangsu (1,450), now the
+  low end of the cash's worth. Before 1801 the series puts together local prices, and is not the Zhili shop's ledger (Chen et al., appendix A.2, p. 59 of the file).
+- **Not used: Lin before 1798.** The line has no point for 1796–97, and from 1780 to 1793 it climbs by even steps of 15 to 20 a year, so those years are drawn between a few dates.
+  The app's 1781–94 rest on two quotations, from Sichuan (1791: 1,550) and from Fujian and Zhejiang (1794: 1,400), well above Lin's 1,100 to 1,150. Lin's book, with its dated prices, would settle it.
 
 ## A day's wage in England, year by year from 1800 (2027-01-02, R-174)
 

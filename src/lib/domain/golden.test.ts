@@ -4179,6 +4179,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-DZB', 1825, 'X-FRR', 1 / 1.85, 'B'],
 			['X-DZB', 1840, 'X-FRR', 1 / 1.8, 'C'], // in trade; 1.86 by the tariff
 			['X-CNW', 1807, 'XAG', 979 * (31.1034768 / 37.301), 'C'], // a village store's books, cash to the tael
+			['X-CNW', 1799, 'XAG', 1040 * (31.1034768 / 37.301), 'D'], // not one quotation from Jiangsu
 			['X-CNW', 1804, 'XAG', 930 * (31.1034768 / 37.301), 'D'], // Lin's series, off a chart
 			['X-CNW', 1839, 'XAG', 1670 * (31.1034768 / 37.301), 'D'],
 			['X-CNW', 1857, 'XAG', 1690 * (31.1034768 / 37.301), 'E'], // the sources disagree
@@ -10463,6 +10464,18 @@ describe('golden: the old Polish złoty by its silver (R-024, 2026-12-11)', () =
 		near(per(1550), 31.1035 / (0.77 * 30), 1e-3);
 		near(per(1730), 31.1035 / (0.101 * 30), 1e-3);
 		expect(run(100, 'X-PLO', 1550, 'GBP', 1550, 'cti')).toMatchObject({ ok: true, tier: 'C' });
+		// The last king's coins: 80, 83½ and 84½ to the Cologne mark, then 84 under Prussia (R-200).
+		for (const [year, count] of [
+			[1772, 80],
+			[1786, 80],
+			[1790, 83.5],
+			[1795, 84.5],
+			[1798, 84]
+		] as const) {
+			const r = run(1, 'X-PLO', year, 'XAG', year, 'cti');
+			expect(r, `${year}`).toMatchObject({ ok: true, tier: 'C' });
+			near(amount(r) * 31.1034768, 233.856 / count, 1e-4);
+		}
 		// 84 to the Cologne mark in Prussian Warsaw (R-174).
 		expect(run(100, 'X-PLO', 1800, 'GBP', 1800, 'cti')).toMatchObject({ ok: true, tier: 'C' });
 		near(amount(run(1, 'X-PLO', 1803, 'XAG', 1803, 'cti')) * 31.1034768, 233.856 / 84, 1e-4);

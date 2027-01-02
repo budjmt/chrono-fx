@@ -5677,6 +5677,20 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2027-01-02'
 		}
 	},
+	'wiki-poniatowski-coins': {
+		id: 'wiki-poniatowski-coins',
+		name: 'Polish Wikipedia: the coins of Stanisław August, 1766–1795',
+		url: 'https://pl.wikipedia.org/wiki/Monety_Stanis%C5%82awa_Augusta_Poniatowskiego',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			author: 'Wikipedia contributors',
+			title: 'Monety Stanisława Augusta Poniatowskiego',
+			publisher: 'Wikimedia Foundation',
+			url: 'https://pl.wikipedia.org/wiki/Monety_Stanis%C5%82awa_Augusta_Poniatowskiego',
+			retrieved: '2027-01-02'
+		}
+	},
 	'alvares-1881': {
 		id: 'alvares-1881',
 		name: 'Alvares: salt bars to the drachm of gold in Ethiopia, 1520–1527',
@@ -7789,7 +7803,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'chen-silver-2026': {
 		id: 'chen-silver-2026',
-		name: 'Chen, Li, Pang and Zi (2026), after Lin: cash to the tael of silver, 1800–1869',
+		name: 'Chen, Li, Pang and Zi (2026), after Lin: cash to the tael of silver, 1798–1869',
 		url: 'https://repository.graduateinstitute.ch/record/322177/files/HEIDWP24-2026.pdf',
 		license: '© the authors (free to read online); figures read off a chart and cited as facts',
 		ref: {
@@ -7806,7 +7820,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'kruse-1808': {
 		id: 'kruse-1808',
-		name: 'Kruse’s Hamburg handbook (1808): the złoty of Prussian Warsaw',
+		name: 'Kruse’s Hamburg handbook (1808): the złoty from 1766, and in Prussian Warsaw',
 		url: 'https://archive.org/details/10227426bsb',
 		license: 'Public domain (1808)',
 		ref: {
@@ -7814,7 +7828,7 @@ export const SOURCES: Record<string, Source> = {
 			author: 'Kruse, J. E.',
 			date: '1808',
 			title: 'Allgemeiner und besonders Hamburgischer Contorist',
-			detail: 'p. 552, “Warschau”',
+			detail: 'pp. 442, “Polen”, and 552, “Warschau”',
 			url: 'https://archive.org/details/10227426bsb/page/n581'
 		}
 	},

@@ -1280,13 +1280,13 @@ export const CONTEXT: Record<
 		tier: 'D',
 		tierNote: 'E for 1856–58, when the sources disagree by more than two to one.',
 		context:
-			'Chinese cash to the tael of silver in 20 of the years from 1800 to 1844 and in 1853–1869, read off a chart of Lin’s yearly series to the nearest ten. Until the 1840s the series is the ledger of a shop in Zhili province; later it puts together local prices. For 1801–40 the reading has a mean of 1,240.5, where the paper prints 1,241.4. Rates elsewhere could differ by a quarter or more.'
+			'Chinese cash to the tael of silver in 1798–99, in 20 of the years from 1800 to 1844 and in 1853–1869, read off a chart of Lin’s yearly series to the nearest ten. For 1801–40 the series is the ledger of a shop in Zhili province; before and after, it puts together local prices. For 1801–40 the reading has a mean of 1,240.5, where the paper prints 1,241.4. Rates elsewhere could differ by a quarter or more.'
 	},
 	'kruse-1808': {
 		group: 'fx',
 		tier: 'C',
 		context:
-			'The Polish złoty in 1800–1806, when Warsaw was Prussian: 84 to the Cologne mark of fine silver, six to the Prussian thaler. It is the coins’ silver, not an exchange rate.'
+			'The Polish złoty in 1772–1786, 80 to the Cologne mark of fine silver, and in 1796–1806, when Warsaw was Prussian: 84 to the mark, six to the Prussian thaler. It is the coins’ silver, not an exchange rate.'
 	},
 	'allen-2007': {
 		group: 'fx',
@@ -6305,6 +6305,12 @@ export const CONTEXT: Record<
 			'A history of Hungary’s coinage that weighed thousands of pennies and assayed a sample of each type. Its silver contents are the intended ones, a little above what worn coins hold. Kings struck several types, and few can be dated to a year.'
 	},
 
+	'wiki-poniatowski-coins': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The last king of Poland’s coins, with the dates on which the złoty was made lighter: 83½ to the Cologne mark of fine silver from March 1787, and 84½ from June 1794.'
+	},
 	'alvares-1881': {
 		group: 'fx',
 		tier: 'E',

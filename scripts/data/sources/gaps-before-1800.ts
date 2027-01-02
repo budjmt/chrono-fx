@@ -1370,7 +1370,72 @@ const HUNGARY: Found[] = [
 	)
 ];
 
+const PONIATOWSKI = (quote: string) => doc('plwiki-poniatowski-coins', quote);
+const LAST_ZLOTY: Found[] = [
+	{
+		id: 'X-PLO',
+		years: [1772, 1786],
+		grams: COLOGNE_MARK / 80,
+		tier: 'C',
+		source: 'kruse-1808',
+		how: 'The king’s coinage of 1766: 80 złoty to the Cologne mark of fine silver, 2.923 g each (derived, the mark at 233.856 g). It held until March 1787.',
+		cites: [
+			paged('kruse-1808', 'p. 442, “Polen”', '80 fl. Polni'),
+			PONIATOWSKI('zamiast dotychczasowych 80')
+		]
+	},
+	{
+		id: 'X-PLO',
+		years: [1787, 1793],
+		grams: COLOGNE_MARK / 83.5,
+		tier: 'C',
+		source: 'wiki-poniatowski-coins',
+		how: 'From 15 March 1787, 83½ złoty to the Cologne mark of fine silver: 2.801 g each (derived).',
+		cites: [PONIATOWSKI('ustanawiający bicie 83½ złotego polskiego z grzywny kolońskiej')]
+	},
+	{
+		id: 'X-PLO',
+		years: [1794, 1795],
+		grams: COLOGNE_MARK / 84.5,
+		tier: 'C',
+		source: 'wiki-poniatowski-coins',
+		how: 'By the ordinance of 13 June 1794, in Kościuszko’s rising, 84½ złoty to the Cologne mark of fine silver: 2.768 g each (derived). The paper money of 1794 is not counted.',
+		cites: [PONIATOWSKI('stopę menniczą 84½ złotego polskiego z grzywny kolońskiej')]
+	},
+	{
+		id: 'X-PLO',
+		years: [1796, 1799],
+		grams: COLOGNE_MARK / 84,
+		tier: 'C',
+		source: 'kruse-1808',
+		how: 'Warsaw under Prussia: 84 złoty, or 14 thalers, to the Cologne mark of fine silver, 2.784 g each (derived). The book is of 1808, and the rate is taken to hold from 1796.',
+		cites: [paged('kruse-1808', 'p. 552, “Warschau”', '84 Gulden')]
+	}
+];
+
+const CHEN = (page: number, quote: string) => book('chen-silver-2026', page, quote);
+/** Cash to the tael in Lin's yearly series, read off a chart to the nearest ten (R-174). */
+const LIN_1798 = (year: Year, cash: number, more = '', most = cash): Found => ({
+	id: 'X-CNW',
+	years: [year, year],
+	grams: 37.301 / cash,
+	...(most > cash ? { low: 37.301 / most, high: 37.301 / cash } : {}),
+	tier: 'D',
+	source: 'chen-silver-2026',
+	how: `About ${cash.toLocaleString('en-GB')} cash to the tael of silver in ${year}, read off a chart of Lin’s yearly series, which before 1801 puts together local prices.${more} At 37.301 g of silver to the tael, ${((37.301 / cash) * 1000).toFixed(1)} mg of silver a cash (derived).`,
+	cites: [
+		CHEN(59, 'neous historical documents reporting local market prices'),
+		CHEN(15, 'This figure plots the annual silver price in China')
+	]
+});
+const CASH_1798: Found[] = [
+	LIN_1798(1798, 1080),
+	LIN_1798(1799, 1040, ' A quotation from Jiangsu has 1,450.', 1450)
+];
+
 const OTHERS: Found[] = [
+	...LAST_ZLOTY,
+	...CASH_1798,
 	...VIENNA,
 	...HUNGARY,
 	...TRAVELLERS,
@@ -1799,6 +1864,8 @@ const REACH_TO: Record<string, number> = {
 
 /** Points these replace: the tūmān of 1552, whose gold coin "worth about 200 dinars" would make gold 5 times silver, and the ʿabbāsī's weights of 1695–1767, undated or carried, for which Album has dated standards. */
 const REPLACED: Record<string, Year[]> = {
+	// One quotation from Jiangsu, now in the note.
+	'X-CNW': [1799],
 	'X-HUA': [1105.5],
 	'X-IRT': [1552, 1706, 1720.5, 1746.5, 1759]
 };

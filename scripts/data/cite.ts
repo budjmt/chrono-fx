@@ -1572,6 +1572,17 @@ export const DOCS: Record<
 		text: 'https://archive.org/download/magyarpnztrt00hm/magyarpnztrt00hm_djvu.txt'
 	},
 
+	'kruse-1808': {
+		citation: 'Kruse, J. E. (1808). Allgemeiner und besonders Hamburgischer Contorist. Hamburg',
+		url: 'https://archive.org/details/10227426bsb',
+		text: 'https://archive.org/download/10227426bsb/10227426bsb_djvu.txt'
+	},
+	'plwiki-poniatowski-coins': {
+		citation: 'Polish Wikipedia, “Monety Stanisława Augusta Poniatowskiego”',
+		url: 'https://pl.wikipedia.org/wiki/Monety_Stanis%C5%82awa_Augusta_Poniatowskiego',
+		text: 'https://pl.wikipedia.org/wiki/Monety_Stanis%C5%82awa_Augusta_Poniatowskiego',
+		html: true
+	},
 	'alvares-1881': {
 		citation:
 			'Alvares, Narrative of the Portuguese Embassy to Abyssinia 1520–1527 (tr. Stanley, 1881)',
@@ -9558,6 +9569,13 @@ export const BOOKS = {
 		url: 'https://jaarboekvoormuntenpenningkunde.nl/jaarboek/2004/2004a.pdf',
 		file: '.cache/books/leyten-2004.pdf',
 		offset: 18
+	},
+	'chen-silver-2026': {
+		citation:
+			'Chen, T., Li, J., Pang, C. and Zi, Y. (2026). A Thirst for Silver (Graduate Institute, Geneva, HEIDWP24-2026)',
+		url: 'https://repository.graduateinstitute.ch/record/322177/files/HEIDWP24-2026.pdf',
+		file: '.cache/books/chen-silver-2026.pdf',
+		offset: 0
 	},
 	'album-2011': {
 		citation: 'Album, S. (2011). Checklist of Islamic Coins, 3rd edition',
