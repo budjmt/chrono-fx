@@ -231,8 +231,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-190](#r-190) | Wheat in Persia and Syria in their own coin, 300–700                             | P3  | open       |             | R-186                                        |
 | [R-191](#r-191) | Company scrip, camp money and prison money that have an exchange rate            | P3  | open       |             |                                              |
 | [R-192](#r-192) | National price indices that disagree with British prices, 1500–1914              | P2  | open       | Claude Code | R-179, R-185                                 |
+| [R-193](#r-193) | Months for the high-inflation periods that have only years                       | P2  | claimed    | Claude Code |                                              |
 
-Next free ID: **R-193**.
+Next free ID: **R-194**.
 
 ---
 
@@ -8683,3 +8684,15 @@ Each money was taken to dollars of 2019 two ways: by its own country's prices, a
 - **Slightly over four:** Prussia 1825 and 1850, Japan 1873–1895, France 1590.
 - **Wheat's region:** wheat is Constantinople's to 1176 and England's from 1177, and is about seven times dearer in the first. So any money reached through wheat jumps about sevenfold there. Whether each money should use its own region's wheat is the user's choice; it bears on [R-190](#r-190) too.
 - **The pound Scots, 1136–1208,** gives no result through British prices, though it has a rate: it is quoted in the pound, which has no silver before 1209. The English penny has.
+
+<a id="r-193"></a>
+
+### R-193 · Months for the high-inflation periods that have only years
+
+P2 · Suited to: any · Origin: the user's question, 2027-01-01 · [Brief](investigations/R-193-missing-months/TASK.md)
+
+**Claimed 2027-01-01 by Claude Code.**
+
+- **Question:** 77 of the app's 118 periods of high inflation have months, and 41 have only years. Which of the 41 have a source for monthly prices or exchange rates?
+- **Not part of this:** the Łódź ghetto mark ([R-191](#r-191)).
+- **Acceptance:** each of the 41 has months, with source, tier and test, or is recorded as searched, with what was searched and why it has none.
