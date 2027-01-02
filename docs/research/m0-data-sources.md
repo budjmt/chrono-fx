@@ -7965,3 +7965,56 @@ mean (derived).
   D. `X-AUC` 1800–08 and 1810: sterling "usually at a premium of 20 per cent" (Butlin 1953, p. 103), D. `X-LKR` 1794 and 1797–99,
   midway, D. `X-VCC` 1798 at its coin par, D. `X-USH` 1798, the rate of 1796–97, D. `X-MUL` 1797–1803 in coin, 10 to the dollar
   (`collector-currencies.ts`), D. `X-FRM` 1797, E: about 2% of face (White, _Fiat Money Inflation in France_).
+
+## English wheat in 1157–1176, and the step at 1177 (2027-01-02, R-198)
+
+Nothing in the data has changed. The choice is the user's ([R-198](BACKLOG.md#r-198)).
+
+**Found:** the Pipe Rolls have priced purchases of wheat before 1177, the year the app's English wheat starts. R-088 began there, as the rolls of earlier years are printed in record type and a search for "frumenti" misses them: the scans have "frumti", "fruinti" or "fruiriti".
+
+| Year | Purchases | Seams | Median a seam | Range       | Silver a hectolitre |
+| ---- | --------- | ----- | ------------- | ----------- | ------------------- |
+| 1157 | 2         | 426   | 25.7d.        | 20.0–31.3d. | 12.3 g              |
+| 1165 | 4         | 3,358 | 10.5d.        | 9.0–11.0d.  | 5.0 g               |
+| 1166 | 1         | 160   | 21.5d.        | 21.5–21.5d. | 10.3 g              |
+| 1167 | 5         | 280   | 24.0d.        | 20.0–25.3d. | 11.5 g              |
+| 1168 | 3         | 80    | 15.3d.        | 15.3–25.1d. | 7.3 g               |
+| 1169 | 3         | 140   | 11.7d.        | 11.5–12.6d. | 5.6 g               |
+| 1170 | 2         | 70    | 17.8d.        | 17.7–17.9d. | 8.5 g               |
+| 1171 | 14        | 2,802 | 19.6d.        | 13.9–22.1d. | 9.4 g               |
+| 1172 | 12        | 3,500 | 18.1d.        | 15.0–24.0d. | 8.7 g               |
+| 1173 | 25        | 2,523 | 22.4d.        | 14.4–40.3d. | 10.7 g              |
+| 1174 | 10        | 1,100 | 26.6d.        | 10.5–52.0d. | 12.7 g              |
+| 1175 | 1         | 5     | 52.0d.        | 52.0–52.0d. | 24.9 g              |
+| 1176 | 1         | 20    | 48.0d.        | 48.0–48.0d. | 23.0 g              |
+
+- **How (derived):** as for 1177–1185: a seam of 8 Winchester bushels and 1.35 g of silver a penny. They would be D, and 1175 and 1176 rest on one small purchase each.
+- **Read:** archive.org's texts of the Pipe Roll Society's volumes 8, 9, 11–13, 15, 16, 18, 19, 21, 22 and 25, and Hunter's edition of 1844 for 1157 (pp. 93 and 101). Public domain.
+- **Checked on the page images:** every purchase of 1157, 1165, 1166, 1168–1170 and 1175, and two of 1174. The rest are from the scans' text, whose Roman numerals are often misread. Each must be checked before use.
+- **1157:** Hereford's sum is in blanched money, and Kent's includes one seam of beans. **1165:** Oxfordshire and Berkshire each have 1,000 seams for the same sum. It may be one purchase entered twice. Without one of them the median is 10.0d.
+- **Left out:** 1160 and 1162, whose sums include other goods or carriage. None was found for 1158, 1159, 1161, 1163 and 1164. The roll of 1130 has wheat but no price for it alone.
+- **1173 and 1174** are years of war, and the wheat was for castles.
+
+**The step at 1177 is a difference between regions.** English wheat of 1157–1174 is mostly 5 to 13 g of silver a hectolitre, so 1177's 6.9 g is ordinary for England. Constantinople about 1170 is 77 g and Crete in 1176 is 49 g. Cairo agrees with them: Pamuk and Shatzmiller (2014, [Table 2, p. 202](https://history.uwo.ca/people/docs/maya-shatzmiller-docs/07-Plagues-Wages-and-Economic-Change.pdf)) give a "normal" price of 0.0143 dinar a kilogram for 1160, about 4.7 g of gold or 51 g of silver (derived, at 77.2 kg a hectolitre, 4.25 g a dinar and the app's 10.8 of silver to gold). Their Baghdad is 0.0083, about 29 g.
+
+**What it does to England's own money.** Up to 1176 the pound is valued through Constantinople's wheat. In dollars of 2019, through British prices:
+
+| One pound in            | 1100  | 1150  | 1160  | 1170  | 1176  | 1180  |
+| ----------------------- | ----- | ----- | ----- | ----- | ----- | ----- |
+| Now                     | 1,531 | 588   | 510   | 414   | 658   | 2,415 |
+| English wheat from 1157 | 2,125 | 2,400 | 3,651 | 3,764 | 1,396 | 2,415 |
+
+**Options tested,** for an ounce of silver in dollars of 2019:
+
+| Option                                                      | 1100 | 1150 | 1157 | 1165 | 1170 | 1176 | 1177 | 1200 |
+| ----------------------------------------------------------- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
+| Now                                                         | 157  | 60   | 52   | 44   | 40   | 63   | 448  | 209  |
+| A. Average within 25 years, prices as now                   | 157  | 40   | 159  | 192  | 198  | 214  | 219  | 191  |
+| B. English wheat from 1157, 1074–1156 joined from Miletos's | 218  | 247  | 251  | 613  | 362  | 134  | 448  | 209  |
+| C. B, averaged within 25 years                              | 218  | 342  | 321  | 315  | 306  | 292  | 292  | 192  |
+
+- **The average** weights each price by nearness and tier (C 3, D 2, E 1). It is for wheat as a carrier of value through time; "in wheat" would keep each year's own price.
+- **Year-to-year moves of more than 1.3 times, 600 BCE to 1208:** 44 now, 6 with A, 49 with B, 3 with C. B alone replaces one false step with England's real harvests.
+- **B's cost:** the prices of 1170 and 1176 are dropped. Byzantine, Egyptian and Seljuk money of 1157–1176 would be measured in English wheat, a fifth as dear as theirs, as it already is from 1177. The hyperpyron of 1170 goes from $51 to $461, against $314 in 1180 either way.
+- **B joins two regions** over 1074–1156 (E): Miletos in 1073 (15 g) and England in 1157 (12.3 g). Without the join those years have no result.
+- **Not found:** Farmer's prices ("Some price fluctuations in Angevin England", 1956) in an open copy; a wheat price for 1100–1176 from Genoa or Sicily.
