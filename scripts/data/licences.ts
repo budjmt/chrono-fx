@@ -519,6 +519,7 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 	old(1893, 'event-motta-1893'),
 	old(1888, 'event-mulazzani-1888'),
 	old(1893, 'lineage-chalmers-1893'),
+	old(1900, 'lineage-n314'), // Stein's Rājataraṅgiṇī, p. 310 (R-175)
 	old(
 		1895,
 		'lineage-bullock-1895',

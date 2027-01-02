@@ -3094,10 +3094,11 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			'Previously the price of a Khāri amounted to 200 Dinnāras on the average in good years, and at a time of famine rose as high as 1050 Dinnāras.',
 			'500 Dinnāras for the Khāri are referred to as the price at famine rates in the time of Harṣa. As late as the reign of Zainu-l-‘ābidīn (A.D. 1420-70) 300 Dinnāras were the price in ordinary years'
 		]),
-		STEIN(
-			314,
-			'It must be assumed that the work had remained for centuries in uninterrupted use as a practical manual. As it does not show a trace of any other system of reckoning, it clearly proves that the identical system of account continued from the time of Hindu rule well into the seventeenth century.'
-		),
+		STEIN(314, [
+			'It must be assumed that the work had remained for centuries in uninterrupted use as a practical manual.',
+			'it does not show a trace of any other system of reckoning',
+			'the identical system of account continued from the time of Hindu rule well into the seventeenth century.'
+		]),
 		STEIN(310, [
 			'100 sāsnūs = 1 lakh, which, according to the imperial estimate, is equal to one thousand dāms.',
 			'Forty dāms were in Akbar’s time equivalent to one rupee'
@@ -3115,7 +3116,9 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			'J. N. Postgate, The Governor’s Palace Archive (1973), p. 25',
 			'https://www.bisi.ac.uk/wp-content/uploads/publications/CTN2_book.pdf',
 			[
-				'in contrast to the seventh century when silver is undoubtedly the standard medium of currency, although copper was still fairly commonly used, in the texts of the early eighth century copper is very much more common than silver.',
+				'in the texts of the early eighth century copper is very much more common than silver.',
+				'we have thirty-four instances of copper or bronze',
+				'to three instances of silver',
 				'Consequently we are justified in stating that in most of the eighth century copper was the standard medium of currency'
 			]
 		),
