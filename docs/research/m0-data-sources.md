@@ -3231,7 +3231,7 @@ Grams of silver a hectolitre are derived, at 8.33 g a shekel, 300 litres a gur a
 
 - **2032 BCE is E for three reasons:** it is one account; its editor converted a price in copper into silver; and the year (Šu-Suen's 6th, from 2037 BCE) is
   derived. The same account has barley at 0.43 še a litre against wheat's 0.71, so wheat is 1.65 times barley, the ratio of the boundary stone of about 964 BCE.
-- **Wheat from barley now starts in 2100 BCE** (E), at 1.65 times Ur III's norm and Samsu-iluna's prices. Before 2100 BCE the barley norm is itself carried back, so no wheat is made of it. Since 2027-01-01 barley itself carries those years to England ([R-179](#barley-to-england-about-1270-2027-01-01-r-179)).
+- **Wheat from barley now starts in 2100 BCE** (E), at 1.65 times Ur III's norm and Samsu-iluna's prices. (Since 2027-01-01, twice the norm for 2100–2004 BCE: [below](#why-babylonia-has-so-few-wheat-prices-2027-01-01-r-090).) Before 2100 BCE the barley norm is itself carried back, so no wheat is made of it. Since 2027-01-01 barley itself carries those years to England ([R-179](#barley-to-england-about-1270-2027-01-01-r-179)).
 - **699 CE:** Ashtor has ⅛ dinar an irdabb. Bell gives 20 artabas a solidus twice (p. xxxviii, and the note to P.Lond. 1335, line 11), naming the papyrus. Bell's is the value and Ashtor's the
   range's low end. Bell's rates of 706–707, 709 and 715–716 equal Ashtor's 1/12, 1/13 and 1/10.
   So for those rows Ashtor's irdabb is the artaba: they are now D, cited to Bell, without his 109.7 kg as the range's other end. The values are unchanged. 743 and the century's average stay E, with it.
@@ -7601,3 +7601,25 @@ Journal de Monaco and gouv.mc refuse scripts.
 - **`X-KRJ`, mended:** the quote on the nickels of 1905 began after its year and its amount. It now has the whole sentence (Dai-Ichi Ginko 1909, p. 107, page image).
 - **`X-GHA`:** Bosman writes a century before the page's first year, and is dated in the citation. His "Angel" is a sixteenth of an ounce (p. 85), the same weight as the ackie.
 - **`X-GHA`, left out:** Cruickshank gives sums in ackies for people held in pawn for debt. The app uses no price of a person.
+
+## Why Babylonia has so few wheat prices (2027-01-01, R-090)
+
+The user asked. In short: Babylonians grew, ate and priced barley.
+
+- **Wheat was a minor crop.** "The main cereal crop was barley. Wheat, which is less salt tolerant, was of minor importance; even emmer appears more often in the sources" (Jursa 2010, p. 318, page image). Van der Spek and van Leeuwen's book gives the same cause: "wheat was slowly replaced by barley in Babylon" as the soil turned salty (2015, p. 510, e-book).
+- **The tablets show it.** In the transliterations of the Cuneiform Digital Library Initiative (135,256 texts, a copy in the cache), barley by the _gur_ stands in 18,340 lines, emmer in 1,502 and wheat in 513 (a count by pattern, so approximate). Two thirds of the wheat is from about 2100–2000 BCE.
+- **The long price series leaves it out.** The astronomical diaries record "barley, dates, sesame, cress, kasû, and wool" (Pirngruber 2012, p. 5). They are "our only source on the costs of daily necessities" in the Hellenistic period (p. 25).
+- **Under the Sasanians little is left to read.** The Talmud has four prices of wheat, which Sperber finds "not susceptible of very satisfactory analysis" (thesis, p. 291, page image). Only Abaye's, four _griva_ to the _zuz_, is a market price ([R-186](#late-antique-wheat-300700-2027-01-01-r-186)).
+- **Later Iraq does have them:** "we actually have wheat prices in the ninth century AD as compared to the first centuries BC when only date and barley prices are reported" (the same, p. 518). The app has none of them yet.
+
+**Changed: wheat in 2100–2004 BCE is twice barley's price, not 1.65 times** (E): 5.55 g of silver a hectolitre, where it was 4.58 (**derived**). The range is 1.65 to 2.5 times.
+
+- **Twice:** "wheat is converted to unprocessed barley at a rate of 1:2" (Englund 2012, p. 446, page image). The account he cites, TCL 5, 5670 ([P131741](https://cdli.earth/artifacts/131741)), totals 308 _gur_, 3 _barig_, 3 _ban_ and 8 _sila_ of barley. Its entries reach that only with wheat counted twice (checked). MVN 17, 4 ([P119650](https://cdli.earth/artifacts/119650)) adds the same amount again as wheat's "conversion barley".
+- **2.5 times:** NATN 563, a list from Nippur ([P121261](https://cdli.earth/artifacts/121261)): "3(ban2) gig ku3-bi igi-4(disz)-gal2", 30 litres of wheat, its silver a quarter of a shekel. That is 120 litres a shekel, 6.94 g a hectolitre (**derived**). It has no date, so it sets the range and no year's price.
+- **1.65 times:** the merchant's account of 2032 BCE (Snell), which keeps its own year. Its price, 3.29 g, is a little below the range's low end, 3.82 g, because its barley was cheap too.
+- **Kept:** 1.65 for 2003–1551 and 1069–416 BCE. No text of those years was found to replace the boundary stone's ratio.
+- **Side effect:** a shekel of 2101 BCE, which goes by barley, now comes to 1.47 times one of 2100 BCE, which goes by wheat. It was 1.21.
+
+**Searched, and no other price of wheat in silver found:** every line of the CDLI copy that measures wheat (_gig_, _gig-ba_, _kibtu_, _aršātum_; 1,118 lines in 550 texts) and has silver within two lines, outside literary and medical texts; Farber 2021; Jursa 2010; Pirngruber 2012; van der Spek and others 2015. NATN 618's _gig_, at 5 and 15 _sila_ a shekel, is among aromatics, and is not taken for wheat. Jursa's table has emmer at 2 shekels for 72 litres (BM 25632, p. 638), without a date.
+
+**Anatolia, not used:** the letters and accounts of the Assyrian merchants at Kanesh, about 1900 BCE, do price wheat. One account (kt 88/k 71, [P391081](https://cdli.earth/artifacts/391081)) pays 6⅔ shekels for 4 sacks of wheat and 7 shekels less 15 grains for 6 sacks of barley, a ratio of 1.45 (**derived**). These are another country's prices, in a sack whose size needs a source: [R-194](BACKLOG.md#r-194).

@@ -4507,7 +4507,7 @@ describe('golden: in wheat (M5)', () => {
 			near(pounds() / rate, 1.37, 0.02);
 			// So a shekel isn't worth several times as much on the other side of 2100 BCE.
 			const next = amount(run(1, 'X-XBS', -2099, 'USD', 2020, 'gb'));
-			near(amount(r) / next, 1.21, 0.02);
+			near(amount(r) / next, 1.47, 0.02);
 		});
 
 		it('leaves “In barley” to the Near East', () => {
@@ -7394,8 +7394,18 @@ describe('golden: wheat in Mesopotamia before 1595 BCE (R-088, R-090)', () => {
 		expect(wheat(-2031)).toMatchObject({ ok: true, tier: 'E' });
 	});
 
-	it('takes the other years from barley, at 1.65 times it (E), from 2100 BCE', () => {
-		near(grams(-2030), (1.65 * 8.33) / 3, 1e-4);
+	it('takes 2100–2004 BCE from barley at twice it, as the accounts of the time count wheat (E)', () => {
+		for (const y of [-2099, -2050, -2030, -2003]) near(grams(y), (2 * 8.33) / 3, 1e-4);
+		const a = history.fx['X-XWT']!.anchors!.find((x) => x.year === -2051)!;
+		// The range: 1.65 to 2.5 times barley's own, 240 to 360 litres a shekel. It holds the Nippur
+		// list's 120 litres of wheat a shekel, which is 2.5 times the norm.
+		near(31.1034768 / a.low!, (2.5 * 833) / 240, 1e-4);
+		near(31.1034768 / a.high!, (1.65 * 833) / 360, 1e-4);
+		near((2.5 * 833) / 300, 833 / 120, 1e-9);
+	});
+
+	it('takes the later years from barley, at 1.65 times it (E)', () => {
+		near(grams(-2002), (1.65 * 8.33) / 3, 1e-4);
 		near(grams(-1743), (1.65 * 0.465 * 8.33) / 3, 1e-4);
 		near(grams(-1600), (1.65 * 8.33) / 3, 1e-4);
 		near(grams(-732), (1.65 * 8.33) / 1.08, 1e-4);

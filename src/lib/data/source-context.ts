@@ -2614,7 +2614,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'Barley’s price in silver before Babylon’s recorded prices: the Ur III norm, a shekel of about 8.33 g for 300 litres (D under Ur III, 2100–2004 BCE), carried from 2600 to 583 BCE as the law codes’ shekel-or-gur keeps it (E).'
+			'Barley’s price in silver before Babylon’s recorded prices: the Ur III norm, a shekel of about 8.33 g for 300 litres (D under Ur III, 2100–2004 BCE), carried from 2600 to 583 BCE as the law codes’ shekel-or-gur keeps it (E). For 2100–2004 BCE wheat is taken as twice barley’s price (E), as the accounts of the time count it.'
 	},
 	'ross-2023': {
 		group: 'fx',

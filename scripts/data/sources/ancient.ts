@@ -7607,6 +7607,22 @@ const ur3Wheat = (): AncientAnchor => ({
  * 614–574, 571, and 509–494 BCE at Persepolis.
  */
 const WHEAT_PER_BARLEY = { low: 1.5, mid: 1.65, high: 1.8 };
+/**
+ * Under Ur III, 2100–2004 BCE, its own evidence (2027-01-01): the accounts count wheat as twice its
+ * volume of barley (Englund 2012; TCL 5, 5670's barley total adds up only so). The range is from the
+ * account of 2032 BCE, 1.65, to an undated list from Nippur, NATN 563, at 120 litres a shekel,
+ * which is 2.5 times the norm's barley (derived).
+ */
+const UR3_WHEAT_PER_BARLEY = { low: 1.65, mid: 2, high: 2.5 };
+const UR3_LAST: Year = -2003;
+const UR3_WHEAT_CITES = [
+	book('englund-2012', 446, 'wheat is converted to unprocessed barley at a rate of 1:2'),
+	read(
+		'NATN 563 (Nippur, Ur III, undated), transliteration in the Cuneiform Digital Library Initiative, P121261 (public domain); published by Owen (1982)',
+		'https://cdli.earth/artifacts/121261',
+		'3(ban2) gig ku3-bi igi-4(disz)-gal2'
+	)
+];
 const BARLEY_WHEAT_FROM: Year = -2099;
 const BARLEY_WHEAT_TO: Year = -415;
 /**
@@ -7641,17 +7657,25 @@ async function babylonWheatFromBarley(
 			const grams = TROY_OUNCE / b.value;
 			const cheap = TROY_OUNCE / (b.high ?? b.value);
 			const dear = TROY_OUNCE / (b.low ?? b.value);
-			const wheat = grams * WHEAT_PER_BARLEY.mid;
+			const ur3 = b.year + b.span <= UR3_LAST;
+			const ratio = ur3 ? UR3_WHEAT_PER_BARLEY : WHEAT_PER_BARLEY;
+			const wheat = grams * ratio.mid;
+			const years = b.span
+				? `${Math.round(1 - b.year + b.span)}–${Math.round(1 - b.year - b.span)}`
+				: `${1 - b.year}`;
+			const why = ur3
+				? `times 2, as the accounts of the time count wheat (derived). The range runs from 1.65 times, in an account of 2032 BCE (Snell 1982, pp. 138 and 140), to 2.5 times: an undated list from Nippur has 30 litres of wheat for a quarter of a shekel. ${UR3_WHEAT_CITES.map(citeText).join(' ')}`
+				: `times 1.65 (1.5–1.8, the two grains’ ratio on a boundary stone of about 964 BCE; derived). ${b.year < -1594 ? 'An account of 2032 BCE has the same ratio, 0.71 to 0.43 še of silver a litre (Snell 1982, pp. 138 and 140). No other wheat price was found for these years.' : 'No wheat price survives for these years.'} ${citeText(WESZELI_WHEAT_CITES[0]!)} ${citeText(WESZELI_BARLEY_CITES[0]!)}`;
 			return {
 				year: b.year,
 				span: b.span,
 				value: perOunce(wheat),
-				low: perOunce(dear * WHEAT_PER_BARLEY.high),
-				high: perOunce(cheap * WHEAT_PER_BARLEY.low),
+				low: perOunce(dear * ratio.high),
+				high: perOunce(cheap * ratio.low),
 				tier: 'E',
 				region: 'Mesopotamia',
 				source: b.source,
-				note: `Wheat in Mesopotamia, ${b.span ? `${Math.round(1 - b.year - b.span)}–${Math.round(1 - b.year + b.span)}` : 1 - b.year} BCE, from barley: ${wheat.toFixed(1)} g of silver a hectolitre, barley’s ${grams.toFixed(1)} g that year times 1.65 (1.5–1.8, the two grains’ ratio on a boundary stone of about 964 BCE; derived). ${b.year < -1594 ? 'An account of 2032 BCE has the same ratio, 0.71 to 0.43 še of silver a litre (Snell 1982, pp. 138 and 140). No other wheat price was found for these years.' : 'No wheat price survives for these years.'} ${citeText(WESZELI_WHEAT_CITES[0]!)} ${citeText(WESZELI_BARLEY_CITES[0]!)} Barley: ${b.note}`
+				note: `Wheat in Mesopotamia, ${years} BCE, from barley: ${wheat.toFixed(1)} g of silver a hectolitre, barley’s ${grams.toFixed(1)} g that year ${why} Barley: ${b.note}`
 			};
 		});
 }
