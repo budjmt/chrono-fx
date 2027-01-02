@@ -362,6 +362,17 @@ export const HISTORIES: History[] = [
 				])
 			),
 			en(
+				read(
+					'Young, A. (1915). Travels in France & Italy during the Years 1787, 1788 and 1789. London: Dent, pp. 220 and 301 (read on the page images)',
+					'https://archive.org/details/travelsinfrancei00younuoft',
+					[
+						'Take a post-chaise to Nice: cross the Var, and bid adieu for the present to France.',
+						'Arrive in time for dinner at the table d’hôte, hotel de quatre nations, and agree with the master of it for my apartment, which is exceedingly good, and dinner and supper at 5 Piedmontese livres a-day, that is 5s. Here I am, then, in the midst of another people, language, sovereignty, and country',
+						'We had arranged our journey to arrive early at Chambery, for an opportunity to see what is most interesting in a place that has but little. It is the winter residence of almost all the nobility of Savoy. The best estate in the duchy is not more than 60,000 Piedmontese livres a year (£3000), but for 20,000 livres they live en grand seigneur here.'
+					]
+				)
+			),
+			en(
 				book('kelly-cambist-1821', 339, [
 					'Accounts are kept here in Lire, Soldi, and Denari, Piedmontese currency.',
 					'The Carlino passes for 120 Lire, and the Doppia for 24 Lire, Piedmontese currency.',
@@ -3181,6 +3192,16 @@ export const HISTORIES: History[] = [
 					'Como los deudores eran libres de satisfacer las costas judiciales, los derechos reales y los aranceles eclesiásticos en cualquier especie monetizada',
 					'Pagándose los aranceles y derechos incluso con gallinas también se obtenían jugosas diferencias.'
 				])
+			),
+			en(
+				read(
+					'Dobrizhoffer, M. (1822). An Account of the Abipones, an Equestrian People of Paraguay (trans. from Latin, Vol. 1). London: John Murray, pp. 216–217 (read on the page images; the author was a Jesuit missionary there in 1749–67)',
+					'https://archive.org/details/accountofabipone01dobr_0',
+					[
+						'Horses, mules, oxen, sheep, tobacco, cotton, the herb of Paraguay, sugar, salt, various kinds of grain, fruits, vegetables, the skins of animals, &c. are used instead of money in Paraguay; with these all necessaries are purchased, and the usual stipends and taxes paid to the bishops, priests and governours, especially in the district of Asumpcion. The prices of all natural productions are regulated by the magistrates, and are diligently learnt and observed both by the seller, and the purchaser.',
+						'The Indians in the towns entrusted to our charge are entirely unprovided with money, and the Jesuits likewise, except that we had fourteen silver pieces, or as many rials, or medios reales de plata, in every town. For these pieces of money, according to the custom of the Spanish church, in public weddings, are given by the parish priest to the bridegroom, and by him to the bride, as a dowry, but are afterwards returned again to the priest, that the same money, and the same nuptial rings, may serve over and over again.'
+					]
+				)
 			)
 		]
 	},
@@ -6118,6 +6139,16 @@ export const HISTORIES: History[] = [
 					'Cape Verdean escudo',
 					'The escudo became the currency of Cape Verde in 1914. It replaced the Cape Verdean real at a rate of 1000 réis = 1 escudo. Until 1930, Cape Verde used Portuguese coins, although banknotes were issued by the Banco Nacional Ultramarino specifically for Cape Verde beginning in 1865.'
 				)
+			),
+			pt(
+				read(
+					'ECO and Lusa, “O euro anda por cá, mas o escudo (ainda) anda por aí” (29 June 2025)',
+					'https://eco.sapo.pt/reportagem/o-euro-anda-por-ca-mas-o-escudo-ainda-anda-por-ai/',
+					[
+						'“Já temos 50 anos de independência e o nosso escudo é a nossa marca”, diz Valita Moniz, 53 anos, que vende verduras há três décadas no Mercado Municipal da Praia. Enquanto vai ajeitando as cebolas e as batatas sobre a banca, Valita faz as contas de cabeça e salta para os “contos” a partir dos mil escudos',
+						'“Por aqui também aparecem euros, sobretudo com os turistas, mas trocamos logo. No dia-a-dia, vendemos com escudos”, acrescenta Valita. “Ainda me lembro de quando se falava em tostões, antes da independência”, diz Inês Moreira, vendedora de 58 anos'
+					]
+				)
 			)
 		]
 	},
@@ -7015,7 +7046,18 @@ export const HISTORIES: History[] = [
 					'South Vietnamese đồng',
 					'Following the defeat of South Vietnam by North Vietnamese forces, the first đồng was replaced by a new currency, known as the "liberation đồng", at a rate of 1 liberation đồng = 500 first đồng on September 22, 1975. The liberation đồng circulated until May 2, 1978, when the two Vietnamese currencies merged and the liberation đồng was replaced by the new Vietnamese đồng at a rate of 1 new đồng = 0.8 liberation đồng.'
 				)
-			)
+			),
+			{
+				lang: 'vi',
+				cite: read(
+					'Hà Minh Thảo, “Ba lần đổi tiền”, Radio Free Asia, 24 April 2015 (the author kept the accounts at an exchange desk in Saigon)',
+					'https://www.rfa.org/vietnamese/SpecialTopic/40years-april30/change-money-haminhthao-04242015124546.html',
+					[
+						'Lúc 2 giờ ngày 22.09.1975, đài loan tin về quy định đổi tiền và kéo dài thời gian giới nghiêm đến 11 giờ sáng. Thời gian đổi tiền sẽ bắt đầu vào lúc 11 cho đến 23 giờ cùng ngày, tức chỉ có 12 giờ đồng hồ để hoàn thành việc thu và đổi tiền.',
+						'Khi đồng bào trở lại nộp đơn, tôi đọc xét và ghi sổ kế toán, tiền cũ được Thủ quỹ tiền cũ nhận, đếm đúng với số khai, cắt góc tờ giấy bạc và lưu lại. Sau đó, Thủ quỹ tiền mới giao những tờ giấy bạc mới cho khách'
+					]
+				)
+			}
 		]
 	},
 	{
@@ -9257,6 +9299,16 @@ export const HISTORIES: History[] = [
 				doc(
 					'enwiki-rwandan-franc',
 					'The Belgian Congo franc became the currency of Rwanda in 1916 after Belgian forces occupied Rwanda, replacing the German East African rupie. Rwanda used the currency of the Belgian Congo until 1960, when the Rwanda and Burundi franc was introduced. Following its independence in 1962, Rwanda began issuing the Rwandan franc in 1964.'
+				)
+			),
+			en(
+				read(
+					'Francis, D. R., “More Than High Finance”, The Christian Science Monitor, 5 October 1994',
+					'https://www.csmonitor.com/1994/1005/05203.html',
+					[
+						'Sitting next to me, waiting to confirm a departing flight, the minister of finance of Rwanda, Marc Rugenera, has a problem: His government has no paper currency. “All the bills have been stolen,” he says.',
+						'The stacks of currency are now held by the Commercial Bank of Zaire, with access denied to both the old and the new government. “We hope they will give back those bills,” Mr. Rugenera says. “If not, we will put out a new currency.”'
+					]
 				)
 			)
 		]
@@ -14252,6 +14304,16 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-INJ',
 		excerpts: [
+			en(
+				read(
+					'Lawrence, W. R. (1895). The Valley of Kashmír. London: Henry Frowde, p. 242 (read on the page image)',
+					'https://archive.org/details/valleyofkashmir00lawr',
+					[
+						'There are three different rupees in currency in Kashmír besides the British rupee.',
+						'The Nának Shahi rupee is passing out of circulation, and the British, or double rupee as it is called, is becoming more and more the coin of the country. The villagers, however, still make their calculations in Khám or Chilki rupees, and great confusion is caused, unless one carefully prefaces an inquiry into prices by a distinct understanding as to the value of the rupee. I have always found the Chilki rupee of 10 annas the best and easiest basis of calculation.'
+					]
+				)
+			),
 			en(
 				read(
 					'Khajuria, A. “Demonetisation of Jammu & Kashmir Currency: 1898”. Daily Excelsior, 1 December 2024',

@@ -464,6 +464,36 @@ export const NOTES: Note[] = [
 		]
 	},
 	{
+		id: 'RWF',
+		text: 'The government that fled in July 1994 took the central bank’s notes with it. The genocide against the Tutsi had been carried out under that government. Its prime minister, Jean Kambanda, was later sentenced to life in prison by the United Nations’ tribunal for Rwanda. In January 1995 the new authorities replaced most of the old notes.',
+		cites: [
+			read(
+				'United Nations, Outreach Programme on the 1994 Genocide against the Tutsi in Rwanda, “Historical background”',
+				'https://www.un.org/en/preventgenocide/rwanda/historical-background.shtml',
+				'The court convicted the Prime Minister during the genocide Jean Kambanda, to life in prison.'
+			),
+			read(
+				'KT Press (Kigali), “Why Rwanda’s Central Bank Will Never be Looted Empty Like Habyarimana and Cronies Did” (October 2026)',
+				'https://www.ktpress.rw/2026/10/why-rwandas-central-bank-will-never-be-looted-empty-like-habyarimana-and-cronies-did/',
+				[
+					'In July 1994, as the Rwandan Patriotic Front (RPF) took control of Kigali and the government forces and interim authorities retreated toward the country’s borders',
+					'When the previous government fled, it did not leave the National Bank of Rwanda with the resources normally expected of a central bank. It took the cash.',
+					'In January 1995, the authorities issued a large quantity of new banknotes to replace most of the old notes.'
+				]
+			)
+		]
+	},
+	{
+		id: 'X-VNL',
+		text: 'On 22 September 1975 each family could exchange up to 100,000 old đồng, at 500 to 1. Another 100,000 could be paid into a blocked account. Anything above that became worthless.',
+		cites: [
+			doc(
+				'liganda-south-vietnam',
+				"Per family a maximum of 100'000 Dong (1955) were exchanged, another 100'000 Dong (1955) could be deposited on a blocked account, excess cash was invalidated"
+			)
+		]
+	},
+	{
 		id: 'X-ESR',
 		text: 'The real de vellón was reformed several times while people went on counting in it, so it is one currency here. In 1809 Joseph Bonaparte’s government made it the unit of account for gold and silver alike. The decree of 15 April 1848 made it a decimal unit of 10 décimas. In 1854 silver coins were made lighter, and copper coins of 5, 10 and 25 céntimos (hundredths of a real) were first struck. The maravedí was still struck in copper until 1855, when it ended as a unit of account. In 1864 the escudo of 10 reales took the real’s place.',
 		cites: [

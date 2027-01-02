@@ -7854,3 +7854,20 @@ The [report](investigations/R-193-missing-months/REPORT.md) lists each period, i
 - **After 1150 nothing tests it** but dear years: Egypt in 1154–1160 and Damascus in 1154.
 - **Left out:** Aleppo in 1146, about 1.2 g, which is called cheap; 1.3 dinars in Egypt early in the 12th century, as the measure isn't given.
 - **Still wanted:** a Byzantine price between 1074 and 1169.
+
+## Wedding coins, a night in Nice and Rwanda's missing notes: six more short pages (R-128, 2027-01-01)
+
+| Page    | Added                                                                                                | Read                                                    |
+| ------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| `X-PYH` | Goods used as money in Paraguay at set prices, and the fourteen coins each mission lent for weddings | Dobrizhoffer (1822), vol. 1, pp. 216–217, page images   |
+| `X-ITD` | Board and lodging in Nice at 5 livres a day, and a noble's income in Chambéry, in 1789               | Young (1915 ed.), pp. 220 and 301, page images          |
+| `X-INJ` | Kashmir's four rupees, and villagers reckoning in the chilki                                         | Lawrence (1895), p. 242, page image                     |
+| `CVE`   | Market women in Praia on the escudo and the conto, 2025                                              | ECO and Lusa                                            |
+| `RWF`   | The finance minister with no notes in October 1994, and a note on who had taken them                 | The Christian Science Monitor; United Nations; KT Press |
+| `X-VNL` | How the exchange of 22 September 1975 was run, by one of those who worked at it                      | Hà Minh Thảo, Radio Free Asia                           |
+
+- **`X-ITD`, for the rates:** Young takes 5 Piedmontese livres as 5s., and 60,000 as £3,000, so one livre is one shilling (derived). No rate was changed.
+- **`X-INJ`, for the rates:** Lawrence has the chilki at 10 annas, 62½ British rupees to the 100 (derived). The exchange of 1898 gave 59.
+- **`RWF`:** the sums said to have been taken differ: as much as 20 billion francs (the Monitor, a planning official's guess) and 24 billion (KT Press). The page gives neither.
+- **`X-VNL`, left out:** the writer's political remarks. The same article gives the limits of the exchange of May 1978, for the next đồng.
+- **Searched without result:** the Teutonic Order's Tresslerbuch (`X-PLT`) is on Heidelberg's site, which has a bot check. The Nevis acts to 1739 (`X-KNN`) print only the title of the act on foreign coin. Nansen (1928) and Barton (1930) don't describe the rouble of 1922–1923 (`X-AMS`). The Banco de Portugal, the National Bank of Rwanda, Infopédia and the University of Bologna's repository refuse scripts.
