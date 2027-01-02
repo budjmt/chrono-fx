@@ -813,6 +813,16 @@ export const HISTORIES: History[] = [
 		id: 'X-ZAR',
 		excerpts: [
 			en(
+				read(
+					'Burchell, W. J. (1822). Travels in the Interior of Southern Africa, vol. I. London: Longman, pp. 78–79 (on Cape Town, where he arrived in 1810; read on the page images)',
+					'https://archive.org/details/travelsininterio11822burc',
+					[
+						'The only money in general circulation, is small printed and countersigned pieces of paper, bearing value from the trifling sum of one schelling, or sixpence currency, upwards to five hundred rix-dollars each. The only current coin, are English penny-pieces, which here pass for the value of two pence, and are called dubbeltjes.',
+						'the value of this currency is excessively reduced by the rate of exchange, which, in 1810, was 33 per cent. in favour of England; and has, since that time, gradually risen to above 120. This enormous premium for bills on England, is attributable to the want of exportable colonial produce; wine being the only staple commodity, excepting a few hides, some whale-oil, and an inconsiderable quantity of ivory, ostrich feathers, gum-aloës, argol'
+					]
+				)
+			),
+			en(
 				book(
 					'chalmers-1893',
 					230,
@@ -3730,6 +3740,37 @@ export const HISTORIES: History[] = [
 			)
 		]
 	},
+	{
+		id: 'X-HNR',
+		excerpts: [
+			en(
+				read(
+					'Wells, W. V. (1857). Explorations and Adventures in Honduras. New York: Harper, pp. 210–211 (at the mint of Tegucigalpa in the 1850s, with its director; Francisco Morazán led the Central American federation in the 1830s; read on the page images)',
+					'https://archive.org/details/explorationsadve00inwell',
+					[
+						'On a table near the coining apparatus were heaped up several thousand bright pieces of copper money, in which, as Don Jose informed me, was a considerable percentage of silver, the exact amount of which he is prohibited from divulging.',
+						'In an adjoining room were the remnants of some valuable coining machinery, of English manufacture, made under the direction of Morazan. Amid the turmoils of the country, the mule-train bearing it to Tegucigalpa from Omoa was waylaid by the opposite party, and the apparatus thrown upon the road, where it lay for months subjected to the weather. Some years afterward it was brought to its place of destination, but utterly ruined.',
+						'“Ah!” said he, “I well remember when this machinery was first landed at Omoa: you might have shaved yourself by it, it was so beautifully polished.”'
+					]
+				)
+			)
+		]
+	},
+	{
+		id: 'X-LRL',
+		excerpts: [
+			en(
+				read(
+					'Johnston, H. (1906). Liberia, vol. I. London: Hutchinson, pp. 160, 234 (on the colony’s notes before independence in 1847, and President Roberts’s visit to England in 1854; read on the page images)',
+					'https://archive.org/details/liberiaj01johnuoft',
+					[
+						'A system of paper money had been adopted to facilitate trade with the natives. These first notes were of a most original nature. Writing, which would have been unintelligible to the natives, was replaced by pictures, generally of natural objects akin to the value of the note, which was also transcribed in figures.',
+						'During this visit, however, Liberian coins were struck in England with the financial assistance of Mr. Samuel Gurney (after whom Roberts had named a settlement in the Gallinhas country).'
+					]
+				)
+			)
+		]
+	},
 	...['X-XRB', 'X-GBB', 'X-GBK', 'X-ISG', 'X-INX', 'X-IRO', 'X-DEY'].map((id) => ({
 		id,
 		excerpts: CATTLE_MONEY_PASSAGES[id]!.map((c) => (c.lang ? { lang: c.lang, cite: c } : en(c)))
@@ -3971,6 +4012,16 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-GBP-AU',
 		excerpts: [
+			en(
+				read(
+					'Cunningham, P. (1827). Two Years in New South Wales, vol. II. London: Henry Colburn, pp. 53–54 (by a naval surgeon, on settlers’ children born in the colony; read on the page images)',
+					'https://archive.org/details/twoyearsinnewso03cunngoog',
+					[
+						'Our colonial-born brethren are best known here by the name of Currency, in contradistinction to Sterling, or those born in the mother-country. The name was originally given by a facetious paymaster of the seventy-third regiment quartered here,—the pound currency being at that time inferior to the pound sterling.',
+						"it is most laughable to see the capers some of our drunken old Sterling madonnas will occasionally cut over their Currency adversaries in a quarrel. It is then, “You saucy baggage, how dare you set up your Currency crest at me? I am Sterling, and that I'll let you know!”"
+					]
+				)
+			),
 			en(
 				wiki('Australian pound', [
 					'In 1855, gold full and half sovereigns (worth, respectively, £1 and 10/– sterling) were first minted by the Sydney Mint. These coins were the only non-Imperial denominations issued by any of the Australian mints until after Federation'
@@ -7556,6 +7607,16 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-VNQ',
 		excerpts: [
+			en(
+				read(
+					'White, J. (1824). A Voyage to Cochin China. London: Longman, pp. 212, 257–258 (by an American naval officer who reached Saigon in 1819; “mot quan” is “one quan”; read on the page images)',
+					'https://archive.org/details/voyagetocochinch00whitrich',
+					[
+						'They are strung up on a ligature, made generally of the fibres of the pine-apple leaf. Sixty of these make one mace, and ten mace, or six hundred sepecks, make one quan. The string is divided in the middle by a knot, and five mace, or three hundred sepecks, strung on each side, and the ends tied together.',
+						"The old cry of Mot quan now saluted our ears, and on turning towards it, we found it to proceed from a mandarin's galley coming up the river. The meaning of this monotonous interjection, which had before (as has been mentioned) excited our attention, we now learnt, was caused by a feeling of reproachful derision towards the government, excited by the scantiness of the pay of the rowers, (one quan per month,) who were soldiers"
+					]
+				)
+			),
 			en(
 				read(
 					'Shortland, J. R. (1875). The Persecutions of Annam. London: Burns and Oates, p. 224 (a missionary held in the dungeons of Huế about 1841)',

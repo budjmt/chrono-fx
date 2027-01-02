@@ -8753,3 +8753,18 @@ All were read on the page images.
 | `X-LKR` | Percival on Colombo about 1800: the rix-dollar, or “copper rupee”                                                                                           | 139      |
 
 On `X-MUL`, the “French Franc” of Kelly’s book of 1821 now links to the franc of 1795, not to the modern one.
+
+## Five more short pages, from “Currency” lads to a mint in ruins (2027-01-02, R-128)
+
+All were read on the page images, and each goes first on its page, in order of date.
+
+| Page       | Added                                                                                                                    | Pages        |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------ | ------------ |
+| `X-GBP-AU` | Cunningham, 1827: settlers’ children called “Currency” and newcomers “Sterling”. The scan binds both volumes in one file | II, 53–54    |
+| `X-ZAR`    | Burchell, 1822: the Cape’s paper money and the premium on bills                                                          | 78–79        |
+| `X-VNQ`    | White, 1824: how cash was strung, and rowers chanting their pay of one quan a month                                      | 212, 257–258 |
+| `X-HNR`    | Wells, 1857: the mint of Tegucigalpa. His words on the workers were left out                                             | 210–211      |
+| `X-LRL`    | Johnston, 1906: the colony’s picture notes, before the dollar of 1847, and the coins struck in England in 1854           | 160, 234     |
+
+Opened without finding a usable passage: Keyssler (1757) and Townson (1797) for Hungary’s florin, Born (1777) for the same, Lichtenstein (1812) for the Cape,
+Crawfurd (1830) for the quan, Eaton (1852) and Murray’s handbook (1843) for the Roman scudo.
