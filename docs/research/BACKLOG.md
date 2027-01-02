@@ -8478,7 +8478,7 @@ P3 · Suited to: any · Origin: R-186, 2027-01-01 · No brief
 
 Egypt's wheat stands for every country in these years. Two sets of prices from elsewhere are [recorded but not used](m0-data-sources.md#late-antique-wheat-300700-2027-01-01-r-186): Edessa in 494–505, and a Persian tax valuation of 682/3 at one _grīw_ to the dirham.
 
-- **Found 2027-01-01:** about 10 litres, 8 to 13, derived from a day's bread of one _kabīz_, a tenth of a _grīw_. The Mishnah's rule for two meals gives the _se'ah_ about the same size. That puts the valuation of 682 at two to three times Egypt's wheat, and the Talmud's price below it. Recommended: leave the app on Egypt's wheat.
+- **Found 2027-01-01:** 7.5 to 10.4 litres, derived from a day's bread of one _kabīz_, a tenth of a _grīw_, at two published estimates of Byzantine rations (580 and 800 g of wheat a day). The Mishnah's rule for two meals gives a _se'ah_ of similar size, but doesn't test the litres. The valuation of 682 is then 2.5 to 3.5 times Egypt's wheat, and the Talmud's price below it. Recommended: leave the app on Egypt's wheat.
 - **Still open:** a size in litres from a named source, and a Persian market price, or several valuations, to set beside the one of 682.
 - **Leads, not read:** Weber, "Studies in some documents from the 'Pahlavi Archive'", _Bulletin of the Asia Institute_ 26, pp. 61–95, on rations; Weber (2013), "Taxation in Pahlavi documents from early Islamic times"; the price lists Berk. 46 and Berk. 97; Hinz, _Islamische Masse und Gewichte_; _Encyclopaedia Iranica_, "Weights and measures i" (it refused the download).
 - **Then propose** whether Persian silver should buy wheat at Persia's own price. The app has one wheat series, so this changes the model, and the user decides.
