@@ -237,8 +237,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-196](#r-196) | The silver of Siam's tical about 1690, for the cowrie                            | P3  | done       | Claude Code | R-024, R-178                                 |
 | [R-197](#r-197) | The Portuguese real's gold in 1457–1688, for the Kongo's nzimbu                  | P3  | done       | Claude Code | R-195                                        |
 | [R-198](#r-198) | English wheat from 1157, and the step in wheat at 1177                           | P2  | open       | Claude Code | R-088, R-194                                 |
+| [R-199](#r-199) | Lineage gaps, and why a currency has no predecessor                              | P2  | done       | Claude Code |                                              |
 
-Next free ID: **R-199**.
+Next free ID: **R-200**.
 
 ---
 
@@ -8885,3 +8886,13 @@ The app's wheat falls from 49 to 7 g of silver a hectolitre between 1176 (Crete)
 - **Recommended:** all three, with the join.
 - **Before use:** check the purchases of 1167, 1171–1173 and most of 1174 on the page images.
 - **Acceptance:** the anchors with quotations and pages, golden tests for the pound and the hyperpyron about 1170, and spec §4.2 if the average is built.
+
+<a id="r-199"></a>
+
+### R-199 · Lineage gaps, and why a currency has no predecessor
+
+P2 · Suited to: Claude Code · Origin: the user, 2027-01-01 and 2027-01-02 · [Report](investigations/R-199-lineage-gaps/REPORT.md)
+
+**Done 2027-01-02 by Claude Code** (commit `R-199: …`). Every ended currency now has a successor or a cited ending, and every dated one
+a predecessor or a cited beginning, a new line in its details. `pnpm data:validate` checks it, so a new currency needs one or
+the other. Six older links were corrected or replaced. All the new links are shown only and no conversion uses them.

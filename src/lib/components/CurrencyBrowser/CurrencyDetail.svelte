@@ -6,6 +6,7 @@
 	import type {
 		Currency,
 		CurrencyId,
+		CurrencyNote,
 		CurrencySummary,
 		Details,
 		History,
@@ -162,6 +163,8 @@
 	const notes = $derived(details?.notes?.[c.id] ?? []);
 	/** Why it has no successor, when it ended with none (sources/endings.ts). */
 	const ending = $derived(summary?.successors ? undefined : details?.endings?.[c.id]);
+	/** Why it has no predecessor (sources/beginnings.ts). */
+	const beginning = $derived(summary?.predecessors ? undefined : details?.beginnings?.[c.id]);
 	const story = $derived(details?.histories?.[c.id]);
 	const articleFirst = $derived(!!article && !!story?.articleFirst);
 	/** What a digital asset is, line by line. */
@@ -217,6 +220,22 @@
 			{:else if run.italic}<i>{run.text}</i>{:else}{run.text}{/if}
 		{/each}
 	{:else}{fallback}{/if}
+{/snippet}
+
+<!-- Why it has no predecessor or no successor. -->
+{#snippet reason(note: CurrencyNote)}
+	<dd class="ending">
+		<CurrencyText text={note.text} near={[c.id]} except={c.id} />
+		<!-- eslint-disable svelte/no-navigation-without-resolve -->
+		({#each note.sources as s, i (i)}{i ? SOURCE_SEPARATOR : ''}<a
+				href={s.url}
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				{s.citation}
+			</a>{/each})
+		<!-- eslint-enable svelte/no-navigation-without-resolve -->
+	</dd>
 {/snippet}
 
 {#snippet runs(list: SourceRun[])}
@@ -419,20 +438,13 @@
 							</TextButton>{i < summary.predecessors.length - 1 ? ', ' : ''}{/each}
 					</dd>
 				{/if}
+				{#if beginning}
+					<dt>How it began</dt>
+					{@render reason(beginning)}
+				{/if}
 				{#if ending}
 					<dt>How it ended</dt>
-					<dd class="ending">
-						<CurrencyText text={ending.text} near={[c.id]} except={c.id} />
-						<!-- eslint-disable svelte/no-navigation-without-resolve -->
-						({#each ending.sources as s, i (i)}{i ? SOURCE_SEPARATOR : ''}<a
-								href={s.url}
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								{s.citation}
-							</a>{/each})
-						<!-- eslint-enable svelte/no-navigation-without-resolve -->
-					</dd>
+					{@render reason(ending)}
 				{/if}
 				{#if summary?.successors}
 					<dt>Became</dt>

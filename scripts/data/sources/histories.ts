@@ -14882,6 +14882,11 @@ export const HISTORY_CITES = HISTORIES.flatMap((h) =>
 	h.excerpts.map((e, i) => ({ label: `HISTORIES.${h.id} excerpt ${i + 1}`, cite: e.cite }))
 );
 
+/** Every passage with its currency, for other lists that cite the same source (held.ts). */
+export const HISTORY_PASSAGES = HISTORIES.flatMap((h) =>
+	h.excerpts.map((e) => ({ id: h.id, cite: e.cite }))
+);
+
 /** A work's key: passages from one work, next to each other, are shown as one quotation. */
 const workOf = (c: Citation) => c.book ?? c.doc ?? c.article ?? c.url;
 

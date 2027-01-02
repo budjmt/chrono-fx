@@ -8158,3 +8158,11 @@ The search for an Ayutthaya coin's assay found none, but it found rates. Jeremia
 - **The date** is the one scholars give the book (the title in Baker and others, _Van Vliet's Siam_, 2005, seen in listings only). The text mentions nothing later than 1637.
 - **The tical passed for more than its silver,** about 14 g in 1688. La Loubère says the same. Van Vliet calls the silver "very fine", without a figure. Kaempfer has the same 30 stuivers in 1690.
 - **Still no assay.** Searched on 2027-01-02, by web search in English, Dutch and Thai: X-ray and other analyses; the Dutch company's papers (a report of 20 November 1727 gives the mint's charge, an eighth of a tical, and no fineness). Not found online: the company's printed handbook of coins, _Uytrekening van de goude en silvere munts waardye_ (Middelburg, 1691), the best lead. A dealer's X-ray reading of 70–73% is for another kind of money, the lat.
+
+## Lineage gaps filled or explained (2027-01-02, R-199)
+
+Successors for the ended currencies that had none, predecessors where a source names one, and a cited reason for the rest:
+`lineage-gaps.ts`, `endings.ts` and the new `beginnings.ts` in `scripts/data/sources/`. Most rest on passages already quoted in
+the currencies' histories (`held.ts` looks them up); the others are English Wikipedia articles, quoted. Ratios marked derived are the two
+currencies' values in this app's data. Nothing converts through these links. Choices and limits:
+[report](investigations/R-199-lineage-gaps/REPORT.md).

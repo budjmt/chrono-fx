@@ -668,3 +668,11 @@ test(
 		await expect(page.getByRole('dialog', { name: 'Pictures' })).toBeVisible();
 	}
 );
+
+test('a currency with no predecessor says how it began, with its source', async ({ page }) => {
+	const dialog = await details(page, 'X-XLY', /^Details of Lydian stater/);
+	const began = dialog.locator('dt', { hasText: 'How it began' }).locator('+ dd');
+	await expect(began).toContainText('It was the first coinage');
+	await expect(began.getByRole('link', { name: /Wikipedia/ })).toBeVisible();
+	await expect(dialog.locator('dt', { hasText: 'Replaced' })).toHaveCount(0);
+});

@@ -24,6 +24,8 @@ import type { PlacesData } from '../../src/lib/domain/place-timeline.js';
 import { checkHousehold } from './validate-household.js';
 import { checkAssetMap } from './validate-asset-map.js';
 import { checkMap, checkPlaces } from './validate-map.js';
+import { BEGINNINGS } from './sources/beginnings.js';
+import { ENDINGS } from './sources/endings.js';
 import { Lineage } from '../../src/lib/domain/lineage.js';
 import { pointAt } from '../../src/lib/domain/history.js';
 import { convert } from '../../src/lib/domain/convert.js';
@@ -382,6 +384,23 @@ export function validateData(files: DataFiles): string[] {
 				`${name}: a note calling it a regional successor needs regional, and the reverse`
 			);
 		next.set(l.from, [...(next.get(l.from) ?? []), l]);
+	}
+	// Every gap in the lineage is explained (R-199): a dated currency with no predecessor has a cited
+	// beginning, and one that ended with no successor a cited ending. Units used side by side
+	// (`alongside`) are neither. And no reason is kept for a gap that a link has filled.
+	const became = new Set(history.lineage.filter((l) => !l.alongside).map((l) => l.from));
+	const followed = new Set(history.lineage.filter((l) => !l.alongside).map((l) => l.to));
+	const begun = new Set(BEGINNINGS.map((b) => b.id));
+	const ended = new Set(ENDINGS.map((e) => e.id));
+	for (const c of catalog.currencies) {
+		if (c.validFrom !== undefined && !followed.has(c.id) && !begun.has(c.id))
+			problems.push(`lineage ${c.id}: no predecessor and no beginning (sources/beginnings.ts)`);
+		if (followed.has(c.id) && begun.has(c.id))
+			problems.push(`lineage ${c.id}: a beginning, but it has a predecessor`);
+		if (c.validTo !== undefined && !became.has(c.id) && !ended.has(c.id))
+			problems.push(`lineage ${c.id}: no successor and no ending (sources/endings.ts)`);
+		if (became.has(c.id) && ended.has(c.id))
+			problems.push(`lineage ${c.id}: an ending, but it has a successor`);
 	}
 	// A currency that ended and has several successors needs a primarySuccessor, or conversions
 	// from it stop where it ended (ESP has EUR and, from 1975, Equatorial Guinea's GQE).

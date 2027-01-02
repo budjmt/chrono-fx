@@ -57,6 +57,8 @@ import { SYMES_PAR } from './sources/biafra.js';
 import { NORTH_OLD } from './sources/civil-war-roubles.js';
 import { CHITA_LAW, FER_EXCHANGE, FER_SOVIET } from './sources/far-east-roubles.js';
 import { OLDER, OLDER_CURRENCIES } from './older-currencies.js';
+import { held } from './sources/held.js';
+import { GAP_LINKS, type GapLink } from './sources/lineage-gaps.js';
 import { PRB_CHRONOLOGY_1994, PRB_CHRONOLOGY_2001 } from './sources/transnistria.js';
 import { SOMALILAND_INTRODUCED } from './sources/somaliland.js';
 
@@ -1150,6 +1152,23 @@ const OFFICIALS = (label: string, first: Citation, ...more: Citation[]) => ({
 	...OFFICIAL(label, first, first.page, '2026-12-17'),
 	...(more.length ? { seeAlso: ALSO(label, ...more) } : {})
 });
+
+/** A link of R-199 (sources/lineage-gaps.ts): a Wikipedia article is listed as one, not as a web page. */
+const gapLink = ({ cites, ...l }: GapLink): LineageLink => {
+	const label = `${l.from} → ${l.to}`;
+	const at = (c: Citation) => {
+		if (!c.article) return OFFICIAL(label, c, c.page, '2027-01-02');
+		LINEAGE_CITES.push({ label, cite: c });
+		return WIKI(c.article, '2027-01-02');
+	};
+	const [first, ...more] = cites;
+	return {
+		...l,
+		...at(first),
+		informational: true,
+		...(more.length ? { seeAlso: more.map((c) => at(c).ref) } : {})
+	};
+};
 
 /** `retrieved`: when the article was read, if not with the first batch. */
 const WIKI = (article: string, retrieved = CHECKED) => {
@@ -3523,13 +3542,13 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Ptolemaic coinage', '2026-12-16'),
 		informational: true,
 		regional: true,
-		note: 'Egypt’s next currency in the catalogue. “The Ptolemaic dynasty introduced standard coinage to Egypt, where pre-existing native dynasties made only very limited use of coins.” A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the copper deben’s silver value at its last point (c. 1085 BCE) with the drachm’s at its first (c. 230 BCE) (derived).'
+		note: 'Egypt’s next money of its own in the catalogue. “The Ptolemaic dynasty introduced standard coinage to Egypt, where pre-existing native dynasties made only very limited use of coins.” A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the copper deben’s silver value at its last point (c. 1085 BCE) with the drachm’s at its first (c. 230 BCE) (derived).'
 	}),
 	link('X-EGG', 'X-EGD', '-0322', 0.10115, 'D', {
 		...WIKI('Ptolemaic coinage', '2026-12-16'),
 		informational: true,
 		regional: true,
-		note: 'Egypt’s next currency in the catalogue, after the Ptolemies “introduced standard coinage to Egypt”. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the gold deben’s silver value (c. 2125 BCE, its only point) with the drachm’s first (c. 230 BCE) (derived).'
+		note: 'Egypt’s next money of its own in the catalogue, after the Ptolemies “introduced standard coinage to Egypt”. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the gold deben’s silver value (c. 2125 BCE, its only point) with the drachm’s first (c. 230 BCE) (derived).'
 	}),
 	link('X-XBS', 'X-XPA', '-0060', 0.35595, 'D', {
 		...WIKI('Iran', '2026-12-16'),
@@ -3537,23 +3556,11 @@ export const LINEAGE: LineageLink[] = [
 		regional: true,
 		note: 'Babylonia’s money after its last price records: “The Parthians gradually challenged Seleucid rule over Iran, eventually securing control through the 142 BC conquest of Babylonia.” A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio is the two coins’ silver in the app’s data for 60 BCE (derived).'
 	}),
-	link('X-INA', 'X-INK', '0095', 26, 'D', {
-		...WIKI('Coinage of India', '2026-12-16'),
-		informational: true,
-		regional: true,
-		note: 'North India’s next currency in the catalogue. “According to some scholars Punch marked coins were replaced at the fall of the Maurya Empire by cast, die-struck coins.” A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the kārṣāpaṇa’s silver (c. 300 BCE) with the dinara’s gold (95 CE, 7.86 g), at the app’s gold–silver ratio for 95 CE, about 10.9 to 1 (derived).'
-	}),
 	link('X-ING', 'X-INV', '0750', 0.03038, 'D', {
 		...WIKI('Coinage of India', '2026-12-16'),
 		informational: true,
 		regional: true,
 		note: 'North India’s next currency in the catalogue. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the Gupta dinar’s gold (461) with the dramma’s silver (c. 790), at the app’s gold–silver ratio of about 8.45 to 1 around 750 (derived).'
-	}),
-	link('X-AFS', 'X-IND', '1100', 0.2835, 'D', {
-		...WIKI('Coinage of India', '2026-12-16'),
-		informational: true,
-		regional: true,
-		note: 'The bull-and-horseman type went on in the Delhi coinage: “The seated bull and horseman were almost invariable devices on the Rajput jital coin of copper or billon (silver/copper alloy).” A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the two coins’ silver at the Shahi coin’s last point (c. 925) and the Delhi coin’s first (c. 1145) (derived).'
 	}),
 	link('X-INV', 'X-IND', '1100', 0.625, 'D', {
 		...WIKI('Coinage of India', '2026-12-16'),
@@ -3623,7 +3630,7 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Almohad dinar', '2026-12-20'),
 		informational: true,
 		regional: true,
-		note: 'Spain’s next currency in the catalogue; Morocco’s, under the Marinids, is not in it. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the dinar’s gold with the maravedí’s silver at its first point (1312), at the app’s gold–silver ratio of about 10.7 to 1 for 1269 (derived).'
+		note: 'Spain’s next currency in the catalogue. In the Maghreb the Hafsid and Marinid dinar followed. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the dinar’s gold with the maravedí’s silver at its first point (1312), at the app’s gold–silver ratio of about 10.7 to 1 for 1269 (derived).'
 	}),
 	link('X-XCB', 'X-EGM', '1291', 1.8222, 'D', {
 		...WIKI('Bezant', '2026-12-20'),
@@ -3641,7 +3648,7 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Jiaochao', '2026-12-20'),
 		informational: true,
 		regional: true,
-		note: 'The Yuan dynasty fell in 1368. Copper cash, which the notes had been counted in, is the catalogue’s next currency for China; the Ming’s own notes are not in it. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the silver a guan of notes was worth at its last point (1346) with the cash’s in 1368 (derived), about 33 cash to the guan.'
+		note: 'The Yuan dynasty fell in 1368. Copper cash, which the notes had been counted in, is what people went back to; the Ming’s own notes, from 1375, are in the catalogue beside it. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the silver a guan of notes was worth at its last point (1346) with the cash’s in 1368 (derived), about 33 cash to the guan.'
 	}),
 	link('X-XVD', 'X-XVL', '1797', 0.044167, 'D', {
 		...WIKI('Ducat', '2026-12-20'),
@@ -3963,10 +3970,11 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The Leipzig standard of 1690 set the thaler of account at three quarters of the Reichsthaler coin, which went on. Each converts by its own silver, not through this link.'
 	}),
-	link('X-ITN', 'X-ITQ', '1812', 1, 'D', {
+	link('X-ITN', 'X-ITQ', '1812', 1 / 4.4, 'B', {
 		...WIKI('Neapolitan lira', '2026-12-20'),
 		informational: true,
-		note: 'Murat’s lira “replaced the piastra, which circulated again following the restoration of Bourbon rule”. No source here gives the rate; the ratio is nominal.'
+		seeAlso: ALSO('X-ITN → X-ITQ', held('X-ITQ', 'o di lire 440000')),
+		note: 'Murat’s lira “replaced the piastra, which circulated again following the restoration of Bourbon rule”. A decree of the time puts 100,000 ducats at 440,000 lire (“o di lire 440000”), so 4.4 lire to the ducat (R-199). Each converts by its own silver, not through this link.'
 	}),
 	link('X-XLP', 'X-XLT', '1667', 0.8, 'C', {
 		...WIKI('Livre parisis', '2026-12-20'),
@@ -6921,7 +6929,9 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		regional: true,
 		note: 'In 1576 Bengal was conquered by Akbar’s general and absorbed into the Mughal Empire. A regional successor shown for the lineage, not a changeover: no source gives a rate. The ratio is the two coins’ silver in the app’s data for 1576 (derived).'
-	})
+	}),
+	// R-199: successors for the currencies that had none.
+	...GAP_LINKS.map(gapLink)
 ];
 
 /**

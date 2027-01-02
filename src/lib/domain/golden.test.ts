@@ -4502,7 +4502,7 @@ describe('golden: data invariants', () => {
 		for (const l of history.lineage) {
 			expect(l.source && l.citation, `${l.from}→${l.to}`).toBeTruthy();
 			expect(l.ratio).toBeGreaterThan(0);
-			expect(['A', 'B', 'C', 'D']).toContain(l.tier);
+			expect(['A', 'B', 'C', 'D', 'E']).toContain(l.tier);
 			expect(byId.has(l.from) && byId.has(l.to), `${l.from}→${l.to}`).toBe(true);
 		}
 	});

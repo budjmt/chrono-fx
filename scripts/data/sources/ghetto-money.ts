@@ -88,7 +88,7 @@ export const LODZ_MARK: Currency = {
 const ILLEGAL =
 	'The German authorities forbade people in the ghetto to have German money, so this is the rate of a secret market. In these months they were deporting people from the ghetto to be murdered at Chełmno.';
 /** What gave the receipts their use to the Germans. */
-const CONFISCATION = USHMM_RECEIPT(
+export const CONFISCATION = USHMM_RECEIPT(
 	'facilitated the confiscation of money and goods from internees'
 );
 export const DEPORTATIONS = USHMM_LODZ(

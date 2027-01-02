@@ -33,7 +33,7 @@ const PHILADELPHIA = read(
 	'the estimates were based on Philadelphia prices only.'
 );
 
-const MONEY = book(
+export const STATE_PAPER = book(
 	'bezanson-1951',
 	10,
 	'From 1775 to April 1781, which includes the years of concern about inflation, state paper, although largely supplanted by continental notes, remained in use'
@@ -65,7 +65,7 @@ const Z557: [year: Year, value: number][] = [
 	[1780, 10544.1]
 ];
 
-const NOTE = `Wholesale prices in the paper money in use, 1850–59 = 100 (Historical Statistics, series Z 557), not what households paid. The war years rest on Philadelphia’s prices alone, of fifteen commodities; they are in the paper money in use, Continental notes for the most part (Bezanson, p. 10). 1781 is left out: the bills stopped passing in May. ${citeText(SERIES)} ${citeText(PHILADELPHIA)} ${citeText(MONEY)}`;
+const NOTE = `Wholesale prices in the paper money in use, 1850–59 = 100 (Historical Statistics, series Z 557), not what households paid. The war years rest on Philadelphia’s prices alone, of fifteen commodities; they are in the paper money in use, Continental notes for the most part (Bezanson, p. 10). 1781 is left out: the bills stopped passing in May. ${citeText(SERIES)} ${citeText(PHILADELPHIA)} ${citeText(STATE_PAPER)}`;
 
 const MONTH_NOTE = `Wholesale prices of fifteen commodities in Philadelphia, weighted, in the paper money in use, not what households paid. ${citeText(TABLE)}`;
 
@@ -81,7 +81,7 @@ export const US_CON_MONTHLY_PRICES: MonthlyPrices = {
 	note: () => MONTH_NOTE
 };
 
-export const US_CON_CITES = [SERIES, PHILADELPHIA, MONEY, TABLE].map((cite, i) => ({
+export const US_CON_CITES = [SERIES, PHILADELPHIA, STATE_PAPER, TABLE].map((cite, i) => ({
 	label: `Continental prices ${i}`,
 	cite
 }));

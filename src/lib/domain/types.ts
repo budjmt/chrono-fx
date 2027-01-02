@@ -814,6 +814,11 @@ export interface Details {
 	 */
 	endings?: Record<CurrencyId, CurrencyNote>;
 	/**
+	 * For a currency with no predecessor, why: cited, shown where a predecessor would be
+	 * (scripts/data/sources/beginnings.ts).
+	 */
+	beginnings?: Record<CurrencyId, CurrencyNote>;
+	/**
 	 * Passages quoted from sources, for a currency whose Wikipedia article is missing, about
 	 * something else or short on it (scripts/data/sources/histories.ts). Shown before the article, unless
 	 * `articleFirst`.

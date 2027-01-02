@@ -102,7 +102,7 @@ export const NORTH_KOPECKS = frus1918(
 	89,
 	'The state issue office changes credit notes for pounds sterling without restriction of amount at forty rubles to one pound sterling'
 );
-const NORTH_WITHDRAWN = doc('hansard-1919-11-19', [
+export const NORTH_WITHDRAWN = doc('hansard-1919-11-19', [
 	'changed for English money at the rate of 6d. for each rouble',
 	'before the facilities were withdrawn on 1st November'
 ]);

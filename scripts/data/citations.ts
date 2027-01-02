@@ -102,6 +102,7 @@ import { CPI_RATES_CITES } from './sources/stale-cpi.js';
 import { NOTE_CITES } from './sources/notes.js';
 import { COINS_AND_NOTES_CITES } from './sources/coins-and-notes.js';
 import { ENDED_PIECES_CITES } from './sources/ended-coins-and-notes.js';
+import { BEGINNING_CITES } from './sources/beginnings.js';
 import { ENDING_CITES } from './sources/endings.js';
 import { CZECH_CITES } from './sources/czech-prices.js';
 import { CITY_CITES } from './sources/city-prices.js';
@@ -313,6 +314,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...CZECH_CITES,
 		...UNUSED_CITES,
 		...NOTE_CITES,
+		...BEGINNING_CITES,
 		...ENDING_CITES,
 		...COINS_AND_NOTES_CITES,
 		...ENDED_PIECES_CITES,

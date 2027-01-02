@@ -8,6 +8,7 @@ import { book, doc, read, wiki, type Citation } from '../cite.js';
 import { SYMES_END } from './biafra.js';
 import { CHITA_BARRED, FER_END } from './far-east-roubles.js';
 import { USHMM_LODZ } from './ghetto-money.js';
+import { held } from './held.js';
 
 interface Ending {
 	id: CurrencyId;
@@ -143,6 +144,78 @@ export const ENDINGS: Ending[] = [
 		id: 'X-RUF',
 		text: 'Nothing was exchanged for it, and no law ended it. Coin was made lawful again on 16 May 1921, people stopped taking the paper, and by the start of 1922 it was worth nothing. Prices were then in gold roubles and silver coin.',
 		cites: [FER_END]
+	},
+	// R-199 (2027-01-02): measures of value that were never exchanged for other money, and moneys whose
+	// last year here is that of the last account found.
+	{
+		id: 'X-CNS',
+		text: 'Nothing was exchanged for it. It was a measure of value in bronze inscriptions, and the app’s last ones are of about 900 BCE.',
+		cites: [
+			held(
+				'X-CNS',
+				'cowries began to assume the role of a standard of value only during the Middle Western Zhou period'
+			)
+		]
+	},
+	{
+		id: 'X-INX',
+		text: 'Nothing was exchanged for it. It was a measure for gifts, penances and barter, and no rate between it and a later coin is known.',
+		cites: [held('X-INX', 'the unit was probably the cow')]
+	},
+	{
+		id: 'X-IRO',
+		text: 'Nothing was exchanged for it. It was a measure in religious law for contracts and fees, beside silver coins, and the app follows it to the end of Sasanian rule.',
+		cites: [held('X-IRO', 'the fourth is the contract to the amount of an ox')]
+	},
+	{
+		id: 'X-ITE',
+		text: 'Nothing was exchanged for it: after the rebellion of 1848–1849 its coins “were demonetized without compensation”.',
+		cites: [
+			held(
+				'X-ITE',
+				'The coins were demonetized without compensation after the end of the rebellion'
+			)
+		]
+	},
+	{
+		id: 'X-XOP',
+		text: 'No exchange for other money was found. When the Japanese left, villagers still had many notes and gave them to American soldiers for cigarettes.',
+		cites: [held('X-XOP', 'so villagers readily exchanged their notes for cigarettes')]
+	},
+	{
+		id: 'X-TRR',
+		text: 'No currency replaced it. It was a unit for trade between the Comecon countries, and could not be exchanged for their national money.',
+		cites: [
+			held(
+				'X-TRR',
+				'There was no possibility of exchanging defined amount of national currency for international currency.'
+			)
+		]
+	},
+	{
+		id: 'ECV',
+		text: 'It was a unit of account beside the sucre, and was “abolished with dollarization” in January 2000. The sucre, not this unit, became the US dollar.',
+		cites: [wiki('Unidad de Valor Constante', 'and abolished with dollarization')]
+	},
+	{
+		id: 'X-USP',
+		text: 'It may still be in use. The app’s last year for it is that of the last account found.',
+		cites: [held('X-USP', 'they are all prison currency that is the most commonly used')]
+	},
+	{
+		id: 'X-USR',
+		text: 'It may still be in use. The app’s last year for it is that of the last account found.',
+		cites: [held('X-USR', 'pouches of Mackerel, and they are worth roughly $1.00')]
+	},
+	{
+		id: 'X-GBV',
+		text: 'It may still be in use. The app’s last year for it is that of the last account found.',
+		cites: [
+			held(
+				'X-GBV',
+				'They serve as the basic unit of currency for almost all transactions in a jail.'
+			)
+		]
 	}
 ];
 

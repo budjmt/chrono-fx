@@ -77,7 +77,9 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 			'lineage-cawiki-lliura-mallorquina',
 			'lineage-jawiki-chogin',
 			'lineage-enwiki-mz-real',
-			'lineage-itwiki-franco-lucca'
+			'lineage-itwiki-franco-lucca',
+			'lineage-enwiki-hungarian-forint',
+			'lineage-eswiki-peso-pr'
 		]
 	},
 	{
@@ -822,6 +824,194 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 		licence: '© Transnistrian Republican Bank; no terms of reuse found. Facts cited',
 		read: 'cbpmr.net, 2026-12-24: the footer has «Все права защищены © 1999-2026»; no page on reuse was found',
 		ids: ['lineage-prb-history']
+	},
+	// ── R-199: the documents behind the lineage's new links ──────────────────────
+	old(1786, 'lineage-falkjpbeytragezurtopographischenkenntn54'),
+	old(1812, 'lineage-sketcheshistoric00stod'),
+	old(1848, 'lineage-pioneerhistorybe00hild'),
+	old(1874, 'lineage-macgahan-1874-money'),
+	old(1884, 'lineage-lazeccadimodena0cres'),
+	old(1894, 'lineage-india.history.resource.110895'),
+	oldInUs(1908, 'lineage-n187'),
+	oldInUs(1909, 'lineage-dai-ichiginkolimited_reportoncurrencyadjustmentinkorea_1909'),
+	oldInUs(1909, 'lineage-welshmedievallaw00howeuoft'),
+	oldInUs(1909, 'lineage-n188'),
+	oldInUs(1911, 'lineage-lemonetedelreame00cagi'),
+	oldInUs(1912, 'lineage-monedasusadaspor00medi'),
+	oldInUs(1912, 'lineage-periplus.asp'),
+	oldInUs(1924, 'lineage-665b3eb232e03.pdf'),
+	{
+		licence: 'Public domain (a work of the US government)',
+		read: 'The publisher: the Bureau of American Ethnology, and the Department of State',
+		ids: ['lineage-handbookofindian00kroe_0', 'lineage-d112']
+	},
+	copyright(
+		'The Hakluyt Society',
+		'The author or publisher of the work; its terms were not read',
+		'lineage-McGillLibrary-136388-15666'
+	),
+	copyright(
+		'E. Sigurdson',
+		'The author or publisher of the work; its terms were not read',
+		'lineage-Erika_Sigurdson_Thesis_2011.pdf'
+	),
+	copyright(
+		'I. Bolzon',
+		'The author or publisher of the work; its terms were not read',
+		'lineage-bolzon-2014'
+	),
+	copyright(
+		'C. M. Vanegas Durán',
+		'The author or publisher of the work; its terms were not read',
+		'lineage-0745627.pdf'
+	),
+	copyright(
+		'The Online Nahuatl Dictionary',
+		'The author or publisher of the work; its terms were not read',
+		'lineage-cuachtli'
+	),
+	copyright(
+		'Hakai Magazine',
+		'The author or publisher of the work; its terms were not read',
+		'lineage-cod-currency'
+	),
+	copyright(
+		'Bank Al-Maghrib',
+		'The author or publisher of the work; its terms were not read',
+		'lineage-The-great-gold-empires'
+	),
+	copyright(
+		'Bank Al-Maghrib',
+		'The author or publisher of the work; its terms were not read',
+		'lineage-The-cherifian-empires'
+	),
+	{
+		licence: 'CC BY-SA (Perseus Digital Library); short quotes',
+		read: 'As in the same document’s other entry',
+		ids: ['lineage-perrin-solon']
+	},
+	{
+		licence: 'Public domain (Frank 1923; the Loeb Gellius of 1927); short quotes',
+		read: 'As in the same document’s other entry',
+		ids: ['lineage-11*.html']
+	},
+	{
+		licence: 'Figures cited as facts, with short quotes',
+		read: 'As in the same document’s other entry',
+		ids: [
+			'lineage-galleries-apollodotus1.html',
+			'lineage-text18.htm',
+			'lineage-zapiski-o-kirgizah',
+			'lineage-ChecklistOfIslamicCoins3rdEdition2011Free.pdf',
+			'lineage-79165'
+		]
+	},
+	{
+		licence: 'Public domain (Seebohm 1902)',
+		read: 'As in the same document’s other entry',
+		ids: ['lineage-56145']
+	},
+	{
+		licence: 'Public domain (1857)',
+		read: 'As in the same document’s other entry',
+		ids: ['lineage-Очерк_торговли_Московского_государства_в_XVI_и_XVII_столетиях_(Костомаров)']
+	},
+	{
+		licence: 'Copyright Cambridge University Press; figures cited as facts, with short quotes',
+		read: 'As in the same document’s other entry',
+		ids: ['lineage-pamuk-2000']
+	},
+	{
+		licence: 'Copyright; figures cited as facts, with short quotes',
+		read: 'As in the same document’s other entry',
+		ids: [
+			'lineage-coinage',
+			'lineage-60.full.pdf',
+			'lineage-_The_African_Native_Has_No_Pocket_Monetary_Practices_and_Currency_Transitions_in_Early_Colonial_Uganda',
+			'lineage-dorothy_hosler_discusses_metal_production_in_postclassic_mesoamerica',
+			'lineage-OL987283M',
+			'lineage-5745',
+			'lineage-0-AG-04.pdf',
+			'lineage-50621641005.pdf',
+			'lineage-008_2012_IE_TD_008.pdf',
+			'lineage-Dissertacao_DinheiroTerraBom.pdf'
+		]
+	},
+	{
+		licence: 'Facts, cited (UNESCO)',
+		read: 'As in the same document’s other entry',
+		ids: ['lineage-vol_V%20silk%20road_monetary%20systems%20and%20prices.pdf']
+	},
+	{
+		licence: 'Out of copyright; quoted at Burmese History',
+		read: 'As in the same document’s other entry',
+		ids: ['lineage-federicis-most-quoted-passage-is-on.html']
+	},
+	{
+		licence: 'No terms found; figures cited as facts, with short quotes',
+		read: 'As in the same document’s other entry',
+		ids: ['lineage-china-year-book-1935']
+	},
+	{
+		licence: 'Public domain',
+		read: 'As in the same document’s other entry',
+		ids: [
+			'lineage-n255',
+			'lineage-n310',
+			'lineage-76317-h.htm',
+			'lineage-nachtigal-1889-3',
+			'lineage-historicalstatis05scho',
+			'lineage-tribescaliforni00powegoog',
+			'lineage-n332',
+			'lineage-n234'
+		]
+	},
+	{
+		licence: 'Public domain (published 1896)',
+		read: 'As in the same document’s other entry',
+		ids: ['lineage-fireswordinsuda00slat']
+	},
+	{
+		licence: 'Public domain (US government work)',
+		read: 'As in the same document’s other entry',
+		ids: ['lineage-1880v3-22.pdf#page=57']
+	},
+	{
+		licence: 'Public domain (published 1839)',
+		read: 'As in the same document’s other entry',
+		ids: ['lineage-felt-1839-corn']
+	},
+	{
+		licence: 'CC BY 4.0',
+		read: 'As in the same document’s other entry',
+		ids: ['lineage-s10816-025-09694-9']
+	},
+	{
+		licence: 'Public domain: works of the US government of 1911 and 1935, and a letter of 1890',
+		read: 'As in the same document’s other entry',
+		ids: ['lineage-monthly-labor-review-1935-07']
+	},
+	{
+		licence: 'Facts, with short quotes',
+		read: 'As in the same document’s other entry',
+		ids: ['lineage-mal-og-vog']
+	},
+	{
+		licence: 'Terms not checked; facts cited, with short quotes',
+		read: 'Not looked for',
+		ids: [
+			'lineage-coinweek-ancient-coin-series-ancient-coinage-of-yemen',
+			'lineage-chapter6.htm',
+			'lineage-chronica_007_008.pdf',
+			'lineage-90',
+			'lineage-rjh4.pdf',
+			'lineage-1748',
+			'lineage-t20180806_929563.html',
+			'lineage-%E5%BC%B5%E3%82%8A%E7%B4%99%E5%80%A4%E6%AE%B5-2075801',
+			'lineage-2236216',
+			'lineage-books?id=DncLAAAAIAAJ&q=mitayos',
+			'lineage-Commisioners%20of%20the%20Indian%20Trade_Vol1_Chapter2%20,%20Pages%20218%20thru%20321.pdf'
+		]
 	}
 ];
 
