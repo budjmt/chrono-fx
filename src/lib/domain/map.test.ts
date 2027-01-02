@@ -754,7 +754,7 @@ it('has the coins of states that struck their own', () => {
 	expect(refs('X-UAC', 1445)).toEqual(['r:UA-43']);
 	expect(refs('X-UAC', 1600)).toEqual(['h:Crimean Khanate']);
 	expect(refs('X-CNV', -300)).toEqual(['h:Eastern Zhou', 'h:Han', 'h:Wei', 'h:Zhao']);
-	expect(refs('X-CND', -300)).toEqual(['h:Qi', 'h:Yan']);
+	expect(refs('X-CND', -300).sort()).toEqual(['h:Qi', 'h:Yan']);
 	expect(stateNoteAt(map, 'h:Satavahana Dynasty', 100)?.text).toContain('lead');
 	expect(stateNoteAt(map, 'h:Satavahana Dynasty', 150)).toBeUndefined();
 });
@@ -1095,10 +1095,14 @@ it('keeps the money of a town or a province to its own part of today’s country
 });
 
 it('has money with no known worth where it was used (R-175)', () => {
-	for (const year of [-479, -404]) expect(refs('X-CNV', year)).toContain('h:Jin');
+	expect(refs('X-CNV', -549)).toEqual(['h:Zheng']);
+	for (const year of [-499, -404]) expect(refs('X-CNV', year)).toContain('h:Jin');
 	for (const state of ['h:Zhao', 'h:Wei', 'h:Han']) expect(refs('X-CNV', -403)).toContain(state);
 	expect(refs('X-CNV', -224)).toEqual(['h:Wei']);
-	expect(refs('X-CND', -220)).toEqual(['h:Qi']);
+	expect(refs('X-CND', -399)).toEqual(['h:Yan']);
+	for (const year of [-385, -220]) expect(refs('X-CND', year)).toContain('h:Qi');
+	expect(stateNoteAt(map, 'h:Qi', -386)?.text).toContain('knives');
+	expect(stateNoteAt(map, 'h:Qi', -385)).toBeUndefined();
 	for (const year of [-1349, -1049]) expect(refs('X-XAN', year)).toEqual(['h:Assyria']);
 	for (const year of [-299, 305]) expect(refs('X-YED', year)).toEqual(['h:Hadhramaut']);
 	expect(rough('X-CNV', -300)).toBe(true);

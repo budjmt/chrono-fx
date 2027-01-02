@@ -531,7 +531,7 @@ export const OLDER_MONEY: Currency[] = [
 	},
 	{
 		id: 'X-CNV',
-		name: 'Spade coin (Warring States)',
+		name: 'Spade coin (Zhou China)',
 		aliases: [
 			'spade',
 			'spade money',
@@ -540,17 +540,19 @@ export const OLDER_MONEY: Currency[] = [
 			'布币',
 			'布幣',
 			'Zhou',
+			'Zheng',
 			'Jin',
 			'Zhao',
 			'Wei',
 			'Han',
+			'Spring and Autumn',
 			'Warring States'
 		],
 		minorUnits: 2,
 		issuers: [],
 		region: 'asia',
-		// R-175: from the close of the Spring and Autumn period, as von Glahn dates these coins, to Qin’s conquest of Wei.
-		validFrom: -479,
+		// R-175: from the latest date of Zheng’s mint at Guanzhuang (about 640–550 BCE) to Qin’s conquest of Wei.
+		validFrom: -549,
 		validTo: -224,
 		kind: 'national',
 		unvalued: true
@@ -562,8 +564,8 @@ export const OLDER_MONEY: Currency[] = [
 		minorUnits: 2,
 		issuers: [],
 		region: 'asia',
-		// R-175: to Qin’s conquest of Qi.
-		validFrom: -479,
+		// R-175: from their wide circulation by 400 BCE (von Glahn) to Qin’s conquest of Qi.
+		validFrom: -399,
 		validTo: -220,
 		kind: 'national',
 		unvalued: true
@@ -2171,6 +2173,12 @@ const GLAHN_STATES = book('von-glahn-1996', 25, [
 	'Each of the seven major contending states of the Warring States period, as well as the nominally sovereign Zhou monarch, issued their own spade-shaped or knife-shaped currencies, often stamped with the name of the state.',
 	'These currencies attained wide circulation by 400 B.C.'
 ]);
+/** The first mint of China with a firm date, in the state of Zheng. */
+const GUANZHUANG = read(
+	'Zhao, H. et al. (2021). Radiocarbon-dating an early minting site: the emergence of standardised coinage in China. Antiquity 95 (383), pp. 1161–1178, abstract',
+	'https://doi.org/10.15184/aqy.2021.94',
+	'Systematic AMS radiocarbon-dating indicates that well-organised minting developed c. 640–550 BC, making Guanzhuang the world’s oldest-known, securely dated minting site.'
+);
 const GROENEVELDT = (page: number, quote: string | string[]) =>
 	read(
 		`Groeneveldt, W. P. (1880). Notes on the Malay Archipelago and Malacca, p. ${page}`,
@@ -3276,6 +3284,12 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	],
 	[
 		'X-CNV',
+		GUANZHUANG,
+		book('peng-1994-early', 23, [
+			'They probably circulated during Spring-Autumn times in the middle Yellow River valley',
+			'Most people deem them to have been of Zhou manufacture.',
+			'A mint for making this type of coin has been found at Houma, Shanxi, the former capital of Jin.'
+		]),
 		GLAHN_STATES,
 		book('peng-1994-early', 85, [
 			'Not only was money employed by merchants, it was also used for such everyday life activities as selling alcoholic beverages',
@@ -3289,6 +3303,11 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	[
 		'X-CND',
 		GLAHN_STATES,
+		book('peng-1994-early', 33, ['both Yan and Qi circulated knife coins']),
+		book('peng-1994-early', 37, [
+			'house in 386 B.C., he minted these coins.',
+			'Of these three possibilities, the last has the greatest explanatory power.'
+		]),
 		book('peng-1994-early', 87, [
 			'coins mainly served as tokens in the domain of the circulation of commodities',
 			'something called the knife and spade collection'
@@ -3354,6 +3373,11 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	],
 	[
 		'X-YED',
+		read(
+			'Munro-Hay, S. G. H. (1991). The Coinage of Shabwa (Hadhramawt), and Other Ancient South Arabian Coinage in the National Museum, Aden. Syria 68, pp. 393–418, opening paragraph',
+			'https://www.persee.fr/doc/syria_0039-7946_1991_num_68_1_7224',
+			'The discovery of numerous bronze coins marked with the name of the Hadhrami royal palace at Shabwa, Shaqîr, permits us, for the first time, to outline the main types of coinage in use within the kingdom.'
+		),
 		read(
 			'Chiarantini, L. and Benvenuti, M. (2014). The Evolution of Pre-Islamic South Arabian Coinage: A Metallurgical Analysis of Coins Excavated in Sumhuram. Archaeometry, abstract (read through Crossref)',
 			'https://doi.org/10.1111/arcm.12036',

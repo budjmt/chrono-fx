@@ -1190,15 +1190,18 @@ export const ALSO: Record<
 	],
 	// Money with no rate found, and Malacca's tin ("Money without a value" in docs/research/m0-data-sources.md, R-175)
 	'X-CNV': [
-		['h:Eastern Zhou', -479, -255, true],
-		['h:Jin', -479, -404, true],
+		// The mint at Guanzhuang, in Zheng, had begun by 550 BCE; those of Xinzheng and of Jin’s capital are put at 650–500 by their pottery
+		['h:Zheng', -549, -366, true],
+		['h:Eastern Zhou', -499, -255, true],
+		['h:Jin', -499, -404, true],
 		['h:Zhao', -403, -225, true],
 		['h:Wei', -403, -224, true],
 		['h:Han', -403, -230, true]
 	],
 	'X-CND': [
-		['h:Qi', -479, -220, true],
-		['h:Yan', -479, -222, true]
+		// The first duke of the Tian line, 386 BCE (Peng, p. 37); in wide use by 400 BCE (von Glahn)
+		['h:Qi', -385, -220, true],
+		['h:Yan', -399, -222, true]
 	],
 	'X-CNI': [['h:Qocho Kingdom', 1001, 1138, true]],
 	'X-XAN': [['h:Assyria', -1349, -1049, true]],
@@ -2070,13 +2073,13 @@ export const AREA_NOTES: Record<CurrencyId, MapNote> = {
 		url: 'https://archive.org/details/dli.pahar.1528/page/n312'
 	},
 	'X-CNV': {
-		text: 'Many cities cast these bronze coins, in several shapes and sizes, and ordinary people used them. A peasant family’s budget ascribed to a minister of Wei counts grain at 30 cash a measure, but doesn’t name the coin. What they were worth in gold or silver isn’t known. The borders of these states are rough here: Wei’s later capital, Daliang, falls outside them.',
+		text: 'Many cities cast these bronze coins, in several shapes and sizes, and ordinary people used them. The oldest mint with a firm date, in the state of Zheng, had begun by about 550 BCE. A peasant family’s budget ascribed to a minister of Wei counts grain at 30 cash a measure, but doesn’t name the coin. What they were worth in gold or silver isn’t known. The borders of these states are rough here: Wei’s later capital, Daliang, falls outside them.',
 		source:
-			'Peng Xinwei, A Monetary History of China, pp. 85–87, and von Glahn, Fountain of Fortune (1996), p. 25',
+			'Peng Xinwei, A Monetary History of China, pp. 85–87; von Glahn, Fountain of Fortune (1996), p. 25; and Zhao and others, Antiquity 95 (2021)',
 		url: 'https://mabel.wwu.edu/do/ce6ce747-4d23-49a1-9107-247e9cb0d703'
 	},
 	'X-CND': {
-		text: 'Qi and Yan each cast bronze coins in the shape of a knife, of different kinds and weights. They were the money of ordinary people, and a philosopher of the time complains of levies taken in them. What they were worth in gold or silver isn’t known.',
+		text: 'Qi and Yan each cast bronze coins in the shape of a knife, of different kinds and weights. When they began is disputed. They were the money of ordinary people, and a philosopher of the time complains of levies taken in them. What they were worth in gold or silver isn’t known.',
 		source: 'Peng Xinwei, A Monetary History of China, pp. 85–87',
 		url: 'https://mabel.wwu.edu/do/ce6ce747-4d23-49a1-9107-247e9cb0d703'
 	},
@@ -2101,9 +2104,9 @@ export const AREA_NOTES: Record<CurrencyId, MapNote> = {
 		url: 'https://etheses.whiterose.ac.uk/id/eprint/38329/'
 	},
 	'X-YED': {
-		text: 'The kingdom struck coins of bronze, some of them very large. Some have been dug up in its port of Sumhuram. What they were worth isn’t known.',
-		source: 'Chiarantini and Benvenuti (2014), and CoinWeek, Ancient Coinage of Yemen',
-		url: 'https://doi.org/10.1111/arcm.12036'
+		text: 'The kingdom struck coins of bronze, many of them marked with the name of its royal palace. They have been dug up at its capital, Shabwa, and its port, Sumhuram. No account of a payment in them was found, nor what they were worth.',
+		source: 'Munro-Hay, The Coinage of Shabwa (1991), and Chiarantini and Benvenuti (2014)',
+		url: 'https://www.persee.fr/doc/syria_0039-7946_1991_num_68_1_7224'
 	},
 	'X-MYT': {
 		text: 'The king’s officers had tin cast in blocks of two set weights, and people traded with them instead of money. Their worth in silver is reckoned from a price of tin there about a century later.',
@@ -2168,6 +2171,13 @@ const LEAD = {
 	url: 'https://en.wikipedia.org/wiki/Satavahana_dynasty'
 };
 
+const EARLY_KNIVES = {
+	text: 'It later cast bronze coins in the shape of knives. Some scholars date the first of them this early, but none is firmly dated.',
+	source:
+		'von Glahn, Fountain of Fortune (1996), p. 25, and Peng Xinwei, A Monetary History of China, pp. 31–37',
+	url: 'https://mabel.wwu.edu/do/ce6ce747-4d23-49a1-9107-247e9cb0d703'
+};
+
 /**
  * States in which no coin was struck, or none was in general use, with what is known of how people
  * paid: said when the state is pointed at (docs/spec.md §4.6, W2). Only where a source says so. A state
@@ -2189,6 +2199,8 @@ const NOGAI: Omit<StateNote, 'from' | 'to'> = {
 	url: 'https://www.reenactor.ru/ARH/PDF/Trepavlov.pdf'
 };
 export const STATE_NOTES: Record<ShapeRef, StateNote[]> = {
+	'h:Qi': [{ from: -479, to: -386, ...EARLY_KNIVES }],
+	'h:Yan': [{ from: -479, to: -400, ...EARLY_KNIVES }],
 	// "Early pennies" there
 	'h:Makuria': [
 		{
@@ -2522,8 +2534,8 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 	'X-KHT': [['t:KH', 1847, null]],
 	'X-XEK': (['CN', 'KG', 'KZ'] as const).map((c) => [`t:${c}`, 1046, null]),
 	'X-INR': (['IN', 'PK'] as const).map((c) => [`t:${c}`, 855, null]),
-	'X-CNV': [['t:CN', -479, null]],
-	'X-CND': [['t:CN', -479, null]],
+	'X-CNV': [['t:CN', -549, null]],
+	'X-CND': [['t:CN', -399, null]],
 	'X-CNI': [['t:CN', 1001, null]],
 	'X-XAN': (['IQ', 'SY'] as const).map((c) => [`t:${c}`, -1349, null]),
 	'X-XAB': (['IQ', 'SY'] as const).map((c) => [`t:${c}`, -834, null]),

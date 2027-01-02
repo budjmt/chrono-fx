@@ -448,7 +448,8 @@ export const BEGINNINGS: Beginning[] = [
 	),
 	by(
 		'X-CNV',
-		'These are among the first coins of China. They took the shape of a farming tool. Cowrie shells and raw bronze had been paid before, but no rate between them and the coins is known.',
+		'These are the first coins of China with a firm date: a mint in the state of Zheng cast them from some time between 640 and 550 BCE. They took the shape of a farming tool. Cowrie shells and raw bronze had been paid before, but no rate between them and the coins is known.',
+		held('X-CNV', 'well-organised minting developed c. 640–550 BC'),
 		book(
 			'von-glahn-1996',
 			25,
@@ -457,7 +458,7 @@ export const BEGINNINGS: Beginning[] = [
 	),
 	by(
 		'X-CND',
-		'These are among the first coins of China, with the spades. They took the shape of a real knife. No rate between them and any earlier money is known.',
+		'These are among the first coins of China. They took the shape of a real knife, and were in wide use by 400 BCE. When they began is disputed. No rate between them and any earlier money is known.',
 		book(
 			'von-glahn-1996',
 			25,
