@@ -565,6 +565,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-XVT': 'tremisse',
 			'X-XFD': 'denarii',
 			'X-UZB': 'تنگه',
+			'X-TTS': 'dol.',
 			'X-TZZ': 'Rs.',
 			'X-UAN': 'карб.',
 			'X-LRL': '$',

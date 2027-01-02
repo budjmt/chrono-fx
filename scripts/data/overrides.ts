@@ -19806,6 +19806,16 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		)
 	},
 	// R-057
+	'X-TTS': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Account of Colonel Fullarton with J. P. Collin, Treasurer, Trinidad, 20 July 1803, in A Statement, Letters, and Documents, Respecting the Affairs of Trinidad (London, 1804), p. 37',
+			'https://archive.org/details/astatementlette00cologoog/page/n43',
+			'dol. bits.'
+		)
+	},
+	// R-057
 	'X-MMS': {
 		position: 'after',
 		space: true,
@@ -23121,6 +23131,16 @@ export const CITED_SYMBOLS: Record<
 			'پنج هزار تنگه'
 		),
 		note: 'The word itself, on Bukhara’s own paper money: “five thousand tenga”, repeated on the note in Russian. No shorter sign was found.'
+	},
+	// R-057
+	'X-TTS': {
+		symbol: 'dol.',
+		cite: read(
+			'Account of Colonel Fullarton with J. P. Collin, Treasurer, Trinidad, 20 July 1803, in A Statement, Letters, and Documents, Respecting the Affairs of Trinidad (London, 1804), p. 37',
+			'https://archive.org/details/astatementlette00cologoog/page/n43',
+			'dol. bits.'
+		),
+		note: 'From dollars: the heading of the column in the accounts of the island’s Treasurer, beside one for bits.'
 	},
 	// R-057
 	'X-MMS': {

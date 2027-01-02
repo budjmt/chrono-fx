@@ -4905,11 +4905,12 @@ Looked for and not found: **Hejaz and Nejd riyal (X-SAN)**: Umm al-Qura (Mecca; 
 "tremisse" in full. Nothing usable for X-HNR, X-DZB, X-HUA or X-XKH in the books tried. Lead: the Crimean khans' letters
 (`vivasss_mail_1864_201809`, page images only) for the Crimean akçe (X-UAC).
 
-**2027-01-02 by Claude Code (fourteenth pass): nineteen more signs.** 81 of 869 currencies still have no sign. Each was read on the
-page image. Three are short forms; fifteen are the word itself, as nothing shorter was found.
+**2027-01-02 by Claude Code (fourteenth pass): twenty more signs.** 80 of 869 currencies still have no sign. Each was read on the
+page image. Four are short forms; fifteen are the word itself, as nothing shorter was found.
 
 - **Short forms:** Norwegian penny (X-NOP) `den.`, the papal collectors' accounts, 1327; Parthian drachm (X-XPA) `δρ.`, a Greek deed
-  of sale from Avroman in Kurdistan, November 88 BCE; Brabant groot (X-BEB) `gr.`, a deed of Lier, 1500.
+  of sale from Avroman in Kurdistan, November 88 BCE; Brabant groot (X-BEB) `gr.`, a deed of Lier, 1500; Trinidadian dollar
+  (X-TTS) `dol.`, the island Treasurer's account of July 1803, whose columns are headed "dol. bits.".
 - **Words on the money:** Umayyad dirham (X-XDH) and dirham of Córdoba (X-XCO) `درهم`; Almoravid dinar (X-XAM) `دينار`; Bukharan
   tenga (X-UZB) `تنگه`, on a note of 1918 that says it again in Russian. The Córdoba coin is of 767, five years before the app's first value.
 - **Words in texts:** Almohad (X-XAK) and Hafsid and Marinid dinar (X-XHF) `دينار`; Ilkhanid dinar (X-XIK) `دینار`; Moroccan mithqal
@@ -4922,8 +4923,7 @@ signs-armenian gained դ, ր, ա and մ for the tram.
 
 Read and not used: **Eastern Karakhanid dirham (X-XEK)**: BM Oriental Coins II, no. 432 has "هذا الدرهم", but it was struck at Bukhara in 1003, 43 years before
 the app's first year and in the western lands. **Alexander's drachma (X-XAL)**: "ἀργυρίου Ἀλεξανδρείου δραχμάς" in OGIS 326, from about
-152 BCE, long after 291 BCE. **Trinidad dollar**: the Treasurer's account of 1803 heads its columns "dol. bits." (Fullarton,
-A statement, letters, and documents, 1804, p. 37). **Mahdist riyal (X-SDM)**: Shuqayr (1903) has "ريال", but he wrote in Egypt after the event.
+152 BCE, long after 291 BCE. **Mahdist riyal (X-SDM)**: Shuqayr (1903) has "ريال", but he wrote in Egypt after the event.
 **Transferable rouble (X-TRR)**: "TRbl" is from West German papers; the Czechoslovak and Polish ones write it in full.
 **Hejaz and Nejd riyal (X-SAN)**: no. 40 of Umm al-Qura (October 1925) has none on its first page or the lower half of its last; the early issues are items
 `UmAlquraNewspaper_0NN`, and their text layers are poor.
