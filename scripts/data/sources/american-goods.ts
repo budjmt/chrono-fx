@@ -745,6 +745,15 @@ export const CHAQUIRA_BONE_TOWNS = read(
 	'https://archive.org/details/b24871771_0003/page/n154',
 	'Hay en el distrito de mi corregimiento otros dos pueblos llamados Los Tulcanes'
 );
+/** A doubt that the beads were money before Spanish rule. */
+export const CHAQUIRA_DOUBT = read(
+	'Bernal Vélez, A. (1998). Circulación de productos entre los Pastos. Siglo XVI. Thesis, Universidad de los Andes, Bogotá, pp. 89–90',
+	'https://www.academia.edu/34052996/Circulaci%C3%B3n_de_productos_entre_los_Pastos_en_el_siglo_XVI.pdf',
+	[
+		'Si las chaquiras y otros tipos de cuentas sirvieron como monedas o patrones de cambio está aún por comprobarse.',
+		'Es probable que su circulación generalizada y su función como moneda sea una imposición española.'
+	]
+);
 /** Salomon quotes Cieza for the Pastos' beads; Cieza wrote it of Petecuy's people, in the chapter on Cali's towns. */
 export const CHAQUIRA_CIEZA = SALOMON(
 	362,

@@ -121,6 +121,8 @@ chilli. The lists of tribute themselves give amounts and no values (a thesis of 
   ([_Relaciones geográficas_ III, p. 24](https://archive.org/details/b24871771_0003/page/n71), read on the page image; Salomon, p. 136, has the
   same). The range runs from good gold, 22½ carats (28.8 fathoms), to the poorest of Quito's market gold, 11 carats (59 fathoms; III, p. 2).
 - `X-COT` in 1555 is E for want of a fineness. This is D, as the fineness comes from the same court's own assessments of tribute.
+- **A hint of better gold, not used.** In the same evidence as the price list, a witness thought that each man of the Pastos could pay "dos pesos a dos y medio de buen oro" a year (f. 209v, in Bernal Vélez 1998, p. 69). If the list's tomines were of that gold, a fathom was nearer
+  the range's 28.8 to the ounce. But the words are about tribute, and not the list, whose gold isn't described. The thesis doesn't quote the list, and gives no price for the beads.
 - **Where the list comes from.** Leaf 217v is within the evidence that the judge took from "local senior encomenderos and clery
   members" (_sic_; Calero, p. 199, n. 17, ff. 206–218). So it seems to be settlers' and priests' evidence, and not the judge's own tariff (inferred).
 - **A check.** At the list's prices, Gualmatán's peso, cloth and half fathom come to 8 + 12 + 1 tomines, which is 2 pesos 5 (derived). That is
@@ -140,6 +142,12 @@ chilli. The lists of tribute themselves give amounts and no values (a thesis of 
   ([1922 edition, p. 93](https://archive.org/details/lacrnicadelper00ciez/page/n132), read on the page image). They come nowhere else in the book. Cieza's chapters on the Pastos (33 and 34) have no word of beads, bone or shell, in a search of the scanned text.
   Salomon's other witnesses for bone are of Quito: Atienza, and the report of 1573, "cuentas coloradillas ó de hueso blanco, que ellos hacen" ([_Relaciones_ III, p. 93](https://archive.org/details/b24871771_0003/page/n140)).
   Salomon cites the tribute book of 1570–71 for the quantities, and quotes no word of it on the material.
+- **Bernal Vélez, who worked from the tribute books, takes the words of 1582 as about the Pastos.** Their traders "solo pagaban tributo de oro, mantas y chaquira de hueso blanco o colorado" (_Circulación de productos entre los Pastos. Siglo XVI_, thesis,
+  Universidad de los Andes, 1998, p. 77, read from a copy in the user's cache). The thesis also reports, from Oberem (1981, p. 59), that no _Spondylus_ is named in the chronicles or documents for the time of the conquest (p. 73). It quotes nothing from the tribute books on
+  what the beads were made of.
+- **But it doubts that they were money before the Spaniards came.** There are no "evidencias claras" that such goods behaved as money, and the Spaniards "les impuso un valor por unidad" (p. 33). Whether beads served as money "está aún por comprobarse", and "es probable que su
+  circulación generalizada y su función como moneda sea una imposición española" (pp. 89–90). The price used here is a Spanish one, of 1570, and the dates are of Spanish rule, so the rate stands. The app's note now gives this view.
+- **In the assessment of 1570 the traders owed their lords cotton cloths:** ten at Guachucal, twelve at Chungana, thirty at Mallama, ten at Muellamues and fifteen at Yascual (pp. 77–78, from ff. 221v–254r).
 - **Calero disagrees on the material:** "seeds and seashells used for beads" (p. 74), without a source. Verneau and Rivet's digs in Carchi fit both:
   one bone bead, many of shell, and seed beads in a tomb ([below](#pictures-of-the-beads)). Groot and Hooykaas name both, "cuentas de hueso y concha" (1991, p. 76), also without a source. The note gives both views. Calero too finds that the beads had "a quasi-monetary value" (p. 33).
 - After the assessment of 1570 the beads went to the lords of the towns (_caciques_), and no longer to Spaniards (Calero, p. 74).
@@ -237,8 +245,7 @@ les mêmes raisons" (p. 250), so the lack of bone beads proves little.
 - **Old beads were traded at the time.** In 1563 Spanish merchants of Cuenca dealt in "chaquira de guaca", beads from old graves, which Indigenous buyers prized
   ([Caillavet, _Bulletin de l'Institut français d'études andines_ 37, 2008, p. 65](https://www.redalyc.org/pdf/126/12611728006.pdf)). Cuenca is far to the south, and no material is given. It shows that a bead's age need not rule it out as money.
 - **Chaquira was a wide word.** A lady of Otavalo left "una chaquera de plata" and another "de verde" in the sixteenth century (Caillavet, p. 67). So the word alone doesn't tell the material.
-- **Not read:** Bernal Vélez, ["La circulación de productos entre los pastos en el siglo XVI"](https://www.academia.edu/34052996/Circulaci%C3%B3n_de_productos_entre_los_Pastos_en_el_siglo_XVI.pdf) (1998, and _Arqueología del Área Intermedia_ 2, 2000), from microfilm of the
-  tribute books (AGI, Quito 22 and 60). It needs a sign-in. Its excerpt asks whether the beads were money at all: "habría que esperar equivalencias fijas". Also Caillavet, "Conchas marinas y rutas de intercambio" (1998), and Blower, "The Many Facets of Mullu" (_Andean Past_ 6, 2000), whose
+- **Not read:** Caillavet, "Conchas marinas y rutas de intercambio" (1998), and Blower, "The Many Facets of Mullu" (_Andean Past_ 6, 2000), whose
   repository has closed.
 
 **A shell string shown in the gallery since 2027-01-01.** The Museo del Oro's online catalogue (read 2027-01-01) has 28 objects of late highland Nariño ("Nariño Tardío", 600–1700), and none is of bone. Two are necklaces of shell.

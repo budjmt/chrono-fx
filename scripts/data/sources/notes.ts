@@ -53,6 +53,7 @@ import {
 	CHAQUIRA_BONE_TOWNS,
 	CHAQUIRA_CALI,
 	CHAQUIRA_CIEZA,
+	CHAQUIRA_DOUBT,
 	CHAQUIRA_ENDED,
 	CHAQUIRA_MARKET,
 	CHAQUIRA_MONEY,
@@ -949,7 +950,7 @@ export const NOTES: Note[] = [
 	},
 	{
 		id: 'X-COQ',
-		text: 'A Spanish official’s report of 1582 says that Indigenous traders once paid their lords tribute in gold, cloth and beads of white or red bone. It speaks of all the towns in a district that took in the Pasto towns of today’s Carchi, Ecuador, but doesn’t name the Pastos there. One historian says that the records all call the beads bone, and doubts that witnesses took shell for bone. But the words quoted for the Pastos’ own beads were written of a people near Cali, farther north. Another historian says that they were seeds and seashells, and links them with the beads often found in Pasto graves. Both call them almost money: like gold, they could be exchanged for goods of all kinds. The Pasto towns had to give them as tribute, both to their own lords and, from the 1550s, to Spaniards who held colonial grants of their tribute. An inspector ended payment in beads in 1616. The price comes from a Spanish assessment of the tribute due from Indigenous towns around San Juan de Pasto, so the map shows today’s Nariño. The dates here run from the first tribute list found, of 1558, to that inspection. The beads may be much older. The Pastos lived on both sides of today’s border, in Nariño and in Carchi. They are an Indigenous people of both countries today.',
+		text: 'A Spanish official’s report of 1582 says that Indigenous traders once paid their lords tribute in gold, cloth and beads of white or red bone. It speaks of all the towns in a district that took in the Pasto towns of today’s Carchi, Ecuador, but doesn’t name the Pastos there. One historian says that the records all call the beads bone, and doubts that witnesses took shell for bone. But the words quoted for the Pastos’ own beads were written of a people near Cali, farther north. Another historian says that they were seeds and seashells, and links them with the beads often found in Pasto graves. Both call them almost money: like gold, they could be exchanged for goods of all kinds. A third historian finds this unproven, and thinks it likely that their use as money was imposed by the Spaniards. The Pasto towns had to give them as tribute, both to their own lords and, from the 1550s, to Spaniards who held colonial grants of their tribute. An inspector ended payment in beads in 1616. The price comes from a Spanish assessment of the tribute due from Indigenous towns around San Juan de Pasto, so the map shows today’s Nariño. The dates here run from the first tribute list found, of 1558, to that inspection. The beads may be much older. The Pastos lived on both sides of today’s border, in Nariño and in Carchi. They are an Indigenous people of both countries today.',
 		cites: [
 			CHAQUIRA_BONE,
 			CHAQUIRA_BONE_TOWNS,
@@ -961,6 +962,7 @@ export const NOTES: Note[] = [
 			CHAQUIRA_GRAVES,
 			CHAQUIRA_MARKET,
 			CHAQUIRA_QUASI,
+			CHAQUIRA_DOUBT,
 			CHAQUIRA_TRIBUTE,
 			CHAQUIRA_1558,
 			CHAQUIRA_ENDED,
