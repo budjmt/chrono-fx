@@ -122,7 +122,9 @@ used before, lies between the official and the market rate. The Syrian Center fo
 | 2023 | 9,645  | 10,486 | 10,565       | –        |
 | 2024 | 14,145 | 14,695 | –            | –        |
 
-**Left open:** Syria's 2019 is still the official 436.5, when the same markets averaged 608.
+**2019 was added later the same day**, at the user's request: 607.7, the average of twelve months in 19 to 36 towns (**derived**, C), against the official
+436.5. Without it, the dollar seemed to cost 4.4 times as much in 2020 as in 2019; on the market it was 3.1 times. 2018 keeps the official rate, since
+the market's 457 was within 5% of it. 2025 isn't changed: the file has only eight months.
 
 ## Poland 1940–44: Kraków in place of Warsaw (2027-01-02)
 

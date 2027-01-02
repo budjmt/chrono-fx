@@ -440,8 +440,10 @@ const YEARS: Record<
 	// printed (p. 116), its 2023 8,325 against 8,332, and its 2022 7,308 against the 7,302 that the printed
 	// rise to 2023 gives. AsiaPress's own reports average 8,501, 8,224, 5,968 and 7,221 for 2019–22: within
 	// 5% of it. In 2010 the monthly rate went from about 200 to 2,000, and the rice line is near the axis.
-	// The months are in missing-months.ts; the official averages of 2020–22 are the IMF's twelve months. The Syrian Center for Policy Research has 1,935, 3,393, 4,392 and 10,565 for 2020–23.
+	// The months from 2020 are in missing-months.ts. 2018 keeps the official rate: the market's 457 was within 5% of it.
+	// The official averages of 2019–22 are the IMF's twelve months. The Syrian Center for Policy Research has 1,935, 3,393, 4,392 and 10,565 for 2020–23.
 	'X-SYL': {
+		2019: syria(607.7, [436.5]),
 		2020: syria(1907.4, [877.942]),
 		2021: syria(3350.8, [1256]),
 		2022: syria(4375.4, [2505.75]),

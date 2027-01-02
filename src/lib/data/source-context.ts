@@ -3969,7 +3969,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'What a US dollar cost on Syria’s markets by month, 2020–24, from surveys in 24 to 55 towns. Used because the official rate was lower than what people paid.'
+			'What a US dollar cost on Syria’s markets, from surveys in 19 to 55 towns: the year’s average for 2019, and by month for 2020–24. Used because the official rate was lower than what people paid.'
 	},
 	'gus-cpi-months': {
 		group: 'prices',

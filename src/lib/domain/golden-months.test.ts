@@ -777,6 +777,8 @@ describe('Syria’s market and Vienna’s exchange by the month (R-193)', () => 
 		const { values, start } = history.fx['X-SYL']!;
 		for (const y of [2020, 2021, 2022, 2023, 2024])
 			near(yearMean('X-SYL', y), values[y - start]!, 1e-4);
+		// 2019 has the market's average too, and no months: 436.5 was the official rate.
+		near(values[2019 - start]!, 607.7, 1e-4);
 		// The Syrian Center for Policy Research's yearly averages, from its own survey.
 		for (const [y, v] of [
 			[2020, 1935],
