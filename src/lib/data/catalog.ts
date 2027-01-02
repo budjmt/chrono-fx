@@ -19,13 +19,14 @@ const FOLD: Record<string, string> = {
 };
 
 /**
- * Search key: compatibility-decomposed (₨ → "Rs"), without diacritics, folded (złoty → zloty),
- * lower-case, and without apostrophes (Côte d’Ivoire = Cote d'Ivoire = cote divoire).
+ * Search key: compatibility-decomposed (₨ → "Rs"), without diacritics or the raised letters of old
+ * Cyrillic (грⷡн → грн), folded (złoty → zloty), lower-case, and without apostrophes (Côte d’Ivoire =
+ * Cote d'Ivoire = cote divoire).
  */
 export function normalize(s: string): string {
 	return s
 		.normalize('NFKD')
-		.replace(/\p{Diacritic}/gu, '')
+		.replace(/[\p{Diacritic}\u2de0-\u2dff]/gu, '')
 		.toLowerCase()
 		.replace(/[łđðøßæœþıħ]/g, (ch) => FOLD[ch] ?? ch)
 		.replace(/['’ʼ‘`´]/g, '')

@@ -4826,6 +4826,22 @@ full. **Sasanian drachm (X-XSN)**: silver vessels give their weights as "S" (sta
 both of them weights. **Hyperpyron (X-XBH)**: the text layer of Miklosich and Müller, vol. 4, is unusable. The papal tithe accounts
 of Hungary (Rationes collectorum, 1887), for **X-HUA**, weren't found online.
 
+**2027-01-01 by Claude Code (tenth pass): four more signs**, each read on the page image. 101 currencies still have no sign.
+
+- **Grivna of kuna (X-RUK) and grivna of silver (X-RUG) `грⷡн`:** a wooden seal from a sack of tribute, Novgorod, about 1075–1125
+  (cylinder no. 19), has the word shortened, with its в above the line. The drawing on p. 142 shows it. Birch-bark letter no. 710
+  (about 1160–1200) names both moneys and shortens both the same way, so both get the sign. The в has a small font
+  (signs-cyrillic). The volumes are one item on the Internet Archive, `novgorod-letters-on-birch-bark`, files NGB-1 to NGB-12.
+- **Kashmir chilki rupee (X-INJ) `Rs.`:** Logan's report on the state's finances, 1891.
+- **Luccan lira of the duchy (X-ITU) `L.`:** Mazzarosa, Lucca, 1841.
+
+Looked for and not found: **State of Franklin (X-USF)**: its acts in Ramsey's Annals (pp. 296–297 of the copy `annalsoftennesse01rams`)
+have "twenty-five pounds" in words. **Paraguayan peso hueco (X-PYH)**: nothing in El Archivo Nacional de la Asunción (1900) or the first volume of
+the Revista del Instituto Paraguayo. **Novgorod denga (X-NVD)**: not in Valk's charters (1949) in a short form.
+
+Lead that a person can open: the **Java rupee (X-IDV)**. The Bataviasche Courant of 7 September 1816 falls in its last year. The Internet
+Archive's copy is restricted, and the Dutch national library's site (Delpher) doesn't allow automated reading.
+
 <a id="r-058"></a>
 
 ### R-058 · Pre-decimal subdivisions and former country names

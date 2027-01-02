@@ -16837,6 +16837,46 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		)
 	},
 	// R-057
+	'X-RUK': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Янин, Зализняк, Гиппиус, Новгородские грамоты на бересте (из раскопок 1997–2000 гг.), XI (Moscow: Русские словари, 2004), pp. 142–143: wooden seal no. 19, from a sack of tribute, Novgorod, about 1075–1125',
+			'https://archive.org/details/novgorod-letters-on-birch-bark/NGB-11/page/n143',
+			'Оустье Вагы. Мецьниць мѣхъ – 3 гр(и)в(ь)н(ы).'
+		)
+	},
+	// R-057
+	'X-RUG': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Янин, Зализняк, Гиппиус, Новгородские грамоты на бересте (из раскопок 1997–2000 гг.), XI (Moscow: Русские словари, 2004), pp. 142–143: wooden seal no. 19, from a sack of tribute, Novgorod, about 1075–1125',
+			'https://archive.org/details/novgorod-letters-on-birch-bark/NGB-11/page/n143',
+			'Оустье Вагы. Мецьниць мѣхъ – 3 гр(и)в(ь)н(ы).'
+		)
+	},
+	// R-057
+	'X-INJ': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Logan, Report on the Financial Condition of the Kashmir State (Government Central Press, 1891), p. 59: the money in the Riasi treasury',
+			'https://archive.org/details/reportonfinancia00loga/page/n68',
+			'Old Chilki Rs. 17,95,626-8-0 equal to British'
+		)
+	},
+	// R-057
+	'X-ITU': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Mazzarosa, Le pratiche della campagna lucchese (Lucca: Giusti, 1841), p. 43',
+			'https://archive.org/details/bub_gb_PmwRehC5DTUC/page/n45',
+			'la perdita fatta in istabili per L. 693,900'
+		)
+	},
+	// R-057
 	'X-XTB': {
 		position: 'before',
 		space: true,
@@ -19806,6 +19846,56 @@ export const CITED_SYMBOLS: Record<
 			'Summa parcium: XV d. carlines blancos, que valen a morlanes XII d. ob.'
 		),
 		note: 'Short for dineros, in the kingdom’s own accounts: 15 pennies of white carlines, Navarre’s coin, worth 12½ of Morlaàs.'
+	},
+	// R-057
+	'X-RUK': {
+		symbol: 'грⷡн',
+		cite: read(
+			'Янин, Зализняк, Гиппиус, Новгородские грамоты на бересте (из раскопок 1997–2000 гг.), XI (Moscow: Русские словари, 2004), pp. 142–143: wooden seal no. 19, from a sack of tribute, Novgorod, about 1075–1125',
+			'https://archive.org/details/novgorod-letters-on-birch-bark/NGB-11/page/n143',
+			'Оустье Вагы. Мецьниць мѣхъ – 3 гр(и)в(ь)н(ы).'
+		),
+		also: read(
+			'Янин, Зализняк, Новгородские грамоты на бересте (из раскопок 1990–1996 гг.), X (Moscow: Русские словари, 2000), pp. 10–11: birch-bark letter no. 710, about 1160–1200',
+			'https://archive.org/details/novgorod-letters-on-birch-bark/NGB-10/page/n11',
+			'гр(и)в(ь)нѣ серебра а 10 гр(и)в(ь)нъ кꙋнами'
+		),
+		note: 'Short for гривна, with its в written above the line and the rest left out. The seal reads “Mouth of the Vaga. The collector’s sack: 3 grivnas”; brackets mark the letters left out. The letter shortens both moneys alike, the grivna of silver and the grivna of kuna.'
+	},
+	// R-057
+	'X-RUG': {
+		symbol: 'грⷡн',
+		cite: read(
+			'Янин, Зализняк, Гиппиус, Новгородские грамоты на бересте (из раскопок 1997–2000 гг.), XI (Moscow: Русские словари, 2004), pp. 142–143: wooden seal no. 19, from a sack of tribute, Novgorod, about 1075–1125',
+			'https://archive.org/details/novgorod-letters-on-birch-bark/NGB-11/page/n143',
+			'Оустье Вагы. Мецьниць мѣхъ – 3 гр(и)в(ь)н(ы).'
+		),
+		also: read(
+			'Янин, Зализняк, Новгородские грамоты на бересте (из раскопок 1990–1996 гг.), X (Moscow: Русские словари, 2000), pp. 10–11: birch-bark letter no. 710, about 1160–1200',
+			'https://archive.org/details/novgorod-letters-on-birch-bark/NGB-10/page/n11',
+			'гр(и)в(ь)нѣ серебра а 10 гр(и)в(ь)нъ кꙋнами'
+		),
+		note: 'Short for гривна, with its в written above the line and the rest left out. The seal doesn’t say which grivna it counts, but the letter shortens both alike, the grivna of silver and the grivna of kuna.'
+	},
+	// R-057
+	'X-INJ': {
+		symbol: 'Rs.',
+		cite: read(
+			'Logan, Report on the Financial Condition of the Kashmir State (Government Central Press, 1891), p. 59: the money in the Riasi treasury',
+			'https://archive.org/details/reportonfinancia00loga/page/n68',
+			'Old Chilki Rs. 17,95,626-8-0 equal to British'
+		),
+		note: 'From the count of the state’s own treasuries, six years before the coin was called in. The report was written at Srinagar by an official of British India.'
+	},
+	// R-057
+	'X-ITU': {
+		symbol: 'L.',
+		cite: read(
+			'Mazzarosa, Le pratiche della campagna lucchese (Lucca: Giusti, 1841), p. 43',
+			'https://archive.org/details/bub_gb_PmwRehC5DTUC/page/n45',
+			'la perdita fatta in istabili per L. 693,900'
+		),
+		note: 'In Luccan lire: the author’s note says he uses Lucca’s own money, 100 lire being 75 francs.'
 	},
 	// R-057
 	'X-XTB': {

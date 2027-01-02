@@ -107,7 +107,10 @@ describe('CurrencyIndex.search (S1)', () => {
 		['TL', 'TRY'], // before ₺
 		['⃁', 'SAR'],
 		['رس', 'SAR'], // ر.س.
-		['mrk b', 'X-DEH']
+		['mrk b', 'X-DEH'],
+		['грн', 'X-RUK'], // грⷡн, its в raised
+		['гр\u2de1н', 'X-RUG'],
+		['грн', 'UAH']
 	])('finds the symbol %s, however it is typed (%s)', (q, id) => {
 		expect(index.search(q).map((c) => c.id)).toContain(id);
 	});
@@ -513,6 +516,10 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-NFC': 'qtl.',
 			'X-XIS': '𐨯',
 			'X-ESN': 'd.',
+			'X-RUK': 'грⷡн',
+			'X-RUG': 'грⷡн',
+			'X-INJ': 'Rs.',
+			'X-ITU': 'L.',
 			'X-TZZ': 'Rs.',
 			'X-UAN': 'карб.',
 			'X-LRL': '$',
