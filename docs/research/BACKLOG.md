@@ -229,7 +229,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-188](#r-188) | Context lines for three quotations: Sibir, Luxembourg, the Dzungars              | P3  | done       | Claude Code | R-180                                        |
 | [R-189](#r-189) | Cotton cloth as small change in the Dzungar Khanate                              | P3  | done       | Claude Code | R-175, R-180                                 |
 | [R-190](#r-190) | Wheat in Persia and Syria in their own coin, 300–700                             | P3  | open       |             | R-186                                        |
-| [R-191](#r-191) | Company scrip, camp money and prison money that have an exchange rate            | P3  | open       |             |                                              |
+| [R-191](#r-191) | Company scrip, camp money and prison money that have an exchange rate            | P3  | done       | Claude Code |                                              |
 | [R-192](#r-192) | National price indices that disagree with British prices, 1500–1914              | P2  | open       | Claude Code | R-179, R-185                                 |
 | [R-193](#r-193) | Months for the high-inflation periods that have only years                       | P2  | done       | Claude Code |                                              |
 | [R-194](#r-194) | Wheat at Kanesh about 1900 BCE, and in Iraq from the 9th century                 | P3  | done       | Claude Code | R-090                                        |
@@ -239,8 +239,10 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-198](#r-198) | English wheat from 1157, and the step in wheat at 1177                           | P2  | done       | Claude Code | R-088, R-194                                 |
 | [R-199](#r-199) | Lineage gaps, and why a currency has no predecessor                              | P2  | done       | Claude Code |                                              |
 | [R-200](#r-200) | Values for years before 1800 that have none                                      | P2  | done       | Claude Code | R-174                                        |
+| [R-201](#r-201) | The Łódź ghetto mark after May 1942                                              | P3  | open       |             |                                              |
+| [R-202](#r-202) | Cigarettes as money in US prisons after 1977                                     | P3  | open       |             |                                              |
 
-Next free ID: **R-201**.
+Next free ID: **R-203**.
 
 ---
 
@@ -8822,8 +8824,10 @@ P3 · Suited to: any · Origin: the user, 2027-01-01 · No brief · [Report](inv
 
 The user's rule: none is added without an exchange rate, against a commodity if need be. The spec leaves out private currencies "unless trivially available", so each needs the user's yes.
 
+**Status:** `done`, 2027-01-02: six monies added, and two goals moved to R-201 and R-202.
+
 - **Found 2027-01-01:** the Łódź ghetto mark has dated rates against the Reichsmark, 1940–42 and 1944, at second hand. US coal scrip sold at about 75 cents on the dollar. Mackerel and stamps in US federal prisons have dollar values, 2010–2026. Radford's camp, probably Oflag 79 rather than Stalag VII-A, has prices in goods only: a loaf was about 40 cigarettes or 45 Bully Marks in early 1945. British truck has no common unit.
-- **Still open:** the pages of Poznański's diary that the Łódź rates of 1944 come from; a cigarette's price in pounds or Reichsmarks in any camp.
+- **Still open then:** the pages of Poznański's diary that the Łódź rates of 1944 come from; a cigarette's price in pounds or Reichsmarks in any camp.
 - **Prisons, 2027-01-01:** a mackerel pouch cost $0.95 to $1.40 at US federal prison shops, 2010–2026, with no trend to speak of. Vape capsules in England and Wales have a national shop price: £1.33 in 2017, £0.96 in 2024 and 2026. Tobacco is priced in Portugal (2023) and Western Australia (2015, 2021). The Lagermark was officially one Reichsmark, and Culion's coins were at par with the peso.
 - **Decided by the user, 2027-01-01:** the Made Beaver and the labour note are company or private money, a new kind (`private`).
 - **Added 2027-01-01, as the user asked:** the vape capsule of English and Welsh prisons (`X-GBV`), 2017–2026, D.
@@ -8837,7 +8841,13 @@ The user's rule: none is added without an exchange rate, against a commodity if 
 - **Found on the way, 2027-01-01:** the Primorye rouble's monthly rates of 1920 ([R-096](#r-096)) were quoted in yen and used as dollars, so each was about half what it should be. Fixed.
 - **The leftovers, 2027-01-02:** cigarettes in US prisons have cash rates: $3.50 a carton in 1966–68, $2 in 1976–77, and $2 a pack by 2001. Coal scrip sold at 80 to 90 cents in Alabama in 1922. Rosenfeld has the Łódź mark at 4 on 15 May 1942. A Polish article says the Germans proposed the ghetto's money. No rate was found for a camp's cigarettes, nor for Łódź in 1943–44.
 - **Added 2027-01-02, as the user asked:** packs of cigarettes in US prisons (`X-USG`), D, for 1966–68 and 1976–77, at what prisoners traded them for in cash; coal scrip at 85 cents in 1922; and Rosenfeld's rate in the Łódź mark's May 1942, now 6.4.
-- **For the user:** which of the others, if any.
+- **Closed 2027-01-02, by the user's decision.** Two goals go on as tasks of their own: the Łódź mark after May 1942 ([R-201](#r-201)) and US prison cigarettes after 1977 ([R-202](#r-202)). The rest is left out:
+  - the Lagermark and Culion's coins, which would only repeat the Reichsmark and the peso;
+  - cigarettes and the Bully Mark in prisoner-of-war camps, for which no price in money was found;
+  - tobacco in Portuguese and Western Australian prisons, which has a shop's price but no rate between prisoners;
+  - cigarettes at Carandiru and in the Urals, with one second-hand figure each;
+  - British truck, which has no common unit.
+- **Left unsettled:** whether Polish law protects the design of the Łódź note. The app's picture is from a scan marked as public domain.
 - **Acceptance:** for each money, rates read in the source with page and quotation, and a tier, or the reason for leaving it out; the Łódź mark reviewed for sensitivity before it is added.
 
 ### R-192 · National price indices that disagree with British prices, 1500–1914
@@ -8986,3 +8996,27 @@ add it at the tier it supports. R-174 keeps 1800 onwards.
 
 **Second pass, 2027-01-02, by Claude Code:** 1,236 more currency-years, and the tūmān of 1695–1767 by Album's dated standards. Evidence:
 [m0-data-sources.md](m0-data-sources.md#more-years-before-1800-and-the-tūmān-from-1695-2027-01-02-r-200).
+
+<a id="r-201"></a>
+
+### R-201 · The Łódź ghetto mark after May 1942
+
+P3 · Suited to: any · Origin: [R-191](#r-191), kept by the user, 2027-01-02 · No brief · [Report so far](investigations/R-191-company-camp-money/REPORT.md)
+
+- **Question:** what did a ghetto mark (`X-PLE`) pass for against the Reichsmark from June 1942 to the ghetto's end in August 1944? The app has 1940 and 1942, with March to May 1942 by month.
+- **Known, at second hand:** up to 5 to the Reichsmark in January 1944 and 20 in February, from Poznański's diary, pp. 135 and 145, as Hanke quotes it.
+- **Needed:** those two pages, in _Dziennik z łódzkiego getta_ (Warsaw, 2002) or _Tagebuch aus dem Ghetto Litzmannstadt_ (Berlin, 2011). Hanke's page numbers are for the diary under the title _Pamiętnik_, so they may differ in these. Neither was found online.
+- **Also unread:** Blustein et al. (2022), _Studies in Applied Economics_ 222, which has the full data; its addresses gave "404".
+- **Searched without a rate:** Dobroszycki, Trunk, Rosenfeld, Sierakowiak, and Adelson and Lapides, by search inside the books.
+- **Acceptance:** each rate read in the source, with page and quotation, and added by month at a tier, as 5 and 20 are too far apart for a year's average; or the reason for leaving 1944 out. A change to the page gets a sensitivity review.
+
+<a id="r-202"></a>
+
+### R-202 · Cigarettes as money in US prisons after 1977
+
+P3 · Suited to: any · Origin: [R-191](#r-191), kept by the user, 2027-01-02 · No brief · [Report so far](investigations/R-191-company-camp-money/REPORT.md)
+
+- **Question:** what did a pack or a carton pass for in cash between prisoners after 1977, until each prison banned tobacco? The app's pack (`X-USG`) has 1966–68 and 1976–77.
+- **Lead:** Lankenau (2001) has a pack "valued at $2" in trade, and $1.25 to $2.25 at the shops of six prisons and jails. The article was read in part. How the $2 was found, and for which prisons and years, isn't checked.
+- **Not wanted:** the shop's price alone, or the price of a smuggled carton where tobacco was banned ($200 to $500), which is contraband's and not a currency's.
+- **Acceptance:** at least one dated rate between prisoners, read in the source with page and quotation, and added at a tier; or the reason for leaving the years after 1977 out.

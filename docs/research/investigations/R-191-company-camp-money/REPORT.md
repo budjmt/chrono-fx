@@ -2,6 +2,8 @@
 
 2027-01-01, Claude Code. The vape capsule (`X-GBV`), mackerel pouches (`X-USR`), US prison stamps (`X-USP`), US coal scrip (`X-UST`), the Łódź ghetto mark (`X-PLE`) and, on 2027-01-02, packs of cigarettes in US prisons (`X-USG`) have been added to the app, as the user asked. Nothing else has.
 
+**Closed 2027-01-02, by the user's decision.** The Łódź mark after May 1942 goes on as [R-201](../../BACKLOG.md#r-201), and US prison cigarettes after 1977 as [R-202](../../BACKLOG.md#r-202). The monies marked "Left out" below are not to be added.
+
 **Question.** Which of these monies have a dated rate against a national currency, or failing that against a commodity? The user's rule (2027-01-01): none is added without one.
 
 ## Findings
@@ -13,12 +15,12 @@
 | Cigarettes, two US state prisons                          | Yes, in cash: 1966–68 and 1976–77                                                 | Added, D, at what a pack passed for                         |
 | Mackerel and stamps, US federal prisons                   | Yes, 2010–2026; trades below it                                                   | Added, D, at what each passed for                           |
 | Vape capsules, English and Welsh prisons                  | Shop price, 2017–2026, in pounds                                                  | Added, D: the same price in every public prison             |
-| Tobacco, prisons in Portugal and Western Australia        | Shop price: 2023 in euros; 2015 and 2021 in dollars                               | Possible, D: a commodity                                    |
-| Lagermark, German camps for prisoners of war, 1939–44     | 1 Reichsmark, printed on the voucher                                              | Possible, B: a conversion equals the Reichsmark's           |
-| Culion leper colony’s coins, Philippines                  | At par with the peso, 1925                                                        | Possible, B: state money, not private                       |
-| Cigarettes and the Bully Mark, in Radford’s camp, 1944–45 | Against bread: a loaf of 1,500 g, 45 pfennigs at the official price (derived)     | Hold: prisoners couldn't buy at that price; E at best       |
-| British truck: tickets, lines, goods                      | 1872, for goods; tickets at second hand                                           | Hold: no common unit                                        |
-| Cigarettes: Carandiru 2001, Urals 2020                    | One figure each, second hand                                                      | Hold                                                        |
+| Tobacco, prisons in Portugal and Western Australia        | Shop price: 2023 in euros; 2015 and 2021 in dollars                               | Left out: no rate between prisoners                         |
+| Lagermark, German camps for prisoners of war, 1939–44     | 1 Reichsmark, printed on the voucher                                              | Left out: a conversion equals the Reichsmark's              |
+| Culion leper colony’s coins, Philippines                  | At par with the peso, 1925                                                        | Left out: a conversion equals the peso's                    |
+| Cigarettes and the Bully Mark, in Radford’s camp, 1944–45 | Against bread: a loaf of 1,500 g, 45 pfennigs at the official price (derived)     | Left out: prisoners couldn't buy at that price              |
+| British truck: tickets, lines, goods                      | 1872, for goods; tickets at second hand                                           | Left out: no common unit                                    |
+| Cigarettes: Carandiru 2001, Urals 2020                    | One figure each, second hand                                                      | Left out                                                    |
 
 ## Łódź ghetto mark
 
