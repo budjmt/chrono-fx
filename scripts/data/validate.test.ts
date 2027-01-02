@@ -168,6 +168,7 @@ describe('checkContinuity', () => {
 					history
 				)
 			).toEqual(['continuity: no currency converts to today in 59–94']);
+			// Without Han cash, the Indo-Scythian drachm is the last before the gap, carried to 20 (R-200).
 			expect(
 				checkContinuity(
 					without(
@@ -187,7 +188,7 @@ describe('checkContinuity', () => {
 					),
 					history
 				)
-			).toEqual(['continuity: no currency converts to today in 29 BCE–94']);
+			).toEqual(['continuity: no currency converts to today in 21–94']);
 			// The Sasanian drachm and Aksumite gold cover the solidus's years too; without all three, the
 			// Gupta dinar (to 467) and Merovingian gold (575–674, R-050) still leave 468–574. The nummus,
 			// a part of the solidus, Krishnaraja's rupaka (550–711) and the Pyu coin (500–832, R-175) are left out too,
