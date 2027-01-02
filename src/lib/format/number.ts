@@ -298,8 +298,11 @@ export function localeDirection(locale: string | undefined): 'ltr' | 'rtl' {
 const navigatorLocale = () =>
 	typeof navigator === 'undefined' ? 'en' : (navigator.language ?? 'en');
 
-/** Characters of right-to-left scripts: Hebrew, Arabic, Syriac, Thaana, N'Ko and their forms. */
-const RTL = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufeff]/;
+/**
+ * Characters of right-to-left scripts: Hebrew, Arabic, Syriac, Thaana, N'Ko and their forms, and the
+ * ancient ones, such as Kharosthi, that Unicode keeps at U+10800–U+10FFF.
+ */
+const RTL = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufeff\u{10800}-\u{10fff}]/u;
 
 /** A signed percentage in the locale's style: "+27.3%", "−4,1 %". */
 export function formatPercentChange(fraction: number, locale?: string): string {

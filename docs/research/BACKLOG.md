@@ -4787,6 +4787,29 @@ Looked for and not found: the Java rupee (X-IDV) in two issues of the Java Gover
 (X-XFD) as "den." in the 1886 edition of Irminon's polyptych; the Honduran real (X-HNR) in the official bulletin of
 1832; and a transferable rouble (X-TRR) shortened in print before 1991.
 
+**2027-01-01 by Claude Code (eighth pass): four more signs**, each read on the page image:
+
+- **Brazilian sugar (X-BRA) `@`:** the arroba's sign, in a Bahian sugar mill's account books of 1622–1653.
+- **Medieval pfennig (X-DEO) `d.`:** Aachen's city accounts, 1344.
+- **Dried cod (X-NFC) `qtl.`:** the tariff in the Newfoundland Almanac for 1891.
+- **Indo-Scythian tetradrachm (X-XIS) `𐨯`:** the Kharosthi letter _sa_, for the stater, on a silver saucer from Taxila. It was
+  on the third pass's list of moneys expected to have no sign. It has a font of its own (signs-kharoshthi), and amounts
+  now treat the ancient right-to-left scripts as they do Arabic.
+
+106 of the catalogue's 856 currencies still have no sign. Settled or rejected:
+
+- **Nepalese mohar (X-NPM):** documents of about 1900 write `मोरु` and `मोहरु`, but that is the mohar rupee, of two mohars
+  (the glossary of Slavery and Unfree Labour in Nepal). It would be wrong by half for the app's mohar. A sign for the single mohar is
+  still wanted.
+- **Frankish denier (X-XFD):** the polyptychs of Saint-Germain and Saint-Remi, as printed, spell out "denarios".
+- **Indo-Greek drachm (X-XIG):** the Taxila silver also has _dra_ for the drachm, but a century after this coin's last year here.
+- **Trinidadian dollar (X-TTS):** Fraser's History of Trinidad has `$`, but in its own words of 1891 or in a letter after 1819.
+- **British Honduras dollar (X-BZH):** the two books of 1883 with `$` were printed in London, as noted before.
+
+Leads, in machine text only: the **Norwegian penny (X-NOP)** is `pen.` in Bishop Eystein's land register ("xv. pen."), which was
+written just after this currency's last year (1387), though some entries copy older ones. The Madras Almanacs of 1813 and 1815
+mention the **Arcot rupee (X-INQ)** only in words in the parts that could be read; their scans are poor.
+
 <a id="r-058"></a>
 
 ### R-058 · Pre-decimal subdivisions and former country names

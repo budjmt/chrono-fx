@@ -16745,6 +16745,46 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		)
 	},
 	// R-057
+	'X-BRA': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Documentos para a História do Açúcar II: Engenho Sergipe do Conde, Livro de contas (1622–1653) (Rio de Janeiro: Instituto do Açúcar e do Álcool, 1956), sales of sugar in 1622–23, p. 14',
+			'https://archive.org/details/histacucarvol2eng/page/n39',
+			'It. por coatro cx.as de asuqre m.do com 67 @'
+		)
+	},
+	// R-057
+	'X-DEO': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Laurent, Aachener Stadtrechnungen aus dem XIV. Jahrhundert (Aachen, 1866), p. 15, note, from the city’s accounts for 1344',
+			'https://archive.org/details/bub_gb_y1kOAQAAIAAJ/page/n24',
+			'33 s. 3 d.'
+		)
+	},
+	// R-057
+	'X-NFC': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'The Newfoundland Almanac for 1891 (St. John’s: W. J. Herder), the tariff of 1890, p. 96',
+			'https://archive.org/details/cihm_37045/page/n101',
+			'Fish, namely: codfish and haddock (save as hereinafter exempt)—the qtl. of 112 lb'
+		)
+	},
+	// R-057
+	'X-XIS': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Marshall, Taxila I (reprint, Varanasi: Bhartiya, 1975), p. 188: a silver saucer from Sirkap with the name of Aśpavarma, commander under Azes II and Gondophares',
+			'https://archive.org/details/dli.ministry.27295/page/n206',
+			'Aśpavarmasa strategasa sa 10. 1. dra 2. o. 2'
+		)
+	},
+	// R-057
 	'X-XTB': {
 		position: 'before',
 		space: true,
@@ -19659,6 +19699,46 @@ export const CITED_SYMBOLS: Record<
 			'Jtem Rangnualdus in pusetrum .IIII. Marc. den. pro annona'
 		),
 		note: 'From marca; “marc. den.”, marks of pennies, is the mark penningar.'
+	},
+	// R-057
+	'X-BRA': {
+		symbol: '@',
+		cite: read(
+			'Documentos para a História do Açúcar II: Engenho Sergipe do Conde, Livro de contas (1622–1653) (Rio de Janeiro: Instituto do Açúcar e do Álcool, 1956), sales of sugar in 1622–23, p. 14',
+			'https://archive.org/details/histacucarvol2eng/page/n39',
+			'It. por coatro cx.as de asuqre m.do com 67 @'
+		),
+		note: 'The sign of the arroba, from the account books of a sugar mill in Bahia: “four chests of muscovado sugar, with 67 arrobas”. The same books count white sugar with it.'
+	},
+	// R-057
+	'X-DEO': {
+		symbol: 'd.',
+		cite: read(
+			'Laurent, Aachener Stadtrechnungen aus dem XIV. Jahrhundert (Aachen, 1866), p. 15, note, from the city’s accounts for 1344',
+			'https://archive.org/details/bub_gb_y1kOAQAAIAAJ/page/n24',
+			'33 s. 3 d.'
+		),
+		note: 'From denarius, the pfennig’s name in Latin accounts.'
+	},
+	// R-057
+	'X-NFC': {
+		symbol: 'qtl.',
+		cite: read(
+			'The Newfoundland Almanac for 1891 (St. John’s: W. J. Herder), the tariff of 1890, p. 96',
+			'https://archive.org/details/cihm_37045/page/n101',
+			'Fish, namely: codfish and haddock (save as hereinafter exempt)—the qtl. of 112 lb'
+		),
+		note: 'Short for quintal, the weight by which the colony counted dried fish.'
+	},
+	// R-057
+	'X-XIS': {
+		symbol: '𐨯',
+		cite: read(
+			'Marshall, Taxila I (reprint, Varanasi: Bhartiya, 1975), p. 188: a silver saucer from Sirkap with the name of Aśpavarma, commander under Azes II and Gondophares',
+			'https://archive.org/details/dli.ministry.27295/page/n206',
+			'Aśpavarmasa strategasa sa 10. 1. dra 2. o. 2'
+		),
+		note: 'The Kharosthi letter sa, for satera, the Greek stater: “11 staters, 2 drachms, 2 obols”. Marshall takes the stater as “the current silverpiece containing about 148 grains” (p. 157), the tetradrachm. The letter is set from the book’s transcription.'
 	},
 	// R-057
 	'X-XTB': {

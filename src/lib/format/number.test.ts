@@ -210,6 +210,8 @@ describe('formatMoney', () => {
 	it('isolates a right-to-left symbol so it stays before the digits', () => {
 		const afn = { symbol: '؋', minorUnits: 2 };
 		expect(formatMoney(100, afn, 'en-US')).toBe('\u2068؋\u2069100.00');
+		// Kharosthi, among the ancient right-to-left scripts above U+FFFF.
+		expect(formatMoney(100, { ...afn, symbol: '𐨯' }, 'en-US')).toContain('\u2068𐨯\u2069');
 		// Left-to-right symbols are left as they are.
 		expect(formatMoney(100, { symbol: '₪', minorUnits: 2 }, 'en-US')).toBe('₪100.00');
 	});
