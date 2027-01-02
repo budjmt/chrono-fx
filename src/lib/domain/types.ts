@@ -980,6 +980,11 @@ export type Step =
 			wholeMonth?: CurrencyId[];
 			/** The rate is the average over these years, in the prices of `period` (handover.ts). */
 			average?: { from: Year; to: Year };
+			/**
+			 * The rate is at the average price of the grain in these years around `period`, by which it
+			 * carries an amount through time (handover.ts, R-198); `alone` is the year's own rate.
+			 */
+			around?: { from: Year; to: Year; alone: number };
 			/** How the underlying data was adjusted (unit conversions, derivations). */
 			notes?: string[];
 			basis?: StepBasis[];

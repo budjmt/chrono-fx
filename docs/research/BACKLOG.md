@@ -236,7 +236,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-195](#r-195) | The Portuguese real's gold in 1511–1515, for Malacca's and Pasai's coins         | P3  | done       | Claude Code | R-175                                        |
 | [R-196](#r-196) | The silver of Siam's tical about 1690, for the cowrie                            | P3  | done       | Claude Code | R-024, R-178                                 |
 | [R-197](#r-197) | The Portuguese real's gold in 1457–1688, for the Kongo's nzimbu                  | P3  | done       | Claude Code | R-195                                        |
-| [R-198](#r-198) | English wheat from 1157, and the step in wheat at 1177                           | P2  | open       | Claude Code | R-088, R-194                                 |
+| [R-198](#r-198) | English wheat from 1157, and the step in wheat at 1177                           | P2  | done       | Claude Code | R-088, R-194                                 |
 | [R-199](#r-199) | Lineage gaps, and why a currency has no predecessor                              | P2  | done       | Claude Code |                                              |
 
 Next free ID: **R-200**.
@@ -8904,13 +8904,12 @@ The Kongo's shell money (`X-AOZ`) is rated in Portuguese réis in 1540, 1553, 16
 
 P2 · Suited to: Claude Code · Origin: the user, 2027-01-02 · No brief
 
+**Done 2027-01-02** (the commit named R-198): the user chose both changes. England's wheat starts in 1157, 1075–1156 are joined, and wheat that carries value is averaged within 25 years. All 85 purchases were checked on the page images. [As built](m0-data-sources.md#english-wheat-in-11571176-and-the-step-at-1177-2027-01-02-r-198).
+
 The app's wheat falls from 49 to 7 g of silver a hectolitre between 1176 (Crete) and 1177 (England). Money valued through wheat jumps about seven times, England's own pound included. [Prices and tests](m0-data-sources.md#english-wheat-in-11571176-and-the-step-at-1177-2027-01-02-r-198).
 
 - **Found:** priced purchases in the Pipe Rolls for 1157 and 1165–1176. England's wheat was already cheap, so the step is between regions. The user prefers to keep wheat as one series (2027-01-02).
-- **For the user to decide:** start England's wheat at 1157 instead of 1177, dropping the prices of 1170 and 1176 (this changes R-088's decision); join 1074–1156 across the two regions, or leave those years without a result; and average nearby prices where wheat carries value through time.
-- **Recommended:** all three, with the join.
-- **Before use:** check the purchases of 1167, 1171–1173 and most of 1174 on the page images.
-- **Acceptance:** the anchors with quotations and pages, golden tests for the pound and the hyperpyron about 1170, and spec §4.2 if the average is built.
+- **Left open:** Farmer's prices of 1956, and a Byzantine price for 1074–1156, neither of which was found.
 
 <a id="r-199"></a>
 

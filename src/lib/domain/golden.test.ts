@@ -4719,10 +4719,48 @@ describe('golden: in wheat (M5)', () => {
 			return Math.exp(logs / 21);
 		};
 
+		/** Wheat's price in silver averaged within 25 years, over that year's own, the long way. */
+		const average = (year: number) => {
+			const counts = { A: 4, B: 4, C: 3, D: 2, E: 1 };
+			let [sum, weights, own] = [0, 0, NaN];
+			for (let y = year - 25; y <= year + 25; y++) {
+				const r = run(1, 'X-XWT', y, 'XAG', y, 'cti');
+				if (!r.ok) continue;
+				const weight = counts[r.tier] * (1 - Math.abs(y - year) / 26);
+				if (y === year) own = Math.log(amount(r));
+				sum += weight * Math.log(amount(r));
+				weights += weight;
+			}
+			return Math.exp(sum / weights - own);
+		};
+
+		it('doesn’t jump with one harvest or one doubtful price (R-198)', () => {
+			// An ounce of silver bought seven times as much in 1177 as in 1176 before.
+			const value = (id: string, y: number) => amount(run(1, id, y, 'USD', 2019, 'gb'));
+			for (let y = -549; y <= 1209; y++) {
+				const [a, b] = [y - 1, y].map((z) => run(1, 'XAG', z, 'USD', 2019, 'gb'));
+				// Barley stands in for wheat in 419–416 BCE.
+				if (!a!.ok || !b!.ok || (y >= -418 && y <= -414)) continue;
+				expect(Math.abs(Math.log(b!.amount / a!.amount)), `${y}`).toBeLessThan(Math.log(1.3));
+			}
+			// England's pound was valued by Constantinople's wheat to 1176: $414 in 1170, $2,415 in 1180.
+			near(value('GBP', 1170), 3140, 10);
+			near(value('GBP', 1180), 2736, 10);
+		});
+
 		it('keeps a denarius’s wheat to 1270, then follows British prices', () => {
 			const r = run(1, 'X-XRD', 40, 'USD', 2020, 'gb');
 			const wheat = amount(run(1, 'X-XRD', 40, 'X-XWT', 40, 'cti'));
-			near(amount(r), wheat * pounds() * amount(run(1, 'GBP', 1270, 'USD', 2020)), 1e-9);
+			// At wheat's average price around the year, not that year's alone (R-198).
+			const near40 = average(40);
+			near(amount(r), (wheat / near40) * pounds() * amount(run(1, 'GBP', 1270, 'USD', 2020)), 1e-9);
+			expect(r.ok && r.steps[0]).toMatchObject({
+				rate: wheat / near40,
+				around: { from: 15, to: 65, alone: wheat }
+			});
+			// “In wheat” keeps the year's own.
+			const own = run(1, 'X-XRD', 40, 'USD', 2020, 'wheat');
+			expect(own.ok && own.steps[0]).toMatchObject({ rate: wheat });
 			// Several times the same wheat's price in 2020.
 			expect(amount(r) / amount(run(1, 'X-XRD', 40, 'USD', 2020, 'wheat'))).toBeGreaterThan(4);
 			expect(r.ok && r.tier).toBe('D');
@@ -4827,13 +4865,20 @@ describe('golden: in wheat (M5)', () => {
 		expect(sold && sold.operation === 'fx' && sold.period !== 'current').toBe(true);
 	});
 
-	it('has wheat between Byzantium’s 1073 and England’s 1208 through gold, not through silver', () => {
-		// 1170's wheat is in the hyperpyron (Morrisson–Cheynet, E), and silver reaches it through gold.
-		expect(run(1, 'XAG', 1170, 'X-XWT', 1170, 'cti')).toMatchObject({ ok: true, tier: 'E' });
-		// From 1177 England: the Pipe Rolls' purchases (D), joined to Clark's 1208 (E).
+	it('has wheat between Byzantium’s 1073 and England’s 1208, in silver from 1074 (R-198)', () => {
+		// England from 1157. 1170: 40 seams for 59s. and 30 for 44s. 10d., a median of 17.82d. (D).
+		const grams = (y: number) => 31.1034768 / amount(run(1, 'XAG', y, 'X-XWT', y, 'cti'));
+		near(grams(1170), (17.8167 * 1.350587) / 2.819129, 0.01);
+		expect(run(1, 'XAG', 1170, 'X-XWT', 1170, 'cti')).toMatchObject({ ok: true, tier: 'D' });
+		// 1157: 245 seams for £20 7s. 8d. and 180½ for £23 11s. 5d.: 20.0d. and 31.3d.
+		near(grams(1157), (((4892 / 245 + 5657 / 180.5) / 2) * 1.350587) / 2.819129, 0.01);
+		// The switch from Constantinople's side to England's no longer shows: it was sevenfold.
+		for (let y = 1074; y <= 1157; y++)
+			expect(Math.abs(Math.log(grams(y) / grams(y - 1)))).toBeLessThan(0.05);
+		// The Pipe Rolls of 1177–1185: the Pipe Rolls' purchases (D), joined to Clark's 1208 (E).
 		expect(run(1, 'XAG', 1179, 'X-XWT', 1179, 'cti')).toMatchObject({ ok: true, tier: 'D' });
 		expect(run(1, 'XAG', 1200, 'X-XWT', 1200, 'cti')).toMatchObject({ ok: true, tier: 'E' });
-		// 1100 is joined in gold; silver reaches it through the Geniza's gold:silver (Goitein, E).
+		// 1100 is joined in silver, from Miletos's 1073 to England's 1157; gold reaches it through Goitein's ratio (E).
 		expect(run(1, 'XAG', 1100, 'X-XWT', 1100, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 		expect(run(1, 'XAU', 1100, 'X-XWT', 1100, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 		// England from 1208 (Clark's file), C, and joined between its years, E.
@@ -4976,7 +5021,7 @@ describe('golden: the solidus (M5)', () => {
 		const late = run(1, 'X-XRS', 1072, 'X-XWT', 1072, 'cti');
 		near(amount(late), (12 * 17.084) / 100, 1e-4);
 		expect(late.ok && late.tier).toBe('E');
-		// After Michael VII's crisis, joined in gold to the hyperpyron's 1170 (E); and Egypt's
+		// After Michael VII's crisis, joined in silver to England's 1157 (E); and Egypt's
 		// 675–698 is the period's normal range (D, R-090).
 		expect(run(1, 'X-XRS', 1075, 'X-XWT', 1075, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 		expect(run(1, 'X-XRS', 690, 'X-XWT', 690, 'cti')).toMatchObject({ ok: true, tier: 'D' });
@@ -7820,41 +7865,42 @@ describe('golden: wheat in Umayyad Egypt, from Ashtor (M5, R-088)', () => {
 	});
 });
 
-describe('golden: Byzantine wheat in the hyperpyron, 1170–1176 (M5)', () => {
-	const MODIOS_HL = 17.084 / 100;
+describe('golden: wheat from Byzantium’s 1073 to England’s 1157 (R-198)', () => {
+	const near1 = (id: string, y: number) => run(1, id, y, 'X-XWT', y, 'cti');
 
-	it('prices Crete’s 1176 commutation at 700 modioi for 2 litrai of gold (D), joined back to 1170 (E)', () => {
-		// Patmos, vol. A, doc. 22 (Vranousi 1980): 144 hyperpyra; Morrisson and Cheynet's ⅕, dated 1161.
-		const r = run(1, 'X-XBH', 1176, 'X-XWT', 1176, 'cti');
-		near(amount(r), (700 / 144) * MODIOS_HL, 1e-4);
-		expect(r.ok && r.tier).toBe('D');
-		expect(run(1, 'X-XBH', 1173, 'X-XWT', 1173, 'cti')).toMatchObject({ ok: true, tier: 'E' });
-		expect(run(1, 'X-XBH', 1161, 'X-XWT', 1161, 'cti')).toMatchObject({ ok: true, tier: 'E' });
+	it('takes the hyperpyron’s wheat from England, not from Crete in 1176 or Constantinople in 1170', () => {
+		// The user's decision of 2027-01-02: both were four to eight times as dear as England's.
+		const points = history.fx['X-XWT']!.anchors!.filter((a) => a.year > 1073 && a.year < 1300);
+		expect(points.every((a) => a.hub === undefined || a.hub === 'XAG')).toBe(true);
+		expect(near1('X-XBH', 1170)).toMatchObject({ ok: true, tier: 'E' });
+		expect(amount(near1('X-XBH', 1170))).toBeGreaterThan((12 * 17.084) / 100);
 	});
 
-	it('prices Constantinople about 1170 at ⅓ hyperpyron a modios, or 1 (E)', () => {
-		const r = run(1, 'X-XBH', 1170, 'X-XWT', 1170, 'cti');
-		near(amount(r), 3 * MODIOS_HL, 1e-4);
-		expect(r.ok && r.tier).toBe('E');
+	it('carries Miletos’s 1073 on to 1074 in silver, and joins it to 1157 (E)', () => {
+		// 12 modioi a nomisma, which is the same in silver the year after, at the ratio for 1074.
+		near(amount(near1('XAG', 1074)), amount(near1('XAG', 1073)), 0.01);
+		for (const y of [1074, 1100, 1156])
+			expect(near1('XAG', y)).toMatchObject({ ok: true, tier: 'E' });
+		near(
+			amount(near1('XAG', 1115)),
+			Math.sqrt(amount(near1('XAG', 1073)) * amount(near1('XAG', 1157))),
+			0.02
+		);
+	});
+
+	it('takes the median of each roll’s purchases, 1165–1176 (D)', () => {
+		const pence = (y: number) => ((31.1034768 / amount(near1('XAG', y))) * 2.819129) / 1.350587;
+		// 1165: 1,000 seams for £45 16s. 8d. in two counties, 849 for £35 7s. 6d., 509 for £19 1s. 8d.
+		near(pence(1165), (11 + 8490 / 849) / 2, 2e-3);
+		// 1174: ten purchases; the middle two are 60 and 54 seams.
+		near(pence(1174), (1272 / 60 + 1728 / 54) / 2, 2e-3);
+		near(pence(1176), 48, 2e-3);
+		for (let y = 1165; y <= 1181; y++) expect(near1('XAG', y)).toMatchObject({ tier: 'D' });
 	});
 
 	it('leaves out Dyrrachion’s ceiling of 1227: England is the region, joined 1226–1230 (E)', () => {
 		expect(history.fx['X-XWT']!.anchors!.some((a) => a.year === 1227)).toBe(false);
-		expect(run(1, 'XAG', 1228, 'X-XWT', 1228, 'cti')).toMatchObject({ ok: true, tier: 'E' });
-	});
-
-	it('is not joined across England’s points of 1177–1226, but is joined in gold over 1074–1169', () => {
-		// From 1177 England's prices, in silver; 1200 is England's (through the hyperpyron's gold
-		// and silver), not Byzantium's.
-		const hpts = history.fx['X-XWT']!.anchors!.filter((a) => a.year > 1176 && a.year < 1300);
-		expect(hpts.every((a) => a.hub === undefined || a.hub === 'XAG')).toBe(true);
-		// Miletos's nomisma of 1073 and the hyperpyron's 1170, both in gold (R-088).
-		const mid = run(1, 'X-XBH', 1150, 'X-XWT', 1150, 'cti');
-		expect(mid).toMatchObject({ ok: true, tier: 'E' });
-		expect(amount(mid)).toBeGreaterThan(1 * MODIOS_HL);
-		expect(amount(mid)).toBeLessThan(12 * MODIOS_HL);
-		// 1230 is England's price, reached from the hyperpyron through gold.
-		expect(run(1, 'X-XBH', 1230, 'X-XWT', 1230, 'cti').ok).toBe(true);
+		expect(near1('XAG', 1228)).toMatchObject({ ok: true, tier: 'E' });
 	});
 });
 

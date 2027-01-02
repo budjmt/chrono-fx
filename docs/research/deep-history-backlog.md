@@ -191,7 +191,8 @@ denarius_, so the names carry through even where no legal ratio does.
       Wheat now starts in 1208 (Clark, corrected: from his GPIH file to 1235, no licence stated, cited as facts; from
       Allen–Unger after; C), so "In wheat" works for the penny from 1208. The hyperpyron's wheat (Morrisson and
       Cheynet) adds 1161 and 1170 (E) through gold; 1171–1207 is not joined, as England's points in silver fall
-      between the hyperpyron's (R-088).
+      between the hyperpyron's (R-088). Since 2027-01-02 wheat is England's from 1157 (the
+      Pipe Rolls, D), and these two are dropped (R-198).
 - [x] **Join to 1209:** the Short Cross penny × 240 is within 5% of Allen–Unger's pound of 1209 (golden test). Not
       joined by prices: wheat doubled in silver between 1173 and the 1260s (`m5/english-penny.md` §D), so silver
       alone would overstate 12th-century prices.

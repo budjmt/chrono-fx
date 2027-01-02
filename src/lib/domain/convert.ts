@@ -1,7 +1,7 @@
 import { assetPrice, isAsset, isPriced, pricedDays, type AssetPack } from './assets.js';
 import { METALS } from './convert-now.js';
 import { currentCrossRate, pastCrossRate } from './fx.js';
-import { BRITISH, GRAINS, HANDOVER, handoverStep, reversed } from './handover.js';
+import { atNearbyPrice, BRITISH, GRAINS, HANDOVER, handoverStep, reversed } from './handover.js';
 import { hubAt, seriesRange } from './history.js';
 import type { HouseholdKit } from './household.js';
 import { latestYear, pricePeriod, priceRatio } from './inflation.js';
@@ -480,7 +480,7 @@ function pricedAt(ctx: ConversionContext, good: CurrencyId, w: When): When {
  * Through British prices (R-179), from `a` in use at `w1` to `b` in use at `w2`: pounds at the
  * earlier year's rate, moved with British prices, and exchanged at the later year's. Before that
  * index begins, wheat carries the amount to it, or barley in a year without a price of wheat
- * (handover.ts). Where both years are that old, there
+ * (handover.ts), at its average price around that year. Where both years are that old, there
  * is no index to hand over to.
  */
 function throughBritain(
@@ -517,7 +517,8 @@ function throughBritain(
 		for (const good of GRAINS) {
 			const leg = out ? fxAt(ctx, good, id, w, true) : fxAt(ctx, id, good, w, true);
 			const hand = leg.ok ? handoverStep(history, good) : undefined;
-			if (leg.ok && hand) return { ok: true as const, good, steps: leg.steps, hand };
+			if (leg.ok && hand)
+				return { ok: true as const, good, steps: atNearbyPrice(history, good, leg.steps), hand };
 			if (!leg.ok) failed ??= leg;
 		}
 		return failed ?? none;

@@ -1080,7 +1080,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'Wheat in England, 1177–1185: what the Exchequer paid for wheat bought for the king, most of it sent to Ireland, by the seam, from the Pipe Rolls of Henry II. Each year is the median of its purchases. The seam is taken as a quarter of 8 bushels and the penny as 1.35 g of silver, as for Clark’s later English prices; both are assumptions, so D. England stands for Europe from 1177; the years to Clark’s 1208 are joined (E).'
+			'Wheat in England, 1157 and 1165–1185: what the Exchequer paid for wheat bought for the king, most of it sent to Ireland or to castles, by the seam, from the Pipe Rolls of Henry II. Each year is the median of its purchases; 1166, 1175, 1176, 1178, 1181 and 1185 have only one. The seam is taken as a quarter of 8 bushels and the penny as 1.35 g of silver, as for Clark’s later English prices; both are assumptions, so D. England stands for Europe from 1157; the years to 1165 and to Clark’s 1208 are joined (E), and so are 1075–1156, to the last Byzantine price.'
 	},
 	'bell-1910': {
 		group: 'fx',
@@ -2945,7 +2945,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'Byzantine prices and wages in gold coins (nomismata, the solidus). Wheat “normally sold in Constantinople for 1⁄12 nomisma per modios” from the ninth to the eleventh century, a modios being 17.084 litres: about 2 hectolitres to the coin, rated C. A modest wage was about 10 nomismata a year, here over the authors’ own 250 working days: 25 days to the coin, rated D. Both are in the coin itself, so its gold carries them to other money. After 1092, two prices in the hyperpyron from their Table 5: Constantinople about 1170, whose coin could be one worth three times the other, so rated E with both readings as the range; and Crete, which they date 1161 and the Patmos edition 1176, two litrai of gold for 700 modioi, rated D. These and Miletos’s 1073 are stated in gold, at each coin’s gold that year, so years between them are joined (E), 1074–1169 included. From 1177 England’s prices stand for wheat, so the Venetians’ ceiling at Dyrrachion in 1227 is not used.'
+			'Byzantine prices and wages in gold coins (nomismata, the solidus). Wheat “normally sold in Constantinople for 1⁄12 nomisma per modios” from the ninth to the eleventh century, a modios being 17.084 litres: about 2 hectolitres to the coin, rated C. A modest wage was about 10 nomismata a year, here over the authors’ own 250 working days: 25 days to the coin, rated D. Both are in the coin itself, so its gold carries them to other money. The last is Miletos’s of 1073, stated in gold and carried on to 1074 in silver, from which the years to England’s 1157 are joined (E). From then England’s prices stand for wheat, so three later ones aren’t used: Constantinople about 1170, Crete in 1176 and the Venetians’ ceiling at Dyrrachion in 1227. The first two made wheat four to eight times as dear as in England.'
 	},
 	'morrisson-2002': {
 		group: 'fx',

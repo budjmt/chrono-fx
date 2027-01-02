@@ -7868,7 +7868,7 @@ The [report](investigations/R-193-missing-months/REPORT.md) lists each period, i
 - **1102–1200** are joined between 93% and 92.5% (E). This is exactly the 100 years a join may cross, so it depends on the estimate above. A debasement in between would not show. One assay of a Baghdad dinar of these years would settle it.
 - **Looked for, none found:** Nègre's article on the last seven caliphs' gold (_Studia Islamica_ 47, 1978) is cited for weights, not fineness, and wasn't read. The transcription site has no other assays of eastern gold.
 
-**Wheat in 1074–1169 stays joined (E), as it was.** No Byzantine price was found between Miletos in 1073 and Constantinople about 1170. Prices from elsewhere are only a check, since the user decided on one region per era (R-088).
+**Wheat in 1074–1169 stays joined (E), as it was.** (Changed on 2027-01-02: it is joined to England's wheat of 1157, [R-198](BACKLOG.md#r-198).) No Byzantine price was found between Miletos in 1073 and Constantinople about 1170. Prices from elsewhere are only a check, since the user decided on one region per era (R-088).
 
 | Date               | Place       | Price                                                                   | Gold a hectolitre (derived) | The app       |
 | ------------------ | ----------- | ----------------------------------------------------------------------- | --------------------------- | ------------- |
@@ -8029,7 +8029,7 @@ mean (derived).
 
 ## English wheat in 1157–1176, and the step at 1177 (2027-01-02, R-198)
 
-Nothing in the data has changed. The choice is the user's ([R-198](BACKLOG.md#r-198)).
+**In the app since 2027-01-02**, by the user's decision ([R-198](BACKLOG.md#r-198)): option C below. England's wheat starts in 1157, Constantinople's price of about 1170 and Crete's of 1176 are dropped, 1075–1156 are joined, and wheat that carries value through time is taken at its average price within 25 years.
 
 **Found:** the Pipe Rolls have priced purchases of wheat before 1177, the year the app's English wheat starts. R-088 began there, as the rolls of earlier years are printed in record type and a search for "frumenti" misses them: the scans have "frumti", "fruinti" or "fruiriti".
 
@@ -8043,17 +8043,19 @@ Nothing in the data has changed. The choice is the user's ([R-198](BACKLOG.md#r-
 | 1169 | 3         | 140   | 11.7d.        | 11.5–12.6d. | 5.6 g               |
 | 1170 | 2         | 70    | 17.8d.        | 17.7–17.9d. | 8.5 g               |
 | 1171 | 14        | 2,802 | 19.6d.        | 13.9–22.1d. | 9.4 g               |
-| 1172 | 12        | 3,500 | 18.1d.        | 15.0–24.0d. | 8.7 g               |
-| 1173 | 25        | 2,523 | 22.4d.        | 14.4–40.3d. | 10.7 g              |
+| 1172 | 13        | 3,505 | 18.2d.        | 15.0–24.0d. | 8.7 g               |
+| 1173 | 26        | 2,535 | 22.8d.        | 14.4–40.3d. | 10.9 g              |
 | 1174 | 10        | 1,100 | 26.6d.        | 10.5–52.0d. | 12.7 g              |
 | 1175 | 1         | 5     | 52.0d.        | 52.0–52.0d. | 24.9 g              |
 | 1176 | 1         | 20    | 48.0d.        | 48.0–48.0d. | 23.0 g              |
 
 - **How (derived):** as for 1177–1185: a seam of 8 Winchester bushels and 1.35 g of silver a penny. They would be D, and 1175 and 1176 rest on one small purchase each.
 - **Read:** archive.org's texts of the Pipe Roll Society's volumes 8, 9, 11–13, 15, 16, 18, 19, 21, 22 and 25, and Hunter's edition of 1844 for 1157 (pp. 93 and 101). Public domain.
-- **Checked on the page images:** every purchase of 1157, 1165, 1166, 1168–1170 and 1175, and two of 1174. The rest are from the scans' text, whose Roman numerals are often misread. Each must be checked before use.
+- **Checked on the page images:** every purchase, 85 in all. The scans' text had each sum right, but it missed two small purchases: 5 seams for 9s. 3d. in 1172 (p. 96) and 12 for 24s. in 1173 (p. 107).
+- **Pages of the purchases quoted in the app:** 1157, p. 93; 1165, p. 68; 1166, p. 81; 1167, p. 197; 1168, p. 110; 1169, p. 137; 1170, p. 55; 1171, p. 139; 1172, p. 89; 1173, p. 188; 1174, p. 74; 1175, p. 56; 1176, p. 28.
+- **Local measures:** some purchases of 1173 and 1174 are by the measure of Wallingford, Ipswich, Norwich, Dover or Abingdon. Their sizes aren't given, so all are taken as 8 bushels. Two of the dearest of 1174, Norwich's and Dover's, are among them.
 - **1157:** Hereford's sum is in blanched money, and Kent's includes one seam of beans. **1165:** Oxfordshire and Berkshire each have 1,000 seams for the same sum. It may be one purchase entered twice. Without one of them the median is 10.0d.
-- **Left out:** 1160 and 1162, whose sums include other goods or carriage. None was found for 1158, 1159, 1161, 1163 and 1164. The roll of 1130 has wheat but no price for it alone.
+- **Left out:** 1160 and 1162, whose sums include other goods or carriage, and Richmond hospital's 10s. for 5 seams in 1172, 1174 and 1175, a fixed alms. None was found for 1158, 1159, 1161, 1163 and 1164. The roll of 1130 has wheat but no price for it alone.
 - **1173 and 1174** are years of war, and the wheat was for castles.
 
 **The step at 1177 is a difference between regions.** English wheat of 1157–1174 is mostly 5 to 13 g of silver a hectolitre, so 1177's 6.9 g is ordinary for England. Constantinople about 1170 is 77 g and Crete in 1176 is 49 g. Cairo agrees with them: Pamuk and Shatzmiller (2014, [Table 2, p. 202](https://history.uwo.ca/people/docs/maya-shatzmiller-docs/07-Plagues-Wages-and-Economic-Change.pdf)) give a "normal" price of 0.0143 dinar a kilogram for 1160, about 4.7 g of gold or 51 g of silver (derived, at 77.2 kg a hectolitre, 4.25 g a dinar and the app's 10.8 of silver to gold). Their Baghdad is 0.0083, about 29 g.
@@ -8081,6 +8083,19 @@ Nothing in the data has changed. The choice is the user's ([R-198](BACKLOG.md#r-
 - **Not found:** Farmer's prices ("Some price fluctuations in Angevin England", 1956) in an open copy; a wheat price for 1100–1176 from Genoa or Sicily.
 
 <a id="the-gold-cruzado-of-14961521-and-the-tical-of-16881690-2027-01-02-r-195-r-196"></a>
+
+**As built** (an ounce of silver in dollars of 2019, through British prices):
+
+| Year   | 560 BCE | 450 BCE | 150 CE | 820 | 1000 | 1072 | 1100 | 1150 | 1170 | 1176 | 1177 | 1200 |
+| ------ | ------- | ------- | ------ | --- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
+| Before | 367     | 44      | 178    | 110 | 128  | 203  | 157  | 60   | 40   | 63   | 448  | 209  |
+| Now    | 409     | 64      | 152    | 107 | 129  | 181  | 219  | 280  | 302  | 281  | 279  | 201  |
+
+- **The average counts years, not only dated prices,** unlike the test above. A price that stands for a span, such as Constantinople's for 800–1070, counts in each of its years, and joined years count least. So nothing steps where a price enters the window.
+- **Year-to-year moves of more than 1.3 times,** 2600 BCE to 1214: 57 before, 3 now. All three are where barley hands over to wheat or back, in 2100 BCE and 419–416 BCE. The average is used for barley as well, when it stands in for wheat.
+- **1074** is Miletos's price carried on a year in silver (E), as only points in one metal can be joined.
+- **No currency lost or gained a result** in 1050–1208, checked every third year.
+- **Mended by this:** a pound of 1170 comes to $3,140 and of 1180 to $2,736, where it was $414 and $2,415.
 
 ## The gold cruzado of 1496–1521, and the tical of 1688–1690 (2027-01-02, R-195, R-196)
 

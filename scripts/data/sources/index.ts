@@ -1807,16 +1807,17 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'pipe-rolls-henry-ii': {
 		id: 'pipe-rolls-henry-ii',
-		name: 'The Great Rolls of the Pipe of Henry II, 1176–1185 (Pipe Roll Society): the Crown’s purchases of wheat',
+		name: 'The Great Rolls of the Pipe of Henry II, 1156–1185 (Hunter; Pipe Roll Society): the Crown’s purchases of wheat',
 		url: 'https://archive.org/details/piperollsociety26pipeuoft',
-		license: 'Public domain (published 1905–1913)',
+		license: 'Public domain (published 1844–1913)',
 		ref: {
 			type: 'book',
 			author: 'Pipe Roll Society',
 			date: '1905',
 			title:
-				'The Great Roll of the Pipe for the Twenty-third to Thirty-first Years of the Reign of King Henry the Second',
-			detail: 'Publications of the Pipe Roll Society, vols 26–30 and 34 (1905–1913)',
+				'The Great Rolls of the Pipe for the Third to Thirty-first Years of the Reign of King Henry the Second',
+			detail:
+				'Publications of the Pipe Roll Society, vols 8–34 (1887–1913), and Hunter’s edition of 1844 for 1156–1157',
 			publisher: 'Pipe Roll Society',
 			url: 'https://archive.org/details/piperollsociety26pipeuoft',
 			retrieved: '2026-12-15'

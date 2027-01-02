@@ -5936,7 +5936,8 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				byzantineWheat1071(),
 				...byzantineDatedWheat(),
 				miletosWheat(),
-				...hyperpyronWheat(),
+				wheat1074(),
+				...earlyPipeRollWheat(),
 				...pipeRollWheat(),
 				...(await clarkWheat()),
 				...(await englishWheat())
@@ -11136,83 +11137,6 @@ const byzantineDatedWheat = (): AncientAnchor[] =>
 	);
 
 /**
- * Byzantine wheat after 1092, in the hyperpyron (hub `X-XBH`), from Morrisson and Cheynet's Table 5
- * as they reduce each price to a modios thalassios of 17.084 litres. The twelfth century's two
- * prices are "hard to interpret" (p. 830): which coin is meant is unknown, a factor of three, so
- * each carried both readings as its range at E. Crete, 1176 (their 1161): Patmos's 700 modioi of
- * wheat from Crete commuted into 2 litrai of new trikephala, ⅕ hyperpyron a modios. The Patmos
- * edition (vol. A, doc. 22, Vranousi 1980) dates the order to April 1176, not 1161, and calls the
- * sum two litrai of gold, so the coin is the hyperpyron: 144 coins for 700 modioi, D (a
- * commutation in the provinces). Constantinople, about 1170: a trachy a
- * modios, ⅓ hyperpyron if electrum (the table's), 1 if the hyperpyron. Not used: Dyrrachion, 1227,
- * the most the Venetians could pay (⅐ to ⅛ hyperpyron a modios), since England is wheat's region
- * from 1177 (one region per era; R-088, 2026-12-15), so 1226 joins 1230; and (R-050) 766/767 (60 modioi a nomisma, an exceptional low price) and the crisis prices of the
- * 1070s. Miletos 1073 is its own point (miletosWheat).
- */
-const HYPERPYRON_WHEAT_CITES = {
-	1176: [
-		book('patmos-1-1980', 218, 'νομίσματα τρικέφαλα, τά εκάστοτε προτιμώμενα, λίτραι δύο'),
-		book('patmos-1-1980', 218, 'ακυρωθούν τά περί 700 μοδιών σίτου προστάγματα'),
-		book('patmos-1-1980', 222, 'το 1146, το 1161 καί το 1176'),
-		book('patmos-1-1980', 223, 'αντί σίτου, ποσοο δύο λίτρων χρυσίου'),
-		book('morrisson-cheynet-2002', 823, ['700 modioi, 2 litrai of', '1⁄5 hyperpyron']),
-		book(
-			'morrisson-cheynet-2002',
-			823,
-			'we think that it is a case of the hyperpyron, worth 4⁄5 of the old, heavier, nomisma'
-		)
-	],
-	1170: [
-		book('morrisson-cheynet-2002', 823, ['1 modios of quality, 1 trachy', '1⁄3 hyperpyron']),
-		book(
-			'morrisson-cheynet-2002',
-			830,
-			'The few known prices for the twelfth century are hard to interpret, since the synodikon of Iveron refers to one gold piece (drakhani) for a modios without stipulating which trachy (hyperpyron or electrum coin) was involved'
-		)
-	]
-} as const;
-function hyperpyronWheat(): AncientAnchor[] {
-	// Modioi a hyperpyron to hectolitres.
-	const hl = (modioi: number) => (modioi * MODIOS_LITRES) / 100;
-	const point = (
-		year: keyof typeof HYPERPYRON_WHEAT_CITES,
-		value: number,
-		[low, high]: [number, number],
-		tier: Tier,
-		how: string
-	): AncientAnchor =>
-		inGold(
-			{
-				year,
-				span: 0,
-				value,
-				low,
-				high,
-				tier,
-				source: 'morrisson-cheynet-2002',
-				note: `${how} The authors give each price for a modios thalassios of ${MODIOS_LITRES} litres. ${HYPERPYRON_WHEAT_CITES[year].map(citeText).join(' ')}`
-			},
-			HYPERPYRON_STANDARDS
-		);
-	return [
-		point(
-			1176,
-			hl(700 / 144),
-			[hl(700 / 144), hl(700 / 144)],
-			'D',
-			`Wheat in Crete, 1176: Patmos’s yearly 700 modioi of wheat from Crete commuted by Manuel I into 2 litrai of new trikephala, which the edition calls two litrai of gold: 144 hyperpyra (72 to the litra), ${(700 / 144).toFixed(2)} modioi, ${hl(700 / 144).toFixed(2)} hectolitres, to the coin (derived). Dated 1161 in older editions and by Morrisson and Cheynet; the Patmos edition shows April 1176. A commutation in the provinces.`
-		),
-		point(
-			1170,
-			hl(3),
-			[hl(1), hl(3)],
-			'E',
-			`Wheat in Constantinople, about 1170: a trachy a modios of good wheat. If an electrum trachy, as the table takes it, ⅓ hyperpyron a modios, ${hl(3).toFixed(2)} hectolitres to the hyperpyron; if a hyperpyron, ${hl(1).toFixed(2)}. Twelfth-century prices are hard to read.`
-		)
-	];
-}
-
-/**
  * Wheat in England, 1177–1185, from the Pipe Rolls of Henry II (R-088, 2026-12-15): the Crown's
  * purchases of wheat by the seam (summa), most of it sent to Ireland, with what was paid, from the
  * Pipe Roll Society's editions (vols 26–34, 1905–1913, public domain; archive.org's text). Each
@@ -11220,7 +11144,8 @@ function hyperpyronWheat(): AncientAnchor[] {
  * of its purchases, the range their spread; purchases with bacon, oats or carriage in one sum are
  * left out. The seam is taken as a quarter of 8 Winchester bushels, and the penny at Allen and
  * Unger's 1.35 g of silver, as Clark's English prices are; both are assumptions for the 1170s, so D.
- * England is wheat's region from 1177, after Byzantium's 1176 (one region per era).
+ * England is wheat's region from 1157 (EARLY_PIPE_ROLL_WHEAT), after Byzantium's 1073 (one region per
+ * era).
  */
 const PIPE_ROLL_WHEAT: [
 	year: Year,
@@ -11297,24 +11222,290 @@ const PIPE_ROLL_PENNY_G = 1.3505868544600905;
 const PIPE_ROLL_SEAM_HL = (8 * BUSHEL_LITRES) / 100;
 const pipeRollCites = (): Citation[] =>
 	PIPE_ROLL_WHEAT.flatMap(([, vol, buys]) => buys.map(([, , q]) => doc(vol, q)));
-function pipeRollWheat(): AncientAnchor[] {
-	return PIPE_ROLL_WHEAT.map(([year, vol, buys]) => {
-		const perSeam = buys.map(([pence, seams]) => pence / seams).sort((a, b) => a - b);
-		const m = perSeam.length;
-		const median = m % 2 ? perSeam[(m - 1) / 2]! : (perSeam[m / 2 - 1]! + perSeam[m / 2]!) / 2;
-		const hlPerOunce = (pence: number) =>
-			TROY_OUNCE / ((pence * PIPE_ROLL_PENNY_G) / PIPE_ROLL_SEAM_HL);
-		return {
+/** £, s. and d. as pence. */
+const lsd = (pounds: number, shillings = 0, pence = 0) => pounds * 240 + shillings * 12 + pence;
+/**
+ * The same before 1177 (R-198, 2027-01-02): every purchase of wheat with a sum of its own in the rolls
+ * of 1157 and 1165–1176, as [pence, seams]. These rolls are printed in record type, with the scribes'
+ * abbreviations, which the scans' text garbles ("frumti", "fruiriti"), so each was read on its page image
+ * and none is checked again when the data is built. The pages are in docs/research/m0-data-sources.md.
+ * Left out: wheat in one sum with other goods or carriage (1160, 1162), and Richmond hospital's 10s. for
+ * 5 seams, the same each year: a fixed alms, not a price. The other rolls of 1156–1164 have none.
+ */
+const EARLY_PIPE_ROLL_WHEAT: [
+	year: Year,
+	volume: string,
+	url: string,
+	page: number,
+	quote: string,
+	buys: [pence: number, seams: number][]
+][] = [
+	[
+		1157,
+		'Hunter’s edition of 1844',
+		'https://archive.org/details/greatrollspipef01huntgoog',
+		93,
+		'Et p .cc. 7 .xlv. Sumis frumti .xx. li. 7 .vii. s. 7 .viii. d. bl.',
+		[
+			[lsd(20, 7, 8), 245],
+			[lsd(23, 11, 5), 180.5]
+		]
+	],
+	[
+		1165,
+		'vol. 8, 1887',
+		'https://archive.org/details/piperollsociety08pipeuoft',
+		68,
+		'Et p .M. sumis frumti libat Willo de Bellocapo apd Wirec .xlv. li. 7 .xvi. s. 7 .viii. d.',
+		[
+			[lsd(35, 7, 6), 849],
+			[lsd(45, 16, 8), 1000],
+			[lsd(19, 1, 8), 509],
+			[lsd(45, 16, 8), 1000]
+		]
+	],
+	[
+		1166,
+		'vol. 9, 1888',
+		'https://archive.org/details/piperollsociety09pipeuoft',
+		81,
+		'Et p .c. 7 .lx. sumis frumti . portatis ad Stafford .xiiii. li. 7 .vi. s. 7 .viii. d.',
+		[[lsd(14, 6, 8), 160]]
+	],
+	[
+		1167,
+		'vol. 11, 1889',
+		'https://archive.org/details/piperollsociety11pipeuoft',
+		197,
+		'Et p .xl. sumis frumti .iiii. li.',
+		[
+			[lsd(3, 9, 6), 40],
+			[lsd(5), 50],
+			[lsd(5, 5, 7), 50],
+			[lsd(8, 6, 8), 100],
+			[lsd(4), 40]
+		]
+	],
+	[
+		1168,
+		'vol. 12, 1890',
+		'https://archive.org/details/greatrollofpipef1218grea',
+		110,
+		'Et p .xx. sumis frum ad muniend Castru de Witinton .xxv. s. 7 .vi. d.',
+		[
+			[lsd(1, 5, 6), 20],
+			[lsd(1, 5, 6), 20],
+			[lsd(4, 3, 8), 40]
+		]
+	],
+	[
+		1169,
+		'vol. 13, 1890',
+		'https://archive.org/details/piperollsociety13pipeuoft',
+		137,
+		'Et Ite p .lx. sumis frum libatis eisd .lviii. s. 7 .viii. d.',
+		[
+			[lsd(2, 17, 4), 60],
+			[lsd(2, 18, 8), 60],
+			[lsd(1, 1), 20]
+		]
+	],
+	[
+		1170,
+		'vol. 15, 1892',
+		'https://archive.org/details/piperollsociety15pipeuoft',
+		55,
+		'Et p .xl. sumis frum libatis Rogo de Powis .lix. s.',
+		[
+			[lsd(2, 19), 40],
+			[lsd(2, 4, 10), 30]
+		]
+	],
+	[
+		1171,
+		'vol. 16, 1893',
+		'https://archive.org/details/piperollsociety16pipeuoft',
+		139,
+		'Et p .cccc. 7 .ii. sumis frumti missis in excitu Hybnie .xxxiii. li. 7 .x. s.',
+		[
+			[lsd(36, 13, 4), 400],
+			[lsd(18, 6, 8), 200],
+			[lsd(11, 11, 2), 200],
+			[lsd(7, 2, 3), 100],
+			[lsd(20), 300],
+			[lsd(8, 6, 8), 100],
+			[lsd(28, 12, 6), 400],
+			[lsd(16, 13, 4), 200],
+			[lsd(6, 10), 100],
+			[lsd(4, 12), 50],
+			[lsd(4, 11, 1), 50],
+			[lsd(6, 9), 100],
+			[lsd(33, 10), 402],
+			[lsd(15, 18, 8), 200]
+		]
+	],
+	[
+		1172,
+		'vol. 18, 1894',
+		'https://archive.org/details/piperollsociety18pipeuoft',
+		89,
+		'Et p .dcc. sumis frum missis in Hibn .xlviii. li. 7 .xv. s.',
+		[
+			[lsd(8, 8, 1), 100],
+			[lsd(18, 18, 9), 300],
+			[lsd(15), 200],
+			[lsd(30, 6), 400],
+			[lsd(6, 5), 100],
+			[lsd(40), 400],
+			[lsd(7, 3, 9), 100],
+			[lsd(48, 15), 700],
+			[lsd(6, 12), 100],
+			[lsd(41, 13, 4), 500],
+			[lsd(8, 13, 10), 100],
+			[lsd(50), 500],
+			[lsd(0, 9, 3), 5]
+		]
+	],
+	[
+		1173,
+		'vol. 19, 1895',
+		'https://archive.org/details/piperollsociety19pipeuoft',
+		188,
+		'Et p .cc. 7 .lv. sumis frumti .xxiii. li. 7 .xvii. s.',
+		[
+			[lsd(6), 100],
+			[lsd(9, 3, 4), 100],
+			[lsd(12), 120],
+			[lsd(12), 120],
+			[lsd(10), 100],
+			[lsd(4, 19, 4), 40],
+			[lsd(4, 19, 10), 60],
+			[lsd(4, 19), 60],
+			[lsd(23, 19, 6), 200],
+			[lsd(5, 6, 2), 49],
+			[lsd(14, 11, 8), 128],
+			[lsd(21), 125],
+			[lsd(21, 13, 4), 200],
+			[lsd(30, 7, 9), 286],
+			[lsd(8, 11, 1), 100],
+			[lsd(5, 7), 60],
+			[lsd(7, 10), 100],
+			[lsd(2, 8, 4), 33],
+			[lsd(2, 13, 4), 40],
+			[lsd(2, 10, 6), 20],
+			[lsd(6, 13, 4), 80],
+			[lsd(8, 6, 8), 100],
+			[lsd(3, 18), 42],
+			[lsd(23, 17), 255],
+			[lsd(0, 9, 8), 5],
+			[lsd(1, 4), 12]
+		]
+	],
+	[
+		1174,
+		'vol. 21, 1896',
+		'https://archive.org/details/piperollsociety21pipeuoft',
+		74,
+		'p .ccc. 7 .lx. sumis frumti .liiii. li.',
+		[
+			[lsd(14, 9, 6), 96.5],
+			[lsd(7, 10), 50],
+			[lsd(7, 4), 54],
+			[lsd(6, 13, 7), 100],
+			[lsd(21, 13, 4), 100],
+			[lsd(3, 10, 3), 80],
+			[lsd(54), 360],
+			[lsd(8, 6, 8), 100],
+			[lsd(5, 6), 60],
+			[lsd(7, 10), 100]
+		]
+	],
+	[
+		1175,
+		'vol. 22, 1897',
+		'https://archive.org/details/piperollsociety22pipeuoft',
+		56,
+		'Et p .v. summ Frumti .xxi. s. 7 .viii. d.',
+		[[lsd(1, 1, 8), 5]]
+	],
+	[
+		1176,
+		'vol. 25, 1904',
+		'https://archive.org/details/piperollsociety25pipeuoft',
+		28,
+		'Et Willelmo de Rochella .iiij. l. pro .xx. summis frumenti quas Rex dedit ei',
+		[[lsd(4), 20]]
+	]
+];
+const earlyPipeRollCite = ([
+	year,
+	volume,
+	url,
+	page,
+	quote
+]: (typeof EARLY_PIPE_ROLL_WHEAT)[number]): Citation =>
+	read(
+		year === 1157
+			? `The Great Rolls of the Pipe for the Second, Third, and Fourth Years of the Reign of King Henry the Second, ed. Hunter (1844), p. ${page} (abbreviation marks left out), archive.org`
+			: `The Great Roll of the Pipe, ${year - 1}–${year} (Pipe Roll Society, ${volume}), p. ${page}${year < 1176 ? ' (abbreviation marks left out)' : ''}, archive.org`,
+		url,
+		quote
+	);
+function pipeRollPoint(
+	year: Year,
+	buys: (readonly [pence: number, seams: number, ...unknown[]])[],
+	cites: Citation[]
+): AncientAnchor {
+	const perSeam = buys.map(([pence, seams]) => pence / seams).sort((a, b) => a - b);
+	const m = perSeam.length;
+	const median = m % 2 ? perSeam[(m - 1) / 2]! : (perSeam[m / 2 - 1]! + perSeam[m / 2]!) / 2;
+	const hlPerOunce = (pence: number) =>
+		TROY_OUNCE / ((pence * PIPE_ROLL_PENNY_G) / PIPE_ROLL_SEAM_HL);
+	const list = perSeam.map((p) => p.toFixed(1));
+	const paid =
+		m > 6
+			? `${m} of them, at ${list[0]} to ${list[m - 1]} pence a seam`
+			: `${list.join(', ')} pence a seam`;
+	return {
+		year,
+		span: 0,
+		value: hlPerOunce(median),
+		low: hlPerOunce(perSeam[m - 1]!),
+		high: hlPerOunce(perSeam[0]!),
+		tier: 'D' as Tier,
+		source: 'pipe-rolls-henry-ii',
+		note: `Wheat in England, the Exchequer year to Michaelmas ${year}: the Crown’s purchases in the Pipe Roll, ${paid}; the median, ${median.toFixed(1)} pence, is ${((median * PIPE_ROLL_PENNY_G) / PIPE_ROLL_SEAM_HL).toFixed(1)} g of silver a hectolitre, at a seam of 8 Winchester bushels and ${PIPE_ROLL_PENNY_G.toFixed(2)} g of silver a penny (derived). England’s prices stand for Europe’s. ${cites.map(citeText).join(' ')}`
+	};
+}
+const pipeRollWheat = (): AncientAnchor[] =>
+	PIPE_ROLL_WHEAT.map(([year, vol, buys]) =>
+		pipeRollPoint(
 			year,
-			span: 0,
-			value: hlPerOunce(median),
-			low: hlPerOunce(perSeam[m - 1]!),
-			high: hlPerOunce(perSeam[0]!),
-			tier: 'D' as Tier,
-			source: 'pipe-rolls-henry-ii',
-			note: `Wheat in England, the Exchequer year to Michaelmas ${year}: the Crown’s purchases in the Pipe Roll, ${perSeam.map((p) => p.toFixed(1)).join(', ')} pence a seam; the median, ${median.toFixed(1)} pence, is ${((median * PIPE_ROLL_PENNY_G) / PIPE_ROLL_SEAM_HL).toFixed(1)} g of silver a hectolitre, at a seam of 8 Winchester bushels and ${PIPE_ROLL_PENNY_G.toFixed(2)} g of silver a penny (derived). England’s prices stand for Europe’s. ${buys.map(([, , q]) => citeText(doc(vol, q))).join(' ')}`
-		};
-	});
+			buys,
+			buys.map(([, , q]) => doc(vol, q))
+		)
+	);
+const earlyPipeRollWheat = (): AncientAnchor[] =>
+	EARLY_PIPE_ROLL_WHEAT.map((row) => pipeRollPoint(row[0], row[5], [earlyPipeRollCite(row)]));
+/**
+ * Miletos's price of 1073 carried on a year and stated in silver, so that it joins England's of 1157
+ * (the user's decision, 2027-01-02, R-198): no Byzantine price that could stand for the years between
+ * was found. E, as is the join, which crosses from one region to the other. Silver at the app's own
+ * ratio for 1074, between Goitein's of 1040–1070 and 1120.
+ */
+function wheat1074(): AncientAnchor {
+	const miletos = miletosWheat();
+	const perGold = (year: Year) => GOITEIN_GOLD_SILVER.find((g) => g.years.includes(year))!.ratio;
+	const [from, to] = [1070, 1120];
+	const ratio = perGold(from) * (perGold(to) / perGold(from)) ** ((1074 - from) / (to - from));
+	return {
+		year: 1074,
+		span: 0,
+		value: miletos.value / ratio,
+		tier: 'E',
+		source: 'morrisson-cheynet-2002',
+		note: `Wheat in 1074: Miletos’s price of the year before carried on, in silver at ${ratio.toFixed(1)} times its weight to gold (derived), ${((TROY_OUNCE * ratio) / miletos.value).toFixed(1)} g a hectolitre. No usable Byzantine price is known from here to about 1170, so 1075–1156 are joined to England’s first, of 1157: an estimate across two regions.`
+	};
 }
 
 const byzantineWage = (): AncientAnchor =>
@@ -19633,9 +19824,6 @@ export const ANCIENT_CITES = [
 		label: 'ANCIENT X-XWT 699–799 (Egypt, Ashtor)',
 		cite
 	})),
-	...Object.entries(HYPERPYRON_WHEAT_CITES).flatMap(([year, cites]) =>
-		cites.map((cite) => ({ label: `ANCIENT X-XWT ${year} (hyperpyron)`, cite }))
-	),
 	...EMMER_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 1550–1070 BCE (emmer)', cite })),
 	...HARPER_EARLY_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 1–24 CE (Egypt)', cite })),
 	{ label: 'ANCIENT X-XWT 1236–1259 (Clark)', cite: CLARK_WHEAT_CITE },

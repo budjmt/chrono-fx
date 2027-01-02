@@ -202,7 +202,11 @@
 						</code>
 					{:else if bought}
 						<!-- Wheat and work aren't currencies: say what the money paid for. -->
-						In {step.period === 'current' ? 'today’s prices' : formatPeriod(step.period)},
+						{#if step.around}
+							On average over {formatYear(step.around.from)}–{formatYear(step.around.to)},
+						{:else}
+							In {step.period === 'current' ? 'today’s prices' : formatPeriod(step.period)},
+						{/if}
 						<code>
 							1 <CurrencyLink id={step.from} text={dc(step.from)} />
 							{bought.verb}
@@ -220,6 +224,8 @@
 							on average in England over {formatYear(step.average.from)}–{formatYear(
 								step.average.to
 							)}, at {when.slice(3)} prices
+						{:else if step.around}
+							on average over {formatYear(step.around.from)}–{formatYear(step.around.to)}
 						{:else}{when}{/if}
 					{:else}
 						Convert <span class="ccy">
@@ -256,6 +262,15 @@
 						</time>{/if}
 					{@render stepBadge(step, i)}
 				</p>
+				{#if step.around && step.period !== 'current'}
+					<p class="note">
+						One harvest or one doubtful price can move a single year’s price several times over, so
+						the years around {formatYear(step.period.year)} are averaged, nearer and better-rated ones
+						counting for more. In {formatYear(step.period.year)} alone it was {fmtGood(
+							step.around.alone
+						)}.
+					</p>
+				{/if}
 				{#if step.yearly?.length && step.period !== 'current'}
 					<p class="note">
 						No monthly rate for <CurrencyText

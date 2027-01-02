@@ -3,12 +3,13 @@
  * "Through British prices", R-179). Wheat kept until today makes old money look several times too
  * small, as wheat has become very cheap beside other goods. So it is kept only until England's
  * consumer prices can take over. Barley does the same where no wheat price survives (Mesopotamia
- * before 2100 BCE, and six later years).
+ * before 2100 BCE, and six later years). Old prices are few and uneven, so the grain is bought or sold at
+ * its average price around that year, not at one harvest's (R-198).
  */
 import { pastCrossRate } from './fx.js';
 import { priceRatio } from './inflation.js';
 import { worstTier } from './reliability.js';
-import type { CurrencyId, EconomyId, History, Step, StepBasis, Year } from './types.js';
+import type { CurrencyId, EconomyId, History, Step, StepBasis, Tier, Year } from './types.js';
 
 export const WHEAT: CurrencyId = 'X-XWT';
 export const BARLEY: CurrencyId = 'X-XBL';
@@ -74,6 +75,67 @@ function work(history: History, grain: CurrencyId): FxStep | undefined {
 		basis,
 		tier: worstTier(steps.map((s) => s.tier))
 	};
+}
+
+/** How many years on either side count towards the price a grain carries an amount at. */
+export const NEARBY = 25;
+/** How much a year's price counts for in that average, by its tier. */
+const COUNTS: Record<Tier, number> = { A: 4, B: 4, C: 3, D: 2, E: 1 };
+
+type Priced = { log: number; tier: Tier } | null;
+const silver = new WeakMap<History, Map<string, Priced>>();
+
+/** The log of a grain's price in silver in one year, with its tier. */
+function inSilver(history: History, grain: CurrencyId, year: Year): Priced {
+	const known = silver.get(history) ?? new Map<string, Priced>();
+	silver.set(history, known);
+	const key = `${grain} ${year}`;
+	let price = known.get(key);
+	if (price === undefined) {
+		const r = pastCrossRate(history, grain, 'XAG', { year }, undefined, true);
+		price = r.ok ? { log: Math.log(r.rate), tier: r.step.tier } : null;
+		known.set(key, price);
+	}
+	return price;
+}
+
+/**
+ * A grain's average price in the years around one, over that year's own, both in silver (R-198).
+ * Old prices are few, and one good harvest or one doubtful price would move a result several times
+ * over. So a grain that stands for all prices is taken at the weighted geometric mean of the years
+ * within NEARBY: nearer years count for more, and so do better-rated ones, joined years least.
+ * Undefined where the year has no price in silver.
+ */
+export function nearbyPrice(
+	history: History,
+	grain: CurrencyId,
+	year: Year
+): { ratio: number; from: Year; to: Year } | undefined {
+	const own = inSilver(history, grain, year);
+	if (!own) return undefined;
+	let [sum, weights, from, to] = [0, 0, year, year];
+	for (let y = year - NEARBY; y <= year + NEARBY; y++) {
+		const price = inSilver(history, grain, y);
+		if (!price) continue;
+		const weight = COUNTS[price.tier] * (1 - Math.abs(y - year) / (NEARBY + 1));
+		sum += weight * price.log;
+		weights += weight;
+		from = Math.min(from, y);
+		to = Math.max(to, y);
+	}
+	return { ratio: Math.exp(sum / weights - own.log), from, to };
+}
+
+/** The exchange into or out of a grain, at its average price around that year (nearbyPrice). */
+export function atNearbyPrice(history: History, grain: CurrencyId, steps: Step[]): Step[] {
+	return steps.map((s) => {
+		if (s.operation !== 'fx' || s.period === 'current') return s;
+		if (s.to !== grain && s.from !== grain) return s;
+		const near = nearbyPrice(history, grain, s.period.year);
+		if (!near) return s;
+		const rate = s.to === grain ? s.rate / near.ratio : s.rate * near.ratio;
+		return { ...s, rate, around: { from: near.from, to: near.to, alone: s.rate } };
+	});
 }
 
 /** Runs of years resting on the same data, as one. */
