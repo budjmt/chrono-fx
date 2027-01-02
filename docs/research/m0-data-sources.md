@@ -7734,7 +7734,7 @@ The user asked. In short: Babylonians grew, ate and priced barley.
 
 ## Wheat at Kanesh and in Iraq under the caliphs (2027-01-01, R-194)
 
-**Result: the app's wheat stays as it is.** Kanesh's prices are far above Babylonia's. Iraq's ordinary prices agree with the series the app already uses to within about twice, except in about 1110–1170.
+**Result: the app's wheat stays as it is.** Kanesh's prices are far above Babylonia's. Iraq's ordinary prices agree with the series the app already uses to within about twice, up to about 1150. [Egypt's prices and the Seljuk dinar's gold](#wheat-in-10741169-checked-and-the-seljuk-dinars-gold-2027-01-01-r-194) were added later the same day.
 
 **Kanesh (Kültepe), about 1900 BCE.** Read in CDLI's transliterations. None of these tablets carries a date.
 
@@ -7764,11 +7764,11 @@ The user asked. In short: Babylonians grew, ate and priced barley.
 | 12th century       | Baghdad     | 0.68 dinar per 100 kg, "normal price" (p. 102)                | about 2.1 g                 | 2.2 g in 1105, 4.9 g in 1150 (both joined, E) |
 | 1225               | Upper Iraq  | 1 dinar per 100 kg, "normal price" (p. 103)                   | 3.0 g                       | about 2.2 g (England, C)                      |
 
-- **How (derived):** 77.2 kg of wheat a hectolitre, a _kurr_ of 2,925 kg, and the app's gold for the Abbasid dinar: 4.08 g to 945, 3.95 g to 999, 2.72 g in 1000–1055, 3.93 g in 1214–1258. No fineness is known for 1056–1213, so the 12th century uses the later 3.93 g.
+- **How (derived):** 77.2 kg of wheat a hectolitre, a _kurr_ of 2,925 kg, and the app's gold for the Abbasid dinar: 4.08 g to 945, 3.95 g to 999, 2.72 g in 1000–1055, 3.95 g about 1100, 3.93 g in 1214–1258. The 11th century's row uses the debased 2.72 g; at the Seljuks' gold it is 2.3 g.
 - **Weak rows:** the early 10th century and 969 are Ashtor's sums from a mixed _kurr_ of wheat and barley, on the assumption that wheat cost twice as much. The spreadsheet dates the 1.36 to 969, but its own comment puts it at the start of the century.
 - **The spreadsheet's "obviously a mistake" is a misprint:** it has 7 _qafīz_ of 3.425 kg making 22.715 kg. At 3.245 kg, which its figure for 822 also implies, the sum is right.
 - **What it shows:** Iraq's ordinary wheat is 0.8 to 2.2 times the app's from 918 to about 1105, and 1.3 times in 1225. So a dinar or dirham is not badly served by Constantinople's. In 769 it is near the cheap end of the app's range.
-- **About 1110–1170 is the weak stretch.** The app joins 1073 to 1170 (E) and climbs to 4.9 g in 1150 and 6.8 g in 1169, 2.4 and 3.3 times Baghdad's normal price for the century. Baghdad's can't replace it without the dinar's gold for those years.
+- **About 1110–1170:** the app joins 1073 to 1170 (E) and climbs to 4.9 g in 1150 and 6.8 g in 1169, 2.4 and 3.3 times Baghdad's normal price for the century. Egypt's prices of those years are higher than Baghdad's, so the join isn't shown to be too high.
 - **Not recommended:** wheat of its own for the dinar and dirham. The app has one wheat series, so that changes the model, as [R-190](BACKLOG.md#r-190) would for Persia.
 
 **Cattle in the same source, not used:** at Baghdad in 772 an ox at 1 dirham (p. 50) and a cow at 4 or 5 (p. 51). Wheat that year had an "exceptional drop in prices" (p. 43), and a ewe cost 7 dirhams, more than the cow. The prices of 1056 follow the pillage of Baghdad. None is a normal price for [R-187](BACKLOG.md#r-187).
@@ -7818,3 +7818,39 @@ The [report](investigations/R-193-missing-months/REPORT.md) lists each period, i
 - **Units:** Meisel's column is headed pesos per pound and is pesos per fifth of a pound. Times 5 over 4.8665 it gives the yearly dollar rate to 0.6% in 20 years.
 - **Kyrgyz prices, corrected:** 1993 is 13.1 times 1992, not 11.9. The World Bank prints +1,311.5%, and the months average to it.
 - **Exchange controls added (C at best):** the metical 1986–89, the leone 1982–91, the riel 1990–92 and the dong 1986–88, each from a World Bank report that names the parallel rate.
+
+## Wheat in 1074–1169 checked, and the Seljuk dinar's gold (2027-01-01, R-194)
+
+**Changed: the Abbasid dinar's gold in 1056–1101** (D). The app had no value for 1056–1213, so the dinar didn't convert in those years: the gap is wider than the 100 years a join may cross. The Buyids' dinar before it is debased (64%). The Seljuks struck good gold again.
+
+| Years     | Gold        | From                                                                                                                                      |
+| --------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| 1056–1071 | 96%, 4.08 g | Median of 11 dinars of Tughril Beg and Alp Arslan, 89–98% (Ehrenkreutz 1963, pp. 274–275, in the transcription already used for 946–1055) |
+| 1072–1092 | 92%, 3.91 g | Median of 12 dinars of Malik Shah, 89–97% (p. 275, the same)                                                                              |
+| 1099–1101 | 93%, 3.95 g | Two Baghdad dinars of Barkiyaruq, AH 492 at 96% and 494 at 90% (Ehrenkreutz 1959, p. 160, page image)                                     |
+
+- **How (derived):** the medians, and 4.25 g times the fineness, as for the other years.
+- **Weak points:** before 1099 the coins are from Rayy, Nishapur, Isfahan and Farah, not Baghdad. The weight had no standard, so a dinar here is a weight of 4.25 g of such gold.
+- **1102–1213** still have no value. From 1101 to 1214 is 113 years, over the 100 a join may cross. One assay of a Baghdad dinar from between about 1114 and 1201 would close it.
+
+**Wheat in 1074–1169 stays joined (E), as it was.** No Byzantine price was found between Miletos in 1073 and Constantinople about 1170. Prices from elsewhere are only a check, since the user decided on one region per era (R-088).
+
+| Date               | Place       | Price                                                                   | Gold a hectolitre (derived) | The app       |
+| ------------------ | ----------- | ----------------------------------------------------------------------- | --------------------------- | ------------- |
+| Later 11th century | Egypt       | 1.79 dinars per 100 kg, the "normal price" (Ashtor 1969, p. 124)        | 5.9 g                       | 1.3–2.1 g     |
+| Early 12th century | Baghdad     | 25 dinars a _kurr_, the "average price" (p. 102)                        | 2.6 g                       | 2.1 g in 1101 |
+| 1100–1150          | Lower Egypt | 8 _waybas_ for a dinar (p. 126)                                         | 3.4 g                       | 3.2 g in 1125 |
+| About 1135–1142    | Cairo       | "6-¼ dinars for 3 irdabbs of wheat" (Goitein 1967, p. 242)              | 9.8 g                       | 3.8–4.3 g     |
+| 1143               | Egypt       | 75 dirhams paid instead of 8 _waybas_, or of 17 (Goitein, p. 425, n. 5) | 7.4 g, or 3.5 g             | 4.3 g         |
+| 12th century       | Egypt       | ⅑ dinar a _wayba_ (p. 127)                                              | 3.0 g                       | 2.1–6.8 g     |
+| 12th century       | Baghdad     | 0.68 dinar per 100 kg, "normal price" (p. 102)                          | 2.1 g                       | 2.1–6.8 g     |
+
+- **Sources:** Ashtor's prices are from the same site's "Combined Wheat Egypt" and "Combined Wheat Iraq", on the terms above; the book wasn't seen. Goitein's two were read on the page images.
+- **Measures:** Goitein's _irdabb_ of 90 litres and _wayba_ of 15 (p. 361); Ashtor's _wayba_ of 12.168 kg. The Egyptian dinar is the app's Fatimid one, 4.25 g.
+- **The Cairo order** is T-S NS J243 ([Princeton Geniza Project](https://geniza.princeton.edu/en/documents/9195/)), which reads 6 dinars and gives no date. The banker it names is in dated records of 1135 to 1142. One private order doesn't say whether wheat was dear.
+- **The 1143 payment** is ambiguous: the cash may replace the second payment of 8 _waybas_ or both, 17. It is turned into dinars at 35.7 dirhams, the rate at Alexandria that January (Goitein, p. 380).
+- **What it shows:** from 1101 to about 1150 the app's 2.1 to 4.9 g lies between Baghdad's price and Cairo's. Egypt's ordinary price of those years is close to it.
+- **Before 1100 the app looks low.** It starts from 1.3 g in 1073, a commutation in the provinces whose editor says Constantinople was surely dearer. Baghdad's normal price was about 2.3 g and Egypt's 5.9 g.
+- **After 1150 nothing tests it** but dear years: Egypt in 1154–1160 and Damascus in 1154.
+- **Left out:** Aleppo in 1146, about 1.2 g, which is called cheap; 1.3 dinars in Egypt early in the 12th century, as the measure isn't given.
+- **Still wanted:** a Byzantine price between 1074 and 1169.

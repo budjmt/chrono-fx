@@ -263,7 +263,7 @@ export const ANCIENT: Currency[] = [
 		minorUnits: 2,
 		issuers: [],
 		region: 'asia',
-		// The Abbasid caliphate, 750, to the fall of Baghdad, 1258; valued to 1055 and 1214–1258 (Ehrenkreutz).
+		// The Abbasid caliphate, 750, to the fall of Baghdad, 1258; valued to 1101 and 1214–1258 (Ehrenkreutz).
 		validFrom: 750,
 		validTo: 1258,
 		kind: 'national',
@@ -9678,6 +9678,43 @@ const ABBASID_DINAR_STANDARDS: Standard[] = [
 			E59(147, 'it is not possible to establish any distinct weight standard')
 		],
 		'ehrenkreutz-1963'
+	),
+	// Under the Seljuks (2027-01-01, R-194). 1102–1213 have no value: the gap is over the 100 years joined.
+	abbasidDinar(
+		[1056, 1071],
+		0.96,
+		[0.89, 0.98],
+		'D',
+		'The Seljuks struck good gold again: the median of 11 dinars of Tughril Beg and Alp Arslan, from Rayy, Nishapur and Isfahan (derived), 89–98%. None of Baghdad’s own was measured for these years, and the weight had no standard.',
+		[
+			EHRENKREUTZ('p. 274', '1060 Al-Rayy Tughril Beg (d. 455/1063) 0.96'),
+			E59(147, 'it is not possible to establish any distinct weight standard')
+		],
+		'ehrenkreutz-1963'
+	),
+	abbasidDinar(
+		[1072, 1092],
+		0.92,
+		[0.89, 0.97],
+		'D',
+		'The median of 12 dinars of Malik Shah, from Rayy, Nishapur, Isfahan and Farah (derived), 89–97%. None of Baghdad’s own was measured for these years, and the weight had no standard.',
+		[
+			EHRENKREUTZ('p. 275', '1082 Naysabur Malik Shah (465-485/1072-1092) 0.92'),
+			E59(147, 'it is not possible to establish any distinct weight standard')
+		],
+		'ehrenkreutz-1963'
+	),
+	abbasidDinar(
+		[1099, 1101],
+		0.93,
+		[0.9, 0.96],
+		'D',
+		'Two Baghdad dinars of the Seljuk sultan Barkiyaruq, of AH 492 and 494 (1098–1099 and 1100–1101): 96% and 90%, so 93% between them (derived). The weight had no standard.',
+		[
+			E59(160, ['Barkiyaruq', '492 96', '494 90']),
+			E59(147, 'it is not possible to establish any distinct weight standard')
+		],
+		'ehrenkreutz-1959'
 	),
 	abbasidDinar(
 		[1214, 1258],

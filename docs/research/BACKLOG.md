@@ -3543,7 +3543,7 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   JESHO 2 (1959, the user's copy): 96% for 750–812 (121 dinars without a mint name, C); 94% for al-Ma'mun's debased
   coins of 813–832 (median of Table IV, derived, D); 96% for Baghdad 833–945 (C); 92.5% for 1214–1258 (13 coins, D,
   as the weight had no standard after 974). JESHO 6 (1963), read from MMIE's transcription by the user's decision:
-  93% for 946–999 (C) and 64% for 1000–1055 (D). No values 1056–1213. The dirham at its weight taken as fine, D,
+  93% for 946–999 (C) and 64% for 1000–1055 (D). No values 1056–1213 (1056–1101 added 2027-01-01, R-194). The dirham at its weight taken as fine, D,
   until it was debased in the 11th century. Links for reading only from the Umayyad coins at par. Still open: dirham
   assays.
 - 2026-12-14: Chinese cash in the late Tang (`X-CNW`): gold at 8,000 cash a Tang ounce of 37.3 g in 836–859 (Zhao Lin,
@@ -8756,5 +8756,6 @@ P3 · Suited to: any · Origin: the user's question on Babylonia's wheat, 2027-0
 **Done 2027-01-01** (the commit named R-194): the app's wheat stays as it is. [Prices and reasons](m0-data-sources.md#wheat-at-kanesh-and-in-iraq-under-the-caliphs-2027-01-01-r-194).
 
 - **Kanesh, about 1900 BCE:** wheat at 1⅔ to 20 shekels a sack, at least 2.5 times the app's Babylonian price. It can't stand for Babylonia.
-- **Iraq, 769–1225:** seven ordinary prices from Ashtor (1969), read in a transcription. They are 0.8 to 2.2 times the app's wheat from 918 to about 1105, and 1.3 times in 1225. In 1150 the app is 2.4 times Baghdad's normal price.
-- **Left open:** the sack's size in litres from a work that has been read; the dinar's gold in 1056–1213, which would let Baghdad's wheat be used for 1110–1170. Neither changes a figure now.
+- **Iraq, 769–1225:** seven ordinary prices from Ashtor (1969), read in a transcription. They are 0.8 to 2.2 times the app's wheat from 918 to about 1105, and 1.3 times in 1225.
+- **Added later that day:** the Abbasid dinar's gold under the Seljuks, 1056–1101 (D), where the app had no value. Egypt's and Baghdad's prices of 1101–1150 lie either side of the app's joined wheat, which stays. [Evidence](m0-data-sources.md#wheat-in-10741169-checked-and-the-seljuk-dinars-gold-2027-01-01-r-194).
+- **Left open:** the dinar's gold in 1102–1213; a Byzantine price of wheat between 1074 and 1169, above all before 1100, where the app looks low; the Kanesh sack's size in litres from a work that has been read.

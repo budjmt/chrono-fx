@@ -6170,6 +6170,14 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(gold(1240)) * OZ, 4.25 * 0.925, 1e-4);
 		near(amount(gold(1010)) * OZ, 4.25 * 0.64, 1e-4);
 		expect(gold(1010)).toMatchObject({ tier: 'D' });
+		// Under the Seljuks (R-194): good gold again. Medians of 11 and 12 coins, then two of Baghdad.
+		near(amount(gold(1060)) * OZ, 4.25 * 0.96, 1e-4);
+		near(amount(gold(1080)) * OZ, 4.25 * 0.92, 1e-4);
+		near(amount(gold(1100)) * OZ, (4.25 * (0.96 + 0.9)) / 2, 1e-4);
+		expect(gold(1100)).toMatchObject({ tier: 'D' });
+		// No assay for 1102–1213, and the gap is wider than the 100 years a join may cross.
+		expect(gold(1102).ok).toBe(false);
+		expect(gold(1213).ok).toBe(false);
 		near(amount(run(1, 'X-XAH', 900, 'XAG', 900, 'cti')) * OZ, 2.975, 1e-4);
 	});
 
