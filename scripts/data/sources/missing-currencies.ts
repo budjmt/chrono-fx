@@ -2091,7 +2091,7 @@ const YUGOSLAV_KRONE: Point[] = [
 		]
 	}
 ];
-const FIUME_DECREE = read(
+export const FIUME_DECREE = read(
 	'Italy, Regio decreto-legge 24 February 1924, no. 235, “Conversione monetaria di Fiume”, art. 2, Gazzetta Ufficiale no. 52, 1 March 1924, p. 1007',
 	'https://www.gazzettaufficiale.it/eli/gu/1924/03/01/52/sg/pdf',
 	'sono convertite in lire in ragione di L. 0,40 per ogni corona'

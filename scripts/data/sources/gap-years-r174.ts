@@ -13,6 +13,8 @@
  * practically nobody could convert at the rate): the Soviet rouble 1930–49, China's yuan 1942–46, the
  * drachma 1942–44, the baht 1946–47, the tögrög 1929–42, and estimates between known years.
  */
+import { ARMENIA_1922, CAUCASUS_1923 } from './collector-currencies.js';
+import { FIUME_DECREE } from './missing-currencies.js';
 import { SOVEREIGN_GOLD } from './older-inflations.js';
 import {
 	book,
@@ -4058,7 +4060,551 @@ const PROBED_CITES = [
 	CRIBB
 ];
 
+// ── Single years and short-lived money still empty on 2027-01-02 ──────────────
+const LIGANDA = (country: string, code: string, quote: string | string[]): Citation =>
+	read(
+		`Liganda, Monetary History: ${country} (currency units)`,
+		`https://liganda.ch/ligmohi/${code}_ccyunit.html`,
+		quote
+	);
+/** 20 gold francs, 5.80645 g fine, in dollars of 1.50463 g, and in perpera of 0.304878 g. */
+const NAPOLEON_USD = 5.80645 / 1.50463;
+const NAPOLEON_PAR = 5.80645 / 0.304878;
+/** Late in 1915 one cost 30 perpera of paper, and 31½ from the Serbian-French bank. */
+export const PERPER_1915 = between(NAPOLEON_PAR, (30 + 31.5) / 2) / NAPOLEON_USD;
+const PERPER_GOLD = doc('novakovic-perper', [
+	'u danima kapitulacije Srbije plaćan 1 napoleon džor 30 perpera u papiru',
+	'1500 komada napoleona džora po 35 din, ili 31 1/2 perpera u papiru po komadu'
+]);
+const geometric = (xs: readonly number[]) => Math.exp(mean(xs.map(Math.log)));
+export const GOLD_YUAN_1948 = [4.5, 9, 38.5, 75.7];
+export const GOLD_YUAN_1949 = [289, 1884.34, 8898.46, 813_880, 23_280_000];
+/** Officially 4 to the dollar at first, and 100,000 to the People's Bank's yuan at the end. */
+export const GOLD_YUAN_FALL = book(
+	'bundesbank-metadata',
+	53,
+	'5 June 1949: Introduction of the jen min pi; conversion rate: 100,000 gold yuan = 1 jen min pi'
+);
+const PEOPLES_PEIPING = FRUS(
+	'1949, vol. IX',
+	'frus1949v09/d691',
+	'document 691',
+	'the consul general at Peiping, 15 February 1949',
+	[
+		'at the beginning of January the rate of exchange in “liberated areas” in North China was three GY to one PB'
+	]
+);
+const PEOPLES_FIRST = read(
+	'The Paper (澎湃新闻), 2019, on the renminbi’s rate from 1949',
+	'https://www.thepaper.cn/newsDetail_forward_3992983',
+	['1949年1月18日，中国人民银行首次正式公布人民币汇率', '1949年，1美元兑80元旧人民币']
+);
+const PEOPLES_NANKING = FRUS(
+	'1949, vol. IX',
+	'frus1949v09/d761',
+	'document 761',
+	'Nanking, 12 July 1949',
+	['Announcement official rate started May 16th at PN 545', 'July 12th, 1800']
+);
+const PEOPLES_DECEMBER = FRUS(
+	'1949, vol. IX',
+	'frus1949v09/d782',
+	'document 782',
+	'Washington, 10 December 1949',
+	['has moved since April of this year from 1 to 600 to the present 1 to 18,000']
+);
+/** Months from 1 January 1949, and the People's Bank's yuan to the dollar; its ends are carried. */
+const PEOPLES_YUAN: [number, number][] = [
+	[0, 80],
+	[0.6, 80],
+	[3.5, 600],
+	[4.5, 545],
+	[5.2, 770],
+	[5.45, 1500],
+	[6.4, 1800],
+	[11.3, 18_000],
+	[12, 18_000]
+];
+export const PEOPLES_YUAN_1949 = mean(
+	Array.from({ length: 12 }, (_, i) => logLine(PEOPLES_YUAN, i + 0.5))
+);
+/** December 1922's gold price at Tiflis, in dollars: 235 million Azerbaijani and 190 million Armenian roubles for ten. */
+const GOLD_TEN_USD = 7.7423 / 1.50463;
+export const AZERBAIJAN_END = 235e6 / GOLD_TEN_USD;
+export const ARMENIA_END = 190e6 / GOLD_TEN_USD;
+/** One Transcaucasian or Georgian rouble was 100 Azerbaijani or 150 Armenian ones in January 1923. */
+export const CAUCASUS_START = between(AZERBAIJAN_END / 100, ARMENIA_END / 150);
+const CAUCASUS_GOLD = read(
+	'Заря Востока (Tiflis), no. 163, December 1922, p. 3 (National Parliamentary Library of Georgia)',
+	'https://dspace.nplg.gov.ge/handle/1234/465196',
+	['Золотая 10 р.—235.000.000.', 'Зол. 10 руб.—190.']
+);
+/** What one gold rouble was exchanged for in April 1924. */
+export const CAUCASUS_1924 = 12_500_000_000;
+/** Dollar notes at Tiflis on 31 December 1923, the official rate. */
+export const CAUCASUS_DECEMBER_1923 = 99_000_000;
+const CAUCASUS_END = read(
+	'Заря Востока (Tiflis), no. 552, April 1924, p. 4 (National Parliamentary Library of Georgia)',
+	'https://dspace.nplg.gov.ge/bitstream/1234/474833/1/Zaria_Vostoka_1924_N552.pdf',
+	'12.500.000.000 руб. закзнаками за 1 рубль золотом'
+);
+const CAUCASUS_TIFLIS = read(
+	'Заря Востока (Tiflis), no. 466, January 1924, p. 6, the exchange’s bulletin of 31 December 1923, in thousands of roubles (National Parliamentary Library of Georgia)',
+	'https://dspace.nplg.gov.ge/bitstream/1234/474233/1/Zaria_Vostoka_1924_N466.pdf',
+	'99.000'
+);
+const JAPANESE_GUILDERS = [
+	book('cribb-1981', 125, [
+		'by the end of March',
+		'in the following months, reaching f. 10 in June'
+	]),
+	book('cribb-1981', 128, 'had stabilized at around 1:15-20')
+];
+/** Japanese guilders to one of the Dutch administration's on Java, 6 March to October 1946 (day of the run, rate). */
+export const JAPANESE_GUILDERS_1946 = overDays([
+	[0, 100 / 3],
+	[25, 25],
+	[101, 10],
+	[218, 17.5]
+]);
+/** Guilders to roepiah ORI: 3⅓ in mid-1947 (Cribb), 175 on 13 March 1950, at a steady rate between. */
+export const ORI_PER_GUILDER = [1948.5, 1949.5].map(
+	(year) => (10 / 3) * (175 / (10 / 3)) ** ((year - 1947.5) / (1950.2 - 1947.5))
+) as [number, number];
+const ORI_END = LIGANDA('Indonesia', 'ID', '1 : 175 Indonesian (ORI) Rupiah');
+const ORI_NOTE =
+	'An estimate that could be several times out: as if the Republic of Indonesia’s money had fallen at a steady pace from July 1947, when a guilder was worth 3⅓, to March 1950, when it was exchanged at 175 (derived). No dated rate was found between.';
+const CHINA_1945 = LIGANDA('China', 'CN', [
+	'1 Chinese Dollar (1935) = 0.1 Manchurian Yuan',
+	'1 Chinese Dollar (1935) = 2.50 Meng-Chiang Yuan'
+]);
+const THEAL_HALF = read(
+	'Theal, G. M. (1889). History of South Africa: The Republics and Native Territories from 1854 to 1872. London: Swan Sonnenschein, p. 215',
+	ia('historysouthafr03theagoog'),
+	'the paper previously issued was not current at more than half its nominal value'
+);
+const THEAL_1865 = read(
+	'Theal, G. M. (1889). History of South Africa: The Republics and Native Territories from 1854 to 1872. London: Swan Sonnenschein, p. 157',
+	ia('historysouthafr03theagoog'),
+	'they soon fell greatly in value compared with gold or silver'
+);
+const CEYLON_COINS = book(
+	'codrington-1924',
+	145,
+	'Value of rix-dollar calculated on that of various coins'
+);
+const LEFT_CROSS: CrossRate[] = [
+	{
+		id: 'X-CNG',
+		to: 'USD',
+		year: 1948,
+		ratio: geometric(GOLD_YUAN_1948),
+		tier: 'E',
+		source: 'shanghai-prices-1958',
+		note: `The geometric mean of Shanghai’s market rates from September to December (derived). The official rate was 4 when this money began on 19 August, and the government ordered people to hand in their dollars for it; by December the market’s was about 76. The monthly rates are in ${GOLD_BOOK}.`
+	},
+	{
+		id: 'X-CNG',
+		to: 'USD',
+		year: 1949,
+		ratio: geometric(GOLD_YUAN_1949),
+		tier: 'E',
+		source: 'shanghai-prices-1958',
+		note: `The geometric mean of Shanghai’s market rates from January to May (derived). They went from 289 to 23 million, so it is right for no month but March or April. The monthly rates are in ${GOLD_BOOK}.`
+	}
+];
+const LEFT: Peg[] = (
+	[
+		[
+			'X-MEP',
+			'USD',
+			PERPER_1915,
+			1915,
+			1915,
+			'D',
+			'An estimate: midway between gold par, at which the paper perper passed at first, and the 30 to 31½ perpera paid for a 20-franc gold coin when Serbia fell, late in the year (derived). By then a dollar was worth about 8 paper perpera.',
+			PERPER_GOLD
+		],
+		[
+			'X-CNR',
+			'USD',
+			GOLD_YUAN_1948[3]! / 3,
+			1948,
+			1948,
+			'E',
+			'An estimate for December, its first month: three gold yuan to one of these in Communist-held North China at the start of January, and Shanghai’s market rate for the gold yuan that month, 75.7 (derived). It could be several times out.',
+			PEOPLES_PEIPING
+		],
+		[
+			'X-CNR',
+			'USD',
+			PEOPLES_YUAN_1949,
+			1949,
+			1949,
+			'D',
+			'The People’s Bank’s official rates on nine dates, with a steady rise between them, averaged over the year (derived). A dollar went from 80 yuan in January to 18,000 in December.',
+			PEOPLES_NANKING
+		],
+		[
+			'ATS',
+			'USD',
+			10,
+			1945,
+			1945,
+			'D',
+			'The Allied armies’ rate for their schilling notes. Austria’s own schilling replaced those one for one in December. On the black market a dollar cost far more.',
+			LIGANDA('Austria', 'AT', '28.10.1945 Fixed US Dollar at 1 : 10')
+		],
+		[
+			'X-YUF',
+			'USD',
+			300.5,
+			1945,
+			1945,
+			'D',
+			'An estimate: no rate that anyone dealt at was found for 1945, so 1946’s is carried back a year. The official rate was 50.',
+			wiki('Yugoslav dinar', 'pegged to the US dollar at a rate of 50 dinara to the dollar')
+		],
+		[
+			'X-HRN',
+			'X-YUF',
+			40,
+			1945,
+			1945,
+			'E',
+			'An estimate: new Yugoslav dinars replaced the kuna at 40 to one from 30 June to 9 July, and the dinar’s own rate is 1946’s, carried back (derived). It could be several times out.',
+			wiki('Independent State of Croatia kuna', 'at a rate of 40 kuna = 1 dinar')
+		],
+		[
+			'X-PLB',
+			'X-SUB',
+			1,
+			1944,
+			1944,
+			'D',
+			'One złoty to the Soviet rouble, decreed on 24 August 1944 by the Soviet-backed Polish Committee of National Liberation, and the rouble’s official rate. A dollar cost far more on the open market: 270 złoty in October 1945.',
+			read(
+				'Dekret Polskiego Komitetu Wyzwolenia Narodowego, Dziennik Ustaw 1944 nr 3, poz. 11, art. 3',
+				'https://eli.gov.pl/eli/DU/1944/11/ogl/pol/pdf',
+				'po kursie 1 rubel równa się 1 złotemu'
+			)
+		],
+		[
+			'X-PLG',
+			'USD',
+			5,
+			1945,
+			1945,
+			'D',
+			'An estimate: the German occupiers’ forced rate of 1944, carried into January 1945, when this money was withdrawn. It was worth far less on the open market.',
+			wiki('Polish złoty', 'The fixed exchange rate was 2 złoty per 1 Reichsmark.')
+		],
+		[
+			'X-XOP',
+			'X-AUP',
+			1,
+			1943,
+			1945,
+			'E',
+			'An estimate: the par with the Australian pound that Japan’s occupation authorities set in 1942. Nobody could change it into dollars, no source says what it bought, and it was probably worth much less by the end.',
+			doc(
+				'schuler-australia-2005',
+				'Oceanic shillings were substituted for Australian pounds at 20 Oceanic shillings = 20 Australian shillings'
+			)
+		],
+		[
+			'X-CNE',
+			'X-CNU',
+			0.1,
+			1945,
+			1945,
+			'D',
+			'Ten of China’s national yuan to one: the Nationalist government’s rate of November 1945 for Manchukuo’s yuan, which these notes replaced one for one in December, and the national yuan’s rate to the dollar.',
+			CHINA_1945
+		],
+		[
+			'X-CNJ',
+			'X-CNU',
+			2.5,
+			1945,
+			1945,
+			'E',
+			'An estimate: 2½ to China’s national yuan, at which the Nationalist government called in this money of the Japanese occupation from November 1945, and the national yuan’s yearly average (derived). It could be several times out.',
+			CHINA_1945
+		],
+		[
+			'X-IDJ',
+			'X-NIG',
+			100 / 3,
+			1945,
+			1945,
+			'E',
+			'100 of these notes for 3 guilders, proclaimed by the Allied command on 30 September 1945, after Japan’s surrender. On Java they were exchanged only from March 1946. Earlier in 1945 they were worth more.',
+			LIGANDA('Indonesia', 'ID', '100 Japanese Military Yen = 3 Netherlands Indies Guilders')
+		],
+		[
+			'X-IDJ',
+			'X-NIG',
+			JAPANESE_GUILDERS_1946,
+			1946,
+			1946,
+			'D',
+			'About 17 of these notes to a guilder of the returning Dutch administration in Java’s markets: 33 on 6 March, 25 by the end of the month, 10 in June and 15 to 20 by October, averaged over those months (derived). The Dutch exchanged them at 100 for 3. The Republic of Indonesia banned those guilders, and took the notes at 50 to its rupiah in October.',
+			JAPANESE_GUILDERS[0]
+		],
+		['X-IDP', 'X-NIG', ORI_PER_GUILDER[0], 1948, 1948, 'E', ORI_NOTE, ORI_END],
+		['X-IDP', 'X-NIG', ORI_PER_GUILDER[1], 1949, 1949, 'E', ORI_NOTE, ORI_END],
+		[
+			'X-NGB',
+			'X-NGP',
+			1,
+			1968,
+			1968,
+			'D',
+			'One Nigerian pound, the parity the Bank of Biafra was set up to keep. The notes were meant for use inside Biafra only.',
+			doc('symes-biafra', 'The Bank shall maintain existing parity of the Nigerian pound.')
+		],
+		[
+			'X-NGB',
+			'X-NGP',
+			Math.sqrt(50),
+			1969,
+			1969,
+			'E',
+			'An estimate that could be many times out: about seven to the Nigerian pound, midway between par in 1968 and the fifty to one at which speculators bought the notes up after Biafra’s defeat in January 1970 (derived).',
+			doc(
+				'symes-biafra',
+				'speculators who were purchasing them at fifty Biafran pounds to one Nigerian pound'
+			)
+		],
+
+		[
+			'X-AZR',
+			'X-XTR',
+			1,
+			1918,
+			1918,
+			'D',
+			'The Transcaucasian rouble’s own rate: Azerbaijan decreed all kinds of rouble equal on 9 October 1918.',
+			LIGANDA(
+				'Azerbaijan',
+				'AZ',
+				'1 Transcaucasian Ruble (all types) = 1 Russian Ruble (all types)'
+			)
+		],
+		[
+			'X-AZR',
+			'USD',
+			AZERBAIJAN_END,
+			1923,
+			1923,
+			'D',
+			'From what ten gold roubles cost in late December 1922 (derived). This money ended in January 1923.',
+			CAUCASUS_GOLD
+		],
+		[
+			'X-AMS',
+			'USD',
+			ARMENIA_END,
+			1923,
+			1923,
+			'D',
+			'From what ten gold roubles cost in late December 1922 (derived). This money ended in January 1923.',
+			CAUCASUS_GOLD
+		],
+		[
+			'X-GEA',
+			'X-XTR',
+			1,
+			1919,
+			1919,
+			'D',
+			'The Transcaucasian rouble’s own rate: Georgia’s replaced it one for one that year.',
+			wiki('Georgian maneti', 'replaced the first Transcaucasian rouble at par')
+		],
+		[
+			'X-GEA',
+			'USD',
+			CAUCASUS_START,
+			1922,
+			1923,
+			'E',
+			'The turn of the year 1922–23. One Georgian rouble was exchanged as 100 Azerbaijani or 150 Armenian ones in January 1923; this is the middle of what those two make it, from the price of gold roubles in December (derived).',
+			CAUCASUS_1923
+		],
+		[
+			'X-XTR',
+			'USD',
+			between(CAUCASUS_START, CAUCASUS_DECEMBER_1923),
+			1923,
+			1923,
+			'E',
+			'An estimate that could be many times out: midway between about 335,000 to the dollar when it began in January and 99 million at Tiflis on 31 December (derived).',
+			CAUCASUS_TIFLIS
+		],
+		[
+			'X-XTR',
+			'X-SUB',
+			CAUCASUS_1924,
+			1924,
+			1924,
+			'D',
+			'What the last notes were exchanged at from April, 12.5 thousand million to the Soviet gold rouble, and that rouble’s rate. Earlier in the year they were worth far more: at Tiflis a dollar was about 1.6 thousand million on 11 March.',
+			CAUCASUS_END
+		],
+		[
+			'X-ITJ',
+			'ITL',
+			between(1 / 0.21, 100 / 12),
+			1920,
+			1920,
+			'D',
+			'An estimate, 6.3 krone to the lira: midway between the black market’s rate of November 1919 and the market’s of November 1921 (derived).',
+			wiki('Fiume krone', 'On the black market however, one Fiume krone sold for 21 centesimi.')
+		],
+		[
+			'X-ITJ',
+			'ITL',
+			between(100 / 26, 2.5),
+			1923,
+			1923,
+			'D',
+			'An estimate, 3.1 krone to the lira: midway between the market’s rate of March 1922 and the 2.5 at which Italy bought the notes in from March 1924, after annexing the city (derived).',
+			FIUME_DECREE
+		],
+		[
+			'X-INF',
+			'XAG',
+			silver(10.69),
+			1815,
+			1834,
+			'D',
+			'The silver of the Indian rupee of 1835, 10.69 g, which this rupee equalled, at silver’s price in America.',
+			wiki(
+				'French Indian rupee',
+				'It was equal to the Indian rupee issued by the Indian government.'
+			)
+		],
+
+		[
+			'X-ZAT',
+			'GBP',
+			Math.SQRT2,
+			1865,
+			1865,
+			'D',
+			'An estimate, 1.41 paper pounds to the pound sterling: midway between par, at which the notes were issued in June, and the half to which they had fallen by 1866 (derived).',
+			THEAL_1865
+		],
+		[
+			'X-ZAT',
+			'GBP',
+			2,
+			1866,
+			1866,
+			'D',
+			'The first notes passed at no more than half their face in 1866: two paper pounds to the pound sterling.',
+			THEAL_HALF
+		],
+		[
+			'X-ZAT',
+			'GBP',
+			between(2, 1 / 0.3),
+			1867,
+			1867,
+			'D',
+			'An estimate, 2.58 paper pounds to the pound sterling: midway between 1866’s two and 1868’s 3⅓ (derived).',
+			THEAL_HALF
+		],
+		[
+			'X-VCC',
+			'GBP',
+			2.25,
+			1798,
+			1798,
+			'D',
+			'A coin par, from 27 July, when an Act rated the Spanish dollar at 9s. The pound, paper since 1797, was still close to its gold.',
+			book('chalmers-1893', 85, 'The Spanish round dollar was to pass at 9')
+		],
+
+		[
+			'X-FRM',
+			'XAG',
+			50 * silver(4.5),
+			1797,
+			1797,
+			'E',
+			'An estimate: about two per cent of their face in coin, to which they had sunk after July 1796, at the coin franc’s silver (derived). They stopped being legal tender in February 1797 and were worth virtually nothing by May.',
+			read(
+				'White, A. D. (1912). Fiat Money Inflation in France (Project Gutenberg)',
+				'https://www.gutenberg.org/ebooks/6949',
+				'speedily sank to about two per cent of their nominal value'
+			)
+		],
+		[
+			'X-AMR',
+			'USD',
+			Math.sqrt((125_000 / 0.7) * 3e6),
+			1922,
+			1922,
+			'E',
+			'An estimate: 1921’s rate, carried into January 1922, when these notes were exchanged at 15 to the new rouble. It could be several times out.',
+			ARMENIA_1922
+		],
+		[
+			'X-AUC',
+			'GBP',
+			1.2,
+			1800,
+			1808,
+			'D',
+			'Rough: sterling was usually at a premium of 20 per cent before October 1812. No year is tied to it.',
+			butlin1953(103, 'usually at a premium of 20 per cent')
+		],
+		[
+			'X-AUC',
+			'GBP',
+			1.2,
+			1810,
+			1810,
+			'D',
+			'Rough: sterling was usually at a premium of 20 per cent before October 1812. No year is tied to it.',
+			butlin1953(103, 'usually at a premium of 20 per cent')
+		],
+		[
+			'X-LKR',
+			'GBP',
+			between(240 / 28.5, 240 / 27.4),
+			1794,
+			1794,
+			'D',
+			'An estimate, 8.59 rix-dollars to the pound: midway between 1793’s rate and 1795’s (derived).',
+			CEYLON_COINS
+		],
+		[
+			'X-LKR',
+			'GBP',
+			between(240 / 22, 9.375),
+			1797,
+			1799,
+			'D',
+			'An estimate, 10.1 rix-dollars to the pound: midway between 1796’s rate and 1800’s (derived).',
+			CEYLON_COINS
+		]
+	] as const
+).map(([id, to, ratio, from, until, tier, note, cite]) => ({
+	id,
+	to,
+	ratio,
+	years: [from, until],
+	tier,
+	note,
+	cite,
+	...(id === 'X-CNR' && from === 1949 && { also: [PEOPLES_FIRST, PEOPLES_DECEMBER] }),
+	...(id === 'X-IDJ' && from === 1946 && { also: [JAPANESE_GUILDERS[1]!] })
+}));
 export const R174_PEGS: Peg[] = [
+	...LEFT,
 	...PROBED_PEGS,
 	...OLD,
 	...SRANG,
@@ -4379,6 +4925,7 @@ const WON_WAR: CrossRate[] = [1950, 1951, 1952, 1953].map((year) => ({
 }));
 
 export const R174_CROSS: CrossRate[] = [
+	...LEFT_CROSS,
 	...PROBED,
 	...YEN_ZONE_1942,
 	...CHILE_BOLIVIA_SURINAME.filter((p) => p.year === 1945),

@@ -609,9 +609,20 @@ const MASCARENE: Point[] = [
 		value: 1000,
 		tier: 'D',
 		source: 'laporte-1908',
-		how: `The paper had lost 99% of its value in 1796, or about 1,000 livres to the Spanish dollar (derived), and was worth nothing by October. ${REVOLUTION} For 1797–1803 no figure is given but Prentout’s for 1800, 10,000 livres of paper, when most trade was in coffee, warehouse receipts and coin.`,
+		how: `The paper had lost 99% of its value in 1796, or about 1,000 livres to the Spanish dollar (derived), and was worth nothing by October. ${REVOLUTION}`,
 		cites: [
 			laporte(138, 'L’année suivante c’était 99 0/0'),
+			prentout('209–210', 'en 1800, la piastre valait 10 000 livres en papier')
+		]
+	},
+	{
+		years: [1797, 1803],
+		value: 10,
+		tier: 'D',
+		source: 'prentout-1901',
+		how: 'In coin: 10 livres to the Spanish dollar, the rate at which debts were settled after the paper. What paper was left was worth almost nothing, 10,000 livres to the dollar in 1800, and most trade was in coffee, warehouse receipts and coin.',
+		cites: [
+			prentout(210, 'acquittées en piastres effectives à dix livres l’une, argent de la colonie'),
 			prentout('209–210', 'en 1800, la piastre valait 10 000 livres en papier')
 		]
 	},

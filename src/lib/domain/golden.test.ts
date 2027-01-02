@@ -2058,7 +2058,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 			const f = history.fx[id]!;
 			return (f.values[year - f.start] ?? null) !== null;
 		};
-		expect(has('X-IDP', 1949)).toBe(false);
+		near(perDollar('X-IDP', 1949) / perDollar('X-NIG', 1949), 62.7, 5e-3);
 		// Reichsmarks on the black market, not the new mark's 3.33 (R-174).
 		near(perDollar('X-DER', 1948), 220, 1e-5);
 		expect(has('X-HUP', 1946)).toBe(false);
@@ -2831,8 +2831,8 @@ describe('golden: data backlog (2026-11-30)', () => {
 		tier('X-AUC', 1809, 'D');
 		tier('X-AUC', 1812, 'C');
 		tier('X-AUC', 1823, 'D');
-		for (const y of [1805, 1810])
-			expect(at(history.fx['X-AUC']!, y) ?? null, `X-AUC ${y}`).toBeNull();
+		// Sterling at its usual premium of 20% in the years without a figure (R-174).
+		for (const y of [1805, 1810]) near(of('X-AUC', y) / of('GBP', y), 1.2, 1e-4);
 		expect(history.lineage.find((l) => l.from === 'X-AUC' && l.to === 'X-GBP-AU')).toMatchObject({
 			ratio: 60 / 52,
 			date: '1829-08-15',
@@ -3336,7 +3336,6 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(run(1, 'X-CNN', 1945, 'USD', 1945, 'cti')).toMatchObject({ tier: 'E' });
 		// No market rate for these has been found, or two rates are too far apart to go between.
 		for (const [id, y] of [
-			['X-XOP', 1943],
 			['X-CNJ', 1943],
 			['X-MMJ', 1945],
 			// Money that was tied to the mark takes no rate from the black market of 1945.
@@ -3614,9 +3613,9 @@ describe('golden: data backlog (2026-11-30)', () => {
 		const last = run(100, 'X-MEP', 1918, 'X-AHK', 1918, 'cti');
 		near(amount(last), 50, 1e-5);
 		expect(last).toMatchObject({ tier: 'D' });
-		// 1914 and 1916 are not joined.
-		expect(at(history.fx['X-MEP']!, 1915) ?? null).toBeNull();
-		expect(run(1, 'X-MEP', 1915, 'USD', 1915, 'cti').ok).toBe(false);
+		// Midway from gold par to the 30–31½ of paper a 20-franc coin cost when Serbia fell (R-174).
+		near(at(history.fx['X-MEP']!, 1915)!, 6.271, 1e-3);
+		expect(run(1, 'X-MEP', 1915, 'USD', 1915, 'cti')).toMatchObject({ tier: 'D' });
 		// Shown, not used to convert.
 		for (const [from, to] of [
 			['X-ITO', 'X-ITN'],
@@ -3625,6 +3624,51 @@ describe('golden: data backlog (2026-11-30)', () => {
 			expect(history.lineage.find((l) => l.from === from && l.to === to)).toMatchObject({
 				informational: true
 			});
+	});
+
+	it('gives single years and short-lived money a rate (R-174, 2027-01-02)', () => {
+		for (const [id, year, perDollar, tier] of [
+			['X-CNG', 1948, 18.54, 'E'],
+			['X-CNG', 1949, 39_140, 'E'],
+			['X-CNR', 1948, 25.23, 'E'],
+			['ATS', 1945, 10, 'D'],
+			['X-YUF', 1945, 300.5, 'D'],
+			['X-HRN', 1945, 12_020, 'E'],
+			['X-PLB', 1944, 5.3, 'D'],
+			['X-PLG', 1945, 5, 'D'],
+			['X-CNE', 1945, 158.95, 'D'],
+			['X-CNJ', 1945, 3973.75, 'E'],
+			['X-IDJ', 1945, 62.82, 'E'],
+			['X-IDJ', 1946, 44.496, 'D'],
+			['X-NGB', 1968, 0.35714, 'D'],
+			['X-NGB', 1969, 2.5254, 'E'],
+			['X-AZR', 1918, 27.208, 'D'],
+			['X-AZR', 1923, 45.67e6, 'D'],
+			['X-AMS', 1923, 36.92e6, 'D'],
+			['X-GEA', 1919, 90.715, 'D'],
+			['X-GEA', 1922, 335_300, 'E'],
+			['X-XTR', 1923, 5.761e6, 'E'],
+			['X-XTR', 1924, 2.4699e10, 'D'],
+			['X-ROE', 1947, 203_089.5, 'D']
+		] as const) {
+			const r = run(1, 'USD', year, id, year, 'cti');
+			near(amount(r), perDollar, 1e-3);
+			expect(r, `${id} ${year}`).toMatchObject({ tier });
+		}
+		// The People's Bank's official rates, from 80 to 18,000 in the year.
+		const yuan = amount(run(1, 'USD', 1949, 'X-CNR', 1949, 'cti'));
+		expect(yuan).toBeGreaterThan(3_000);
+		expect(yuan).toBeLessThan(5_000);
+		for (const [id, year, perPound] of [
+			['X-ZAT', 1866, 2],
+			['X-ZAT', 1867, 2.582],
+			['X-AUC', 1805, 1.2],
+			['X-VCC', 1798, 2.25],
+			['X-LKR', 1798, 10.113]
+		] as const)
+			near(amount(run(1, 'GBP', year, id, year, 'cti')), perPound, 1e-3);
+		near(amount(run(1, 'ITL', 1920, 'X-ITJ', 1920, 'cti')), 6.3, 1e-3);
+		near(amount(run(1, 'ITL', 1923, 'X-ITJ', 1923, 'cti')), 3.101, 1e-3);
 	});
 
 	it('values Italy’s older money and the Maltese scudo by their silver (R-120)', () => {
@@ -3894,6 +3938,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-MUL', 1770, 'X-XSD', 5.3, 'B'],
 			['X-MUL', 1785, 'X-XSD', 10, 'B'],
 			['X-MUL', 1796, 'X-XSD', 1000, 'D'], // the Revolution's paper
+			['X-MUL', 1800, 'X-XSD', 10, 'D'], // in coin; its paper was nearly worthless
 			['X-MUL', 1810, 'X-XSD', 10, 'B'],
 			['X-XTU', 1936, 'X-SUB', 1, 'B'],
 			['X-XTU', 1944, 'X-SUB', 1 / 3.5, 'B'],
@@ -3926,8 +3971,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 		// No figure, and nothing joined across the gap.
 		for (const [id, y, to] of [
 			['X-MUL', 1779, 'X-XSD'],
-			['X-MUL', 1792, 'X-XSD'],
-			['X-MUL', 1800, 'X-XSD']
+			['X-MUL', 1792, 'X-XSD']
 		] as const)
 			expect(at(id, y, to).ok, `${id} ${y}`).toBe(false);
 		const link = (from: string, to: string) =>
@@ -4013,12 +4057,8 @@ describe('golden: data backlog (2026-11-30)', () => {
 			near(1 / amount(at(id, y, to)), units, 1e-4);
 			expect(at(id, y, to)).toMatchObject({ tier });
 		}
-		// Years without a figure stay empty.
-		for (const [id, y, to] of [
-			['X-ITJ', 1920, 'ITL'],
-			['X-ITJ', 1923, 'ITL']
-		] as const)
-			expect(at(id, y, to).ok, `${id} ${y}`).toBe(false);
+		// Years without a figure are midway between their neighbours (R-174).
+		for (const y of [1920, 1923]) expect(at('X-ITJ', y, 'ITL')).toMatchObject({ tier: 'D' });
 	});
 
 	it('values the currencies R-139 left without a figure (R-140)', () => {
@@ -5998,13 +6038,14 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		});
 	});
 
-	it('values the Biafran pound after the war only (Symes 1997; R-097)', () => {
+	it('values the Biafran pound after the war, and roughly during it (Symes 1997; R-097, R-174)', () => {
 		// Fifty to the Nigerian pound of $2.80.
 		near(amount(run(1, 'USD', 1970, 'X-NGB', 1970, 'cti')), 50 / 2.8, 1e-4);
 		near(amount(run(1, 'X-NGP', 1970, 'X-NGB', 1970, 'cti')), 50, 1e-3);
 		expect(run(1, 'X-NGB', 1970, 'USD', 1970, 'cti')).toMatchObject({ tier: 'E' });
-		// The par of 1968 was nominal: no rate is given, and none is carried back.
-		for (const y of [1968, 1969]) expect(run(1, 'X-NGB', y, 'USD', y, 'cti').ok).toBe(false);
+		// Par in 1968, when it replaced Nigeria's notes; 1969 is midway to January 1970's fifty.
+		near(amount(run(1, 'X-NGP', 1968, 'X-NGB', 1968, 'cti')), 1, 1e-3);
+		near(amount(run(1, 'X-NGP', 1969, 'X-NGB', 1969, 'cti')), Math.sqrt(50), 1e-3);
 	});
 
 	it('occupied Java’s prices and its guilder of 1942 (R-095)', () => {
@@ -6981,16 +7022,16 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(at('Tenpō 100-mon coin')).toEqual([96, 80]);
 	});
 
-	it('takes Japan’s occupation pound for Oceania at par with the Australian pound, in 1942 only', () => {
+	it('takes Japan’s occupation pound for Oceania at par with the Australian pound, an estimate after 1942', () => {
 		const r = run(1, 'X-XOP', 1942, 'X-AUP', 1942, 'cti');
 		near(amount(r), 1, 1e-9);
 		expect(r).toMatchObject({ tier: 'C' });
 		near(amount(run(1, 'X-XOP', 1942, 'USD', 1942, 'cti')), 3.228, 1e-4);
 		// Guam, Palau, Micronesia and the Northern Marianas used the yen, whatever Wikipedia says.
 		expect(byId.get('X-XOP')!.issuers).toEqual(['PG', 'SB', 'KI', 'NR']);
-		// No source says what the notes were worth later.
+		// No source says what the notes were worth later: the decreed par, at E (R-174).
 		for (const year of [1943, 1944, 1945])
-			expect(run(1, 'X-XOP', year, 'X-AUP', year, 'cti').ok, `${year}`).toBe(false);
+			expect(run(1, 'X-XOP', year, 'X-AUP', year, 'cti'), `${year}`).toMatchObject({ tier: 'E' });
 		expect(history.lineage.find((x) => x.to === 'X-XOP')).toMatchObject({
 			from: 'X-AUP',
 			ratio: 1,
@@ -9621,8 +9662,8 @@ describe('golden: the remaining Asian gaps and the afghani (R-013, R-106, 2026-1
 		expect(rate('X-SVP', 1971).tier).toBe('D');
 	});
 
-	it('no rate for the Republic of Indonesia’s rupiah in 1948, nor for Cambodia without money', () => {
-		expect(run(1, 'X-IDP', 1948, 'USD', 1948, 'cti').ok).toBe(false);
+	it('a rough rate for the Republic of Indonesia’s rupiah in 1948, none for Cambodia without money', () => {
+		expect(run(1, 'X-IDP', 1948, 'USD', 1948, 'cti')).toMatchObject({ tier: 'E' });
 		expect(run(1, 'KHR', 1977, 'USD', 1977, 'cti').ok).toBe(false);
 	});
 });
@@ -9688,8 +9729,9 @@ describe('golden: the Polish złoty of 1944–1950 (R-024, 2026-12-10)', () => {
 
 	it('carries prices across the reform with Poland’s index', () => {
 		expect(run(100, 'X-PLB', 1947, 'PLZ', 1955).ok).toBe(true);
-		// Warsaw's open market in 1945 (R-174), then its own official rates (sources/poland.ts), not the new złoty's 4 carried back.
-		expect(history.fx['X-PLB']!.start).toBe(1945);
+		// Par with the Soviet rouble in 1944 and Warsaw's open market in 1945 (R-174), then its own official rates
+		// (sources/poland.ts), not the new złoty's 4 carried back.
+		expect(history.fx['X-PLB']!.start).toBe(1944);
 	});
 });
 

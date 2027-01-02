@@ -1308,7 +1308,7 @@ const WARTIME_NOTES: Note[] = [
 		id: 'X-CNJ',
 		text: PEGGED(
 			'the Mengjiang Bank’s yuan, issued in occupied Inner Mongolia,',
-			'There is none for 1943–45, as no prices were found for the region.'
+			'There is none for 1943–44, as no prices were found for the region.'
 		),
 		cites: [
 			YEN_PEGS,

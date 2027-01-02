@@ -52,7 +52,21 @@ const FX_TIER_E = new Set([
 	'JPY',
 	'GNS',
 	'X-KPA',
-	...['THB', 'X-ICP', 'X-KRY', 'X-TWY', 'X-CNM', 'X-CNF', 'X-MMJ', 'X-IDJ']
+	...['THB', 'X-ICP', 'X-KRY', 'X-TWY', 'X-CNM', 'X-CNF', 'X-MMJ', 'X-IDJ'],
+	...[
+		'X-CNG',
+		'X-CNR',
+		'X-CNJ',
+		'X-XOP',
+		'X-HRN',
+		'X-IDP',
+		'X-NGB',
+		'X-VNQ',
+		'X-GEA',
+		'X-XTR',
+		'X-FRM',
+		'X-AMR'
+	]
 ]);
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');

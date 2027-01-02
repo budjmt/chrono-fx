@@ -1287,6 +1287,14 @@ export const CHALKS: Point[] = [
 			HAWKINS(262, ['for a gun, 12 dollars, or a set of', 'five dollars paid Joseph 20']),
 			HAWKINS(270, '140 chalks, 3 equal to 1 dollar')
 		]
+	},
+	{
+		years: [1798, 1798],
+		value: 4,
+		tier: 'D',
+		source: 'hawkins-1916',
+		how: 'An estimate: four chalks to the dollar, the rate of 1796–97, carried on a year.',
+		cites: [CHALK_SKINS]
 	}
 ];
 

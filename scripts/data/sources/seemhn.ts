@@ -66,7 +66,7 @@ const ROWS: Row[] = [
 	{
 		id: 'X-ROE',
 		code: 'RO3G_A',
-		years: [1945, 1946],
+		years: [1945, 1947],
 		to: 'USD',
 		tier: 'D',
 		what: 'the official rate with the premium paid on top, which rose many times over within the year'

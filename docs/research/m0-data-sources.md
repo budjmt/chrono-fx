@@ -2702,8 +2702,8 @@ Added as the user decided; evidence in `docs/research/investigations/R-122-perpe
 
 - **Sicilian onza** (`X-ITO`, 1735–1839): 57.79 g of fine silver (56.41–57.79), B, in 1735–1820 (`bianchini-sicilia-1841`): 1,240 cocci (2 ounces, 17 trappesi, 8 cocci) at 10 ounces 3 sterlini fine in 12. Then 57.36 g, B, three ducats of 1818. It is in
   `SICILIAN_ONZA_STANDARDS` (`scripts/data/sources/ancient.ts`). Kelly's assay of scudi gives 56.41 g. Liganda's 61.9 g is not used: it comes out exactly if the gold coins' fineness is applied to the silver.
-- **Montenegrin perper** (`X-MEP`, 1906–1918): in `FX_PEGS` (`scripts/data/curation.ts`), C. One Austro-Hungarian krone in 1906–14; in 1916–17 two paper perpera to the krone, by the occupation army's order of 16 June 1916. Coins stayed at one. 1918 has the same rate at D since 2027-01-01 (R-174).
-- **No value for the perper in 1915 or 1918.** Two prices of gold from late 1915 make about 8 paper perpera to the dollar, which is no yearly mean. The app's krone has no rate for 1918.
+- **Montenegrin perper** (`X-MEP`, 1906–1918): in `FX_PEGS` (`scripts/data/curation.ts`), C. One Austro-Hungarian krone in 1906–14; in 1916–17 two paper perpera to the krone, by the occupation army's order of 16 June 1916. Coins stayed at one. 1918 has the same rate at D since 2027-01-01, and 1915 an estimate at D since 2027-01-02 (R-174).
+- **The perper in 1915 and 1918** had no value at first. Two prices of gold from late 1915 make about 8 paper perpera to the dollar, which is no yearly mean. Both years were filled later (above).
 - **Why 1735 and 1839:** Bianchini (1841, vol. 2, p. 209) gives the weights and fineness from 1735, the same as Carboneri's for 1785, and says that Ferdinand's reign changed nothing (p. 214). The decree of 1820 that ended
   onze in accounts was not carried out, and a second order took effect on 1 January 1840 (p. 220). Liganda's 10¼ deniers (58.36 g) is no longer used as the upper bound.
 - **Signs:** `onʒ`, which Sicilian printers set as "on7" (Palermo, 1813, 1833 and 1840; page images read). Its ʒ is one glyph of Noto Sans, `signs-latin.woff2`. `perp.`, from Montenegrin finance papers of 1914 as Novaković prints them.
@@ -7912,6 +7912,53 @@ The app's own `convert()` was asked for every national currency and year from 17
 
 **Estimates between two known years (D):** `NLG` 1801 and 1810–12, `X-LKR` 1806–11 and 1814–24, `X-PEB` 1887, `X-MAM` 1880–81. Ceylon's are the weakest: eleven years rest on 18 rix-dollars to the pound in 1813 and about 15 in 1825.
 
-**The Montenegrin perper in 1918** (`X-MEP`, `curation.ts`, D) was first left empty by the user's decision of 2026-12-19 (R-122), and filled by the user's decision of 2027-01-01. It has the occupation's two paper perpera to the krone. Novaković also has the new state's rate, set "odmah po stvaranju nove države" (as soon as it was formed): a paper dinar for two paper kronen or five paper perpera, 2½ to the krone (derived). The note gives it. 1915 stays empty. A lead for it: the same text quotes Andrija Radović in 1921, that early in 1916 the perper passed for a tenth more than the dinar.
+**The Montenegrin perper in 1918** (`X-MEP`, `curation.ts`, D) was first left empty by the user's decision of 2026-12-19 (R-122), and filled by the user's decision of 2027-01-01. It has the occupation's two paper perpera to the krone. Novaković also has the new state's rate, set "odmah po stvaranju nove države" (as soon as it was formed): a paper dinar for two paper kronen or five paper perpera, 2½ to the krone (derived). The note gives it. 1915 was filled the next day ([below](#single-years-and-short-lived-money-2027-01-02-r-174)). The same text quotes Andrija Radović in 1921, that early in 1916 the perper passed for a tenth more than the dinar.
 
-**Left empty:** `X-IDP` 1948–49: a CIA note is said to have Batavia's free market at the end of 1948, but the scan wasn't read.
+**Left empty that day:** `X-IDP` 1948–49: a CIA note is said to have Batavia's free market at the end of 1948, but the scan wasn't read.
+
+## Single years and short-lived money (2027-01-02, R-174)
+
+Years that still had no dollar rate after the pass of 2027-01-01. They are in `LEFT` and `LEFT_CROSS`
+(`scripts/data/sources/gap-years-r174.ts`) unless another file is named. All are D or E. A reviewer checked the wording of the wartime and civil-war notes the same day. "Midway" is the geometric
+mean (derived).
+
+- **Montenegrin perper, 1915** (`X-MEP`, D, 6.27 to the dollar), at the user's request. Novaković quotes S. Vučinić, a
+  former bank clerk, in _Zagrebačka riječ_ of 27 April 1921: "u danima kapitulacije Srbije plaćan 1 napoleon džor 30
+  perpera u papiru", and the Serbian-French bank sold 1,500 of them at "31 1/2 perpera u papiru po komadu". Before that
+  the paper passed as equal to gold. The rate is midway between gold par, 19.05 perpera for the 20-franc coin, and
+  30.75. At 30.75 a dollar was 7.97 perpera.
+- **China, 1948–49.** The gold yuan (`X-CNG`, E): the geometric mean of the monthly market rates already held, 18.5 for
+  September to December 1948 and 39,100 for January to May 1949. The People's Bank's yuan (`X-CNR`): 1949, D, from its
+  official rates, 80 on 18 January (The Paper), 600 in April and 18,000 on 10 December (_FRUS_ 1949 IX, document 782), and
+  545 on 16 May to 1,800 on 12 July at Nanking (document 761), with a steady rise between them. December 1948, E, 25:
+  three gold yuan to one in North China early in January (document 691), at Shanghai's rate for the gold yuan. Liganda has six
+  to one at Tientsin on 1 January.
+- **China's occupation money, 1945.** In November 1945 one national yuan was 0.1 Manchurian yuan or 2.50 Mengjiang yuan
+  (Liganda): `X-CNE`, D, 159; `X-CNJ`, E, 3,970, at the national yuan's yearly average.
+- **Europe, 1944–47.** `ATS` 1945, 10, the Allied military rate (Liganda), D. `X-PLB` 1944, one Soviet rouble by the decree
+  of 24 August 1944 (Dz.U. 1944 nr 3, poz. 11), D, official only. `X-PLG` 1945, the rate of 1944, D. `X-YUF` 1945, the rate of
+  1946 carried back, D. `X-HRN` 1945, 40 to one of those dinars, E. `X-ROE` 1947, 203,090, D, January to August, from the
+  same table as 1945–46 (`seemhn.ts`).
+- **The Indies.** `X-IDJ` 1945, E: 100 for 3 guilders from 30 September 1945 (Liganda). 1946, D: the market's rate on Java,
+  about 17 to a Dutch guilder (Cribb 1981, pp. 125 and 128): 33⅓ on 6 March, 25 on 31 March, 10 in mid-June and 17½ in October, with straight
+  lines between (derived). The official 33⅓ isn't used, as the market paid far less. `X-IDP` 1948–49, E: between
+  3⅓ to the guilder in July 1947 (Cribb) and 175 in March 1950 (Liganda), as if it fell at a steady pace: 14.5 and 62.7.
+  The CIA note on Batavia's market was not read. A popular article is said to have 5, then 3 and 2, to the guilder early in
+  1949; the site refused us, so it is unverified and would make the rupiah worth more than this.
+- **Oceania and Vietnam.** `X-XOP` 1943–45: the par of 1942, E. `X-VNQ` 1940–45 (`curation.ts`): 350 brass coins to the
+  piastre, D to 1942 and E in 1945.
+- **Biafra.** `X-NGB` 1968 at the Nigerian pound's parity, D; 1969 midway to January 1970's fifty, E.
+- **The Caucasus, 1918–24.** `X-AZR` 1918 and `X-GEA` 1919 at the Transcaucasian rouble's own rate, D. `X-AZR` and `X-AMS` 1923 from
+  the price of ten gold roubles in _Заря Востока_ no. 163 (December 1922), D. `X-GEA` 1922–23, E, 335,000: 100
+  Azerbaijani or 150 Armenian roubles each. `X-XTR` 1924, D: "12.500.000.000 руб. закзнаками за 1 рубль золотом" (_Заря Востока_ no.
+  552, April 1924, p. 4, read on the page image), the rate the notes were redeemed at. `X-XTR` 1923, E, 5.8 million: midway to 31 December
+  1923, when dollar notes were 99 million at Tiflis (no. 466, p. 6, read on the page image). Dollar notes were about 1.6
+  thousand million on 11 March 1924 (no. 525, p. 5). Liganda's "factor of 250" against Soviet money doesn't fit these, by about a
+  thousand, and isn't used. `X-AMR` 1922: 1921's rate, E. No Transcaucasian
+  rouble was in use in 1920–22.
+- **Fiume.** `X-ITJ` 1920 and 1923, midway between their neighbours, D.
+- **Before 1900.** `X-INF` 1815–34 by the Indian rupee's silver, D. `X-ZAT`: Theal, p. 215, has
+  the first paper "not current at more than half its nominal value" in 1866, so two to the pound; 1865 and 1867 midway,
+  D. `X-AUC` 1800–08 and 1810: sterling "usually at a premium of 20 per cent" (Butlin 1953, p. 103), D. `X-LKR` 1794 and 1797–99,
+  midway, D. `X-VCC` 1798 at its coin par, D. `X-USH` 1798, the rate of 1796–97, D. `X-MUL` 1797–1803 in coin, 10 to the dollar
+  (`collector-currencies.ts`), D. `X-FRM` 1797, E: about 2% of face (White, _Fiat Money Inflation in France_).

@@ -3777,7 +3777,7 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Mengjiang Bank', '2026-12-20'),
 		informational: true,
 		regional: true,
-		note: 'The bank’s notes ended with the Japanese occupation; the Nationalist yuan is the catalogue’s next currency for the region. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio is the two units’ values in the app’s data for 1941, the Mengjiang yuan’s last (derived); both fell far before 1945.'
+		note: 'The bank’s notes ended with the Japanese occupation; the Nationalist yuan is the catalogue’s next currency for the region. A regional successor shown for the lineage. The ratio is the two units’ values in the app’s data for 1941 (derived); both fell far before November 1945, when the Mengjiang notes were called in at 2½ to the yuan.'
 	}),
 	link('X-PEB', 'PES', '1887', 26.13, 'D', {
 		...OFFICIALS(

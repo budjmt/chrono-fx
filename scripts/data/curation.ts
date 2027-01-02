@@ -2,7 +2,7 @@
  * Hand-curated corrections to the history data, from the data audit. Each entry states why it
  * exists; the validation check (validate.ts) is there to catch new problems of the same kind.
  */
-import { PIASTRE_1961, PIASTRE_1962, R174_PEGS } from './sources/gap-years-r174.js';
+import { GOLD_YUAN_FALL, PIASTRE_1961, PIASTRE_1962, R174_PEGS } from './sources/gap-years-r174.js';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -3156,7 +3156,7 @@ export const FX_PEGS: Peg[] = [
 			"the Haiguan (海關; hǎiguān; 'customs') liang 37.8 grams (1.22 ozt)"
 		)
 	},
-	// R-122: the Montenegrin perper. No rate for 1915, when its paper began to fall, or for 1918.
+	// R-122: the Montenegrin perper. 1915, when its paper began to fall, is in gap-years-r174.ts.
 	{
 		id: 'X-MEP',
 		to: 'X-AHK',
@@ -4338,6 +4338,29 @@ export const FX_PEGS: Peg[] = [
 			'Il y a déjà un an et plus qu’il est tombé à quatre cent cinquante sapèques'
 		)
 	},
+	...(
+		[
+			[1940, 1941, 'D', '.'],
+			[1942, 1942, 'D', '. Practically nobody could change piastres into dollars.'],
+			[
+				1945,
+				1945,
+				'E',
+				'. It could be several times out. Practically nobody could change piastres into dollars.'
+			]
+		] as const
+	).map(([from, to, tier, end]): Peg => ({
+		id: 'X-VNQ',
+		to: 'X-ICP',
+		ratio: (350 * 6) / 600,
+		years: [from, to],
+		tier,
+		note: `An estimate: 350 brass coins, of 6 zinc cash each, to the piastre, what it fell to in Annam when war broke out in September 1939, carried on${end}`,
+		cite: sapequesPress(
+			'L’Avenir du Tonkin, 11 September 1939',
+			'la piastre ne vaut plus que trois cent cinquante sapèques'
+		)
+	})),
 	{
 		id: 'X-UZB',
 		to: 'XAG',
@@ -5865,7 +5888,7 @@ export const FX_PEGS: Peg[] = [
 		ratio: 1,
 		years: [1946, 1949],
 		tier: 'C',
-		note: 'At par with the Netherlands guilder, in the areas under Dutch control. The Republic’s own rupiah has no rate.',
+		note: 'At par with the Netherlands guilder, in the areas under Dutch control. The Republic of Indonesia had its own rupiah, which was worth far less.',
 		cite: book(
 			'imf-ar-1950',
 			53,
@@ -11238,6 +11261,8 @@ export const CPI_CHECK_FROM = 1900;
  * "fx.<currency>:<year>" or "cpi.<economy>:<year>". Moves not listed are rated D.
  */
 export const EXPLAINED_MOVES: Record<string, Citation> = {
+	// R-174: the gold yuan, from 18.5 to the dollar late in 1948 to millions by May 1949.
+	'fx.X-CNG:1949': GOLD_YUAN_FALL,
 	// R-160: the peso of the notes gave way to the gold peso, at the decree's 249 for 100.
 	'cpi.CU:1893': book('roldan-2004', 146, 'es decir, 100 pesos oro por cada 249 pesos en bi'),
 	// R-096: the paper rouble's black-market price in gold, 105 then 523 for a gold rouble in 1919
