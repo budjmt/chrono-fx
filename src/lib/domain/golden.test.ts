@@ -467,10 +467,11 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 	});
 
 	it('a dollar of US coal scrip at what it sold for in cash, not its face', () => {
-		// 25 cents off in 1890; 65 to 85 percent about 1908; 10 and 20 percent off in 1922; a loss of 15 to 25 percent in 1934.
+		// 25 cents off in 1890; 65 to 85 percent about 1908; 10 percent off in Colorado in 1912; 10 and 20 percent off in 1922; a loss of 15 to 25 percent in 1934.
 		for (const [y, usd] of [
 			[1890, 0.75],
 			[1908, 0.75],
+			[1912, 0.9],
 			[1922, 0.85],
 			[1934, 0.8]
 		] as const) {
@@ -486,6 +487,7 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 		for (const [y, usd] of [
 			[2004, 0.7],
 			[2005, 0.7],
+			[2008, 1],
 			[2022, 1.225],
 			[2025, 1]
 		] as const)
@@ -3599,7 +3601,9 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-XTS', 'INR', 1953, 14.486, 'D'],
 			['X-XTB', 'INR', 1938, 26.98, 'D'],
 			['X-INB', 'INR', 1895, 4.5677, 'D'],
-			['X-INB', 'INR', 1930, 2.7372, 'E'],
+			['X-INB', 'INR', 1930, 2.8533, 'E'],
+			['X-INB', 'INR', 1944, 733.4375 / 225, 'D'], // the market rate, in a society’s accounts at Mundra
+			['X-INB', 'INR', 1947, 3.1271, 'E'],
 			['X-INB', 'INR', 1948, 3, 'D'],
 			['X-INB', 'INR', 1949, 3, 'B'], // the Government of India’s exchange
 			['X-LRL', 'USD', 1885, 2, 'D'], // Büttikofer: half its face

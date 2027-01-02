@@ -434,6 +434,22 @@ export const MACKEREL = [
 		]
 	},
 	{
+		years: [2007, 2008] as [number, number],
+		value: 1,
+		low: 1,
+		high: 1 / 0.7,
+		tier: 'D' as const,
+		source: 'us-prison-accounts',
+		how: 'About a dollar a pouch: former federal prisoners told a reporter in 2008 that it stood in well for the dollar bill, as each cost about $1. A banker’s 70 cents of 2004–05 gives the low end. The accounts are from several prisons, and the value differed between them.',
+		cites: [
+			read(
+				'Scheck, J. “Mackerel Economics in Prison Leads to Appreciation for Oily Fillets”, The Wall Street Journal, 2 October 2008 (read as a consultancy reprints it)',
+				'https://www.wsj.com/articles/SB122290720439096481',
+				'a good stand-in for the greenback because each can (or pouch) costs about $1'
+			)
+		]
+	},
+	{
 		years: [2022, 2022] as [number, number],
 		value: 1 / (3.5 * 0.35),
 		low: 1 / (4 * 0.35),

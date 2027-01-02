@@ -2597,10 +2597,10 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'us-coal-scrip': {
 		id: 'us-coal-scrip',
-		name: 'Reports on US company scrip: what it sold for in cash, 1890, about 1908, 1922 and 1934',
+		name: 'Reports on US company scrip: what it sold for in cash, 1890, about 1908, 1912, 1922 and 1934',
 		url: 'https://archive.org/details/sim_monthly-labor-review_1935-07_41_1',
 		license:
-			'Public domain: works of the US government of 1911, 1935 and 1936, and a letter of 1890',
+			'Public domain: works of the US government of 1911, 1916, 1935 and 1936, and a letter of 1890',
 		ref: {
 			type: 'article',
 			author: 'United States Bureau of Labor Statistics',
@@ -3081,6 +3081,21 @@ export const SOURCES: Record<string, Source> = {
 			container: 'Bank of Japan, IMES Discussion Paper 2018-E-17',
 			detail: 'table 4, p. 18',
 			url: 'https://www.imes.boj.or.jp/research/papers/english/18-E-17.pdf'
+		}
+	},
+	'kutch-arya-samaj-1945': {
+		id: 'kutch-arya-samaj-1945',
+		name: 'Kutch Pradesh Arya Samaj, accounts for 1942–45: rupees turned into koris at the market rate',
+		url: 'https://archive.org/details/ktdj016',
+		license: 'Rights not stated; two figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Kutch Pradesh Arya Samaj',
+			date: '1946',
+			title:
+				'Three-year accounts of the office at Mundra, in the papers of the Kutch Kadva Patidar Sanatani Samaj',
+			detail: 'document set 5, accounts pp. 8 and 10 (in Gujarati)',
+			url: 'https://archive.org/details/ktdj016'
 		}
 	},
 	'gazetteer-kutch-1971': {

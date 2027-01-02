@@ -29,6 +29,13 @@ export const NRA_1936 = (page: number, quote: string | string[]) =>
 		'https://archive.org/details/workmaterials04unit',
 		quote
 	);
+/** Lawson's testimony in the hearings on the Colorado strike of 1913–14. */
+export const CIR_1916 = (quote: string | string[]) =>
+	read(
+		'Commission on Industrial Relations (1916). Final Report and Testimony, vol. 9, p. 8020 (64th Congress, 1st session, Senate Document no. 415)',
+		'https://archive.org/details/industrialrelati09unitrich',
+		quote
+	);
 /** Scrip before the first price and after the last. */
 export const FRICK_1874 = read(
 	'Frick & Co., bill for one dollar in goods at its store at Broadford, Pennsylvania, 1874 (Wikimedia Commons, public domain)',
@@ -94,6 +101,19 @@ export const SCRIP_PRICES = [
 				'In some cases individuals, saloons, and independent storekeepers buy the scrip at from 65 to 85 per cent of its face value'
 			),
 			FISHBACK_1986('In West Virginia in 1908 some')
+		]
+	},
+	{
+		years: [1912, 1912] as [number, number],
+		value: 1 / 0.9,
+		tier: 'D' as const,
+		source: 'us-coal-scrip',
+		how: `In Colorado, up to the end of 1912, a miner who left could not cash his scrip with the company. He sold it to a saloon-keeper or storekeeper at a 10 percent discount, so for 90 cents (derived), said John R. Lawson of the miners’ union to a federal commission. ${TYPICAL}`,
+		cites: [
+			CIR_1916([
+				'January 1, 1913, the Colorado Fuel & Iron Co. posted notices that scrip should be abolished from among their camps.',
+				'give it to them at a 10 per cent discount'
+			])
 		]
 	},
 	{

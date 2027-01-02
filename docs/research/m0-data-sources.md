@@ -7717,7 +7717,7 @@ Journal de Monaco and gouv.mc refuse scripts.
 `X-UST`, 1890–1934, in dollars, all D (`coal-scrip.ts`): what a dollar of scrip sold for in cash, not its face, which only the company's own store gave. The user asked for it.
 
 - **Values:** $0.75 in 1890 (a letter to West Virginia's Labor Commissioner), $0.75 about 1908 ($0.65 to $0.85; US Immigration Commission, _Reports_, vol. 7, p. 202), $0.85 in late 1922 ($0.80 to $0.90; the Coal Commission in Alabama, quoted in the NRA's _Work Materials_ no. 4, 1936, pp. 31–33; added 2027-01-02), $0.80 in 1934 ($0.75 to $0.85; _Monthly Labor Review_, July 1935, p. 52). The middle of each range is used. All are in the public domain.
-- **Between those years** the values are joined, E. No price of the 1910s was found.
+- **Between those years** the values are joined, E. [1912](#the-kori-in-194245-coal-scrip-in-1912-and-mackerel-in-2008-2027-01-02-r-174) was added on 2027-01-02.
 - **The year 1908** is Fishback's (1986, note 32) for the Commission's survey.
 - **The full range in 1934** was a discount of 10 to 30 percent, in lumber, steel and textiles as well as coal.
 - **Why D:** each company's scrip was its own, so one entry stands for a typical price.
@@ -9031,3 +9031,18 @@ More prices for the piece of guinée cloth (`X-SNG`), to add to [the table of 20
 - **Gum was tried for 1817–41 and left out.** Pasquier has the gum given for a piece (table XXVI, p. 928) and its price at Saint-Louis: 1.30 francs a kilo in 1841, 1.50 in 1843 and 2 in 1844. The two together make 26 and 31 francs a piece in 1843 and 1844, when it cost 17.9 and 15.3, so they can't date the cloth's price.
 - **Still empty:** 1800–23 and 1901–07. Read without a price: Mollien (1818), the _Notices statistiques_ (1839), Mavidal (1863), Soleillet (1881) and the _Statistiques coloniales_ (1904–05).
 - **The Kutch kori (`X-INB`), 1918–47, stays E.** The Census of India 1951, vol. 4, and the West Coast Major Port committee's report (1948) don't name the kori in their scans' text.
+
+## The kori in 1942–45, coal scrip in 1912 and mackerel in 2008 (2027-01-02, R-174)
+
+| Money                    | Years   | Value                         | Source                                                                                                                                                                         | Tier |
+| ------------------------ | ------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---- |
+| Kutch kori (`X-INB`)     | 1943–45 | 3.26 to the rupee (3.00–3.26) | The Arya Samaj's accounts at Mundra, 19 December 1942 to 31 December 1945, [pp. 8 and 10](https://archive.org/details/ktdj016/page/n132), in Gujarati, read on the page images | D    |
+|                          | 1918–42 | 2.85 (was 2.74)               | the middle of 2.50 in 1917–18 and 3.26 (derived)                                                                                                                               | E    |
+|                          | 1946–47 | 3.13 (was 2.74)               | the middle of 3.26 and the 3 of 1949 (derived)                                                                                                                                 | E    |
+| US coal scrip (`X-UST`)  | 1912    | $0.90 in cash                 | John R. Lawson of the miners' union, Commission on Industrial Relations (1916), [vol. 9](https://archive.org/details/industrialrelati09unitrich), p. 8020, in the scan's text  | D    |
+| Mackerel pouch (`X-USR`) | 2007–08 | $1.00 ($0.70–1.00)            | former prisoners in _The Wall Street Journal_, 2 October 2008, read in a reprint                                                                                               | D    |
+
+- **The kori.** The rupee account gives out 225 rupees "બજાર ભાવે કોરીઓ કરી તેના" (made into koris at the market rate). The kori account takes in 733¼ koris and 4½ dokda for them, so 3.2597 at 24 dokda to the kori (derived). A gift of 30 rupees is booked as 90 koris. Neither has a day. It is one exchange, but it is the only market rate found after 1918.
+- **Read without a rate for the kori:** the Indian States Enquiry Committee (Financial), 1932; the States' finances committee of 1948–49; _Kathiawar Economics_ (1943); the census of 1931 for the Western India States; the other 20 sets of the same papers, whose text layers are poor.
+- **Coal scrip.** Lawson's 10 percent is for Colorado "up to" 1 January 1913, when the largest company gave scrip up. The company's president denied knowing of any discount (vol. 7). Read without a figure: the Paint Creek hearings (1913), Lane (1921) and Bloch (1922).
+- **Mackerel.** The article gives the shop's price and says that the pouch stood in for the dollar, so about $1. The lines between it and its neighbours stay E.

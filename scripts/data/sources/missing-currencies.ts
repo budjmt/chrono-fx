@@ -1936,6 +1936,15 @@ const KUTCH_1971 = (quote: string | string[]) =>
 		'https://archive.org/details/dli.ministry.13697/page/n306',
 		quote
 	);
+/** The society's three-year accounts, in Gujarati: the koris on p. 8, the rupees on p. 10. */
+const MUNDRA_ACCOUNTS = (quote: string | string[], page = 8) =>
+	read(
+		`Kutch Pradesh Arya Samaj, Mundra, accounts from 19 December 1942 to 31 December 1945 (in Gujarati), p. ${page}; in the papers of the Kutch Kadva Patidar Sanatani Samaj, document set 5`,
+		`https://archive.org/details/ktdj016/page/n${page + 124}`,
+		quote
+	);
+/** 733¼ koris and 4½ dokda, at 24 dokda to the kori, for 225 rupees. */
+const MUNDRA = (733.25 + 4.5 / 24) / 225;
 const KORI: Point[] = [
 	{
 		years: [1879, 1880],
@@ -1982,23 +1991,53 @@ const KORI: Point[] = [
 		]
 	},
 	{
-		years: [1918, 1947],
-		value: Math.sqrt(2.4975 * 3),
+		years: [1918, 1942],
+		value: Math.sqrt(2.4975 * MUNDRA),
 		low: 1.75,
 		high: 6.2,
 		tier: 'E',
 		source: 'gazetteer-kutch-1971',
-		how: 'An estimate, 2.74 to the rupee: the middle (geometric mean) of 2.50 in 1917–18 and the 3 at which koris were withdrawn in 1949 (derived). The rate “had never remained steady”: it was 1.75 at one time and 6.2 at others, in years the gazetteer doesn’t give.',
+		how: 'An estimate, 2.85 to the rupee: the middle (geometric mean) of 2.50 in 1917–18 and the market’s 3.26 of 1942–45 (derived). The rate “had never remained steady”: it was 1.75 at one time and 6.2 at others, in years the gazetteer doesn’t give.',
 		cites: [
 			read(
 				'Report on the Administration of the Cutch State for 1917–18, p. 12. Bhuj: Cutch Darbari Press',
 				ia('india.history.resource.108972'),
 				'The exchange rates for Hundis fluctuated between 234½ and 265 Koris per 100 Rupees'
 			),
-			KUTCH_1971([
-				'There was a time when Rs. 100 were exchanged for 175 koris, while at other times Rs. 100 yielded 620 koris.',
-				'the exchange rate fixed by the Government was three koris for a rupee.'
-			])
+			MUNDRA_ACCOUNTS('રૂા. ૨૨૫) વટાવ્યા તેની ઉપજી તે જમા'),
+			KUTCH_1971(
+				'There was a time when Rs. 100 were exchanged for 175 koris, while at other times Rs. 100 yielded 620 koris.'
+			)
+		]
+	},
+	{
+		years: [1943, 1945],
+		value: MUNDRA,
+		low: 3,
+		high: MUNDRA,
+		tier: 'D',
+		source: 'kutch-arya-samaj-1945',
+		how: 'A society at Mundra in Kutch turned 225 rupees into 733 koris and 10½ dokda “at the market rate”: 3.26 to the rupee (derived, at 24 dokda to the kori). Its accounts run from 19 December 1942 to the end of 1945 and don’t date the exchange. They also book a gift of 30 rupees as 90 koris, 3 to the rupee.',
+		cites: [
+			MUNDRA_ACCOUNTS([
+				'૭૩૩। ૪॥ શ્રી રૂ. ખાતે જમા છે. રૂા. ૨૨૫) વટાવ્યા તેની ઉપજી તે જમા',
+				'૯૦)',
+				'તરફથી રૂા. ૩૦)'
+			]),
+			MUNDRA_ACCOUNTS('બજાર ભાવે કોરીઓ કરી તેના', 10)
+		]
+	},
+	{
+		years: [1946, 1947],
+		value: Math.sqrt(MUNDRA * 3),
+		low: 3,
+		high: MUNDRA,
+		tier: 'E',
+		source: 'gazetteer-kutch-1971',
+		how: 'An estimate, 3.13 to the rupee: the middle (geometric mean) of the market’s 3.26 of 1942–45 and the 3 at which koris were withdrawn in 1949 (derived).',
+		cites: [
+			MUNDRA_ACCOUNTS('રૂા. ૨૨૫) વટાવ્યા તેની ઉપજી તે જમા'),
+			KUTCH_1971('the exchange rate fixed by the Government was three koris for a rupee.')
 		]
 	},
 	{

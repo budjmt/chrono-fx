@@ -5255,6 +5255,12 @@ export const CONTEXT: Record<
 		context:
 			'Black-market prices of five foods in Japan from October 1943 to February 1946, estimated from records of single purchases. The app uses them to take the dollar’s black-market price of March 1946 back to 1943–45: an order of magnitude only.'
 	},
+	'kutch-arya-samaj-1945': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Kutch kori in 1942–45: a local society’s printed accounts turn 225 rupees into koris at the market rate, 3.26 to the rupee. One exchange, without its day.'
+	},
 	'gazetteer-kutch-1971': {
 		group: 'fx',
 		tier: 'B',
