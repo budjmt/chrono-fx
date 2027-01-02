@@ -409,9 +409,9 @@ The Spanish escudo of 1864–1868 has a gold 10 escudos of 1868 (CC BY-SA 4.0) a
 Library's half céntimo de escudo of 1867 (CC0); Numismática Pliego's and cgb's escudos on Commons
 (dealers) and a composite of the series were left out. The Nicaraguan peso has the BnF's 10
 centavos of 1880, 20 centavos of 1887 and 5 centavos of 1899. The Greek phoenix adds a 5 phoenixes
-note from Paparrigopoulos's history (public domain); every phoenix coin on Commons is a Classical
-Numismatic Group or worldcoingallery photograph. The CNG phoenix it had from its Wikipedia infobox
-is left out (EXCLUDED_INFOBOX_FILES in overrides.ts, which drops a file from an infobox's pictures).
+note from Paparrigopoulos's history (public domain), a harsh scan that was its icon until 2027-01-02. Its icon is now a
+silver phoenix of 1828, which CNG licensed on Commons. The phoenix from its Wikipedia infobox, an altered copy of another
+CNG photograph, is left out (EXCLUDED_INFOBOX_FILES in overrides.ts, which drops a file from an infobox's pictures).
 The Haitian gourde of 1813–1870 has the BnF's coins of Pétion (1817), Boyer (1829), Faustin I (1850)
 and Geffrard (1863, Heaton's bronze) and the National Numismatic Collection's 10 gourdes of 1827. The
 gourde of 1870–1872 and the Saidi rial (1970–1972) have no picture: Commons's Haitian notes of those
@@ -1346,7 +1346,7 @@ both sides where the collection shows both.
   ARA 1992.117.266*, 1992.117.270*, 1992.117.271*; BYB 0000.999.53008*, 2001.18.5*; KRH 1962.96.4*, 1981.30.292*, 1962.96.2*; X-AFB 1995.51.50, 1967.152.593, 1995.51.83; X-AMT 1984.152.1, 1917.215.911; X-AMS 1943.147.94; X-ARC 1992.117.273, 1992.117.275; X-ARF 1960.166.341; X-BDT 1981.39.1, 1977.242.4; X-CNO 1982.132.1; X-CRR 1939.74.11, 1996.28.167; X-CWP 1969.222.3435, 1934.1.789; X-CZG 1986.72.159; X-DEI 1933.14.7, 1992.51.2; X-DEO 0000.999.18058, 1954.203.154; X-EGR 1974.26.2116; X-ESR 1947.134.1, 2015.30.904, 1919.257.13; X-GRP 1940.113.159; X-HNR 1934.1.141*; X-HUA 2008.51.15; X-IDV 1977.135.202, 1977.135.199, 1986.40.767; X-IDG 1924.48.5, 1940.160.581; X-INB 1982.138.244*; X-INY 1917.215.4241; X-ITE 1924.70.5; X-ITA 1920.147.521, 1901.97.59, 1920.147.522; X-ITD 1937.146.4; X-ITK 1926.137.1; X-ITQ 1937.146.2770, 1911.105.1171; X-ITT 1937.146.3082; X-ITU 1941.148.44, 1940.113.327; X-MMS 1980.109.1002; X-NLL 1959.207.32, 1959.207.33; X-MYN 1981.110.8, 1994.32.16*; X-NOP 1948.79.188, 1959.131.14; X-NSC 1966.176.607*, 1967.159.496; X-SEM 1929.103.2101, 1929.103.2091; X-TTB 1965.267.12, 1971.123.16; X-UZB 2016.21.1, 1959.165.400, 2015.8.3; X-UZQ 1940.33.1; X-XAK 1909.78.25, 1937.179.31007; X-XAL 1972.158.1; X-XCB 1952.115.4; X-XGA 2008.39.54, 1968.34.126; X-XGK 1968.57.41, 1974.188.2; X-XCA 1960.166.243, 1956.167.6; X-XIG 1995.51.291, 1973.56.1382, 1973.56.1394; X-XMA 1940.160.577; X-XLS 1955.54.397; X-XKB 1975.246.19, 1976.262.10; X-XIS 1981.40.61, 1978.64.617; X-XRP 1986.66.77, 1931.73.7; X-XTA 1947.3.100, 1971.256.1; X-XTT 1968.212.42, 1974.26.266; X-YEM 1972.238.1*; X-XTY 1964.133.8; X-XVT 2016.29.9, 2016.29.98; X-XRN 1997.31.1; X-XWS 1944.100.55905, 1978.51.5.
 - Sixteen of them are photographed beside a ruler, some on their sides. The app's copies, in `originals/`, are cropped and turned where needed, and their credits say "cropped".
 - **Not used, from the same collection:** 1943.147.92, catalogued as 10,000 Armenian roubles, which reads 5,000, a note the app already has; 1973.56.1187, catalogued as Diocletian, whose legend names Maximian;
-  1926.49.1, a holed Spanish dollar given to Prince Edward Island, with no mark visible that says so; 1948.123.6, a "Great Yuan" silver ingot whose age nothing supports; 1974.26.20, a "porcupine" sceat dated
+  1948.123.6, a "Great Yuan" silver ingot whose age nothing supports; 1974.26.20, a "porcupine" sceat dated
   before X-XSC begins; and pieces too worn or badly lit to read (1942.57.28, 1948.30.105, 1944.100.14762, 1963.198.1, 1917.215.3706, 1981.110.210).
 - **Commons:** 55 more pictures, for 21 currencies: X-HUK, TJR, ILR, X-DEL, X-DEB, MDC, X-PLB, YUN, X-YUO, X-YUG, BRN, BRR, X-RSO, X-XTS, X-XTB, X-TZZ, X-GEA, NIC, X-ETM, X-FJP and LTT. Also the other side of six notes and coins shown from one side only (X-DEB thaler of 1865, BRN 200, MDC 1,000, X-PLB 1 złoty, LTT 500 and the X-XTS srang of 1909). Most are described as the uploaders' own photographs or scans. The others are a museum's (Toplica's, for X-RSO), a central bank's (BRN), and the Gabinet Numizmatyczny Damian Marciniak's, a coin house whose own account put them on Commons under CC BY-SA 4.0 (X-PLB).
   - **No source stated:** the 500,000,000,000 dinara of 1993, and the 1,000, the back of the 5,000 and the 10,000,000 dinara of 1994. They came from the Serbian Wikipedia, tagged as public-domain notes, and no page names a dealer.
@@ -1355,6 +1355,32 @@ both sides where the collection shows both.
   - **Left out on a second look at Commons:** the Georgian kupon of 1993 and the Soviet Latvian roubles of 1919 (collectors' and dealers' sites), Israel's shekel coins marked “Use permitted by the BOI” (the bank's permission, not a free licence), the Bremen thaler of 1863 (a website's) and Geneva's centime of 1846 (no source stated).
   - **Wrong period:** a Nicaraguan 20,000 córdobas overprint of 1987, before NIC begins, and a 500 córdobas of the later currency.
 - **Smithsonian:** the National Museum of American History's coins are in its open data, but without image files; the metadata is CC0, the images are not in it.
+
+## The phoenix, stand-ins and single pictures, 2027-01-02
+
+The user asked for the Greek phoenix's scan to be replaced, then the stand-ins, the poorly sourced pictures, and the currencies with one picture (R-086).
+
+- **Greek phoenix (X-GRP):** Commons's `Phoenix Greek coin 1828-1833.jpg` (CNG coin 154586, CC BY-SA 3.0), both sides, each cut from it. The 5 phoenixes note stays, second.
+  The American Numismatic Society's two silver phoenixes (1925.5.4, 1911.105.563) have no photograph, and it lists a back for its 20 lepta (1940.113.159) but doesn't serve it.
+  The notes of 1831 on Commons come from greekbanknotes.com, a collector's site.
+- **American Numismatic Society:** 30 coins, notes and axes for 18 currencies, Public Domain Mark or, with an asterisk, CC BY-NC 4.0: YUR 2001.18.17*; X-GHA 1920.15.10*; X-IDM 1987.75.3, 1987.75.7, 1987.75.9, 1987.75.11; X-INQ 1988.84.144; X-MMP 1973.56.114, 2017.18.33; X-PEC 1926.49.1; X-XEE 1971.283.10*; X-XSC 1967.182.8*; X-XHE 1957.172.1730, 2002.18.22; X-XHF 1985.79.2, 1944.100.39725; X-XKN 1944.100.47625; X-XLC 1996.63.3, 1989.14.2; X-XNB 2017.38.187, 2017.38.182; X-XYP 1921.54.277; X-YEH 1944.100.72244, 1991.3.130*; X-YES 1963.198.2; X-PLE 2004.9.7524*, 2004.9.7523*, 1958.132.1*; X-MXH 1966.28.1, 1975.22.3*.
+  Prince Edward Island's holey dollar (1926.49.1) was passed over the day before for want of a mark. Enlarged, it has one: a sun, cut into the king's forehead, and the record gives it as the countermark.
+- **Flickr:** AOR's 1,000 kwanzas, X-RHP's 1 and 2½ shillings of 1964 ("Numismatic Coins & History"), X-LBN's note for ten hours, and X-ZWN's bearer cheques old and new.
+- **Commons:** X-CNR's 1, 5, 10, 100 and 200 yuan of 1948–1949 (scans by the contributor Hawyih) and 20 yuan of 1949 (the uploader's own note); X-PEC's token of 1857; X-ITH's silver lira of 1866 (Ghent University Library);
+  YUR's 50,000 dinara; and the other side of X-INL's half rupee.
+- **Taken out, for their source:** the 1 maneti of 1919 (X-GEA, a collectors' database), and three notes credited to eBay: YUN's 100 dinara, YUR's 500 and X-YUO's 5,000. Each currency has better-sourced pictures in their place.
+- **Not used:** a Gold Coast ackey of the society (1974.26.5282), whose photographs show a Greek coin; a sceat (1975.1.41) whose photographs don't match its record; Madras's gold eighth rupee (2000.2.120), dated after X-INQ ends;
+  a broken stater of Caunus (2008.39.65); a "5 chervonets of 1923" on Commons, which has the Lenin portrait of 1937; the Federal Reserve Bank of China's notes (Banknote.ws); the People's Bank's notes of 1951 (kknews.cc, NumisBids and a
+  printed catalogue); and a florin of 1920 marked "own work" that looks like a dealer's photograph.
+- **Stand-ins replaced** (the user allowed the downloads, 2027-01-02; both sites refuse scripts, so they were saved in the user's browser):
+  - **X-IRO:** a 4th-century Sasanian seal with a humped bull, British Museum 120227 (1878,1214.9), asset 1533188001, CC BY-NC-SA 4.0 on its "Use this image" page. The museum calls it a "Christian seal judging by the addition of the cross motif". The older ploughing scene is second.
+  - **X-XBR:** fragments of an inlaid plaque from Aksum (B/226), `bieaaks016273.jpg`, Archaeology Data Service 1004223, CC BY 4.0. The archive calls it bronze; the analysis found "c. 15% zinc, indicating brass" (Phillipson, _Archaeology at Aksum_, vol. 2, pp. 497–498).
+    It is from the Tomb of the Brick Arches, which the caption says. The rondel (`bieaaks016009.jpg`) is left out, as its analysis only suggests brass. The Sicilian ingots are second, since a main picture shouldn't come from another region.
+  - **X-COT, not replaced:** the painted Muisca cloth, British Museum Am1842,1112.3, was "Found in a cave, September 1842, with 27 other [sic] mummies". Cloths from burials aren't shown, so the cotton stays.
+- **Korea's sealed cloth (X-KRC):** no cloth with the government's seal is known. The seal itself, 朝鮮通幣之印, was found at Wongaksa temple in Goyang. It is Joseon's, cast in the 15th century, so later than this entry
+  ([study of 2019](https://koreascience.kr/article/JAKO201964750650613.page)). No photograph of it under a free licence was found.
+- **Commons files from sources this file excludes:** all 2,809 Commons files in use were read for their stated source. 227 name a dealer, an auction, eBay or a collector's site: Banknote.ws 57, uCoin 31, Numista 20, eBay 19, greekbanknotes.com 16,
+  banknoteworld 16, banknotes.it 11, others fewer. They are on 89 currencies' pages. Most predate the rule at the top of this file being applied. What to do with them is the user's decision.
 
 ## Three captions checked on 2026-12-25
 

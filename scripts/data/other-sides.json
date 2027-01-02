@@ -9,6 +9,9 @@
 	"1 Laotian kip in 1979 Obverse.jpg": {
 		"file": "1 Laotian kip in 1979 Reverse.jpg"
 	},
+	"1 Lira, 1866 (Anno XXI), Rome, Pius IX, Pauselijke Staten. 1866 barcode 800000092142 (2).jpg": {
+		"file": "1 Lira, 1866 (Anno XXI), Rome, Pius IX, Pauselijke Staten. 1866 barcode 800000092142.jpg"
+	},
 	"1 Yen in Gold - Bank of Chosen (1911) 01.jpg": {
 		"file": "1 Yen in Gold - Bank of Chosen (1911) 02.jpg"
 	},
@@ -104,9 +107,6 @@
 	},
 	"100-cruzeiros-reais-carimbo-1993-anverso.png": {
 		"file": "100-cruzeiros-reais-carimbo-1993-reverso.png"
-	},
-	"100-dinar-Yugoslav-1990 01.jpg": {
-		"file": "100-dinar-Yugoslav-1990 02.jpg"
 	},
 	"100.000 Gold Yuan, Central Bank of China (1949) 01.jpg": {
 		"file": "100.000 Gold Yuan, Central Bank of China (1949) 02.jpg"
@@ -501,6 +501,9 @@
 	"Burundi 10Franc Front.jpg": {
 		"file": "Burundi 10Franc Back.jpg"
 	},
+	"CANADA, PRINCE EDWARD ISLAND -TOKEN 1857 a - Flickr - woody1778a.jpg": {
+		"file": "CANADA, PRINCE EDWARD ISLAND -TOKEN 1857 b - Flickr - woody1778a.jpg"
+	},
 	"CFP 10000 recto.jpg": {
 		"file": "CFP 10000 verso.jpg"
 	},
@@ -527,6 +530,12 @@
 	"Continental Currency $20 banknote obverse (May 10, 1775).jpg": {
 		"file": "Continental Currency $20 banknote reverse (May 10, 1775).jpg",
 		"alt": "The back has the sun and a ship at sea, “Cessante vento conquiescemus” (when the wind drops, we shall rest)"
+	},
+	"Copper axe-money, Oaxaca (ANS 1966.28.1)": {
+		"file": "Copper axe-money, Oaxaca, back (ANS 1966.28.1)"
+	},
+	"Copper axe-money, long (ANS 1975.22.3)": {
+		"file": "Copper axe-money, long, back (ANS 1975.22.3)"
 	},
 	"Corinth stater, 457–440 BCE (ANS 1974.188.2)": {
 		"file": "Corinth stater, 457–440 BCE, back (ANS 1974.188.2)"
@@ -586,6 +595,9 @@
 		"file": "Didrachm of Perdiccas III, back (ANS 1963.268.54)",
 		"alt": "The other side has a horse"
 	},
+	"Didrachm of Pixodarus (ANS 2002.18.22)": {
+		"file": "Didrachm of Pixodarus, back (ANS 2002.18.22)"
+	},
 	"Dinar of Abu Yaqub Yusuf (ANS 1909.78.25)": {
 		"file": "Dinar of Abu Yaqub Yusuf, back (ANS 1909.78.25)"
 	},
@@ -621,6 +633,12 @@
 	},
 	"Drachm of Hermaeus and Calliope (ANS 1973.56.1394)": {
 		"file": "Drachm of Hermaeus and Calliope, back (ANS 1973.56.1394)"
+	},
+	"Drachm of Malichus II (ANS 2017.38.182)": {
+		"file": "Drachm of Malichus II, back (ANS 2017.38.182)"
+	},
+	"Drachm of Rabbel II (ANS 2017.38.187)": {
+		"file": "Drachm of Rabbel II, back (ANS 2017.38.187)"
 	},
 	"Drachm of Rudrasena I (ANS 1978.51.5)": {
 		"file": "Drachm of Rudrasena I, back (ANS 1978.51.5)"
@@ -660,11 +678,29 @@
 	"German Banknote 10 Reichsmark 1929, obverse.jpg": {
 		"file": "German Banknote 10 Reichsmark 1929, reverse.jpg"
 	},
+	"Gold Coast ackey, 1818 (ANS 1920.15.10)": {
+		"file": "Gold Coast ackey, 1818, back (ANS 1920.15.10)"
+	},
 	"Gold ashrafi LACMA M.2002.1.438 (2 of 2).jpg": {
 		"file": "Gold ashrafi LACMA M.2002.1.438 (1 of 2).jpg"
 	},
 	"Gold coin of Levon I (ANS 1984.152.1)": {
 		"file": "Gold coin of Levon I, back (ANS 1984.152.1)"
+	},
+	"Gold mas of Ala al-Din Riayat Shah (ANS 1987.75.7)": {
+		"file": "Gold mas of Ala al-Din Riayat Shah, back (ANS 1987.75.7)"
+	},
+	"Gold mas of Naqiyat al-Din Shah (ANS 1987.75.9)": {
+		"file": "Gold mas of Naqiyat al-Din Shah, back (ANS 1987.75.9)"
+	},
+	"Gold mas of Salah al-Din (ANS 1987.75.3)": {
+		"file": "Gold mas of Salah al-Din, back (ANS 1987.75.3)"
+	},
+	"Gold mas of Zaynat al-Din Shah (ANS 1987.75.11)": {
+		"file": "Gold mas of Zaynat al-Din Shah, back (ANS 1987.75.11)"
+	},
+	"Gold shilling of Eadbald (ANS 1971.283.10)": {
+		"file": "Gold shilling of Eadbald, back (ANS 1971.283.10)"
 	},
 	"Greece-100drachma-1927 front.jpg": {
 		"file": "Greece-100drachma-1927 back.jpg"
@@ -726,6 +762,9 @@
 	},
 	"Half-stater of Croesus (ANS 1955.54.397)": {
 		"file": "Half-stater of Croesus, back (ANS 1955.54.397)"
+	},
+	"Himyarite coin with a bull’s head (ANS 1991.3.130)": {
+		"file": "Himyarite coin with a bull’s head, back (ANS 1991.3.130)"
 	},
 	"Hkd 10dollar note sc obverse.jpg": {
 		"file": "Hkd 10dollar note sc reverse.jpg"
@@ -811,6 +850,9 @@
 	"Lübecker Taler 1559 Av.JPG": {
 		"file": "Taler 1559 HL Rv.JPG"
 	},
+	"Madras quarter Arcot rupee (ANS 1988.84.144)": {
+		"file": "Madras quarter Arcot rupee, back (ANS 1988.84.144)"
+	},
 	"Malawi florin, 1964, obverse (Internet Archive, Valley of Coins)": {
 		"file": "Malawi florin, 1964, reverse (Internet Archive, Valley of Coins)",
 		"alt": "The other side has elephants"
@@ -820,6 +862,9 @@
 	},
 	"Malayan dollar note, $1, Obverse.jpg": {
 		"file": "Malayan dollar note, $1, Reverse.jpg"
+	},
+	"Marinid dinar of Tlemcen (ANS 1944.100.39725)": {
+		"file": "Marinid dinar of Tlemcen, back (ANS 1944.100.39725)"
 	},
 	"Money cowrie from Thailand, underside (iNaturalist 379658619)": {
 		"file": "Money cowrie from Thailand, back (iNaturalist 379658619)"
@@ -919,9 +964,27 @@
 	"Prague groschen of Vladislaus II (ANS 1986.72.159)": {
 		"file": "Prague groschen of Vladislaus II, back (ANS 1986.72.159)"
 	},
+	"Prince Edward Island holey dollar (ANS 1926.49.1)": {
+		"file": "Prince Edward Island holey dollar, back (ANS 1926.49.1)"
+	},
+	"Pul of Yarkand, Tsewang Rabdan (ANS 1921.54.277)": {
+		"file": "Pul of Yarkand, Tsewang Rabdan, back (ANS 1921.54.277)"
+	},
+	"Pyu 24 ratti (ANS 2017.18.33)": {
+		"file": "Pyu 24 ratti, back (ANS 2017.18.33)"
+	},
+	"Pyu 96 ratti (ANS 1973.56.114)": {
+		"file": "Pyu 96 ratti, back (ANS 1973.56.114)"
+	},
 	"Qatar and Dubai 50 dirhems, 1966, reverse (Flickr, Icarus Kuwait)": {
 		"file": "Qatar and Dubai 50 dirhems, 1966, obverse (Flickr, Icarus Kuwait)",
 		"alt": "The other side has a gazelle"
+	},
+	"Quarter dinar of Abu Faris (ANS 1985.79.2)": {
+		"file": "Quarter dinar of Abu Faris, back (ANS 1985.79.2)"
+	},
+	"Quarter unit of Saba (ANS 1963.198.2)": {
+		"file": "Quarter unit of Saba, back (ANS 1963.198.2)"
 	},
 	"Ragusa artiluk, 1631 (ANS 1986.66.77)": {
 		"file": "Ragusa artiluk, 1631, back (ANS 1986.66.77)"
@@ -965,6 +1028,9 @@
 	"Sardinia 5 doppie, 1786 (ANS 1937.146.4)": {
 		"file": "Sardinia 5 doppie, 1786, back (ANS 1937.146.4)"
 	},
+	"Sceatta with a bust (ANS 1967.182.8)": {
+		"file": "Sceatta with a bust, back (ANS 1967.182.8)"
+	},
 	"Series F 10000 yen front.jpg": {
 		"file": "Series F 10000 yen back.jpg"
 	},
@@ -976,6 +1042,12 @@
 	},
 	"Shekel of Tyre, 106–105 BCE (ANS 1964.133.8)": {
 		"file": "Shekel of Tyre, 106–105 BCE, back (ANS 1964.133.8)"
+	},
+	"Silver phoenix of Greece, 1828 (CNG, on Commons)": {
+		"file": "Silver phoenix of Greece, 1828, back (CNG, on Commons)"
+	},
+	"Silver unit of Amdan Bayyin (ANS 1944.100.72244)": {
+		"file": "Silver unit of Amdan Bayyin, back (ANS 1944.100.72244)"
 	},
 	"South Arabian silver unit, imitation of Athens, front (ANS 1944.100.69451)": {
 		"file": "South Arabian silver unit, imitation of Athens, back (ANS 1944.100.69451)",
@@ -1004,6 +1076,15 @@
 	},
 	"Square Almohad dirham (ANS 1937.179.31007)": {
 		"file": "Square Almohad dirham, back (ANS 1937.179.31007)"
+	},
+	"Stater of Caunus, 410–390 BCE (ANS 1944.100.47625)": {
+		"file": "Stater of Caunus, 410–390 BCE, back (ANS 1944.100.47625)"
+	},
+	"Stater of Kherei (ANS 1989.14.2)": {
+		"file": "Stater of Kherei, back (ANS 1989.14.2)"
+	},
+	"Stater of Mithrapata (ANS 1996.63.3)": {
+		"file": "Stater of Mithrapata, back (ANS 1996.63.3)"
 	},
 	"Sterling of Eric II (ANS 1959.131.14)": {
 		"file": "Sterling of Eric II, back (ANS 1959.131.14)"
@@ -1065,6 +1146,9 @@
 	"Tetradrachm of Diodotus I (ANS 1995.51.50)": {
 		"file": "Tetradrachm of Diodotus I, back (ANS 1995.51.50)"
 	},
+	"Tetradrachm of Mausolus (ANS 1957.172.1730)": {
+		"file": "Tetradrachm of Mausolus, back (ANS 1957.172.1730)"
+	},
 	"Thaler gold 1865 obverse.jpg": {
 		"file": "Thaler gold 1865 reverse.jpg"
 	},
@@ -1091,6 +1175,9 @@
 	},
 	"Tram of Hetoum I (ANS 1917.215.911)": {
 		"file": "Tram of Hetoum I, back (ANS 1917.215.911)"
+	},
+	"Travancore Rupee - Front.jpg": {
+		"file": "Travancore Rupee - Reverse.jpg"
 	},
 	"Tremissis of Leovigild (ANS 2016.29.9)": {
 		"file": "Tremissis of Leovigild, back (ANS 2016.29.9)"
@@ -1171,6 +1258,9 @@
 	"Yemeni imadi riyal, 1344 AH, front (Flickr, bmebay)": {
 		"file": "Yemeni imadi riyal, 1344 AH, back (Flickr, bmebay)"
 	},
+	"Yugoslavia 10 dinara, 1992 (ANS 2001.18.17)": {
+		"file": "Yugoslavia 10 dinara, 1992, back (ANS 2001.18.17)"
+	},
 	"Yugoslavia 5000 dinars 1994.jpg": {
 		"file": "5000 динара 1994 наличје.jpg"
 	},
@@ -1191,6 +1281,15 @@
 	},
 	"Örtug of Gustav Vasa, 1531 (ANS 1929.103.2091)": {
 		"file": "Örtug of Gustav Vasa, 1531, back (ANS 1929.103.2091)"
+	},
+	"Łódź ghetto 10-mark coin (ANS 2004.9.7524)": {
+		"file": "Łódź ghetto 10-mark coin, back (ANS 2004.9.7524)"
+	},
+	"Łódź ghetto 10-mark receipt (ANS 1958.132.1)": {
+		"file": "Łódź ghetto 10-mark receipt, back (ANS 1958.132.1)"
+	},
+	"Łódź ghetto 5-mark coin (ANS 2004.9.7523)": {
+		"file": "Łódź ghetto 5-mark coin, back (ANS 2004.9.7523)"
 	},
 	"Государственный денежный знак 50 рублей образца 1922 года front.jpg": {
 		"file": "Государственный денежный знак 50 рублей образца 1922 года back.jpg"

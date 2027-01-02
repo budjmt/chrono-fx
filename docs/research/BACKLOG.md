@@ -6224,7 +6224,7 @@ own money, as has `X-INJ` since a second search that day; `X-ITC` has a stand-in
     a piece of Burmese lump lead money and Sennar's dammur). Darfur's cloth has since been found at the Musée du quai Branly, whose photographs need permission ([OUTREACH](OUTREACH.md) 35); one is used as fair use meanwhile, by the user's exception. Searched later that day without finding
     them: the museums above, the V&A, Cleveland, Wellcome, the Library of Congress, _The Indian Antiquary_ for 1897, El-Tounsy's _Voyage au Darfour_ (1845), Masaki's article on guinée cloth (2021, CC BY; its figures are charts and
     maps) and _Archaeology at Aksum, 1993–7_ (its text describes copper strips, but no pieces of brass money were found in it).
-  - **A lead for Aksum's brass, 2026-12-29 (the user chose not to add it for now):** brass from Aksum does survive. Phillipson, _Archaeology at Aksum, Ethiopia, 1993–7_, vol. 2, pp. 497–498 (Feuerbach's analysis): the inlaid
+  - **A lead for Aksum's brass, 2026-12-29 (the user chose not to add it then; the plaque was added 2027-01-02):** brass from Aksum does survive. Phillipson, _Archaeology at Aksum, Ethiopia, 1993–7_, vol. 2, pp. 497–498 (Feuerbach's analysis): the inlaid
     plaque B/226 has a frame of copper "with c. 15% zinc, indicating brass"; the inscribed rondel B/3a3, a "cover" and a "trough" had under 4% zinc and no tin in their corrosion, "suggesting that their original composition may have
     been brass". All are from the Tomb of the Brick Arches, late 4th century, so later than `X-XBR` (1–269), and none is known to be money. The dig's photographs are at the
     [Archaeology Data Service](https://archaeologydataservice.ac.uk/archives/view/1004223/) (CC BY 4.0; open it in a browser, as it refuses scripts): `bieaaks016273.jpg` (B/226) and `bieaaks016009.jpg` (the rondel), both captioned "bronze", seen
@@ -6299,6 +6299,9 @@ the Berlin Münzkabinett. The Azores' law of 1795 on their coins is at the Bavar
   - **Searched, and nothing usable:** the Smithsonian's open data has no image files for the American History museum's coins. Openverse and Commons's search refused or limited requests that day.
   - **Still to read, one category at a time and slowly** (Commons answers 429 after a few): the renminbi of 1948–1955 ("First series of the renminbi" is empty or named otherwise), the Central Reserve Bank of China's notes by year, Transnistria's by value, Laos's by value, and Trinidad and Tobago's. Hungary's 2, 10, 50, 100 and 500 korona are there too, as the same owner's scans, and not used. Israel, Zambia, Malawi, Mozambique, Mali, Geneva, Lübeck, Bremen and British Honduras were read.
   - **Wanted from an owner's own scan or a museum:** X-CNJ, X-TWL, X-PLM, YUM and X-YUK, whose Commons files mostly come from dealers and auction sites.
+- **The phoenix, stand-ins and single pictures, 2027-01-02** (the user: "Start with standins, then poor sources, then one picture"). The Greek phoenix has a clear silver coin; 30 of the American Numismatic Society's pieces went to 18 currencies,
+  with a few from Commons and Flickr; four poorly sourced pictures were taken out. Real objects replace two stand-ins (X-IRO, X-XBR); the Muisca cloth found for X-COT is from a burial, so the cotton stays. Korea's sealed cloth doesn't survive.
+  **For the user:** 227 Commons files in use, on 89 pages, come from sources the picture rules exclude. Details in the [pictures README](../../scripts/pictures/README.md#the-phoenix-stand-ins-and-single-pictures-2027-01-02).
 
 <a id="r-087"></a>
 

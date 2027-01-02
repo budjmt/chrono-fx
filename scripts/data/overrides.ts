@@ -7857,6 +7857,558 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
 		author: 'ANS 1978.51.5. American Numismatic Society',
 		via: 'MANTIS, the ANS collection database'
+	},
+	'Gold Coast ackey, 1818 (ANS 1920.15.10)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1920/1920.15.10.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1920.15.10',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1920.15.10. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Gold Coast ackey, 1818, back (ANS 1920.15.10)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1920/1920.15.10.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1920.15.10',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1920.15.10. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Gold mas of Salah al-Din (ANS 1987.75.3)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1987/1987.75.3.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1987.75.3',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1987.75.3. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Gold mas of Salah al-Din, back (ANS 1987.75.3)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1987/1987.75.3.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1987.75.3',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1987.75.3. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Gold mas of Ala al-Din Riayat Shah (ANS 1987.75.7)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1987/1987.75.7.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1987.75.7',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1987.75.7. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Gold mas of Ala al-Din Riayat Shah, back (ANS 1987.75.7)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1987/1987.75.7.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1987.75.7',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1987.75.7. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Gold mas of Naqiyat al-Din Shah (ANS 1987.75.9)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1987/1987.75.9.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1987.75.9',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1987.75.9. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Gold mas of Naqiyat al-Din Shah, back (ANS 1987.75.9)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1987/1987.75.9.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1987.75.9',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1987.75.9. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Gold mas of Zaynat al-Din Shah (ANS 1987.75.11)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1987/1987.75.11.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1987.75.11',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1987.75.11. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Gold mas of Zaynat al-Din Shah, back (ANS 1987.75.11)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1987/1987.75.11.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1987.75.11',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1987.75.11. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Madras quarter Arcot rupee (ANS 1988.84.144)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1988/1988.84.144.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1988.84.144',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1988.84.144. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Madras quarter Arcot rupee, back (ANS 1988.84.144)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1988/1988.84.144.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1988.84.144',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1988.84.144. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Pyu 96 ratti (ANS 1973.56.114)': {
+		image: 'scripts/pictures/originals/pyu-96-ratti-ans-1973.56.114.jpg',
+		page: 'https://numismatics.org/collection/1973.56.114',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1973.56.114. American Numismatic Society (cropped)',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Pyu 96 ratti, back (ANS 1973.56.114)': {
+		image: 'scripts/pictures/originals/pyu-96-ratti-back-ans-1973.56.114.jpg',
+		page: 'https://numismatics.org/collection/1973.56.114',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1973.56.114. American Numismatic Society (cropped)',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Pyu 24 ratti (ANS 2017.18.33)': {
+		image: 'scripts/pictures/originals/pyu-24-ratti-ans-2017.18.33.jpg',
+		page: 'https://numismatics.org/collection/2017.18.33',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 2017.18.33. American Numismatic Society (cropped)',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Pyu 24 ratti, back (ANS 2017.18.33)': {
+		image: 'scripts/pictures/originals/pyu-24-ratti-back-ans-2017.18.33.jpg',
+		page: 'https://numismatics.org/collection/2017.18.33',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 2017.18.33. American Numismatic Society (cropped)',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Prince Edward Island holey dollar (ANS 1926.49.1)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1926/1926.49.1.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1926.49.1',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1926.49.1. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Prince Edward Island holey dollar, back (ANS 1926.49.1)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1926/1926.49.1.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1926.49.1',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1926.49.1. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Gold shilling of Eadbald (ANS 1971.283.10)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1971/1971.283.10.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1971.283.10',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1971.283.10. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Gold shilling of Eadbald, back (ANS 1971.283.10)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1971/1971.283.10.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1971.283.10',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1971.283.10. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Sceatta with a bust (ANS 1967.182.8)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1967/1967.182.8.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1967.182.8',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1967.182.8. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Sceatta with a bust, back (ANS 1967.182.8)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1967/1967.182.8.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1967.182.8',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1967.182.8. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Tetradrachm of Mausolus (ANS 1957.172.1730)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1957/1957.172.1730.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1957.172.1730',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1957.172.1730. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Tetradrachm of Mausolus, back (ANS 1957.172.1730)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1957/1957.172.1730.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1957.172.1730',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1957.172.1730. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Didrachm of Pixodarus (ANS 2002.18.22)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2002/2002.18.22.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/2002.18.22',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 2002.18.22. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Didrachm of Pixodarus, back (ANS 2002.18.22)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2002/2002.18.22.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/2002.18.22',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 2002.18.22. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Quarter dinar of Abu Faris (ANS 1985.79.2)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1985/1985.79.2.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1985.79.2',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1985.79.2. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Quarter dinar of Abu Faris, back (ANS 1985.79.2)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1985/1985.79.2.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1985.79.2',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1985.79.2. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Marinid dinar of Tlemcen (ANS 1944.100.39725)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1944/1944.100.39725.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1944.100.39725',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1944.100.39725. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Marinid dinar of Tlemcen, back (ANS 1944.100.39725)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1944/1944.100.39725.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1944.100.39725',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1944.100.39725. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Stater of Caunus, 410–390 BCE (ANS 1944.100.47625)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1944/1944.100.47625.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1944.100.47625',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1944.100.47625. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Stater of Caunus, 410–390 BCE, back (ANS 1944.100.47625)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1944/1944.100.47625.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1944.100.47625',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1944.100.47625. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Stater of Mithrapata (ANS 1996.63.3)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1996/1996.63.3.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1996.63.3',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1996.63.3. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Stater of Mithrapata, back (ANS 1996.63.3)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1996/1996.63.3.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1996.63.3',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1996.63.3. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Stater of Kherei (ANS 1989.14.2)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1989/1989.14.2.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1989.14.2',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1989.14.2. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Stater of Kherei, back (ANS 1989.14.2)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1989/1989.14.2.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1989.14.2',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1989.14.2. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Drachm of Malichus II (ANS 2017.38.182)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2017/2017.38.182.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/2017.38.182',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 2017.38.182. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Drachm of Malichus II, back (ANS 2017.38.182)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2017/2017.38.182.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/2017.38.182',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 2017.38.182. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Drachm of Rabbel II (ANS 2017.38.187)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2017/2017.38.187.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/2017.38.187',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 2017.38.187. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Drachm of Rabbel II, back (ANS 2017.38.187)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2017/2017.38.187.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/2017.38.187',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 2017.38.187. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Pul of Yarkand, Tsewang Rabdan (ANS 1921.54.277)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1921/1921.54.277.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1921.54.277',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1921.54.277. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Pul of Yarkand, Tsewang Rabdan, back (ANS 1921.54.277)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1921/1921.54.277.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1921.54.277',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1921.54.277. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Silver unit of Amdan Bayyin (ANS 1944.100.72244)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1944/1944.100.72244.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1944.100.72244',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1944.100.72244. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Silver unit of Amdan Bayyin, back (ANS 1944.100.72244)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1944/1944.100.72244.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1944.100.72244',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1944.100.72244. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Himyarite coin with a bull’s head (ANS 1991.3.130)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1991/1991.3.130.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1991.3.130',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1991.3.130. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Himyarite coin with a bull’s head, back (ANS 1991.3.130)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1991/1991.3.130.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1991.3.130',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1991.3.130. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Quarter unit of Saba (ANS 1963.198.2)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1963/1963.198.2.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1963.198.2',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1963.198.2. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Quarter unit of Saba, back (ANS 1963.198.2)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1963/1963.198.2.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1963.198.2',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1963.198.2. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Łódź ghetto 10-mark receipt (ANS 1958.132.1)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1958/1958.132.1.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1958.132.1',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1958.132.1. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Łódź ghetto 10-mark receipt, back (ANS 1958.132.1)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1958/1958.132.1.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1958.132.1',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1958.132.1. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Łódź ghetto 5-mark coin (ANS 2004.9.7523)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2004/2004.9.7523.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/2004.9.7523',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 2004.9.7523. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Łódź ghetto 5-mark coin, back (ANS 2004.9.7523)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2004/2004.9.7523.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/2004.9.7523',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 2004.9.7523. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Łódź ghetto 10-mark coin (ANS 2004.9.7524)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2004/2004.9.7524.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/2004.9.7524',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 2004.9.7524. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Łódź ghetto 10-mark coin, back (ANS 2004.9.7524)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2004/2004.9.7524.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/2004.9.7524',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 2004.9.7524. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Copper axe-money, Oaxaca (ANS 1966.28.1)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1966/1966.28.1.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1966.28.1',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1966.28.1. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Copper axe-money, Oaxaca, back (ANS 1966.28.1)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1966/1966.28.1.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1966.28.1',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1966.28.1. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Copper axe-money, long (ANS 1975.22.3)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1975/1975.22.3.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1975.22.3',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1975.22.3. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Copper axe-money, long, back (ANS 1975.22.3)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1975/1975.22.3.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1975.22.3',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1975.22.3. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Angola 1,000 kwanzas reajustados, 1995 (Flickr, Vintage Printery)': {
+		image: 'https://live.staticflickr.com/4484/36680447423_19cdbb0e16.jpg',
+		page: 'https://www.flickr.com/photos/30438072@N07/36680447423',
+		license: 'CC BY-NC-SA 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/2.0/',
+		author: 'Vintage Printery',
+		via: 'Flickr'
+	},
+	'Rhodesia 1 shilling, 1964 (Flickr, Numismatic Coins & History)': {
+		image: 'https://live.staticflickr.com/3875/15196757601_3d95c3a3c3_b.jpg',
+		page: 'https://www.flickr.com/photos/125701391@N05/15196757601',
+		license: 'CC BY-NC-ND 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/2.0/',
+		author: 'Numismatic Coins & History',
+		via: 'Flickr'
+	},
+	'Rhodesia 2½ shillings, 1964 (Flickr, Numismatic Coins & History)': {
+		image: 'https://live.staticflickr.com/5563/15013218487_330857a077_b.jpg',
+		page: 'https://www.flickr.com/photos/125701391@N05/15013218487',
+		license: 'CC BY-NC-ND 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/2.0/',
+		author: 'Numismatic Coins & History',
+		via: 'Flickr'
+	},
+	'Labour note for ten hours, 1833 (Flickr, lorentey)': {
+		image: 'https://live.staticflickr.com/17/22340506_5395e80167_b.jpg',
+		page: 'https://www.flickr.com/photos/25246181@N00/22340506',
+		license: 'CC BY 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
+		author: 'lorentey',
+		via: 'Flickr'
+	},
+	'Zimbabwe old and new bearer cheques, 2006 (Flickr, Sokwanele)': {
+		image: 'https://live.staticflickr.com/60/228351817_b414d54dca_b.jpg',
+		page: 'https://www.flickr.com/photos/59509188@N00/228351817',
+		license: 'CC BY-NC-SA 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/2.0/',
+		author: 'Sokwanele - Zimbabwe',
+		via: 'Flickr'
+	},
+	'Silver phoenix of Greece, 1828 (CNG, on Commons)': {
+		image: 'scripts/pictures/originals/greece-phoenix-1828-cng.jpg',
+		page: 'https://commons.wikimedia.org/wiki/File:Phoenix_Greek_coin_1828-1833.jpg',
+		license: 'CC BY-SA 3.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+		author: 'Classical Numismatic Group, www.cngcoins.com (cropped)',
+		via: 'Wikimedia Commons'
+	},
+	'Silver phoenix of Greece, 1828, back (CNG, on Commons)': {
+		image: 'scripts/pictures/originals/greece-phoenix-1828-back-cng.jpg',
+		page: 'https://commons.wikimedia.org/wiki/File:Phoenix_Greek_coin_1828-1833.jpg',
+		license: 'CC BY-SA 3.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+		author: 'Classical Numismatic Group, www.cngcoins.com (cropped)',
+		via: 'Wikimedia Commons'
+	},
+	'Yugoslavia 10 dinara, 1992 (ANS 2001.18.17)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2001/2001.18.17.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/2001.18.17',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 2001.18.17. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Yugoslavia 10 dinara, 1992, back (ANS 2001.18.17)': {
+		image: 'https://numismatics.org/collectionimages/20002049/2001/2001.18.17.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/2001.18.17',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 2001.18.17. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Seal with a humped bull, Sasanian, 4th century (British Museum 120227)': {
+		image: 'scripts/pictures/originals/sasanian-seal-bull-bm-120227.jpg',
+		page: 'https://www.britishmuseum.org/collection/object/W_1878-1214-9',
+		license: 'CC BY-NC-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+		author: 'The Trustees of the British Museum',
+		via: 'the British Museum'
+	},
+	'Fragments of an inlaid brass plaque, Aksum, late 4th century (ADS bieaaks016273)': {
+		image: 'scripts/pictures/originals/aksum-brass-plaque-ads-bieaaks016273.jpg',
+		page: 'https://archaeologydataservice.ac.uk/archives/view/1004223/',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'British Institute in Eastern Africa (cropped)',
+		via: 'the Archaeology Data Service'
 	}
 };
 
@@ -9234,12 +9786,20 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 	// of the currency itself, not of the one before or after it. Where an era flag is the icon,
 	// this goes to the gallery.
 	ILR: { file: '1 שקל ישן.jpg', shape: 'coin', crop: 'left', alt: '1 shekel coin' },
-	YUN: { file: '100-dinar-Yugoslav-1990 01.jpg', shape: 'note', alt: '100 dinara note, 1990' },
-	YUR: { file: '500-Dinara-1992b.jpg', shape: 'note', alt: '500 dinara note, 1992' },
-	'X-YUO': {
-		file: '5000-dinar-Yugoslav-1993 05.jpg',
+	YUN: {
+		file: '500 dinar 1990 Yugoslav obverse.jpg',
 		shape: 'note',
-		alt: '5,000 dinara note with Nikola Tesla, 1993'
+		alt: '500 dinara note of the National Bank of Yugoslavia, 1990'
+	},
+	YUR: {
+		file: 'Yugoslavia 10 dinara, 1992 (ANS 2001.18.17)',
+		shape: 'coin',
+		alt: '10 dinara coin, 1992'
+	},
+	'X-YUO': {
+		file: '10000000-Yugoslav dinar-1993 01.jpg',
+		shape: 'note',
+		alt: '10,000,000 dinara note of the National Bank of Yugoslavia, 1993'
 	},
 	'X-YUG': { file: '10 динара 1994.jpg', shape: 'note', alt: '10 dinara note, 1994' },
 	YUM: {
@@ -9755,11 +10315,11 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		alt: 'A cowherd milks a cow that licks its calf: a relief of the 7th century in the Krishna Mandapam, Mahabalipuram, Tamil Nadu'
 	},
 	'X-IRO': {
-		file: 'کشاورز ایرانی.jpg',
+		file: 'Seal with a humped bull, Sasanian, 4th century (British Museum 120227)',
 		shape: 'object',
-		drawing: true,
+		crop: { x: 0.155, y: 0.155, width: 0.645, height: 0.64 },
 		trim: false,
-		alt: 'A man ploughing with humped oxen, drawn from a Persian cylinder seal of the 5th century BCE, long before the Sasanians'
+		alt: 'A humped bull on an onyx seal of Sasanian Iran, 4th century. It is inscribed in Middle Persian, “Reliance on the god”; the cross suggests that its owner was Christian'
 	},
 	'X-DEY': {
 		file: 'NSG Hemmeker Bruch Rotes Höhenvieh.JPG',
@@ -10075,11 +10635,10 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		alt: 'A flock of sheep brought home on the southern shore of Issyk-Kul, Kyrgyzstan, 2009'
 	},
 	'X-XBR': {
-		file: 'Lingotti in oricalco, da contrada bulala , 550-500 ac ca. (gela, museo arch. regionale).jpg',
+		file: 'Fragments of an inlaid brass plaque, Aksum, late 4th century (ADS bieaaks016273)',
 		shape: 'object',
-		crop: { x: 0.12, y: 0.05, width: 0.62, height: 0.9 },
 		trim: false,
-		alt: 'Ingots of orichalcum, an ancient brass, about 550–500 BCE (Museo archeologico, Gela); no picture of the brass used at Aksum was found'
+		alt: 'Fragments of an inlaid plaque from a tomb at Aksum, late 4th century. Its frame is copper with about 15% zinc, so brass. It is later than the brass money, and was not money itself'
 	},
 	'X-XGZ': {
 		file: 'Lead money of Upper Burma, chipped off a lump (Temple, Indian Antiquary 57, 1928, plate I, fig. 14)',
@@ -10293,6 +10852,11 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
  * is otherwise taken to be of the currency's last years.
  */
 export const PICTURE_YEARS: Record<string, number> = {
+	'Lingotti in oricalco, da contrada bulala , 550-500 ac ca. (gela, museo arch. regionale).jpg':
+		-549,
+	'Fragments of an inlaid brass plaque, Aksum, late 4th century (ADS bieaaks016273)': 375,
+	'Seal with a humped bull, Sasanian, 4th century (British Museum 120227)': 350,
+	'کشاورز ایرانی.jpg': -450,
 	// A cloth of the 1920s, shown for the kind that was money in 1814: after the cloth of Darfur's weaving.
 	'Dammur cloth of Sennar, 1920s (Textile Research Centre, Leiden, TRC 2016.0034)': 1814,
 	// Its caption has the year it was proposed; it is the symbol in use.
@@ -10612,6 +11176,13 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			shape: 'object',
 			icon: false,
 			alt: 'The Periplus of the Erythraean Sea, copied in Constantinople in the late 800s: the first two lines here say that brass was used at Adulis “for ornament and in cut pieces instead of coin” (Heidelberg University Library)'
+		},
+		{
+			file: 'Lingotti in oricalco, da contrada bulala , 550-500 ac ca. (gela, museo arch. regionale).jpg',
+			shape: 'object',
+			crop: { x: 0.12, y: 0.05, width: 0.62, height: 0.9 },
+			trim: false,
+			alt: 'Ingots of orichalcum, an ancient brass, about 550–500 BCE (Museo archeologico, Gela): from Sicily, not Aksum'
 		}
 	],
 	'X-XKS': [
@@ -10947,6 +11518,18 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Nabataean drachm of Aretas IV, front (ANS 2017.38.172)',
 			shape: 'coin',
 			alt: 'Silver drachm of Aretas IV of the Nabataeans, 9 BCE – 40 CE: the king (American Numismatic Society)'
+		},
+		{
+			file: 'Drachm of Malichus II (ANS 2017.38.182)',
+			shape: 'coin',
+			icon: false,
+			alt: 'Silver drachm of Malichus II of the Nabataeans, 40–70: the king, and Queen Shuqailat II'
+		},
+		{
+			file: 'Drachm of Rabbel II (ANS 2017.38.187)',
+			shape: 'coin',
+			icon: false,
+			alt: 'Silver drachm of Rabbel II of the Nabataeans, 70–106: the king, and Queen Gamilat'
 		}
 	],
 	'X-XSH': [
@@ -10978,6 +11561,12 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Yarkand pul, 1727–45, front (ANS 1920.153.98)',
 			shape: 'coin',
 			alt: 'Copper pul of Yarkand, 1727–45, struck under Dzungar rule (American Numismatic Society)'
+		},
+		{
+			file: 'Pul of Yarkand, Tsewang Rabdan (ANS 1921.54.277)',
+			shape: 'coin',
+			icon: false,
+			alt: 'Copper pul of Yarkand, 1727–1745, struck under Dzungar rule'
 		}
 	],
 	'X-XMK': [
@@ -12428,6 +13017,12 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Half ackey of the Gold Coast, 1818, obverse (KENOM 11725)',
 			shape: 'coin',
 			alt: 'Silver half ackey of George III, 1818'
+		},
+		{
+			file: 'Gold Coast ackey, 1818 (ANS 1920.15.10)',
+			shape: 'coin',
+			icon: false,
+			alt: 'Silver ackey of George III, 1818: “Free trade to Africa by Act of Parliament 1750” on the other side'
 		}
 	],
 	'X-VIR': [
@@ -15747,6 +16342,12 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Madras half Arcot rupee (ANS 1920.999.380)',
 			shape: 'coin',
 			alt: 'Half Arcot rupee of the East India Company, Madras, in the name of Alamgir II, 1759–1809'
+		},
+		{
+			file: 'Madras quarter Arcot rupee (ANS 1988.84.144)',
+			shape: 'coin',
+			icon: false,
+			alt: 'Silver quarter rupee in the name of Alamgir II, Madras, 1759–1809'
 		}
 	],
 	'X-CNH': [
@@ -16662,8 +17263,14 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-GRP': [
 		{
+			file: 'Silver phoenix of Greece, 1828 (CNG, on Commons)',
+			shape: 'coin',
+			alt: 'Silver phoenix of Greece under Governor Kapodistrias, 1828: a phoenix rising from the flames'
+		},
+		{
 			file: 'Foinikes 5 Early Greek paper bill around 1830.jpg',
 			shape: 'note',
+			icon: false,
 			alt: '5 phoenixes note of the Greek state, about 1830, as reproduced in Paparrigopoulos’s History of the Greek Nation'
 		},
 		{
@@ -18161,19 +18768,7 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: '1,000 złotych note of the National Bank of Poland, 1947'
 		}
 	],
-	YUN: [
-		{
-			file: '500 dinar 1990 Yugoslav obverse.jpg',
-			shape: 'note',
-			alt: '500 dinara note of the National Bank of Yugoslavia, 1990'
-		}
-	],
 	'X-YUO': [
-		{
-			file: '10000000-Yugoslav dinar-1993 01.jpg',
-			shape: 'note',
-			alt: '10,000,000 dinara note of the National Bank of Yugoslavia, 1993'
-		},
 		{
 			file: 'HD-1993-Yugoslav-50million-dinar-front.jpg',
 			shape: 'note',
@@ -18273,7 +18868,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		{
 			file: 'GEORGIEN 5000 av.jpg',
 			shape: 'note',
-			icon: false,
 			alt: '5% treasury obligation of the Georgian Republic for 5,000 roubles, 1919'
 		}
 	],
@@ -18453,6 +19047,247 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Inner Mongolia Museum Ming dynasty paper bank note.jpg',
 			shape: 'note',
 			alt: 'Ming note for 1 guan (Inner Mongolia Museum)'
+		}
+	],
+	'X-IDM': [
+		{
+			file: 'Gold mas of Salah al-Din (ANS 1987.75.3)',
+			shape: 'coin',
+			alt: 'Gold mas of Salah al-Din of Aceh, 1530–1537'
+		},
+		{
+			file: 'Gold mas of Ala al-Din Riayat Shah (ANS 1987.75.7)',
+			shape: 'coin',
+			alt: 'Gold mas of Ala al-Din Riayat Shah of Aceh, 1589–1604'
+		},
+		{
+			file: 'Gold mas of Naqiyat al-Din Shah (ANS 1987.75.9)',
+			shape: 'coin',
+			alt: 'Gold mas of Naqiyat al-Din Shah, queen of Aceh, 1675–1678'
+		},
+		{
+			file: 'Gold mas of Zaynat al-Din Shah (ANS 1987.75.11)',
+			shape: 'coin',
+			alt: 'Gold mas of Zaynat al-Din Shah, queen of Aceh, 1688–1699'
+		}
+	],
+	'X-MMP': [
+		{
+			file: 'Pyu 96 ratti (ANS 1973.56.114)',
+			shape: 'coin',
+			alt: 'Silver Pyu coin of 96 ratti, Sri Ksetra, 600–700: a srivatsa'
+		},
+		{
+			file: 'Pyu 24 ratti (ANS 2017.18.33)',
+			shape: 'coin',
+			alt: 'Silver Pyu coin of 24 ratti, Sri Ksetra, 700–800: a srivatsa'
+		}
+	],
+	'X-PEC': [
+		{
+			file: 'Prince Edward Island holey dollar (ANS 1926.49.1)',
+			shape: 'coin',
+			alt: 'Holey dollar of Prince Edward Island for 5 shillings: a Mexico City 8 reales of 1791 with its middle cut out, stamped with a sun on the king’s forehead'
+		},
+		{
+			file: 'CANADA, PRINCE EDWARD ISLAND -TOKEN 1857 a - Flickr - woody1778a.jpg',
+			shape: 'coin',
+			alt: 'Token of Prince Edward Island, 1857: “Self government and free trade” on the other side'
+		}
+	],
+	'X-XEE': [
+		{
+			file: 'Gold shilling of Eadbald (ANS 1971.283.10)',
+			shape: 'coin',
+			alt: 'Gold shilling (thrymsa) of Eadbald of Kent, London: a head in profile'
+		}
+	],
+	'X-XSC': [
+		{
+			file: 'Sceatta with a bust (ANS 1967.182.8)',
+			shape: 'coin',
+			alt: 'Early silver penny (sceatta): a bust in a circle of pearls, and a bird on a cross'
+		}
+	],
+	'X-XHE': [
+		{
+			file: 'Tetradrachm of Mausolus (ANS 1957.172.1730)',
+			shape: 'coin',
+			alt: 'Silver tetradrachm of Mausolus, 377–353 BCE: Apollo, and Zeus Labraundos with a double axe'
+		},
+		{
+			file: 'Didrachm of Pixodarus (ANS 2002.18.22)',
+			shape: 'coin',
+			alt: 'Silver didrachm of Pixodarus, 340–336 BCE: Apollo, and Zeus Labraundos'
+		}
+	],
+	'X-XHF': [
+		{
+			file: 'Quarter dinar of Abu Faris (ANS 1985.79.2)',
+			shape: 'coin',
+			alt: 'Gold quarter dinar of the Hafsid Abu Faris Abd al-Aziz, 1394–1434'
+		},
+		{
+			file: 'Marinid dinar of Tlemcen (ANS 1944.100.39725)',
+			shape: 'coin',
+			alt: 'Gold dinar of the Marinids, Tlemcen'
+		}
+	],
+	'X-XKN': [
+		{
+			file: 'Stater of Caunus, 410–390 BCE (ANS 1944.100.47625)',
+			shape: 'coin',
+			alt: 'Silver stater of Caunus, 410–390 BCE: a winged goddess, and a sacred stone between two letters'
+		}
+	],
+	'X-XLC': [
+		{
+			file: 'Stater of Mithrapata (ANS 1996.63.3)',
+			shape: 'coin',
+			alt: 'Silver stater of Mithrapata of Lycia, 380–370 BCE: a lion’s scalp, and a triskeles with a head of Hermes'
+		},
+		{
+			file: 'Stater of Kherei (ANS 1989.14.2)',
+			shape: 'coin',
+			alt: 'Silver stater of Kherei of Lycia, 420–400 BCE: Athena, and a satrap in a tiara'
+		}
+	],
+	'X-YEH': [
+		{
+			file: 'Silver unit of Amdan Bayyin (ANS 1944.100.72244)',
+			shape: 'coin',
+			alt: 'Silver coin of ʿAmdan Bayyin, king of Himyar, Zafar, 100–120: a head on each side'
+		},
+		{
+			file: 'Himyarite coin with a bull’s head (ANS 1991.3.130)',
+			shape: 'coin',
+			alt: 'Silver coin of Himyar: a head under a crescent, and a bull’s head'
+		}
+	],
+	'X-YES': [
+		{
+			file: 'Quarter unit of Saba (ANS 1963.198.2)',
+			shape: 'coin',
+			alt: 'Silver quarter unit of Saba, Marib, 100 BCE – 100 CE: an owl between monograms'
+		}
+	],
+	'X-PLE': [
+		{
+			file: 'Łódź ghetto 10-mark receipt (ANS 1958.132.1)',
+			shape: 'note',
+			alt: '10-mark receipt of the Łódź ghetto, dated 15 May 1940'
+		},
+		{
+			file: 'Łódź ghetto 5-mark coin (ANS 2004.9.7523)',
+			shape: 'coin',
+			alt: '5-mark aluminium coin of the Łódź ghetto, 1943, inscribed as a receipt'
+		},
+		{
+			file: 'Łódź ghetto 10-mark coin (ANS 2004.9.7524)',
+			shape: 'coin',
+			alt: '10-mark aluminium coin of the Łódź ghetto, 1943, inscribed as a receipt'
+		}
+	],
+	'X-MXH': [
+		{
+			file: 'Copper axe-money, Oaxaca (ANS 1966.28.1)',
+			shape: 'object',
+			alt: 'Copper axe-money from Oaxaca, 1200–1600'
+		},
+		{
+			file: 'Copper axe-money, long (ANS 1975.22.3)',
+			shape: 'object',
+			alt: 'Copper axe-money with a long shaft'
+		}
+	],
+	AOR: [
+		{
+			file: 'Angola 1,000 kwanzas reajustados, 1995 (Flickr, Vintage Printery)',
+			shape: 'note',
+			alt: '1,000 kwanzas reajustados note, 1995, both sides: a giant sable antelope on the back'
+		}
+	],
+	'X-RHP': [
+		{
+			file: 'Rhodesia 1 shilling, 1964 (Flickr, Numismatic Coins & History)',
+			shape: 'object',
+			icon: false,
+			alt: '1 shilling coin of Rhodesia, 1964, both sides, marked as 10 cents too'
+		},
+		{
+			file: 'Rhodesia 2½ shillings, 1964 (Flickr, Numismatic Coins & History)',
+			shape: 'object',
+			icon: false,
+			alt: '2½ shillings coin of Rhodesia, 1964, both sides, marked as 25 cents too: a sable antelope'
+		}
+	],
+	'X-LBN': [
+		{
+			file: 'Labour note for ten hours, 1833 (Flickr, lorentey)',
+			shape: 'object',
+			alt: 'Labour note for ten hours, National Equitable Labour Exchange, Birmingham branch, 1833, in a museum case'
+		}
+	],
+	'X-ZWN': [
+		{
+			file: 'Zimbabwe old and new bearer cheques, 2006 (Flickr, Sokwanele)',
+			shape: 'object',
+			alt: 'Old and new bearer cheques, 2006: the new ones, for 10, 20 and 1,000 dollars, lie on the right'
+		}
+	],
+	'X-ITH': [
+		{
+			file: '1 Lira, 1866 (Anno XXI), Rome, Pius IX, Pauselijke Staten. 1866 barcode 800000092142 (2).jpg',
+			shape: 'coin',
+			alt: 'Silver 1 lira of Pius IX, 1866 (Ghent University Library)'
+		}
+	],
+	YUR: [
+		{
+			file: 'Billete de cincuenta mil dinara yugoslavos.jpg',
+			shape: 'note',
+			alt: '50,000 dinara note of the National Bank of Yugoslavia, 1992, both sides'
+		}
+	],
+	'X-CNR': [
+		{
+			file: 'Renminbi1ban 1yuan.jpg',
+			shape: 'note',
+			alt: '1 yuan note of the People’s Bank of China, 1948, back and front: two workers'
+		},
+		{
+			file: 'Renminbi1ban 5yuan1948.jpg',
+			shape: 'note',
+			alt: '5 yuan note of the People’s Bank of China, 1948, back and front: a flock of sheep'
+		},
+		{
+			file: 'Renminbi1ban 10yuan.jpg',
+			shape: 'note',
+			alt: '10 yuan note of the People’s Bank of China, 1949, back and front: a worker and a farmer'
+		},
+		{
+			file: 'China banknote 20Yuan in 1949.JPG',
+			shape: 'note',
+			alt: '20 yuan note of the People’s Bank of China, 1949: a worker pushing a coal wagon'
+		},
+		{
+			file: 'Renminbi1ban 100yuan.jpg',
+			shape: 'note',
+			alt: '100 yuan note of the People’s Bank of China, 1949, back and front: a steamship'
+		},
+		{
+			file: 'Renminbi1ban 200yuan.jpg',
+			shape: 'note',
+			alt: '200 yuan note of the People’s Bank of China, 1949, back and front: steelmaking'
+		}
+	],
+	'X-IRO': [
+		{
+			file: 'کشاورز ایرانی.jpg',
+			shape: 'object',
+			drawing: true,
+			trim: false,
+			alt: 'A man ploughing with humped oxen, drawn from a Persian cylinder seal of the 5th century BCE, long before the Sasanians'
 		}
 	]
 };
@@ -19025,11 +19860,14 @@ export const TERRITORY_NAMES: Record<string, { name: string; cite: Citation }> =
 /**
  * Pictures in a currency's Wikipedia infobox that are left out (spec D15): photographs taken from a
  * dealer's or collector's site.
- * - Phoenix coin.jpg: the Greek phoenix (X-GRP), a Classical Numismatic Group photograph.
+ * - Phoenix coin.jpg: the Greek phoenix (X-GRP), an altered copy of a Classical Numismatic Group photograph; its
+ *   page has another of the group's, from the file the group licensed on Commons.
+ * - GEO-1maneti-anv.jpg: the Georgian maneti (X-GEA), copied from a collectors' database.
  * - Cinco pesos moneda corriente.jpg: X-ARC's own curated picture, a note, which its infobox lists as a coin.
  */
 export const EXCLUDED_INFOBOX_FILES = new Set([
 	'Phoenix coin.jpg',
+	'GEO-1maneti-anv.jpg',
 	'Cinco pesos moneda corriente.jpg'
 ]);
 
