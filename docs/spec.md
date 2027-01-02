@@ -75,6 +75,10 @@ A year's average rates and prices come out in the months after it. Until then a 
 - The slider rates the year by those latest figures, and its caption says they stand in. The browse dialog's coverage lines show only years with figures of their own.
 - A conversion between that year and now in one currency gives the same amount back. It is shown with "≈", as an estimate.
 
+**The latest year with prices**
+
+"Now" is the latest year a price index has, if it ends no more than two years ago. An amount of that very year comes to the same amount today, but that rests on the index too, and leaves out what prices did since. So the result takes the index's tier for that year, its step says so, and it is shown with "≈". The same pinned year on both sides, or now on both, is exact.
+
 **"Inflate then convert"**
 
 1. Start with amount `A` in currency `X` at period `P1`. If `X` was not valid in `P1`, resolve it through `X`'s lineage to the currency valid in `P1` (F6).

@@ -104,6 +104,44 @@ describe('convert across time', () => {
 		expect(r.ok && r.amount).toBeCloseTo(100 * (110 / 20) * 0.9);
 	});
 
+	it('rates money of the latest year with prices, taken as today’s, by that index', () => {
+		// Nothing is moved, but "now" is 2025 only because the prices end there.
+		const step = { operation: 'inflate', fromYear: 2025, toYear: 2025, factor: 1, latest: true };
+		for (const method of ['itc', 'cti'] as const)
+			for (const [from, to] of [
+				[at('EUR', 2025), at('EUR')],
+				[at('EUR'), at('EUR', 2025)]
+			] as const) {
+				const r = run(100, from, to, method);
+				expect(r).toMatchObject({ ok: true, factor: 1, tier: 'C', steps: [step] });
+				expect(isOneToOne(r)).toBe(false);
+			}
+		expect(run(1, at('USD', 2025), at('USD'))).toMatchObject({ tier: 'A', steps: [step] });
+		expect(run(1, at('XOF', 2025), at('XOF'))).toMatchObject({
+			tier: 'C',
+			steps: [{ proxy: true }]
+		});
+		// Exchanged today, or in a unit no longer used, it rests on the same prices.
+		expect(run(1, at('EUR', 2025), at('USD'))).toMatchObject({ tier: 'C' });
+		expect(run(1, at('DEM', 2025), at('EUR'))).toMatchObject({ tier: 'C' });
+	});
+
+	it('leaves the same year on both sides exact', () => {
+		for (const [from, to] of [
+			[at('EUR', 2025), at('EUR', 2025)],
+			[at('EUR'), at('EUR')]
+		] as const) {
+			const r = run(100, from, to);
+			expect(r).toMatchObject({
+				ok: true,
+				factor: 1,
+				tier: 'A',
+				steps: [{ operation: 'identity' }]
+			});
+			expect(isOneToOne(r)).toBe(true);
+		}
+	});
+
 	it('switches price index at a changeover (DEM 1990 → EUR 2020)', () => {
 		const expected = (between(60, 75, 0.9) / 60) * 0.5 * (85 / between(50, 70, 0.9));
 		for (const method of ['itc', 'cti'] as const) {

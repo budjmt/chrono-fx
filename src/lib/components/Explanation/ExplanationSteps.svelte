@@ -278,21 +278,24 @@
 				{/each}
 				{@render adjustments(step.notes)}
 			{:else if step.operation === 'inflate'}
+				<!-- The latest year with prices, taken as today. -->
+				{@const level =
+					!!step.latest && step.fromYear === step.toYear && !step.fromMonth && !step.toMonth}
 				<p>
 					<GlossaryLink id="inflate" text={step.factor >= 1 ? 'Inflate' : 'Deflate'} /> by {economyName(
 						step.economy
 					)}
 					{MEASURES[step.measures ?? 'consumer']},
 					<strong>
-						{formatPeriod({
-							year: step.fromYear,
-							month: step.fromMonth,
-							day: step.fromDay
-						})} → {formatPeriod({
-							year: step.toYear,
-							month: step.toMonth,
-							day: step.toDay
-						})}
+						{#if level}{formatYear(step.toYear)}{:else}{formatPeriod({
+								year: step.fromYear,
+								month: step.fromMonth,
+								day: step.fromDay
+							})} → {formatPeriod({
+								year: step.toYear,
+								month: step.toMonth,
+								day: step.toDay
+							})}{/if}
 					</strong>:
 					<code>× {fmtRate(step.factor)}</code>
 				</p>
@@ -310,7 +313,10 @@
 					</p>
 				{/each}
 				{#if step.latest}
-					<p class="note">{formatYear(step.toYear)} is the latest year with price data.</p>
+					<p class="note">
+						{formatYear(step.toYear)} is the latest year with price data{#if level}, so it stands
+							for today: price changes since then are left out{/if}.
+					</p>
 				{/if}
 				{#if step.interpolated.length}
 					<p class="note">

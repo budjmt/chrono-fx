@@ -314,6 +314,8 @@ function travel(
 
 	// 3. Price-level ratio per segment, then that segment's unit changes.
 	const steps: Step[] = [];
+	/** Where "now" is the very year asked for, the latest with prices: the step, and its place. */
+	let level: { at: number; step: Step } | undefined;
 	for (const [i, s] of merged.entries()) {
 		const isLast = i === merged.length - 1;
 		const isFirst = i === 0;
@@ -332,7 +334,8 @@ function travel(
 		// Without a monthly index here, a month is as good as its year.
 		a = pricePeriod(ctx.monthly, s.economy, a);
 		b = pricePeriod(ctx.monthly, s.economy, b);
-		if (!sameWhen(a, b) || stale) {
+		const same = sameWhen(a, b);
+		if (!same || latest) {
 			const r = priceRatio(history, s.economy, a, b, ctx.monthly);
 			if (!r.ok)
 				return {
@@ -343,7 +346,7 @@ function travel(
 					to: b.year,
 					missing: r.missing
 				};
-			steps.push({
+			const step: Step = {
 				operation: 'inflate',
 				currency: s.currency,
 				economy: s.economy,
@@ -365,10 +368,15 @@ function travel(
 				...(stale ? { stale } : {}),
 				...placesIn(history, s.economy, a.year, b.year),
 				tier: stale ? 'D' : s.proxy || s.standIn ? worstTier([r.tier, 'C']) : r.tier
-			});
+			};
+			if (!same || stale) steps.push(step);
+			else level = { at: steps.length, step };
 		}
 		for (const { link, direction: d } of s.links) steps.push(redenominate(link, d));
 	}
+	// Money of the latest year with prices, taken as today's: nothing is moved, but that rests on the
+	// index too, and leaves out what prices did since. Said where no other step says what prices did.
+	if (level && !steps.some((s) => s.operation === 'inflate')) steps.splice(level.at, 0, level.step);
 	return { ok: true, id: cur, steps };
 }
 

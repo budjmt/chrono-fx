@@ -67,6 +67,19 @@ describe('a year just ended, its own figures not out', () => {
 		expect(isOneToOne(run(side('USD', ended), side('USD', ended)))).toBe(true);
 	});
 
+	it('rates the latest year with prices by its own figure, converted to now', () => {
+		// Venezuela's prices more than doubled in 2025, so its figure for the year is rough: not A.
+		const s = full.cpi.VE!;
+		const year = s.start + s.values.length - 1;
+		const r = run(side('VES', year), side('VES'));
+		const own = seriesResult('prices', byId.get('VES')!, year, ctx);
+		expect(r).toMatchObject({ ok: true, factor: 1 });
+		expect(r).not.toHaveProperty('latestFor');
+		expect(r.ok && r.tier).not.toBe('A');
+		expect(r.ok && r.tier).toBe(own.ok && own.tier);
+		expect(run(side('VES', year), side('VES', year))).toMatchObject({ ok: true, tier: 'A' });
+	});
+
 	it('leaves the years before it, and later gaps, as they are', () => {
 		const before = run(side('GBP', last), side('USD', last));
 		expect(before.ok && before.latestFor).toBeUndefined();

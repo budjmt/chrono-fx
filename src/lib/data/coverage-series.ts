@@ -35,9 +35,9 @@ export function lastYears(c: Currency, history: History | undefined): Year[] {
 }
 
 /**
- * A year valued in itself (a currency's last, or the latest its prices reach, which stands for
- * today) takes no price index: 1 is 1, rated A, with prices or without. So it counts only where the
- * index of the money `id` was that year has the year, and by that figure's own tier.
+ * A year valued in itself (a currency's last) takes no price index: 1 is 1, rated A, with prices or
+ * without. So it counts only where the index of the money `id` was that year has the year, and by
+ * that figure's own tier.
  */
 function pricedIn(
 	r: ConversionResult,
