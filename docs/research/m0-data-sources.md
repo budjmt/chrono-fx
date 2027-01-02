@@ -7628,3 +7628,46 @@ The user asked. In short: Babylonians grew, ate and priced barley.
 **Searched, and no other price of wheat in silver found:** every line of the CDLI copy that measures wheat (_gig_, _gig-ba_, _kibtu_, _aršātum_; 1,118 lines in 550 texts) and has silver within two lines, outside literary and medical texts; Farber 2021; Jursa 2010; Pirngruber 2012; van der Spek and others 2015. NATN 618's _gig_, at 5 and 15 _sila_ a shekel, is among aromatics, and is not taken for wheat. Jursa's table has emmer at 2 shekels for 72 litres (BM 25632, p. 638), without a date.
 
 **Anatolia, not used:** the letters and accounts of the Assyrian merchants at Kanesh, about 1900 BCE, do price wheat. One account (kt 88/k 71, [P391081](https://cdli.earth/artifacts/391081)) pays 6⅔ shekels for 4 sacks of wheat and 7 shekels less 15 grains for 6 sacks of barley, a ratio of 1.45 (**derived**). These are another country's prices, in a sack whose size needs a source: [R-194](BACKLOG.md#r-194).
+
+## Wheat at Kanesh and in Iraq under the caliphs (2027-01-01, R-194)
+
+**Result: the app's wheat stays as it is.** Kanesh's prices are far above Babylonia's. Iraq's ordinary prices agree with the series the app already uses to within about twice, except in about 1110–1170.
+
+**Kanesh (Kültepe), about 1900 BCE.** Read in CDLI's transliterations. None of these tablets carries a date.
+
+| Text                  | Price                                               | Shekels a sack (derived) | Silver a hectolitre (derived) |
+| --------------------- | --------------------------------------------------- | ------------------------ | ----------------------------- |
+| kt 88/k 71 (P391081)  | 6⅔ shekels for 4 sacks of wheat                     | 1.67                     | 11.6 g                        |
+| TCL 14, 53 (P357543)  | 15 shekels for 14 jars of wheat                     | 4.29                     | 30 g                          |
+| ATHE 12 (P358344)     | 12 minas for 40 sacks of wheat, at 4½ shekels a jar | 18                       | 125 g                         |
+| CCT 5, 37 (P358830)   | 1½ minas for 5 sacks of wheat, at 4½ shekels each   | 18                       | 125 g                         |
+| TPAK 1, 208 (P360423) | 5 shekels for a jar of wheat                        | 20                       | 139 g                         |
+
+- **Four jars to a sack (derived):** 40 sacks at 4½ shekels a jar come to 12 minas, and 5 sacks to 1½ minas, only at four jars to the sack.
+- **The sack in litres is not settled.** About 120, and 30 for the jar, in search extracts of two works not read: Michel, "Economy, Society, and Daily Life in the Old Assyrian Period", and a paper on Upper Mesopotamian measures (Academia 37238536). Dercksen (2022), "The golden interval of Old Assyrian trade", p. 98, turns a monthly wage into "2 shekels of silver and 30 litres of wheat", without naming the measure. The last column uses 120.
+- **Left out:** CCT 1, 23 (P358440) has 29 shekels for 4 jars of wheat, but its total of 35 shekels is less than that and the 14⅔ before it.
+- **Why not for Babylonia:** the app has 4.6 g a hectolitre there in 2003–1596 BCE. Kanesh's cheapest wheat is 2.5 times that and its dearest 30 times. A sack twice as large would still leave every price above Babylonia's.
+- **Wheat against barley:** 1.45 times in kt 88/k 71 and 1.25 in TPAK 1, 208 (derived). Both are below the app's range for Babylonia, 1.5 to 1.8. They come from another country, so the range is unchanged.
+
+**Iraq, 769–1225.** From Ashtor, _Histoire des prix et des salaires dans l'Orient médiéval_ (1969), as transcribed by Measuring the Medieval Islamic Economy (Western University), "[Combined Wheat Iraq](http://www.medievalislamiceconomy.uwo.ca/prices/wheat/index.html)". The book itself was not seen. Single prices are cited as facts by the user's decision of 2027-01-01; the spreadsheets stay in the gitignored cache. Most of its prices are of dear years, sieges and gluts, and are left out here. Four of these seven are called normal; the others aren't marked as dear or cheap.
+
+| Year               | Place       | Price (Ashtor's page)                                         | Gold a hectolitre (derived) | The app's wheat then                          |
+| ------------------ | ----------- | ------------------------------------------------------------- | --------------------------- | --------------------------------------------- |
+| 769                | Upper Iraq  | 0.125 dinar per 100 kg, the "normal commercial price" (p. 42) | 0.39 g                      | 1.07 g, range 0.29–1.07 (Egypt, E)            |
+| 918                | Baghdad     | 22.5 dinars a _kurr_ (p. 45)                                  | 2.4 g                       | 2.05 g (Constantinople, C)                    |
+| Early 10th century | Middle Iraq | 1.36 dinars per 100 kg (p. 45)                                | 4.3 g                       | 2.05 g                                        |
+| 969                | Upper Iraq  | 1.51 dinars per 100 kg (p. 45)                                | 4.6 g                       | 2.07 g                                        |
+| 11th century       | Baghdad     | 0.75 dinar per 100 kg, "normal price" (p. 102)                | 1.6 g                       | 2.0 g                                         |
+| 12th century       | Baghdad     | 0.68 dinar per 100 kg, "normal price" (p. 102)                | about 2.1 g                 | 2.2 g in 1105, 4.9 g in 1150 (both joined, E) |
+| 1225               | Upper Iraq  | 1 dinar per 100 kg, "normal price" (p. 103)                   | 3.0 g                       | about 2.2 g (England, C)                      |
+
+- **How (derived):** 77.2 kg of wheat a hectolitre, a _kurr_ of 2,925 kg, and the app's gold for the Abbasid dinar: 4.08 g to 945, 3.95 g to 999, 2.72 g in 1000–1055, 3.93 g in 1214–1258. No fineness is known for 1056–1213, so the 12th century uses the later 3.93 g.
+- **Weak rows:** the early 10th century and 969 are Ashtor's sums from a mixed _kurr_ of wheat and barley, on the assumption that wheat cost twice as much. The spreadsheet dates the 1.36 to 969, but its own comment puts it at the start of the century.
+- **The spreadsheet's "obviously a mistake" is a misprint:** it has 7 _qafīz_ of 3.425 kg making 22.715 kg. At 3.245 kg, which its figure for 822 also implies, the sum is right.
+- **What it shows:** Iraq's ordinary wheat is 0.8 to 2.2 times the app's from 918 to about 1105, and 1.3 times in 1225. So a dinar or dirham is not badly served by Constantinople's. In 769 it is near the cheap end of the app's range.
+- **About 1110–1170 is the weak stretch.** The app joins 1073 to 1170 (E) and climbs to 4.9 g in 1150 and 6.8 g in 1169, 2.4 and 3.3 times Baghdad's normal price for the century. Baghdad's can't replace it without the dinar's gold for those years.
+- **Not recommended:** wheat of its own for the dinar and dirham. The app has one wheat series, so that changes the model, as [R-190](BACKLOG.md#r-190) would for Persia.
+
+**Cattle in the same source, not used:** at Baghdad in 772 an ox at 1 dirham (p. 50) and a cow at 4 or 5 (p. 51). Wheat that year had an "exceptional drop in prices" (p. 43), and a ewe cost 7 dirhams, more than the cow. The prices of 1056 follow the pillage of Baghdad. None is a normal price for [R-187](BACKLOG.md#r-187).
+
+**Could not be read:** Campopiano (2012), on Iraq's land tax; Michel's survey on HAL; _Chroniques bibliographiques 24_ (Cairn), which a search extract credits with 2 to 5 shekels for a sack of barley. Each refused automated reading. Shatzmiller's paper on price formation has moved.

@@ -232,7 +232,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-191](#r-191) | Company scrip, camp money and prison money that have an exchange rate            | P3  | open       |             |                                              |
 | [R-192](#r-192) | National price indices that disagree with British prices, 1500–1914              | P2  | open       | Claude Code | R-179, R-185                                 |
 | [R-193](#r-193) | Months for the high-inflation periods that have only years                       | P2  | claimed    | Claude Code |                                              |
-| [R-194](#r-194) | Wheat at Kanesh about 1900 BCE, and in Iraq from the 9th century                 | P3  | open       |             | R-090                                        |
+| [R-194](#r-194) | Wheat at Kanesh about 1900 BCE, and in Iraq from the 9th century                 | P3  | done       | Claude Code | R-090                                        |
 
 Next free ID: **R-195**.
 
@@ -8722,10 +8722,8 @@ P2 · Suited to: any · Origin: the user's question, 2027-01-01 · [Brief](inves
 
 P3 · Suited to: any · Origin: the user's question on Babylonia's wheat, 2027-01-01 · No brief
 
-"In wheat" has no Mesopotamian price of wheat between 2032 and about 964 BCE, and none from Iraq after the Sasanians. [Why](m0-data-sources.md#why-babylonia-has-so-few-wheat-prices-2027-01-01-r-090).
+**Done 2027-01-01** (the commit named R-194): the app's wheat stays as it is. [Prices and reasons](m0-data-sources.md#wheat-at-kanesh-and-in-iraq-under-the-caliphs-2027-01-01-r-194).
 
-- **Kanesh (Kültepe), Anatolia:** Old Assyrian texts price wheat (_aršātum_, GIG) by the sack (_naruqqum_) and jar (_karpatum_). Seen in CDLI's transliterations: kt 88/k 71 (6⅔ shekels for 4 sacks, beside barley), ATHE 12 (40 sacks at 4½ shekels a jar) and TPAK 1, 208 (5 shekels a jar, unchecked). They differ about tenfold, so some are dear years or not plain sales.
-- **Iraq, 9th–10th centuries:** Ashtor, _Histoire des prix et des salaires dans l'Orient médiéval_ (1969), is the usual source. The cache has a review of it and its exchange rates, not its prices of wheat.
-- **Wanted:** the size of the sack and jar in litres, from a named source; prices with their dates; for Iraq, a table of wheat prices with measure and coin.
-- **Then propose** which years each could serve. Kanesh is not Babylonia, so the user decides whether it may stand for 2003–1596 BCE.
-- **Acceptance:** each price with its text, measure and date, and a recommendation.
+- **Kanesh, about 1900 BCE:** wheat at 1⅔ to 20 shekels a sack, at least 2.5 times the app's Babylonian price. It can't stand for Babylonia.
+- **Iraq, 769–1225:** seven ordinary prices from Ashtor (1969), read in a transcription. They are 0.8 to 2.2 times the app's wheat from 918 to about 1105, and 1.3 times in 1225. In 1150 the app is 2.4 times Baghdad's normal price.
+- **Left open:** the sack's size in litres from a work that has been read; the dinar's gold in 1056–1213, which would let Baghdad's wheat be used for 1110–1170. Neither changes a figure now.
