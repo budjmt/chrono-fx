@@ -4278,6 +4278,104 @@ const THEAL_1873 = read(
 	ia('historyofsouthaf01gmth'),
 	'in gold with which to redeem the paper currency'
 );
+// ── The Korean yang and three more, 1800–1900 ────────────────────────────────
+const DALLET = (page: number, quote: string) =>
+	read(
+		`Dallet, Ch. (1874). Histoire de l’Église de Corée, vol. 2. Paris: Palmé, p. ${page}`,
+		ia('histoiredeleglis0000parc'),
+		quote
+	);
+const DALLET_1839 = DALLET(136, '500 taëls coréens, environ 1,280 francs de notre monnaie');
+const OPPERT = read(
+	'Oppert, E. (1880). A Forbidden Land: Voyages to the Corea. London: Sampson Low, pp. 146–147',
+	ia('forbiddenlandvoy00oppe'),
+	[
+		'All business transactions are concluded in this coin, 1100 of which go to a Mexican dollar (about four shillings sterling).',
+		'For the past few years how- ever false copper money has been coined'
+	]
+);
+const CARLES = read(
+	'Carles, W. R. (1888). Life in Corea. London: Macmillan, pp. 78, 92, 168 and 268',
+	ia('lifeincorea00carl_0'),
+	[
+		'24,000 cash (the equivalent at the time of about $30',
+		'Corean cash were quoted at about 170 to the Mexican dollar, or about a farthing apiece',
+		'Cash at the time were valued at about 850',
+		'cash being about 600 to the dollar'
+	]
+);
+const REPOSITORY = (page: string, quote: string | string[]) =>
+	read(
+		`The Korean Repository, vol. 1 (1892). Seoul: Trilingual Press, ${page} (read on the page image)`,
+		ia(
+			'kwon_translationofofficialreportconcerningtheattackontheroyalpalaceatseoulkoreaandthemurdero_v1_1896'
+		),
+		quote
+	);
+const REPOSITORY_1891 = REPOSITORY('p. 32', [
+	'depreciated still further during 1891 and at one time stood below 3300 to the dollar',
+	'During the month of December it fluctuated between 2700-3000'
+]);
+const REPOSITORY_1892 = REPOSITORY('pp. 240, 292, 324, 351 and 380', [
+	'(3000 cash) coins to the dollar',
+	'Cash changed at 3230 per yen during the month.',
+	'Cash changed at 3300 per yen during the month.',
+	'Cash changed for 3230 per yen.',
+	'Cash changed for 3220 to 3250 per yen during the month.'
+]);
+const BISHOP_1894 = read(
+	'Bishop, I. L. (1898). Korea and Her Neighbors. New York: Revell, p. 66',
+	ia('koreaandherneig02birdgoog'),
+	'the only coin accepted was the cash, of which at that time 3,200 nominally went to the dollar'
+);
+/** Yang to the franc in 1839, and to the dollar after the bad money of 1866 and in 1884. */
+const YANG_1839 = 500 / 1280;
+const YANG_1868 = 11;
+const YANG_1884 = 8.5;
+/** Seoul's market counted each coin as five cash: a yang of 100 coins was 500. */
+const SEOUL_COUNT = 500;
+const YANG_1890 = (1500 + 2100) / 2 / SEOUL_COUNT;
+const YANG_1891 = (2100 + 3300) / 2 / SEOUL_COUNT;
+const YANG_1892 = (3230 + 3300 + 3230 + 3235) / 4 / SEOUL_COUNT;
+const BISCOE = read(
+	'Adamec, L. W., ed. (1980). Historical and Political Gazetteer of Afghanistan, vol. 5: Kandahar. Graz: Akademische Druck- u. Verlagsanstalt, p. XIII, after Capt. W. Biscoe’s report of 1879–80',
+	ia('dli.pahar.3558'),
+	['The following is the relative value in Indian coinage', '1 Kabuli rupee']
+);
+/** Kabul rupees to the Indian: Vigne's two-thirds in 1836, 13 annas 4 pies in 1879–80. */
+const KABULI_1836 = 1.5;
+const KABULI_1880 = 16 / (13 + 4 / 12);
+/** Twelve pence against sixteen, about 1898. */
+const KABULI_1898 = 16 / 12;
+const KISHEN_SINGH = read(
+	'Rhodes, N. G. (1983). The Gaden Tangka of Tibet. Oriental Numismatic Society Occasional Paper 17, p. 4',
+	'https://orientalnumismaticsociety.org/archive/OP_017.pdf',
+	'Both were equal in value at 6 annas'
+);
+const ELLIOT_COWRIES = doc(
+	'prinsep-1858-2',
+	'as many as 6,600 Cowrees may be obtained for the rupee'
+);
+const KABULI_1840 = read(
+	'Vigne, G. T. (1840). A Personal Narrative of a Visit to Ghuzni, Kabul, and Afghanistan. London: Whittaker, p. 373',
+	ia('dli.pahar.0269'),
+	'averaging about two-thirds of the value of those of Hindustan'
+);
+const LENZ = read(
+	'Lenz, O. (1884). Timbuktu: Reise durch Marokko, die Sahara und den Sudan, vol. 2. Leipzig: Brockhaus, p. 156',
+	ia('timbuktureisedur02lenz'),
+	['Barth erwähnt, dass 3000 Schnecken einem spanischen Thaler entsprechen', '4500 Stück']
+);
+const JAIME = read(
+	'Jaime, G. (1894). De Koulikoro à Tombouctou. Paris: Les Libraires associés, chapter XI',
+	ia('dekoulikorotom00jaim'),
+	['2,000 cauris (4 francs)', 'cours de Koulikoro (89-90)']
+);
+const HOGENDORN_1895 = read(
+	'Hogendorn, J. and Johnson, M. (1986). The Shell Money of the Slave Trade. Cambridge: Cambridge University Press, p. 140, Table 9.4',
+	'https://archive.org/details/shellmoneyofslav0000hoge',
+	'Value of one head (2,000 cowries) in terms of shillings and pence, 1850–1895, at Accra, Whydah, and Lagos'
+);
 const LEFT: Peg[] = (
 	[
 		[
@@ -4715,6 +4813,246 @@ const LEFT: Peg[] = (
 			'D',
 			'An estimate, 10.1 rix-dollars to the pound: midway between 1796’s rate and 1800’s (derived).',
 			CEYLON_COINS
+		],
+		[
+			'X-KRJ',
+			'X-FRR',
+			YANG_1839,
+			1800,
+			1838,
+			'E',
+			'An estimate: 1839’s rate, 2.56 French francs to the yang, carried back. No earlier rate has been found. It could be twice too high or too low.',
+			DALLET_1839
+		],
+		[
+			'X-KRJ',
+			'X-FRR',
+			YANG_1839,
+			1839,
+			1839,
+			'D',
+			'A bishop’s letter reckons 500 Korean taels (yang) at about 1,280 French francs: 2.56 francs to the yang (derived). Ten yang given to a beggar at about that time are put at twenty francs.',
+			DALLET_1839
+		],
+		[
+			'X-KRJ',
+			'X-FRR',
+			YANG_1839,
+			1840,
+			1865,
+			'E',
+			'An estimate: 1839’s rate, 2.56 French francs to the yang, carried forward to the eve of the bad money of 1866.',
+			DALLET_1839
+		],
+		[
+			'X-KRJ',
+			'MXP',
+			YANG_1868,
+			1866,
+			1868,
+			'E',
+			'1,100 copper cash to the Mexican dollar, 11 yang (derived), by a merchant who sailed there in these years, just after the regent put out bad copper money. He also traded in China, where a dollar fetched about as many cash, so he may have mixed the two.',
+			OPPERT
+		],
+		[
+			'X-KRJ',
+			'MXP',
+			between(YANG_1868, YANG_1884),
+			1869,
+			1883,
+			'E',
+			'An estimate, 9.67 yang to the Mexican dollar: midway between the rates of about 1868 and 1884 (derived).',
+			CARLES
+		],
+		[
+			'X-KRJ',
+			'MXP',
+			YANG_1884,
+			1884,
+			1884,
+			'D',
+			'About 850 cash to the Mexican dollar, 8.5 yang (derived). A British consul gives 800 and 850, and 600 near Wonsan. The large coins of Chemulpo, 170 to the dollar, come to 850 at their face of five cash.',
+			CARLES
+		],
+		[
+			'X-KRJ',
+			'MXP',
+			between(YANG_1884, YANG_1890),
+			1885,
+			1889,
+			'E',
+			'An estimate, 5.53 yang to the Mexican dollar: midway between the rates of 1884 and 1890 (derived).',
+			CARLES
+		],
+		[
+			'X-KRJ',
+			'JPY',
+			YANG_1890,
+			1890,
+			1890,
+			'D',
+			'From 1,500 to 2,100 “cash” to the silver yen during the year. Seoul counted each coin as five cash, so that is 3 to 4.2 yang of 100 coins: the middle, 3.6, is used (derived).',
+			REPOSITORY('p. 32', 'dollar during 1890')
+		],
+		[
+			'X-KRJ',
+			'JPY',
+			YANG_1891,
+			1891,
+			1891,
+			'D',
+			'The “cash” fell from 2,100 to the silver yen to 3,300 at the lowest, and was 2,700 to 3,000 in December. Seoul counted each coin as five cash, so the middle is 5.4 yang of 100 coins (derived).',
+			REPOSITORY_1891
+		],
+		[
+			'X-KRJ',
+			'JPY',
+			YANG_1892,
+			1892,
+			1892,
+			'C',
+			'Seoul’s rate from September to December, 3,220 to 3,300 “cash” to the silver yen. Each coin counted as five cash, so that is 6.5 yang of 100 coins (derived).',
+			REPOSITORY_1892
+		],
+		[
+			'X-KRJ',
+			'JPY',
+			3200 / SEOUL_COUNT,
+			1893,
+			1893,
+			'D',
+			'A traveller’s rate from early 1894, 3,200 “cash” to the dollar. Seoul counted each coin as five cash, so that is 6.4 yang of 100 coins (derived). It was nearly the same in late 1892.',
+			BISHOP_1894
+		],
+		[
+			'X-AFR',
+			'INR',
+			KABULI_1836,
+			1837,
+			1856,
+			'D',
+			'About two-thirds of an Indian rupee, as in 1836. By 1857 it was nearly the same: about 11 annas of 16 (derived).',
+			KABULI_1840
+		],
+		[
+			'X-AFR',
+			'INR',
+			between(KABULI_1836, KABULI_1880),
+			1858,
+			1878,
+			'D',
+			'An estimate, 1.34 to the Indian rupee: midway between the two-thirds of an Indian rupee of the 1830s to 1850s and the 13 annas 4 pies of 1879 (derived).',
+			BISCOE
+		],
+		[
+			'X-AFR',
+			'INR',
+			KABULI_1880,
+			1879,
+			1880,
+			'C',
+			'13 annas 4 pies of the Indian rupee’s 16 annas: 1.2 to the Indian rupee (derived), by a British political officer at Kandahar.',
+			BISCOE
+		],
+		[
+			'X-AFR',
+			'INR',
+			between(KABULI_1880, KABULI_1898),
+			1881,
+			1897,
+			'D',
+			'An estimate, 1.26 to the Indian rupee: midway between 13 annas 4 pies in 1880 and 12 annas about 1898 (derived).',
+			BISCOE
+		],
+		[
+			'X-XTB',
+			'INR',
+			16 / 6,
+			1879,
+			1880,
+			'C',
+			'Six annas of the Indian rupee’s 16: 2.67 tangkas to the rupee (derived), by an explorer in Tibet in September 1879. By the end of 1881 it was three.',
+			KISHEN_SINGH
+		],
+		[
+			'X-MLC',
+			'MXP',
+			3000,
+			1851,
+			1854,
+			'D',
+			'3,000 cowries to the Spanish dollar at Timbuktu, by Heinrich Barth, who was there in 1853–54. Gold was cheap there, so the same shells were worth over twice as much in gold.',
+			LENZ
+		],
+		[
+			'X-MLC',
+			'MXP',
+			between(3000, 4500),
+			1855,
+			1879,
+			'E',
+			'An estimate, 3,670 cowries to the silver dollar: midway between the rates of 1854 and 1880 (derived).',
+			LENZ
+		],
+		[
+			'X-MLC',
+			'MXP',
+			4500,
+			1880,
+			1880,
+			'D',
+			'Usually 4,500 cowries to the silver dollar at Timbuktu, and once 5,000. Further south it was nearer 3,000.',
+			LENZ
+		],
+		[
+			'X-MLC',
+			'X-FRR',
+			700,
+			1881,
+			1888,
+			'E',
+			'An estimate, 700 cowries to the French franc: midway between Timbuktu’s rate in 1880, near 990, and the 500 of 1889 (derived).',
+			JAIME
+		],
+		[
+			'X-MLC',
+			'X-FRR',
+			500,
+			1889,
+			1890,
+			'D',
+			'500 cowries to the French franc at Koulikoro, on the Niger. They were worth less at Timbuktu.',
+			JAIME
+		],
+		[
+			'X-MLC',
+			'X-FRR',
+			500,
+			1891,
+			1900,
+			'E',
+			'An estimate: the 500 cowries to the French franc of 1889–90, carried forward.',
+			JAIME
+		],
+		[
+			'X-NGC',
+			'GBP',
+			80_000,
+			1896,
+			1900,
+			'E',
+			'An estimate: 1895’s rate at Lagos, 6 pence for 2,000 cowries, carried forward: 80,000 to the pound (derived).',
+			HOGENDORN_1895
+		],
+		[
+			'X-INW',
+			'INR',
+			6600,
+			1846,
+			1860,
+			'E',
+			'An estimate: the 6,600 cowries to the rupee of about 1845, carried forward.',
+			ELLIOT_COWRIES
 		]
 	] as const
 ).map(([id, to, ratio, from, until, tier, note, cite]) => ({

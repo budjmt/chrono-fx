@@ -10234,6 +10234,19 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://web.archive.org/web/20181001143619/http://quintessences.unblog.fr/2016/12/25/les-monnaies-de-la-regence-dalger-1ere-partie/'
 		}
 	},
+	'rhodes-1983': {
+		id: 'rhodes-1983',
+		name: 'N. G. Rhodes, The Gaden Tangka of Tibet (1983)',
+		url: 'https://orientalnumismaticsociety.org/archive/OP_017.pdf',
+		license: 'Copyright; single figures quoted',
+		ref: {
+			type: 'article',
+			author: 'Rhodes, N. G.',
+			date: '1983',
+			title: 'The Gaden Tangka of Tibet',
+			detail: 'Oriental Numismatic Society Occasional Paper 17, p. 4'
+		}
+	},
 	'poole-1887': {
 		id: 'poole-1887',
 		name: 'R. S. Poole, The Coins of the Shahs of Persia (1887)',

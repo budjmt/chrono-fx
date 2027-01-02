@@ -12170,7 +12170,13 @@ const CACAO_STANDARDS: Standard[] = [
 	),
 	cacaoAtVeracruz(1816, 'fanega', 36),
 	cacaoAtVeracruz(1817, 'fanega', 42),
-	cacaoAtVeracruz(1818, 'fanega', 60)
+	cacaoAtVeracruz(1818, 'fanega', 60),
+	{
+		...cacaoAtVeracruz(1818, 'fanega', 60),
+		years: [1819, 1821],
+		tier: 'E',
+		how: 'An estimate: the price of Tabasco’s cacao at the port of Veracruz in 1818, 60 pesos a fanega, carried forward to the end of Spanish rule.'
+	}
 ];
 /**
  * The Kushan gold dinara (R-024, 2026-12-14; R-128, 2026-12-20): about 8 g, struck from Vima
@@ -13705,6 +13711,29 @@ const TUMAN_STANDARDS: Standard[] = [
 			])
 		],
 		source: 'fragner-1987'
+	},
+	{
+		years: [1800, 1816],
+		grams: 95 * GRAIN,
+		tier: 'D',
+		how: 'Fath-ʿAli Shah’s first gold tūmān weighs about 95 grains, 6.16 g (derived, the gold taken as fine). The coins are “of early dates”; the years are approximate.',
+		cites: [POOLE('be the piece which weighs about 95 grs.')],
+		source: 'poole-1887'
+	},
+	{
+		years: [1817, 1824],
+		grams: Math.sqrt(95 * 70) * GRAIN,
+		low: 70 * GRAIN,
+		high: 95 * GRAIN,
+		tier: 'E',
+		how: 'An estimate, 5.28 g of gold: midway between Fath-ʿAli Shah’s first tūmān, about 95 grains, and his second issue’s 70 grains, at the close of the 30th year of his reign (derived).',
+		cites: [
+			POOLE([
+				'be the piece which weighs about 95 grs.',
+				'the Tuman of 70 grs., soon reduced to 53 grs.'
+			])
+		],
+		source: 'poole-1887'
 	}
 ];
 const DUCAT = (quote: string | string[]) => doc('enwiki-ducat', quote);
@@ -18935,6 +18964,28 @@ const ANGOLAN_REAL: Standard[] = [
  * assayed, so counted as pure, D. Vigne's rate of 1836 implies about 7.7 g of silver, less than the 10.7 g
  * of these last years, so the real rupee was probably worth less than this by then.
  */
+/**
+ * The Tibetan tangka before the 1880s (R-174, 2027-01-02), by what it passed for in 1879: both the
+ * Sino-Tibetan coins of fine silver and the old Nepalese ones of alloy went at 6 annas of the Indian
+ * rupee, 3/8 of its 165 grains. The coins' own silver is a check: about 5.2 g, two-thirds fine, is 3.5 g.
+ */
+const TANGKA_SILVER: Standard[] = [
+	{
+		years: [1800, 1878],
+		grams: (6 / 16) * 165 * GRAIN,
+		tier: 'D',
+		how: 'By its worth in 1879, six annas of the Indian rupee’s 16: three eighths of the rupee’s 165 grains of silver, 4.01 g (derived), carried back. Old Nepalese coins of alloy and the Chinese mint’s of fine silver passed at the same value.',
+		cites: [
+			read(
+				'Rhodes, N. G. (1983). The Gaden Tangka of Tibet. Oriental Numismatic Society Occasional Paper 17, p. 4',
+				'https://orientalnumismaticsociety.org/archive/OP_017.pdf',
+				'Both were equal in value at 6 annas'
+			),
+			ACT_XVII_1835
+		],
+		source: 'rhodes-1983'
+	}
+];
 const DURRANI_RUPEE: Standard[] = [
 	{
 		years: [1747, 1814],
@@ -19647,6 +19698,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-CNM', hub: 'XAG', reach: 0, anchors: anchorsOf(MANCHUKUO_SILVER) },
 	{ id: 'MNT', hub: 'XAG', reach: 0, anchors: anchorsOf(TOGROG_SILVER) },
 	{ id: 'X-CLS', hub: 'XAG', reach: 0, anchors: anchorsOf(CHILE_REALES) },
+	{ id: 'X-XTB', hub: 'XAG', reach: 0, anchors: anchorsOf(TANGKA_SILVER) },
 	{ id: 'X-NPM', hub: 'XAG', reach: 0, anchors: anchorsOf(MOHAR_STANDARDS) },
 	CONTINENTAL_SERIES,
 	NEW_EMISSION_SERIES,

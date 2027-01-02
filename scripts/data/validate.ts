@@ -68,7 +68,9 @@ const FX_TIER_E = new Set([
 		'X-XTR',
 		'X-FRM',
 		'X-AMR'
-	]
+	],
+	// Carried or joined between dated rates of the 19th century.
+	...['X-KRJ', 'X-MLC', 'X-NGC', 'X-INW']
 ]);
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');

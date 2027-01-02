@@ -1398,6 +1398,19 @@ export const DEERSKINS: Point[] = [
 				'shaved deer skins at the rate of three pounds to the dollar in the winter months, from October to April, should be a legal tender'
 			)
 		]
+	},
+	{
+		years: [1806, 1807],
+		value: 3,
+		tier: 'D',
+		source: 'houck-1908',
+		how: 'The St. Louis court’s rate of 1805, three pounds of shaved deerskin to the dollar, carried forward.',
+		cites: [
+			HOUCK(
+				383,
+				'shaved deer skins at the rate of three pounds to the dollar in the winter months, from October to April, should be a legal tender'
+			)
+		]
 	}
 ];
 

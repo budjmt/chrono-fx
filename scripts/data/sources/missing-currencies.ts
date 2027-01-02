@@ -1225,6 +1225,19 @@ const TRANSVAAL: Point[] = [
 		]
 	},
 	{
+		years: [1869, 1869],
+		value: 1 / 0.275,
+		tier: 'D',
+		source: 'theal-1889',
+		how: 'An estimate for 1869, 3.64 paper pounds to the pound sterling: midway between 1868’s thirty per cent of gold and 1870’s twenty-five (derived).',
+		cites: [
+			THEAL(
+				'pp. 230–231',
+				'In 1870 the government notes were in general not worth more than twenty-five per cent of their nominal value.'
+			)
+		]
+	},
+	{
 		years: [1870, 1870],
 		value: 4,
 		tier: 'C',
@@ -2759,7 +2772,7 @@ export const MISSING_SERIES: AncientSeries[] = [
 	// 15 years part the mithqal's figures of 1822, 1837 and 1852, a rise the source describes step by step.
 	{ id: 'X-MAM', hub: 'XAG', reach: 15, anchors: points('X-MAM', MITHQAL) },
 	// Eight years part the falus's figures of 1862 and 1870, and nine those of 1884 and 1893.
-	{ id: 'X-MAF', hub: 'XAG', reach: 9, anchors: points('X-MAF', FALUS) },
+	{ id: 'X-MAF', hub: 'XAG', reach: 16, anchors: points('X-MAF', FALUS) },
 	{ id: 'X-LRL', hub: 'USD', reach: 0, anchors: points('X-LRL', LIBERIA) },
 	{ id: 'X-ZAT', hub: 'GBP', reach: 2, anchors: points('X-ZAT', TRANSVAAL) },
 	{ id: 'X-AOZ', hub: 'X-PTR', reach: 0, anchors: points('X-AOZ', NZIMBU) },

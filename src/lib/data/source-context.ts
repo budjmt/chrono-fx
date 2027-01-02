@@ -4502,6 +4502,12 @@ export const CONTEXT: Record<
 		context:
 			'What the Algerian budju passed for in private dealings from 1830. The page doesn’t say where it has the figure from.'
 	},
+	'rhodes-1983': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What Tibet’s silver tangka passed for in 1879, six annas of the Indian rupee, from an explorer’s report. It is carried back to 1800.'
+	},
 	'poole-1887': {
 		group: 'fx',
 		tier: 'D',

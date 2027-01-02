@@ -539,7 +539,7 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 		for (const y of [1899, 1950]) expect(run(1, 'X-NGM', y, 'GBP', y, 'cti').ok).toBe(false);
 	});
 
-	it('Uganda’s cowries to the rupee, in the years with a rate only (R-166)', () => {
+	it('Uganda’s cowries to the rupee, 1893–1905 (R-166, R-174)', () => {
 		const rates = { 1893: 300, 1894: 200, 1895: 200, 1896: 800, 1897: 800, 1900: 800, 1901: 950 };
 		for (const [y, n] of Object.entries({ ...rates, 1902: 1000, 1904: 1000, 1905: 1000 }))
 			near(of('X-UGC', Number(y), 'INR'), 1 / n, 1e-6);
@@ -549,11 +549,13 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 			[1905, 'C']
 		] as const)
 			expect(run(1, 'X-UGC', y, 'INR', y, 'cti')).toMatchObject({ tier });
-		for (const y of [1850, 1892, 1898, 1899, 1903, 1906])
-			expect(run(1, 'X-UGC', y, 'INR', y, 'cti').ok).toBe(false);
+		// Between two rates a line joins them.
+		for (const y of [1898, 1899, 1903])
+			expect(run(1, 'X-UGC', y, 'INR', y, 'cti')).toMatchObject({ tier: 'E' });
+		for (const y of [1850, 1892, 1906]) expect(run(1, 'X-UGC', y, 'INR', y, 'cti').ok).toBe(false);
 	});
 
-	it('guinée cloth by the piece in francs, in the years with a value only (R-166)', () => {
+	it('guinée cloth by the piece in francs, 1842–95 (R-166, R-174)', () => {
 		const values = { 1842: 15, 1843: 1900 / 106, 1847: 2600 / 185, 1848: 13, 1849: 12.12 };
 		// 1863: the 1,065 francs of Mage's account over its 60 pieces, not the 27.75 it prints for one.
 		const later = { 1851: 732109 / 52463, 1855: 9, 1863: 17.75, 1864: 22.5, 1881: 10 };
@@ -564,7 +566,10 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 				tier: y === '1855' ? 'E' : 'D'
 			});
 		}
-		for (const y of [1820, 1841, 1850, 1854, 1870, 1885, 1894, 1900])
+		// Between two values a line joins them.
+		for (const y of [1850, 1854, 1870, 1885, 1894])
+			expect(run(1, 'X-SNG', y, 'X-FRR', y, 'cti')).toMatchObject({ tier: 'E' });
+		for (const y of [1820, 1841, 1900])
 			expect(run(1, 'X-SNG', y, 'X-FRR', y, 'cti').ok).toBe(false);
 	});
 
@@ -1341,10 +1346,9 @@ describe('golden: historical exchange rates', () => {
 		const drop = amount(at('XAG', 1852)) / amount(at('XAG', 1853));
 		expect(drop).toBeGreaterThan(3.8);
 		expect(drop).toBeLessThan(4.1);
-		const empty: number[] = [];
-		for (let y = 1767; y <= 1902; y++) if (!at('XAG', y).ok) empty.push(y);
-		const years = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
-		expect(empty).toEqual([...years(1806, 1820), ...years(1822, 1836)]);
+		for (let y = 1767; y <= 1902; y++) expect(at('XAG', y).ok, String(y)).toBe(true);
+		// 1806–20 and 1822–36 lie on a line between two rates (R-174).
+		for (const y of [1815, 1830]) expect(at('XAG', y)).toMatchObject({ tier: 'E' });
 	});
 
 	it('Costa Rica’s cacao peso, from contracts priced in cacao and in silver (R-136)', () => {
@@ -4145,6 +4149,50 @@ describe('golden: data backlog (2026-11-30)', () => {
 		for (const y of [1920, 1923]) expect(at('X-ITJ', y, 'ITL')).toMatchObject({ tier: 'D' });
 	});
 
+	it('values the yang, the Kabul rupee and others through the 19th century (R-174)', () => {
+		const at = (id: string, y: number, to: string) => run(1, id, y, to, y, 'cti');
+		const table: [string, number, string, number, string][] = [
+			['X-KRJ', 1820, 'X-FRR', 500 / 1280, 'E'], // 1839's rate, carried back
+			['X-KRJ', 1839, 'X-FRR', 500 / 1280, 'D'], // 500 taels about 1,280 francs
+			['X-KRJ', 1860, 'X-FRR', 500 / 1280, 'E'],
+			['X-KRJ', 1867, 'MXP', 11, 'E'], // 1,100 cash to the Mexican dollar
+			['X-KRJ', 1875, 'MXP', Math.sqrt(11 * 8.5), 'E'],
+			['X-KRJ', 1884, 'MXP', 8.5, 'D'], // about 850 cash
+			['X-KRJ', 1890, 'JPY', 3.6, 'D'], // 1,500 to 2,100 at five to the coin
+			['X-KRJ', 1891, 'JPY', 5.4, 'D'],
+			['X-KRJ', 1892, 'JPY', 6.4975, 'C'], // 3,220 to 3,300 at five to the coin
+			['X-KRJ', 1893, 'JPY', 6.4, 'D'],
+			['X-AFR', 1845, 'INR', 1.5, 'D'], // two-thirds of an Indian rupee
+			['X-AFR', 1870, 'INR', Math.sqrt(1.5 * 1.2), 'D'],
+			['X-AFR', 1880, 'INR', 1.2, 'C'], // 13 annas 4 pies
+			['X-AFR', 1890, 'INR', Math.sqrt(1.2 * (4 / 3)), 'D'],
+			['X-XTB', 1879, 'INR', 16 / 6, 'C'], // six annas
+			['X-MLC', 1853, 'MXP', 3000, 'D'], // Barth at Timbuktu
+			['X-MLC', 1880, 'MXP', 4500, 'D'], // Lenz at Timbuktu
+			['X-MLC', 1890, 'X-FRR', 500, 'D'], // Jaime at Koulikoro
+			['X-NGC', 1898, 'GBP', 80_000, 'E'],
+			['X-INW', 1850, 'INR', 6600, 'E'],
+			['X-IDM', 1810, 'X-XSD', Math.sqrt(4 * 3.25), 'D'],
+			['X-USL', 1807, 'X-XSD', 3, 'D'],
+			['X-ZAT', 1869, 'GBP', 1 / 0.275, 'D']
+		];
+		for (const [id, y, to, units, tier] of table) {
+			near(1 / amount(at(id, y, to)), units, 1e-3);
+			expect(at(id, y, to), `${id} ${y}`).toMatchObject({ tier });
+		}
+		const grams = (id: string, y: number, metal: string) =>
+			amount(run(1, id, y, metal, y, 'cti')) * 31.1034768;
+		near(grams('X-IRT', 1810, 'XAU'), 95 * 0.0648, 1e-4);
+		near(grams('X-IRT', 1820, 'XAU'), Math.sqrt(95 * 70) * 0.0648, 1e-4);
+		near(grams('X-XTB', 1850, 'XAG'), (6 / 16) * 165 * 0.0648, 1e-4);
+		for (const [id, y] of [
+			['X-MAF', 1815],
+			['X-MAF', 1830],
+			['X-MXC', 1820]
+		] as const)
+			expect(at(id, y, 'XAG'), `${id} ${y}`).toMatchObject({ ok: true, tier: 'E' });
+	});
+
 	it('values the currencies R-139 left without a figure (R-140)', () => {
 		const OZ = 31.1034768;
 		const at = (id: string, y: number, to = 'XAG') => run(1, id, y, to, y, 'cti');
@@ -4204,8 +4252,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-CHZ', 1600],
 			['X-XGH', 1380],
 			['X-CNQ', 1180],
-			['X-RSM', 1300],
-			['X-AFR', 1845]
+			['X-RSM', 1300]
 		] as const)
 			expect(at(id, y, 'XAG').ok).toBe(false);
 	});

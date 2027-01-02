@@ -4540,7 +4540,7 @@ The user asked for more of the grey states before 1886 to be filled in. These us
 
 ## Uganda's cowries and guinée cloth (2026-12-26, R-166)
 
-Two new currencies, approved by the user: `X-UGC`, the cowrie in Uganda (1800–1905, against the Indian rupee), and `X-SNG`, the piece of guinée cloth on the Senegal (1800–1907, against the French franc). The points are in `africa-money.ts`. Years without a rate have no value: nothing is joined between them (`reach: 0`).
+Two new currencies, approved by the user: `X-UGC`, the cowrie in Uganda (1800–1905, against the Indian rupee), and `X-SNG`, the piece of guinée cloth on the Senegal (1800–1907, against the French franc). The points are in `africa-money.ts`. Years between two rates lie on a line, tier E, since 2027-01-02 (R-174); before the first and after the last there is no value.
 
 **How it was read.** Mage: in the text of Project Gutenberg's edition, and checked by `pnpm data:citations`. The others: through a page-fetching tool that returns short extracts, so their quotations and tables are as that tool gave them, not checked on the page images. They are cited with `read`, which the citation check doesn't open.
 
@@ -8030,6 +8030,37 @@ mean (derived).
   D. `X-AUC` 1800–08 and 1810: sterling "usually at a premium of 20 per cent" (Butlin 1953, p. 103), D. `X-LKR` 1794 and 1797–99,
   midway, D. `X-VCC` 1798 at its coin par, D. `X-USH` 1798, the rate of 1796–97, D. `X-MUL` 1797–1803 in coin, 10 to the dollar
   (`collector-currencies.ts`), D. `X-FRM` 1797, E: about 2% of face (White, _Fiat Money Inflation in France_).
+
+## The yang, the Kabul rupee and others, 1800–1900 (2027-01-02, R-174)
+
+The converter was asked for every year from 1800 again. Years before 1800 are another session's. "Midway" is the geometric mean
+(derived). The yearly rates are in `LEFT` (`gap-years-r174.ts`); the rest are in each series' own file.
+
+- **Korean yang (`X-KRJ`), 1800–1893.** A yang is 100 coins. Seoul's market counted each coin as five cash by 1892: the
+  _Korean Repository_ (vol. 1, 1892) has "600 (3000 cash) coins to the dollar" (p. 240), and calls 500 pieces "of the nominal Seoul value of 2500".
+  - 1839, D: "500 taëls coréens, environ 1,280 francs" (Dallet 1874, vol. 2, p. 136), 2.56 francs to the yang. On p. 254 ten are "environ
+    vingt francs", for alms in the 1830s. 1800–38 and 1840–65, E: the same, carried.
+  - 1866–68, E: 1,100 cash to the Mexican dollar (Oppert 1880, pp. 146–147), just after the bad coins of 1866. He also
+    traded in China, where the dollar fetched about as many cash, so he may have mixed the two.
+  - 1884, D: 850 cash (Carles 1888, p. 168 and after). He also has $30 for 24,000 (p. 78) and 600 near Wonsan (p. 268). His 170 to the
+    dollar at Chemulpo (p. 92) is 850 if those were five-cash coins; he doesn't say so.
+  - 1890–92: 1,500 to 2,100, then a low of 3,300, then 3,220–3,300 to the yen (_Repository_, pp. 32, 292, 324, 351, 380; p. 32's figures read on the
+    page image, where the text layer has "1503"). Divided by 500: 3.6 (D), 5.4 (D), 6.5 (C). 1893, D: 3,200, Bishop's rate of early 1894.
+  - Not used: 1,800 to the dollar in 1886 and 3,400 in 1891, in the royal hospital's rules (a search summary; the page wasn't read), and
+    650 coins in 1891 (_Korea Times_, no source given). Both of 1891 agree with 5.4 to 6.6.
+- **Afghan rupee (`X-AFR`), 1837–1897.** 1879–80, C: 13 annas 4 pies of the Indian rupee (_Gazetteer of Afghanistan_, vol. 5, p. XIII, from
+  Capt. Biscoe's report of 1879–80; read on the page image). 1837–56, D: Vigne's two-thirds. 1858–78 and 1881–97, D: midway.
+- **Tibetan tangka (`X-XTB`), 1800–1880.** 1879–80, C: six annas (Kishen Singh, in Rhodes 1983, p. 4). 1800–78, D: the same in silver, 4.01 g.
+  The coins of about 5.2 g at two-thirds fine hold 3.5 g.
+- **Iranian tūmān (`X-IRT`), 1800–1824.** 95 grains of gold to 1816, D; midway to the later 70 grains, E (Poole 1887, pp. lxiv–lxv).
+  The series now also joins 1787–99 to 1786's coin.
+- **Cowries.** `X-MLC`: 3,000 to the Spanish dollar (Barth, 1853–54) and 4,500 in 1880 (Lenz 1884, vol. 2, p. 156), D; 500 to the franc at
+  Koulikoro in 1889–90 (Jaime 1894), D; between and after, E. In gold this is less than half of Hogendorn and Johnson's 1850 figure,
+  since gold was cheap at Timbuktu. `X-NGC` 1896–1900 and `X-INW` 1846–60: the last rate carried forward, E.
+- **Short extensions.** `X-IDM` 1800–19, midway, D. `X-ZAT` 1869, midway, D. `X-USL` 1806–07, 1805's rate, D. `X-MXC` 1819–21, 1818's price, E.
+  `X-MAF` 1806–20 and 1822–36: joined between 960, 1,296 and 1,536 to the dollar, E.
+- **Goods.** `X-SNG` 1843–94 (guinée cloth, 7½ to 22½ francs a piece throughout) and `X-UGC` 1898–99 and 1903 are joined, E.
+  `X-ETS`, the salt bar, isn't joined further: its prices come from places far apart, 8 to the thaler in one and 30 in another.
 
 ## English wheat in 1157–1176, and the step at 1177 (2027-01-02, R-198)
 

@@ -355,6 +355,17 @@ export const ACEH_MAS: Point[] = [
 		cites: [MARSDEN_1783]
 	},
 	{
+		years: [1800, 1819],
+		value: Math.sqrt(4 * 3.25),
+		low: 3.25,
+		high: 4,
+		tier: 'D',
+		source: 'anderson-acheen',
+		hub: 'X-XSD',
+		how: 'An estimate, 3.61 to the Spanish dollar: midway between the four of 1783 and the 3.25 of 1820 (derived).',
+		cites: [MARSDEN_1783, ANDERSON_RATE]
+	},
+	{
 		years: [1820, 1820],
 		value: 13 / 4,
 		tier: 'D',

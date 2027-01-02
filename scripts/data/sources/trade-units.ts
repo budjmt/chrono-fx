@@ -1367,8 +1367,8 @@ export const TRADE_UNIT_SERIES: AncientSeries[] = [
 	{ id: 'X-KHM', hub: 'X-XSD', reach: 12, anchors: points('X-KHM', CAMBODIAN_MAS) },
 	{ id: 'X-KHT', hub: 'X-THS', reach: 22, anchors: points('X-KHT', PRAK_BAT) },
 	{ id: 'X-JPS', hub: 'X-JPR', reach: 5, anchors: points('X-JPS', STIPEND_RICE) },
-	{ id: 'X-UGC', hub: 'INR', reach: 0, anchors: points('X-UGC', UGANDA_COWRIES) },
-	{ id: 'X-SNG', hub: 'X-FRR', reach: 0, anchors: points('X-SNG', GUINEE) },
+	{ id: 'X-UGC', hub: 'INR', reach: 4, anchors: points('X-UGC', UGANDA_COWRIES) },
+	{ id: 'X-SNG', hub: 'X-FRR', reach: 17, anchors: points('X-SNG', GUINEE) },
 	{ id: 'X-XSK', hub: 'X-CNW', reach: 0, anchors: points('X-XSK', SILK) },
 	// R-136
 	{ id: 'X-MXQ', hub: 'X-MXC', reach: 0, anchors: points('X-MXQ', CLOAKS) },
