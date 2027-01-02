@@ -665,11 +665,11 @@ export const GAP_LINKS: GapLink[] = [
 	regional(
 		'X-MMP',
 		'X-XGZ',
-		1569,
-		2.661,
+		1512,
+		1.481,
 		'E',
-		[832, 1569],
-		'The app has no money of Burma between the Pyu cities’ silver coins and the ganza, lumps of copper and lead, the current money of Pegu in 1569.',
+		[832, 1512],
+		'The app has no money of Burma between the Pyu cities’ silver coins and the ganza, lumps of copper, tin and lead, the current money of Pegu about 1512.',
 		held('X-XGZ', 'is called Gansa or Ganza, which is made of Copper and Lead')
 	),
 	regional(

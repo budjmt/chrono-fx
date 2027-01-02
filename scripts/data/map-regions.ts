@@ -789,6 +789,9 @@ export const ALSO: Record<
 		// free land from tax, to 1118. Between, Rajaraja's own coin
 		['h:Chola Empire', 907, 984, true],
 		['h:Chola Empire', 1018, 1118, true],
+		// Left with merchants to keep a temple's lamp at Puri, by 1114; the king's grants of land priced in
+		// gold madhas, to 1395 (R-175)
+		['h:Eastern Ganga Kingdom', 1114, 1395, true],
 		// Its taxes "in gold, silver, pearls and incense" (Jin shu), then trade in gold, silver and silk (Nan Qi shu)
 		['h:Funan', 265, 499, true],
 		['h:Scandinavian minor kingdoms', 500, 550, true]
@@ -957,6 +960,9 @@ export const ALSO: Record<
 		['h:Kingdom of Luang Phrabang', 1709, 1885, true],
 		// Beside cowries: a field's tax in 1375, land bought of the king in 1474, loans at interest in 1500
 		['h:Lan Na Kingdom', 1375, 1563, true],
+		// The Shan kingdom of Luchuan: “all trade must use silver”, and a yearly tax of it on each house (Baiyi zhuan, 1396),
+		// until the Ming put another office in its place in 1446
+		['h:Shan States', 1396, 1445, true],
 		// Weighed to the smallest units, by the History of the Song; and by the tael from China
 		// From 1280 to Ma Huan’s account of 1433: “pale gold of seven parts in ten, or silver”; and still in
 		// trade to Pires, about 1515, beside China’s cash for small sums
@@ -1123,8 +1129,10 @@ export const ALSO: Record<
 		['h:Sukhothai Kingdom', 1300, 1449, true],
 		['h:Sukhothai Kingdom', 1453, 1458, true],
 		['h:Lan Na Kingdom', 1300, 1563, true],
-		// “Used as money” there (Ma Huan, about 1416)
-		['h:Ayutthaya Kingdom', 1400, 1768, true],
+		// Used “instead of coins”, 10,000 to 24 ounces of Chinese notes (Wang Dayuan, who was at sea in 1330; R-175)
+		['h:Lavo Kingdom', 1330, 1394, true],
+		// Money in Siam in 1349 (Wang Dayuan), and about 1416 (Ma Huan)
+		['h:Ayutthaya Kingdom', 1352, 1768, true],
 		// Without borders of its own then, under Pegu
 		['t:TH', 1572, 1587, true]
 	],
@@ -1235,8 +1243,12 @@ export const ALSO: Record<
 	'X-XDF': [['h:Sultanate of Darfur', 1793, 1876, true]],
 	'X-XBR': [['h:Kingdom of Axum', 1, 269, true]],
 	'X-NVD': [['h:Novgorod Republic', 1420, 1478]],
-	// Seen in Pegu, in the south, and beside silver by weight later
-	'X-XGZ': [['h:Toungoo Dynasty', 1569, 1727, true]],
+	// “Current throughout the country” of Pegu about 1512 (Pires; R-175), which Toungoo took in 1539.
+	// Seen in the south, and beside silver by weight later
+	'X-XGZ': [
+		['h:Hanthawaddy Kingdom', 1512, 1546, true],
+		['h:Toungoo Dynasty', 1539, 1727, true]
+	],
 	'X-XBA': [
 		['h:Mongol Empire', 1218, 1293, true],
 		['h:Yuan Dynasty', 1294, 1312, true]
@@ -1296,6 +1308,8 @@ export const ALSO: Record<
 		['h:Northern Qi', 555, 576],
 		['h:Northern Zhou', 561, 586],
 		['h:Later Jin Dynasty', 1619, 1644, true],
+		// “The currency here is now the Chinese brass ‘cash’”, 900 to the dollar (Burbidge, in 1878; R-175)
+		['h:Sultanate of Sulu', 1878, 1879, true],
 		['h:Southern Ming', 1645, 1658],
 		['h:Southern Ming', 1662, 1682],
 		['h:Lê Dynasty', 1429, 1528, true],
@@ -1353,6 +1367,8 @@ export const ALSO: Record<
 		// In inscriptions, and found at Paharpur
 		['h:Pala Empire', 850, 1168, true],
 		['h:Sena Dynasty', 1072, 1235, true],
+		// 134,400 shells given for a temple's lamp near Puri; “current coinage in Orissa” still about 1512 (R-175)
+		['h:Eastern Ganga Kingdom', 1140, 1439, true],
 		// For small purchases, beside the sultans' silver
 		['h:Sultanate of Bengal', 1344, 1533, true],
 		['t:BD', 1236, 1343, true],
@@ -1800,6 +1816,8 @@ export const ALSO: Record<
 	// royal decrees of 1872 and 1881 (Schuler, from Campbell 2005, p. 191), and before the five-franc piece in
 	// Mauritius's trade there (Chalmers, p. 367).
 	MXP: [
+		// Blood money, rice fields, rents and loans in dollars, “Spanish (Mexican)” (Snouck Hurgronje), after the Spanish dollar (R-175)
+		['h:Sultanate of Aceh', 1827, 1885, true],
 		['t:SL', 1825, 1879, true],
 		['t:GM', 1825, 1879, true],
 		['h:British Gold Coast', 1875, 1879, true],
@@ -2462,7 +2480,7 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 	'X-XZD': [['t:CN', 1723, null]],
 	'X-XDF': [['t:SD', 1793, null]],
 	'X-XBR': (['ET', 'ER'] as const).map((c) => [`t:${c}`, 1, null]),
-	'X-XGZ': [['t:MM', 1569, null]],
+	'X-XGZ': [['t:MM', 1512, null]],
 	'X-XKB': (['KG', 'KZ', 'TJ', 'UZ'] as const).map((c) => [`t:${c}`, 1318, null]),
 	'X-XBA': (['CN', 'KZ', 'MN', 'UZ'] as const).map((c) => [`t:${c}`, 1218, null]),
 	'X-DEO': [['t:DE', 962, null]],

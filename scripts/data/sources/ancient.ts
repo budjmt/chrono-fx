@@ -1565,9 +1565,9 @@ export const ANCIENT: Currency[] = [
 		minorUnits: 0,
 		issuers: [],
 		region: 'asia',
-		// Valued from Bowrey's 1670s to Elliot's c. 1845; Wikipedia's "Shell money" says cowries were
+		// Valued by Wang Dayuan in 1349, Pires in 1512–1515, then from Bowrey's 1670s to Elliot's c. 1845; Wikipedia's "Shell money" says cowries were
 		// used in India "up to around 1830", Elliot that they were "nearly superseded" by copper.
-		// Money in Bengal from its inscriptions of the Palas; no value is known before Bowrey's.
+		// Money in Bengal from its inscriptions of the Palas; no value is known before Wang's.
 		validFrom: 850,
 		validTo: 1860,
 		kind: 'national',
@@ -12675,7 +12675,53 @@ const bengal = (
 	cites,
 	source
 });
+/** Wang Dayuan on Orissa, which he calls Wudie, and Bengal (R-175); Rockhill (1915), p. 444, identifies it. */
+const WANG_1349 = read(
+	'Wang Dayuan (1349). Daoyi zhilüe 島夷誌略, 烏爹 (Orissa) and 朋加剌 (Bengal), at Wikisource',
+	'https://zh.wikisource.org/wiki/島夷誌略',
+	['每箇銀錢重二錢八分', '易𧴩子計一萬一千五百二十有餘', '國鑄銀錢，名唐加']
+);
+const PIRES_COWRIES = read(
+	'Pires, T. (1512–1515). The Suma Oriental, tr. A. Cortesão (Hakluyt Society, 1944), I, pp. 93–94',
+	'https://archive.org/details/McGillLibrary-136385-182/page/n216',
+	[
+		'a tancat is worth eight thousand nine hundred and sixty cowries',
+		'Cowries are current coinage in Orissa and in all the kingdom of Bengal'
+	]
+);
+/** Cowries to the Bengal sultans' silver tanka, of 166 grains. */
+const perTanka = (
+	years: [Year, Year],
+	count: number,
+	fineness: number,
+	tier: Tier,
+	how: string,
+	cite: Citation
+): Standard => ({
+	years,
+	grams: (166 * GRAIN_G * fineness) / count,
+	tier,
+	how: `${how}: ${count.toLocaleString('en-GB')} cowries to a silver tanka of 166 grains, ${fineness * 1000} parts in 1,000 silver: ${((166 * GRAIN_G * fineness) / count).toFixed(5)} g of silver a shell (derived).`,
+	cites: [cite, doc('thomas-1866', '166 grains is the precise weight of the majority')],
+	source: 'bengal-tanka'
+});
 const BENGAL_COWRIES: Standard[] = [
+	perTanka(
+		[1349, 1349],
+		11520,
+		0.989,
+		'C',
+		'Bengal and Orissa, by 1349 (Wang Dayuan, who gives the same for both)',
+		WANG_1349
+	),
+	perTanka(
+		[1512, 1515],
+		8960,
+		0.984,
+		'D',
+		'Bengal, 1512–1515 (Pires): seven kahans of 1,280. The coin’s fineness then is not known, and is taken from earlier coins',
+		PIRES_COWRIES
+	),
 	bengal(
 		[1669, 1679],
 		3200,

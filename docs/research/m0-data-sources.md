@@ -4855,6 +4855,52 @@ The user asked what the Xianbei used as money, and whether they used the Han's c
 - **Later:** in the Northern Wei, the state of the Tuoba Xianbei, coins "circulated nowhere" from its start to the Taihe years, 477–499 (魏初至於太和，錢貨無所周流, [_Wei shu_ 110](https://zh.wikisource.org/wiki/魏書/卷110)). The map has silk there to 494.
 - **Not read:** the excavation reports of Sandaowan, Dongdajing and Zhalainuoer; Ma Changshou, _Wuhuan yu Xianbei_ (1962), pp. 177–184, whom Yü cites on their economy and trade. A count of coins by grave, with their place on the body, would show whether they were ornaments.
 
+## Orissa, Lavo and Pegu, and early values of cowries (2027-01-02, R-175)
+
+All are dotted. Pires's pages 93, 94 and 99 and Chakravarti's 134 and 135 were read as images. The rest was read in the files' text.
+
+| Money                     | Map                                             | Evidence                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Gold by weight            | Eastern Ganga kingdom (Orissa), 1114–1395       | Gold was left with a merchant, who owed a temple at Puri oil for a lamp in return, in 1114–15; another gift was of five or six gold or silver _madhas_, 1128 ([Sircar, _Epigraphia Indica_ 33](https://jainqq.org/pagetext/Epigraphia_Indica_Vol_33/032587/262), pp. 181–183). The king's grants name a village "worth 900 madhas of gold" and land at 449, in 1384 and 1395 ([Chakravarti 1895](https://archive.org/details/biostor-280040/page/n6), pp. 134–135) |
+| Bengal's cowrie (`X-INW`) | The same, 1140–1439                             | 105 _kahans_, "equivalent to 134,400 cowrie-shells", were given for a lamp at Alagum near Puri in 1140–41 ([Sircar, _Epigraphia Indica_ 29](https://jainqq.org/pagetext/Epigraphia_Indica_Vol_29/032583/97), pp. 45–46). Three _panas_ of cowries paid for lamps at Puri about 1158. They were still "current coinage in Orissa" about 1512 ([Pires](https://archive.org/details/McGillLibrary-136385-182/page/n217) I, p. 94)                                     |
+| Siam's cowrie (`X-THC`)   | Lavo, 1330–1394; Ayutthaya from 1352            | At Lavo trade was by law in cowries "instead of coins", 10,000 to 24 _liang_ of Chinese notes; in Siam too they served as money ([Wang Dayuan](https://zh.wikisource.org/wiki/島夷誌略), 1349; translated by Rockhill, _T'oung Pao_ 16, 1915, pp. 100 and 110). Ayutthaya began in 1400 before                                                                                                                                                                     |
+| Ganza (`X-XGZ`)           | Pegu (Hanthawaddy) 1512–1546, Toungoo from 1539 | "This is current throughout the country at ten calains" to the viss ([Pires](https://archive.org/details/McGillLibrary-136385-182/page/n222) I, p. 99). It began in 1569 before                                                                                                                                                                                                                                                                                    |
+
+- **Values for the cowrie before 1669:** 11,520 to a silver _tanka_ of 2.8 _qian_ in Bengal and Orissa alike (Wang, 1349), and 8,960 in Bengal about 1512 (Pires, p. 93). By the tanka's 166 grains (Thomas) that is 0.0009 and 0.0012 g of silver a shell (derived). The fineness of the coin about 1512 isn't known, so that one is D.
+- **A value for ganza:** a hundred _calains_ were three cruzados, so a viss was three tenths of one, 1.05 g of gold (derived). Federici's half ducat of 1569 is 1.77 g. Pires prices the best kind.
+- **The years:** Wang writes only of what he saw, and dates one of his stops to 1330; the book is of 1349. So Lavo starts in 1330. Pegu is carried from Pires's 1512 to Federici's 1569 in the same city, which Toungoo took in 1539. Gold in Orissa between 1128 and 1384 is carried between the two.
+- **Uncertain:** a _madha_ was 40 _ratis_ of gold or of silver (Sircar's _Indian Epigraphical Glossary_). Only the grant of 1384 says gold in so many words. Sircar dates Alagum to 1140–41; Rajaguru makes it 31 December 1136.
+- **Wudie is Orissa** by Rockhill (pp. 443–444). He could not explain the later name Wang gives for it.
+- **A check, not used as a value:** the tanka was worth 10 _liang_ of the same notes in Orissa. By that, Lavo's 10,000 cowries were 2.4 tankas, about 25 g of silver, near the tical's 5,200 cowries of 1638. The notes' worth in Siam isn't known.
+- **Found, not drawn:** small white cowries passed in Martaban only, not the rest of Pegu, 15,000 to the viss of ganza (Pires, p. 100).
+
+## Dollars in Aceh, Chinese cash in Sulu and Shan silver (2027-01-02, R-175)
+
+All are dotted. The pages on Aceh and Sulu were read as images, except Reynolds, Snouck Hurgronje's pp. 292–293, Montero y Vidal's p. 60 and the prince's letter in Espina, read in the scans' text.
+
+**Aceh, 1827–1885: the Mexican dollar (`MXP`), after the Spanish dollar (`X-XSD`, to 1826).**
+
+- **Paid among themselves:** the blood money for a death was "500 Spanish (Mexican) dollars", and an ordinary rice field in the lowlands cost 100 dollars "under native rule", so before the Dutch war of 1873 ([Snouck Hurgronje, _The Achehnese_](https://archive.org/details/achehnese01hurg/page/n321) I, 1906, pp. 56 and 288). He also has garden rents and loans at interest in dollars (pp. 289 and 292–293).
+- **Owed to their king:** about 1815 a chief "would not pay my revenues, amounting to one thousand dollars", wrote the sultan ([Anderson, _Acheen_](https://archive.org/details/acheenandportso00andegoog/page/n82), 1840, p. 58).
+- **1833:** Americans took 600,000 to 1,200,000 dollars a year to the pepper coast (Reynolds, _Voyage of the Potomac_, 1835, p. 253). That is foreign trade, so it shows only that the coins kept coming.
+- **1880:** "The coin universally used is the Carolus dollar", with copper of the Straits ([Tolson](https://archive.org/details/biostor-176139/page/n12), p. 49). That is the old Spanish coin. The app's `X-XSD` ends in 1826, and the Mexican dollar took its place at par, so it stands for both. Snouck Hurgronje names them together.
+- **Inference:** no source read is dated 1834–1872. Dollars before and after, and prices "under native rule", carry those years.
+
+**Sulu, 1878–1879: Chinese cash (`X-CNW`).** The map gives the islands to Spain from 1880, so it stops there, though the Spanish books below find it in use later.
+
+- **Use and rate:** "The currency here is now the Chinese brass “cash,” the rate of exchange at the time of my visit being 900 to the dollar" ([Burbidge, _The Gardens of the Sun_](https://archive.org/details/gardensofsunorna00burb/page/n239), 1880, p. 206; he was there in May 1878, derived from "two months" before July). Two Spanish books of 1888 give 1,000 to the peso: [Montero y Vidal](https://archive.org/details/historiadelapir01mont/page/n86) I, p. 61, and [Espina](https://archive.org/details/aqp4849.0001.001.umich.edu/page/n46), p. 42, who says that the people in general knew no other money.
+- **Cotton cloth was still money too.** Montero y Vidal: "Su moneda puede decirse que es el cachagilao", a piece of raw cotton of seven pounds; a picul of pearl shell cost twenty pieces (pp. 60–61). Burbidge: payments up to twenty dollars "can always be made in white or “grey shirting”". A prince fined common people twenty pieces of American cotton each (Espina, p. 678, a letter of the 1880s). It isn't drawn: this was Western cloth, not the Chinese _kangan_ of `X-PHK`, and its price isn't settled. At 32 pesos the picul of shell, a piece would be about 1.6 pesos (derived).
+- **Older coins:** the _piring_, 1,000 to the dollar, a heavier one at 600, and an iron one at 5,000 (Montero y Vidal, p. 61). No dates.
+- **Left blank:** 1777–1877. Wilkes (1842), Belcher (1844) and St John (about 1860) were searched and don't name the money. Hunt's report of 1814 isn't in the one scan of Moor found.
+
+**The Shan States, 1396–1445: silver by weight (`XAG`), dotted.**
+
+- **Use:** two Ming envoys went to the Shan kingdom of Luchuan in 1396. "凡貿易必用銀，雜以銅，鑄若半卵狀，流通商賈間" (all trade must use silver, mixed with copper, cast like half an egg, passing among the merchants). Each autumn the lord's men went to the districts and took gold and silver by the house: one to three _liang_ for a large one, one for a small (Qian Guxun, [_Baiyi zhuan_](https://zh.wikisource.org/wiki/百夷傳), 1396; Wikisource's text). So it was paid among themselves and to their own ruler.
+- **The years:** from the envoys' visit to the year before the Ming set up the office of Longchuan in the abolished kingdom's place, Zhengtong 11, 1446 ([_Zhengde Yunnan zhi_](https://zh.wikisource.org/wiki/正德雲南志/卷14), 14). Luchuan was the strongest of these states, not all of them.
+- **Not longer:** the gazetteers of 1455 and 1510 don't name their money. In the one of 1574 Tai people in Zhele, on Yunnan's side, trade in felt, cloth, tea and salt. By about 1583 small copper beads were counted out "若中國之使錢也", as coins were in China ([_Xinan yi fengtu ji_](https://zh.wikisource.org/wiki/西南夷風土記)).
+
+**Searched without a result: Assyria, 1717–901 BCE.** Rosa shows that _annaku_, tin or lead, was money there. No rate to silver was found in two searches. The known rates, about 15 to 1 at Assur, are of the Old Assyrian trade, some 500 years earlier, so they aren't used.
+
 ## Silver in Laos and Lan Na, and Mali's cowries from 1324 (2027-01-02, R-175)
 
 Silver by weight (`XAG`) had rested on one museum page in Laos, and wasn't shown in Lan Na at all. Read as page images: Pavie pp. 31, 59 and 452 and inscription XII, Reinach p. 327, al-ʿUmari pp. 75–76 and Penth p. 91. The rest was read only in the files' text. All but Mali is dotted.
@@ -4920,7 +4966,7 @@ Five sultanates that were blank now have money of their own, all dotted: three o
 - **The first year, 1530:** a [coin](<https://coinvarieties.com/index.php/Aceh_(1530-37)_kupang>) in an auction catalogue is of Salah ibn Ali, 1530–37. No use of Aceh's coins before 1599 was read, so 1530–1598 rests on the coins (inference). Aceh took Pasai in 1524, where such coins were used already.
 - **The Spanish dollar** is drawn in Aceh for 1688–1826, dotted: "Spanish pieces of Eight go here also" (Dampier). Marsden has dollars and rupees current there.
 - **The pictures:** a tin _pitis_ of Malacca and a gold mas of 1641–75 (Commons). Pasai has none. The one free photograph found, labelled a gold coin of 1326–45, shows a dull grey piece.
-- **Left open:** Malacca's tin by weight in 1416, and three catties to a mace of silver in a later Chinese account (Groeneveldt p. 126), which disagrees with Pires by about half; Pasai's coins before 1416; Aceh, 1827–1885.
+- **Left open:** Malacca's tin by weight in 1416, and three catties to a mace of silver in a later Chinese account (Groeneveldt p. 126), which disagrees with Pires by about half; Pasai's coins before 1416.
 
 **Gowa, 1615–1669: the Makassar gold mas (`X-IDC`), dotted.**
 

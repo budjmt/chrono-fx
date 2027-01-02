@@ -8508,15 +8508,19 @@ P3 · Suited to: Claude Code · Origin: the user (2026-12-29), after R-166
 - **Done 2027-01-01, the twentieth round:** the tin cash of Malacca, 1456–1511, the gold drama of Pasai, 1416–1520, the gold mas of Aceh, 1530–1820, and of Makassar, 1615–1669, and the cloth of Sulu, 1761–1776, each with a rate for some years; the Spanish dollar, 1688–1826, and gold dust, 1783–1811, in Aceh; a note on Qocho's sealed cloth, 1001–1138, which has no value yet ([evidence](m0-data-sources.md#the-malay-sultanates-and-qochos-sealed-cloth-2027-01-01-r-175)).
 - **Done 2027-01-02, the twenty-first round:** Cambodia's silver mas, 1595–1846, with four rates to the dollar, and its tical, 1847–1869; the zinc cash and the Spanish dollar beside them ([evidence](m0-data-sources.md#cambodias-own-coins-2027-01-02-r-175)).
 - **Done 2027-01-02, the twenty-second round:** silver by weight in Lan Xang from 1363, in Vientiane, Luang Prabang and Lan Na; Siam's tical in Champasak; Mali's cowries from 1324 ([evidence](m0-data-sources.md#silver-in-laos-and-lan-na-and-malis-cowries-from-1324-2027-01-02-r-175)).
+- **Done 2027-01-02, the twenty-third round:** the dollar in Aceh, 1827–1885, Chinese cash in Sulu, 1878–1879, and silver in the Shan States, 1396–1445 ([evidence](m0-data-sources.md#dollars-in-aceh-chinese-cash-in-sulu-and-shan-silver-2027-01-02-r-175)).
+- **Done 2027-01-02, the twenty-fourth round:** gold, 1114–1395, and cowries, 1140–1439, in Orissa; cowries in Lavo, 1330–1394, and in Ayutthaya from 1352; ganza in Pegu from 1512; values for Bengal's cowrie in 1349 and 1512 and for ganza in 1512 ([evidence](m0-data-sources.md#orissa-lavo-and-pegu-and-early-values-of-cowries-2027-01-02-r-175)).
 - **Next, the largest first** (millions of km² times years, derived):
+  - Orissa before 1114, Lavo before 1330 and Pegu, 1294–1511. Tripathy's _Early and Medieval Coins and Currency System of Orissa_ (1986) is still to be read.
   - Tin among the Ghuzz at Saqsin, about 1131–53 (al-Gharnati), and what his _danik_ was.
   - Kush (461) and the Indus (464): only if new evidence turns up.
   - The Maya before 600 (417): cacao and cloth. Baron's article of 2018 is still to be read.
   - Scythia, 650–224 BCE (377, a note since 2027-01-01): Lucian's _Toxaris_, Khazanov, and what the arrowhead money was worth.
   - The Rouran, 402–422 and 515–554 (307, nothing in the southern histories); the Kazakhs, 1468–1599 (288): Ibn Ruzbihan shows trade only, and their laws, which reckon in sheep, can't be dated before Tauke (about 1680).
   - Alodia, 347–1506 (287): Welsby's reports on Soba and al-Aswani says nothing of its money (read 2027-01-01); Wadai before 1811; the Minaeans; the Lakhmids before 580 (110).
+  - The Shan States before 1396 and in 1446–1563 (about 60).
   - The Kimeks before 1055 (438): Gardizi, on sable given for salt.
-  - Sulu before 1761 and after 1776: Hunt's report of 1814, in Moor's _Notices of the Indian Archipelago_ (1837). Maguindanao, but for 1775–1776. Gowa, 1512–1614. Aceh, 1827–1885. Pasai before 1416.
+  - Sulu before 1761 and in 1777–1877: Hunt's report of 1814, in Moor's _Notices of the Indian Archipelago_ (1837), and a price for the cotton cloth of the 1880s. Maguindanao, but for 1775–1776. Gowa, 1512–1614. Pasai before 1416.
   - A value for Qocho's sealed cloth, 1001–1138: Moriyasu 2004 and Raschmann 1995 and 2015, none found open.
   - More states with coins: the Chagatai Khanate, 1371–1428, and Moghulistan, 1463–1518 (92; coins of Tashkent only), the Maitrakas (72; no fineness), the Indo-Parthians (45; no assay), the Kakatiyas before 1205; and a value for spades and knives.
 - **Acceptance:** S1–S3; each state is drawn with cited evidence, dotted where it shows payment and not price, or stays blank with what was searched.

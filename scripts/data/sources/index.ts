@@ -4233,7 +4233,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'pires-suma': {
 		id: 'pires-suma',
-		name: 'Tomé Pires: coins of Malacca and Pasai, about 1511–1515',
+		name: 'Tomé Pires: coins of Malacca, Pasai and Pegu, about 1511–1515',
 		url: 'https://archive.org/details/McGillLibrary-136385-182',
 		license: 'Figures cited as facts, with short quotes',
 		ref: {
@@ -4241,7 +4241,7 @@ export const SOURCES: Record<string, Source> = {
 			author: 'Pires, T.',
 			date: '1944',
 			title: 'The Suma Oriental of Tomé Pires',
-			detail: 'Translated by A. Cortesão, Hakluyt Society, pp. 140, 144 and 275',
+			detail: 'Translated by A. Cortesão, Hakluyt Society, pp. 99, 140, 144 and 275',
 			url: 'https://archive.org/details/McGillLibrary-136385-182'
 		}
 	},

@@ -734,8 +734,8 @@ export const OLDER_MONEY: Currency[] = [
 		minorUnits: 2,
 		issuers: [],
 		region: 'asia',
-		// Cesare Federici's visit to Alexander Hamilton's book: seen as the money of Pegu by both.
-		validFrom: 1569,
+		// Tomé Pires's account to Alexander Hamilton's book: seen as the money of Pegu by both.
+		validFrom: 1512,
 		validTo: 1727,
 		kind: 'national'
 	},
@@ -2083,7 +2083,28 @@ export const PEGU = (quote: string | string[]) =>
 		'https://slipperybannanapeel.blogspot.com/2006/02/federicis-most-quoted-passage-is-on.html',
 		quote
 	);
+/** Pires on the money of Pegu, read on the page image (R-175). */
+export const PEGU_1512 = (quote: string | string[]) =>
+	read(
+		'Pires, T. (1512–1515). The Suma Oriental, tr. A. Cortesão (Hakluyt Society, 1944), I, p. 99',
+		'https://archive.org/details/McGillLibrary-136385-182/page/n222',
+		quote
+	);
 const GANZA: Point[] = [
+	{
+		// Three tenths of a cruzado of 71¼ grãos at 23¾ carats, 3.512 g of gold
+		years: [1512, 1515],
+		grams: 0.3 * 3.512,
+		tier: 'D',
+		source: 'pires-suma',
+		how: 'One viss of ganza of the best kind, a cast alloy of copper and tin, and sometimes of lead: ten calains of tin, at a hundred calains to three Portuguese cruzados, so three tenths of a cruzado of 3.512 g of fine gold: 1.05 g (derived). It had no gold in it. Other ganza was worth less.',
+		cites: [
+			PEGU_1512([
+				'This is current throughout the country at ten calains, three arrates and five ounces to the viça',
+				'at the rate of a hundred calains to three cruzados'
+			])
+		]
+	},
 	{
 		// Half of 3.55 g, a Venetian's own ducat
 		years: [1569, 1569],

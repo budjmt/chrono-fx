@@ -797,6 +797,28 @@ it('has gold at Makassar and Chinese cloth at Sulu, for the years they are descr
 	expect(refs('X-XSD', 1775)).toContain('h:Sultanate of Maguindanao');
 });
 
+it('has gold and cowries in Orissa, cowries in Lavo and early Siam, and ganza in Pegu (R-175)', () => {
+	for (const year of [1113, 1396])
+		expect(refs('XAU', year)).not.toContain('h:Eastern Ganga Kingdom');
+	for (const year of [1114, 1395]) expect(refs('XAU', year)).toContain('h:Eastern Ganga Kingdom');
+	expect(refs('X-INW', 1139)).not.toContain('h:Eastern Ganga Kingdom');
+	for (const year of [1140, 1439]) expect(refs('X-INW', year)).toContain('h:Eastern Ganga Kingdom');
+	expect(refs('X-THC', 1329)).not.toContain('h:Lavo Kingdom');
+	for (const year of [1330, 1394]) expect(refs('X-THC', year)).toContain('h:Lavo Kingdom');
+	expect(refs('X-THC', 1352)).toContain('h:Ayutthaya Kingdom');
+	expect(refs('X-XGZ', 1512)).toEqual(['h:Hanthawaddy Kingdom']);
+	expect(refs('X-XGZ', 1538)).not.toContain('h:Toungoo Dynasty');
+	for (const year of [1539, 1727]) expect(refs('X-XGZ', year)).toContain('h:Toungoo Dynasty');
+});
+
+it('has dollars in Aceh to 1885, and Chinese cash in Sulu in 1878–1879 (R-175)', () => {
+	expect(refs('X-XSD', 1826)).toContain('h:Sultanate of Aceh');
+	expect(refs('MXP', 1826)).not.toContain('h:Sultanate of Aceh');
+	for (const year of [1827, 1885]) expect(refs('MXP', year)).toContain('h:Sultanate of Aceh');
+	expect(refs('X-CNW', 1877)).not.toContain('h:Sultanate of Sulu');
+	for (const year of [1878, 1879]) expect(refs('X-CNW', year)).toContain('h:Sultanate of Sulu');
+});
+
 it('has silver by weight in Laos from its first king, and in Lan Na beside cowries (R-175)', () => {
 	for (const year of [1363, 1500, 1501, 1708]) expect(refs('XAG', year)).toContain('h:Lan Xang');
 	for (const year of [1709, 1827]) expect(refs('XAG', year)).toContain('h:Kingdom of Vientiane');
@@ -807,6 +829,8 @@ it('has silver by weight in Laos from its first king, and in Lan Na beside cowri
 		expect(refs('XAG', year)).toContain('h:Lan Na Kingdom');
 		expect(refs('X-THC', year)).toContain('h:Lan Na Kingdom');
 	}
+	for (const year of [1395, 1446]) expect(refs('XAG', year)).not.toContain('h:Shan States');
+	for (const year of [1396, 1445]) expect(refs('XAG', year)).toContain('h:Shan States');
 	expect(refs('X-THS', 1865)).not.toContain('h:Kingdom of Champasak');
 	for (const year of [1866, 1885]) {
 		expect(refs('X-THS', year)).toEqual(
@@ -1025,5 +1049,7 @@ it('keeps the money of a town or a province to its own part of today’s country
 	}
 	expect(refs('X-IEB', 1200).sort()).toEqual(['r:X-NIR', 't:IE']);
 	expect(refs('CAD', 1860).sort()).toEqual(['r:X-ONTARIO-S', 'r:X-QUEBEC-S']);
-	expect(refs('MXP', 1870).sort()).toEqual(['h:Merina Kingdom', 'h:Mexico', 't:GM', 't:SL'].sort());
+	expect(refs('MXP', 1870).sort()).toEqual(
+		['h:Merina Kingdom', 'h:Mexico', 'h:Sultanate of Aceh', 't:GM', 't:SL'].sort()
+	);
 });

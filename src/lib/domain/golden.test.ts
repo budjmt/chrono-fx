@@ -6679,6 +6679,16 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(r).toMatchObject({ tier: 'C' });
 	});
 
+	it('values Bengal’s cowries through its sultans’ tanka: 11,520 in 1349, 8,960 in 1512 (R-175)', () => {
+		const tanka = (166 * 0.06479891) / 31.1034768;
+		const early = run(11520, 'X-INW', 1349, 'XAG', 1349, 'cti');
+		near(amount(early), tanka * 0.989, 5e-6);
+		expect(early).toMatchObject({ tier: 'C' });
+		const late = run(8960, 'X-INW', 1513, 'XAG', 1513, 'cti');
+		near(amount(late), tanka * 0.984, 5e-6);
+		expect(late).toMatchObject({ tier: 'D' });
+	});
+
 	it('values the Irish milch cow at an ounce of 432 grains troy, then ¾ ounce in 1106 (R-089)', () => {
 		near(amount(run(1, 'X-IEB', 700, 'XAG', 700, 'cti')), (432 * 0.06479891) / 31.1034768, 1e-5);
 		near(
@@ -7480,6 +7490,7 @@ describe('golden: old money for the map (R-166)', () => {
 		['X-XNB', 55, 'XAG', 1.7],
 		['X-XMK', -345, 'XAG', 14.2],
 		['X-NVD', 1450, 'XAG', 0.73],
+		['X-XGZ', 1513, 'XAU', 1.0536],
 		['X-XGZ', 1569, 'XAU', 1.77],
 		['X-XKB', 1322, 'XAG', 8],
 		['X-XBA', 1260, 'XAG', 2125],
