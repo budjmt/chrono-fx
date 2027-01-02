@@ -4761,6 +4761,32 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
     X-NPM: a set of dated legal documents (`collection-of-legal-nepalese-documents-item-count-`) writes the mohar short; nepalica.hadw-bw.de
     disallows all robots, so don't use it. X-XFF: Ghaligai's _Pratica d'arithmetica_ (1548 and 1552, `bub_gb_RtpztA72NS0C`), printed after the florin's last year here.
 
+**2027-01-01 by Claude Code (seventh pass): thirteen more signs.** Each was read on the page image:
+
+- From accounts, rent-rolls and wills: the livre parisis (X-XLP, `l. p.`), Viennese pfund (X-ATP, `tal.`), Prague
+  groschen (X-CZG, `gr.`), Hungarian florin (X-HUD, `fl.`), Ragusan perpera (X-XRP, `ypp.`), Pisan lira (X-ITP,
+  `lib.`), Flemish pound (X-BEG, `℔`), Florentine florin (X-XFF, `f.`) and Swedish mark (X-SEM, `marc.`).
+- From registers, laws and an almanack: the VOC guilder (X-IDG, `ƒ`), British Honduras currency (X-BZC, `£`), and the
+  liras of Parma (X-ITA) and Modena (X-ITC), both `L.`
+
+`℔` is drawn by Noto Sans, added to `signs-latin`. The medieval forms are read in printed editions, which keep the
+clerks' abbreviations but may set them in modern type.
+
+What helped: the Internet Archive's full-text search finds abbreviations inside scans. It refuses some queries
+(HTTP 400), so keep to a few plain ones at a time. 109 currencies still have no sign. Leads, seen in search results
+or machine text only:
+
+- **Delhi tanka (X-INT):** Sircar's Indian Epigraphical Glossary gives "ṭaṃ" for ṭaṅka. It needs an inscription of the
+  Sultanate's own years.
+- **Arcot rupee (X-INQ):** "Arcot Rs." is in the Calendar of the Madras Despatches, 1744–1755, but that is a modern
+  summary. It needs the original records.
+- **Nepalese mohar (X-NPM):** published legal documents (OAPEN's Slavery and Unfree Labour in Nepal) are unread.
+- **State of Franklin (X-USF):** the 1785 acts in Ramsey's Annals of Tennessee; the acts' prices weren't found in the one copy whose text loaded.
+
+Looked for and not found: the Java rupee (X-IDV) in two issues of the Java Government Gazette; the Frankish denier
+(X-XFD) as "den." in the 1886 edition of Irminon's polyptych; the Honduran real (X-HNR) in the official bulletin of
+1832; and a transferable rouble (X-TRR) shortened in print before 1991.
+
 <a id="r-058"></a>
 
 ### R-058 · Pre-decimal subdivisions and former country names

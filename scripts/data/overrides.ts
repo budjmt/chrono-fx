@@ -16596,6 +16596,136 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		)
 	},
 	// R-057
+	'X-XLP': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Douët d’Arcq, Comptes de l’hôtel des rois de France aux XIVe et XVe siècles (Paris, 1865), the account of 1381, p. 18',
+			'https://archive.org/details/comptesdelhtel00douuoft/page/n71',
+			'Argent, 144 l. p.'
+		)
+	},
+	// R-057
+	'X-ATP': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Urkundenbuch des Stiftes Klosterneuburg II (Fontes rerum Austriacarum, 2nd section, 28; Vienna, 1868), the abbey’s rent-roll of 1258, p. 143',
+			'https://archive.org/details/fontesrerumaustr28stuoft/page/n156',
+			'quodlibet servit j tal. michah. et j tal. denar. Georii'
+		)
+	},
+	// R-057
+	'X-CZG': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Archiv český V (Prague, 1862), the land ordinance of 1500 with its Latin version, p. 95',
+			'https://archive.org/details/archivesk16nugoog/page/n98',
+			'Notarius minorum tabularum XV gr.'
+		)
+	},
+	// R-057
+	'X-HUD': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Fejérpataky, Magyarországi városok régi számadáskönyvei (Budapest, 1885), the accounts of Besztercebánya for 1386–1399, p. 82',
+			'https://archive.org/details/FEJRPATAKYLLszlz.MagyarorszrgiVgrosokRsgiSzmadSsknyvei/page/n97',
+			'Peter Capper 10 flor. aur. dedit 5 fl.'
+		)
+	},
+	// R-057
+	'X-XRP': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Vojnović, Bratovštine i obrtne korporacije u republici Dubrovačkoj I (Zagreb, 1899), the register of St George’s confraternity at Gruž, 1491, p. 84',
+			'https://archive.org/details/bratovtineiobrtn01dubr/page/n127',
+			'cum tota sua domo et familia ypp. I'
+		)
+	},
+	// R-057
+	'X-ITP': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Bonaini, Statuti inediti della città di Pisa I (Florence, 1854), p. 137, note, from a Pisan will of 31 October 1273',
+			'https://archive.org/details/statutiineditid00tusgoog/page/n181',
+			'lib. tres den. pis.'
+		)
+	},
+	// R-057
+	'X-BEG': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'De rekeningen der stad Gent: tijdvak van Philips van Artevelde, 1376–1389 (Ghent, 1893), the city’s accounts for 1380, p. 181',
+			'https://archive.org/details/derekeningenders00ghen/page/n200',
+			'14 ℔. gro.'
+		)
+	},
+	// R-057
+	'X-XFF': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Ricordanze di Bartolomeo Masi, calderaio fiorentino, dal 1478 al 1526 (Florence, 1906), p. 132, an entry of 1513',
+			'https://archive.org/details/ricordanzedibart00masi/page/n167',
+			'portò lei detta f. 1 d’oro, l. 2, s. 15 piccioli'
+		)
+	},
+	// R-057
+	'X-IDG': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Dagh-register gehouden int Casteel Batavia … anno 1677 (Batavia, 1904), 13 January, p. 13',
+			'https://archive.org/details/in.gov.ignca.14768/page/n16',
+			'samen f 132058:17:11'
+		)
+	},
+	// R-057
+	'X-BZC': {
+		position: 'before',
+		space: false,
+		cite: read(
+			'The Honduras Almanack for 1829, published by authority of the Legislative Assembly (Belize), p. 113, the costs of a lawsuit',
+			'https://archive.org/details/ldpd_8627122_000/page/n122',
+			'Venditioni has been issued - - £3 10 10'
+		)
+	},
+	// R-057
+	'X-ITA': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Raccolta generale delle leggi per lo Stato di Parma, 1848, first half, vol. III (Parma: Tipografia del Governo, 1849), p. 81',
+			'https://archive.org/details/bub_gb_XzXDTCmTc14C/page/n82',
+			'In somma L. 8000'
+		)
+	},
+	// R-057
+	'X-ITC': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Collezione generale delle leggi … per gli Stati Estensi XXXVI (Modena: Soliani, 1857), the customs tariff, p. 12',
+			'https://archive.org/details/bub_gb_bYjDgT0VTEYC/page/n13',
+			'una multa da Italiane L. 100 alle L. 10000'
+		)
+	},
+	// R-057
+	'X-SEM': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Svenskt Diplomatarium II (Stockholm, 1837), no. 1032, the debts owed to Uppsala cathedral in 1291, p. 105',
+			'https://archive.org/details/svensktdiplomat01swegoog/page/n118',
+			'Jtem Rangnualdus in pusetrum .IIII. Marc. den. pro annona'
+		)
+	},
+	// R-057
 	'X-XTB': {
 		position: 'before',
 		space: true,
@@ -19381,6 +19511,135 @@ export const CITED_SYMBOLS: Record<
 			'Güld. | Kr. | pf.'
 		),
 		note: 'The city’s price list for its apothecaries gives gulden, kreuzer and pfennigs in columns with these heads: a Loth of linseed cost 2 pf.'
+	},
+	// R-057
+	'X-XLP': {
+		symbol: 'l. p.',
+		cite: read(
+			'Douët d’Arcq, Comptes de l’hôtel des rois de France aux XIVe et XVe siècles (Paris, 1865), the account of 1381, p. 18',
+			'https://archive.org/details/comptesdelhtel00douuoft/page/n71',
+			'Argent, 144 l. p.'
+		),
+		note: 'Livre parisis, as the royal household’s clerks wrote it after the figure. “l.” alone could be the livre tournois.'
+	},
+	// R-057
+	'X-ATP': {
+		symbol: 'tal.',
+		cite: read(
+			'Urkundenbuch des Stiftes Klosterneuburg II (Fontes rerum Austriacarum, 2nd section, 28; Vienna, 1868), the abbey’s rent-roll of 1258, p. 143',
+			'https://archive.org/details/fontesrerumaustr28stuoft/page/n156',
+			'quodlibet servit j tal. michah. et j tal. denar. Georii'
+		),
+		note: 'From talentum, the Latin for the pound of 240 pfennigs; “tal. denar.” is a pound of pfennigs. Klosterneuburg is just outside Vienna.'
+	},
+	// R-057
+	'X-CZG': {
+		symbol: 'gr.',
+		cite: read(
+			'Archiv český V (Prague, 1862), the land ordinance of 1500 with its Latin version, p. 95',
+			'https://archive.org/details/archivesk16nugoog/page/n98',
+			'Notarius minorum tabularum XV gr.'
+		),
+		note: 'From grossus; the Czech text has “gr. č.”, Bohemian groschen, in the same place.'
+	},
+	// R-057
+	'X-HUD': {
+		symbol: 'fl.',
+		cite: read(
+			'Fejérpataky, Magyarországi városok régi számadáskönyvei (Budapest, 1885), the accounts of Besztercebánya for 1386–1399, p. 82',
+			'https://archive.org/details/FEJRPATAKYLLszlz.MagyarorszrgiVgrosokRsgiSzmadSsknyvei/page/n97',
+			'Peter Capper 10 flor. aur. dedit 5 fl.'
+		),
+		note: 'From florenus. The town’s clerk wrote “fl.” and “flor.” side by side.'
+	},
+	// R-057
+	'X-XRP': {
+		symbol: 'ypp.',
+		cite: read(
+			'Vojnović, Bratovštine i obrtne korporacije u republici Dubrovačkoj I (Zagreb, 1899), the register of St George’s confraternity at Gruž, 1491, p. 84',
+			'https://archive.org/details/bratovtineiobrtn01dubr/page/n127',
+			'cum tota sua domo et familia ypp. I'
+		),
+		note: 'From ypperperus, the perpera’s name in Ragusa’s Latin, before the figure.'
+	},
+	// R-057
+	'X-ITP': {
+		symbol: 'lib.',
+		cite: read(
+			'Bonaini, Statuti inediti della città di Pisa I (Florence, 1854), p. 137, note, from a Pisan will of 31 October 1273',
+			'https://archive.org/details/statutiineditid00tusgoog/page/n181',
+			'lib. tres den. pis.'
+		),
+		note: 'From libra: “three lib. of Pisan denari”.'
+	},
+	// R-057
+	'X-BEG': {
+		symbol: '℔',
+		cite: read(
+			'De rekeningen der stad Gent: tijdvak van Philips van Artevelde, 1376–1389 (Ghent, 1893), the city’s accounts for 1380, p. 181',
+			'https://archive.org/details/derekeningenders00ghen/page/n200',
+			'14 ℔. gro.'
+		),
+		note: 'The crossed “lb” for the pound, followed in the accounts by “gro.”, for groats, which tells it from the other pounds used in Flanders.'
+	},
+	// R-057
+	'X-XFF': {
+		symbol: 'f.',
+		cite: read(
+			'Ricordanze di Bartolomeo Masi, calderaio fiorentino, dal 1478 al 1526 (Florence, 1906), p. 132, an entry of 1513',
+			'https://archive.org/details/ricordanzedibart00masi/page/n167',
+			'portò lei detta f. 1 d’oro, l. 2, s. 15 piccioli'
+		),
+		note: 'A Florentine coppersmith’s own book: florins, then lire and soldi.'
+	},
+	// R-057
+	'X-IDG': {
+		symbol: 'ƒ',
+		cite: read(
+			'Dagh-register gehouden int Casteel Batavia … anno 1677 (Batavia, 1904), 13 January, p. 13',
+			'https://archive.org/details/in.gov.ignca.14768/page/n16',
+			'samen f 132058:17:11'
+		),
+		note: 'The florin sign, as the Company’s clerks in Batavia kept their register; the edition prints it as an italic f.'
+	},
+	// R-057
+	'X-BZC': {
+		symbol: '£',
+		cite: read(
+			'The Honduras Almanack for 1829, published by authority of the Legislative Assembly (Belize), p. 113, the costs of a lawsuit',
+			'https://archive.org/details/ldpd_8627122_000/page/n122',
+			'Venditioni has been issued - - £3 10 10'
+		),
+		note: 'The settlement counted its currency in pounds, and marked sterling as such: the same almanack has “£1000 Sterling”.'
+	},
+	// R-057
+	'X-ITA': {
+		symbol: 'L.',
+		cite: read(
+			'Raccolta generale delle leggi per lo Stato di Parma, 1848, first half, vol. III (Parma: Tipografia del Governo, 1849), p. 81',
+			'https://archive.org/details/bub_gb_XzXDTCmTc14C/page/n82',
+			'In somma L. 8000'
+		)
+	},
+	// R-057
+	'X-ITC': {
+		symbol: 'L.',
+		cite: read(
+			'Collezione generale delle leggi … per gli Stati Estensi XXXVI (Modena: Soliani, 1857), the customs tariff, p. 12',
+			'https://archive.org/details/bub_gb_bYjDgT0VTEYC/page/n13',
+			'una multa da Italiane L. 100 alle L. 10000'
+		),
+		note: 'The duchy’s lira was the Italian lira of Napoleon’s day, at par with the franc.'
+	},
+	// R-057
+	'X-SEM': {
+		symbol: 'marc.',
+		cite: read(
+			'Svenskt Diplomatarium II (Stockholm, 1837), no. 1032, the debts owed to Uppsala cathedral in 1291, p. 105',
+			'https://archive.org/details/svensktdiplomat01swegoog/page/n118',
+			'Jtem Rangnualdus in pusetrum .IIII. Marc. den. pro annona'
+		),
+		note: 'From marca; “marc. den.”, marks of pennies, is the mark penningar.'
 	},
 	// R-057
 	'X-XTB': {
