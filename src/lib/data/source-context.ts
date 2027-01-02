@@ -2276,7 +2276,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'Cowries between Ségou and Timbuktu in 1828: René Caillié gives 300 for 1 franc 50 and 5,000 for 25 francs, 200 to the franc both times. 1821–27 is set between that and the gold rate of about 1820, which is within 7% of it.'
+			'Cowries between Ségou and Timbuktu in 1828: René Caillié gives 300 for 1 franc 50 and 5,000 for 25 francs, 200 to the franc both times. 1821–27 is set between that and the gold rate of about 1820, which is within 7% of it. The French edition also prices guinée cloth in Senegal in 1824–25.'
 	},
 	'raffenel-1856': {
 		group: 'fx',
@@ -5907,6 +5907,36 @@ export const CONTEXT: Record<
 		tier: 'D',
 		context:
 			'What a traveller found at the market of Wadai’s capital in 1873. Sellers often wanted beads instead, and his own figures for the dollar differ.'
+	},
+	'hecquard-1853': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A piece of guinée cloth at the French posts on the upper Senegal late in 1850: 18 francs, and often down to 15.'
+	},
+	'carrere-holle-1855': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A piece of guinée cloth in Senegal about 1855: 12 to 14 francs by its quality. The customs valued it at 9.'
+	},
+	'desire-vuillemin-1962': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A piece of guinée cloth on the Senegal in 1891: 6 to 8 francs, from the archives at Saint-Louis.'
+	},
+	'baillaud-1902': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Guinée cloth brought into the French Sudan: the pieces and their value in francs for 1895–98, and its price at Nioro early in 1899.'
+	},
+	'senegal-soudan-1900': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A piece of guinée cloth at Kayes about 1899–1900: 6 to 8.50 francs, by where it was made.'
 	},
 	'denham-1826': {
 		group: 'fx',

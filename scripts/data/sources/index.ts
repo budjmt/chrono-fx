@@ -4677,6 +4677,78 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/saharaundsudaner03nach'
 		}
 	},
+	'hecquard-1853': {
+		id: 'hecquard-1853',
+		name: 'Hecquard, Voyage sur la côte et dans l’intérieur de l’Afrique occidentale (1853): guinée cloth in francs, 1850',
+		url: 'https://archive.org/details/bub_gb_R6YTAAAAYAAJ',
+		license: 'Public domain (published 1853)',
+		ref: {
+			type: 'book',
+			author: 'Hecquard, H.',
+			date: '1853',
+			title: 'Voyage sur la côte et dans l’intérieur de l’Afrique occidentale',
+			detail: 'p. 180',
+			url: 'https://archive.org/details/bub_gb_R6YTAAAAYAAJ'
+		}
+	},
+	'carrere-holle-1855': {
+		id: 'carrere-holle-1855',
+		name: 'Carrère and Holle, De la Sénégambie française (1855): guinée cloth in francs',
+		url: 'https://archive.org/details/delasngambie00carr',
+		license: 'Public domain (published 1855)',
+		ref: {
+			type: 'book',
+			author: 'Carrère, F. and Holle, P.',
+			date: '1855',
+			title: 'De la Sénégambie française',
+			detail: 'p. 74',
+			publisher: 'Firmin Didot',
+			url: 'https://archive.org/details/delasngambie00carr'
+		}
+	},
+	'desire-vuillemin-1962': {
+		id: 'desire-vuillemin-1962',
+		name: 'Désiré-Vuillemin, Essai sur le gommier (1962): guinée cloth in francs, 1891',
+		url: 'https://archive.org/details/IA41555608_0004',
+		license: 'Copyright; a figure cited as a fact, with a short quote',
+		ref: {
+			type: 'book',
+			author: 'Désiré-Vuillemin, G.',
+			date: '1962',
+			title: 'Essai sur le gommier et le commerce de la gomme dans les escales du Sénégal',
+			detail: 'p. 40',
+			url: 'https://archive.org/details/IA41555608_0004'
+		}
+	},
+	'baillaud-1902': {
+		id: 'baillaud-1902',
+		name: 'Baillaud, Sur les routes du Soudan (1902): guinée cloth in francs, 1895–99',
+		url: 'https://archive.org/details/surlesroutesduso00bail',
+		license: 'Public domain (published 1902)',
+		ref: {
+			type: 'book',
+			author: 'Baillaud, É.',
+			date: '1902',
+			title: 'Sur les routes du Soudan',
+			detail: 'pp. 30, 43',
+			publisher: 'Privat',
+			url: 'https://archive.org/details/surlesroutesduso00bail'
+		}
+	},
+	'senegal-soudan-1900': {
+		id: 'senegal-soudan-1900',
+		name: 'Sénégal-Soudan: agriculture, industrie, commerce (1900): guinée cloth at Kayes',
+		url: 'https://archive.org/details/sngalsoudanagri00parigoog',
+		license: 'Public domain (published 1900)',
+		ref: {
+			type: 'book',
+			author: 'Colonies du Sénégal et du Soudan',
+			date: '1900',
+			title: 'Sénégal-Soudan : agriculture, industrie, commerce',
+			detail: 'notice for the Exposition universelle, pp. 93–94',
+			url: 'https://archive.org/details/sngalsoudanagri00parigoog'
+		}
+	},
 	'denham-1826': {
 		id: 'denham-1826',
 		name: 'Denham and Clapperton, Narrative of Travels (1826): Bornu’s cotton strips to the dollar, 1823–24',
@@ -13919,7 +13991,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'caillie-1830': {
 		id: 'caillie-1830',
-		name: 'Caillié, Travels to Timbuctoo (1830): cowries in francs, 1828',
+		name: 'Caillié, Travels to Timbuctoo (1830): cowries in francs, 1828, and guinée cloth, 1824–25',
 		url: 'https://archive.org/details/india.history.resource.71284',
 		license: 'Public domain (published 1830)',
 		ref: {
@@ -13927,7 +13999,8 @@ export const SOURCES: Record<string, Source> = {
 			author: 'Caillié, R.',
 			date: '1830',
 			title: 'Travels through Central Africa to Timbuctoo',
-			detail: 'vol. 1, p. 424, and vol. 2, p. 13',
+			detail:
+				'vol. 1, p. 424, and vol. 2, p. 13; for the cloth, the French edition, vol. 1, pp. 87 and 182',
 			publisher: 'Colburn and Bentley',
 			url: 'https://archive.org/details/india.history.resource.71284'
 		}

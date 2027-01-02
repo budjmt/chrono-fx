@@ -662,22 +662,23 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 		for (const y of [1850, 1892, 1906]) expect(run(1, 'X-UGC', y, 'INR', y, 'cti').ok).toBe(false);
 	});
 
-	it('guinée cloth by the piece in francs, 1842–95 (R-166, R-174)', () => {
+	it('guinée cloth by the piece in francs, 1824–1900 (R-166, R-174)', () => {
 		const values = { 1842: 15, 1843: 1900 / 106, 1847: 2600 / 185, 1848: 13, 1849: 12.12 };
 		// 1863: the 1,065 francs of Mage's account over its 60 pieces, not the 27.75 it prints for one.
-		const later = { 1851: 732109 / 52463, 1855: 9, 1863: 17.75, 1864: 22.5, 1881: 10 };
-		const tariffs = { 1884: 12, 1887: 9.9, 1888: 9.9, 1893: 7.5, 1895: 7.5 };
-		for (const [y, francs] of Object.entries({ ...values, ...later, ...tariffs })) {
+		const later = { 1850: 16.5, 1851: 732109 / 52463, 1855: 13, 1863: 17.75, 1864: 22.5, 1881: 10 };
+		const tariffs = { 1884: 12, 1887: 9.9, 1888: 9.9, 1891: 7, 1893: 7.5, 1895: 7.5 };
+		const last = { 1896: 7.2719, 1897: 6.3804, 1898: 6.3999, 1899: 7.25, 1900: 7.25 };
+		for (const [y, francs] of Object.entries({ ...values, ...later, ...tariffs, ...last })) {
 			near(of('X-SNG', Number(y), 'X-FRR'), francs, 1e-5);
 			expect(run(1, 'X-SNG', Number(y), 'X-FRR', Number(y), 'cti')).toMatchObject({
-				tier: y === '1855' ? 'E' : 'D'
+				tier: 'D'
 			});
 		}
 		// Between two values a line joins them.
-		for (const y of [1850, 1854, 1870, 1885, 1894])
+		near(of('X-SNG', 1824, 'X-FRR'), Math.sqrt(320), 1e-5);
+		for (const y of [1824, 1835, 1841, 1854, 1870, 1885, 1894])
 			expect(run(1, 'X-SNG', y, 'X-FRR', y, 'cti')).toMatchObject({ tier: 'E' });
-		for (const y of [1820, 1841, 1900])
-			expect(run(1, 'X-SNG', y, 'X-FRR', y, 'cti').ok).toBe(false);
+		for (const y of [1820, 1901]) expect(run(1, 'X-SNG', y, 'X-FRR', y, 'cti').ok).toBe(false);
 	});
 
 	it('the transferable rouble at the Soviet rouble’s official rate, then the Comecon bank’s', () => {

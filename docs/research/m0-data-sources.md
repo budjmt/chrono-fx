@@ -4571,6 +4571,8 @@ Two new currencies, approved by the user: `X-UGC`, the cowrie in Uganda (1800–
 
 ### Guinée cloth (`X-SNG`)
 
+**More prices, and a new one for 1855, were added on 2027-01-02:** [the later table](#guinée-cloth-18241900-and-the-kori-again-2027-01-02-r-174).
+
 The unit is the piece, about 15 metres of blue cotton. Treaties, tolls, tribute and trade counted in pieces: "La pièce de guinée et la barrique de mil constituent les unités de valeur" in the Walo's wholesale trade (Pasquier, p. 288). The metre was only the army's measure in the 1880s.
 
 | Years   | Francs a piece               | Source                                                                                                                                         | Tier |
@@ -8984,3 +8986,25 @@ Read on the page images, except the _Iliad_, which is Project Gutenberg’s text
 
 Denham’s 3 to 5 strips to a rottala and 10 rottala to a dollar make 30 to 50 strips to a dollar (derived). Opened without finding a usable passage: Finlay (1851) for Trebizond,
 Smyth (1824) for Sicily beyond its table of coins, Tooke (1800) for the assignat rouble, and Jones (1883) for Georgia.
+
+## Guinée cloth, 1824–1900, and the kori again (2027-01-02, R-174)
+
+More prices for the piece of guinée cloth (`X-SNG`), to add to [the table of 2026-12-26](#guinée-cloth-x-sng). Read on the page images, except Caillié's p. 87 and Baillaud's p. 43, which were read in the scans' text.
+
+| Years     | Francs a piece     | Source                                                                                                                                                                                                                                                                              | Tier |
+| --------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
+| 1824–25   | 17.9 (10–32)       | Caillié 1830, [vol. 1](https://archive.org/details/journaldunvoyage01cail): a thin, coarse kind "de 10 à 15 francs la pièce" (p. 182); ten cubits in a Brakna camp, "une valeur de dix francs" (p. 87), so 32 for a piece of 32 cubits. The geometric middle of 10 and 32 (derived) | E    |
+| 1842      | 15, as before      | Reybaud 1842, [p. 10](https://archive.org/details/ldpd_6413680_000): the gum company's statutes took the cloth as capital at 15. The clause was changed three days later                                                                                                            | D    |
+| 1850      | 16.50 (15–18)      | Hecquard 1853, [p. 180](https://archive.org/details/bub_gb_R6YTAAAAYAAJ): 18 at the upper river's posts, "et descend même souvent jusqu'à quinze"                                                                                                                                   | D    |
+| 1855      | 13 (9–15)          | Carrère and Holle 1855, [p. 74](https://archive.org/details/delasngambie00carr): "entre 12 et 14 francs", in place of the customs' 9                                                                                                                                                | D    |
+| 1863      | 17.75, now from 12 | _Revue maritime et coloniale_ 9, [p. 421](https://archive.org/details/bub_gb_QP4AAAAAYAAJ): 12 at Saint-Louis, 15 in the Walo, 16 by retail. Mage also puts four cubits at 2.25, or 18 a piece (derived)                                                                            | D    |
+| 1887–88   | 9.90, now from 7   | Péroz 1896, [p. 457](https://archive.org/details/ausoudanfranaiss00proz): "7 francs environ" at Saint-Louis, 14 in the Bouré                                                                                                                                                        | D    |
+| 1891      | 7 (6–8)            | Désiré-Vuillemin 1962, [p. 40](https://archive.org/details/IA41555608_0004), from the archives at Saint-Louis. She has 7 in 1897 too                                                                                                                                                | D    |
+| 1896–98   | 7.27, 6.38, 6.40   | Baillaud 1902, [p. 30](https://archive.org/details/surlesroutesduso00bail): value over pieces, for all makes sent on to the French Sudan (derived). The same sum for 1895 is 7.14, beside the tax value of 7.50                                                                     | D    |
+| 1899–1900 | 7.25 (6–8.50)      | The colony's notice for the 1900 exhibition, [p. 94](https://archive.org/details/sngalsoudanagri00parigoog), at Kayes. Baillaud has 7.50 at Nioro early in 1899 (p. 43)                                                                                                             | D    |
+
+- **Lines between them, E:** 1826–41, 1853–54, 1856–62 and the other years between two prices.
+- **Baillaud's misprint.** For 1896 he has 555,329 francs for 65,047 French pieces. The colony's notice (p. 93) has 455,329, exactly 7 each, which is used. All his other columns add up.
+- **Gum was tried for 1817–41 and left out.** Pasquier has the gum given for a piece (table XXVI, p. 928) and its price at Saint-Louis: 1.30 francs a kilo in 1841, 1.50 in 1843 and 2 in 1844. The two together make 26 and 31 francs a piece in 1843 and 1844, when it cost 17.9 and 15.3, so they can't date the cloth's price.
+- **Still empty:** 1800–23 and 1901–07. Read without a price: Mollien (1818), the _Notices statistiques_ (1839), Mavidal (1863), Soleillet (1881) and the _Statistiques coloniales_ (1904–05).
+- **The Kutch kori (`X-INB`), 1918–47, stays E.** The Census of India 1951, vol. 4, and the West Coast Major Port committee's report (1948) don't name the kori in their scans' text.
