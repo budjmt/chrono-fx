@@ -4234,7 +4234,27 @@ const perOunce = (grams: number) => TROY_OUNCE / grams;
  * the article doesn't give the reform's year (R-024).
  */
 const ZLOTY = (quote: string | string[]) => wiki('Polish złoty', quote);
+/** Grams: 14 Prussian thalers of 16.704 g of silver. */
+const COLOGNE_MARK_1808 = 233.856;
 const ZLOTY_STANDARDS: Standard[] = [
+	{
+		// Warsaw was Prussian from 1796 to 1806 (R-174, 2027-01-02).
+		years: [1800, 1806],
+		grams: COLOGNE_MARK_1808 / 84,
+		tier: 'C',
+		how: `Warsaw under Prussia: 84 złoty, or 14 thalers, to the Cologne mark of fine silver, ${(COLOGNE_MARK_1808 / 84).toFixed(3)} g each (derived, the mark at ${COLOGNE_MARK_1808} g). The thaler passed for 6 złoty, as it did in the Duchy of Warsaw that followed.`,
+		cites: [
+			read(
+				'Kruse, J. E. (1808). Allgemeiner und besonders Hamburgischer Contorist. Hamburg, p. 552, “Warschau” (read on the page image)',
+				'https://archive.org/details/10227426bsb/page/n581',
+				[
+					'Den Zahlwerth bestimmt die Kölnische mg fein Silber zu 84 Gulden Polnisch, oder 14 Rthlr. nach dem Preußischen Courant-Fuß.',
+					'ganzen, halben, drittel, viertel, sechstel und zwölftel Thaler Courant, die hier 6, 3, 2, 1½ und ½ Gulden gelten'
+				]
+			)
+		],
+		source: 'kruse-1808'
+	},
 	{
 		years: [1807, 1815],
 		grams: 16.704 / 6,
@@ -4873,11 +4893,117 @@ const STORE_CASH: Standard[] = GAMBLE_STORE.map(([year, cash]) => {
 		'allen-2007'
 	);
 });
+/**
+ * Cash to the tael by Lin Man-houng's yearly series (R-174, 2027-01-02), read off the chart in Chen,
+ * Li, Pang and Zi (2026), Figure 3, to the nearest ten. The reading gives a mean of 1,240.5 and a standard
+ * deviation of 201 for 1801–40, where the paper prints 1,241.4 and 203.4. To 1844 it is one shop's
+ * ledger, and only fills the years that the store near Peking lacks.
+ */
+const LIN_CHART = (quote: string | string[]) =>
+	read(
+		'Chen, T., Li, J., Pang, C. and Zi, Y. (2026). A Thirst for Silver (Graduate Institute, Geneva, HEIDWP24-2026), Figure 3 and appendix A.2, after Lin',
+		'https://repository.graduateinstitute.ch/record/322177/files/HEIDWP24-2026.pdf',
+		quote
+	);
+const LIN_PLOT =
+	'This figure plots the annual silver price in China from 1700 to 1911, measured as the number of copper cash (wen) per tael of silver.';
+const LIN_LEDGER: [Year, number][] = [
+	[1800, 1060],
+	[1801, 1040],
+	[1802, 1000],
+	[1803, 970],
+	[1804, 930],
+	[1805, 940],
+	[1806, 960],
+	[1809, 1070],
+	[1810, 1120],
+	[1811, 1090],
+	[1814, 1100],
+	[1821, 1260],
+	[1823, 1250],
+	[1826, 1280],
+	[1833, 1360],
+	[1834, 1360],
+	[1839, 1670],
+	[1840, 1640],
+	[1843, 1650],
+	[1844, 1760]
+];
+const LIN_WAR: [Year, number][] = [
+	[1853, 2230],
+	[1854, 2250],
+	[1855, 2090],
+	[1856, 1850],
+	[1857, 1690],
+	[1858, 1480],
+	[1859, 1580],
+	[1860, 1530],
+	[1861, 1410],
+	[1862, 1240],
+	[1863, 1140],
+	[1864, 1190],
+	[1865, 1260],
+	[1866, 1430],
+	[1867, 1640],
+	[1868, 1700],
+	[1869, 1740]
+];
+/** North China's rate (Rawski and Rawski): rice priced in copper over rice priced in silver. */
+const RAWSKI_RICE: Record<Year, [silver: number, copper: number]> = {
+	1865: [153.7, 186.9],
+	1866: [162.3, 199.2],
+	1867: [122.3, 166.9],
+	1868: [97.9, 127.5],
+	1869: [106.1, 167.3]
+};
+const RAWSKI = (where: string, quote: string) =>
+	read(
+		`Rawski, E. S. and Rawski, T. G. Taiping-era War Finance in Qing China: New Perspectives and Long-term Consequences, ${where}`,
+		'https://sites.northwestern.edu/cfeh/files/2023/03/Session1_WarFinance.pdf',
+		quote
+	);
+const LIN_YEARS = new Set([...LIN_LEDGER, ...LIN_WAR].map(([year]) => year));
+const LIN_CASH: Standard[] = [...LIN_LEDGER, ...LIN_WAR].map(([year, cash]) => {
+	const other = QING_2.find((y) => y.year === year);
+	const ends = [cash, ...(other?.at.flatMap(([q]) => cashEnds(q)) ?? [])];
+	const rice = RAWSKI_RICE[year];
+	const north = rice && (1000 * rice[1]) / rice[0];
+	if (north) ends.push(north);
+	// North China's 4,051, 4,394 and 5,547 over 1.44, 1.41 and 1.73: the lower Yangzi's.
+	const clash = year >= 1856 && year <= 1858;
+	if (clash) ends.push(3200);
+	return cashStandard(
+		[year, year],
+		cash,
+		clash ? 'E' : 'D',
+		`About ${cashFmt(cash)} cash to the tael of silver in ${year}, read off a chart of Lin’s yearly series${year <= 1844 ? ', here from the ledger of a shop in Zhili province' : ', which puts together local prices'}.${year <= 1844 ? ' A store near Peking has figures 1 to 12 per cent lower in the years that both cover.' : ''}${other ? ` Another list has ${other.at.map(([q, where]) => `${cashSaid(q)}${where ? ` (${where})` : ''}`).join(', ')}.` : ''}${north ? ` Another study’s rice prices give ${cashFmt(north)} for North China (derived).` : ''}${clash ? ' The sources disagree widely in 1856–58, when Peking’s debased coins were counted too: another study comes to about 2,800 to 3,200 in the lower Yangzi (derived).' : ''}`,
+		[
+			LIN_CHART(
+				year <= 1840 ? [LIN_PLOT, 'the ledger of a large chain store in Zhili province'] : LIN_PLOT
+			),
+			...(other ? [PENG_QING_2] : []),
+			...(north ? [RAWSKI('Table 3, p. 46', 'Denominated in Silver and Copper Currencies')] : []),
+			...(clash
+				? [
+						RAWSKI(
+							'p. 12, n. 7, with Table 3, p. 46',
+							'In the Taiping years 1856-58, the North China rate is 44, 41 and 73 percent above the Jiangnan rate.'
+						)
+					]
+				: [])
+		],
+		[Math.min(...ends), Math.max(...ends)],
+		'chen-silver-2026'
+	);
+});
 const QING_CASH: Standard[] = [
 	...STORE_CASH,
+	...LIN_CASH,
 	...[
 		...QING_1.map((y) => qingYear(y, 1)),
-		...QING_2.filter((y) => !STORE_YEARS.has(y.year)).map((y) => qingYear(y, 2))
+		...QING_2.filter((y) => !STORE_YEARS.has(y.year) && !LIN_YEARS.has(y.year)).map((y) =>
+			qingYear(y, 2)
+		)
 	].filter((s): s is Standard => s !== undefined),
 	...QING_3.map((q, i) =>
 		cashStandard(

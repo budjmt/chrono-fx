@@ -1275,6 +1275,19 @@ export const CONTEXT: Record<
 		context:
 			'Liberia’s paper dollar in the 1880s: about half its face, by a Swiss zoologist who collected there in 1880–82 and 1886–87. He adds that it had no real market, since traders took only what they needed for customs and fees.'
 	},
+	'chen-silver-2026': {
+		group: 'fx',
+		tier: 'D',
+		tierNote: 'E for 1856–58, when the sources disagree by more than two to one.',
+		context:
+			'Chinese cash to the tael of silver in 20 of the years from 1800 to 1844 and in 1853–1869, read off a chart of Lin’s yearly series to the nearest ten. Until the 1840s the series is the ledger of a shop in Zhili province; later it puts together local prices. For 1801–40 the reading has a mean of 1,240.5, where the paper prints 1,241.4. Rates elsewhere could differ by a quarter or more.'
+	},
+	'kruse-1808': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Polish złoty in 1800–1806, when Warsaw was Prussian: 84 to the Cologne mark of fine silver, six to the Prussian thaler. It is the coins’ silver, not an exchange rate.'
+	},
 	'allen-2007': {
 		group: 'fx',
 		tier: 'C',

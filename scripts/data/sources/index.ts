@@ -7738,6 +7738,37 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/reisebilderausli02btti'
 		}
 	},
+	'chen-silver-2026': {
+		id: 'chen-silver-2026',
+		name: 'Chen, Li, Pang and Zi (2026), after Lin: cash to the tael of silver, 1800–1869',
+		url: 'https://repository.graduateinstitute.ch/record/322177/files/HEIDWP24-2026.pdf',
+		license: '© the authors (free to read online); figures read off a chart and cited as facts',
+		ref: {
+			type: 'report',
+			author: 'Chen, T., Li, J., Pang, C. and Zi, Y.',
+			date: '2026',
+			title:
+				'A Thirst for Silver: Trade Shock, Taxation, and Local Unrest in Nineteenth-Century China',
+			container:
+				'Graduate Institute of International and Development Studies, Geneva, Working Paper HEIDWP24-2026',
+			detail: 'Figure 3, from Lin’s series, and appendix A.2',
+			url: 'https://repository.graduateinstitute.ch/record/322177/files/HEIDWP24-2026.pdf'
+		}
+	},
+	'kruse-1808': {
+		id: 'kruse-1808',
+		name: 'Kruse’s Hamburg handbook (1808): the złoty of Prussian Warsaw',
+		url: 'https://archive.org/details/10227426bsb',
+		license: 'Public domain (1808)',
+		ref: {
+			type: 'book',
+			author: 'Kruse, J. E.',
+			date: '1808',
+			title: 'Allgemeiner und besonders Hamburgischer Contorist',
+			detail: 'p. 552, “Warschau”',
+			url: 'https://archive.org/details/10227426bsb/page/n581'
+		}
+	},
 	'allen-2007': {
 		id: 'allen-2007',
 		name: 'Allen et al. (2007): cash to the tael by a store’s books near Peking, 1807–1852',

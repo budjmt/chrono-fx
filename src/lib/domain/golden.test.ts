@@ -4146,6 +4146,10 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-DZB', 1825, 'X-FRR', 1 / 1.85, 'B'],
 			['X-DZB', 1840, 'X-FRR', 1 / 1.8, 'C'], // in trade; 1.86 by the tariff
 			['X-CNW', 1807, 'XAG', 979 * (31.1034768 / 37.301), 'C'], // a village store's books, cash to the tael
+			['X-CNW', 1804, 'XAG', 930 * (31.1034768 / 37.301), 'D'], // Lin's series, off a chart
+			['X-CNW', 1839, 'XAG', 1670 * (31.1034768 / 37.301), 'D'],
+			['X-CNW', 1857, 'XAG', 1690 * (31.1034768 / 37.301), 'E'], // the sources disagree
+			['X-CNW', 1863, 'XAG', 1140 * (31.1034768 / 37.301), 'D'],
 			['X-CNW', 1838, 'XAG', 1553 * (31.1034768 / 37.301), 'C'],
 			['X-CNW', 1852, 'XAG', 2018 * (31.1034768 / 37.301), 'C'],
 			['X-CNW', 1909, 'XAG', (1000 / 0.7599) * (31.1034768 / 24.2607), 'D'], // the Shanghai trams' loss on copper fares
@@ -10429,7 +10433,9 @@ describe('golden: the old Polish złoty by its silver (R-024, 2026-12-11)', () =
 		near(per(1550), 31.1035 / (0.77 * 30), 1e-3);
 		near(per(1730), 31.1035 / (0.101 * 30), 1e-3);
 		expect(run(100, 'X-PLO', 1550, 'GBP', 1550, 'cti')).toMatchObject({ ok: true, tier: 'C' });
-		expect(run(100, 'X-PLO', 1800, 'GBP', 1800, 'cti')).toMatchObject({ ok: true, tier: 'E' });
+		// 84 to the Cologne mark in Prussian Warsaw (R-174).
+		expect(run(100, 'X-PLO', 1800, 'GBP', 1800, 'cti')).toMatchObject({ ok: true, tier: 'C' });
+		near(amount(run(1, 'X-PLO', 1803, 'XAG', 1803, 'cti')) * 31.1034768, 233.856 / 84, 1e-4);
 		const l = history.lineage.find((x) => x.from === 'X-PLO' && x.to === 'X-RUE')!;
 		expect(l.ratio).toBeCloseTo(1 / 0.15);
 		expect(l.date).toBe('1842');

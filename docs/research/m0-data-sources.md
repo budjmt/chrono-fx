@@ -8330,6 +8330,29 @@ two coins passed alike (_Chōsen Ihō_ 1893, image 155), and Seoul's 646 coins t
 - **Looked for and not found:** Dominica's rating of the dollar in 1800–24
   (Chalmers gives no year), and the _Bulletin de la Société d'histoire de la Guadeloupe_ (Érudit asks for a bot check).
 
+## Chinese cash, 1800–1869, and the złoty of Prussian Warsaw (2027-01-02, R-174)
+
+- **The source for cash (`X-CNW`):** Lin Man-houng's yearly series, as plotted in Chen, Li, Pang and Zi (2026), _A Thirst for
+  Silver_, [Geneva Graduate Institute working paper 24-2026](https://repository.graduateinstitute.ch/record/322177/files/HEIDWP24-2026.pdf),
+  Figure 3. For 1801–40 it is one shop's ledger, in Zhili (appendix A.2). The series gives no figure for 1815 or 1819.
+- **How it was read:** the line's height in the figure's own image (1,411 by 846 pixels; 3.8 cash to a pixel), to the nearest ten.
+  For 1801–40 the reading has a mean of 1,240.5 and a standard deviation of 201; the paper prints 1,241.4 and 203.4 (p. 64 of the
+  file). Against Rawski and Rawski's figures for 1845–50 it is within 2%.
+- **Where it is used:** D, in the 20 years from 1800 to 1844 that the store near Peking (Allen 2007, C) lacks, 1802 among them, where a
+  lone quotation from Shandong had stood at 1,550 (the ledger has 1,000); and in every year of 1853–69, in place of scattered
+  quotations from different provinces, which are now in the notes and ranges. The store's figures are 1 to 12% lower.
+- **1856–58 are E.** [Rawski and Rawski](https://sites.northwestern.edu/cfeh/files/2023/03/Session1_WarFinance.pdf) (Table 3, p. 46: rice
+  priced in copper over rice in silver, times 1,000) come to 4,051, 4,394 and 5,547 in North China, and by their note 7 to about 2,800–3,200 in
+  the lower Yangzi (all derived). Lin has 1,850, 1,690 and 1,480. 1857 was D, on one quotation from Shanghai (1,190).
+- **1865–69:** the same table gives 1,216, 1,227, 1,365, 1,302 and 1,577 for North China, which set the low end.
+- **The złoty (`X-PLO`), 1800–06, C:** Kruse's _Contorist_ (Hamburg, 1808), [p. 552](https://archive.org/details/10227426bsb/page/n581), read on the
+  page image: 84 złoty, or 14 thalers, to the Cologne mark of fine silver, 2.784 g each. The Duchy of Warsaw's złoty of 1807 has the same.
+- **For 1796–99**, before this task's years: both sources cover them. Kruse's rate is that of Prussian Warsaw; Lin has about 1,080 cash in
+  1798 and 1,040 in 1799, where the app has 1,450 from one quotation in Jiangsu.
+- **Searched without result:** Morocco's mithqal and falus for 1823–36, 1855–58, 1863–69 and 1874–76, in US consular reports
+  (_Commercial Relations_, 1856–77), _Hespéris-Tamuda_ 1969, and the travel books of Richardson, Hodgkin, Rohlfs, Maltzan, Hooker and Ball,
+  Watson, Trotter and Stutfield. Next: Miège's _Le Maroc et l'Europe_ and Schroeter's _Merchants of Essaouira_, neither free to read.
+
 ## A day's wage in England, year by year from 1800 (2027-01-02, R-174)
 
 `X-XWG` had one point for each of Bowley's inquiries and estimates (E) between them: 74 of the years 1800–1893, and 20
