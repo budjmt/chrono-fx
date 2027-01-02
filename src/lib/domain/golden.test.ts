@@ -2757,6 +2757,21 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect([2006, 2007, 2015, 2016].map((y) => seg('AR', y)[3])).toEqual(['A', 'B', 'B', 'A']);
 	});
 
+	it('takes Germany’s prices before 1881 from Metz and Pfister (R-192)', () => {
+		const s = history.cpi.DE!;
+		const at = (y: number) => s.values[y - s.start]!;
+		// Metz, 1834 = 100: 128.26 in 1843, 95.65 in 1849.
+		near(at(1843) / at(1834), 1.2826, 1e-4);
+		near(at(1849) / at(1834), 0.9565, 1e-4);
+		// Eight groups of goods at 1913's weights: 65.08 in 1850, 81.28 in 1870 and 84.57 in 1881 (1913 = 100).
+		near(at(1870) / at(1850), 1.24885, 1e-3);
+		near(at(1881) / at(1870), 1.04047, 1e-3);
+		// Pfister, grams of silver a basket: 666.0 in 1800, 513.4 in 1825; equal steps between 1820's 638.0 and it.
+		near(at(1825) / at(1800), 513.4 / 666.0, 1e-4);
+		near(at(1823) / at(1820), (513.4 / 638.0) ** 0.6, 1e-4);
+		expect([1825, 1850, 1881].map((y) => tierAt(s, y))).toEqual(['D', 'C', 'C']);
+	});
+
 	it('takes Chile’s prices before 1928 from Díaz and Wagner (R-192)', () => {
 		const cl = history.cpi.CL!;
 		const v = (y: number) => cl.values[y - cl.start]!;

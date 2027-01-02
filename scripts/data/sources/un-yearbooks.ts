@@ -16,7 +16,13 @@ import { GIBRALTAR_IRP } from './gibraltar.js';
 import { BERMUDA_CPI, BERMUDA_FILLED, FALKLANDS_CPI, SAINT_HELENA_CPI } from './ilo-yearbooks.js';
 import { yearMean } from '../monthly.js';
 import { CENDAS_YEARS } from './cendas-basket.js';
-import { CHILE_CPI, CHILE_EARLY_CPI, SAN_LUIS_CPI } from './corrected-prices.js';
+import {
+	CHILE_CPI,
+	CHILE_EARLY_CPI,
+	GERMANY_CPI,
+	GERMANY_EARLY_CPI,
+	SAN_LUIS_CPI
+} from './corrected-prices.js';
 import { AUSTRIA_CPI, austriaUnitNote } from './oenb-cpi.js';
 import { GR_YEARS_NOTE, greekYears } from './older-inflations.js';
 import { seemhn } from './seemhn.js';
@@ -92,6 +98,8 @@ export interface YearbookCpi {
 		| 'panic-2023'
 		| 'oenb-cpi'
 		| 'diaz-wagner-cpi'
+		| 'rahlf-2015'
+		| 'pfister-2010'
 		| 'san-luis-ipc'
 		| 'cendas-basket'
 		| 'gi-irp'
@@ -864,6 +872,36 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 		replaces: [1981, 1987],
 		tier: () => 'C',
 		scope: () => 'IMF staff estimates, for a country with official and parallel-market prices.'
+	},
+	{
+		// R-192. Clio's rates are mostly of food and swing nearly three times as much as Metz's. Metz's own headline index
+		// rises 1.29 times over 1870–81, his prices of eight groups of goods 1.04 and the Macrohistory database 1.07, so
+		// the groups are used from 1850. The Bundesbank's 1873–80 are Nuremberg only.
+		area: 'DE',
+		source: 'rahlf-2015',
+		where: 'tables 14.4 and 10.4',
+		values: GERMANY_CPI,
+		replaces: [1834, 1880],
+		chain: 'end',
+		replaced:
+			'Replaces Clio Infra’s rates to 1872, mostly of food prices, and the Bundesbank’s figures for 1873–1880, from Nuremberg alone.',
+		tier: () => 'C',
+		scope: (y) =>
+			y < 1850
+				? 'Metz’s consumer price index, mostly of food, joined on the average of 1850–1859, so the step from 1849 to 1850 is uncertain.'
+				: 'Made from his prices of food, rent, fuel, household goods, clothing, health, education and transport, weighted by what people consumed in 1913.'
+	},
+	{
+		area: 'DE',
+		source: 'pfister-2010',
+		where: 'appendix 2.1, column 2',
+		values: GERMANY_EARLY_CPI,
+		replaces: [1800, 1833],
+		chain: 'end',
+		replaced: 'Replaces Clio Infra’s rates, mostly of food prices.',
+		tier: () => 'D',
+		scope: () =>
+			'The price of a basket in grams of silver, in ten towns, and only three after 1810: averages of five years, with equal steps between them, so a year of famine such as 1817 doesn’t show.'
 	},
 	{
 		// R-192. The official index recorded set prices while many goods sold for more.

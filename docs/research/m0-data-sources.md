@@ -2345,7 +2345,7 @@ changed. Nothing is linked where no stated rate joins two currencies of one name
 - **Nicaragua 1946–87:** the IMF, and everyone who uses it, has 1.46 times the official rate (10.30 in the 1960s instead of 7.05). Reinhart and Rogoff have it right.
 - **Clio Infra, 1952–56:** Chile's and Uruguay's rates are divided by a million and a thousand million. Undone in `CLIO_UNITS`.
 - **Older runs of prices** (`CLIO_PRICE_RUNS`): China, Russia, Siam, Korea, Italy, Poland, Algeria, Cuba, Mauritius and Greece before 1914. A break keeps them apart
-  from the later index, so they compare years within the run only. Germany 1800–72 is chained; it is mostly food and swings more than twice as much as the Bundesbank's index.
+  from the later index, so they compare years within the run only. Germany 1800–72 was one until 2027-01-02, when Pfister and Metz replaced it.
 - **Bermuda, Cuba and Monaco:** the World Bank's GDP deflator, rated C.
 - **Left out:** Danzig, the gold yuan, the Spanish real; the peso and Malayan dollar under Japanese occupation.
 
@@ -7704,6 +7704,46 @@ Journal de Monaco and gouv.mc refuse scripts.
 - **Afterwards** the gulden's own prices are under three times the British result in 1804, 1830 and 1854.
 - Tiers are unchanged: C to 1819, B from 1820. 1811 is D for its own dates, as prices in paper rose 2.4 times in it, and C for an amount that only passes through it. The rule for high inflation no longer finds the year by itself, since the index steps down there with the unit, so it is named (`AUSTRIA_HIGH_YEAR`).
 - **On the timeline:** 1811 was there, and now says that five paper gulden became one. Two events are added: the rate of 2½ to the silver gulden, held from 1820 (p. 81, note 1 to table 8), and the gulden of Austrian currency of 1858, 45 to 500 g of fine silver (Conant 1915, p. 233). 1858 is a `peg`, a parity set by law. The ordinance is of 19 September 1857, and it took effect in Lombardy–Venetia on 1 November 1858 (Italian Wikipedia, “Lira austriaca”); no day was found for Austria itself, so the event has the year alone.
+
+### Germany before 1881, Japan and France (2027-01-02, R-192)
+
+**Germany.** One thaler came out at 6.0 times the British result in 1825 and 4.5 in 1850. Clio Infra's rates were the cause:
+mostly food, with yearly changes 2.8 times as large as Metz's (1835–72; correlation 0.69 as dated, 0.15 and 0.30 a
+year either way). Replaced:
+
+- **1850–1880 (C):** eight groups of goods (food, rent, heating, household goods, clothing, health, education, transport) from
+  [Rahlf (2015)](https://doi.org/10.6084/m9.figshare.1450809.v1), `14_Prices.xls`, table 14.4 (Metz), weighted by 1913's consumption in
+  `10_…Standard_of_Living.xls`, table 10.4 (derived). Table 10.4 gives household goods and heating as one figure, halved here, and servants
+  are left out. Joined to the official index at 1881. This also replaces the Bundesbank's 1873–80 (Nuremberg only).
+- **1834–1849 (C):** Metz's own consumer price index (table 14.4, x0655), mostly of food, joined on the average of 1850–1859.
+  1850 alone was a cheap food year, and joining there would put the 1830s and 1840s too high. So the 15 per cent step from
+  1849 to 1850 is uncertain.
+- **1800–1833 (D):** [Pfister (2010)](https://www.wiwi.uni-muenster.de/cqe/sites/cqe/files/CQE_Paper/CQE_WP_15_2010.pdf), appendix 2.1, column 2 (pp. 37–38): a basket in
+  grams of silver, as five-year means, with equal steps between them (derived), so 1817's famine doesn't show. Ten towns, and
+  after 1810 only Göttingen, Leipzig and Nuremberg. The thaler's silver hardly changed, so silver prices stand for prices in thaler.
+- **Why not Metz's own index after 1850** (used at first, until `data:macrohistory` objected): over 1870–81 it rises 1.29 times, his eight groups
+  1.04, his eleven single goods 1.15 (unweighted) and the Macrohistory database 1.07. The groups' yearly changes follow
+  Macrohistory's over 1870–1913 (correlation 0.96, levels within 8 per cent), and other weights barely change them.
+- **Metz and Pfister agree:** set to one level, the four means both have (1835, 1840, 1845, 1850) differ by 4 per cent at most. They may share
+  Nuremberg's prices, so this is not a fully independent check.
+- **Not usable:** private consumption at "current prices" (`13_National_Accounts.xls`, table 13.5) over the same at 1913 prices stays near 1.08 for
+  1850–1890, so it is not a price index.
+- The files name no sources for the groups; the book (_Deutschland in Daten_, 2015) was not read. figshare states no licence.
+
+| One Prussian thaler in 2019 dollars | 1800 | 1810 | 1817 | 1825 | 1840 | 1850 | 1855 | 1870 |
+| ----------------------------------- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
+| Before                              | 20.8 | 25.6 | 7.8  | 84.1 | 39.9 | 76.6 | 21.9 | 30.8 |
+| After                               | 29.2 | 27.5 | 26.8 | 37.9 | 35.7 | 34.5 | 26.0 | 27.6 |
+| By British prices                   | 12.4 | 12.3 | 12.4 | 14.0 | 14.4 | 16.9 | 13.8 | 14.6 |
+
+The rest of the gap is steady, 1.8 to 2.7 times. Part of it is 1881–1913, where the official index is of food only and rises 1.35 times; the
+eight groups rise 1.18 and Macrohistory 1.22. So the note that "no wider index exists before 1914" is too strong, and the groups could
+replace it. Pfister's table also runs back to 1500 and could give Germany's older money its own prices. Neither is done.
+
+**Japan (unchanged).** 2.5 to 4.5 times over 1873–1913, and 3.0 and 4.9 in 1925 and 1935, so 1873–95 doesn't stand out.
+The likely reasons are an inference: low prices for the exchange rate, and silver's fall against gold. No second index for these years was found.
+
+**France, 1590 (unchanged).** The index is of Paris, which was under siege that year (from general knowledge; no source read for it): 363 in 1590 and 451 in 1591, on 1570 = 100, and 225 by 1593.
 
 ## Scotland's prices, 1547–1707: a basket in place of bear (2027-01-02, R-192)
 

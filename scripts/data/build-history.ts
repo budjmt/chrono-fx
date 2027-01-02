@@ -466,6 +466,8 @@ const SHORT: Record<string, string> = {
 	seemhn: 'the south-east European central banks’ data volume',
 	'oenb-cpi': 'the Austrian central bank',
 	'diaz-wagner-cpi': 'Díaz and Wagner',
+	'rahlf-2015': 'Metz',
+	'pfister-2010': 'Pfister',
 	'san-luis-ipc': 'San Luis province',
 	'cendas-basket': 'Cendas-FVM',
 	'oenb-dinar': 'The Austrian central bank study',

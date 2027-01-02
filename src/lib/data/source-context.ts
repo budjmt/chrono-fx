@@ -3625,11 +3625,23 @@ export const CONTEXT: Record<
 		context:
 			'Official Hungarian consumer prices for 1953–71, and the comparison of 1938 with the forint’s opening prices in 1946 that carries prices across the hyperinflation. For 1946–52 it gives three years, between which Clio Infra’s changes are fitted (C).'
 	},
+	'rahlf-2015': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'German prices by Rainer Metz. For 1850–1880 the app weights his eight groups of goods, from food to rent, by what people consumed in 1913; for 1834–1849 it uses his own index, mostly of food, whose averages move as Pfister’s do.'
+	},
+	'pfister-2010': {
+		group: 'prices',
+		tier: 'D',
+		context:
+			'What a basket of goods cost in German towns, in grams of silver. Used for 1800–1833, as averages of five years with equal steps between them, so single bad years don’t show.'
+	},
 	'bundesbank-ppe': {
 		group: 'prices',
 		tier: 'C',
 		context:
-			'What a mark would buy, for 1873–1880 (prices in Nuremberg) and 1914–1919, which the Bundesbank marks as highly uncertain. Printed to one decimal, so levels are rounded by up to 4%.'
+			'What a mark would buy, for 1914–1919, which the Bundesbank marks as highly uncertain. Printed to one decimal, so levels are rounded by up to 4%.'
 	},
 	'gi-irp': {
 		group: 'prices',

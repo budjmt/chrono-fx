@@ -11040,12 +11040,6 @@ export const CLIO_PRICE_RUNS: {
 	/** Its citations: one per source, where the base and the factor are in different books. */
 	rebase?: { year: number; factor: number; why: string; cites: Citation[] };
 }[] = [
-	{
-		economy: 'DE',
-		years: [1800, 1872],
-		joined: true,
-		why: 'Mostly food prices: where both have data (1873–1901) they swing more than twice as much from year to year as the Bundesbank’s index.'
-	},
 	// R-078: Clio's 1938–41 gives way to the national retail index, which four other series support.
 	{ economy: 'CN', years: [1857, 1936], joined: true },
 	{ economy: 'DZ', years: [1939, 1961] },

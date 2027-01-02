@@ -9440,6 +9440,35 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://bankofalbania.org/Publications/SEEMHN/SEEMHN_Data_Volume'
 		}
 	},
+	'rahlf-2015': {
+		id: 'rahlf-2015',
+		name: 'Rahlf (2015), German Time Series Dataset, chapter 14 (Metz): German consumer prices, 1834–1880',
+		url: 'https://doi.org/10.6084/m9.figshare.1450809.v1',
+		license: 'Open download, no licence stated; figures cited with attribution',
+		ref: {
+			type: 'dataset',
+			author: 'Rahlf, T. (Ed.)',
+			date: '2015',
+			title: 'German Time Series Dataset, 1834–2012',
+			container: 'figshare',
+			url: 'https://doi.org/10.6084/m9.figshare.1450809.v1'
+		}
+	},
+	'pfister-2010': {
+		id: 'pfister-2010',
+		name: 'Pfister (2010), Consumer prices and wages in Germany, 1500–1850: the price of a basket in silver, 1800–1850',
+		url: 'https://www.wiwi.uni-muenster.de/cqe/sites/cqe/files/CQE_Paper/CQE_WP_15_2010.pdf',
+		license: 'Working paper; figures cited with attribution',
+		ref: {
+			type: 'book',
+			author: 'Pfister, U.',
+			date: '2010',
+			title: 'Consumer prices and wages in Germany, 1500–1850',
+			detail: 'CQE Working Paper 15/2010, appendix 2.1, pp. 37–38',
+			publisher: 'University of Münster',
+			url: 'https://www.wiwi.uni-muenster.de/cqe/sites/cqe/files/CQE_Paper/CQE_WP_15_2010.pdf'
+		}
+	},
 	'diaz-wagner-cpi': {
 		id: 'diaz-wagner-cpi',
 		name: 'Díaz and Wagner (2008), Inflación y tipo de cambio, tables 2.2.1 and 4.1: Chilean consumer prices, 1810–1928 by year and from 1961 by month',

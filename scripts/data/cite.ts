@@ -2640,6 +2640,11 @@ export const DOCS: Record<
 		html: true
 	},
 	// The Russian pound in grams (R-024).
+	'rahlf-2015': {
+		citation: 'Rahlf, T. (Ed.). (2015). German Time Series Dataset, 1834–2012. figshare',
+		url: 'https://doi.org/10.6084/m9.figshare.1450809.v1',
+		text: 'https://api.figshare.com/v2/articles/1450809'
+	},
 	'gibson-smout-abstat2': {
 		citation:
 			'Gibson, A. J. S., & Smout, T. C. Scottish Economic History Database, 1550–1780, “Aberdeen Town Council Price Statutes; 1541 - 1701 (pt. 2)” (University of Exeter; http://www.ex.ac.uk/~ajgibson/scotdata/scot_database_home.html), archived 1997',
@@ -4238,6 +4243,14 @@ const lon = (edition: string, scan: string, offset: number): Book => ({
 
 export const BOOKS = {
 	// R-192. Its tables were read on the page images: several are printed sideways, which garbles the text.
+	// Working paper (R-192).
+	'pfister-2010': {
+		citation:
+			'Pfister, U. (2010). Consumer prices and wages in Germany, 1500–1850 (CQE Working Paper 15/2010). University of Münster',
+		url: 'https://www.wiwi.uni-muenster.de/cqe/sites/cqe/files/CQE_Paper/CQE_WP_15_2010.pdf',
+		file: '.cache/books/pfister-2010.pdf',
+		offset: 1
+	},
 	'gibson-smout-1995': {
 		citation:
 			'Gibson, A. J. S., & Smout, T. C. (1995). Prices, food and wages in Scotland, 1550–1780. Cambridge University Press',
