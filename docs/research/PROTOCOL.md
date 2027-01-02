@@ -83,11 +83,12 @@ are ready for review.
 | `docs/research/incoming/`                     | Add files. Annotate or move an existing file only when assigned its triage (§6). | Yes (triage) |
 | `docs/research/BACKLOG.md`                    | Own task’s workflow fields and handoff link, subject to §2                       | Yes          |
 | `docs/research/INDEX.md`                      | Add or update their own investigation's row                                      | Yes          |
+| `docs/research/SOURCE-ERRATA.md`              | Add rows for errors found in outside sources (§8)                                | Yes          |
 | Other `docs/` files, `README.md`, `TODO.md`   | No: propose edits in the handoff                                                 | Yes          |
 | `static/`, `src/`, `scripts/`, `e2e/`, config | Only with written authorization (below)                                          | Yes          |
 | `.cache/`                                     | Yes, per-task downloads and extracts (§9)                                        | Yes          |
 
-Default research writes are the investigator's own folder and its workflow fields above. Use built data
+Default research writes are the investigator's own folder, its workflow fields above and new rows in SOURCE-ERRATA.md. Use built data
 and app code as read-only evidence. Keep tables, derived scripts and proposed entries in the investigation.
 Use production builders only under the separate authorisation or test-and-restore rules in
 [AGENTS.md](../../AGENTS.md#commands). Keep the shared checkout's data, app, tests and configuration intact.
@@ -182,6 +183,9 @@ reports, files the user drops in, another tool's export. Everything there is **u
 - **Documents disagree with each other or with the data** (a backlog item marked open that the data shows done):
   note it in the handoff under "Documents to update". The data and the most recent dated pass win until Claude
   Code reconciles them.
+- **An outside source is wrong** (a misprint, a wrong unit, a repeated year, a date the law contradicts): add a row to
+  [SOURCE-ERRATA.md](SOURCE-ERRATA.md) in the same commit as the work that found it. Quote the source, give the evidence with its page,
+  and say whether the live source still has it. Keep clear errors apart from disagreements. Don't report it to the source: that is the user's decision.
 - **Two agents on one subject:** the earlier claim on `main` keeps the task; the other can take a dependent or
   verification task. Investigations never overwrite each other's files.
 

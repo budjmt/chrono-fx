@@ -42,7 +42,7 @@ machine-readable findings where practical, and provide actionable implementation
 
 1. **Keep production data and application code changes out of research assignments unless explicitly authorised.** That means
    `static/`, `src/`, `scripts/`, `e2e/`, the configuration files, and the authoritative documents listed
-   below (apart from your own task's entry in BACKLOG.md and row in INDEX.md, as PROTOCOL.md §4 allows). Authorization is given by the user, in writing, in the task's own file (its "Authorized writes" field)
+   below (apart from your own task's entry in BACKLOG.md, your row in INDEX.md and new rows in SOURCE-ERRATA.md, as PROTOCOL.md §4 allows). Authorization is given by the user, in writing, in the task's own file (its "Authorized writes" field)
    or in the request that started your session. Without it, propose the change in your report or handoff, with the
    exact file, entry and value, and Claude Code reviews it.
 2. **Evidence or nothing.** Every value, ratio, date or symbol comes from a named source, with a verbatim quote and
@@ -90,6 +90,7 @@ Do not commit, push, merge or publish changes unless authorized.
 | [docs/research/BACKLOG.md](docs/research/BACKLOG.md)                           | Research tasks with IDs, owners and status (drawn from the three above)                      |
 | [docs/research/PROTOCOL.md](docs/research/PROTOCOL.md)                         | How agents claim, carry out, hand over and integrate research                                |
 | [docs/research/OUTREACH.md](docs/research/OUTREACH.md)                         | Permissions and documents to request from outside parties (the user sends them)              |
+| [docs/research/SOURCE-ERRATA.md](docs/research/SOURCE-ERRATA.md)               | Errors found in outside sources (every agent adds; only the user reports them)               |
 
 ## Commands
 

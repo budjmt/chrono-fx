@@ -241,11 +241,12 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-200](#r-200) | Values for years before 1800 that have none                                      | P2  | done       | Claude Code | R-174                                        |
 | [R-201](#r-201) | The Łódź ghetto mark after May 1942                                              | P3  | open       |             |                                              |
 | [R-202](#r-202) | Cigarettes as money in US prisons after 1977                                     | P3  | open       |             |                                              |
-| [R-205](#r-205) | Log of errors found in outside sources                                           | P3  | claimed    | Claude Code |                                              |
+| [R-206](#r-206) | Wrong Wikipedia sentences that the app still quotes                              | P2  | open       |             | R-205                                        |
+| [R-205](#r-205) | Log of errors found in outside sources                                           | P3  | done       | Claude Code |                                              |
 | [R-204](#r-204) | Venezuela's prices in December 2017, and Scotland's rent and cloth, 1547–1707    | P3  | open       |             | R-192                                        |
 | [R-203](#r-203) | Lineage reasons from history, not from what the catalogue holds                  | P2  | claimed    | Claude Code | R-199                                        |
 
-Next free ID: **R-206**.
+Next free ID: **R-207**.
 
 ---
 
@@ -9091,13 +9092,39 @@ P3 · Suited to: any · Origin: [R-191](#r-191), kept by the user, 2027-01-02 ·
 - **Not wanted:** the shop's price alone, or the price of a smuggled carton where tobacco was banned ($200 to $500), which is contraband's and not a currency's.
 - **Acceptance:** at least one dated rate between prisoners, read in the source with page and quotation, and added at a tier; or the reason for leaving the years after 1977 out.
 
+<a id="r-206"></a>
+
+### R-206 · Wrong Wikipedia sentences that the app still quotes
+
+P2 · Suited to: Claude Code · Origin: [R-205](#r-205), 2027-01-02 · No brief
+
+The app's rates and ratios for these are right. But its built text (`static/data/core/details.json`, 2027-01-02) still has the wrong sentence, in an article's lead, a quotation or an extra passage.
+Two are in `history.json` as well.
+
+| Currency       | The sentence                                                                     | What it should be                               | [Log](SOURCE-ERRATA.md) |
+| -------------- | -------------------------------------------------------------------------------- | ----------------------------------------------- | ----------------------- |
+| `X-NFP`        | "was equal to sterling" (lead)                                                   | £120 to £100 sterling                           | WP-15                   |
+| `TPE`          | "5.6 escudos = 1 pataca", "between 1959 and 1976" (lead)                         | 6.25, from 1960                                 | WP-11                   |
+| `ILS`          | "in use since 1 January 1986" (lead)                                             | 4 September 1985, which the page quotes too     | WP-13                   |
+| `X-SKS`        | 11.62 from "1 October 1940" (lead)                                               | from 4 April 1939                               | WP-19                   |
+| `X-UZV`        | "issued until 1873" (lead)                                                       | silver struck until 1892                        | WP-24                   |
+| `X-XBH`        | "instead of 4.8 grams" (quotation)                                               | at most 4.45 g                                  | WP-14                   |
+| `X-VNH`        | "1 1951 đồng = 100 1946 đồng" (extra)                                            | 10                                              | WP-23                   |
+| `BGO`, `BGM`   | 143.25 leva in March 1947; 9.52 in 1957 (quotations)                             | 286.50; 6.80 to 1961                            | WP-18, WP-28            |
+| `LRD`, `X-LRL` | "adopted the British West African pound" (quotation, extra, and the link's note) | sterling coin; [R-203](#r-203) is on it         | WP-2                    |
+| `MAD`          | "16 October 1960" (quotation)                                                    | a disagreement: the link's note already says so | WP-29                   |
+
+- **Check first** which of these a page shows, and whether R-203 has settled Liberia.
+- **Accept when:** each is left out (`GARBLED` in `build-details.ts`), or stands beside a line that corrects it, as Luxembourg's does.
+
 <a id="r-205"></a>
 
 ### R-205 · Log of errors found in outside sources
 
 P3 · Suited to: Claude Code · Origin: the user, 2027-01-02 · No brief
 
-**Claimed 2027-01-02 by Claude Code.**
+**Done 2027-01-02 by Claude Code** (commit `R-205: …`): [SOURCE-ERRATA.md](SOURCE-ERRATA.md), 206 entries, 163 of them clear errors and 43 disagreements or conventions. 63 clear errors were seen in the live source that day.
+70 couldn’t be checked live, among them all of Clio Infra’s and the World Bank’s prices, and 30 are in print. Nothing has been reported. PROTOCOL.md §8 has the rule for adding to it. What the app still quotes is [R-206](#r-206).
 
 Errors found in the sources the app uses are recorded only in scattered reports, notes and code comments.
 
