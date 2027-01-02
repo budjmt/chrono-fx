@@ -2,6 +2,7 @@
  * Hand-curated corrections and enrichments layered over CLDR.
  * Keep entries small and sourced where possible.
  */
+import { CAPSULE_DIARY, CAPSULE_MONEY, STAFFORD_2024 } from './sources/prison-money.js';
 import type {
 	CurrencyKind,
 	EconomyId,
@@ -876,6 +877,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-ISV': ['IS'], // R-144
 	'X-MBV': ['CA', 'US'], // the Hudson's Bay Company's lands and the Columbia (R-144)
 	'X-LBN': ['GB'], // R-147
+	'X-GBV': ['GB'], // R-191
 	'X-ETS': ['ET'], // R-146
 	'X-NGM': ['NG'], // R-146
 	'X-UGC': ['UG'], // R-166
@@ -15799,6 +15801,7 @@ export const FLAG_NOT_ICON = new Set(['SUR', 'X-SUB', 'X-SUL']);
  * no flag of their own that can be shown. Unlike FILED_UNDER, which also drops the country's notation.
  */
 export const NO_FLAG: Record<string, string> = {
+	'X-GBV': 'what prisoners use among themselves, not the state’s money', // R-191
 	'X-AUC': 'the British colony of New South Wales, not the Commonwealth of Australia',
 	'X-CWP': 'the Dutch colony, not the Curaçao of 2010', // R-136
 	'X-PEC': 'Prince Edward Island, which joined Canada in 1873',
@@ -15888,6 +15891,10 @@ export const ISSUED_BY: Record<string, { text: string; cites: Citation[] }> = {
 				'equitable labour exchanges established in England between 1832 and 1834 by Robert Owen and his followers'
 			)
 		]
+	},
+	'X-GBV': {
+		text: 'No one: sold by prison shops as a vape refill, and used as money by prisoners',
+		cites: [CAPSULE_MONEY]
 	},
 	// R-171
 	'X-CNC': {
@@ -16472,6 +16479,12 @@ const DEBEN_NOTATION: CuratedNotation = {
 	)
 };
 export const NOTATIONS: Record<string, CuratedNotation> = {
+	// R-191
+	'X-GBV': {
+		position: 'after',
+		space: true,
+		cite: CAPSULE_DIARY('An innocent transaction would be a box (three vape caps) for a haircut.')
+	},
 	// R-057
 	'X-CNB': {
 		position: 'after',
@@ -26039,6 +26052,15 @@ export const CITED_SYMBOLS: Record<
 			'ΦΟΙΝΙΚΕΣ 5 ΠΕΝΤΕ'
 		),
 		note: 'The unit’s name, in the plural and in capitals as the note prints it. No Greek print of these years with a shorter form has been found.'
+	},
+	// R-191
+	'X-GBV': {
+		symbol: 'caps',
+		cite: CAPSULE_DIARY(
+			'They serve as the basic unit of currency for almost all transactions in a jail.'
+		),
+		also: STAFFORD_2024('caps priced at £2.60'),
+		note: 'The word prisoners and their newspaper use for them.'
 	},
 	// R-057
 	'X-LBN': {

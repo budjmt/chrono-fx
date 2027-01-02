@@ -522,6 +522,7 @@ it('draws a unit of account over the countries that shared it', () => {
 	expect(names('X-TRR', 1977)).toHaveLength(10);
 	expect(Object.keys(map.notes).sort()).toEqual([
 		'X-EUA',
+		'X-GBV',
 		'X-KGK',
 		'X-TRR',
 		'X-XHO',

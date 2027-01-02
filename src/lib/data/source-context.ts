@@ -1330,6 +1330,12 @@ export const CONTEXT: Record<
 		tier: 'D',
 		context: 'The Made Beaver in 1889–94, about 50 cents.'
 	},
+	'hmpps-capsules': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The vape capsules prisoners in England and Wales use as money, 2017–26: what the prison shop charges for them.'
+	},
 	'podmore-1907': {
 		group: 'fx',
 		tier: 'C',

@@ -2379,6 +2379,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://publications.gc.ca/collections/collection_2021/parl/x12-3/X12-3-10-1890-eng.pdf'
 		}
 	},
+	'hmpps-capsules': {
+		id: 'hmpps-capsules',
+		name: 'HM Prison and Probation Service, prices of the prison shop (vape capsules, 2017–2026), with letters to Inside Time for 2018 and 2024',
+		url: 'https://www.gov.uk/government/publications/items-prisoners-can-buy-in-prison-national-product-list',
+		license:
+			'Crown copyright, Open Government Licence v3.0; © Inside Time: figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'HM Prison and Probation Service',
+			title: 'Items prisoners can buy in prison: national product list',
+			container: 'GOV.UK',
+			url: 'https://www.gov.uk/government/publications/items-prisoners-can-buy-in-prison-national-product-list',
+			retrieved: '2027-01-01'
+		}
+	},
 	'podmore-1907': {
 		id: 'podmore-1907',
 		name: 'Podmore, Robert Owen (1907): what the labour exchange took for its notes, 1832',

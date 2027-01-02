@@ -8545,5 +8545,6 @@ The user's rule: none is added without an exchange rate, against a commodity if 
 - **Still open:** the pages of the Łódź Chronicle and Poznański's diary that the rates come from; _Monthly Labor Review_, July 1935, pp. 45–53, for scrip; the weight of Oflag 79's loaf; a cigarette's price in pounds or Reichsmarks in any camp; a German order or catalogue for the Lagermark's rate; whether a vape capsule passes below its shop price.
 - **Prisons, 2027-01-01:** a mackerel pouch cost $0.95 to $1.40 at US federal prison shops, 2010–2026, with no trend to speak of. Vape capsules in England and Wales have a national shop price: £1.33 in 2017, £0.96 in 2024 and 2026. Tobacco is priced in Portugal (2023) and Western Australia (2015, 2021). The Lagermark was officially one Reichsmark, and Culion's coins were at par with the peso.
 - **Decided by the user, 2027-01-01:** the Made Beaver and the labour note are company or private money, a new kind (`private`).
-- **For the user:** which of these, if any, to add to the app.
+- **Added 2027-01-01, as the user asked:** the vape capsule of English and Welsh prisons (`X-GBV`), 2017–2026, D.
+- **For the user:** which of the others, if any, to add to the app.
 - **Acceptance:** for each money, rates read in the source with page and quotation, and a tier, or the reason for leaving it out; the Łódź mark reviewed for sensitivity before it is added.

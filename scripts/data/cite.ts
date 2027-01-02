@@ -3941,6 +3941,13 @@ export const DOCS: Record<
 		text: 'https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Labour_Exchange',
 		html: true
 	},
+	'jayes-2023': {
+		citation:
+			'Jayes, L., Waddingham, J., Britton, J. and Murray, R. (2023). A Qualitative Study of the Implementation and Continued Delivery of Complete and Partial Smoke-Free Policies Across England’s Prison Estate. Nicotine & Tobacco Research 25(6)',
+		url: 'https://doi.org/10.1093/ntr/ntac296',
+		text: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10202636/',
+		html: true
+	},
 	'podmore-1907-2': {
 		citation: 'Podmore, F. (1907). Robert Owen: A Biography, vol. 2. London: Hutchinson, p. 408',
 		url: 'https://archive.org/details/robertowenbiogra02podm',

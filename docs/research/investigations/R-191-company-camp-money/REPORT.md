@@ -1,6 +1,6 @@
 # R-191: Company scrip, camp money and prison money that have an exchange rate
 
-2027-01-01, Claude Code. Nothing has been added to the app.
+2027-01-01, Claude Code. The vape capsule has been added to the app (`X-GBV`), as the user asked. Nothing else has.
 
 **Question.** Which of these monies have a dated rate against a national currency, or failing that against a commodity? The user's rule (2027-01-01): none is added without one.
 
@@ -11,7 +11,7 @@
 | Łódź ghetto mark, 1940–44                                 | Yes, against the Reichsmark: 1940–42 and 1944       | Add, once the printed Chronicle has been checked         |
 | US coal scrip                                             | 1890; 1934 at second hand; two undated              | Possible, D: find the 1935 article first                 |
 | Mackerel and stamps, US federal prisons                   | Yes, 2010–2026, in dollars                          | Possible, D: a commodity, not a scrip                    |
-| Vape capsules, English and Welsh prisons                  | Shop price, 2017–2026, in pounds                    | Possible, D: the same price in every public prison       |
+| Vape capsules, English and Welsh prisons                  | Shop price, 2017–2026, in pounds                    | Added, D: the same price in every public prison          |
 | Tobacco, prisons in Portugal and Western Australia        | Shop price: 2023 in euros; 2015 and 2021 in dollars | Possible, D: a commodity                                 |
 | Lagermark, German camps for prisoners of war, 1939–44     | 1 Reichsmark, 2 złoty: official, at second hand     | Possible, C, once an order or a catalogue is read        |
 | Culion leper colony’s coins, Philippines                  | At par with the peso, 1925                          | Possible, B: state money, not private                    |
@@ -117,7 +117,7 @@ Cash or goods for a dollar of scrip. At the company's own store it was worth its
 | 2024-04 | £2.89    | £0.96                 | [Letter from Stafford](https://insidetime.org/mailbag/why-the-difference/), confirmed in the editor's note; £2.20 at Barlinnie, Scotland                        |
 | 2026-12 | £2.89    | £0.96                 | [National product list, winter 2026](https://www.gov.uk/government/publications/items-prisoners-can-buy-in-prison-national-product-list); two flavours at £2.00 |
 
-- The national list fixes one price for all public prisons, and is published each quarter since December 2025. That makes this the best-documented modern case. No source says whether a capsule passes below its shop price.
+- The national list fixes one price for all public prisons, and has been published since December 2025: the lists of winter 2025 and spring 2026 have the same £2.89. That makes this the best-documented modern case. No source says whether a capsule passes below its shop price.
 - **Tobacco after the ban** was contraband: about £500 for a 30 g pouch, "which costs a tenner out there" ([_Prison Service Journal_ 254](https://www.crimeandjustice.org.uk//sites/default/files/PSJ%20254%2C%20Harm%20reduction.pdf), May 2021, PDF p. 4).
 
 **Portugal: tobacco by the ounce.** "What counts as exchange value is the price of an ounce in euros (roughly €7.00–€8.50)"; a pack is about €5, from a carton at €50 (Lopes, ["Behind bars"](https://doi.org/10.3989/arbor.2025.813.2893), _Arbor_ 201(813), 2025, pp. 8–9, CC BY 4.0; 73 interviews in five prisons, June–November 2023). He also finds "no stabilised pricing systems" (p. 11). This is the one study that says the shop's price is the value in exchange.

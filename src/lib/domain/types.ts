@@ -18,7 +18,10 @@ export type Tier = 'A' | 'B' | 'C' | 'D' | 'E';
 
 export type Region = 'africa' | 'americas' | 'asia' | 'europe' | 'oceania' | 'international';
 
-/** `private`: issued by a company or a society, not a state (the Made Beaver, the labour note). */
+/**
+ * `private`: issued by a company or a society, not a state (the Made Beaver, the labour note), or a
+ * good that people made their own money, beside the state's (prisoners' vape capsules).
+ */
 export type CurrencyKind =
 	'national' | 'union' | 'colonial' | 'private' | 'account' | 'other' | 'digital';
 

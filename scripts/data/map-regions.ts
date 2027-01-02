@@ -1869,6 +1869,11 @@ export const MEMBERS: Record<
 
 /** What an area stands for, said beside the map, for a currency that isn't shared as those are. */
 export const AREA_NOTES: Record<CurrencyId, MapNote> = {
+	'X-GBV': {
+		text: 'Shown over the whole United Kingdom, which this map doesn’t divide, but used only inside prisons. The evidence of their use as money is from England, and the prices are those of England and Wales. This app has no figures for Scotland or Northern Ireland, which have their own prison services.',
+		source: 'Jayes and others (2023)',
+		url: 'https://doi.org/10.1093/ntr/ntac296'
+	},
 	'X-KGK': {
 		text: 'Shown over today’s Kyrgyzstan, as the map has no borders for the Kyrgyz of the 1850s. Travellers around Issyk-Kul and to its east saw goods priced in sheep, and the losses of a feud, people among them, reckoned in sheep. Coins were used a little, mostly those of Kokand.',
 		source:
@@ -2369,6 +2374,7 @@ export const SOMEWHERE_IN: Record<CurrencyId, true | string[]> = {
 	'X-DEY': true, // the old Saxons' borders aren't those of today's states
 	'X-IDJ': true,
 	'X-MBV': true,
+	'X-GBV': true, // inside prisons only (R-191)
 	// Portugal held little of the inland, and cowries went beside sterling, marks and gold dust (Chalmers 1893,
 	// pp. 212–217; the user, 2026-12-26)
 	'X-AOM': true,

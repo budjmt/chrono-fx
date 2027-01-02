@@ -35,6 +35,7 @@ import {
 } from './american-goods.js';
 import { ERCKMANN, FALUS_MATHEWS, GODARD, LEARED, NASIRI, WINDUS } from './missing-currencies.js';
 import { CHUMASH_TRADE, DENTALIUM_MONEY, DENTALIUM_STRINGS } from './american-goods-more.js';
+import { CAPSULE_DIARY, CAPSULE_TRIALS } from './prison-money.js';
 import { HANSEN_WANG, TAN_HORSES } from './rice-silk.js';
 import { GOODS_HISTORIES } from './goods-histories.js';
 import { OLDER_HISTORIES, OLDER_LANGUAGES } from './older-money.js';
@@ -189,6 +190,25 @@ const LUXEMBOURG_1940: Citation = {
 };
 
 export const HISTORIES: History[] = [
+	// R-191
+	{
+		id: 'X-GBV',
+		excerpts: [
+			en(
+				doc('jayes-2023', [
+					'Our findings suggest that e-cigarette capsules have replaced tobacco as a form of currency in English prisons.',
+					'As other jurisdictions with complete smoke-free policies have found, removing tobacco from a penal system does not eliminate its use as a currency and the associated issues altogether, instead a monetary value is placed upon something else deemed useful or desirable to prisoners'
+				])
+			),
+			en(CAPSULE_TRIALS),
+			en(
+				CAPSULE_DIARY([
+					'They serve as the basic unit of currency for almost all transactions in a jail.',
+					'An innocent transaction would be a box (three vape caps) for a haircut.'
+				])
+			)
+		]
+	},
 	// R-138
 	{
 		id: 'X-ESR',

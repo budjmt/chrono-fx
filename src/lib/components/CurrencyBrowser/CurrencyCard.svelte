@@ -23,7 +23,8 @@
 
 	/** What its countries are: who issued it, where it was used, or today's name for the place. */
 	export function issuersLabel(c: Currency): string {
-		if (c.issuers.length > 1) return 'Used in';
+		// A company's or a people's own money isn't issued by the country it was used in.
+		if (c.issuers.length > 1 || c.kind === 'private') return 'Used in';
 		return c.placeToday ? 'Place today' : 'Issuer';
 	}
 

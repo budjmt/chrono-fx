@@ -7095,3 +7095,15 @@ Norges Bank's page dates the Count's Feud "1833–1836" by a slip for 1533–153
 **Still open.** `X-ITE`: three more books on Venice in 1848–49 don't say which lira the _lire correnti_ were. One
 (_Venezia nel 1848 e 1849_, 1851) counts the treasury in Austrian lire, at about 85 centimes of a franc.
 Journal de Monaco and gouv.mc refuse scripts.
+
+## Vape capsules in the prisons of England and Wales (R-191, 2027-01-01)
+
+`X-GBV`, 2017–2026, in sterling, all D (`prison-money.ts`). The user asked for it, as it has a dated rate.
+
+- **Rates:** a third of the prison shop's price for a box of three. £3.99 in November 2017 (the prison service's factsheet) and April 2018 (a letter in _Inside Time_); £2.89 in April 2024 (the editor's note to another letter), and in the national product lists of winter 2025 and of spring and winter 2026. Two flavours at £2.00 give the range of 2025–26. 2019–23 is joined, E: the year the price fell wasn't found.
+- **Why D:** the shop's price is official, but no source says what a capsule passes for between prisoners.
+- **That it is money:** Jayes and others (2023), from interviews with 28 staff and officials in 2019, and an anonymous prisoner in _The Telegraph_, 23 September 2024.
+- **Kind:** `private`, so it is never taken for Britain's own money, in `build-history.ts` or `build-household.ts`.
+- **2026 is its last year only because it has no daily rate.** Add a year when a new product list is out. The app therefore calls it historical, and a note says that it is still in use.
+- **Licences:** the factsheet and the lists are Crown copyright (Open Government Licence v3.0); the study is CC BY 4.0; _Inside Time_ and _The Telegraph_ are quoted briefly.
+- **No picture:** the only British one found is the maker's branded pack, in the factsheet.

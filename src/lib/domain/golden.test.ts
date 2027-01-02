@@ -348,6 +348,21 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 		expect(run(1, 'X-LBN', 1835, 'GBP', 1835, 'cti').ok).toBe(false);
 	});
 
+	it('a vape capsule at the prison shop’s price, a third of a box', () => {
+		for (const y of [2017, 2018]) near(of('X-GBV', y, 'GBP'), 3.99 / 3, 1e-4);
+		for (const y of [2024, 2025]) near(of('X-GBV', y, 'GBP'), 2.89 / 3, 1e-4);
+		// 2026 is a past year once the rates are of 2027.
+		const pin = { year: 2026 };
+		const later = convert(
+			{ amount: 1, from: { currency: 'X-GBV', pin }, to: { currency: 'GBP', pin }, method: 'cti' },
+			{ ...ctx, snapshot: { ...snapshot, date: '2027-01-02' } }
+		);
+		near(amount(later), 2.89 / 3, 1e-4);
+		expect(run(1, 'X-GBV', 2024, 'GBP', 2024, 'cti')).toMatchObject({ tier: 'D' });
+		expect(run(1, 'X-GBV', 2021, 'GBP', 2021, 'cti')).toMatchObject({ tier: 'E' });
+		expect(run(1, 'X-GBV', 2016, 'GBP', 2016, 'cti').ok).toBe(false);
+	});
+
 	it('Ethiopia’s salt bars at Gondar, in Maria Theresa thalers', () => {
 		const bars = { 1769: 8, 1814: 15, 1818: 8, 1830: 18.5, 1833: 25, 1836: 20, 1841: 32.5 };
 		const later = { 1862: 30, 1874: 9.5, 1879: 10, 1881: 20, 1900: 5.5, 1929: 6 };

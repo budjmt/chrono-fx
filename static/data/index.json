@@ -1,16 +1,16 @@
 {
 	"files": {
 		"core/catalog.json": {
-			"version": "cldr-49.0.0-1257322c2ac9",
-			"bytes": 1763803
+			"version": "cldr-49.0.0-3e0e0193a26f",
+			"bytes": 1765163
 		},
 		"core/details.json": {
-			"version": "details-751a0b18e992",
-			"bytes": 1455281
+			"version": "details-6c0fb60cc482",
+			"bytes": 1457688
 		},
 		"core/history.json": {
-			"version": "history-36a1524fc8da",
-			"bytes": 8186462
+			"version": "history-d508715181c5",
+			"bytes": 8190876
 		},
 		"core/household.json": {
 			"version": "household-aa7d91d7c3b1",
@@ -21,8 +21,8 @@
 			"bytes": 196551
 		},
 		"core/summary.json": {
-			"version": "summary-c38408e670e2",
-			"bytes": 303396
+			"version": "summary-bed23eddb939",
+			"bytes": 303488
 		},
 		"map/1500.json": {
 			"version": "map-381e4dd7d5f5",
@@ -45,16 +45,16 @@
 			"bytes": 1484285
 		},
 		"map/places.json": {
-			"version": "map-8f854770b456",
-			"bytes": 112122
+			"version": "map-1345b8213448",
+			"bytes": 112144
 		},
 		"map/today.json": {
 			"version": "map-edc3d2cdec5d",
 			"bytes": 1477224
 		},
 		"map/use.json": {
-			"version": "map-efd05094d2e8",
-			"bytes": 114546
+			"version": "map-156d6fac9e85",
+			"bytes": 114970
 		},
 		"packs/asset-map.json": {
 			"version": "asset-map-390d4829e1cd",

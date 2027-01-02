@@ -2,6 +2,7 @@
  * Notes on a currency's data that no single rate carries, such as why its first years have no
  * rate, shown in its details (Details.notes).
  */
+import { CAPSULE_DEBT, CAPSULE_MONEY } from './prison-money.js';
 import { GORDUS } from './ancient.js';
 import { CATTLE_MONEY_QUOTES, RIGVEDA_DATE, SAXON_WARS } from './cattle-money.js';
 import type { CurrencyId, CurrencyNote } from '../../../src/lib/domain/types.js';
@@ -205,6 +206,12 @@ const MEXICO_DOLLAR_1809 = read(
 );
 
 export const NOTES: Note[] = [
+	// R-191
+	{
+		id: 'X-GBV',
+		text: 'Capsules took tobacco’s place as money when smoking was banned in closed prisons. Staff and officials told researchers in 2019 that debt and bullying, known before with tobacco, came with capsules too; no prisoners were interviewed. The value here is the prison shop’s price: no record was found of what a capsule passes for between prisoners. They are still in use, and 2026 is the last year with a price here.',
+		cites: [CAPSULE_MONEY, CAPSULE_DEBT]
+	},
 	// Cattle as money: why each is a currency of its own, and how they are tied together (R-181).
 	{
 		id: 'X-XOX',
