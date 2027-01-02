@@ -6,18 +6,18 @@
 
 ## Findings
 
-| Money                                                     | Dated rates                                         | Recommendation                                           |
-| --------------------------------------------------------- | --------------------------------------------------- | -------------------------------------------------------- |
-| Łódź ghetto mark, 1940–44                                 | Yes, against the Reichsmark: 1940–42 and 1944       | Add, once the printed Chronicle has been checked         |
-| US coal scrip                                             | Yes, in dollars: 1890, about 1908, 1934             | Added, D: a typical price for many companies' scrip      |
-| Mackerel and stamps, US federal prisons                   | Yes, 2010–2026; trades below it                     | Added, D, at what each passed for                        |
-| Vape capsules, English and Welsh prisons                  | Shop price, 2017–2026, in pounds                    | Added, D: the same price in every public prison          |
-| Tobacco, prisons in Portugal and Western Australia        | Shop price: 2023 in euros; 2015 and 2021 in dollars | Possible, D: a commodity                                 |
-| Lagermark, German camps for prisoners of war, 1939–44     | 1 Reichsmark, printed on the voucher                | Possible, B: a conversion equals the Reichsmark's        |
-| Culion leper colony’s coins, Philippines                  | At par with the peso, 1925                          | Possible, B: state money, not private                    |
-| Cigarettes and the Bully Mark, in Radford’s camp, 1944–45 | Against goods only: a loaf, in both                 | Possible, E or D, through bread: needs the loaf’s weight |
-| British truck: tickets, lines, goods                      | 1872, for goods; tickets at second hand             | Hold: no common unit                                     |
-| Cigarettes: Carandiru 2001, Urals 2020                    | One figure each, second hand                        | Hold                                                     |
+| Money                                                     | Dated rates                                                                   | Recommendation                                        |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Łódź ghetto mark, 1940–44                                 | Yes, against the Reichsmark: 1940–42 and 1944                                 | Add, once the printed Chronicle has been checked      |
+| US coal scrip                                             | Yes, in dollars: 1890, about 1908, 1934                                       | Added, D: a typical price for many companies' scrip   |
+| Mackerel and stamps, US federal prisons                   | Yes, 2010–2026; trades below it                                               | Added, D, at what each passed for                     |
+| Vape capsules, English and Welsh prisons                  | Shop price, 2017–2026, in pounds                                              | Added, D: the same price in every public prison       |
+| Tobacco, prisons in Portugal and Western Australia        | Shop price: 2023 in euros; 2015 and 2021 in dollars                           | Possible, D: a commodity                              |
+| Lagermark, German camps for prisoners of war, 1939–44     | 1 Reichsmark, printed on the voucher                                          | Possible, B: a conversion equals the Reichsmark's     |
+| Culion leper colony’s coins, Philippines                  | At par with the peso, 1925                                                    | Possible, B: state money, not private                 |
+| Cigarettes and the Bully Mark, in Radford’s camp, 1944–45 | Against bread: a loaf of 1,500 g, 45 pfennigs at the official price (derived) | Hold: prisoners couldn't buy at that price; E at best |
+| British truck: tickets, lines, goods                      | 1872, for goods; tickets at second hand                                       | Hold: no common unit                                  |
+| Cigarettes: Carandiru 2001, Urals 2020                    | One figure each, second hand                                                  | Hold                                                  |
 
 ## Łódź ghetto mark
 
@@ -61,7 +61,7 @@ What a dollar of scrip sold for in cash. At the company's own store it was "alwa
 - **Values used (derived, the middle of each range):** $0.75 in 1890, $0.75 in 1908 (0.65–0.85), $0.80 in 1934 (0.75–0.85 as the usual range). D: each company's scrip was its own, and one entry stands for a typical price. The years between are joined, E.
 - **Selling was often forbidden:** "In a majority of communities the selling of scrip is not allowed" (Immigration Commission, p. 202).
 - **The discount isn't the company store's mark-up.** Fishback: miners sold scrip for cash to buy services the company didn't offer. Food cost 2.1 to 10.4 percent more at company stores in 1934 (_Monthly Labor Review_, p. 53).
-- **No rate found for the 1910s or 1920s.** The Colorado hearings of 1914 have scrip cashed "at saloons at a discount" by hearsay, with no figure (p. 1799). The Coal Commission's report (1925) was not read.
+- **No rate found for the 1910s or 1920s.** The Colorado hearings of 1914 have scrip cashed "at saloons at a discount" by hearsay, with no figure (p. 1799). Two accounts of West Virginia describe scrip with no resale price: Lane, [_Civil War in West Virginia_](https://archive.org/details/civilwarinwestv00lane) (1921), pp. 26–28, and the Children's Bureau's [report of 1923](https://archive.org/details/welfareofchildre00unit), p. 72, where about four fifths of the families asked used scrip and some were "constantly 'scrip bound'". The Coal Commission's report (1925) was not found on archive.org.
 
 ## US federal prisons
 
@@ -209,7 +209,10 @@ Radford (1945), _Economica_ 12(48), pp. 189–201, [read in full](https://gwern.
 | March 1945        | an eighth of a tin of Klim: 5 cigarettes, or 6.2 Bully Marks | diary, pp. 55, 71 |
 
 - **The two agree.** From the diary a Bully Mark was 0.8 of a cigarette by the Klim and 0.73 by the loaf (derived). Radford says four-fifths and falling.
-- **So a value in bread is possible:** a cigarette at a fortieth to a thirty-third of a loaf in early 1945, E or D. It needs the loaf's weight. It is a famine price, so it says little of 1944.
+- **The loaf weighed 1,500 grams (derived).** From 19 February 1945 the bread ration was 250 grams a day, given out as "2/3 loaf on Monday and ½ Thursday" (diary, p. 36), and in March the weekly issue was "the loaf and 1/6" (p. 48). So 1,750 grams is seven sixths of a loaf. One entry calls two thirds of a loaf a "lb" (p. 15), which would make it about 680 grams; that doesn't fit the ration, and is set aside.
+- **So in bread,** a cigarette was about 38 to 45 grams, and a Bully Mark 33 grams, in February and March 1945 (derived).
+- **In money, at the official price:** bread cost 30 pfennigs a kilogram in Brunswick on 15 May 1944 ([_Wirtschaft und Statistik_ 1944, no. 6](https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/DEAusgabe_derivate_00001106/Wirtschaft_und_Statistik-1944-06.pdf), p. 95, read from the page image), so a loaf was 45 pfennigs. That makes a Bully Mark 1.0 pfennig, and a cigarette 1.1 to 1.4 (derived).
+- **Recommendation: hold.** The price was a rationed one, at which prisoners couldn't buy. The camp was starving, so bread was dear there against everything else. A value in pfennigs would look exact and mean little. It says nothing of 1944.
 
 ## British truck
 

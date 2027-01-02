@@ -8648,7 +8648,7 @@ P3 · Suited to: any · Origin: the user, 2027-01-01 · No brief · [Report](inv
 The user's rule: none is added without an exchange rate, against a commodity if need be. The spec leaves out private currencies "unless trivially available", so each needs the user's yes.
 
 - **Found 2027-01-01:** the Łódź ghetto mark has dated rates against the Reichsmark, 1940–42 and 1944, at second hand. US coal scrip sold at about 75 cents on the dollar. Mackerel and stamps in US federal prisons have dollar values, 2010–2026. Radford's camp, probably Oflag 79 rather than Stalag VII-A, has prices in goods only: a loaf was about 40 cigarettes or 45 Bully Marks in early 1945. British truck has no common unit.
-- **Still open:** the pages of the Łódź Chronicle and Poznański's diary that the rates come from; the weight of Oflag 79's loaf; a cigarette's price in pounds or Reichsmarks in any camp; a scrip price of the 1910s or 1920s.
+- **Still open:** the pages of the Łódź Chronicle and Poznański's diary that the rates come from; a cigarette's price in pounds or Reichsmarks in any camp; a scrip price of the 1910s or 1920s.
 - **Prisons, 2027-01-01:** a mackerel pouch cost $0.95 to $1.40 at US federal prison shops, 2010–2026, with no trend to speak of. Vape capsules in England and Wales have a national shop price: £1.33 in 2017, £0.96 in 2024 and 2026. Tobacco is priced in Portugal (2023) and Western Australia (2015, 2021). The Lagermark was officially one Reichsmark, and Culion's coins were at par with the peso.
 - **Decided by the user, 2027-01-01:** the Made Beaver and the labour note are company or private money, a new kind (`private`).
 - **Added 2027-01-01, as the user asked:** the vape capsule of English and Welsh prisons (`X-GBV`), 2017–2026, D.
@@ -8656,6 +8656,7 @@ The user's rule: none is added without an exchange rate, against a commodity if 
 - **Added 2027-01-01, as the user asked:** mackerel pouches (`X-USR`, 2004–2025) and stamps (`X-USP`, 2004–2024) of US federal prisons, D, at those values.
 - **Coal scrip and the Lagermark, 2027-01-01:** a dollar of scrip sold for 75 cents in 1890, 65 to 85 about 1908 and 75 to 85 in 1934, all read in the source, so it can be added at D. The Lagermark's voucher is itself for 1 Reichsmark. The Łódź books are on archive.org for loan only.
 - **Added 2027-01-01, as the user asked:** US coal company scrip (`X-UST`, 1890–1934), D, at what a dollar of it sold for in cash.
+- **Oflag 79's loaf, 2027-01-01:** 1,500 grams, from the diary's rations. At Brunswick's official bread price a Bully Mark was about 1 pfennig and a cigarette 1.1 to 1.4, but prisoners couldn't buy at it, so the report says to hold.
 - **For the user:** which of the others, if any, to add to the app.
 - **Acceptance:** for each money, rates read in the source with page and quotation, and a tier, or the reason for leaving it out; the Łódź mark reviewed for sensitivity before it is added.
 
