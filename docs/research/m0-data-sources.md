@@ -7337,3 +7337,20 @@ Journal de Monaco and gouv.mc refuse scripts.
 - **Afterwards** the gulden's own prices are under three times the British result in 1804, 1830 and 1854.
 - Tiers are unchanged: C to 1819, B from 1820. 1811 is D for its own dates, as prices in paper rose 2.4 times in it, and C for an amount that only passes through it. The rule for high inflation no longer finds the year by itself, since the index steps down there with the unit, so it is named (`AUSTRIA_HIGH_YEAR`).
 - **On the timeline:** 1811 was there, and now says that five paper gulden became one. Two events are added: the rate of 2½ to the silver gulden, held from 1820 (p. 81, note 1 to table 8), and the gulden of Austrian currency of 1858, 45 to 500 g of fine silver (Conant 1915, p. 233). 1858 is a `peg`, a parity set by law. The ordinance is of 19 September 1857, and it took effect in Lombardy–Venetia on 1 November 1858 (Italian Wikipedia, “Lira austriaca”); no day was found for Austria itself, so the event has the year alone.
+
+## Six more short pages (R-128, 2027-01-01)
+
+| Page    | Added                                                                                                                             | Read                                                                         |
+| ------- | --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `X-ITQ` | Its first passage: Murat's decree of 3 June 1813 on decimal copper, and its failure because people wouldn't take it               | Cagiati (1911), pp. 101–102, page images                                     |
+| `X-ITE` | Venetians bringing earrings and silver to be coined; the loan of September 1848 in Italian lire, with the Doge's Palace as pledge | Radaelli (1865), pp. 199, 205–206 and 432, page images                       |
+| `X-JPM` | Silver lumps weighed and marked by merchants, some with the god of riches (1775–76)                                               | Thunberg (1795), vol. 4, pp. 115–116, page images                            |
+| `X-AGC` | A rent of £85 currency, about £50 sterling (1786), and seats at the theatre in dollars (1788)                                     | Luffman's letters in Oliver (1894), vol. 1, pp. cxxix and cxxxv, page images |
+| `X-RUF` | The ministers' plan to annul money without backing and take a stable unit                                                         | Short Outline (1922), pp. 66–68, page images                                 |
+| `X-PKJ` | The Ghaznavids keeping the Hindu kings' bull and horseman, and a Muslim creed in Sanskrit on Mahmud's dirhams from Lahore         | Cunningham (1894), pp. 65–66, page images                                    |
+
+- **`X-ITE`:** the loan's own text says "lire italiane". The patriotic paper's decree (p. 208) says only "lire", so which lira the paper counted is still open.
+- **`X-ITQ`:** the decree sets 100,000 ducats at 440,000 lire, 4.40 lire to the ducat (derived). The page keeps its article section by `SECTION_FOR`.
+- **`X-RUF`:** the declaration has no date. It follows a letter of 18 April 1921 in the book and speaks of the adopted constitution, so 1921 is inferred.
+- **`X-AGC`, left out:** Luffman's hire of an enslaved man and woman, since the app uses no price of an enslaved person.
+- **Searched without result:** Colletta (1858), vol. 2, on Murat's lira; Titsingh and Alcock on silver by weight; Nansen's Armenia and the Near East, which has only prices of 1924–25 in roubles (`X-AMS`).

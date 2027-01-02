@@ -153,6 +153,7 @@ export const SECTION_FOR: Partial<Record<string, string>> = {
 	'X-TZZ': 'History',
 	'X-NOR': 'Norwegian speciedaler',
 	'X-CWP': 'History',
+	'X-ITQ': 'History',
 	'X-SVR': 'History',
 	'X-IDJ': '1944 (ND) Roepiah Issue',
 	'X-HUT': 'Adópengő', // R-141: in the pengő's article

@@ -2662,6 +2662,14 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			'The Ghaznavids used a 69% silver dirham weighing 2.9 grams from 997-1030',
 			'a 3.2 gram coin of about 18% silver, a very crude bull on one side, and the profession of faith on the other. As the dynasty collapsed, the silver content almost disappeared.'
 		]),
+		read(
+			'Cunningham, A. (1894). Coins of Mediaeval India. London: Quaritch, pp. 65–66 (read on the page images)',
+			'https://archive.org/details/india.history.resource.110895',
+			[
+				'the Bull and Horseman types were continued by the Ghaznivide conquerors, of whom a specimen may be seen in Sir Clive Bayley’s Plate, fig. 22, with the name of Masaud above the horseman, and the name of Sri Sâmanta Deva above the Bull on the other side.',
+				'But the most interesting coins of the transition period are the dirhems of Mahmûd himself, which were struck at Lahor, with a translation of the Muhammadan Kalimeh in Sanskrit.'
+			]
+		),
 		wiki('Jital', [
 			'During the 11th and 12th centuries, bull and horseman coins were simultaneously issued by Ghaznavids, Tomaras and Chauhans from different mints.',
 			"As a symbol of Hinduism most associated with Shiva, the trishula establishes the bull as Nandi, Shiva's mount and devotee."

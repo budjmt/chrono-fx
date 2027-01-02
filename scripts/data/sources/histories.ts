@@ -1042,8 +1042,22 @@ export const HISTORIES: History[] = [
 		id: 'X-RUF',
 		excerpts: [
 			ru(
-				pogrebetsky('283, 302', [
-					'Прибайкальская власть распорядилась — чернилами — „от руки“ переделать об‘явленное соотношение 1:10 на 1:100 и дополнительно дала по провинции телеграфное распоряжение об этом изменении. С 1-го июля начался обмен сибзнаков.',
+				pogrebetsky('283', [
+					'Прибайкальская власть распорядилась — чернилами — „от руки“ переделать об‘явленное соотношение 1:10 на 1:100 и дополнительно дала по провинции телеграфное распоряжение об этом изменении. С 1-го июля начался обмен сибзнаков.'
+				])
+			),
+			en(
+				read(
+					'Declaration by the Council of Ministers [1921], in A Short Outline of the History of the Far Eastern Republic. Washington: Special Delegation of the Far Eastern Republic, 1922, pp. 66–68 (read on the page images)',
+					'https://archive.org/details/shortoutlineofhi00dalniala',
+					[
+						'But the main task before the Council of Ministers, upon the performance of which depends the future of our young Republic, is the re-establishment and organization of a sound financial and industrial system.',
+						'Being anxious to create favorable conditions for normal trade in the country, the Council of Ministers considers it necessary to annul all currency which is not guaranteed and to adopt a stable monetary unit.'
+					]
+				)
+			),
+			ru(
+				pogrebetsky('302', [
 					'к началу 1922 года бумажные денежные знаки в пределах Д. В. Р., без особых на этот предмет узаконений, нулифицировались в естественном процессе денежного обращения',
 					'С момента введения правительством Д. В. Р. в обращение звонкой монеты (май 1921 г.) бумажных, буферных денег никто не стал брать и их стали употреблять на завертку валюты'
 				])
@@ -1436,6 +1450,17 @@ export const HISTORIES: History[] = [
 			),
 			en(
 				read(
+					'Thunberg, C. P. (1795). Travels in Europe, Africa, and Asia, made between the years 1770 and 1779, vol. 4. London: Rivington, pp. 115–116, on Japan in 1775–76 (read on the page images; the long s is printed as s)',
+					'https://archive.org/details/b28775582_0004',
+					[
+						'most of them without any determined value. For this reason they are almost always weighed by the Merchants, who, at the same time, likewise set a mark upon them, to signify that the coin is standard weight and unadulterated.',
+						'Among their Silver coins the Kodama is the most variable, as well with respect to its shape and size, as to the impression which is stamped upon it.',
+						'Sometimes they are stamped with more and sometimes fewer letters, and at other times with the image of Daikokf. By Daikokf is meant the God of Riches, or the Merchant’s God, in this country. He is represented sitting upon two barrels of rice, with a hammer in his right hand, and a sack at his left.'
+					]
+				)
+			),
+			en(
+				read(
 					'Munro, N. G. (1904). Coins of Japan. Yokohama, pp. 202–204 (read in the scan’s text)',
 					'https://archive.org/details/coinsofjapan00munr_1',
 					[
@@ -1555,6 +1580,18 @@ export const HISTORIES: History[] = [
 					'Consequently, five years later, Antigua passed the quaint local Act of 26th March 1699.',
 					'is notable as first introducing in the Leeward Islands (i) a rating of silver coins by weight, and (ii) a concurrent rating of gold coins'
 				])
+			),
+			en(
+				read(
+					'Luffman, J., letters from Antigua of 31 May 1786 and 27 January 1788, in Oliver, V. L. (1894). The History of the Island of Antigua, vol. 1. London: Mitchell and Hughes, pp. cxxix and cxxxv (read on the page images)',
+					'https://archive.org/details/historyofislando01oliv',
+					[
+						'I have taken a house in the best situation this town affords',
+						'For the hire of this rus in urbe I have agreed to pay eighty-five pounds per year, this currency, equal to about fifty pounds sterling: it is money enough for a palace of timber, where you can see every beam and scantling',
+						'We begin to feel somewhat alive here, a theatre is established, the performers gentlemen of the island',
+						'The house is divided into boxes and pit only; the price of admission into the first, is two dollars (about nine shillings sterling); and to the latter a dollar and a half.'
+					]
+				)
 			),
 			...leeward('Antigua, 13th January 1847')
 		]
@@ -7841,10 +7878,38 @@ export const HISTORIES: History[] = [
 					'The Italian lira was reintroduced by the Republic of San Marco in 1848 at par with the French franc, which finally replaced all previous currencies as well as the lira piccola, with the latter valued at 0.5116 Italian lira.'
 				)
 			),
+			it(
+				read(
+					'Radaelli, C. A. (1865). Storia dello assedio di Venezia negli anni 1848 e 1849. Napoli, pp. 199, 205–206 and 432 (read on the page images)',
+					'https://archive.org/details/storiadelloasse00radagoog',
+					[
+						'Compariva un decreto col quale erano invitati i cittadini a portare al governo nello spazio di quarantott’ore tutti gli oggetti d’oro e d’argento per essere convertiti in numerario.',
+						'Ricchi e poveri a gara recavano i loro oggetti preziosi: le popolane consegnavano gli orecchini e gli smanigli; i ricchi le argenterie ed i monili preziosi e le gioie ereditate dagli avi.',
+						'Un prestito nazionale italiano di dieci milioni di lire italiane è aperto',
+						'Pochi furono coloro che acquistarono delle azioni, quantunque fruttassero il 5 per 0|0, e fossero garantite dalla città di Venezia che dava in pegno il palazzo ducale e l’altro palazzo detto Procuratie Nuove, con quanto racchiudevano d’inestimabili capi d’opera della scuola veneziana.'
+					]
+				)
+			),
 			en(
 				doc('liganda-itlv', [
 					'1848-1849 Pro-Italian revolution in Lombardy-Venice; the provisional governments ordered the issuance of gold and silver coins in the Sardinian (Italian) standard. The coins were demonetized without compensation after the end of the rebellion'
 				])
+			)
+		]
+	},
+	{
+		id: 'X-ITQ',
+		excerpts: [
+			it(
+				read(
+					'Cagiati, M. (1911). Le monete del reame delle Due Sicilie da Carlo I. d’Angiò a Vittorio Emanuele II, fasc. I–V. Napoli: Melfi & Joele, pp. 101–102, with Murat’s decree of 3 June 1813 (read on the page images)',
+					'https://archive.org/details/lemonetedelreame00cagi',
+					[
+						'Volendo che le classi, dalle quali si impiega maggiore quantità di monete di rame nei loro atti giornalieri, godano immediatamente de’ benefici che la nazione dee attendere dallo stabilimento completo del nuovo sistema monetario',
+						'Una somma di duc. 100000 o di lire 440000, in monete di un grano e mezzo e di tre grana, verrà egualmente convertita in moneta decimale',
+						'Con i valori da 10, 5, 3, 2 ad 1 centesimo, come dal documento qui da noi riportato, si dovevano riconiare tutte le monete di rame dei Borboni; ma appena iniziata la monetazione si dovè desistere, vista l’impossibilità di fare accettare al popolo quel sistema monetario'
+					]
+				)
 			)
 		]
 	},
