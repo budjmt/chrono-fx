@@ -9019,6 +9019,22 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://economia.uc.cl/wp-content/uploads/2022/10/dt_328.pdf'
 		}
 	},
+	'cendas-basket': {
+		id: 'cendas-basket',
+		name: 'Cendas-FVM, Venezuela: the monthly cost of living for a family of five, 2012–2018, in press reports',
+		url: 'https://lapatilla.com/2017/03/06/alimentos-y-servicios-cuestan-104-veces-mas-que-hace-cinco-anos/',
+		license: 'No licence stated; figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author:
+				'Centro de Documentación y Análisis Social de la Federación Venezolana de Maestros (Cendas-FVM)',
+			date: '2018',
+			title: 'Canasta básica familiar and canasta alimentaria familiar',
+			container: 'La Patilla and other newspapers',
+			url: 'https://lapatilla.com/2017/03/06/alimentos-y-servicios-cuestan-104-veces-mas-que-hace-cinco-anos/',
+			retrieved: '2027-01-01'
+		}
+	},
 	'san-luis-ipc': {
 		id: 'san-luis-ipc',
 		name: 'San Luis province, Argentina: consumer price index, 2003 = 100',

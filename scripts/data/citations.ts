@@ -80,6 +80,7 @@ import { TR_PRICE_CITES } from './sources/turkey-prices.js';
 import { ES_PRICE_CITES } from './sources/spain-prices.js';
 import { NL_PRICE_CITES } from './sources/dutch-prices.js';
 import { CAPE_PRICE_CITES } from './sources/cape-prices.js';
+import { CENDAS_CITES } from './sources/cendas-basket.js';
 import { CORRECTED_PRICE_CITES } from './sources/corrected-prices.js';
 import { AUSTRIA_UNIT_CITES } from './sources/oenb-cpi.js';
 import { MY_OCC_CITES } from './sources/malaya-occupation.js';
@@ -275,6 +276,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 			label: 'Chile’s and Argentina’s corrected prices',
 			cite
 		})),
+		...CENDAS_CITES.map((cite) => ({ label: 'Venezuela’s basket of prices', cite })),
 		...AUSTRIA_UNIT_CITES.map((cite) => ({ label: 'Austrian prices: the gulden’s units', cite })),
 		...CASTILE_CITES,
 		...TR_PRICE_CITES,

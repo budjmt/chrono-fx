@@ -100,7 +100,6 @@ import {
 	splitCpi,
 	UNEXPLAINED_NOTE,
 	UNIT_RESTATEMENTS,
-	CPI_DOUBTED,
 	unexplainedMoves
 } from './curation.js';
 import {
@@ -219,6 +218,7 @@ import {
 } from './sources/stale-cpi.js';
 import { isMarketRate } from './market-basis.js';
 import { MARKET_YEARS } from './sources/market-years.js';
+import { withBasketLevel } from './sources/cendas-basket.js';
 import { HYPERINFLATIONS, zwParallelYears } from './sources/hyperinflations.js';
 import { VE_PARALLEL_FX } from './sources/venezuela-parallel.js';
 import { INFLATION_FX, PL_OF_1924, PL_YEAR_NOTE } from './sources/older-inflations.js';
@@ -445,6 +445,7 @@ const SHORT: Record<string, string> = {
 	'oenb-cpi': 'the Austrian central bank',
 	'diaz-wagner-cpi': 'Díaz and Wagner',
 	'san-luis-ipc': 'San Luis province',
+	'cendas-basket': 'Cendas-FVM',
 	'oenb-dinar': 'The Austrian central bank study',
 	'wb-yugoslavia-1961': 'The World Bank’s 1961 report',
 	'nby-lists': 'The National Bank of Yugoslavia',
@@ -1591,6 +1592,7 @@ function monthlyPriceSources(bis: MonthObs[], imf: MonthObs[]) {
 			...(zw ? { note: (y: number) => (y >= 2022 ? ZW_MONTHS.note : undefined) } : {})
 		});
 	}
+	out.set('VE', out.get('VE')!.map(withBasketLevel));
 	for (const h of HYPERINFLATIONS) if (h.prices) add(h.economy, h.prices);
 	return out;
 }
@@ -3212,14 +3214,15 @@ async function main() {
 			x.source === 'imf-weo' ? { ...x, values: Object.fromEntries(weoE ?? []) } : x
 		);
 		for (const yb of entries) {
+			const joined = yb.joinAt === undefined ? undefined : base.get(yb.joinAt);
 			// Years the yearbook replaces (the database values are wrong), then filled like gaps.
 			if (yb.replaces) for (let y = yb.replaces[0]; y <= yb.replaces[1]; y++) base.delete(y);
 			// Chained at the year after the run only; the years before it are moved to join the
 			// yearbook (the database's level across the run is wrong, its changes either side right).
 			if (yb.chain === 'end' && yb.replaces) {
 				const [r0, r1] = yb.replaces;
-				const at = r1 + 1;
-				const anchor = base.get(at);
+				const at = yb.joinAt ?? r1 + 1;
+				const anchor = joined ?? base.get(at);
 				if (!anchor || !yb.values[at])
 					throw new Error(`${e} ${yb.source}: nothing to chain at ${at}`);
 				const scale = anchor.value / yb.values[at];
@@ -3754,9 +3757,6 @@ async function main() {
 	const highInflation: string[] = [];
 	const episodes: InflationEpisode[] = [];
 	const monthlyPrices = monthlyPriceSources(bCpiM, iCpiM);
-	for (const { economy, years, tier, why } of CPI_DOUBTED)
-		for (let y = years[0]; y <= years[1]; y++)
-			downgrade(cpiPoints.get(economy)!.get(y)!, tier, why);
 	for (const [e, pts] of cpiPoints) {
 		// One grain's price doubles in a bad harvest: that isn't high inflation in the pound Scots.
 		if (e === 'GB-SCT') continue;

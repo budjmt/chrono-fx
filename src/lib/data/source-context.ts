@@ -4158,6 +4158,14 @@ export const CONTEXT: Record<
 		context:
 			'Chile’s consumer prices for 1962–1980, by year, and by month for 1972–1977. The official index recorded set prices while many goods sold for more; this one follows two published corrections, by García and Freyhoffer (1970) for the 1960s and by Cortázar and Marshall (1980) for the 1970s. Joined to the World Bank’s index at 1981.'
 	},
+	'cendas-basket': {
+		group: 'prices',
+		tier: 'C',
+		tierNote:
+			'D inside 2015–2017, when prices more than doubled each year, and for the months of 2017.',
+		context:
+			'Venezuela’s consumer prices for 2014–2017, by year, and by month for 2015–2017, where the official index’s pattern of months is raised to this basket’s yearly level. The research centre of the teachers’ federation priced a family’s monthly needs in shops, where many goods sold for far more than the controlled prices in the official index. Read in press reports of its bulletins. Joined to the official index at 2017, and at 2013 for the years before.'
+	},
 	'san-luis-ipc': {
 		group: 'prices',
 		tier: 'B',

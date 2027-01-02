@@ -51,6 +51,66 @@ export const DOCS: Record<
 	string,
 	{ citation: string; url: string; text: string; html?: true; workbook?: string }
 > = {
+	// R-192: Venezuela's basket of prices (sources/cendas-basket.ts).
+	'lapatilla-2014-10-28': {
+		citation: 'La Patilla, “La canasta básica subió a 25.385,96 bolívares”, 2014-10-28',
+		url: 'https://lapatilla.com/2014/10/28/canasta-basica-subio-a-25-38596-bolivares/',
+		text: 'https://lapatilla.com/2014/10/28/canasta-basica-subio-a-25-38596-bolivares/',
+		html: true
+	},
+	'lapatilla-2015-01-26': {
+		citation: 'La Patilla, “La canasta básica familiar subió a 30.176,82 bolívares”, 2015-01-26',
+		url: 'https://lapatilla.com/2015/01/26/la-canasta-basica-familiar-subio-a-30-17682-bolivares/',
+		text: 'https://lapatilla.com/2015/01/26/la-canasta-basica-familiar-subio-a-30-17682-bolivares/',
+		html: true
+	},
+	'lapatilla-2015-11-25': {
+		citation:
+			'La Patilla, “Canasta básica familiar subió a 110.116,47 bolívares en octubre”, 2015-11-25',
+		url: 'https://lapatilla.com/2015/11/25/canasta-basica-familiar-subio-a-110-11647-bolivares-en-octubre/',
+		text: 'https://lapatilla.com/2015/11/25/canasta-basica-familiar-subio-a-110-11647-bolivares-en-octubre/',
+		html: true
+	},
+	'lapatilla-2016-01-25': {
+		citation: 'La Patilla, “Canasta básica familiar subió a 139.273,68 bolívares”, 2016-01-25',
+		url: 'https://lapatilla.com/2016/01/25/canasta-basica-familiar-subio-a-139-27368-bolivares/',
+		text: 'https://lapatilla.com/2016/01/25/canasta-basica-familiar-subio-a-139-27368-bolivares/',
+		html: true
+	},
+	'lapatilla-2016-08-22': {
+		citation: 'La Patilla, “Canasta alimentaria familiar subió a 363.866,73 bolívares”, 2016-08-22',
+		url: 'https://lapatilla.com/2016/08/22/canasta-alimentaria-familiar-subio-a-363-86673-bolivares/',
+		text: 'https://lapatilla.com/2016/08/22/canasta-alimentaria-familiar-subio-a-363-86673-bolivares/',
+		html: true
+	},
+	'lapatilla-2017-03-06': {
+		citation:
+			'La Patilla, “Alimentos y servicios cuestan 104 veces más que hace cinco años”, 2017-03-06',
+		url: 'https://lapatilla.com/2017/03/06/alimentos-y-servicios-cuestan-104-veces-mas-que-hace-cinco-anos/',
+		text: 'https://lapatilla.com/2017/03/06/alimentos-y-servicios-cuestan-104-veces-mas-que-hace-cinco-anos/',
+		html: true
+	},
+	'lapatilla-2017-05-29': {
+		citation:
+			'La Patilla, “Durante gobierno de Maduro familias han pagado 123 veces más por alimentos”, 2017-05-29',
+		url: 'https://lapatilla.com/2017/05/29/durante-gobierno-de-maduro-familias-han-pagado-123-veces-mas-por-alimentos/',
+		text: 'https://lapatilla.com/2017/05/29/durante-gobierno-de-maduro-familias-han-pagado-123-veces-mas-por-alimentos/',
+		html: true
+	},
+	'lapatilla-2017-11-20': {
+		citation:
+			'La Patilla, “Canasta Básica Familiar rozó los 6 millones de bolívares en octubre”, 2017-11-20',
+		url: 'https://lapatilla.com/2017/11/20/canasta-basica-familiar-rozo-los-bs-6-millones-en-octubre/',
+		text: 'https://lapatilla.com/2017/11/20/canasta-basica-familiar-rozo-los-bs-6-millones-en-octubre/',
+		html: true
+	},
+	'lapatilla-2018-02-28': {
+		citation:
+			'La Patilla, “Al menos 1.179.756,87 bolívares diarios son necesarios para cubrir Canasta Básica Familiar”, 2018-02-28',
+		url: 'https://lapatilla.com/2018/02/28/al-menos-1-179-75687-bolivares-diarios-son-necesarios-para-cubrir-canasta-basica-familiar/',
+		text: 'https://lapatilla.com/2018/02/28/al-menos-1-179-75687-bolivares-diarios-son-necesarios-para-cubrir-canasta-basica-familiar/',
+		html: true
+	},
 	// The digital assets' own documents, for their pages (sources/asset-facts.ts).
 	'irwin-korea-2025': {
 		citation:

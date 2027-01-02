@@ -14,6 +14,7 @@ import { BULGARIA_1952 } from './second-pass-prices.js';
 import { GIBRALTAR_IRP } from './gibraltar.js';
 import { BERMUDA_CPI, BERMUDA_FILLED, FALKLANDS_CPI, SAINT_HELENA_CPI } from './ilo-yearbooks.js';
 import { yearMean } from '../monthly.js';
+import { CENDAS_YEARS } from './cendas-basket.js';
 import { CHILE_CPI, SAN_LUIS_CPI } from './corrected-prices.js';
 import { AUSTRIA_CPI, austriaUnitNote } from './oenb-cpi.js';
 import { GR_YEARS_NOTE, greekYears } from './older-inflations.js';
@@ -89,6 +90,7 @@ export interface YearbookCpi {
 		| 'oenb-cpi'
 		| 'diaz-wagner-cpi'
 		| 'san-luis-ipc'
+		| 'cendas-basket'
 		| 'gi-irp'
 		| 'ilo-ylb'
 		| 'ine-ultramar-1953'
@@ -106,6 +108,8 @@ export interface YearbookCpi {
 	 * right on either side but whose level across the run is wrong.
 	 */
 	chain?: 'end';
+	/** With `chain: 'end'`: the replaced year whose database level is kept, rather than the year after the run. */
+	joinAt?: number;
 	/** The economy's base series when no database covers it (extended with Clio Infra's rates). */
 	seed?: true;
 	/** Years inside the run left empty on purpose. */
@@ -870,6 +874,22 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 			'Replaces the national statistics office’s index. In January 2016 the office said the section that calculated it had been dismantled, and recommended this one. Prices rose 10 times over from 2006 to 2016, against 3.5 times in the national figures; Neuquén’s index has 10.9 times.',
 		tier: () => 'B',
 		scope: () => 'Prices in one province, used for the whole country.'
+	},
+	{
+		// R-192, decided by the user on 2027-01-01. Level with the official index at 2013 (40% a year in both);
+		// its food basket stays 5 to 6 times over the official index from 2019 to 2024, as the whole is in 2017.
+		area: 'VE',
+		source: 'cendas-basket',
+		where: 'the cost of a month for a family of five, the mean of the year’s months',
+		values: CENDAS_YEARS,
+		replaces: [2014, 2017],
+		chain: 'end',
+		joinAt: 2017,
+		replaced:
+			'Replaces the official index, which counted controlled prices while goods sold for many times more. From 2013 to 2017 this basket rose about 366 times over, against 69 times in the official figures.',
+		tier: () => 'C',
+		scope: () =>
+			'From press reports of the centre’s bulletins. Some months are derived from the cost of food alone, or from the months around them.'
 	},
 	{
 		// R-022. The World Bank's and IMF's months fall 34% from December 1994 to January 1995, a change of

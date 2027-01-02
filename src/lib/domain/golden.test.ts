@@ -2629,13 +2629,19 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect([2006, 2007, 2015, 2016].map((y) => seg('AR', y)[3])).toEqual(['A', 'B', 'B', 'A']);
 	});
 
-	it('rates Venezuela’s prices of 2011–2017 C, passing through as well (R-192)', () => {
+	it('takes Venezuela’s prices for 2014–2017 from Cendas-FVM’s basket (R-192)', () => {
 		const ve = history.cpi.VE!;
+		const v = (y: number) => ve.values[y - ve.start]!;
 		const seg = (y: number) => ve.segments.find(([a, b]) => a <= y && y <= b)!;
-		expect([2010, 2011, 2014, 2015, 2017].map((y) => seg(y)[3]).join('')).toBe('ACCDD');
-		expect([2015, 2016, 2017].map((y) => seg(y)[5]![0]).join('')).toBe('CCC');
-		expect(run(1000, 'VEF', 2008, 'VEF', 2010)).toMatchObject({ tier: 'A' });
-		expect(run(1000, 'VEF', 2010, 'VEF', 2012)).toMatchObject({ tier: 'C' });
+		expect([2010, 2011, 2013, 2014, 2015, 2017].map((y) => seg(y)[3]).join('')).toBe('AAACDD');
+		expect([2015, 2016, 2017, 2018].map((y) => seg(y)[5]![0]).join('')).toBe('CCCB');
+		// The means of the basket's months: 12,294 bolívares in 2013, 22,186 in 2014, 70,381 in 2015.
+		near(v(2014) / v(2013), 22186 / 12294, 2e-3);
+		near(v(2015) / v(2014), 70381 / 22186, 2e-3);
+		// The official index before and after: 152.656 in 2012, 214.695 in 2013; 654.7 times from 2017 to 2018.
+		near(v(2013) / v(2012), 214.695 / 152.656, 1e-4);
+		near(v(2018) / v(2017), 654.74, 1e-4);
+		expect(run(1000, 'VEF', 2010, 'VEF', 2012)).toMatchObject({ tier: 'A' });
 		expect(run(1000, 'VEF', 2010, 'VES', 2024)).toMatchObject({ tier: 'C' });
 	});
 

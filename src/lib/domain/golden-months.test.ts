@@ -384,6 +384,20 @@ describe('golden: months', () => {
 		near(amount(run(1, 'USD@2023-06', 'VES@2023-06', 'cti')), 28.6185, 1e-4);
 	});
 
+	it('Venezuela’s months of 2015–2017 at the basket’s level, with no leap at a year’s end (R-192)', () => {
+		// The basket's own months: 42,846.91 in May 2015 and 365,101.19 in June 2016.
+		// Only the years' averages are the basket's: its months are met within 1.3 times, and 1.6 in 2017.
+		near(rise('VEF', '2015-05', '2016-06'), 365101.19 / 42846.91, 0.3);
+		near(rise('VEF', '2015-08', '2015-12'), 139273.68 / 78611.65, 0.1);
+		// Within a tenth of the official rise: one ratio for each year would double 2017's January.
+		for (const [a, b, official] of [
+			['2015-12', '2016-01', 1.09],
+			['2016-12', '2017-01', 1.18],
+			['2017-12', '2018-01', 1.66]
+		] as const)
+			near(rise('VEF', a, b), official, 0.1);
+	});
+
 	it('Zimbabwe’s parallel market, read off the IMF’s chart (Country Report 05/359, p. 25; R-025)', () => {
 		const r = run(1, 'USD@2003-08', 'ZWD@2003-08', 'cti');
 		near(amount(r), 5300, 1e-6);

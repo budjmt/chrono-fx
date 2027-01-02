@@ -11180,25 +11180,6 @@ export function downgrade(p: Point, tier: Tier, note: string): void {
 	if (!p.note?.includes(note)) p.note = p.note ? `${p.note} ${note}` : note;
 }
 
-/**
- * Official price indices that probably miss much of the rise, with no better one found. Applied before the
- * rating for high inflation, so amounts that only pass through such a year are rated by it too.
- */
-export const CPI_DOUBTED: {
-	economy: EconomyId;
-	years: [number, number];
-	tier: Tier;
-	why: string;
-}[] = [
-	{
-		// R-192, decided by the user on 2027-01-01.
-		economy: 'VE',
-		years: [2011, 2017],
-		tier: 'C',
-		why: 'Probably too low. From 2010 to 2014 the market dollar rose about 35 times over the official rate of 2010, and these prices less than 4 times. No better index was found.'
-	}
-];
-
 // ── Extreme one-year moves ──────────────────────────────────────────────────────
 
 /** A one-year exchange-rate move beyond this factor is suspect (often a unit mix-up). */
