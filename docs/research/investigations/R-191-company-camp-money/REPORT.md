@@ -4,23 +4,28 @@
 
 **Closed 2027-01-02, by the user's decision.** The Łódź mark after May 1942 goes on as [R-201](../../BACKLOG.md#r-201), and US prison cigarettes after 1977 as [R-202](../../BACKLOG.md#r-202). The monies marked "Left out" below are not to be added.
 
+**Looked at again 2027-01-02, as the user asked.** Three monies left out that day do have rates: cigarettes at Carandiru, tobacco in Portugal, and British truck tickets. None is in the app.
+
 **Question.** Which of these monies have a dated rate against a national currency, or failing that against a commodity? The user's rule (2027-01-01): none is added without one.
 
 ## Findings
 
-| Money                                                     | Dated rates                                                                       | Recommendation                                              |
-| --------------------------------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| Łódź ghetto mark, 1940–44                                 | Yes, against the Reichsmark: 1942 read in two books; 1940 and 1944 at second hand | Added for 1940 and 1942, D, with March to May 1942 by month |
-| US coal scrip                                             | Yes, in dollars: 1890, about 1908, 1922, 1934                                     | Added, D: a typical price for many companies' scrip         |
-| Cigarettes, two US state prisons                          | Yes, in cash: 1966–68 and 1976–77                                                 | Added, D, at what a pack passed for                         |
-| Mackerel and stamps, US federal prisons                   | Yes, 2010–2026; trades below it                                                   | Added, D, at what each passed for                           |
-| Vape capsules, English and Welsh prisons                  | Shop price, 2017–2026, in pounds                                                  | Added, D: the same price in every public prison             |
-| Tobacco, prisons in Portugal and Western Australia        | Shop price: 2023 in euros; 2015 and 2021 in dollars                               | Left out: no rate between prisoners                         |
-| Lagermark, German camps for prisoners of war, 1939–44     | 1 Reichsmark, printed on the voucher                                              | Left out: a conversion equals the Reichsmark's              |
-| Culion leper colony’s coins, Philippines                  | At par with the peso, 1925                                                        | Left out: a conversion equals the peso's                    |
-| Cigarettes and the Bully Mark, in Radford’s camp, 1944–45 | Against bread: a loaf of 1,500 g, 45 pfennigs at the official price (derived)     | Left out: prisoners couldn't buy at that price              |
-| British truck: tickets, lines, goods                      | 1872, for goods; tickets at second hand                                           | Left out: no common unit                                    |
-| Cigarettes: Carandiru 2001, Urals 2020                    | One figure each, second hand                                                      | Left out                                                    |
+| Money                                                     | Dated rates                                                                        | Recommendation                                              |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| Łódź ghetto mark, 1940–44                                 | Yes, against the Reichsmark: 1942 read in two books; 1940 and 1944 at second hand  | Added for 1940 and 1942, D, with March to May 1942 by month |
+| US coal scrip                                             | Yes, in dollars: 1890, about 1908, 1922, 1934                                      | Added, D: a typical price for many companies' scrip         |
+| Cigarettes, two US state prisons                          | Yes, in cash: 1966–68 and 1976–77                                                  | Added, D, at what a pack passed for                         |
+| Mackerel and stamps, US federal prisons                   | Yes, 2010–2026; trades below it                                                    | Added, D, at what each passed for                           |
+| Vape capsules, English and Welsh prisons                  | Shop price, 2017–2026, in pounds                                                   | Added, D: the same price in every public prison             |
+| Tobacco, prisons in Portugal                              | €7.00–8.50 an ounce between prisoners, 2023                                        | Can be added, D; the user decides                           |
+| Tobacco, prisons in Western Australia                     | Shop price only: 2015 and 2021                                                     | Left out: no rate between prisoners                         |
+| Lagermark, German camps for prisoners of war, 1939–44     | 1 Reichsmark, printed on the voucher                                               | Left out: a conversion equals the Reichsmark's              |
+| Culion leper colony’s coins, Philippines                  | At par with the peso, 1925                                                         | Left out: a conversion equals the peso's                    |
+| Cigarettes and the Bully Mark, in Radford’s camp, 1944–45 | Against bread: a loaf of 1,500 g, 45 pfennigs at the official price (derived)      | Left out: prisoners couldn't buy at that price              |
+| British truck tickets                                     | Sold below face: 15–20% off in 1829, about 25% in Scotland in 1869, at second hand | Can be added, D; the user decides                           |
+| Cigarettes, Carandiru prison, São Paulo                   | 50 centavos a pack inside, 1994–99, read in the book                               | Can be added, D; the user decides                           |
+| Cigarettes, prisons in the Urals                          | 100 roubles a pack, 2020: one article                                              | Hold: one figure                                            |
+| Tobacco, a German prison; nicotine lozenges, New Zealand  | €22 a tin, 2017; $10–20 a box, 2021: one prisoner each                             | Hold                                                        |
 
 ## Łódź ghetto mark
 
@@ -196,13 +201,28 @@ What a dollar of scrip sold for in cash. At the company's own store it was "alwa
 
 **Portugal: tobacco by the ounce.** "What counts as exchange value is the price of an ounce in euros (roughly €7.00–€8.50)"; a pack is about €5, from a carton at €50 (Lopes, ["Behind bars"](https://doi.org/10.3989/arbor.2025.813.2893), _Arbor_ 201(813), 2025, pp. 8–9, CC BY 4.0; 73 interviews in five prisons, June–November 2023). He also finds "no stabilised pricing systems" (p. 11). This is the one study that says the shop's price is the value in exchange.
 
+- **Read again 2027-01-02: this is a rate between prisoners.** One bought a jacket for two ounces and put them at €14 (p. 7). A month's laundry for one person was an ounce (p. 8). Lent tobacco came back double. The finding of 2027-01-02 that Portugal had only a shop's price was wrong.
+- **Limits:** the author says that equivalences were set case by case, and that forbidden goods were sold only for euros.
+
 **Western Australia: tobacco.** A "de facto currency". A 25 g pouch of the most popular brand averaged $27.44 in 2015 and $57.60 in 2021 at the prisons' shops ([Inspector of Custodial Services](https://www.oics.wa.gov.au/wp-content/uploads/2021/09/2021_09_01-Smoking-review-FOR-WEBSITE.pdf), September 2021, PDF p. 8). Tobacco tax caused the rise. The inspector's infographic has $56.77.
 
 **New Zealand: contraband only.** Smoking was banned on 1 July 2011. A 30 g pouch was [$250](https://nzherald.co.nz/nz/cost-of-fags-soars-as-jail-ban-nears/DCKEWSQU4IVT2G7QN7OWGLCL5U) days before, over nine times the shop price, and [$500](https://nzherald.co.nz/nz/500-for-tobacco-in-prison/L54JTQ64EQ7L63J4X54I7FLAZE) in September 2011. A 50 g pouch was up to [$300](https://www.odt.co.nz/news/national/pouch-tobacco-300-prison) in September 2012, against $50 outside. None of the three calls it money.
 
-**Brazil: cigarettes.** At the Carandiru prison in São Paulo a pack counted for R$0.50, and Hollywood or Marlboro for double, when a pack averaged R$2.00 in the street ([UFPR student paper](https://humanas.ufpr.br/historia/files/2026/08/O-Prisioneiro-da-Grade-de-Ferro_-3a-rodada-1.pdf), PDF p. 18, on 2001). The figures seem to come from Varella, _Estação Carandiru_ (1999), which was not read.
+**Brazil: cigarettes** (read 2027-01-02). Varella, [_Estação Carandiru_](https://archive.org/details/estacaocarandiru00vare) (1999), p. 53, on the page image: of the cheapest brand, sold outside the gates at 7 reais for ten packs, "Lá dentro, cada maço vale 50 centavos" (inside, each pack is worth 50 centavos). Hollywood and Marlboro cost double, and the value rose and fell with supply.
 
-**Russia: cigarettes.** "The rate of one pack is 100 roubles", for very cheap cigarettes ([E1](https://www.e1.ru/text/criminal/2020/08/11/69413047/), 11 August 2020, Yekaterinburg).
+- **So a pack was worth less inside than out:** 50 centavos against 70 (derived).
+- **Used between prisoners:** purchases were paid in packs or, disguisedly, in cash (p. 143); a fellow prisoner charged two packs for a place at the doctor's (p. 141).
+- **Date:** the passage has none. Prices in reais put it between July 1994 and the book's publication in 1999 (inference).
+- **Agrees with** the figures of 2001 given before: R$0.50 for a cheap pack, and R$1 for Hollywood or Marlboro ([UFPR student paper](https://humanas.ufpr.br/historia/files/2026/08/O-Prisioneiro-da-Grade-de-Ferro_-3a-rodada-1.pdf), PDF p. 18). They may come from the book, so they aren't counted as a second source.
+- **Not read:** Targino's dissertation (UFCG, 2024) on trade in the Serrotão prison, and a paper on Pernambuco's prisons (UFRPE, 2024): both sites timed out. Urrutia's thesis (UFPel, 2024) has a canteen's prices of 2021, set by the gang that ran it, but no rate for a pack as money.
+
+**Russia: cigarettes.** "The rate of one pack is 100 roubles", for very cheap cigarettes ([E1](https://www.e1.ru/text/criminal/2020/08/11/69413047/), 11 August 2020, Yekaterinburg). Read again on 2027-01-02: it is a rate between prisoners. Many pay each other in packs, and the right to another man's parcel, 500 roubles, costs five. It is one journalist's figure, and no second was found.
+
+**Germany: tins of tobacco,** "die Standardwährung" (the standard currency), worth 22 euros each, in a prisoner's account of [August 2017](https://correctiv.org/aktuelles/justiz-polizei/leben-im-gefaengnis/2017/08/20/folge-5-schwarzer-markt/). It doesn't say whether that is the shop's price. Loans are paid back double there too.
+
+**New Zealand: nicotine lozenges,** called "Corrections-made currency". Gangs sold them at $10 to $20 a box, of 18 trays of 12 ([NZ Herald](https://nzherald.co.nz/nz/serving-time-the-new-corrections-made-currency-causing-chaos-in-nzs-prisons/SBCKZLMPNCTBRMZBLXVQMQ2M4M), 9 August 2021, one former prisoner). They were largely taken by force, so the price is a poor guide to their worth.
+
+**Argentina:** in a prison near Buenos Aires in 2012, phone cards passed at their face value or balance in pesos, so they are pesos. The other unit was a drug ([Roig](https://laviedesidees.fr/La-monnaie-des-prisons.html)). Not for the app.
 
 **New Zealand, 2012:** a 50-gram pouch fetched up to $300 inside, against about $50 in shops, a year after the ban ([Otago Daily Times](https://www.odt.co.nz/news/national/pouch-of-tobacco-300-in-prison-rgcf7r43), from a charity's information). That is contraband's price, not a currency's. For Portugal and Western Australia nothing more was found.
 
@@ -252,7 +272,11 @@ Radford (1945), _Economica_ 12(48), pp. 189–201, [read in full](https://gwern.
 - **Shetland, 1872** ([Second Report](https://www.gutenberg.org/ebooks/3611), evidence by question). A shawl at 20s in goods was 16s or 17s in cash (Q. 2173); "20 or 25 per cent. less in money" (Q. 2800); kelp 4s in cash, 4s 6d in goods (Q. 6630). All three are merchants' evidence. The merchants' "lines" passed for fish and bread, but a knitter didn't "know of selling the lines for money" (Q. 294).
 - **Navvies' tickets:** cashed at a penny in the shilling off, 11d for 1s (Sullivan, [_Navvyman_](https://victorianweb.org/history/work/sullivan/17.html), ch. 17; no date or source given there).
 - **Goods forced on workers and sold again, 1830:** beef charged at 5s 10½d sold for 2s; cheese at 7d a pound sold at 4¼d ([Commons, 17 March 1830](https://api.parliament.uk/historic-hansard/commons/1830/mar/17/truck-system)). These are losses on goods, not rates of a token.
-- **Next:** the reports of 1842–43 and 1871, and Hilton, _The Truck System_ (1960). None was read.
+- **Tickets sold for cash** (found 2027-01-02). Hilton, [_The Truck System_](https://archive.org/details/trucksysteminclu0000geor) (1960), p. 26, on the page image: in 1829 tickets on truck shops "were said to circulate at discounts of 15 to 20 per cent", and in 1869 "back lines" on the Scottish shops sold at about 25 per cent off. So a pound of tickets was worth 16s to 17s, then about 15s (derived). He cites the _Weekly Free Press_ of 24 October 1829, the _Birmingham Journal_ of 31 October 1829 and the _North British Daily Mail_ of 12 June 1869.
+- **This corrects the report,** which said that truck had no common unit. Goods have none, but tickets were written in shillings and pence, as US scrip was in dollars.
+- **Limits:** the newspapers weren't read, "were said to" is hearsay, and the Home Secretary wouldn't vouch for each case in the _Mail_'s reports ([Commons, 15 July 1869](https://api.parliament.uk/historic-hansard/commons/1869/jul/15/scotland-truck-act-question)).
+- **How common:** scrip of coal firms was at least 9 to 24 per cent of the value of English country or Scottish banknotes in the third quarter of the 19th century (Tan, _Economic History Review_ 64(1), 2011, [abstract](https://doi.org/10.1111/j.1468-0289.2010.00549.x)). The article wasn't read.
+- **Next:** the three newspapers; the reports of 1842–43 and 1871.
 
 ## How the Made Beaver is tagged
 

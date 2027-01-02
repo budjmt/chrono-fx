@@ -8855,9 +8855,9 @@ The user's rule: none is added without an exchange rate, against a commodity if 
 - **Closed 2027-01-02, by the user's decision.** Two goals go on as tasks of their own: the Łódź mark after May 1942 ([R-201](#r-201)) and US prison cigarettes after 1977 ([R-202](#r-202)). The rest is left out:
   - the Lagermark and Culion's coins, which would only repeat the Reichsmark and the peso;
   - cigarettes and the Bully Mark in prisoner-of-war camps, for which no price in money was found;
-  - tobacco in Portuguese and Western Australian prisons, which has a shop's price but no rate between prisoners;
-  - cigarettes at Carandiru and in the Urals, with one second-hand figure each;
-  - British truck, which has no common unit.
+  - tobacco in Western Australian prisons, which has a shop's price but no rate between prisoners;
+  - cigarettes in the Urals, with one journalist's figure.
+- **Looked at again 2027-01-02, as the user asked:** three that were left out that day do have rates, all D. Cigarettes at Carandiru were 50 centavos a pack inside (Varella, 1994–99). Tobacco in Portugal was €7.00–8.50 an ounce (2023). British truck tickets sold at 15 to 20 per cent below face in 1829 and about 25 in 1869 (Hilton). **For the user:** whether to add any.
 - **Left unsettled:** whether Polish law protects the design of the Łódź note. The app's picture is from a scan marked as public domain.
 - **Acceptance:** for each money, rates read in the source with page and quotation, and a tier, or the reason for leaving it out; the Łódź mark reviewed for sensitivity before it is added.
 
