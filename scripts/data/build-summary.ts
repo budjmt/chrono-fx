@@ -197,8 +197,8 @@ export function buildSummary(
 			)
 		];
 		// An amount of that year, valued today (in the currency's successor if it has ended);
-		// failing that, for a currency that has ended, in its own last year: the Rhodesian
-		// pound's prices are known though Zimbabwe's after 1980 aren't yet.
+		// failing that, for a currency that has ended, in its own last years: the Confederate
+		// dollar's prices are known though nothing replaced it. Only years its index has.
 		const prices = sweep(c, 'prices');
 		const fx = c.id === 'USD' ? [] : sweep(c, 'fx');
 		const covered = new Set(

@@ -4,7 +4,17 @@
  * and the browser over a stretch of one line to say why it has its tier, so both tell the same.
  */
 import { convert, type ConversionContext } from '#lib/domain/convert.js';
-import type { ConversionResult, Currency, GoodsMethod, History, Year } from '#lib/domain/types.js';
+import { priceRatio } from '#lib/domain/inflation.js';
+import { worstTier } from '#lib/domain/reliability.js';
+import type {
+	ConversionResult,
+	Currency,
+	CurrencyId,
+	GoodsMethod,
+	History,
+	Step,
+	Year
+} from '#lib/domain/types.js';
 import { eraAt } from './catalog.js';
 
 /** Prices (valued today), the rate to the US dollar, or what an ancient currency is valued by. */
@@ -25,10 +35,54 @@ export function lastYears(c: Currency, history: History | undefined): Year[] {
 }
 
 /**
+ * A year valued in itself (a currency's last, or the latest its prices reach, which stands for
+ * today) takes no price index: 1 is 1, rated A, with prices or without. So it counts only where the
+ * index of the money `id` was that year has the year, and by that figure's own tier.
+ */
+function pricedIn(
+	r: ConversionResult,
+	id: CurrencyId,
+	to: CurrencyId,
+	y: Year,
+	{ history, lineage }: ConversionContext
+): ConversionResult {
+	if (!r.ok || r.steps.some((s) => s.operation === 'inflate')) return r;
+	const held = lineage?.resolve(id, { year: y }, lineage.family(to));
+	const c = held?.ok ? lineage?.currency(held.id) : undefined;
+	const economy = c?.economy;
+	const p = history && economy ? priceRatio(history, economy, { year: y }, { year: y }) : undefined;
+	if (!c || !economy || !p?.ok)
+		return {
+			ok: false,
+			reason: 'no-price-index',
+			economy: economy ?? c?.id ?? id,
+			from: y,
+			to: y,
+			missing: [y]
+		};
+	const own: Step = {
+		operation: 'inflate',
+		currency: c.id,
+		economy,
+		fromYear: y,
+		toYear: y,
+		factor: 1,
+		sources: p.sources,
+		interpolated: p.interpolated,
+		...(p.notes.length ? { notes: p.notes } : {}),
+		basis: p.basis,
+		...(c.economyProxy ? { proxy: true } : {}),
+		tier: c.economyProxy ? worstTier([p.tier, 'C']) : p.tier
+	};
+	const steps = [...r.steps.filter((s) => s.operation !== 'identity'), own];
+	return { ...r, steps, tier: worstTier(steps.map((s) => s.tier)) };
+}
+
+/**
  * Year `y` of currency `c` by `series`: a unit of its money that year, valued (prices) in the
- * currency today or in its last years, exchanged for US dollars that year (fx), or valued today in
- * US dollars by weight of metal, wheat, barley or days of work. The first that converts, else the
- * last failure.
+ * currency today or in its last years, if its prices that year are known (pricedIn), exchanged for
+ * US dollars that year (fx), or valued today in US dollars by weight of metal, wheat, barley or
+ * days of work. The first that converts, else the last failure.
  */
 export function seriesResult(
 	series: CoverageSeries,
@@ -56,7 +110,8 @@ export function seriesResult(
 	];
 	let r: ConversionResult | undefined;
 	for (const to of targets) {
-		r = convert({ amount: 1, from, to, method: 'itc' }, ctx);
+		const valued = convert({ amount: 1, from, to, method: 'itc' }, ctx);
+		r = pricedIn(valued, from.currency, to.currency, y, ctx);
 		if (r.ok) return r;
 	}
 	return r!;

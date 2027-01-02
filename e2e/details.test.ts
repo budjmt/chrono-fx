@@ -492,20 +492,20 @@ test('a currency with no prices or rates shows what it can be valued by instead'
 	await expect(card.locator('.timeline')).toContainText('61 BCE');
 });
 
-test('a card values by gold the years before its prices, with no empty rate line', async ({
+test('a card values by silver the years before its prices, with no empty rate line', async ({
 	page
 }) => {
 	await page.goto('/');
 	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
 	await page.getByRole('button', { name: 'Browse currencies' }).click();
 	const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
-	await dialog.getByRole('searchbox').fill('X-XFF');
-	const card = dialog.getByRole('article').filter({ hasText: 'Florentine florin' });
+	await dialog.getByRole('searchbox').fill('X-OTA');
+	const card = dialog.getByRole('article').filter({ hasText: 'Ottoman akçe' });
 	const legend = card.locator('.legend');
 	await expect(legend.getByText('Prices', { exact: true })).toBeVisible();
-	await expect(legend.getByText('Gold', { exact: true })).toBeVisible();
+	await expect(legend.getByText('Silver', { exact: true })).toBeVisible();
 	await expect(legend.getByText('Rate to USD', { exact: true })).toHaveCount(0);
-	await expect(card.getByRole('button', { name: /Gold: 1252–1531/ })).toBeVisible();
+	await expect(card.getByRole('button', { name: /Silver: 1327–1554/ })).toBeVisible();
 });
 
 test(
@@ -599,11 +599,11 @@ test('a few years of data on a long line can still be hovered', async ({ page })
 	const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
 	await dialog.getByRole('searchbox').fill('cacao');
 	const card = dialog.getByRole('article').filter({ hasText: 'Mesoamerican cacao bean' });
-	// 1803–1821 at the end of a line from 400 BCE: a pixel or two, reached from a few to its left.
+	// Its rate’s last years, 1816–1818, near the end of a line from 400 BCE: reached from beside them.
 	const line = card.locator('.track').first();
 	const box = (await line.boundingBox())!;
 	await page.mouse.move(box.x + box.width - 8, box.y + box.height / 2);
-	await expect(page.locator('.coverage .flyout:popover-open')).toContainText('Prices');
+	await expect(page.locator('.coverage .flyout:popover-open')).toContainText('Rate to USD');
 	// Drawn wider than its years, but never past the timeline's end.
 	const past = await card.locator('.coverage').evaluate((c) => {
 		const t = c.querySelector('.timeline')!.getBoundingClientRect();
