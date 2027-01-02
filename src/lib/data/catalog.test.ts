@@ -1129,6 +1129,14 @@ describe('who issued a currency (R-163)', () => {
 		}
 	});
 
+	it('tags company and private money, and names who issued it', () => {
+		const ids = catalog.currencies.filter((c) => c.kind === 'private').map((c) => c.id);
+		expect(ids.sort()).toEqual(['X-LBN', 'X-MBV']);
+		expect(by('X-MBV').issuedBy?.text).toContain('Hudson’s Bay Company');
+		expect(by('X-LBN').issuedBy?.text).toContain('Robert Owen');
+		for (const id of ids) expect(by(id).issuedBy!.sources.length, id).toBeGreaterThan(0);
+	});
+
 	it('names who issued the money of Biafra, Chita and the Far Eastern Republic', () => {
 		expect(by('X-NGB').issuedBy?.text).toContain('Bank of Biafra');
 		expect(by('X-RUC').issuedBy?.text).toContain('Semenov');

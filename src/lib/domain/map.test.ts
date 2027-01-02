@@ -463,11 +463,18 @@ it('joins the codes of one currency', () => {
 	expect(currenciesAt(joined, 1900, leftOut).has('X-CNK')).toBe(false);
 	// Units of account that stay with the other currencies.
 	for (const [id, year] of [
-		['X-MBV', 1830],
 		['X-VAT', 1700],
 		['X-XWA', 1900]
 	] as const) {
 		expect(index.get(id)!.kind, id).toBe('account');
+		expect(currenciesAt(joined, year, leftOut).has(id), id).toBe(true);
+	}
+	// A company's or a society's money is shown with the rest (R-191).
+	for (const [id, year] of [
+		['X-MBV', 1830],
+		['X-LBN', 1833]
+	] as const) {
+		expect(index.get(id)!.kind, id).toBe('private');
 		expect(currenciesAt(joined, year, leftOut).has(id), id).toBe(true);
 	}
 	expect(refs('MXV', 1995)).toEqual(['c:70']);

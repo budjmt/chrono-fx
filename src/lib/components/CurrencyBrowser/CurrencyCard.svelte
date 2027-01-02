@@ -15,6 +15,7 @@
 		national: 'National',
 		union: 'Monetary union',
 		colonial: 'Colonial',
+		private: 'Company or private money',
 		account: 'Unit of account',
 		other: 'Other',
 		digital: 'Digital asset'

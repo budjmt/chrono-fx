@@ -94,7 +94,7 @@ describe('placesByEntry', () => {
 		const places = [place([['ECU', 1979, 1998]]), place([['UDI', 1995, null]])];
 		expect(placesByEntry(places, entry)).toEqual([]);
 		// People paid in it too: there without being chosen.
-		expect(placesByEntry([place([['X-MBV', 1713, 1908]])], entry)).toHaveLength(1);
+		expect(placesByEntry([place([['X-VAT', 1619, 1775]])], entry)).toHaveLength(1);
 		expect(placesByEntry(places, entry, 'ECU').map((p) => p.uses)).toEqual([[['ECU', 1979, 1998]]]);
 	});
 });

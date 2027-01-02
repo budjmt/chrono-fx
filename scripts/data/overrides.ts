@@ -15868,6 +15868,20 @@ export const NO_FLAG: Record<string, string> = {
  * occupation. It says who issued it, not whether they had the right to.
  */
 export const ISSUED_BY: Record<string, { text: string; cites: Citation[] }> = {
+	// R-191: a company's money and a society's.
+	'X-MBV': {
+		text: 'Hudson’s Bay Company, as the unit of its trade and accounts',
+		cites: [wiki('Made beaver', "was a unit of account used in the Hudson's Bay Company")]
+	},
+	'X-LBN': {
+		text: 'Equitable labour exchanges set up by Robert Owen and his followers',
+		cites: [
+			doc(
+				'eb1911-labour-exchange',
+				'equitable labour exchanges established in England between 1832 and 1834 by Robert Owen and his followers'
+			)
+		]
+	},
 	// R-171
 	'X-CNC': {
 		text: 'Central Bank of China, for the Chinese Maritime Customs',

@@ -733,7 +733,9 @@ function currencyOf(area: string, year: number): Currency | undefined {
 	let best: Period | undefined;
 	for (const p of periods.get(area) ?? []) {
 		if (p.from > year || year > p.to) continue;
-		if (byId.get(p.id)?.kind === 'account' || SIDE_MONEY[area] === p.id) continue;
+		const kind = byId.get(p.id)?.kind;
+		// Never a territory's own money: units of account, and what a company or a society issued.
+		if (kind === 'account' || kind === 'private' || SIDE_MONEY[area] === p.id) continue;
 		if (!best || p.from > best.from) best = p;
 	}
 	return best && byId.get(best.id);

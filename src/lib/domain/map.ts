@@ -92,7 +92,7 @@ export function byEntry(
 }
 
 /** Units of account people paid in as well, in notes, tokens or the thing itself: shown with the others. */
-export const ALSO_PAID_IN: ReadonlySet<CurrencyId> = new Set(['X-MBV', 'X-VAT', 'X-XWA']);
+export const ALSO_PAID_IN: ReadonlySet<CurrencyId> = new Set(['X-VAT', 'X-XWA']);
 
 /** Whether a currency is on the map, timeline and list only when chosen: most units of account (W1). */
 export const onlyWhenChosen = (c: Pick<Currency, 'id' | 'kind'>) =>

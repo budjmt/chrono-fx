@@ -18,7 +18,9 @@ export type Tier = 'A' | 'B' | 'C' | 'D' | 'E';
 
 export type Region = 'africa' | 'americas' | 'asia' | 'europe' | 'oceania' | 'international';
 
-export type CurrencyKind = 'national' | 'union' | 'colonial' | 'account' | 'other' | 'digital';
+/** `private`: issued by a company or a society, not a state (the Made Beaver, the labour note). */
+export type CurrencyKind =
+	'national' | 'union' | 'colonial' | 'private' | 'account' | 'other' | 'digital';
 
 export type SourceId = string;
 
