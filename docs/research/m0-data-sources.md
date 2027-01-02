@@ -7028,3 +7028,26 @@ but the notes are in _lire correnti_, and which lira that was has not been settl
 Japanese Oceanian pound (how islanders met the notes) was not found: Robinson's _Villagers at War_ is the next lead, but
 core.ac.uk refuses scripts. Also refusing scripts: iris.uniroma1.it, dw.angonet.org, thenewhumanitarian.org and the
 Refworld web archive.
+
+## Seven more short pages (R-128, 2027-01-01)
+
+| Page    | Added                                                                                                           | Read                                                                                                                                              |
+| ------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `X-XOP` | Villagers near Lae had nowhere to spend the money, and sold the notes to Americans for cigarettes               | [Robinson (1981)](https://openresearch-repository.anu.edu.au/handle/1885/132687), p. 161, page image; p. 139, the PDF's text. The ANU's open copy |
+| `X-TTS` | The page's first quotes: why dollars were cut in 1811, the "T Bit", and blacksmiths cutting out half the silver | Chalmers (1893), pp. 116–117, page images                                                                                                         |
+| `X-NGC` | Cowries pierced and strung in forties at Ouidah, five strings to a _galinha_                                    | Barbot (1732), p. 339, page image                                                                                                                 |
+| `PYG`   | The reform's authors expect a public used to thousands of pesos to be disoriented; where the name comes from    | _El régimen monetario orgánico_ (1943), p. 15, page image                                                                                         |
+| `X-SUC` | How peasants avoided holding the notes, late 1923                                                               | Arnold (1937), p. 194, page image                                                                                                                 |
+| `X-BRU` | Supermarkets with layers of price tags, March 1994; prices in two moneys for four months, CR$ 647.50 to 2,750   | _Supermarket News_, 28 March 1994, and Senado Notícias, 2 February 2024, web pages                                                                |
+| `YUR`   | Empty shops in Belgrade, July 1993, and wages of 15 marks drawn in small doses                                  | Vreme News Digest Agency, no. 95, web page                                                                                                        |
+
+Robinson (pp. 138–139) also reports villagers paid in Japanese "coin" so light "it made no sound". The occupation pound was
+issued as notes, so these may have been Japan's own coins; the passage isn't quoted. His p. 139 says "this money" of the
+same payments, and p. 161 says "notes".
+
+Not used: Bosman (1705) on cowries at Ouidah, whose clearest passages are about buying people and add nothing on how the
+shells were counted; Molesworth on Denmark in 1692, who reckons in rix-dollars, not marks; Murray's handbook for northern
+Italy, which finds French and Austrian coin in Modena but no Modenese lira. Goland's paper on the Soviet reform is no longer at
+its address at the Austrian National Bank, and central-bank.org.tt refuses scripts.
+
+**Still open.** `X-ITE` (which lira the _lire correnti_ were), `X-MMA`, `X-CNW`, `X-DKM`, `X-ITC`, `X-CHG` and `MCF`.

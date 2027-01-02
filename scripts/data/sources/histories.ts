@@ -688,6 +688,26 @@ export const HISTORIES: History[] = [
 	},
 	// The quality sweep of 2026-12-25: entries that had neither an article nor a quotation.
 	{
+		id: 'X-TTS',
+		excerpts: [
+			en(
+				CHALMERS_SEEN(116, [
+					'“Loud complaints,” continued the Committee, “were constantly made as to the exportation of all the dollars; and these complaints at last became so importunate as to induce the Government to adopt certainly one of the most singular devices for the prevention of the evil which could be imagined.”'
+				])
+			),
+			en(
+				CHALMERS_SEEN(117, [
+					'The central disc cut out of the dollar under the above Proclamation of 1811 was circular with a crenated edge, and with the colony’s initial “T” stamped upon it. Hence it was known as the “T Bit”'
+				])
+			),
+			en(
+				CHALMERS_SEEN(117, [
+					'Many persons, not content with the extraction of a regular or moderate proportion of the dollar, as practised at the Colonial Treasury, employed the blacksmiths, who cut out one half of the metal in holes of all sizes and all dimensions.'
+				])
+			)
+		]
+	},
+	{
 		id: 'X-BRU',
 		excerpts: [
 			en(
@@ -700,6 +720,26 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Unidade real de valor',
 					'URVs were quoted in cruzeiros reais and its intrinsic value was pegged to three price indices and had a fixed parity of 1-to-1 to the daily U.S. dollar exchange rate. The exchange rate of URVs to cruzeiros reais was recalculated and published daily by the government.'
+				)
+			),
+			en(
+				read(
+					'Kepp, M. (28 March 1994). Price Index Spawns a Real Crisis. Supermarket News',
+					'https://www.supermarketnews.com/grocery-operations/price-index-spawns-a-real-crisis',
+					[
+						'In the last few weeks, supermarkets have been raising prices at such a pace that food products feature an array of outdated price tags.',
+						'some suppliers and wholesalers have been selling goods to supermarkets in URVs, which the supermarkets convert into real cruzeiros. Since the URV-real cruzeiro relationship changes daily, supermarkets have to mark up the suppliers’ price in real cruzeiros to reflect the changing price relationship.'
+					]
+				)
+			),
+			pt(
+				read(
+					'Westin, R. (2 February 2024). Antes do Plano Real, inflação no Brasil chegou a 2.500% ao ano. Senado Notícias, Arquivo S 108',
+					'https://www12.senado.leg.br/noticias/especiais/arquivo-s/antes-do-plano-real-inflacao-no-brasil-chegou-a-2-500-ao-ano',
+					[
+						'Nunca existiram cédulas dela. A URV não substituiu o cruzeiro real, mas conviveu com ele por quatro meses. Os preços no Brasil passaram a aparecer nas duas moedas.',
+						'Em 1º de março, o primeiro dia, uma URV equivalia a CR$ 647,50. Em 30 de junho, o último dia, correspondia a CR$ 2.750.'
+					]
 				)
 			)
 		]
@@ -2315,6 +2355,17 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-NGC',
 		excerpts: [
+			// Read on the page: the scan's text has the long s as f.
+			en(
+				read(
+					'Barbot, J. (1732). A Description of the Coasts of North and South-Guinea. London, p. 339, on Fida (Ouidah)',
+					'https://archive.org/details/descriptionofcoa00barb',
+					[
+						'At Fida the natives bore a little hole through each Boejie, with an iron tool, made for that purpose, and thread them, forty Boejies in a string, which they call Toques in Portuguese; and in their natural language Cenre. Five such strings, or Cenres, of forty Boejies each, make a certain small measure, called a Galinha',
+						'With these strings, or Toques, or Cenres, of forty Boejies, they buy and sell all sorts of goods among themselves, as if they were silver or gold money'
+					]
+				)
+			),
 			en(
 				CHALMERS(
 					217,
@@ -4336,6 +4387,16 @@ export const HISTORIES: History[] = [
 				wiki('Yugoslav dinar in Serbia and Montenegro', [
 					'The sanctions against the Federal Republic of Yugoslavia, instituted over the course of 1992, seriously impacted its economy. People started to use foreign hard currency, such as Deutsche Marks, to mitigate some of the problems of hyperinflation.'
 				])
+			),
+			en(
+				read(
+					'Jelicic, Z. (19 July 1993). Abolition of Money. Vreme News Digest Agency, no. 95',
+					'https://serbiandigest.libraries.rutgers.edu/95/abolition-money',
+					[
+						'If you look into Belgrade stores, you will find a wasteland; the only goods available are the ones which eluded the Government’s price control, but you will also see throngs of crazed shoppers trying to rid themselves of the dinar, since the value of the national currency now drops nearly eight percent a day.',
+						'citizens, with average salaries amounting to 15 marks and people with even lower pensions, wait in banks for hours every day to withdraw minute doses of their earnings at a time.'
+					]
+				)
 			)
 		]
 	},
@@ -4450,6 +4511,12 @@ export const HISTORIES: History[] = [
 	{
 		id: 'PYG',
 		excerpts: [
+			es(
+				book('py-regimen-1943', 15, [
+					'La única objeción real a un tipo de uno a 100 es el peligro de que durante el período transitorio que seguirá inmediatamente a la reforma, el público paraguayo, que está acostumbrado ahora a calcular precios y salarios en miles de pesos, se encuentre en cierto modo desorientado por el cambio a una unidad más fuerte.',
+					'El nombre de Guaraní deriva del origen racial de la nación paraguaya.'
+				])
+			),
 			en(
 				wiki(
 					'Paraguayan guaraní',
@@ -9361,6 +9428,12 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
+				book('arnold-1937', 194, [
+					'the peasants began to resort increasingly to a method which served to speed the annihilation of the sovznaks',
+					'Instead of bringing to the town all of their produce, they brought only a little at a time. Before disposing even of that little they would first inform themselves of the prices set upon the commodities which they intended to purchase that day, and would then sell no more than was absolutely needed in order to obtain the necessary price.'
+				])
+			),
+			en(
 				doc('yurovsky-1925-reform', [
 					'During the last months of 1923, the Soviet money tokens ceased altogether to play a part in supporting the rate of the Tchervontzi.',
 					'During the autumn months of 1923 the People’s Commissariat of Finance had been actively engaged in preparing its plans, and in the beginning of 1924 they were put into practice.'
@@ -11390,6 +11463,16 @@ export const HISTORIES: History[] = [
 				wiki('Japanese government–issued Oceanian pound', [
 					'Common among most issues of Japanese invasion money, the Oceania notes denote the issuer as "The Japanese Government" rather than the name of the region they were intended for. This is due to many of these notes having been printed ahead of time and intended to circulate in more than one country in a given region'
 				])
+			),
+			en(
+				read(
+					'Robinson, N. K. (1981). Villagers at War: Some Papua New Guinean Experiences in World War II. Canberra: Australian National University, pp. 139 and 161',
+					'https://openresearch-repository.anu.edu.au/handle/1885/132687',
+					[
+						'There was no store where villagers could spend this money so they had a lot of cash when the Japanese had left the area.',
+						'Americans liked Japanese money so villagers readily exchanged their notes for cigarettes.'
+					]
+				)
 			)
 		]
 	},
