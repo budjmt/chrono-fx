@@ -804,6 +804,19 @@ export const GAP_LINKS: GapLink[] = [
 		held('X-CNK', 'In 1930 the Customs gold unit was adopted for the payment of duties')
 	),
 	// South-east Asia.
+	regional(
+		'X-KHM',
+		'X-KHT',
+		1847,
+		7.306,
+		'D',
+		[1720, 1847],
+		'Ang Duong’s coins were the last that the Cambodians struck before the French protectorate. The app has no value for the small silver mas after 1720.',
+		held(
+			'X-KHT',
+			'la dernière exécutée par les Cambodgiens avant l’établissement du Protectorat français'
+		)
+	),
 	stated(
 		'X-THC',
 		'X-THS',

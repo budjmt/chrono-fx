@@ -8,6 +8,7 @@ import { wiki, type Citation } from '../cite.js';
 import { STATE_PAPER } from './continental-prices.js';
 import { CONFISCATION } from './ghetto-money.js';
 import { held } from './held.js';
+import { NO_EARLIER_COINS } from './khmer-coins.js';
 
 interface Beginning {
 	id: CurrencyId;
@@ -415,6 +416,11 @@ export const BEGINNINGS: Beginning[] = [
 		'X-MYC',
 		'The app has no earlier money of Malacca. Before coins, tin there was cast into small blocks of fixed weight.',
 		'it is cast into small blocks weighing one catti eight taels'
+	),
+	by(
+		'X-KHM',
+		'The app has no earlier currency of Cambodia. Groslier found no mention of money there before the 15th century, and thought that silver was paid by weight.',
+		NO_EARLIER_COINS
 	),
 	from(
 		'X-PHK',

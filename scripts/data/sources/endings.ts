@@ -9,6 +9,7 @@ import { SYMES_END } from './biafra.js';
 import { CHITA_BARRED, FER_END } from './far-east-roubles.js';
 import { USHMM_LODZ } from './ghetto-money.js';
 import { held } from './held.js';
+import { MOURA_COINS, NO_LONGER_CURRENT } from './khmer-coins.js';
 
 interface Ending {
 	id: CurrencyId;
@@ -216,6 +217,12 @@ export const ENDINGS: Ending[] = [
 				'They serve as the basic unit of currency for almost all transactions in a jail.'
 			)
 		]
+	},
+	{
+		// R-175.
+		id: 'X-KHT',
+		text: 'No exchange for other money was found. Groslier, writing in 1921, says it had not been current since King Norodom’s reign. Moura still gave its value in 1883.',
+		cites: [NO_LONGER_CURRENT, MOURA_COINS]
 	}
 ];
 

@@ -40,6 +40,14 @@ const groslier = (page: number, quote: string | string[]): Citation =>
 		`https://archive.org/details/recherchessurles01gros_0/page/n${page + 27}`,
 		quote
 	);
+export const NO_EARLIER_COINS = groslier(
+	30,
+	'Au Cambodge, l’usage des monnaies ne paraît pas remonter à une époque bien lointaine ou du moins, jusqu’au XVe siècle, les documents en notre possession n’en soufflent mot.'
+);
+export const NO_LONGER_CURRENT = groslier(
+	35,
+	'Depuis le règne de Norodom, cette monnaie n’a plus cours.'
+);
 export const COINS_FROM_1595 = groslier(
 	31,
 	'Depuis cette époque, l’usage de la monnaie d’argent et de bronze est permanent. Certaines pièces étrangères annamites, siamoises, peut-être espagnoles et portugaises, ont eu cours dans le pays et leur équivalence en monnaie indigène jusqu’à la frappe d’Ang Duong bien connue des numismates et qui fut la dernière exécutée par les Cambodgiens avant l’établissement du Protectorat français.'
