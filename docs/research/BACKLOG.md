@@ -5008,6 +5008,17 @@ The same day, the dinars and dirhams that have only the whole word:
   `grohmann-arabic-papyri-in-the-egyptian-library-vol.-3.-administrative-texts` and the next two are open. Searched by text layer only, and it is poor.
 - **Not searched:** the Ayyubid and Mamluk, Maghribi, Ilkhanid and Rasulid coins, and the later rials, rupees and tengas. Lead: the accountants' siyaq script, for the tūmān and the Ilkhanid dinar.
 
+Later that day, after the user asked for a more standard drachma sign:
+
+- **Roman Egypt's drachma has a Unicode character: 𐆌 (U+1018C, GREEK SINUSOID SIGN)**, added in 2014. This corrects the notes above and of 2026-12-21, which say that none matches. The chart says only that it "designates year", but
+  the papyrologists' proposal ([L2/12-034](https://www.unicode.org/wg2/docs/n4194.pdf), p. 2) says it "can have a variety of other meanings, including the drachma", and dates it from 30 BCE. F. W. G. Foat, "Sematography of the Greek
+  Papyri", _Journal of Hellenic Studies_ 22 (1902), p. 157, prints the same curve, "used alone before numerals: drachmae"; on p. 159 he gives the normal form as an angled stroke with a small tail. Noto Sans Symbols 2 has the character, but
+  `signs-symbols-2.woff2` leaves it out. To do: add it there, give X-EGR `𐆌` in place of the drawn `δραχ`, and take out the drawing.
+- **Persian siyaq (X-IRT, X-IRQ, X-XIK): not usable.** Accountants marked tomans with a long dash and dinars and qirans with a slash, beside siyaq numbers ([L2/15-122](https://www.unicode.org/L2/L2015/15122r-persian-siyaq.pdf), pp. 7–12,
+  from a primer of 1923 and a modern manual). Beside the app's figures the dash would read as a minus sign. Unicode has not encoded them. Its Indic rupee mark 𞲰 is a slash too.
+- **Ottoman siyaq (X-OTA, X-OTK):** the proposal ([L2/17-348](https://www.unicode.org/L2/L2017/17348r-ottoman-siyaq.pdf)) has numbers only, no mark for the coin. Its text was searched, not its pictures of documents.
+- **Dirhams (X-XAH, X-XDH):** full-text search finds "د" for the dirham only in modern reference books; nothing in Becker's _Papyri Schott-Reinhardt_ (1906) or the Rainer collection's guide (1894), by text layer.
+
 Blocked or down: Nakala (no answer that day; its ostraca HGV 24005 and 29692 have the drachma sign), papyri.uni-koeln.de (refuses), digi.ub.uni-heidelberg.de (bot check).
 
 <a id="r-058"></a>
