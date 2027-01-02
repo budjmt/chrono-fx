@@ -6,13 +6,18 @@
 
 ## Findings
 
-| Money                                                     | Dated rates                                   | Recommendation                                           |
-| --------------------------------------------------------- | --------------------------------------------- | -------------------------------------------------------- |
-| Łódź ghetto mark, 1940–44                                 | Yes, against the Reichsmark: 1940–42 and 1944 | Add, once the printed Chronicle has been checked         |
-| US coal scrip                                             | 1890; 1934 at second hand; two undated        | Possible, D: find the 1935 article first                 |
-| Mackerel and stamps, US federal prisons                   | Yes, 2012–2026, in dollars                    | Possible, D: a commodity, not a scrip                    |
-| Cigarettes and the Bully Mark, in Radford’s camp, 1944–45 | Against goods only: a loaf, in both           | Possible, E or D, through bread: needs the loaf’s weight |
-| British truck: tickets, lines, goods                      | 1872, for goods; tickets at second hand       | Hold: no common unit                                     |
+| Money                                                     | Dated rates                                         | Recommendation                                           |
+| --------------------------------------------------------- | --------------------------------------------------- | -------------------------------------------------------- |
+| Łódź ghetto mark, 1940–44                                 | Yes, against the Reichsmark: 1940–42 and 1944       | Add, once the printed Chronicle has been checked         |
+| US coal scrip                                             | 1890; 1934 at second hand; two undated              | Possible, D: find the 1935 article first                 |
+| Mackerel and stamps, US federal prisons                   | Yes, 2010–2026, in dollars                          | Possible, D: a commodity, not a scrip                    |
+| Vape capsules, English and Welsh prisons                  | Shop price, 2017–2026, in pounds                    | Possible, D: the same price in every public prison       |
+| Tobacco, prisons in Portugal and Western Australia        | Shop price: 2023 in euros; 2015 and 2021 in dollars | Possible, D: a commodity                                 |
+| Lagermark, German camps for prisoners of war, 1939–44     | 1 Reichsmark, 2 złoty: official, at second hand     | Possible, C, once an order or a catalogue is read        |
+| Culion leper colony’s coins, Philippines                  | At par with the peso, 1925                          | Possible, B: state money, not private                    |
+| Cigarettes and the Bully Mark, in Radford’s camp, 1944–45 | Against goods only: a loaf, in both                 | Possible, E or D, through bread: needs the loaf’s weight |
+| British truck: tickets, lines, goods                      | 1872, for goods; tickets at second hand             | Hold: no common unit                                     |
+| Cigarettes: Carandiru 2001, Urals 2020                    | One figure each, second hand                        | Hold                                                     |
 
 ## Łódź ghetto mark
 
@@ -54,21 +59,89 @@ Cash or goods for a dollar of scrip. At the company's own store it was worth its
 
 ## US federal prisons
 
-**Mackerel, a pouch, at the prison shop:**
+**Mackerel, a pouch, at the prison shop.** The Bureau of Prisons' own lists, the older ones from the Wayback Machine. The date is the list's own where it prints one, otherwise the capture's ("by").
 
 | Date       | Price           | Source                                                                                                                                            |
 | ---------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2010-11    | $1.20           | [Florence](https://web.archive.org/web/20111005035200/http://www.bop.gov:80/locations/institutions/flm/FLX_CommList.pdf)                          |
+| 2011-03    | $1.05           | [Butner](https://web.archive.org/web/20111119173317/http://www.bop.gov:80/locations/institutions/btf/BUX_CommList.pdf)                            |
+| 2011-03    | $1.25           | [Morgantown](https://web.archive.org/web/20120203140502/http://www.bop.gov/locations/institutions/mrg/MRG_CommList.pdf)                           |
+| 2011-04    | $1.05           | [Englewood](https://web.archive.org/web/20111214034850/http://www.bop.gov/locations/institutions/eng/ENG_CommList.pdf)                            |
+| 2012-10    | $1.30           | [Oxford](https://web.archive.org/web/20130220184836/http://www.bop.gov/locations/institutions/oxf/OXF_CommList.pdf)                               |
+| by 2014-04 | $1.40           | [Mendota](https://web.archive.org/web/20140427174608/http://www.bop.gov/locations/institutions/men/MEN_CommList.pdf)                              |
+| 2014-06    | $1.25           | [Dublin](https://web.archive.org/web/20141031153334/http://www.bop.gov:80/locations/institutions/dub/DUB_CommList.pdf)                            |
+| 2015-11    | $1.25           | [Loretto](https://web.archive.org/web/20161212020644/https://www.bop.gov/locations/institutions/lor/LOR_CommList.pdf)                             |
+| 2016-06    | $1.30           | [Houston](https://web.archive.org/web/20161212000535/https://www.bop.gov/locations/institutions/hou/HOU_CommList.pdf)                             |
+| 2016-08    | $1.05           | [Lee](https://web.archive.org/web/20170206000737/https://www.bop.gov/locations/institutions/lee/LEE_CommList.pdf)                                 |
+| 2017-09    | $1.00           | [Fort Dix](https://web.archive.org/web/20190106234251/https://www.bop.gov/locations/institutions/ftd/ftd_commlist090617.pdf)                      |
+| 2017-11    | $1.10           | [Marianna](https://web.archive.org/web/20240610172930/https://www.bop.gov/locations/institutions/mna/mna_commlist.pdf)                            |
+| 2018-01    | $1.10           | [Pensacola](https://web.archive.org/web/20190919212003/https://www.bop.gov/locations/institutions/pen/pen_commlist013118.pdf)                     |
+| 2019-11    | $1.00           | [Englewood](https://web.archive.org/web/20230806001751/https://www.bop.gov/locations/institutions/eng/eng_commlist.pdf)                           |
+| 2020-01    | $1.00           | [Allenwood Low](https://web.archive.org/web/20201030042255/https://www.bop.gov/locations/institutions/alf/alx_commlist022420.pdf)                 |
 | 2020-01    | $1.00           | [El Reno, camp list](https://www.bop.gov/locations/institutions/ere/ere_commlist.pdf)                                                             |
+| 2020-08    | $1.00           | [New York (Manhattan)](https://web.archive.org/web/20201019234047/https://www.bop.gov/locations/institutions/nym/nym_commlist080520.pdf)          |
+| 2020-09    | $1.25           | [Aliceville](https://web.archive.org/web/20220121224807/https://www.bop.gov/locations/institutions/ali/ali_commlist091521.pdf)                    |
+| 2021-05    | $1.05           | [Big Spring](https://web.archive.org/web/20220124200508/https://www.bop.gov/locations/institutions/big/big_commlist051021.pdf)                    |
+| 2021-11    | $1.25           | [Coleman](https://web.archive.org/web/20220628215349/https://www.bop.gov/locations/institutions/col/col_commlist120621.pdf)                       |
+| 2023-08    | $1.10           | [Allenwood Low](https://web.archive.org/web/20230930024048/https://www.bop.gov/locations/institutions/alf/alf_commlist.pdf)                       |
 | 2023-11    | $1.30           | [Cointelegraph](https://cointelegraph.com/news/sam-bankman-fried-mackerel-fish-trading), on the Brooklyn jail                                     |
 | 2024-12    | $1.15           | [Milan](https://www.bop.gov/locations/institutions/mil/mil_commlist2025.pdf)                                                                      |
+| 2025-02    | $1.10           | [Allenwood Low](https://web.archive.org/web/20250220144521/https://www.bop.gov/locations/institutions/alf/alf_commlist_021025.pdf?v=1.0.3)        |
 | 2025-02    | $1.30 and $1.15 | [Memphis](https://www.bop.gov/locations/institutions/mem/mem_commlist.pdf), two lists, from the scan's text                                       |
+| 2025-03    | $1.15           | [Pekin](https://web.archive.org/web/20250708182559/https://www.bop.gov/locations/institutions/pek/pek_commlist.pdf?v=1.0.1)                       |
+| 2025-10    | $1.20           | [Hazelton](https://web.archive.org/web/20260417220603/https://www.bop.gov/locations/institutions/haz/haz_commlist.pdf)                            |
 | 2025-12    | $1.40           | [Letter from Morgantown](https://bitcoinmagazine.com/culture/samourai-letter-2-notes-from-the-inside), which says pouches pass at "roughly $1.00" |
+| by 2026-02 | $0.95           | [Beckley](https://web.archive.org/web/20260214083258/https://www.bop.gov/locations/institutions/bec/bec_commlist.pdf?v=1.0.2)                     |
 | 2026-06-12 | $1.30           | [Philadelphia](https://www.bop.gov/locations/institutions/phl/phl_commlist.pdf)                                                                   |
+
+- **Flat for about fifteen years.** The plain pouch ran from $0.95 to $1.40, with a mean of $1.14 over the 24 archived lists (derived), and the prison makes more difference than the year. Allenwood Low went from $1.00 in 2020 to $1.10 in 2025. A yearly series would mostly show which prisons were sampled, so one value, D, for 2010–2026 says as much.
+- **Checked:** each archived price was read from the page image, since a scan's text can put it beside the wrong item.
+- **What the table leaves out:** lists that couldn't be matched to an item without doubt, and the dearer kinds (jack mackerel, flavoured fillets). About five lists a year were sampled, not all.
+- **2004–08:** mackerel replaced cigarettes "since about 2004", when federal prisons banned smoking, and "each can (or pouch) costs about $1" (_Wall Street Journal_, 2 October 2008, as quoted by [Reason](https://reason.com/2008/10/03/the-fish-standard/); the article itself was not read).
 
 **Stamps, what one passed for:** 30 cents, against 45 at the shop, at Duluth ([2013 account](https://fpcduluth.blogspot.com/2013/08/federal-prison-economics-101-currency.html) of an earlier stay; 45 cents was the postage of 2012); 35 cents, against 55, in [January 2022](https://prisonjournalismproject.org/2022/01/21/prison-currency/), when a mackerel was three to four stamps.
 
 - **Two prices, not one.** The shop's price is what a unit cost to get. The lower one is what it paid for. The second is the money's value, and only Duluth, the 2022 account and Morgantown give it.
-- **Longer series:** each prison publishes its list, and older ones may survive in web archives (not tried). The Appeal's database has lists from 46 states, for prices rather than money. A _Wall Street Journal_ article of October 2008 on mackerel was not read.
+- **Other states' lists:** The Appeal's database has lists from 46 states, for prices rather than money. Not used.
+
+**Cigarettes before the bans:** $1.25 to $2.25 a pack at the shops of six prisons and jails that sold them, and a pack "valued at $2" in trade ([Lankenau 2001](https://pmc.ncbi.nlm.nih.gov/articles/PMC2117377/), read in part). Where they were banned, a carton fetched $200 to $500. That is the price of contraband, not of a currency.
+
+## Prisons in other countries
+
+**England and Wales: vape capsules.** They "have replaced tobacco as a form of currency in English prisons" ([2023 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10202636/)). A prisoner writes that they are "the basic unit of currency for almost all transactions" ([23 September 2024](https://www.yahoo.com/news/diary-secret-prisoner-falling-debt-091500503.html)): a haircut is a box of three, a week's milk one capsule. One box of three, at the prison shop:
+
+| Date    | Box of 3 | One capsule (derived) | Source                                                                                                                                                          |
+| ------- | -------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2017-11 | £3.99    | £1.33                 | [Prison service factsheet](https://assets.publishing.service.gov.uk/media/60a3868fe90e0735727c81d5/Factsheet.pdf), p. 2                                         |
+| 2018-04 | £3.99    | £1.33                 | [Letter from Lewes](https://insidetime.org/mailbag/rip-off-vape-capsules/); £1.99 outside                                                                       |
+| 2024-04 | £2.89    | £0.96                 | [Letter from Stafford](https://insidetime.org/mailbag/why-the-difference/), confirmed in the editor's note; £2.20 at Barlinnie, Scotland                        |
+| 2026-12 | £2.89    | £0.96                 | [National product list, winter 2026](https://www.gov.uk/government/publications/items-prisoners-can-buy-in-prison-national-product-list); two flavours at £2.00 |
+
+- The national list fixes one price for all public prisons, and is published each quarter since December 2025. That makes this the best-documented modern case. No source says whether a capsule passes below its shop price.
+- **Tobacco after the ban** was contraband: about £500 for a 30 g pouch, "which costs a tenner out there" ([_Prison Service Journal_ 254](https://www.crimeandjustice.org.uk//sites/default/files/PSJ%20254%2C%20Harm%20reduction.pdf), May 2021, PDF p. 4).
+
+**Portugal: tobacco by the ounce.** "What counts as exchange value is the price of an ounce in euros (roughly €7.00–€8.50)"; a pack is about €5, from a carton at €50 (Lopes, ["Behind bars"](https://doi.org/10.3989/arbor.2025.813.2893), _Arbor_ 201(813), 2025, pp. 8–9, CC BY 4.0; 73 interviews in five prisons, June–November 2023). He also finds "no stabilised pricing systems" (p. 11). This is the one study that says the shop's price is the value in exchange.
+
+**Western Australia: tobacco.** A "de facto currency". A 25 g pouch of the most popular brand averaged $27.44 in 2015 and $57.60 in 2021 at the prisons' shops ([Inspector of Custodial Services](https://www.oics.wa.gov.au/wp-content/uploads/2021/09/2021_09_01-Smoking-review-FOR-WEBSITE.pdf), September 2021, PDF p. 8). Tobacco tax caused the rise. The inspector's infographic has $56.77.
+
+**New Zealand: contraband only.** Smoking was banned on 1 July 2011. A 30 g pouch was [$250](https://nzherald.co.nz/nz/cost-of-fags-soars-as-jail-ban-nears/DCKEWSQU4IVT2G7QN7OWGLCL5U) days before, over nine times the shop price, and [$500](https://nzherald.co.nz/nz/500-for-tobacco-in-prison/L54JTQ64EQ7L63J4X54I7FLAZE) in September 2011. A 50 g pouch was up to [$300](https://www.odt.co.nz/news/national/pouch-tobacco-300-prison) in September 2012, against $50 outside. None of the three calls it money.
+
+**Brazil: cigarettes.** At the Carandiru prison in São Paulo a pack counted for R$0.50, and Hollywood or Marlboro for double, when a pack averaged R$2.00 in the street ([UFPR student paper](https://humanas.ufpr.br/historia/files/2026/08/O-Prisioneiro-da-Grade-de-Ferro_-3a-rodada-1.pdf), PDF p. 18, on 2001). The figures seem to come from Varella, _Estação Carandiru_ (1999), which was not read.
+
+**Russia: cigarettes.** "The rate of one pack is 100 roubles", for very cheap cigarettes ([E1](https://www.e1.ru/text/criminal/2020/08/11/69413047/), 11 August 2020, Yekaterinburg).
+
+**No rate found:** Argentina (phone cards serve as means of payment and unit of account, by a search summary of a UNSAM paper that could not be opened), Germany (tobacco and coffee), South Africa, Canada, Bolivia, the Philippines' prisons, the Gulag. Louisiana's "dots" are numbers of prepaid cards, so they are dollars.
+
+## Official camp and colony money
+
+**Lagermark (Kriegsgefangenen-Lagergeld), 1939–44.** When a prisoner sent money out of the camp, "the purchase value of one Lagermark was one Reichsmark", and in the General Government two złoty; it was withdrawn from 1 October 1944 ([Central Museum of Prisoners of War, Opole](https://www.cmjw.pl/en/temporary-exhibitions/wystawa50/lagermarks--the-camp-currency17/)).
+
+- The same page says one Lagermark was worth one pound abroad. That can't be right beside one Reichsmark, and is rejected.
+- Par was for sending money out. In Radford's camp the marks "had no circulation save for gambling debts", since the canteen had little to sell.
+
+**Culion leper colony, Philippines.** The colony's coins were its only legal currency, and the rules in force from 1 July 1925 say "All exchanges shall be made at par value" (Perez, [_The Leper Colony Currency of Culion_](https://numismatics.org/digitallibrary/ark:/53695/nnan107534), ANS, 1929, rule 5; the web edition has no page numbers). A conversion would equal the peso's. The subject needs a sensitivity review.
+
+**Theresienstadt's crowns:** no rate found in a source that could be read. Museum records say there was little to buy.
 
 ## Radford's camp: cigarettes and the Bully Mark
 
@@ -100,6 +173,6 @@ Radford (1945), _Economica_ 12(48), pp. 189–201, [read in full](https://gwern.
 
 ## How the Made Beaver is tagged
 
-It was neither scrip nor a national currency. It was a trading company's unit of account, for most of its life with no coin or note; the brass tokens came about 1854. The app has it as `account`, in Canada and the United States, and shows it on the map because people were paid in it (`ALSO_PAID_IN` in `src/lib/domain/map.ts`). That is right, but the entry doesn't say who issued it. The labour note (`X-LBN`), a private issue too, is tagged `national`.
+It was neither scrip nor a national currency. It was a trading company's unit of account, for most of its life with no coin or note; the brass tokens came about 1854. The app has it as `account`, in Canada and the United States, and shows it on the map because people were paid in it (`ALSO_PAID_IN` in `src/lib/domain/map.ts`). That is right, but the entry doesn't say who issued it. The labour note (`X-LBN`), a private issue too, was tagged `national`.
 
-**Proposed:** a new kind, `private` ("Company or private money"), for the Made Beaver, the labour note and any scrip added later, with `issuedBy` naming the issuer. The user decides.
+**Decided by the user, 2027-01-01:** a new kind, `private` ("Company or private money"), for the Made Beaver, the labour note and any scrip added later, with `issuedBy` naming the issuer.
