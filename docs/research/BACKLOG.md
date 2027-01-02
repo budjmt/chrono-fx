@@ -4810,6 +4810,22 @@ Leads, in machine text only: the **Norwegian penny (X-NOP)** is `pen.` in Bishop
 written just after this currency's last year (1387), though some entries copy older ones. The Madras Almanacs of 1813 and 1815
 mention the **Arcot rupee (X-INQ)** only in words in the parts that could be read; their scans are poor.
 
+**2027-01-01 by Claude Code (ninth pass): one more sign, and two checked again at the user's request.**
+
+- **Navarrese penny (X-ESN) `d.`:** "XV d. carlines blancos" in the royal accounts of 1365. 105 currencies still have no sign.
+- **Brazilian sugar (X-BRA) `@`:** now cited to the page of white-sugar sales: 250 @ at 720 réis make 180,000 réis, so the sign is
+  the arroba. The book is a printed transcription. A photograph of the manuscript, or another from Brazil of 1614–1697, would
+  show the sign's shape then; none was found in the other volumes of the series.
+- **Indo-Scythian tetradrachm (X-XIS) `𐨯`:** the letter can be seen in Konow's plate XIX, no. 3, beside the numeral 20, as
+  the font draws it but with a curl at the foot. That it means the tetradrachm is Marshall's view (Taxila II, pp. 609–610). John
+  Allan took the same figures for weights in Parthian tetradrachms.
+
+Looked for and not found: **Alexander's drachma (X-XAL)**: an Athenian account of 306/5 BCE (IG II² 1492) pays out "Alexandrian
+silver", but in talents. **Crusader bezant (X-XCB)**: the Teutonic Order's charters (Strehlke, Tabulae) write "bisantii" in
+full. **Sasanian drachm (X-XSN)**: silver vessels give their weights as "S" (stater) and "ZWZN" (drahm), the second a whole word and
+both of them weights. **Hyperpyron (X-XBH)**: the text layer of Miklosich and Müller, vol. 4, is unusable. The papal tithe accounts
+of Hungary (Rationes collectorum, 1887), for **X-HUA**, weren't found online.
+
 <a id="r-058"></a>
 
 ### R-058 · Pre-decimal subdivisions and former country names

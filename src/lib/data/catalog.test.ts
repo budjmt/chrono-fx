@@ -176,8 +176,8 @@ describe('issuers', () => {
 		const venice = index.get('X-XVD')!;
 		expect(venice.issuers).toEqual(['IT']);
 		expect(venice.notation).toEqual({ position: 'before', space: true });
-		// No cited writing yet, so it doesn't take the Spanish style of today.
-		expect(index.get('X-ESN')!.notation).toBeUndefined();
+		// No cited writing yet, so it doesn't take the Portuguese style of today.
+		expect(index.get('X-PTL')!.notation).toBeUndefined();
 		expect(index.get('X-XAR')!.issuers).toEqual(['GR']);
 		expect(index.get('X-XLT')!.icon?.kind).toBe('coin');
 	});
@@ -512,6 +512,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-DEO': 'd.',
 			'X-NFC': 'qtl.',
 			'X-XIS': '𐨯',
+			'X-ESN': 'd.',
 			'X-TZZ': 'Rs.',
 			'X-UAN': 'карб.',
 			'X-LRL': '$',

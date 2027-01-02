@@ -16775,9 +16775,9 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		position: 'after',
 		space: true,
 		cite: read(
-			'Documentos para a História do Açúcar II: Engenho Sergipe do Conde, Livro de contas (1622–1653) (Rio de Janeiro: Instituto do Açúcar e do Álcool, 1956), sales of sugar in 1622–23, p. 14',
-			'https://archive.org/details/histacucarvol2eng/page/n39',
-			'It. por coatro cx.as de asuqre m.do com 67 @'
+			'Documentos para a História do Açúcar II: Engenho Sergipe do Conde, Livro de contas (1622–1653) (Rio de Janeiro: Instituto do Açúcar e do Álcool, 1956), sales of white sugar in 1622–23, p. 13',
+			'https://archive.org/details/histacucarvol2eng/page/n38',
+			'It. por quinze cx.as com 250 @ de Br.co a fran.co dias Vianna a 720 rs'
 		)
 	},
 	// R-057
@@ -16808,6 +16808,16 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'Marshall, Taxila I (reprint, Varanasi: Bhartiya, 1975), p. 188: a silver saucer from Sirkap with the name of Aśpavarma, commander under Azes II and Gondophares',
 			'https://archive.org/details/dli.ministry.27295/page/n206',
 			'Aśpavarmasa strategasa sa 10. 1. dra 2. o. 2'
+		)
+	},
+	// R-057
+	'X-ESN': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Brutails, Documents des archives de la Chambre des comptes de Navarre (Paris: Bouillon, 1890), p. 100: the king’s receipts in Lower Navarre, 1365',
+			'https://archive.org/details/documentsdesarch00brut/page/n145',
+			'Summa parcium: XV d. carlines blancos, que valen a morlanes XII d. ob.'
 		)
 	},
 	// R-057
@@ -19730,11 +19740,11 @@ export const CITED_SYMBOLS: Record<
 	'X-BRA': {
 		symbol: '@',
 		cite: read(
-			'Documentos para a História do Açúcar II: Engenho Sergipe do Conde, Livro de contas (1622–1653) (Rio de Janeiro: Instituto do Açúcar e do Álcool, 1956), sales of sugar in 1622–23, p. 14',
-			'https://archive.org/details/histacucarvol2eng/page/n39',
-			'It. por coatro cx.as de asuqre m.do com 67 @'
+			'Documentos para a História do Açúcar II: Engenho Sergipe do Conde, Livro de contas (1622–1653) (Rio de Janeiro: Instituto do Açúcar e do Álcool, 1956), sales of white sugar in 1622–23, p. 13',
+			'https://archive.org/details/histacucarvol2eng/page/n38',
+			'It. por quinze cx.as com 250 @ de Br.co a fran.co dias Vianna a 720 rs'
 		),
-		note: 'The sign of the arroba, from the account books of a sugar mill in Bahia: “four chests of muscovado sugar, with 67 arrobas”. The same books count white sugar with it.'
+		note: 'The sign of the arroba, in the account books of a sugar mill in Bahia: “fifteen chests with 250 arrobas of white … at 720 réis”, which the margin counts as 180,000 réis. Read in a printed transcription; the manuscript’s own shape wasn’t seen.'
 	},
 	// R-057
 	'X-DEO': {
@@ -19764,7 +19774,22 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/dli.ministry.27295/page/n206',
 			'Aśpavarmasa strategasa sa 10. 1. dra 2. o. 2'
 		),
-		note: 'The Kharosthi letter sa, for satera, the Greek stater: “11 staters, 2 drachms, 2 obols”. Marshall takes the stater as “the current silverpiece containing about 148 grains” (p. 157), the tetradrachm. The letter is set from the book’s transcription.'
+		also: read(
+			'Konow, Kharoshthī Inscriptions (Corpus Inscriptionum Indicarum II.1, 1929), p. 98 and plate XIX, no. 3: a silver plate from Sirkap, photographed',
+			'https://archive.org/details/jine_corpus-inscriptionum-indicarum-vol-2-part-1-kharoshthi-inscriptions-excludi/page/n267',
+			'Then follows sya 20 dra 1. There can hardly be any doubt that sya and dra are abbreviations of satera, drakhma'
+		),
+		note: 'The Kharosthi letter sa, for satera, the Greek stater: “11 staters, 2 drachms, 2 obols”. Marshall takes the stater as “the current silverpiece containing about 148 grains” (p. 157), the tetradrachm; John Allan thought the figures were weights, in Parthian tetradrachms. The photograph of the second plate shows the letter, with a small curl at its foot that the font’s lacks.'
+	},
+	// R-057
+	'X-ESN': {
+		symbol: 'd.',
+		cite: read(
+			'Brutails, Documents des archives de la Chambre des comptes de Navarre (Paris: Bouillon, 1890), p. 100: the king’s receipts in Lower Navarre, 1365',
+			'https://archive.org/details/documentsdesarch00brut/page/n145',
+			'Summa parcium: XV d. carlines blancos, que valen a morlanes XII d. ob.'
+		),
+		note: 'Short for dineros, in the kingdom’s own accounts: 15 pennies of white carlines, Navarre’s coin, worth 12½ of Morlaàs.'
 	},
 	// R-057
 	'X-XTB': {
