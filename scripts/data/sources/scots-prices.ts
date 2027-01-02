@@ -2,23 +2,32 @@
  * Scotland's prices for the pound Scots (`X-GBS`), 1503–1714 (R-192, 2027-01-02): oatmeal, wheat bread, ale
  * and malt, beef and mutton, butter and eggs, and candles, from Gibson and Smout, Prices, Food and Wages
  * in Scotland, 1550–1780 (1995), tables 2.1, 2.7, 2.8, 2.10, 3.1, 3.5, 3.6, 3.14, 3.15, 6.1, 6.9 and 6.17–6.21, read
- * on the page images. In copyright: figures cited as facts.
+ * on the page images (in copyright: figures cited as facts). Aberdeen's shoes, boots, oatbread and
+ * candles are from the authors' database, free to use with a reference to its address.
  *
  * Oatmeal and malt are the prices the county courts found in the market each year (the fiars), and those
  * of Ayr's Mill ferme; beef (but Aberdeen's), butter and eggs are what the colleges of St Andrews paid. Bread,
- * ale, mutton and candles are the prices the town councils set. They replace Fife's bear alone (R-040).
+ * ale, mutton, shoes and candles are the prices the town councils set. They replace Fife's bear alone (R-040).
  */
-import { book, type Citation } from '../cite.js';
+import { book, doc, type Citation } from '../cite.js';
 import type { Tier, Year } from '../../../src/lib/domain/types.js';
 
 /**
- * Each good's share, in hundredths. Food and drink are 90: the average recorded diet (pp. 248–250:
- * 20.3 oz of oatmeal and 2.12 pints of ale a day, 6.5 per cent of its calories from meat, 3.1 from butter
- * and 1.2 from eggs) at the average prices of 1660–1680. Bread is 28 per cent of the grain, as in the one diet
- * that had wheat (1639). Candles are 10, for light, fuel and soap: in the family budget of p. 346, £12 for fuel
- * and £6 for the small things, to about £160 of food. Clothing and rent have no prices.
+ * Each good's share, in hundredths, from the book's family budget (pp. 345–346; in the 1790s, £ Scots a year): about 158
+ * for food, 48 for clothes, 18 for fuel and small things, which candles stand for, and 12 for rent, which has
+ * no prices. Food and drink are shared out by the average recorded diet (pp. 248–250: 20.3 oz of oatmeal and
+ * 2.12 pints of ale a day, 6.5 per cent of its calories from meat, 3.1 from butter and 1.2 from eggs) at the
+ * average prices of 1660–1680. Bread is 28 per cent of the grain, as in the one diet that had wheat (1639).
  */
-const SHARES = { oatmeal: 18, bread: 7, drink: 48, meat: 12, dairy: 5, candle: 10 };
+const SHARES = {
+	oatmeal: 14,
+	bread: 5,
+	drink: 38,
+	meat: 10,
+	dairy: 4,
+	clothing: 21,
+	candle: 8
+};
 type Good = keyof typeof SHARES;
 const GOODS = Object.keys(SHARES) as Good[];
 /** Oatmeal and bread stand for each other in a year with only one. */
@@ -26,7 +35,8 @@ const groupOf = (good: Good) => (good === 'bread' ? 'oatmeal' : good);
 
 /**
  * Year and price in pence Scots: a boll of oatmeal or malt, a pound of bread or butter, a pint of ale, a
- * carcase of beef or mutton, a dozen eggs, a stone of candles. Left out: Glasgow's candles of 1625, printed
+ * carcase of beef or mutton, a dozen eggs, a stone of candles (Aberdeen: a
+ * pound), an ounce of oatbread, a pair of shoes or boots, and from 1611 shoes by the inch. Left out: Glasgow's candles of 1625, printed
  * 18s, between 44s and 42s, and below its tallow's 40s.
  */
 const SERIES: [Good, string, string][] = [
@@ -44,6 +54,11 @@ const SERIES: [Good, string, string][] = [
 		'oatmeal',
 		'oatmeal Ayr',
 		'1602:1440 1603:960 1605:960 1608:960 1609:960 1610:880 1611:1200 1612:1280 1622:1920 1623:1920'
+	],
+	[
+		'oatmeal',
+		'oatbread Aberdeen',
+		'1614:0.533 1616:0.571 1635:0.744 1636:0.744 1638:0.615 1642:0.78 1648:0.762 1652:0.8 1653:0.8 1654:0.444 1656:0.444 1657:0.444 1658:0.533 1659:0.615 1660:0.571 1661:0.516 1664:0.516 1665:0.471 1666:0.444 1668:0.5 1669:0.5 1670:0.471 1671:0.444 1672:0.5 1673:0.444 1674:0.444 1675:0.5 1676:0.667 1677:0.4 1678:0.4 1679:0.364 1680:0.364 1681:0.348 1682:0.4 1683:0.4 1684:0.4 1685:0.4 1686:0.4 1687:0.4 1688:0.4 1689:0.4 1697:0.571 1701:0.571'
 	],
 	[
 		'bread',
@@ -144,7 +159,22 @@ const SERIES: [Good, string, string][] = [
 	[
 		'candle',
 		'candles Aberdeen',
-		'1547:160 1552:160 1554:160 1555:160 1558:160 1575:192 1576:192 1577:288 1578:240 1582:320 1583:320 1584:320 1585:416 1590:384 1591:384 1592:384 1593:480 1597:512 1598:512 1602:576 1603:576 1604:576'
+		'1547:10 1552:10 1554:10 1555:10 1558:10 1575:12 1576:12 1577:18 1578:15 1582:20 1583:20 1584:20 1585:26 1590:24 1591:24 1592:24 1593:30 1597:32 1598:32 1602:36 1603:36 1604:36 1605:28 1606:40 1607:40 1642:54 1643:54 1648:60 1649:60 1650:60 1651:54 1652:54 1653:54 1654:54 1656:54 1657:48 1658:60 1660:54 1661:54 1662:54 1663:54 1664:60 1665:54 1666:56 1667:54 1668:54 1669:48 1670:54 1671:54 1672:54 1673:54 1674:54 1675:54 1676:54 1677:54 1678:60 1679:54 1680:54 1681:54 1682:54 1683:54 1684:54 1685:54 1686:54 1687:54 1688:54 1689:54 1697:48 1701:60'
+	],
+	[
+		'clothing',
+		'men’s shoes by the pair Aberdeen',
+		'1541:28 1547:30 1549:30 1551:30 1552:30 1554:30 1555:32 1558:30 1559:36 1560:40 1561:40 1562:40 1563:40 1564:36 1567:36 1568:36 1569:36 1570:36 1571:48 1572:48 1573:48 1574:48 1575:48 1576:48 1577:48 1578:48 1579:66 1580:60 1581:60 1582:60 1583:80 1584:80 1589:108 1590:120 1592:120 1595:144 1597:144 1602:144 1604:144 1605:192 1606:192 1607:216 1609:192 1613:192 1616:216'
+	],
+	[
+		'clothing',
+		'men’s shoes by the inch Aberdeen',
+		'1611:18 1626:18 1627:16 1628:18 1638:18 1639:24 1649:24 1650:24 1651:24 1652:24 1653:24 1654:24 1657:30 1658:30 1659:30 1661:24 1662:30 1663:30 1664:30 1665:30 1666:30 1667:30 1668:24 1669:24 1670:24 1671:24 1672:24 1673:24 1674:24 1675:24 1676:24 1677:24 1678:24 1679:26 1680:26 1681:24 1682:16 1683:16 1684:16 1685:16 1686:16 1687:16 1688:16 1689:16 1697:24 1701:24'
+	],
+	[
+		'clothing',
+		'men’s boots Aberdeen',
+		'1549:96 1552:144 1560:192 1564:192 1567:192 1568:192 1569:192 1570:192 1571:240 1572:240 1573:240 1574:240 1575:192 1576:240 1577:240 1578:240 1579:288 1581:288 1582:288 1583:384 1584:384 1585:400 1586:360 1587:360 1589:400 1590:480 1592:480 1595:560 1597:560 1605:840 1606:840 1607:936 1609:840 1613:800 1616:800'
 	],
 	[
 		'candle',
@@ -223,11 +253,12 @@ export function scotsPrices(): Map<Year, { value: number; tier: Tier; goods: Goo
 }
 
 const NAMES: Record<Good, string> = {
-	oatmeal: 'oatmeal',
+	oatmeal: 'oatmeal or oatbread',
 	bread: 'wheat bread',
 	drink: 'ale or malt',
 	meat: 'beef or mutton',
 	dairy: 'butter or eggs',
+	clothing: 'men’s shoes or boots',
 	candle: 'candles'
 };
 export const scotsNote = (goods: Good[]) =>
@@ -237,7 +268,7 @@ export const scotsNote = (goods: Good[]) =>
 		.replace(
 			/, ([^,]*)$/,
 			' and $1'
-		)} (Gibson and Smout, 1995; derived), weighted by what the average recorded diet cost. Town councils set some of them. Clothing and rent are missing.`;
+		)} (Gibson and Smout, 1995; derived), weighted by a family’s budget. Town councils set some of them. Rent is missing.`;
 export const SCOTLAND_AT_UNION =
 	'Scotland’s prices reach Britain’s here at their average level over 1700–1714, as 1707 itself was a cheap year (derived).';
 export const BRITAIN_FOR_SCOTLAND =
@@ -260,6 +291,21 @@ const TABLES: [string, number, string][] = [
 	['eggs, 1587–1714', 224, 'St Andrews University, 1587-1780']
 ];
 export const SCOTS_PRICE_CITES: { label: string; cite: Citation }[] = [
+	{
+		label: 'GB-SCT shoes and boots, 1541–1701 (Scottish Economic History Database)',
+		cite: doc('gibson-smout-abstat2', [
+			"Men's double shoes (per pair); 1541-1616",
+			"Men's double shoes (per inch); 1611-1701",
+			"Men's boots (per pair); 1549-1616"
+		])
+	},
+	{
+		label: 'GB-SCT candles and oatbread, 1547–1701 (Scottish Economic History Database)',
+		cite: doc('gibson-smout-abstat4', [
+			'Candle (per pound); 1547-1701',
+			'Oatbread (per ounce); 1614-1701'
+		])
+	},
 	...TABLES.map(([what, page, quote]) => ({
 		label: `GB-SCT ${what} (Gibson and Smout)`,
 		cite: GIBSON(page, quote)

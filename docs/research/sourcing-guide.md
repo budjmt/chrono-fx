@@ -298,6 +298,11 @@ Pick the tier from spec §6.3, then:
   environment for that run. Never write a personal address into committed code or docs.
 - **Rate limits:** space requests (2–3 s for Wikimedia APIs), honour `Retry-After` on 429, and back
   off on errors. Cache every response (the pipeline's fetchers do), so re-runs don't hit the server.
+- **The Wayback Machine:** fetch its pages with `scripts/dev/wayback.sh <url> [timestamp]`, which every session shares:
+  one queue, a cache in `.cache/wayback`, and a full stop when the Archive refuses (HTTP 429). The citation checker uses it too. It has no API key that
+  raises its limits. They are 600 pages and 30 lists of captures (CDX) a minute, as its staff told the makers of the
+  [`wayback`](https://wayback.readthedocs.io/) library, and it also
+  [blocks what looks automated](https://blog.archive.org/2026/09/15/an-update-on-wayback-machine-access/), by address.
 - **No getting round access controls.** Don't bypass bot checks (AWS WAF challenges, captchas), spoof
   browsers, or use mirrors to dodge rate limits. When a site needs a person (a registration form, a
   script-driven download), ask for the file instead.

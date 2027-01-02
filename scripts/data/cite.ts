@@ -2630,6 +2630,18 @@ export const DOCS: Record<
 		html: true
 	},
 	// The Russian pound in grams (R-024).
+	'gibson-smout-abstat2': {
+		citation:
+			'Gibson, A. J. S., & Smout, T. C. Scottish Economic History Database, 1550–1780, “Aberdeen Town Council Price Statutes; 1541 - 1701 (pt. 2)” (University of Exeter; http://www.ex.ac.uk/~ajgibson/scotdata/scot_database_home.html), archived 1997',
+		url: 'https://web.archive.org/web/1997/http://www.ex.ac.uk/~ajgibson/scotdata/prices/abstat2.html',
+		text: 'https://web.archive.org/web/1997id_/http://www.ex.ac.uk/~ajgibson/scotdata/prices/abstat2.html'
+	},
+	'gibson-smout-abstat4': {
+		citation:
+			'Gibson, A. J. S., & Smout, T. C. Scottish Economic History Database, 1550–1780, “Aberdeen Town Council Price Statutes; 1541 - 1701 (pt. 4)” (University of Exeter; http://www.ex.ac.uk/~ajgibson/scotdata/scot_database_home.html), archived 1997',
+		url: 'https://web.archive.org/web/1997/http://www.ex.ac.uk/~ajgibson/scotdata/prices/abstat4.html',
+		text: 'https://web.archive.org/web/1997id_/http://www.ex.ac.uk/~ajgibson/scotdata/prices/abstat4.html'
+	},
 	'ruwiki-mery': {
 		citation: 'Wikipedia (Русский), “Русская система мер”',
 		url: 'https://ru.wikipedia.org/wiki/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D0%BC%D0%B5%D1%80',
@@ -10362,6 +10374,16 @@ export function workbookText(rows: Record<string, string>[], dates: string): str
 		.join('\n');
 }
 
+/** A page of the Wayback Machine, fetched by scripts/dev/wayback.sh, which fails if the Archive is refusing us. */
+function archived(url: string): Response {
+	const file = execFileSync(resolve(root, 'scripts/dev/wayback.sh'), [url], {
+		encoding: 'utf8',
+		stdio: ['ignore', 'pipe', 'inherit']
+	}).trim();
+	const type = existsSync(`${file}.type`) ? readFileSync(`${file}.type`, 'utf8').trim() : '';
+	return new Response(readFileSync(file), type ? { headers: { 'content-type': type } } : {});
+}
+
 /** Fetch the articles and documents `cites` refer to that aren't cached yet, politely. */
 export async function fetchMissing(cites: Citation[]): Promise<void> {
 	readBooks(cites);
@@ -10369,9 +10391,10 @@ export async function fetchMissing(cites: Citation[]): Promise<void> {
 	for (const d of new Set(cites.map((c) => c.doc).filter((d): d is DocId => !!d))) {
 		if (existsSync(docFile(d))) continue;
 		const source = DOCS[d]!;
-		const res = await fetch(source.text, {
-			headers: { 'user-agent': USER_AGENT }
-		});
+		// The Internet Archive's pages go through one queue and cache for every session (it blocks by address).
+		const res = source.text.startsWith('https://web.archive.org/')
+			? archived(source.text)
+			: await fetch(source.text, { headers: { 'user-agent': USER_AGENT } });
 		if (!res.ok) throw new Error(`${d}: HTTP ${res.status}`);
 		if (source.workbook) {
 			const { readFirstSheet } = await import('./sources/xlsx.js');

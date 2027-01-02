@@ -7715,21 +7715,23 @@ Fife's bear stood for all Scottish prices (R-040, the user's decision of 2026-12
 
 **The basket** (the user's decision, 2027-01-02: replace bear, and improve on a first version that counted four goods equally). All from the same book, read on the page images:
 
-| Group  | Share | Prices                                                                                                                                   |
-| ------ | ----- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Grain  | 25    | Oatmeal 18: Fife, Edinburgh (3.1, 3.5, 3.6), Ayr 1602–1623 (2.10). Wheat bread 7: Edinburgh, Glasgow, Aberdeen, Stirling (2.1)           |
-| Drink  | 48    | Ale: Edinburgh, Aberdeen, Glasgow, Stirling to 1680 (2.8). Malt: Fife, Aberdeen, Linlithgow 1628–1714 (3.14, 3.15), Ayr from 1583 (2.10) |
-| Meat   | 12    | Mutton and beef in Aberdeen (6.9, 6.17), beef at St Andrews 1587–1714 (6.1)                                                              |
-| Dairy  | 5     | Butter and eggs at St Andrews 1587–1714 (6.20, 6.21)                                                                                     |
-| Candle | 10    | Edinburgh, Glasgow, Aberdeen (6.17–6.19)                                                                                                 |
+| Group    | Share | Prices                                                                                                                                                                          |
+| -------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Grain    | 19    | Oatmeal 14: Fife, Edinburgh (tables 3.1, 3.5, 3.6), Ayr 1602–1623 (2.10), Aberdeen's oatbread 1614–1701 (database). Wheat bread 5: Edinburgh, Glasgow, Aberdeen, Stirling (2.1) |
+| Drink    | 38    | Ale: Edinburgh, Aberdeen, Glasgow, Stirling to 1680 (2.8). Malt: Fife, Aberdeen, Linlithgow 1628–1714 (3.14, 3.15), Ayr from 1583 (2.10)                                        |
+| Clothing | 21    | Men's shoes 1541–1701 and boots 1549–1616, Aberdeen (database)                                                                                                                  |
+| Meat     | 10    | Mutton and beef in Aberdeen (6.9, 6.17), beef at St Andrews 1587–1714 (6.1)                                                                                                     |
+| Candle   | 8     | Edinburgh, Glasgow (6.18, 6.19), Aberdeen 1547–1701 (database)                                                                                                                  |
+| Dairy    | 4     | Butter and eggs at St Andrews 1587–1714 (6.20, 6.21)                                                                                                                            |
 
 - **Method:** country-product-dummy. Each series has its own level, each year one price level, fitted by weighted least squares to the logs. A group missing in a year is left out of that year.
-- **Shares (derived):** the average recorded diet (tables 7.1–7.3: 20.3 oz of oatmeal, 2.12 pints of ale, and 6.5, 3.1 and 1.2 per cent of the calories from meat, butter and eggs) at the average prices of 1660–1680. Bread is 28 per cent of the grain, as in the one diet with wheat. Candles stand for fuel and small things: £18 to about £160 of food in the budget of p. 346.
-- **How much the shares matter:** equal groups give a pound Scots within about 1.2 times of these; 55 parts grain, 1.5 times in 1585, the worst year.
+- **Shares (derived):** the book's family budget (pp. 345–346, £ Scots a year in the 1790s): about 158 for food, 48 for clothes, 18 for fuel and small things, which candles stand for, and 12 for rent, which has no prices. Food is shared out by the average recorded diet (tables 7.1–7.3: 20.3 oz of oatmeal, 2.12 pints of ale, and 6.5, 3.1 and 1.2 per cent of the calories from meat, butter and eggs) at the average prices of 1660–1680. Bread is 28 per cent of the grain, as in the one diet with wheat.
+- **How much the shares matter** (tested before clothing was added): equal groups give a pound Scots within about 1.2 times of these; 55 parts grain, 1.5 times in 1585, the worst year.
 - **Set against market prices:** oatmeal, malt, butter, eggs and St Andrews' beef are market prices. For bread the authors put the councils' prices about 10 per cent under the market's, and only 1653–54 more than 25 per cent from the fiars (p. 33). A steady gap doesn't move an index. Beef rose 14 per cent by Aberdeen's council from 1671–75 to 1686–89, and 11 per cent in St Andrews' purchases (**derived**). Before 1583 nearly all but Fife's oatmeal is a set price, so the dear years then may be understated.
 - **The Union:** 1707 was cheap, and a join on it alone made all older Scots money too small by about a tenth. The join is now the average of 1700–1714.
 - **Before 1547** Britain's index in Scots money still stands in for the shape, as only 26 of the years 1503–1546 have a Scottish price. Its level is now fitted to all the priced years of 1503–1556.
-- **Still missing:** clothing and rent. The book has no prices for them; its authors take them as a fixed share of food over eleven years (p. 346), which adds no evidence. Their own database (University of Exeter, free to use with a reference to its URL) lists no rent, cloth or fuel among its prices, but has Aberdeen's men's shoes 1611–1701 and boots 1549–1616 (`scotdata/prices/abstat2.html`) and hides 1640–1701 (`abstat3.html`). Neither table was read: on 2027-01-02 the Internet Archive answered “Too Many Requests”, in the user's browser too. The library's `database.zip` is a saved error page.
+- **The authors' database** (University of Exeter, archived 1997; free to use with a reference to its URL): `scotdata/prices/abstat2.html` has the shoes and boots, `abstat4.html` the candles and oatbread. Its candles match the book's in every year both have. Shoes rose 2.7 times from 1556–62 to 1584–90, near the rest. They are priced by the pair to 1616 and by the inch from 1611, as two series. Hides (`abstat3.html`) are left out, as the material of the shoes.
+- **Still missing:** rent, which neither the book nor the database's price menus have, and cloth: shoes and boots stand for all clothing.
 - **Left out:** Glasgow's candles of 1625 (printed 18s, between 44s and 42s, below the tallow's 40s); cattle before 1587, mostly fixed rents in the Exchequer Rolls.
 - **Tiers:** C; D for 1565, which has oatmeal only.
 
@@ -7738,10 +7740,10 @@ Fife's bear stood for all Scottish prices (R-040, the user's decision of 2026-12
 | Year                   | 1300 | 1500 | 1550 | 1560 | 1575 | 1585 | 1595 | 1620 | 1660 | 1700 |
 | ---------------------- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
 | Bear                   | 267  | 66   | 37   | 39   | 12.5 | 4.9  | 5.0  | 9.8  | 8.7  | 7.0  |
-| The basket             | 589  | 145  | 71   | 68   | 39   | 22   | 17   | 18   | 12   | 12   |
+| The basket             | 590  | 145  | 71   | 66   | 43   | 23   | 18   | 18   | 12   | 12   |
 | Through British prices | 857  | 211  | 118  | 97   | 56   | 44   | 22   | 19   | 13   | 14   |
 
-Own prices are now 0.39 (1548) to 1.42 (1678) times the British result; with bear they fell to 0.11.
+Own prices are now 0.40 (1548) to 1.35 (1685) times the British result; with bear they fell to 0.11.
 
 ## Six more short pages (R-128, 2027-01-01)
 

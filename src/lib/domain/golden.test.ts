@@ -2427,13 +2427,14 @@ describe('golden: data backlog (2026-11-30)', () => {
 		const change = (...pairs: [number, number][]) =>
 			pairs.reduce((t, [from, to]) => t + Math.log(to / from), 0) / pairs.length;
 		const expected =
-			18 * change([1040, 840], [1500, 1440]) +
-			7 * change([17.16, 18.07]) +
-			48 * change([880, 960], [1200, 1240], [1440, 1440]) +
-			12 * change([5472, 4476]) +
-			5 * change([60, 45]) +
-			10 * change([680, 584]);
-		near(at(1704) / at(1703), Math.exp(expected / 100), 1e-4);
+			14 * change([1040, 840], [1500, 1440]) +
+			5 * change([17.16, 18.07]) +
+			38 * change([880, 960], [1200, 1240], [1440, 1440]) +
+			10 * change([5472, 4476]) +
+			4 * change([60, 45]) +
+			8 * change([680, 584]);
+		// Clothing (21 of the 100) has no price in either year.
+		near(at(1704) / at(1703), Math.exp(expected / 79), 1e-4);
 		// Bread, ale and candles rose about 2 to 2½ times from 1556–62 to 1584–90; bear alone 4½.
 		const over = (from: number, to: number) => {
 			let sum = 0;

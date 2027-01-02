@@ -7604,9 +7604,10 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'gibson-smout-1995': {
 		id: 'gibson-smout-1995',
-		name: 'Gibson and Smout, Prices, Food and Wages in Scotland (1995): food, drink and candles, 1503–1714',
+		name: 'Gibson and Smout, Prices, Food and Wages in Scotland (1995): food, drink, shoes and candles, 1503–1714',
 		url: 'https://doi.org/10.1017/CBO9780511470578',
-		license: 'Copyright Cambridge University Press; figures cited as facts',
+		license:
+			'Copyright Cambridge University Press; figures cited as facts. Aberdeen’s shoes, boots, oatbread and candles are from the authors’ database, free to use with a reference to its URL (http://www.ex.ac.uk/~ajgibson/scotdata/scot_database_home.html)',
 		ref: {
 			type: 'book',
 			author: 'Gibson, A. J. S., & Smout, T. C.',
