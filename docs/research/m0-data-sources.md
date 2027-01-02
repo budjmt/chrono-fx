@@ -6181,17 +6181,17 @@ Asked for by the user, from the Parthian drachm's page, which names the Attic an
 
 **Weights** are medians in the KBR's [SILVER](https://silver.kbr.be/Tyre) database, read on its pages. **Silver** is from [Elayi (2016)](https://open.rstfen.cnr.it/index.php/rsf/article/view/46), pp. 77–78, and [Duyrat and Ponting](https://ora.ox.ac.uk/objects/uuid:d012fdb4-bd65-4a73-ae9b-db8fcaaf40d4), p. 10, both read through a page-fetching tool.
 
-| Coin                 | Years (BCE) | Weight, g | Silver                             | Silver, g (derived) | Tier |
-| -------------------- | ----------- | --------- | ---------------------------------- | ------------------- | ---- |
-| Tyre, shekel         | 450–426     | 13.60     | “Very pure”, taken as 97%          | 13.2                | D    |
-|                      | 425–394     | 13.40     | Between very pure and 65.9%: 82.5% | 11.1                | D    |
-|                      | 393–358     | 13.30     | Often 25–30% copper: 72.5%         | 9.6                 | D    |
-|                      | 357–333     | 8.60      | 99%                                | 8.5                 | C    |
-| Sidon, double shekel | 435–402     | 28.00     | 0.51–6.6% copper: 96.5%            | 27.0                | C    |
-|                      | 401–373     | 27.60     | The same                           | 26.6                | C    |
-|                      | 372–368     | 27.60     | Falling; about 93%                 | 25.7                | D    |
-|                      | 367–366     | 27.60     | 74.2%, one coin                    | 20.5                | D    |
-|                      | 365–333     | 25.70     | 99%                                | 25.4                | C    |
+| Coin                 | Years (BCE) | Weight, g | Silver                     | Silver, g (derived) | Tier |
+| -------------------- | ----------- | --------- | -------------------------- | ------------------- | ---- |
+| Tyre, shekel         | 450–426     | 13.60     | 98–99%                     | 13.4                | C    |
+|                      | 425–394     | 13.40     | 98–99%                     | 13.2                | C    |
+|                      | 393–358     | 13.30     | Often 25–30% copper: 72.5% | 9.6                 | D    |
+|                      | 357–333     | 8.60      | 99%                        | 8.5                 | C    |
+| Sidon, double shekel | 435–402     | 28.00     | 0.51–6.6% copper: 96.5%    | 27.0                | C    |
+|                      | 401–373     | 27.60     | The same                   | 26.6                | C    |
+|                      | 372–368     | 27.60     | Falling; about 93%         | 25.7                | D    |
+|                      | 367–366     | 27.60     | 74.2%, one coin            | 20.5                | D    |
+|                      | 365–333     | 25.70     | 99%                        | 25.4                | C    |
 
 - **Sidon's two accounts agree** (settled the same day). Duyrat and Ponting's “0.51 to 6.6%” copper and Elayi's 74.2% silver rest on one table, in Elayi and others (2007). Duyrat and Ponting chart its 20 coins (p. 11, Fig. 12, looked at on the page): the ninth has about 24.6% copper, which is Elayi's coin, and the sentence leaves it out. No coin lies between it and the next, at about 7% copper and lead. So the years of decline are taken at 93%, and only 367–366 at 74.2%. The chart gives no dates for its coins.
 - **Two cities, two currencies.** From 357 BCE Sidon's shekel weighed 12.8 g and Tyre's 8.6.
@@ -6280,7 +6280,7 @@ The open parts of both tasks. Two currencies were added and three values changed
 
   An analysis of any of these coins would settle it. Kraay and Emeleus (1962), _The Composition of Greek Silver Coins_, wasn't read.
 
-- **When Tyre's silver fell.** Duyrat and Ponting's chart (p. 12, Fig. 13) has 39 coins in order without dates: seven good ones, four at about 9–19% copper and lead (one of them at 56%), eight mostly at 27–34%, three at 6–15%, then nearly pure ones. So it fell in steps, but the years aren't there. Elayi and others (2008), _Numismatic Chronicle_ 168, p. 20, Table I, would settle it. It is on JSTOR, for a fee. The values stay.
+- **When Tyre's silver fell.** Duyrat and Ponting's chart (p. 12, Fig. 13) has 39 coins in order without dates: seven good ones, four at about 9–19% copper and lead (one of them at 56%), eight mostly at 27–34%, three at 6–15%, then nearly pure ones. So it fell in steps, but the years aren't there. Settled later the same day from a review of Elayi and others (2008); [see below](#three-dead-ends-tried-again-2027-01-01-r-182-r-184).
 - **Parthian silver before Mithridates I.** The one assay, 94.6%, is von Rauch's no. 22 (p. 37), a coin he gives to Arsaces I. Caley says “the correctness of this attribution is very much in doubt”. Its price, 7²⁄₁₀ Silbergroschen, comes to about 4.0 g of silver (derived), near the value used. [Khademi Nadooshan and others (2009)](https://eijh.modares.ac.ir/) start with Mithridates I, at 90.9–96.3%. Analyses of Sellwood's types 1–7 would settle it. The value stays D.
 - **Quotations on Academia.edu:** checked later the same day, in copies the user supplied; [see below](#three-papers-and-the-later-sigloss-silver-2027-01-01-r-182).
 
@@ -6305,6 +6305,20 @@ The user supplied the three papers that Academia.edu keeps behind a check for ro
 
 - **The Ionian coin isn't a currency of its own here.** It weighs 5.39 g and has a map on its back. The authors say it is a royal issue or a governor's, and that its mint is disputed. It is a siglos either way.
 - **Links:** a siglos was worth 1.18 Attic drachmas at the end, not 1.21.
+
+## Three dead ends, tried again (2027-01-01, R-182, R-184)
+
+**Tyre's silver: settled.** [Nunn's review](https://journals.openedition.org/abstractairanica/39174) of Elayi and others (2008), in _Abstracta Iranica_ 31, gives the result for 39 coins in Paris. “Entre 395 et 358 av. J.-C. le pourcentage de 98-99% d’argent est transformé en un mélange de 66% d’argent et de 32% de cuivre.”
+
+- So the shekel held 98.5% until about 395 BCE, C. The app had 97% for 450–426 and 82.5% for 425–394, both D. A shekel of 400 BCE now has 13.2 g of silver, not 11.1.
+- 393–358 keeps 72.5%, D: Duyrat and Ponting say “often around 25-30%” copper. The range is now the whole fall, 65.9–98%.
+- The article itself wasn't read. Its Table I would date the steps within the fall.
+
+**Caria: an analysis exists, but wasn't read.** Ashton, Kinns, Konuk and Meadows (2002), “The Hecatomnus Hoard”, _Coin Hoards_ IX, pp. 95–158, has coins tested at the Centre Ernest-Babelon. A search engine's summary says eleven coins, mostly of 97–99% silver. The hoard has coins of several cities, so which were tested matters. It is on [Academia.edu](https://www.academia.edu/39601298), behind a check for robots, and [HAL](https://hal.science/hal-01803344v1) has only the record. Nothing is added from a summary.
+
+**Lycia: nothing found.** [Bodzek (2024)](https://mnk.pl/wp-content/uploads/2026/05/NN-XIX-01-Bodzek.pdf), on a stater of Autophradates, gives a weight, 8.39 g, and no analysis.
+
+**Parthia before Mithridates I: nothing found.** Gordus's table has no coins of Arsaces I, Phriapatius or Phraates I. Its four under Arsaces II stay out, as before. The 98.65% in Caley's Table XXIX is a drachm of Alexander. The value stays D.
 
 ## The yearly rebuild (2027-01-01, R-183)
 

@@ -2271,7 +2271,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'The coins Tyre, Sidon, Byblos and Arwad struck under Persian rule, by median weight and measured silver. Sidon’s double shekel, 435–333 BCE: C, and D for 372–366, when it was debased, in the end to 74.2%. Tyre’s shekel, 450–333 BCE: C from about 357, when it became lighter and nearly pure; D before, as its silver fell to 65.9% at a pace that isn’t known. Byblos’s shekel, 450–333 BCE: C from 400, when it was of more than 99% silver; D before. Arwad’s, 440–333 BCE: C from 410, D before.'
+			'The coins Tyre, Sidon, Byblos and Arwad struck under Persian rule, by median weight and measured silver. Sidon’s double shekel, 435–333 BCE: C, and D for 372–366, when it was debased, in the end to 74.2%. Tyre’s shekel, 450–333 BCE: C, and D for 393–358, when its silver fell from 98–99% to 66% at a pace that isn’t known. Byblos’s shekel, 450–333 BCE: C from 400, when it was of more than 99% silver; D before. Arwad’s, 440–333 BCE: C from 410, D before.'
 	},
 	'petac-2011': {
 		group: 'fx',

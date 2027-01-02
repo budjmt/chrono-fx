@@ -15071,44 +15071,49 @@ const SIDON_CHART = read(
 	'https://ora.ox.ac.uk/objects/uuid:d012fdb4-bd65-4a73-ae9b-db8fcaaf40d4',
 	'Fig. 12. Copper and lead (weight percentage) in the silver Persian period coinage or Sidon according to Elayi et al. 2007 (20 coins analysed)'
 );
+/** Nunn's review of Elayi, Barrandon and Elayi (2008), who analysed 39 coins of Tyre. */
+const TYRE_ANALYSED = read(
+	'Nunn, A. (2011). Review of Elayi and others, The Change of Standard of Tyrian Silver Coinage (Numismatic Chronicle, 168, 2008, 15–20). Abstracta Iranica, 31, document 42',
+	'https://journals.openedition.org/abstractairanica/39174',
+	'entre 395 et 358 av. J.-C. le pourcentage de 98-99% d’argent est transformé en un mélange de 66% d’argent et de 32% de cuivre'
+);
 const PHOENICIAN = 'elayi-2016';
 /** Tyre's shekel under Persia: debased at an unknown pace to 65.9%, then light and nearly pure. */
 const EARLY_TYRE_STANDARDS: Standard[] = [
 	{
 		years: [-449, -425],
-		grams: 13.6 * 0.97,
-		low: 13.6 * 0.94,
+		grams: 13.6 * 0.985,
+		low: 13.6 * 0.98,
 		high: 13.6 * 0.99,
-		tier: 'D',
-		how: `The first shekels: a median of 13.60 g, of “very pure silver” (“un argent très pur”), taken as 97%: ${(13.6 * 0.97).toFixed(1)} g of silver (derived). No figure is given, so D.`,
+		tier: 'C',
+		how: `The first shekels: a median of 13.60 g, of 98–99% silver: ${(13.6 * 0.985).toFixed(1)} g of silver (derived).`,
 		cites: [
 			SILVER_MEDIAN('Tyre, silver, shekels (450-425 BCE)', '13.60'),
+			TYRE_ANALYSED,
 			ELAYI_TEXT(78, 'à partir d’un argent très pur, jusqu’à tomber à 65,9%')
 		],
 		source: PHOENICIAN
 	},
 	{
 		years: [-424, -393],
-		grams: 13.4 * 0.825,
-		low: 13.4 * 0.659,
+		grams: 13.4 * 0.985,
+		low: 13.4 * 0.98,
 		high: 13.4 * 0.99,
-		tier: 'D',
-		how: `A median of 13.40 g, its silver falling from very pure to 65.9% by about 357 BCE. When it fell isn’t known, so the middle is taken, 82.5%: ${(13.4 * 0.825).toFixed(1)} g (derived), within a wide range.`,
-		cites: [
-			SILVER_MEDIAN('Tyre, silver, shekels (425-394 BCE)', '13.40'),
-			ELAYI_TEXT(78, 'à partir d’un argent très pur, jusqu’à tomber à 65,9%')
-		],
+		tier: 'C',
+		how: `A median of 13.40 g, still of 98–99% silver until about 395 BCE: ${(13.4 * 0.985).toFixed(1)} g (derived).`,
+		cites: [SILVER_MEDIAN('Tyre, silver, shekels (425-394 BCE)', '13.40'), TYRE_ANALYSED],
 		source: PHOENICIAN
 	},
 	{
 		years: [-392, -357],
 		grams: 13.3 * 0.725,
 		low: 13.3 * 0.659,
-		high: 13.3 * 0.75,
+		high: 13.3 * 0.98,
 		tier: 'D',
-		how: `A median of 13.30 g with often 25–30% copper, so 72.5% silver: ${(13.3 * 0.725).toFixed(1)} g (derived), down to 65.9% at the end.`,
+		how: `A median of 13.30 g. Its silver fell from 98–99% about 395 BCE to 66% by 358. The coins often have 25–30% copper, so 72.5% silver is taken: ${(13.3 * 0.725).toFixed(1)} g (derived). The range is the whole fall.`,
 		cites: [
 			SILVER_MEDIAN('Tyre, silver, shekels (393-358 BCE)', '13.30'),
+			TYRE_ANALYSED,
 			DUYRAT_PONTING('is otherwise often around 25-30%'),
 			ELAYI_TEXT(78, 'de 65,9 à 99%')
 		],

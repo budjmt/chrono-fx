@@ -8447,7 +8447,8 @@ P3 · Suited to: any · Origin: user questions of 2026-12-31 · No brief
 
 **Dead ends, and what would settle each:**
 
-- **Caria and Lycia:** weights and years, but no measured silver, so no currency. An analysis of any of these coins; Kraay and Emeleus (1962) wasn't read.
+- **Caria:** weights and years, but no measured silver read, so no currency. Ashton and others (2002), “The Hecatomnus Hoard”, has an analysis; it is [on Academia.edu](https://www.academia.edu/39601298), for the user to fetch. [What is known of it](m0-data-sources.md#three-dead-ends-tried-again-2027-01-01-r-182-r-184).
+- **Lycia:** the same, and no analysis found in a second search. Kraay and Emeleus (1962) wasn't read.
 
 ### R-183 · Rates and prices for 2026, now that it has ended
 
@@ -8499,8 +8500,9 @@ P3 · Suited to: any · Origin: user questions of 2027-01-01 · No brief
 
 **Dead ends, and what would settle each:**
 
-- **When Tyre's silver fell:** Elayi and others (2008), _Numismatic Chronicle_ 168, p. 20, Table I, on JSTOR for a fee.
-- **Parthian silver before Mithridates I:** one assay, of a coin whose king is in doubt. Analyses of Sellwood's types 1–7.
+- **Parthian silver before Mithridates I:** one assay, of a coin whose king is in doubt. Analyses of Sellwood's types 1–7. A second search found none.
+
+**Settled 2027-01-01 (Claude Code):** Tyre's silver fell between 395 and 358 BCE, [from 98–99% to 66%](m0-data-sources.md#three-dead-ends-tried-again-2027-01-01-r-182-r-184). The shekel of 450–394 BCE was corrected.
 
 <a id="r-185"></a>
 

@@ -6300,7 +6300,9 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		for (const year of [-386, -332])
 			expect(run(1, 'X-XCI', year, 'XAG', year, 'cti').ok).toBe(false);
 		// Tyre and Sidon under Persia (R-184): debased, then lighter and nearly pure.
-		near(g('X-XTP', -440, 'XAG'), 13.6 * 0.97, 1e-5);
+		near(g('X-XTP', -440, 'XAG'), 13.6 * 0.985, 1e-5);
+		// 98–99% silver until about 395 BCE (Nunn's review of Elayi and others 2008).
+		near(g('X-XTP', -400, 'XAG'), 13.4 * 0.985, 1e-5);
 		near(g('X-XTP', -380, 'XAG'), 13.3 * 0.725, 1e-5);
 		near(g('X-XTP', -340, 'XAG'), 8.6 * 0.99, 1e-5);
 		near(g('X-XSI', -430, 'XAG'), 28 * 0.965, 1e-5);
@@ -6308,6 +6310,8 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(g('X-XSI', -366, 'XAG'), 27.6 * 0.742, 1e-5);
 		near(g('X-XSI', -340, 'XAG'), 25.7 * 0.99, 1e-5);
 		for (const [id, year, tier] of [
+			['X-XTP', -440, 'C'],
+			['X-XTP', -400, 'C'],
 			['X-XTP', -380, 'D'],
 			['X-XTP', -340, 'C'],
 			['X-XSI', -368, 'D'],
