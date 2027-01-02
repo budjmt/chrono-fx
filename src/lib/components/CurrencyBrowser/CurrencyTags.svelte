@@ -19,6 +19,13 @@
 		other: 'Other',
 		digital: 'Digital asset'
 	};
+	/** Types whose full name would take a second line of a card. */
+	const SHORT_KINDS: Partial<Record<CurrencyKind, string>> = {
+		union: 'Union',
+		private: 'Private',
+		camp: 'Ghetto/camp',
+		account: 'Account unit'
+	};
 </script>
 
 <script lang="ts">
@@ -28,19 +35,24 @@
 	let { currency: c }: { currency: Currency } = $props();
 
 	const region = $derived(c.subregion?.name ?? REGION_LABELS[c.region]);
-	const short = $derived(shortRegion(region));
+	const kind = $derived(KIND_LABELS[c.kind]);
 </script>
 
-<ul aria-label="Classification">
-	{#if short === region}
-		<li>{region}</li>
+<!-- Shortened, with the full name in the tooltip and for screen readers. -->
+{#snippet tag(full: string, short: string)}
+	{#if short === full}
+		<li>{full}</li>
 	{:else}
-		<li title={region}>
-			<span aria-hidden="true">{short}</span><span class="visually-hidden">{region}</span>
+		<li title={full}>
+			<span aria-hidden="true">{short}</span><span class="visually-hidden">{full}</span>
 		</li>
 	{/if}
+{/snippet}
+
+<ul aria-label="Classification">
+	{@render tag(region, shortRegion(region))}
 	<li>{c.validTo === undefined ? 'Current' : 'Historical'}</li>
-	<li>{KIND_LABELS[c.kind]}</li>
+	{@render tag(kind, SHORT_KINDS[c.kind] ?? kind)}
 </ul>
 
 <style>
