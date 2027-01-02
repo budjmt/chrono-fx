@@ -457,10 +457,7 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 		'at the rate of 270 Milanese lire = 45 Milanese scudi = 405 Venetian lire = 855 Parman lire = 207.23 Italian lire'
 	],
 	['Italian lira', 'the Genoese lira after 1800, by the Italian lira'],
-	[
-		'Portuguese Timorese escudo',
-		'The escudo was the currency of Portuguese Timor between 1959 and 1976.'
-	],
+	['Portuguese Timorese escudo', 'The escudo was the currency of Portuguese Timor'],
 	[
 		'Portuguese Timorese escudo',
 		"It was replaced by the Indonesian rupiah at an unknown exchange rate following East Timor's occupation by Indonesia."
@@ -525,11 +522,6 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 		'Phoenix (currency)',
 		'the Drachma was introduced to replace the Phoenix at par - 1 Drachma = 1 Phoenix'
 	],
-	[
-		'Newfoundland pound',
-		'In 1865, the dollar was introduced at a rate of 1 dollar = 4s.2d., or 1 dollar = 50d'
-	],
-	['Newfoundland pound', 'The Newfoundland pound was equal to sterling'],
 
 	['Honduran peso', 'The peso replaced the real at a rate of 1 peso = 8 reales.'],
 	[

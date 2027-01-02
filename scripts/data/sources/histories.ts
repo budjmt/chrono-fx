@@ -4270,7 +4270,7 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Hyperpyron',
-					'Consequently, in 1092, Emperor Alexios I Komnenos (r. 1081–1118) undertook a drastic overhaul of the Byzantine coinage system and introduced a new gold coin, the hyperpyron (meaning "super-refined"). This was of the same standard weight (4.45 grams) as the solidus, but only 20.5 carat purity (0.854 fineness) instead of the standard 24 carat, resulting in a reduced gold content of only 4.1 grams instead of 4.8 grams.'
+					'Consequently, in 1092, Emperor Alexios I Komnenos (r. 1081–1118) undertook a drastic overhaul of the Byzantine coinage system and introduced a new gold coin, the hyperpyron (meaning "super-refined"). This was of the same standard weight (4.45 grams) as the solidus, but only 20.5 carat purity (0.854 fineness) instead of the standard 24 carat'
 				)
 			),
 			en(
@@ -5601,7 +5601,7 @@ export const HISTORIES: History[] = [
 			en(
 				wiki(
 					'Bulgarian lev',
-					'In 1952, following wartime inflation, a new lev replaced the original lev at a rate of 1 "new" lev = 100 "old" leva. However the rate for banking accounts was different, ranging from 100:3 to 200:1. Prices for goods were replaced at a rate of 25:1. The new lev was pegged to the U.S. dollar at a rate of 6.8 leva = 1 dollar, falling to 9.52 leva on July 29, 1957.'
+					'In 1952, following wartime inflation, a new lev replaced the original lev at a rate of 1 "new" lev = 100 "old" leva. However the rate for banking accounts was different, ranging from 100:3 to 200:1. Prices for goods were replaced at a rate of 25:1. The new lev was pegged to the U.S. dollar at a rate of 6.8 leva = 1 dollar'
 				)
 			),
 			en(
@@ -6550,15 +6550,15 @@ export const HISTORIES: History[] = [
 		id: 'BGO',
 		excerpts: [
 			en(
-				wiki(
-					'Bulgarian lev',
-					'During World War II, in 1940, the lev was pegged to the German Reichsmark at a rate of 32.75 leva = 1 Reichsmark. With the Soviet occupation in September 1944, the lev was pegged to the Soviet ruble at 15 leva = 1 ruble. A series of pegs to the U.S. dollar followed: 120 leva = 1 dollar in October 1945, 286.50 leva in December 1945 and 143.25 leva in March 1947. No coins were issued after 1943; only banknotes were issued until the currency reform of 1952.'
-				)
+				wiki('Bulgarian lev', [
+					'During World War II, in 1940, the lev was pegged to the German Reichsmark at a rate of 32.75 leva = 1 Reichsmark. With the Soviet occupation in September 1944, the lev was pegged to the Soviet ruble at 15 leva = 1 ruble. A series of pegs to the U.S. dollar followed: 120 leva = 1 dollar in October 1945, 286.50 leva in December 1945',
+					'No coins were issued after 1943; only banknotes were issued until the currency reform of 1952.'
+				])
 			),
 			en(
 				wiki(
 					'Bulgarian lev',
-					'In 1952, following wartime inflation, a new lev replaced the original lev at a rate of 1 "new" lev = 100 "old" leva. However the rate for banking accounts was different, ranging from 100:3 to 200:1. Prices for goods were replaced at a rate of 25:1. The new lev was pegged to the U.S. dollar at a rate of 6.8 leva = 1 dollar, falling to 9.52 leva on July 29, 1957.'
+					'In 1952, following wartime inflation, a new lev replaced the original lev at a rate of 1 "new" lev = 100 "old" leva. However the rate for banking accounts was different, ranging from 100:3 to 200:1. Prices for goods were replaced at a rate of 25:1. The new lev was pegged to the U.S. dollar at a rate of 6.8 leva = 1 dollar'
 				)
 			)
 		]
@@ -7984,9 +7984,15 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
+				CHALMERS(
+					171,
+					'the sovereign being regarded as equalling 24 s. currency. This rating of the sovereign was confirmed by Law of May 1856'
+				)
+			),
+			en(
 				CHALMERS(172, [
 					'By 1860 the Spanish dollar had ceased to circulate ; the currency consisted of British and American gold (the eagle passing at 49 s. 3d.)',
-					'Tokens formed the greater part of the copper currency.'
+					'Tokens formed the greater part of the copper currency. The old 5 s. rating of the dollar was retained as the basis of the main Colonial Act, viz., that passed on 25th March 1863'
 				])
 			)
 		]
@@ -9991,21 +9997,20 @@ export const HISTORIES: History[] = [
 			en(
 				doc(
 					'enwiki-moroccan-dirham',
-					'When most of Morocco became a French protectorate in 1912 it switched to the Moroccan franc. The dirham was reintroduced on 16 October 1960.'
+					'When most of Morocco became a French protectorate in 1912 it switched to the Moroccan franc.'
 				)
 			),
-			{
-				// After the last, with only a footnote mark between.
-				follows: true,
-				cite: doc(
-					'enwiki-moroccan-dirham',
-					'It replaced the franc as the major unit of currency but, until 1974, the franc continued to circulate, with 1 dirham = 100 francs. In 1974, the centime replaced the franc.'
-				)
-			},
+			// The bank's date; Wikipedia has 16 October 1960, the year of the coins (R-206).
 			en(
 				doc(
 					'bkam-dates',
 					'October 17, 1959 Adoption of the dirham as the national currency of Morocco'
+				)
+			),
+			en(
+				doc(
+					'enwiki-moroccan-dirham',
+					'It replaced the franc as the major unit of currency but, until 1974, the franc continued to circulate, with 1 dirham = 100 francs. In 1974, the centime replaced the franc.'
 				)
 			)
 		]
@@ -12722,6 +12727,11 @@ export const HISTORIES: History[] = [
 					'První slovenská mince, jež přišla do oběhu 26. července 1939, byla niklová pětikoruna (5 Ks) s hlavou Andreje Hlinky na averzu.'
 				])
 			),
+			en(
+				book('nbs-central-banking-2013', 121, [
+					'it was determined in the rate of 1 RM:11.62 Ks, although at negotiations of Slovak economic officials in the Reichsbank in Berlin on 24 March 1939 the rate of 1:10 was considered, analogous to the Protectorate crown.'
+				])
+			),
 			cs(
 				doc(
 					'cs-91-1945',
@@ -13713,6 +13723,17 @@ export const HISTORIES: History[] = [
 					'In 2024, Ethiopia undertook reforms, including the liberalization of its foreign exchange market, leading to the floating of the Ethiopian Birr.',
 					'The Ethiopian Birr experienced a substantial decline, falling 63% against the US dollar within a week of floating.'
 				])
+			)
+		]
+	},
+	{
+		id: 'ILR',
+		excerpts: [
+			en(
+				doc(
+					'boi-new-sheqel',
+					'On September 4, 1985 the new sheqel, equal to 1,000 old sheqalim, became the currency of Israel.'
+				)
 			)
 		]
 	},

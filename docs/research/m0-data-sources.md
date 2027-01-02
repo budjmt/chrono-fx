@@ -8829,6 +8829,11 @@ The reasons and notes of R-199 that rested on what the catalogue holds were rewr
 pound (Rennell of Rodd 1948, B), not Italy's official rate. Liberia's money before 1943 is sterling (Gardner 2014). Choices and limits:
 [report](investigations/R-203-lineage-reasons/REPORT.md).
 
+## Wrong Wikipedia passages left out (2027-01-02, R-206)
+
+Eleven currencies' pages quoted a date or rate that better sources contradict. The passages are left out, and no value changes. The list is in
+[R-206](BACKLOG.md#r-206), and the evidence in [SOURCE-ERRATA.md](SOURCE-ERRATA.md#wikipedia).
+
 ## Six short pages: cut coins in Saint-Domingue, and a Persian drachm in Ceylon (2027-01-02, R-128)
 
 | Page    | Added                                                                                                | Read                      |

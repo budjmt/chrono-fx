@@ -93,6 +93,38 @@ const GARBLED: Record<string, [garbled: string | RegExp, right: string][]> = {
 		],
 		[' United States currency replaced the British West African pound in Liberia in 1935.', ' […]']
 	],
+	// R-206 (docs/research/SOURCE-ERRATA.md has the evidence for each). Newfoundland's £120 currency was £100
+	// sterling, and its 4s. 2d. to the dollar is sterling too.
+	'Newfoundland pound': [
+		['The Newfoundland pound was equal to sterling and sterling coin', '[…] Sterling coin'],
+		[' at a rate of 1 dollar = 4s.2d., or 1 dollar = 50d.', ' […].']
+	],
+	// 6.25 escudos to the pataca, from 2 January 1960.
+	'Portuguese Timorese escudo': [
+		[' between 1959 and 1976.', ' […].'],
+		[' at a rate of 5.6 escudos = 1 pataca', ' […]']
+	],
+	// The new sheqel came on 4 September 1985, and the old notes were cancelled a year later.
+	'Israeli new shekel': [
+		[' has been in use since 1 January 1986, when it replaced', ' […] replaced']
+	],
+	'Old Israeli shekel': [
+		[' and 31 December 1985.', ' and […].'],
+		[' on 1 January 1986.', ' […].']
+	],
+	// 11.62 to the Reichsmark from April 1939, never 10.
+	'Slovak koruna (1939–1945)': [
+		[/^Initially, the Slovak koruna was at par with the Bohemian and Moravian koruna.*$/m, '']
+	],
+	// Khiva struck silver until 1892, and its tenga still passed in 1913.
+	'Khwarazmi tenga': [
+		[' issued until 1873 and between 1918 and 1924.', ' […].'],
+		[/ The tenga was replaced in 1873 by the Russian ruble and in 1924 by.*$/m, ' […]']
+	],
+	// Ten to one in 1951, by decree 20/SL.
+	'North Vietnamese đồng': [
+		[/ at a rate of 1 1951 đồng = 100 1946 đồng\. However, some sources say[^.]*\./, ' […].']
+	],
 	// The denier parisis was struck after Louis IX, by Philip IV and Charles V among others (2026-12-29).
 	'Livre parisis': [
 		[/ Louis IX ceased minting the Paris livre but it continued[^.]*\./, ' […]'],

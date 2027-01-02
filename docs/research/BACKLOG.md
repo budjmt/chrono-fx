@@ -241,13 +241,14 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-200](#r-200) | Values for years before 1800 that have none                                      | P2  | done       | Claude Code | R-174                                        |
 | [R-201](#r-201) | The Łódź ghetto mark after May 1942                                              | P3  | open       |             |                                              |
 | [R-202](#r-202) | Cigarettes as money in US prisons after 1977                                     | P3  | open       |             |                                              |
+| [R-208](#r-208) | Better evidence for eight weak reasons for a beginning                           | P3  | claimed    | Claude Code | R-203                                        |
 | [R-207](#r-207) | First and last years that R-203's reading contradicts                            | P3  | claimed    | Claude Code | R-203                                        |
-| [R-206](#r-206) | Wrong Wikipedia sentences that the app still quotes                              | P2  | open       |             | R-205                                        |
+| [R-206](#r-206) | Wrong Wikipedia sentences that the app still quotes                              | P2  | done       | Claude Code | R-205                                        |
 | [R-205](#r-205) | Log of errors found in outside sources                                           | P3  | done       | Claude Code |                                              |
 | [R-204](#r-204) | Venezuela's prices in December 2017, and Scotland's rent and cloth, 1547–1707    | P3  | open       |             | R-192                                        |
 | [R-203](#r-203) | Lineage reasons from history, not from what the catalogue holds                  | P2  | done       | Claude Code | R-199                                        |
 
-Next free ID: **R-208**.
+Next free ID: **R-209**.
 
 ---
 
@@ -9093,29 +9094,31 @@ P3 · Suited to: any · Origin: [R-191](#r-191), kept by the user, 2027-01-02 ·
 - **Not wanted:** the shop's price alone, or the price of a smuggled carton where tobacco was banned ($200 to $500), which is contraband's and not a currency's.
 - **Acceptance:** at least one dated rate between prisoners, read in the source with page and quotation, and added at a tier; or the reason for leaving the years after 1977 out.
 
+<a id="r-208"></a>
+
+### R-208 · Better evidence for eight weak reasons for a beginning
+
+P3 · Suited to: Claude Code · Origin: [R-203](investigations/R-203-lineage-reasons/REPORT.md#limits), 2027-01-02 · No brief
+
+**Claimed 2027-01-02 by Claude Code**, at the user's request. What was used before `X-PHK`, `X-IDC`, `X-INB`, `X-DMC`, `X-GDC`, `X-VCC`, `X-NOP` and `X-ITP`, and how the change came.
+
+- **Accept when:** each reason says so from a source about that place, or says what historians hold to be unknown.
+
 <a id="r-206"></a>
 
 ### R-206 · Wrong Wikipedia sentences that the app still quotes
 
 P2 · Suited to: Claude Code · Origin: [R-205](#r-205), 2027-01-02 · No brief
 
-The app's rates and ratios for these are right. But its built text (`static/data/core/details.json`, 2027-01-02) still has the wrong sentence, in an article's lead, a quotation or an extra passage.
-Two are in `history.json` as well.
+**Done 2027-01-02 by Claude Code** (the commit `R-206: …`). All of them showed on a page. Each wrong passage is left out, marked […], by `GARBLED` in `build-details.ts` or by
+a shorter quotation in `histories.ts`. No rate or ratio changes.
 
-| Currency     | The sentence                                             | What it should be                               | [Log](SOURCE-ERRATA.md) |
-| ------------ | -------------------------------------------------------- | ----------------------------------------------- | ----------------------- |
-| `X-NFP`      | "was equal to sterling" (lead)                           | £120 to £100 sterling                           | WP-15                   |
-| `TPE`        | "5.6 escudos = 1 pataca", "between 1959 and 1976" (lead) | 6.25, from 1960                                 | WP-11                   |
-| `ILS`        | "in use since 1 January 1986" (lead)                     | 4 September 1985, which the page quotes too     | WP-13                   |
-| `X-SKS`      | 11.62 from "1 October 1940" (lead)                       | from 4 April 1939                               | WP-19                   |
-| `X-UZV`      | "issued until 1873" (lead)                               | silver struck until 1892                        | WP-24                   |
-| `X-XBH`      | "instead of 4.8 grams" (quotation)                       | at most 4.45 g                                  | WP-14                   |
-| `X-VNH`      | "1 1951 đồng = 100 1946 đồng" (extra)                    | 10                                              | WP-23                   |
-| `BGO`, `BGM` | 143.25 leva in March 1947; 9.52 in 1957 (quotations)     | 286.50; 6.80 to 1961                            | WP-18, WP-28            |
-| `MAD`        | "16 October 1960" (quotation)                            | a disagreement: the link's note already says so | WP-29                   |
-
-- **Check first** which of these a page shows. Liberia's (WP-2) was settled by R-203: Gardner's passages take its place.
-- **Accept when:** each is left out (`GARBLED` in `build-details.ts`), or stands beside a line that corrects it, as Luxembourg's does.
+- **Left out:** `X-NFP` equal to sterling; `TPE` 5.6 escudos and 1959; `ILS` 1 January 1986; `X-SKS` 10 to the mark until October 1940; `X-UZV` 1873;
+  `X-XBH` 4.1 and 4.8 grams; `X-VNH` 100 to one in 1951; `BGO` and `BGM` 143.25 and 9.52 leva; `MAD` 16 October 1960. The evidence is in [the log](SOURCE-ERRATA.md#wikipedia).
+- **Found on the way, and left out too:** the old shekel's article has the same wrong date (`ILR`, WP-39). Newfoundland's "4s.2d." to the dollar is sterling; in
+  the island's own pound it was 5s. (act of 1862; Chalmers 1893, p. 172).
+- **Added:** Chalmers on the pound currency, the Slovak central bank on 11.62, and the Bank of Israel on September 1985 for `ILR`.
+- **Khiva:** the note of `X-UZV` → `X-SUC` said no source gives a rate. Wikipedia has five tenga to the Soviet rouble, without a source, and the note now says so.
 
 <a id="r-205"></a>
 

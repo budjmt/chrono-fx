@@ -1328,7 +1328,7 @@ export const EVIDENCE_LINKS: GapLink[] = [
 		date: '1923',
 		ratio: 3.845,
 		tier: 'E',
-		note: 'Khiva’s tenga gave way to the People’s Republic’s own roubles, issued in 1920 and again in 1922. A conference in March 1923 abolished these, and the Soviet rouble took over that year. No source gives a rate between the two: the ratio compares the older one’s value in 1919 with the newer one’s in 1923 (derived).',
+		note: 'Khiva’s tenga gave way to the People’s Republic’s own roubles, issued in 1920 and again in 1922. A conference in March 1923 abolished these, and the Soviet rouble took over that year. Wikipedia has five tenga to the Soviet rouble, without a source; that is the silver tenga’s old value of about 20 kopeks. The ratio here compares the older money’s value in 1919 with the newer one’s in 1923 (derived).',
 		cites: [
 			read(
 				'Liganda. Monetary History: Uzbekistan (Khorezm)',
