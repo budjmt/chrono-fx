@@ -259,8 +259,9 @@ export const MISSING_CURRENCIES: Currency[] = [
 		minorUnits: 2,
 		issuers: [],
 		region: 'asia',
-		// The kori with Jahangir's name, struck 'in or about the year 1617' (Codrington 1895, pp. 69–70), and
-		// none known before that Rao, who ruled 1585–1631 (p. 65; R-207). The first rate found is of 1820.
+		// Approximate: the kori with Jahangir's name, 'in or about the year 1617' (Codrington 1895, pp. 69–70).
+		// Not the first kori's date: the same Rao's other type is undated and may be older, but none is known
+		// before him, and he ruled 1585–1631 (p. 65; R-207). The first rate found is of 1820.
 		// India withdrew it from 26 April 1949 (R-174).
 		validFrom: 1617,
 		validTo: 1949,

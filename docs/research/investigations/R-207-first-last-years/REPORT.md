@@ -14,7 +14,7 @@ Six of the currencies get a new first or last year. Four keep theirs, with a rea
 | `X-UAC`, Crimean akçe | 1441–1774 | 1441–**1783** | Album 2011, p. 228; Pamuk 2000, pp. 185–186 |
 | `X-XCO`, dirham of Córdoba | 772–1031 | the same | Album 2011, p. 66 |
 | `X-XAM`, Almoravid dinar | 1058–1147 | the same | Album 2011, p. 79 |
-| `X-INB`, Kutch kori | 1879–1949 | **1617**–1949 | Codrington 1895, pp. 65 and 69–70 |
+| `X-INB`, Kutch kori | 1879–1949 | **1617**–1949 | Codrington 1895, pp. 65 and 69–70; approximate |
 | `X-INS`, Baroda rupee | 1883–1901 | **1793**–1901 | Noble sale 47, lot 2235; Imperial Gazetteer, Baroda, p. 44 |
 | `X-NPM`, Nepal's mohar | 1650–1931 | **1640**–1931 | Rhodes 1989, p. 64 |
 
@@ -45,8 +45,11 @@ silver, soon "nearly pure copper". The Almoravid dinar began in Africa: Sijilmas
 conquests in the 480s/1090s". So the dinar's first year and the link's (1096) are both right, for different places. The taifas' dirhams of 1031 to the
 1090s would be a money of their own.
 
-**Kutch kori: 1617.** "We know of no special coinage in Cutch before the time of Bharaji" (ruled 1585–1631). One of his koris, with the emperor Jahangir's name, "was probably struck in or about the
+**Kutch kori: about 1617.** "We know of no special coinage in Cutch before the time of Bharaji" (ruled 1585–1631). One of his koris, with the emperor Jahangir's name, "was probably struck in or about the
 year 1617". His other kori copies a Gujarat coin of AH 978 (1570–71), has no date of its own, and may be earlier.
+So 1617 is an approximate year for a dated type, not the year of the first kori. Codrington ties it to the Rao's visit to Jahangir at Ahmadabad.
+The emperor's memoirs put that visit in his thirteenth year, so 1618 (derived): on his first stay the Rao "did not come to wait on me". They list the gifts and say nothing
+there of a right to coin (_Tuzuk-i-Jahangiri_, tr. Rogers and Beveridge, vol. II, [p. 19](https://archive.org/details/tuzukijahangirio53716gut), read in Project Gutenberg's text).
 
 **Baroda rupee: 1793.** The Imperial Gazetteer has the first "at the close of the eighteenth century". A rupee of the regent Manaji Rao (1789–93) is known from an auction.
 His last year is taken, by which it was certainly struck. The Gazetteer of 1883, p. 135, says that no coins exist from before Sayaji, whose reign Manaji's regency was in.
