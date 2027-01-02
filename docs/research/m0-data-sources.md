@@ -7631,7 +7631,7 @@ Journal de Monaco and gouv.mc refuse scripts.
 `X-USG`, a pack, 1966–68 and 1976–77, in dollars of cash, all D (`prison-money.ts`). The user asked for it, at what prisoners traded it for.
 
 - **Values:** $0.35 in 1966–68 (a carton of ten at $3.50; $0.175 to $0.70 when a group of prisoners forced the rate), San Quentin; $0.225 in 1976–77 (a carton at $2 to $2.50; the middle), State Prison of Southern Michigan.
-- **Sources:** Davidson, _Chicano Prisoners_ (1974), pp. 1, 113–114, 119–120, 140 and 144, and Kalinich, _The Inmate Economy_ (1980), pp. 7 and 35–36. Both are in copyright: single figures and short quotations, read in the previews of archive.org's search. Kalinich's [dissertation of 1978](https://www.ojp.gov/pdffiles1/Digitization/49265NCJRS.pdf), p. 83, has the second price of 1976–77, for liquor distilled in the prison. It is free to read and has the first too (pp. 62–63).
+- **Sources:** Davidson, _Chicano Prisoners_ (1974), pp. 1, 113–114, 119–120, 140 and 144, and Kalinich, _The Inmate Economy_ (1980), pp. 7 and 36. Both are in copyright: single figures and short quotations, read in the previews of archive.org's search. Kalinich's [dissertation of 1978](https://www.ojp.gov/pdffiles1/Digitization/49265NCJRS.pdf), p. 83, has the second price of 1976–77, for liquor distilled in the prison. It is free to read and has the first too (pp. 62–63), and the passage on the currency's page (p. 61).
 - **Cash, not prison scrip:** in Michigan a carton cost $4 in the prison's scrip, so a dollar of cash was worth about two of scrip (derived).
 - **1969–75 is blank:** two prisons' prices aren't joined.
 - **Why D:** each is one study of one prison.

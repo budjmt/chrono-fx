@@ -110,6 +110,13 @@ export const INMATE_ECONOMY = (page: number, quote: string | string[]) =>
 		`https://archive.org/details/inmateeconomy0000kali/page/${page}`,
 		quote
 	);
+/** The dissertation behind that book, free to read. */
+export const KALINICH_1978 = (page: number, quote: string | string[]) =>
+	read(
+		`Kalinich, D. B. (1978). An Empirical and Theoretical Economic Analysis of the Informal Prison Market System: The Inmate Economy. Dissertation, Michigan State University, p. ${page}`,
+		'https://www.ojp.gov/pdffiles1/Digitization/49265NCJRS.pdf',
+		quote
+	);
 
 export const PRISON_MONEY: Currency[] = [
 	{
@@ -304,9 +311,8 @@ export const CIGARETTES = [
 				36,
 				'Typically $5 green will buy 2½ cartons of cigarettes, a $10 value when bought with scrip at the resident store.'
 			),
-			read(
-				'Kalinich, D. B. (1978). An Empirical and Theoretical Economic Analysis of the Informal Prison Market System: The Inmate Economy. Dissertation, Michigan State University, p. 83',
-				'https://www.ojp.gov/pdffiles1/Digitization/49265NCJRS.pdf',
+			KALINICH_1978(
+				83,
 				'Six ounces of this product sells for five dollars green or two cartons of cigarettes.'
 			),
 			INMATE_ECONOMY(7, 'The interviews took place between March 12, 1976, and August 19, 1977.')

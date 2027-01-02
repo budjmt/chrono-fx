@@ -65,7 +65,7 @@ import { ERCKMANN, FALUS_MATHEWS, GODARD, LEARED, NASIRI, WINDUS } from './missi
 import { CHUMASH_TRADE, DENTALIUM_MONEY, DENTALIUM_STRINGS } from './american-goods-more.js';
 import { IMMIGRATION_1911, LETTER_1890, MLR_1935 } from './coal-scrip.js';
 import {
-	INMATE_ECONOMY,
+	KALINICH_1978,
 	SAN_QUENTIN,
 	CAPSULE_DIARY,
 	CAPSULE_TRIALS,
@@ -239,12 +239,13 @@ export const HISTORIES: History[] = [
 					'Possession of cash (legal tender) is illegal inside.'
 				])
 			),
-			en(
-				INMATE_ECONOMY(
-					35,
-					'Thus green and cigarettes are the primary internal medium of exchange in the contraband market.'
-				)
-			)
+			en({
+				...KALINICH_1978(61, [
+					'In addition, scrip can purchase cigarettes which in turn can be used as money to deal in the contraband market.',
+					'However, "green" and cigarettes are the primary internal medium of exchange in the contraband market.'
+				]),
+				context: '“Green” is cash. The scrip is the prison’s own, issued for use at its shop.'
+			})
 		]
 	},
 	{
