@@ -4705,8 +4705,29 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
     - Mixed since 1999: general on a cover of January 2002 (`pc-mania-bg-045` n0); both in one bank's advertisement of 2015
       (`bulgaria-air-on-air-2015-01` n6), the Bulgarian in its small print.
 
-    So BGN has the Bulgarian shapes (`symbolLang`), and BGL, BGM and BGO the general ones. The sample is small, and for 1998 it
-    is one magazine. Two scans, of books of 1977 and 1997, are texts set again in a modern font, and don't count. Type.today's article on
+    A second search the same day (the user: keep looking for price samples), again read on the page images:
+    - General: nine more books, of 1963 (`1-._20260415` n178, `2-._20260415` n120), 1965 (`1_20261110` n171), 1966
+      (`2_20260801` n236), 1969 (`bulgaria-015.4977-d959` n41), 1982 (`8_20260806` n314), 1984 (`1_20260406_202604` n381),
+      1985 (`5_20260617` n388) and 1989 (`11_20260701` n415), all but that of 1969 from one publisher and one printer; the cover
+      of a computer magazine of 1988 and an advertisement in it (`computerforyou`, `4-5'88.pdf`, "Цена 1,20 лв."); a magazine's
+      subscription rates of December 1994 (`computer-games-bg-1994-n3` n34, "73лв."); the state gazette of 15 September 1998
+      (`108-1998` n0, "Цена 450 лв."); an order form and two advertisements of 1998 (`igromania-bg-02` n12,
+      `master-games-06` n19, `pc-mania-bg-005` n1).
+    - Bulgarian: a sports weekly of 1 May 1973 (`br-120-09-1973` n0), the earliest price found in these shapes, though in
+      stotinki: "25 ст.", with the `т` like an m. Its articles are set in them too. A second magazine's cover of September 1998
+      (`igromania-bg-06` n0, "990 лв."), and the first one's of October (`master-games-06` n0). `ЛВ.` in capitals with the
+      pointed `Л` in two more issues of 1994 (`computer-games-bg-1994-n2` and `-n3` n34).
+    - Between the two: railway tickets that their Commons title dates to January 1995, "9.00лв", with a pointed `л` and a small
+      `в`.
+    - Not prices: the hanging signs of a Sofia supermarket in the 1970s and of one in 1981 are in Bulgarian shapes
+      (lostbulgaria.com, `?p=3224` and `?p=1077`). The type specimens of two printers have only general text faces: the state
+      printing house "Дечо Стефанов", 1957, and Profizdat in Sofia, undated.
+    - Not found: a price tag or a shop's price list with `лв.` Price cards in a Sofia department store in the 1960s give the
+      figure alone (`?p=33`). No daily newspaper was found.
+
+    So BGN has the Bulgarian shapes (`symbolLang`), and BGL, BGM and BGO the general ones. For BGL both were in print, the Bulgarian
+    ones in the press and on signs from the 1970s; but every `лв.` in small letters found before 1995 is general, and after
+    that the two kinds are about even. The sample is still small. Two scans, of books of 1977 and 1997, are texts set again in a modern font, and don't count. Type.today's article on
     Bulgarian Cyrillic dates the shapes to after the Second World War, with posters and stamps from 1963 on.
 
   - **Leads:** X-MMS: Mindon's coin (1852) may read `ကျပ်`; not read with confidence. X-IDG: the Batavia Society's _Verhandelingen_
