@@ -242,8 +242,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-201](#r-201) | The Łódź ghetto mark after May 1942                                              | P3  | open       |             |                                              |
 | [R-202](#r-202) | Cigarettes as money in US prisons after 1977                                     | P3  | open       |             |                                              |
 | [R-204](#r-204) | Venezuela's prices in December 2017, and Scotland's rent and cloth, 1547–1707    | P3  | open       |             | R-192                                        |
+| [R-203](#r-203) | Lineage reasons from history, not from what the catalogue holds                  | P2  | claimed    | Claude Code | R-199                                        |
 
-Next free ID: **R-203**.
+Next free ID: **R-204**.
 
 ---
 
@@ -9070,3 +9071,18 @@ P3 · Suited to: any · Origin: what [R-192](#r-192) left open, 2027-01-02 · No
 - **Scotland:** the basket for 1547–1707 has food, drink, shoes and candles. Gibson and Smout's book and their database give no prices of rent or cloth.
   **Needed:** a run of either, in Scots money, from a named source.
 - **Acceptance:** each figure read in its source, with page or link and quotation, and added with its tier; or the searches made, if nothing is found.
+
+<a id="r-203"></a>
+
+### R-203 · Lineage reasons from history, not from what the catalogue holds
+
+P2 · Suited to: Claude Code · Origin: the user, 2027-01-02, on R-199 · No brief
+
+**Claimed 2027-01-02 by Claude Code.**
+
+R-199 explained many beginnings, endings and regional links by what the catalogue lacks ("the app has no earlier money of…").
+The user's rule: a reason is always a fact of history, and where history doesn't settle it, the text says what is and isn't known.
+
+- **Wanted:** a historical reason or a real predecessor for each of them; evidence for the regional successions; what Liberia used after
+  its dollar in 1907; and what the lira of Italian Somaliland was exchanged for in 1941.
+- **Accept when:** no reason or regional note rests on the catalogue, and `data:validate` checks it.
