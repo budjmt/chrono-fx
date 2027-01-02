@@ -63,6 +63,7 @@ export interface YearbookCpi {
 		| 'un-wes-romania'
 		| 'destatis-ddr'
 		| 'un-syb-1961'
+		| 'jeon-2019'
 		| 'un-syb-1964'
 		| 'un-syb-1968'
 		| 'un-syb-1974'
@@ -1590,6 +1591,37 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 			'Replaces Clio Infra’s figures, which a 20% fall in 1960 (not in the yearbook) had put out of line with the World Bank index.',
 		tier: () => 'B',
 		scope: (y) => `The index covers Seoul${y < 1955 ? ' and excludes rent before 1955' : ''}.`
+	},
+	{
+		// R-174: Kim and Park's index, as Jeon reprints it; by its abstract it rests on monthly surveys of
+		// the wholesale prices of consumer goods. It joins the colonial years, which nothing did before, to the later ones.
+		area: 'KR',
+		source: 'jeon-2019',
+		where: 'table 3, p. 22 (consumer prices, Seoul, 1936 = 1)',
+		values: {
+			1936: 1,
+			1937: 1.06,
+			1938: 1.198,
+			1939: 1.337,
+			1940: 1.434,
+			1941: 1.491,
+			1942: 1.621,
+			1943: 1.841,
+			1944: 2.211,
+			1945: 14.57,
+			1946: 148.3,
+			1947: 383.7,
+			1948: 643.9,
+			1949: 853,
+			1950: 1475,
+			1951: 7585,
+			1952: 16997
+		},
+		replaces: [1936, 1951],
+		chain: 'end',
+		tier: (y) => ([1945, 1946, 1947, 1951].includes(y) ? 'D' : 'C'),
+		scope: (y) =>
+			`Worked out by Kim and Park (2007) from wholesale prices of consumer goods in Seoul.${y >= 1940 && y <= 1945 ? ' It rose little until 1945, under wartime price controls, so it probably understates what people paid.' : ''}`
 	},
 	{
 		// Iraq's Central Statistical Organization index, as compiled by ESCWA from the CSO's

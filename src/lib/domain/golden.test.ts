@@ -2484,8 +2484,9 @@ describe('golden: data backlog (2026-11-30)', () => {
 			ratio: 1 / 1.6,
 			informational: true
 		});
-		// Burma's rupee has no rate while the Japanese rupee circulated.
-		expect(at(history.fx['X-MMR']!, 1943) ?? null).toBeNull();
+		// Burma's rupee keeps its pre-war rate, as an estimate, while the Japanese rupee circulated.
+		near(at(history.fx['X-MMR']!, 1943)!, at(history.fx.INR!, 1943)!, 1e-6);
+		expect(tierAt(history.fx['X-MMR']!, 1943)).toBe('D');
 		expect(at(history.fx['X-MMR']!, 1941)).toBeGreaterThan(3);
 		expect(at(history.fx['X-MMR']!, 1945)).toBeGreaterThan(3);
 	});
@@ -3336,10 +3337,9 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(run(1, 'X-CNN', 1945, 'USD', 1945, 'cti')).toMatchObject({ tier: 'E' });
 		// No market rate for these has been found, or two rates are too far apart to go between.
 		for (const [id, y] of [
-			['THB', 1944],
-			['JPY', 1942],
-			['X-ICP', 1943],
-			['HKD', 1943],
+			['X-XOP', 1943],
+			['X-CNJ', 1943],
+			['X-MMJ', 1945],
 			// Money that was tied to the mark takes no rate from the black market of 1945.
 			['X-CZB', 1945]
 		] as const)
@@ -3469,7 +3469,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(seriesRange(history.fx['X-CZB'])![0]).toBe(1939);
 	});
 
-	it('estimates the yen of 1943–45 by black-market food prices, for the yen alone (R-174)', () => {
+	it('estimates the yen of 1943–45 by black-market food prices, and Korea’s and Taiwan’s with it to 1944 (R-174)', () => {
 		const jpy = history.fx.JPY!;
 		// Late 1943: 160 yen in March 1946, over what five foods cost then against February 1946.
 		const then = [13.994, 4.725, 9.341, 10.001, 32.953];
@@ -3480,9 +3480,87 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(at(jpy, 1945)!, 70.413, 1e-4);
 		for (const y of [1943, 1944, 1945])
 			expect(run(1, 'JPY', y, 'USD', y, 'cti')).toMatchObject({ ok: true, tier: 'E' });
-		for (const id of ['X-TWY', 'X-KRY', 'X-CNM', 'X-CNJ', 'X-CNF', 'THB', 'X-ICP'])
-			for (const y of [1942, 1943, 1944])
-				expect(run(1, id, y, 'USD', y, 'cti').ok, `${id} ${y}`).toBe(false);
+		for (const id of ['X-TWY', 'X-KRY']) {
+			for (const y of [1943, 1944]) near(at(history.fx[id]!, y)!, at(jpy, y)!, 1e-5);
+			expect(run(1, id, 1945, 'USD', 1945, 'cti').ok, id).toBe(false);
+		}
+	});
+
+	it('estimates the money of the lands Japan held, 1942–44 (R-174)', () => {
+		const rate = (id: string, y: number) => at(history.fx[id]!, y)!;
+		// The old money at its pre-war rate: 2 pesos; 16, 60/7 and 7.60 to the pound; the Indian rupee.
+		for (const y of [1942, 1943, 1944]) {
+			near(rate('PHP', y), 2, 1e-6);
+			for (const [id, per] of [
+				['HKD', 16],
+				['X-MYD', 60 / 7],
+				['X-SKD', 60 / 7],
+				['X-MYN', 60 / 7],
+				['X-NIG', 7.6]
+			] as const) {
+				near(rate(id, y) / at(history.fx.GBP!, y)!, per, 1e-4);
+				expect(tierAt(history.fx[id]!, y), `${id} ${y}`).toBe('D');
+			}
+		}
+		// 1942: the yen's rate of 1941, and money officially equal to it.
+		for (const id of ['JPY', 'X-KRY', 'X-TWY', 'X-CNM', 'X-CNF', 'X-CNJ']) {
+			near(rate(id, 1942), rate('JPY', 1941), 1e-5);
+			expect(tierAt(history.fx[id]!, 1942), id).toBe('D');
+		}
+		// Three months at 0.32639 g of gold, nine at one yen; and 98.125 yen to 100 piastres.
+		near(rate('THB', 1942), (3 * (31.1034768 / 35 / 0.32639) + 9 * 4.26621) / 12, 1e-5);
+		near(rate('X-ICP', 1942), 4.26621 / 0.98125, 1e-5);
+		// 1943–44: an earlier rate, moved by local prices against American ones.
+		const us = history.cpi.US!;
+		for (const [id, economy, base] of [
+			['THB', 'TH', 1941],
+			['X-ICP', 'VN', 1941],
+			['X-CNM', 'CN-MC', 1941],
+			['X-CNF', 'CN-NC', 1941],
+			['X-MMJ', 'MM-OCC', 1942],
+			['X-IDJ', 'ID-OCC', 1942]
+		] as const)
+			for (const y of [1943, 1944]) {
+				const own = history.cpi[economy]!;
+				const rise = at(own, y)! / at(own, base)! / (at(us, y)! / at(us, base)!);
+				near(rate(id, y), rate(id, base) * rise, 2e-5);
+				expect(run(1, id, y, 'USD', y, 'cti'), `${id} ${y}`).toMatchObject({ ok: true, tier: 'E' });
+			}
+		// Between themselves they keep the rates governments had fixed.
+		for (const [id, to, units] of [
+			['THB', 'JPY', 1],
+			['X-ICP', 'JPY', 0.976],
+			['X-ICP', 'X-FRR', 10],
+			['X-CNM', 'JPY', 1],
+			['X-CNF', 'JPY', 1]
+		] as const)
+			near(amount(run(1, id, 1944, to, 1944, 'cti')), units, 1e-4);
+	});
+
+	it('joins Korea’s prices of 1910–39 to today’s, and carries Taiwan’s back to 1939 (R-174)', () => {
+		const kr = history.cpi.KR!;
+		expect(kr.breaks ?? []).toEqual([]);
+		// Seoul, 1936 = 1 (Kim and Park): 1.491 in 1941, 14.57 in 1945, 16,997 in 1952.
+		near(at(kr, 1941)! / at(kr, 1936)!, 1.491, 1e-4);
+		near(at(kr, 1945)! / at(kr, 1936)!, 14.57, 1e-4);
+		near(at(kr, 1952)! / at(kr, 1936)!, 16997, 1e-4);
+		expect([1910, 1941, 1945, 1950].map((y) => tierAt(kr, y))).toEqual(['C', 'C', 'D', 'C']);
+		expect(run(100, 'X-KRY', 1930, 'KRW', 2020)).toMatchObject({ ok: true });
+		// Taipei, June 1937 = 100: the means of Wu's months.
+		const tw = history.cpi.TW!;
+		const y1943 = [
+			150.3, 150.1, 151.3, 158.1, 158, 159.2, 158.8, 159.1, 159.4, 158.8, 162.7, 168.2
+		];
+		near(at(tw, 1943)! / at(tw, 1939)!, y1943.reduce((a, b) => a + b) / 12 / 120, 1e-4);
+		// 1950 too: its average is more than double 1949's.
+		expect([1939, 1944, 1945, 1949, 1950].map((y) => tierAt(tw, y))).toEqual([
+			'C',
+			'C',
+			'D',
+			'D',
+			'D'
+		]);
+		expect(run(100, 'X-TWY', 1943, 'TWD', 2020)).toMatchObject({ ok: true });
 	});
 
 	it('values the Danzig gulden by the League’s rates, with its own prices (R-120)', () => {
@@ -4101,8 +4179,6 @@ describe('golden: data backlog (2026-11-30)', () => {
 			back / at(history.fx['X-CNF']!, 1941)!,
 			1e-6
 		);
-		// No yearly rate after 1941.
-		expect(run(100, 'X-CNF', 1943, 'USD', 1943, 'cti').ok).toBe(false);
 	});
 
 	it('takes US prices before 1774 from McCusker’s composite index', () => {
@@ -5945,12 +6021,9 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 			near(amount(run(1, 'GBP', y, 'X-NIG', y, 'cti')), 7.6, 1e-4);
 			expect(run(1, 'GBP', y, 'X-NIG', y, 'cti')).toMatchObject({ tier: 'C' });
 		}
-		// Not carried across the years of occupation between them.
+		// Carried through the occupation between them as an estimate.
 		for (const y of [1942, 1943, 1944])
-			expect(run(1, 'GBP', y, 'X-NIG', y, 'cti')).toMatchObject({
-				ok: false,
-				reason: 'no-history-rate'
-			});
+			expect(run(1, 'GBP', y, 'X-NIG', y, 'cti')).toMatchObject({ ok: true, tier: 'D' });
 		expect(run(1, 'X-IDJ', 1942, 'X-IDJ', 1945)).toMatchObject({ tier: 'D' });
 	});
 
@@ -8730,12 +8803,13 @@ describe('golden: Spain’s weighted official rate, 1939–58 (R-002, R-070, 202
 });
 
 describe('golden: Taiwan’s multiple rates, 1950–57 (R-011, 2026-12-09)', () => {
-	it('takes the rate trade paid, averaged over the year: C to 1959, B in 1960', () => {
+	it('takes the rate trade paid, averaged over the year: C from 1951 to 1959, B in 1960', () => {
 		// Changed 2026-12-24: 1953 was the December rate (18.78, $53.25), and 1957–60 the
 		// government's own rates from the Penn World Table (24.78, $40.36; 36.38, $27.49).
 		for (const [y, usd, tier] of [
-			[1949, 200, 'C'], // new: 5.00 from June
-			[1950, 110.957, 'C'], // was the December rate, 10.30
+			// D for both: prices more than doubled, by Taipei's index (R-174).
+			[1949, 200, 'D'], // new: 5.00 from June
+			[1950, 110.957, 'D'], // was the December rate, 10.30
 			[1951, 63.8978, 'C'], // unchanged
 			[1953, 59.904, 'C'],
 			[1957, 32.4109, 'C'],

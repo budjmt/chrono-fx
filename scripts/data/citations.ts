@@ -66,6 +66,7 @@ import { GAP_YEARS_FX_CITES } from './sources/gap-years-fx.js';
 import { R014_CITES } from './sources/gap-years-r014.js';
 import { R024_CITES } from './sources/gap-years-r024.js';
 import { R174_CITES } from './sources/gap-years-r174.js';
+import { TAIPEI_CITES } from './sources/taiwan-prices.js';
 import { HAITI_CITES } from './sources/haiti-fx.js';
 import { TRANSNISTRIA_CITES } from './sources/transnistria.js';
 import { SOMALILAND_CITES } from './sources/somaliland.js';
@@ -259,6 +260,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...R014_CITES,
 		...R024_CITES,
 		...R174_CITES,
+		...TAIPEI_CITES.map((cite) => ({ label: 'Taipei’s prices 1939–51', cite })),
 		...HAITI_CITES,
 		...TRANSNISTRIA_CITES,
 		...SOMALILAND_CITES,

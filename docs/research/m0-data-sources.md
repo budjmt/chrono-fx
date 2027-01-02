@@ -5768,7 +5768,7 @@ The rates are in `sources/gap-years-r174.ts`, with a verbatim quotation for each
 
 **Notes on the pages (R-128, 2026-12-29):** 13 currencies of Japan's wartime zone now say why they have no rate, `X-CNN` why its official one isn't used, and `JPY` that 1943–45 are estimates from prices. In Schuler, "1 Indochinese piastre = 0.976 Japanese yen" (general text) is the reverse of his table for Indochina, "0.976 Indochinese piastre = 1 Japanese yen"; Huff's shares of GDP at wartime and 1937 rates (p. 90) favour the table. Wong's "1 yen equalled 18 CRB yuan" (p. 70) is reversed too: Takagi has 18 military yen to 100 yuan.
 
-**Still empty.** Nobody could change these into dollars:
+**Still empty.** Nobody could change these into dollars: (1942–44 filled with estimates on 2027-01-01, [below](#the-lands-japan-held-194244-and-prices-for-korea-and-taiwan-2027-01-01-r-174))
 
 - **The yen, and money tied to it, 1942–45** (`JPY`, `X-TWY`, `X-KRY`, `X-CNM`, `X-CNJ`, `X-CNF`, `THB`; `X-CNN` was filled in the fifth pass, below): no rate to the dollar after 7 December 1941 (R-013). In 1943 Japan set parities among them, but "convertibility between any pair of currencies was restricted" ([Schuler, 2005](https://web.archive.org/web/20060113080122/http://users.erols.com/kurrency/asia.htm)).
 - **The Indochinese piastre 1942–44** (`X-ICP`, `X-VNQ`) and the Hong Kong dollar and Philippine peso 1942–44, under Japanese occupation.
@@ -7327,7 +7327,41 @@ The dinar's table and the Mint's page were read on the page images; Somaliland's
 - **North Korea:** the CIA's 1949 comes from trade with Hong Kong (87 to 115 won) and its 1954 from freight charges. The war years are set between them at E; no rate used in those years was found.
 - **The Netherlands Indies guilder** (`X-NIG`) has 7.60 to the pound in 1941 and 1945 (C), where it had none: the Bank for International Settlements' reports for [1941](https://www.bis.org/publications/annual-report-1941.pdf), p. 40 ("pegged to sterling at the rate of Fl. 7.58-7.62 = £1"), and [1945](https://www.bis.org/publications/annual-report-1945.pdf), pp. 95–96 (the September agreement, "at the old rate"), both read on the page image. The report for 1942, p. 110, says the payments arrangement with Java worked until the invasion at the end of February 1942. So the occupation guilder (`X-IDJ`) of 1942 now stands at 1941's rate, 1.885 to the dollar, not 1940's 1.870. 1942–44 stay empty: the islands were occupied.
 - **Upper Louisiana's deerskins** (`X-USL`) in 1776 and 1799 go from 2½ to 3⅛ pounds to the Spanish dollar (derived, tiers unchanged). The 40 cents a pound was a price in barter (Houck, p. 260), and [Stoddard (1812)](https://archive.org/details/sketcheshistoric00stod), p. 282, read on the page image, says "one silver dollar was always deemed equal to one dollar and twenty five cents in peltry". The range now runs from the 40 cents got at New Orleans to the poorest skins' 20 cents in barter. The St. Louis court's three pounds to the dollar in 1805 is within 4% of it, and stays. R-128 found the passage.
-- **The wartime gaps that stay,** 1942–44, are all in lands Japan held (`HKD`, `PHP`, `THB`, `X-ICP`, `X-MMR`, `X-MYD`, `X-MYN`, `X-SKD`, `X-NIG`), and `JPY` 1942. Practically nobody there could change money into dollars, which is the user's exception.
+- **The wartime gaps,** 1942–44, in the lands Japan held: filled with estimates on 2027-01-01, below.
+
+### The lands Japan held, 1942–44, and prices for Korea and Taiwan (2027-01-01, R-174)
+
+The user's decision of 2027-01-01: show what this money was worth, labelled as an estimate. Practically nobody could
+change it into dollars, so none of these is a rate anyone dealt at.
+
+| Money                                                          | Years   | Rate                                                                         | Tier |
+| -------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------- | ---- |
+| `PHP`, `HKD`, `X-MYD`, `X-SKD`, `X-MYN`, `X-MMR`, `X-NIG`      | 1942–44 | the pre-war rate; each money came back in 1945                               | D    |
+| `JPY`, and with it `X-KRY`, `X-TWY`, `X-CNM`, `X-CNF`, `X-CNJ` | 1942    | the yen's last rate, 1941's 4.27                                             | D    |
+| `THB`                                                          | 1942    | 3.88: three months at 0.32639 g of gold, nine at one yen (derived)           | D    |
+| `X-ICP`                                                        | 1942    | 4.35: 98.12½ yen to 100 piastres (derived)                                   | D    |
+| `X-KRY`, `X-TWY`                                               | 1943–44 | the yen's own estimates, 6.34 and 17.5                                       | E    |
+| `THB`, `X-ICP`, `X-CNM`, `X-CNF`                               | 1943–44 | 1941's rate × the rise in local prices ÷ the rise in American ones (derived) | E    |
+| `X-MMJ`, `X-IDJ`                                               | 1943–44 | the same from 1942's rate, when the notes passed at par (derived)            | E    |
+
+- **The wartime parities** are in the Bank for International Settlements' [report for 1942–43](https://www.bis.org/publications/annual-report-1943.pdf), pp. 48–49, read on the page image. Against the yen it gives the rupee as depreciated by 22%, the baht 37%, the Straits dollar 50%, the peso 53% and the guilder 56%. Each implies about 4.25 yen to the dollar (derived), which agrees with the yen's last rate.
+- **The return of the old money** is in its [report for 1945](https://www.bis.org/publications/annual-report-1945.pdf), pp. 26 and 95.
+- **How good the price estimates are:** the method gives 15.3 baht to the dollar for 1945, against a market rate of 14.9, and 14.8 piastres against 19. For money with a market rate in the war it does worse: 319 Nanking yuan for 1944 against 1,132, and 171 Philippine occupation pesos against 53. So they can be three or four times out.
+- **Official prices:** the indices of Hsinking and Beijing are of official prices. Korea's and Taiwan's were too, which is why their yen follows Japan's black-market estimates and not their own prices. On Taipei's black market rice cost 5.0 yen a shō at the end of 1944, against the official 0.403 ([Wu, 2019](https://homepage.ntu.edu.tw/~ntut019/ltes/War-Controls-Taiwan.pdf), p. 1).
+- **Fixed rates** between these currencies are kept for converting one into another in 1943–44: one baht, one Manchurian yuan and one North China yuan to the yen, 97.60 yen to 100 piastres, and ten francs to the piastre.
+- **Still empty:** `X-XOP` 1943–44 and `X-CNJ` 1943–44 (no local prices), and 1945 for `X-KRY`, `X-TWY`, `X-CNM`, `X-CNF`, `X-CNJ`, `X-MMJ`, `X-IDJ` and `X-XOP`.
+
+**Korea's prices, 1936–51.** Seoul's consumer prices by Kim and Park (2007, 경제사학 42), as reprinted in [Jeon (2019)](http://kapf.or.kr/kapf/data/imgfile/3-1-2-%EC%A0%84%EC%98%81%EC%A4%80.pdf), table 3, p. 22, read on the page image. Kim and Park's own article wasn't seen; a search engine's summary of its abstract says that it uses monthly surveys of the wholesale prices of consumer goods (unverified). That the index understates wartime prices is an inference from its rise of 1.5 times from 1941 to 1944 under price controls, and of 6.6 times in 1945. They join Clio Infra's 1910–35, which nothing linked to later prices before, to the UN yearbook's 1952. Tier C, and D for 1945–47 and 1951.
+
+- For 1936–39 they agree with Clio Infra within 2.5%. The Bank of Japan's wartime statistics (table 56, pp. 159–160, June 1937 = 100) have 206 for 1944, against Kim and Park's 209 on 1937 (derived). They run up to 14% higher in between.
+- From 1947 to 1949 they rise 2.2 times; the wholesale index in [Frank, Kim and Westphal (1975)](https://www.nber.org/system/files/chapters/c4063/c4063.pdf), table 2-3, p. 10, rises 2.2 times as well. From 1947 to 1952 it is 44 times against 46.
+- A yen of 1941 comes to $4.38 of 2020 by these prices and $4.12 through 1941's exchange rate (derived).
+
+**Taiwan's prices, 1939–50.** Taipei's wholesale prices by month, from [Wu (1992)](https://homepage.ntu.edu.tw/~ntut019/ltes/BigInflation.pdf), table 1, p. 34, averaged by year (derived) and chained at 1951 to the national accounts' deflator; 1939 from the Bank of Japan's table 56. Wholesale and not consumer prices, and mostly official ones to August 1945 (Wu, p. 4). Tier C, and D for 1945–50.
+
+- Taipei's _retail_ prices rose 154,600 times from the first half of 1937 to June 1949 ([Wu, 2019](https://homepage.ntu.edu.tw/~ntut019/ltes/War-Controls-Taiwan.pdf), p. 1); this index has 140,400 times from June 1937. The same page says that the Government-General imposed the price controls.
+- A yen of 1940 comes to $6.59 of 2020 by these prices and $4.33 through the exchange rate (derived). A new dollar of 1950 comes to $1.01 and $1.19.
+- With prices for 1949, the app's rule for years whose prices more than double now applies to `TWD` 1949–50: tier D, was C, at the same rates. Korea's does the same to `KRO` 1945.
 
 ## Six more short pages, second batch (R-128, 2027-01-01)
 

@@ -3667,7 +3667,7 @@ export const CONTEXT: Record<
 		tierNote:
 			'D for Batavia, some of whose digits are hard to read; for Burma’s 1942, which the table doesn’t print and is filled between December 1941 and March 1943, and 1945; for Beijing’s 1939, August to December only; and for Hsinking’s 1937, July to December.',
 		context:
-			'Prices in Manchukuo, occupied China, Burma and Java from the Bank of Japan’s wartime statistics: Hsinking’s, June 1937 = 100, by month from July 1937 to November 1944, in the Manchukuo yuan; Beijing’s wholesale prices, 1936 = 100, by month from August 1939 to November 1944, in the Federal Reserve Bank’s yuan; and Rangoon’s price index, December 1941 = 100, quarterly from March 1943 to August 1945, in the occupation notes, the months between filled log-linearly; and Batavia’s, on the same base, from March 1942. From 1945 the Bank’s Chinese figures are gold prices and are left out.'
+			'Taipei’s wholesale prices for 1939, under Japanese rule. Prices in Manchukuo, occupied China, Burma and Java from the Bank of Japan’s wartime statistics: Hsinking’s, June 1937 = 100, by month from July 1937 to November 1944, in the Manchukuo yuan; Beijing’s wholesale prices, 1936 = 100, by month from August 1939 to November 1944, in the Federal Reserve Bank’s yuan; and Rangoon’s price index, December 1941 = 100, quarterly from March 1943 to August 1945, in the occupation notes, the months between filled log-linearly; and Batavia’s, on the same base, from March 1942. From 1945 the Bank’s Chinese figures are gold prices and are left out.'
 	},
 	'huff-2020': {
 		group: 'fx',
@@ -5250,6 +5250,24 @@ export const CONTEXT: Record<
 		tier: 'B',
 		context:
 			'The Belgian Congo’s franc in the First World War: fixed at 25.50 to the pound, and kept there.'
+	},
+	'bis-ar-1943': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'How Japan fixed the money of the lands it held, and of Thailand and Indochina, against the yen in 1942 and 1943. Practically nobody could change any of it into dollars, so the app’s dollar values are estimates.'
+	},
+	'jeon-2019': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Consumer prices in Seoul from 1936 to 1951, worked out by Kim and Park from wholesale prices of consumer goods. They join the prices of the colonial years to those of today. They rose little until 1945, under Japan’s wartime controls, so they probably understate what people paid.'
+	},
+	'wu-1992': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Wholesale prices in Taipei from 1940 to 1951, through the end of Japanese rule and the inflation that followed. They stand in for consumer prices. During the war they are mostly official prices, far below the black market’s.'
 	},
 	'cia-north-korea-1957': {
 		group: 'fx',

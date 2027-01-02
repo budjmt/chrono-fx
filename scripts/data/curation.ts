@@ -10979,7 +10979,8 @@ export const CLIO_PRICE_RUNS: {
 	{ economy: 'DZ', years: [1939, 1961] },
 	// R-020: joined to Istat's index for 1895–1901 (sources/istat.ts), which bridges Clio's gap.
 	{ economy: 'IT', years: [1861, 1894], joined: true },
-	{ economy: 'KR', years: [1910, 1939] },
+	// R-174: joined at 1936 to Kim and Park's index for Seoul, which reaches the later ones.
+	{ economy: 'KR', years: [1910, 1935], joined: true },
 	// Warsaw's cost of living (the League's table) runs 169, 184, 189 in March–September 1926, then
 	// 115 in December, footnoted "since end of 1926, basic prices in new zlotys": the 1914 base was
 	// re-expressed at the new parity of 1.719 zlotys of 1927 to one of 1924. 115 × 1.719 = 198

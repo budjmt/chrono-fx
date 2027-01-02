@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page } from '@playwright/test';
+import { convert } from '../src/lib/domain/convert.js';
+import { Lineage } from '../src/lib/domain/lineage.js';
 import type { Catalog, History, RateSnapshot } from '../src/lib/domain/types.js';
 
 export const bundled = JSON.parse(
@@ -61,37 +63,56 @@ const core = <T>(file: string) =>
 	JSON.parse(readFileSync(new URL(`../static/data/core/${file}`, import.meta.url), 'utf8')) as T;
 
 /**
- * A currency of today and a year with prices, unbroken since, but no exchange rate; and what the app
- * calls its data. The US dollar, the test's other side, was in use that year.
+ * A currency and a year inside its use with prices, unbroken since, but no exchange rate; and what the
+ * app calls its data. The US dollar, the test's other side, was in use that year.
  * Read from the data, because research keeps filling the gap a fixed example relies on: uncertain
- * (C) prices if there are any such, otherwise rough (D) or secondary ones (B).
+ * (C) prices if there are any such, otherwise rough (D) or secondary ones (B). The app's own converter
+ * says whether the rate is missing: some are worked out from a coin's metal, outside the yearly table.
  */
 export function pricesWithoutRate(): { currency: string; year: number; label: string } {
-	const { cpi, fx } = core<History>('history.json');
+	const history = core<History>('history.json');
 	const { currencies } = core<Catalog>('catalog.json');
-	const dollar = currencies.find((c) => c.id === 'USD')!.validFrom!;
+	const byId = new Map(currencies.map((c) => [c.id, c]));
+	// Both years are given below, so today's rates don't matter.
+	const snapshot: RateSnapshot = {
+		date: '2026-01-01',
+		generatedAt: '',
+		base: 'USD',
+		rates: {},
+		sources: []
+	};
+	const ctx = { snapshot, history, lineage: new Lineage(history.lineage, (id) => byId.get(id)) };
+	const toDollars = (currency: string, year: number, toYear: number, method: 'itc' | 'cti') =>
+		convert(
+			{
+				amount: 100,
+				from: { currency, pin: { year } },
+				to: { currency: 'USD', pin: { year: toYear } },
+				method
+			},
+			ctx
+		);
+	const dollar = byId.get('USD')!.validFrom!;
 	for (const [wanted, label] of [
 		['C', 'Uncertain'],
 		['D', 'Rough'],
 		['B', 'Secondary']
 	] as const)
 		for (const c of currencies) {
-			const prices = cpi[c.economy ?? ''];
-			const rates = fx[c.id];
-			if (c.kind !== 'national' || c.validTo || !prices || !rates) continue;
+			const prices = history.cpi[c.economy ?? ''];
+			if (c.kind !== 'national' || !prices) continue;
 			const first = prices.start + prices.values.findLastIndex((v) => v === null) + 1;
-			for (
-				let year = Math.max(first, dollar, (c.validFrom ?? first) + 1);
-				year < rates.start + rates.values.length;
-				year++
-			) {
-				if ((rates.values[year - rates.start] ?? null) !== null) continue;
+			const end = Math.min(c.validTo ?? Infinity, prices.start + prices.values.length);
+			for (let year = Math.max(first, dollar, (c.validFrom ?? first) + 1); year < end; year++) {
 				// The app rates a year by the weakest prices from it to today. Years only passed over may
 				// have a rating of their own for that (domain/inflation.ts).
 				const since = prices.segments
 					.filter(([, to]) => to >= year)
 					.map(([from, , , tier, , inside]) => (from > year && inside ? inside[0] : tier));
-				if (since.toSorted().at(-1) === wanted) return { currency: c.id, year, label };
+				if (since.toSorted().at(-1) !== wanted) continue;
+				const then = toDollars(c.id, year, year, 'cti');
+				if (then.ok || then.reason !== 'no-history-rate') continue;
+				if (toDollars(c.id, year, 2020, 'itc').ok) return { currency: c.id, year, label };
 			}
 		}
 	throw new Error(

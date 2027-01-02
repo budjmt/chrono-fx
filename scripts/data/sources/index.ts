@@ -2297,7 +2297,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'boj-1947': {
 		id: 'boj-1947',
-		name: 'Bank of Japan, wartime financial statistics (1947): prices in occupied China and South-East Asia',
+		name: 'Bank of Japan, wartime financial statistics (1947): prices in Taiwan under Japanese rule, and in occupied China and South-East Asia',
 		url: 'https://dl.ndl.go.jp/pid/1454605',
 		license: 'Public domain (the National Diet Library’s statement)',
 		ref: {
@@ -3527,6 +3527,49 @@ export const SOURCES: Record<string, Source> = {
 			title: 'Bulletin d’Information et de Documentation',
 			detail: 'June 1952, p. 317',
 			url: 'https://www.nbb.be/doc/ts/publications/economicreview/1952/1952.06.01-bull.pdf'
+		}
+	},
+	'bis-ar-1943': {
+		id: 'bis-ar-1943',
+		name: 'Bank for International Settlements, annual report for 1942–43: the yen area’s rates',
+		url: 'https://www.bis.org/publications/annual-report-1943.pdf',
+		license: '© Bank for International Settlements; figures cited as facts, with short quotes',
+		ref: {
+			type: 'report',
+			author: 'Bank for International Settlements',
+			date: '1943',
+			title: 'Thirteenth Annual Report, 1st April 1942 – 31st March 1943',
+			detail: 'Basle, pp. 48–49',
+			url: 'https://www.bis.org/publications/annual-report-1943.pdf'
+		}
+	},
+	'jeon-2019': {
+		id: 'jeon-2019',
+		name: 'Kim and Park (2007), consumer prices in Seoul 1936–56, as reprinted by Jeon (2019)',
+		url: 'http://kapf.or.kr/kapf/data/imgfile/3-1-2-%EC%A0%84%EC%98%81%EC%A4%80.pdf',
+		license: '© The authors; figures cited as facts',
+		ref: {
+			type: 'report',
+			author: 'Jeon, Y.-J.',
+			date: '2019',
+			title: '일제강점기와 미군정기의 세대간 회계',
+			detail:
+				'Table 3, p. 22, from Kim, N. N. & Park, K.-J. (2007), 해방 전후(1936-1956) 서울의 물가와 임금, 경제사학 42',
+			url: 'http://kapf.or.kr/kapf/data/imgfile/3-1-2-%EC%A0%84%EC%98%81%EC%A4%80.pdf'
+		}
+	},
+	'wu-1992': {
+		id: 'wu-1992',
+		name: 'Wu, Taiwan’s post-war inflation (1992): wholesale prices in Taipei 1940–51',
+		url: 'https://homepage.ntu.edu.tw/~ntut019/ltes/BigInflation.pdf',
+		license: '© The author; figures cited as facts, with short quotes',
+		ref: {
+			type: 'report',
+			author: 'Wu, T.-M.',
+			date: '1992',
+			title: '台灣戰後的惡性物價膨脹',
+			detail: 'National Taiwan University, table 1, p. 34',
+			url: 'https://homepage.ntu.edu.tw/~ntut019/ltes/BigInflation.pdf'
 		}
 	},
 	'cia-north-korea-1957': {

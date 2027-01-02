@@ -3041,7 +3041,233 @@ const FOURTH: Peg[] = [
 	}
 ];
 
+// ── The lands Japan ruled or held in 1942–44 ──────────────────────────────────
+// The user's decision of 2027-01-01: show what this money was worth, labelled as an estimate.
+const BIS_1943 = (quote: string | string[]) =>
+	read(
+		'Bank for International Settlements, 13th Annual Report, 1943, p. 49',
+		'https://www.bis.org/publications/annual-report-1943.pdf',
+		quote
+	);
+const BIS_1945_RESTORED = read(
+	'Bank for International Settlements, 15th Annual Report, 1945, p. 95',
+	'https://www.bis.org/publications/annual-report-1945.pdf',
+	'In Hong Kong the pre-war dollar currency was restored and in Burma the pre-war rupee, in the Philippines the peso and in the Dutch East Indies the guilder'
+);
+const BIS_1945_MALAYA = read(
+	'Bank for International Settlements, 15th Annual Report, 1945, p. 26',
+	'https://www.bis.org/publications/annual-report-1945.pdf',
+	'The dollar of the Straits Settlements has been issued again, transfers taking place at the pre-war parity'
+);
+const HKD_WITHDRAWN = BIS_1943([
+	'was originally fixed at Hong Kong $2 = Military Yen 1, but was soon altered to Hong Kong $4 = Military Yen 1',
+	'all holders of Hong Kong dollars were told to exchange them for military yen before 31st May 1943',
+	'from 1st June the Hong Kong dollar ceased to be legal tender'
+]);
+const BAHT_GOLD = BIS_1943([
+	'was defined in February 1942 as equal to 0.32639 grammes of fine gold',
+	'already in April 1942 the link with gold was broken and the baht was given the same value as the Japanese yen'
+]);
+const PIASTRE_YEN = BIS_1943(
+	'the relationship of the piastre to the yen was slightly altered from Yen 98.12½ to Yen 97.60 = Piastres 100'
+);
+const TAIPEI_RICE = read(
+	'Wu, T.-M. (2019). 戰爭, 管制, 與經濟獨立. National Taiwan University, p. 1',
+	'https://homepage.ntu.edu.tw/~ntut019/ltes/War-Controls-Taiwan.pdf',
+	'1944年底的黑市米價每升為5.0圓'
+);
+const GUILDER_1945 = read(
+	'Bank for International Settlements, 15th Annual Report, 1945, p. 95',
+	'https://www.bis.org/publications/annual-report-1945.pdf',
+	'was fixed in the Anglo-Dutch monetary agreement (of September 1945) at the old'
+);
+const OLD_MONEY = (what: string) =>
+	`An estimate, not a rate anyone could use: the pre-war rate, carried through the Japanese occupation. Practically nobody could change this money into dollars. ${what}`;
+const OLD: Peg[] = (
+	[
+		['PHP', 'USD', 2, 'It came back in 1945.', BIS_1945_RESTORED, undefined],
+		[
+			'HKD',
+			'GBP',
+			16,
+			'The Japanese occupation authorities set it at two, then four, to one military yen, and ordered holders to exchange it by the end of May 1943, after which it was no longer legal tender. It came back in 1945.',
+			HKD_WITHDRAWN,
+			[BIS_1945_RESTORED]
+		],
+		['X-MYD', 'GBP', 60 / 7, 'It came back at this rate in 1945.', BIS_1945_MALAYA, undefined],
+		['X-MMR', 'INR', 1, 'It came back in 1945.', BIS_1945_RESTORED, undefined],
+		[
+			'X-NIG',
+			'GBP',
+			7.6,
+			'Britain and the Netherlands agreed to keep this rate in September 1945.',
+			GUILDER_1945,
+			undefined
+		]
+	] as const
+).map(([id, to, ratio, what, cite, also]) => ({
+	id,
+	to,
+	ratio,
+	years: [1942, 1944],
+	tier: 'D',
+	note: OLD_MONEY(what),
+	cite,
+	...(also ? { also: [...also] } : {})
+}));
+
+/** Yen to the dollar in 1941, the last rate (Clio Infra, as JPY's). */
+const YEN_1941 = 4.26621;
+const NOT_DEALT_AT = 'Practically nobody could change it into dollars.';
+/** The baht of February 1942 in gold, at 35 dollars an ounce. */
+const BAHT_1942 = 31.1034768 / 35 / 0.32639;
+const YEN_ZONE_1942: CrossRate[] = [
+	{
+		id: 'JPY',
+		to: 'USD',
+		year: 1942,
+		ratio: YEN_1941,
+		tier: 'D',
+		source: 'clio-fx',
+		note: `The last rate, 1941’s, carried one year as an estimate. ${NOT_DEALT_AT} Money that Japan kept equal to the yen takes it too.`
+	},
+	{
+		id: 'THB',
+		to: 'USD',
+		year: 1942,
+		ratio: (3 * BAHT_1942 + 9 * YEN_1941) / 12,
+		tier: 'D',
+		source: 'bis-ar-1943',
+		note: `An estimate, averaged over the year (derived): three months at the baht’s gold value, 2.72 to the dollar, and nine at one yen, with the yen at its last dollar rate. ${NOT_DEALT_AT} ${cited(BAHT_GOLD)}`
+	},
+	{
+		id: 'X-ICP',
+		to: 'USD',
+		year: 1942,
+		ratio: YEN_1941 / 0.98125,
+		tier: 'D',
+		source: 'bis-ar-1943',
+		note: `An estimate: 98.125 yen to 100 piastres, with the yen at its last dollar rate (derived). ${NOT_DEALT_AT} ${cited(PIASTRE_YEN)}`
+	}
+];
+/** Korea's and Taiwan's yen, equal to Japan's and changed for it at par: the yen's own estimates. */
+const COLONIAL_YEN: CrossRate[] = (['X-KRY', 'X-TWY'] as const).flatMap((id) =>
+	R174_YEN.filter((p) => p.year < 1945).map((p) => ({
+		...p,
+		id,
+		note: `The yen’s own estimate, as Japan kept this money equal to it. ${NOT_DEALT_AT} The yen’s comes from black-market food prices in Japan, and could be several times out. Official prices here rose far less, but Japan’s wartime controls held them down.${id === 'X-TWY' ? ` At the end of 1944 rice cost 5 yen a shō (about 1.8 litres) on Taipei’s black market, 12 times its official price (derived). ${cited(TAIPEI_RICE)}` : ''}`
+	}))
+);
+/**
+ * 1943–44 by prices: the rate of a base year, times how far local prices had risen since against American
+ * ones. Worked out in build-history.ts, from the app's own indices. E: where a market rate of 1945 is
+ * known it comes within a third, but Shanghai's for 1944 would be 3.5 times too low.
+ */
+export const R174_FROM_PRICES: {
+	id: CurrencyId;
+	economy: string;
+	base: number;
+	source: string;
+	note: string;
+}[] = [
+	...(
+		[
+			['THB', 'TH', 1941, 'ibrd-thailand-1950', 'Bangkok’s', ''],
+			['X-ICP', 'VN', 1941, 'un-syb-1948', 'Saigon’s', ''],
+			[
+				'X-CNM',
+				'CN-MC',
+				1941,
+				'boj-1947',
+				'Changchun’s (then Hsinking)',
+				' They are official prices, held down by controls, so the yuan was probably worth less.'
+			],
+			[
+				'X-CNF',
+				'CN-NC',
+				1941,
+				'boj-1947',
+				'Beijing’s',
+				' They are official prices, so the yuan was probably worth less.'
+			]
+		] as const
+	).map(([id, economy, base, source, whose, also]) => ({
+		id,
+		economy,
+		base,
+		source,
+		note: `An estimate from prices, not a rate anyone dealt at: 1941’s rate, moved by how much more ${whose} prices had risen since than American ones (derived).${also} It could be several times out.`
+	})),
+	...(
+		[
+			['X-MMJ', 'MM-OCC', 'Rangoon’s', ''],
+			[
+				'X-IDJ',
+				'ID-OCC',
+				'Jakarta’s (Batavia until December 1942)',
+				' Near the end of the war three or four of these notes bought one old guilder, which would make it about 7 to the dollar.'
+			]
+		] as const
+	).map(([id, economy, whose, also]) => ({
+		id,
+		economy,
+		base: 1942,
+		source: 'boj-1947',
+		note: `An estimate from prices, not a rate anyone dealt at: 1942’s rate, when Japan’s authorities kept the notes at par with the old money, moved by how much more ${whose} prices had risen since than American ones (derived).${also} It could be several times out.`
+	}))
+];
+const FAVOURED_YEN = BIS_1943('so fixed as to give a high purchasing power to the Japanese yen');
+const PIASTRE_FRANC = BIS_1943('corresponds to a rate of Fr.fcs 175.64 = £1');
+/** Rates fixed by governments, kept for converting between the two: the dollar estimates don't follow them. */
+export const R174_OWN: {
+	id: CurrencyId;
+	hub: CurrencyId;
+	years: [number, number];
+	value: number;
+	source: string;
+	note: string;
+}[] = [
+	{
+		id: 'THB',
+		hub: 'JPY',
+		years: [1943, 1944],
+		value: 1,
+		source: 'bis-ar-1943',
+		note: `One baht to the yen from April 1942, fixed by an agreement with Japan, which had troops in Thailand, not by a market. ${cited(BAHT_GOLD)}`
+	},
+	{
+		id: 'X-ICP',
+		hub: 'JPY',
+		years: [1943, 1944],
+		value: 1 / 0.976,
+		source: 'bis-ar-1943',
+		note: `97.60 yen to 100 piastres from January 1943, fixed between the French colonial government and Japan, which had troops in Indochina, not by a market. It favoured the yen. ${cited(PIASTRE_YEN)} ${cited(FAVOURED_YEN)}`
+	},
+	{
+		id: 'X-ICP',
+		hub: 'X-FRR',
+		years: [1942, 1944],
+		value: 1 / 10,
+		source: 'bis-ar-1943',
+		note: `Ten francs to the piastre, the official rate: the yen’s of January 1943 was worked out from it (derived: 0.976 yen at 14 pence, with 175.64 francs to the pound). ${cited(PIASTRE_FRANC)}`
+	}
+];
+/** Equal to the yen by decree: how they're still changed for it in 1943–44. */
+export const R174_YEN_PAR: CurrencyId[] = ['X-CNM', 'X-CNF'];
+const OCCUPIED_CITES = [
+	BIS_1945_RESTORED,
+	BIS_1945_MALAYA,
+	HKD_WITHDRAWN,
+	BAHT_GOLD,
+	PIASTRE_YEN,
+	PIASTRE_FRANC,
+	FAVOURED_YEN,
+	GUILDER_1945,
+	TAIPEI_RICE
+];
+
 export const R174_PEGS: Peg[] = [
+	...OLD,
 	...SRANG,
 	...FOURTH,
 	...AFGHAN,
@@ -3360,6 +3586,7 @@ const WON_WAR: CrossRate[] = [1950, 1951, 1952, 1953].map((year) => ({
 }));
 
 export const R174_CROSS: CrossRate[] = [
+	...YEN_ZONE_1942,
 	...CHILE_BOLIVIA_SURINAME.filter((p) => p.year === 1945),
 	...KABUL.filter((p) => p.year < 1955),
 	...KABUL_LATER.filter((p) => p.year > 1993),
@@ -3515,6 +3742,7 @@ const CLEARING: Record<
 /** All that is applied after the pegs: money tied to the yen or the mark takes no rate from these. */
 export const R174_LATE: CrossRate[] = [
 	...R174_YEN,
+	...COLONIAL_YEN,
 	{
 		id: 'X-DER',
 		to: 'USD',
@@ -3572,6 +3800,7 @@ export const R174_LINKS: Record<CurrencyId, CurrencyId> = {
 };
 
 export const R174_CITES: { label: string; cite: Citation }[] = [
+	...OCCUPIED_CITES.map((cite) => ({ label: 'Japan’s yen zone 1942–44', cite })),
 	...[
 		KABUL_1953,
 		KABUL_OFFICIAL,

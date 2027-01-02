@@ -134,6 +134,7 @@ import { ISTANBUL_JOIN, istanbulNote, istanbulPrices } from './sources/pamuk-ist
 import { BRITAIN_FOR_SCOTLAND, fifeBear, fifeNote, FIFE_RUNS } from './sources/scots-fiars.js';
 import { DGBAS_CPI, DGBAS_URBAN_NOTE, DGBAS_URBAN_TO } from './sources/dgbas.js';
 import { TAIWAN_DEFLATOR, pwtFx, pwtTaiwanFx, pwtTier } from './sources/pwt.js';
+import { TAIPEI_PRICES } from './sources/taiwan-prices.js';
 import { ISK_PER_POUND, LON_CROSS, lonFx } from './sources/lon-fx.js';
 import { youngFx } from './sources/young.js';
 import { HONG_KONG_FX, SILVER_FX } from './sources/us-mint.js';
@@ -258,7 +259,10 @@ import {
 	MONACO_INDICES,
 	MONACO_WAGES,
 	R174_CROSS,
+	R174_FROM_PRICES,
 	R174_LINKS,
+	R174_OWN,
+	R174_YEN_PAR,
 	R174_NOTES,
 	R174_REPLACE,
 	R174_LATE
@@ -363,6 +367,9 @@ const SHORT: Record<string, string> = {
 	'gatt-w7-16': 'the General Agreement on Tariffs and Trade (1952)',
 	'us-mint-gold-1933': 'the US Mint (1935)',
 	'km-nickel-coin': 'the National Institute of Korean History',
+	'bis-ar-1943': 'the Bank for International Settlements (1943)',
+	'jeon-2019': 'Kim and Park (2007)',
+	'wu-1992': 'Wu (1992)',
 	'nch-retrospect-1868': 'the North-China Herald (1873)',
 	'kemmerer-pr-silver': 'Kemmerer (1916)',
 	'oenb-ws13-2007': 'Stojanović (2008)',
@@ -2109,6 +2116,8 @@ const PLACE_OF: Record<
 		y <= 1900 ? { place: 'Sydney', kind: 'city', measure: 'basket' } : undefined,
 	'butlin-1986': () => ({ place: 'New South Wales', kind: 'region', measure: 'basket' }),
 	'bcs-manila-1954': () => ({ place: 'Manila', kind: 'city', measure: 'basket' }),
+	'jeon-2019': () => ({ place: 'Seoul', kind: 'city', measure: 'basket' }),
+	'wu-1992': () => ({ place: 'Taipei', kind: 'city', measure: 'basket' }),
 	'lazowska-gg': () => ({ place: 'Warsaw', kind: 'city', measure: 'basket' }),
 	'allen-china-2011': () => ({ place: 'Beijing', kind: 'city', measure: 'basket' }),
 	'destatis-ydr-1970': aden,
@@ -2817,6 +2826,7 @@ async function main() {
 	const links = new Map<CurrencyId, (SeriesAnchor & { hub: CurrencyId })[]>();
 	for (const [id, base] of Object.entries(R174_LINKS))
 		for (let year = 1941; year <= 1944; year++) {
+			if (R174_OWN.some((x) => x.id === id && x.hub === base && year >= x.years[0])) continue;
 			const p = fxPoints.get(id)?.get(year);
 			const b = fxPoints.get(base)!.get(year)!;
 			if (!p) continue;
@@ -2834,6 +2844,21 @@ async function main() {
 				}
 			]);
 		}
+	for (const { id, hub, years, value, source, note } of R174_OWN)
+		for (let year = years[0]; year <= years[1]; year++)
+			links.set(id, [
+				...(links.get(id) ?? []),
+				{
+					year,
+					span: 0,
+					value: sig(value),
+					tier: 'C',
+					source: srcIdx(source),
+					note: noteIdx(note),
+					hub,
+					ownHub: true
+				}
+			]);
 	for (const p of R174_NOTES) {
 		const pts = fxPoints.get(p.id)!;
 		if (!pts.has(p.year)) throw new Error(`${p.id} ${p.year}: no rate to replace`);
@@ -3186,6 +3211,11 @@ async function main() {
 						tier: 'C',
 						note: `Before ${at}, prices are the household consumption deflator from Penn World Table 11.0’s national accounts, not a consumer price index; chained at ${at}.`
 					});
+			// Before the national accounts: Taipei's wholesale prices (R-174).
+			const from = Math.min(...base.keys());
+			const taipei = base.get(from)!.value / TAIPEI_PRICES[from]!.value;
+			for (const [y, p] of Object.entries(TAIPEI_PRICES))
+				if (Number(y) < from) base.set(Number(y), { ...p, value: p.value * taipei });
 		}
 		// England before 1500: an index of goods' prices in pence, chained over the years both cover.
 		if (e === 'GB') chainMedievalGB(base, medievalGB);
@@ -3722,6 +3752,46 @@ async function main() {
 				prices.map(({ year, value, source, tier, note }) => [year, { value, source, tier, note }])
 			)
 		);
+
+	// Money of the lands Japan held, 1943–44: a known rate, moved by local prices against American ones (R-174).
+	const usPrices = cpiPoints.get('US')!;
+	for (const p of R174_FROM_PRICES) {
+		const pts = fxPoints.get(p.id)!;
+		const prices = cpiPoints.get(p.economy)!;
+		const base = pts.get(p.base)!.value;
+		for (const year of [1943, 1944]) {
+			if (pts.has(year)) throw new Error(`${p.id} ${year} has a rate already`);
+			const rise = (of: Points) => of.get(year)!.value / of.get(p.base)!.value;
+			pts.set(year, {
+				value: (base * rise(prices)) / rise(usPrices),
+				source: p.source,
+				tier: 'E',
+				note: p.note
+			});
+			const peg = R174_YEN_PAR.includes(p.id)
+				? FX_PEGS.find((x) => x.id === p.id && x.to === 'JPY' && x.years[1] >= year)!
+				: undefined;
+			const own = peg && {
+				value: peg.ratio,
+				source: fxPoints.get('JPY')!.get(1941)!.source,
+				note: [peg.note, citeText(peg.cite)].join(' ')
+			};
+			if (own)
+				links.set(p.id, [
+					...(links.get(p.id) ?? []),
+					{
+						year,
+						span: 0,
+						value: sig(own.value),
+						tier: 'C',
+						source: srcIdx(own.source),
+						note: noteIdx(own.note),
+						hub: 'JPY',
+						ownHub: true
+					}
+				]);
+		}
+	}
 
 	const french = [...cpiPoints.get('FR')!].filter(([y]) => y >= MONACO_FROM);
 	cpiPoints.set(
