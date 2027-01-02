@@ -5854,7 +5854,7 @@ The rates are in `sources/gap-years-r174.ts`, with a verbatim quotation for each
 - **China:** 1942–44 are averages along straight lines between dated rates. For 1945 only December's is used: July had 3,000 and September 800. Xu's text layer garbles 542.2 as "1l542,2". 1946 weights the Central Bank's 2,020 and 3,350 by days. 1948 (E) is the geometric mean of Shanghai's eight monthly rates to August, 1.08 million. These are free China's yuan; Kunming's rates were up to 70% higher.
 - **Greece:** the sovereign's price is a month-end one to 1944, and the year is the mean of the twelve. For 1944 the volume's yearly mean, 3.8 trillion, is November's figure in effect, so the geometric mean of January to October is used. **Gold is valued at the US price, $35 an ounce,** so a sovereign is $8.24. That is close to what the coin sold for: in May 1945 it "sells for 25,000 drachmas in Athens as against $8.40 in New York" ([FRUS 1945, vol. VIII, document 190](https://history.state.gov/historicaldocuments/frus1945v08/d190)), 2% more. No wartime price of the coin in dollars was found. `monthly.json` has the month-ends of January 1942 to October 1944. (Changed in the fifth pass, below:) 1941 keeps the Bank's official rate; the sovereign went from 1,063 drachmas in April to 21,130 in December, so the two years don't join.
 - **Tried for monthly rates, and not read:** Young (1965) and Chang (1958) are for borrowers only on archive.org; a Michigan State thesis on China refused automated reading; Makinen (1986) is behind a paywall. The _China Handbooks_ of 1937–45 and 1950, searched as text, have no market rate for the dollar in Chungking.
-- **Kutch 1918–48** lies between the last rate found, 2.50, and the 3.79 at which the state reckoned: an order of magnitude.
+- **Kutch 1918–48** lies between the last rate found, 2.50, and the 3.79 at which the state reckoned: an order of magnitude. Since 2027-01-02 it ends at [3 to the rupee](#the-kutch-kori-the-cacao-peso-and-the-tögrög-2027-01-02-r-174).
 - **The paper kaime** isn't in the lira of 1856–61: see Pamuk (2000, p. 211), above.
 
 **Notes on the pages (R-128, 2026-12-29):** 13 currencies of Japan's wartime zone now say why they have no rate, `X-CNN` why its official one isn't used, and `JPY` that 1943–45 are estimates from prices. In Schuler, "1 Indochinese piastre = 0.976 Japanese yen" (general text) is the reverse of his table for Indochina, "0.976 Indochinese piastre = 1 Japanese yen"; Huff's shares of GDP at wartime and 1937 rates (p. 90) favour the table. Wong's "1 yen equalled 18 CRB yuan" (p. 70) is reversed too: Takagi has 18 military yen to 100 yuan.
@@ -8293,8 +8293,19 @@ two coins passed alike (_Chōsen Ihō_ 1893, image 155), and Seoul's 646 coins t
   Not used: the _Statesman's Year-Book_ of 1881–86 turns $85,000 or $100,000 "in paper currency" into pounds at five to one. That is the gold par, the rate it also uses for the loan of 1871.
   Nor Brown's estimate (in Gardner, p. 14) that pay two-thirds in gold and one-third in paper, by the law of 1884, lost 25%, which would make the paper worth a quarter.
 - **Guadeloupe's franc (`X-GPF`), 1862–1882, D** (was E), still 1%: Martinique's premium stayed within 1% to 1882–83 (Denizet, p. 173), and both banks drew on the Comptoir d'escompte.
-- **Looked for and not found:** the Kutch kori after 1918 (sites repeat 3½ to the rupee at the end, or 379 to 100 from 1827, without a source), Dominica's rating of the dollar in 1800–24
+- **Looked for and not found:** Dominica's rating of the dollar in 1800–24
   (Chalmers gives no year), and the _Bulletin de la Société d'histoire de la Guadeloupe_ (Érudit asks for a bot check).
+
+## The Kutch kori, the cacao peso and the tögrög (2027-01-02, R-174)
+
+- **Kutch kori (`X-INB`):** India withdrew it from 26 April 1949 at 3 to the rupee, and 16,762,230 koris were exchanged for Rs 5,587,410 (_Gujarat State Gazetteers: Kutch District_, 1971,
+  p. 288, read on the page image). So the currency now ends in 1949, not 1948: 1949 B, 1948 D (carried back). 1918–47 stays E, at 2.74 (was 3.08), the middle of 2.50 and 3. The same page has
+  1.75 and 6.2 to the rupee as the extremes, without their years. The 3½ and 3.79 of collectors' sites aren't used. The rate didn't follow silver: in 1902–17 a kori was worth from a quarter more than its metal to over twice as much (derived), so silver prices can't fill 1918–47.
+- **Costa Rica's cacao peso (`X-CRM`), 1798–1816, D** (was E): still 1.5 to the silver peso. Every deed found from 1782 to 1817 has 1.5, so the years between are carried, not guessed.
+- **Mongolian tögrög (`MNT`), 1934–1942, D** (was E), still at par with the rouble: a Japanese study of 1945 has 0.96 rouble after 1928 and 1.31 in 1943, so the official rate lay within a third of par.
+  1930–33 stays E, as the Bank of Mongolia says the tögrög lost value then. The study's "[.5146 US dollar in 1940]" is the rouble's old gold par (1.943 to the dollar), so it isn't used.
+- **Honduras, nothing better found** for 1839–52 and 1856. Crowe, Baily and Byam (all 1850) give no rate. The university's report of 27 January 1853 keeps its copper and silver accounts apart, and
+  raised pay to 100 pesos of copper because the best had been under 10 of silver (_Revista de la Universidad_, 1909, no. 2, p. 107): it fits Squier's 12 for one in 1853, but isn't a rate.
 
 ## English wheat in 1157–1176, and the step at 1177 (2027-01-02, R-198)
 

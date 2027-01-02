@@ -3035,6 +3035,20 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.imes.boj.or.jp/research/papers/english/18-E-17.pdf'
 		}
 	},
+	'gazetteer-kutch-1971': {
+		id: 'gazetteer-kutch-1971',
+		name: 'Gujarat State Gazetteers, Kutch District (1971): the withdrawal of the kori',
+		url: 'https://archive.org/details/dli.ministry.13697',
+		license: 'Copyright Government of Gujarat; facts and short quotes cited',
+		ref: {
+			type: 'book',
+			author: 'Government of Gujarat',
+			date: '1971',
+			title: 'Gujarat State Gazetteers: Kutch District',
+			detail: 'p. 288',
+			url: 'https://archive.org/details/dli.ministry.13697/page/n306'
+		}
+	},
 	'cutch-administration-1909': {
 		id: 'cutch-administration-1909',
 		name: 'Cutch State, administration reports (1909–18): koris for bills on Bombay',

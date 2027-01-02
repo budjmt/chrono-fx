@@ -2572,6 +2572,7 @@ interface Peg {
 	tier: Tier;
 	note: string;
 	cite: Citation;
+	also?: Citation[];
 }
 /** 116 rupees 14 annas 6 pies Hali sicca to 100 of the government's. */
 const ASSAY = (116 + 14 / 16 + 6 / 192) / 100;
@@ -2938,6 +2939,13 @@ const SRANG: Peg[] = [
 			];
 });
 const LIGANDA_MN = doc('liganda-mn', 'Soviet Ruble (1924) at 1 : 1');
+const TOA_1945 = [
+	read(
+		'Toa Kenkyusho (1945). Mongolian People’s Republic, in Japanese; summary by the CIA (1950), CIA-RDP80-00809A000600330462-2',
+		'https://archive.org/details/cia-readingroom-document-cia-rdp80-00809a000600330462-2',
+		['one tugrik equaling 96 kopeks', 'At present, 1943, one tugrik equals one ruble and 31 kopek']
+	)
+];
 const FOURTH: Peg[] = [
 	{
 		id: 'MNT',
@@ -2952,11 +2960,22 @@ const FOURTH: Peg[] = [
 		id: 'MNT',
 		to: 'X-SUB',
 		ratio: 1,
-		years: [1930, 1942],
+		years: [1930, 1933],
 		tier: 'E',
 		note: 'Fixed at par with the Soviet rouble by one list, at the rouble’s official rate. The Bank of Mongolia’s history says the tögrög lost value in 1930–33, without a figure, and from 1943 the CIA has 1.31 roubles to one.',
 		cite: LIGANDA_MN
 	},
+	{
+		id: 'MNT',
+		to: 'X-SUB',
+		ratio: 1,
+		years: [1934, 1942],
+		tier: 'D',
+		note: 'Fixed at par with the Soviet rouble by one list, at the rouble’s official rate. A Japanese study of 1945 has official rates on either side: 0.96 rouble after 1928 and 1.31 in 1943. When it changed isn’t recorded.',
+		cite: LIGANDA_MN,
+		also: TOA_1945
+	},
+
 	{
 		id: 'X-INO',
 		to: 'INR',

@@ -693,6 +693,11 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 	},
 	old(1923, 'lineage-in.ernet.dli.2015.94277'),
 	{
+		licence: 'Copyright Government of Gujarat; facts and short quotes cited',
+		read: 'As the source `gazetteer-kutch-1971` has it; published 1971',
+		ids: ['lineage-dli.ministry.13697']
+	},
+	{
 		licence: '© Royal Institute of International Affairs; facts cited, with short quotes',
 		read: 'The issue of October 1952, a periodical in copyright',
 		ids: ['lineage-sim_world-today_1952-10_8_10']

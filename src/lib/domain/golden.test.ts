@@ -1395,6 +1395,8 @@ describe('golden: historical exchange rates', () => {
 			[1765, 703 / 450, 'C'],
 			[1781, 25 / 16, 'C'],
 			[1784, 1.5, 'C'],
+			[1800, 1.5, 'D'], // carried between two deeds at the same rate (R-174)
+			[1815, 1.5, 'D'],
 			[1817, 1.5, 'C']
 		];
 		for (const [y, units, tier] of table) {
@@ -3434,7 +3436,8 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-SUB', 'USD', 1946, 5.3, 'D'],
 			['X-SUL', 'USD', 1949, 5.3, 'D'],
 			['MNT', 'X-SUB', 1929, 1, 'D'],
-			['MNT', 'X-SUB', 1935, 1, 'E'],
+			['MNT', 'X-SUB', 1932, 1, 'E'],
+			['MNT', 'X-SUB', 1935, 1, 'D'],
 			// Yuan on the open market in Chungking.
 			['X-CNU', 'USD', 1942, 31.777, 'D'],
 			['X-CNU', 'USD', 1943, 69.167, 'D'],
@@ -3474,7 +3477,9 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-XTS', 'INR', 1953, 14.486, 'D'],
 			['X-XTB', 'INR', 1938, 26.98, 'D'],
 			['X-INB', 'INR', 1895, 4.5677, 'D'],
-			['X-INB', 'INR', 1930, 3.0766, 'E'],
+			['X-INB', 'INR', 1930, 2.7372, 'E'],
+			['X-INB', 'INR', 1948, 3, 'D'],
+			['X-INB', 'INR', 1949, 3, 'B'], // the Government of India’s exchange
 			['X-LRL', 'USD', 1885, 2, 'D'], // Büttikofer: half its face
 			['X-LRL', 'USD', 1891, 2, 'E']
 		];

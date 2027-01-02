@@ -6717,10 +6717,17 @@ export const LINEAGE: LineageLink[] = [
 		...OFFICIALS('X-MDK → X-MDR', PRB_CHRONOLOGY_2001),
 		note: 'New notes and coins were put out from October 2000'
 	}),
-	link('X-INB', 'INR', '1948', 3.79, 'D', {
-		...WIKI('Kutch kori', '2026-12-24'),
+	link('X-INB', 'INR', '1949-04-26', 3, 'B', {
+		...OFFICIALS(
+			'X-INB → INR',
+			read(
+				'Gujarat State Gazetteers: Kutch District (1971). Ahmedabad: Government of Gujarat, p. 288',
+				'https://archive.org/details/dli.ministry.13697',
+				'the exchange rate fixed by the Government was three koris for a rupee.'
+			)
+		),
 		informational: true,
-		note: 'The kori was Kutch’s money until 1948, and “was replaced by the Indian rupee”. The article gives no rate: the ratio is the gazetteer’s of 1880, 379 koris to 100 rupees. Each converts by its own value, not through this link.'
+		note: 'India withdrew the kori from 26 April 1949, at three to the rupee. Each converts by its own value, not through this link.'
 	}),
 	link('X-INL', 'INR', '1949', 28.5 / 28, 'C', {
 		...WIKI('Travancore rupee', '2026-12-24'),

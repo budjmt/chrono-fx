@@ -259,9 +259,9 @@ export const MISSING_CURRENCIES: Currency[] = [
 		minorUnits: 2,
 		issuers: [],
 		region: 'asia',
-		// The first rate found; the coin is older (DATA_STARTS). To 1948, by the article (R-024).
+		// The first rate found; the coin is older (DATA_STARTS). India withdrew it from 26 April 1949 (R-174).
 		validFrom: 1879,
-		validTo: 1948,
+		validTo: 1949,
 		kind: 'national',
 		wiki: 'Kutch kori'
 	},
@@ -1930,6 +1930,12 @@ const HUNDI_LATER: [year: Year, low: number, high: number, report: string, quote
 		'The exchange rates for Hundis fluctuated between 234½ and 265 Koris per 100 Rupees'
 	]
 ];
+const KUTCH_1971 = (quote: string | string[]) =>
+	read(
+		'Gujarat State Gazetteers: Kutch District (1971). Ahmedabad: Government of Gujarat, p. 288',
+		'https://archive.org/details/dli.ministry.13697/page/n306',
+		quote
+	);
 const KORI: Point[] = [
 	{
 		years: [1879, 1880],
@@ -1976,19 +1982,44 @@ const KORI: Point[] = [
 		]
 	},
 	{
-		years: [1918, 1948],
-		value: Math.sqrt(2.4975 * 3.79),
-		low: 2.4975,
-		high: 3.79,
+		years: [1918, 1947],
+		value: Math.sqrt(2.4975 * 3),
+		low: 1.75,
+		high: 6.2,
 		tier: 'E',
-		source: 'cutch-administration-1909',
-		how: 'An estimate, 3.08 to the rupee: the middle (geometric mean) of 2.50 in 1917–18, the last rate found, and the 3.79 at which the state reckoned. Collectors’ sites give 3½ at the end, without a source.',
+		source: 'gazetteer-kutch-1971',
+		how: 'An estimate, 2.74 to the rupee: the middle (geometric mean) of 2.50 in 1917–18 and the 3 at which koris were withdrawn in 1949 (derived). The rate “had never remained steady”: it was 1.75 at one time and 6.2 at others, in years the gazetteer doesn’t give.',
 		cites: [
 			read(
 				'Report on the Administration of the Cutch State for 1917–18, p. 12. Bhuj: Cutch Darbari Press',
 				ia('india.history.resource.108972'),
 				'The exchange rates for Hundis fluctuated between 234½ and 265 Koris per 100 Rupees'
-			)
+			),
+			KUTCH_1971([
+				'There was a time when Rs. 100 were exchanged for 175 koris, while at other times Rs. 100 yielded 620 koris.',
+				'the exchange rate fixed by the Government was three koris for a rupee.'
+			])
+		]
+	},
+	{
+		years: [1948, 1948],
+		value: 3,
+		tier: 'D',
+		source: 'gazetteer-kutch-1971',
+		how: 'The rate at which India withdrew the kori in April 1949, 3 to the rupee, carried back to the year Kutch joined India. No market rate was found.',
+		cites: [KUTCH_1971('the exchange rate fixed by the Government was three koris for a rupee.')]
+	},
+	{
+		years: [1949, 1949],
+		value: 3,
+		tier: 'B',
+		source: 'gazetteer-kutch-1971',
+		how: 'India withdrew the kori from 26 April 1949 at a fixed 3 to the rupee: 16,762,230 koris were exchanged for 5,587,410 rupees.',
+		cites: [
+			KUTCH_1971([
+				'demonetised kori currency after Independence with effect from 26th April, 1949',
+				'Thus 16,762,230 koris were exchanged for Rs. 5,587,410 in 1949.'
+			])
 		]
 	},
 	...HUNDI_LATER.map(([year, low, high, report, quote]): Point => ({
@@ -2759,10 +2790,34 @@ const CACAO_PESO: Point[] = [
 		[CARTAGO(5, 190, 'Precio: 125 pesos cacao, equivalentes a 83 pesos 3½ reales de plata')]
 	),
 	cacao(
+		[1798, 1807],
+		1.5,
+		'No deed of these years was read. The rate is carried across: it is 1.5 in every deed found from 1782 to 1817, those of 1797 and 1808 included.',
+		[
+			CARTAGO(5, 190, 'Precio: 125 pesos cacao, equivalentes a 83 pesos 3½ reales de plata'),
+			CARTAGO(5, 335, 'Esta suma equivale a 100 pesos cacao')
+		],
+		{ tier: 'D' }
+	),
+	cacao(
 		[1808, 1808],
 		1.5,
 		'April 1808: 66 pesos 5½ reales of silver paid for 100 pesos of cacao, an old endowment, so 1.5 (derived). By now cacao was little used in payment, and this is the rate for settling old debts.',
 		[CARTAGO(5, 335, ['Precio 66 pesos 5½ reales plata', 'Esta suma equivale a 100 pesos cacao'])]
+	),
+	cacao(
+		[1809, 1810],
+		1.5,
+		'No deed of these years was read. The rate is carried across: it is 1.5 in every deed found from 1782 to 1817, those of 1808 and 1811 included.',
+		[
+			CARTAGO(5, 335, 'Esta suma equivale a 100 pesos cacao'),
+			CARTAGO(
+				5,
+				415,
+				'225 pesos cacao que a razón de 16 pesos 5½ reales de plata el tercio hacen 150 pesos 1½ reales'
+			)
+		],
+		{ tier: 'D' }
 	),
 	cacao(
 		[1811, 1812],
@@ -2776,6 +2831,16 @@ const CACAO_PESO: Point[] = [
 			),
 			CARTAGO(5, 435, '133 pesos 2½ reales, igual a 200 pesos cacao')
 		]
+	),
+	cacao(
+		[1813, 1816],
+		1.5,
+		'No deed of these years was read. The rate is carried across: it is 1.5 in every deed found from 1782 to 1817, those of 1812 and 1817 included.',
+		[
+			CARTAGO(5, 435, '133 pesos 2½ reales, igual a 200 pesos cacao'),
+			CARTAGO(5, 493, 'Los 200 pesos cacao iguales a 133 pesos 2½ reales de plata')
+		],
+		{ tier: 'D' }
 	),
 	cacao(
 		[1817, 1817],
