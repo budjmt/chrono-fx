@@ -527,6 +527,8 @@ it('draws a unit of account over the countries that shared it', () => {
 		'X-KGK',
 		'X-NFC',
 		'X-TRR',
+		'X-USP',
+		'X-USR',
 		'X-XHO',
 		'X-XOV',
 		'X-XSB',

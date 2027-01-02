@@ -1877,6 +1877,16 @@ export const AREA_NOTES: Record<CurrencyId, MapNote> = {
 		source: 'Jayes and others (2023)',
 		url: 'https://doi.org/10.1093/ntr/ntac296'
 	},
+	'X-USR': {
+		text: 'Shown over the whole United States, but used only inside federal prisons, and not in all of them. The values come from three: Fort Dix, one not named, and Morgantown.',
+		source: 'The Wall Street Journal, 2 October 2008',
+		url: 'https://www.wsj.com/articles/SB122290720439096481'
+	},
+	'X-USP': {
+		text: 'Shown over the whole United States, but used as money only inside prisons. The values come from five accounts of federal prisons: Fort Dix, Duluth and three that don’t name theirs.',
+		source: 'Prison Journalism Project, 21 January 2022',
+		url: 'https://prisonjournalismproject.org/2022/01/21/prison-currency/'
+	},
 	'X-NFC': {
 		text: 'Shown over all of today’s Newfoundland and Labrador. The settlers lived along the coast, the English ones on the east and south-east at first. They bought supplies on credit and paid in cod at the end of the season. Coin, mostly Spanish dollars, was not in common use about 1800–1812.',
 		source: 'Pope, The South Avalon Planters, pp. 386 and 470, and Anspach (1819), pp. 476–477',
@@ -2388,6 +2398,8 @@ export const SOMEWHERE_IN: Record<CurrencyId, true | string[]> = {
 	'X-IDJ': true,
 	'X-MBV': true,
 	'X-GBV': true, // inside prisons only (R-191)
+	'X-USR': true,
+	'X-USP': true,
 	// Portugal held little of the inland, and cowries went beside sterling, marks and gold dust (Chalmers 1893,
 	// pp. 212–217; the user, 2026-12-26)
 	'X-AOM': true,

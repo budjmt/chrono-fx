@@ -2410,6 +2410,21 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2027-01-01'
 		}
 	},
+	'us-prison-accounts': {
+		id: 'us-prison-accounts',
+		name: 'Accounts by prisoners of US federal prisons (mackerel pouches and stamps, 2004–2025)',
+		url: 'https://prisonjournalismproject.org/2022/01/21/prison-currency/',
+		license:
+			'© their authors; the Prison Journalism Project’s is CC BY-ND 4.0: figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Prison Journalism Project',
+			title: 'Prison currency, with other prisoners’ accounts named at each value',
+			container: 'Prison Journalism Project',
+			url: 'https://prisonjournalismproject.org/2022/01/21/prison-currency/',
+			retrieved: '2027-01-01'
+		}
+	},
 	'podmore-1907': {
 		id: 'podmore-1907',
 		name: 'Podmore, Robert Owen (1907): what the labour exchange took for its notes, 1832',

@@ -7246,3 +7246,16 @@ Journal de Monaco and gouv.mc refuse scripts.
 - **`X-SVP`:** two clauses of Time's are cut, for dated wording about the Vietnamese (sensitivity review).
 - **`X-CWP`** keeps its article section by `SECTION_FOR`.
 - **Not found:** anything on daily life with the Moldovan cupon (`MDC`). CASE's study no. 192 is gone from its address, and the other pages repeat the same dates.
+
+## Mackerel and stamps in US federal prisons (R-191, 2027-01-01)
+
+`X-USR`, a pouch of mackerel, 2004–2025, and `X-USP`, a used or loose postage stamp, 2004–2024, in dollars, all D (`prison-money.ts`). The user asked for both, at what each passed for between prisoners, not the shop's price.
+
+- **Mackerel:** $0.70 in 2004–05 ($0.50 to $1.00), $1.23 in 2022 (three to four stamps of 35 cents), about $1.00 in December 2025. The shop charged $1.05 to $1.40.
+- **Stamps:** 25 cents in 2004–05 (to 42 in the football season), 30 in 2012 (to 40), 30 in 2020 (25 to 40), 35 in 2022 (to 44, in a new book), 20 in December 2024. The shop charged 45 to 55 cents in 2012–22.
+- **Between those years** the values are joined, E: 2006–21 for mackerel, and at most seven years at a time for stamps.
+- **Dates inferred:** 2004–05 from the memoir's 37-cent stamp and the new smoking ban; 2012 from the 45-cent stamp (the Postal Service's table of rates).
+- **Why D:** each value is one prisoner's account of one prison.
+- **Left out:** an account of Ashland, 30 cents a stamp, without a date; a former prisoner's $1.00 a pouch, or $0.60 for cash, without a date; a dealer outside, who pays half of face value; and a bookmaker's $7 for a $9.80 book, seen only in a search result, as its site refused the download.
+- **Their last years** are the last with a value. Both are still in use.
+- **No picture:** stamps of these years are the Postal Service's copyright, and no picture of a pouch from a prison was looked for beyond the sources.

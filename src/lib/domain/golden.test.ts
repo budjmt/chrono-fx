@@ -369,6 +369,35 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 		expect(run(1, 'X-LBN', 1835, 'GBP', 1835, 'cti').ok).toBe(false);
 	});
 
+	it('mackerel and stamps at what they passed for between US prisoners, not the shop’s price', () => {
+		// $70 for 100 pouches; three and a half stamps of 35 cents; "roughly $1.00".
+		for (const [y, usd] of [
+			[2004, 0.7],
+			[2005, 0.7],
+			[2022, 1.225],
+			[2025, 1]
+		] as const)
+			near(of('X-USR', y, 'USD'), usd, 1e-4);
+		// $5 a book of 20; 30, 30 and 35 cents; 25 for $5.
+		for (const [y, usd] of [
+			[2005, 0.25],
+			[2012, 0.3],
+			[2020, 0.3],
+			[2022, 0.35],
+			[2024, 0.2]
+		] as const)
+			near(of('X-USP', y, 'USD'), usd, 1e-4);
+		for (const [id, y, tier] of [
+			['X-USR', 2022, 'D'],
+			['X-USR', 2012, 'E'],
+			['X-USP', 2020, 'D'],
+			['X-USP', 2016, 'E']
+		] as const)
+			expect(run(1, id, y, 'USD', y, 'cti'), `${id} ${y}`).toMatchObject({ ok: true, tier });
+		for (const id of ['X-USR', 'X-USP'])
+			expect(run(1, id, 2003, 'USD', 2003, 'cti').ok).toBe(false);
+	});
+
 	it('a vape capsule at the prison shop’s price, a third of a box', () => {
 		for (const y of [2017, 2018]) near(of('X-GBV', y, 'GBP'), 3.99 / 3, 1e-4);
 		for (const y of [2024, 2025]) near(of('X-GBV', y, 'GBP'), 2.89 / 3, 1e-4);

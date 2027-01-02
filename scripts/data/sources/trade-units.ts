@@ -40,7 +40,7 @@ import {
 	CHUMASH_BEADS,
 	TRADE_SKINS
 } from './american-goods-more.js';
-import { CAPSULES, PRISON_MONEY } from './prison-money.js';
+import { CAPSULES, MACKEREL, PRISON_MONEY, PRISON_STAMPS } from './prison-money.js';
 import { RICE_AND_SILK, SILK } from './rice-silk.js';
 import { CROP_UNITS, MARYLAND_TOBACCO, STIPEND_RICE, VIRGINIA_TOBACCO } from './crop-units.js';
 
@@ -1327,6 +1327,9 @@ export const TRADE_UNIT_SERIES: AncientSeries[] = [
 	{ id: 'X-LBN', hub: 'GBP', reach: 0, anchors: points('X-LBN', LABOUR) },
 	// Six years part the prices of 2018 and 2024 (R-191).
 	{ id: 'X-GBV', hub: 'GBP', reach: 6, anchors: points('X-GBV', CAPSULES) },
+	// 17 years part the accounts of 2005 and 2022, and 8 those of 2012 and 2020 (R-191).
+	{ id: 'X-USR', hub: 'USD', reach: 17, anchors: points('X-USR', MACKEREL) },
+	{ id: 'X-USP', hub: 'USD', reach: 8, anchors: points('X-USP', PRISON_STAMPS) },
 	{ id: 'X-TRR', hub: 'SUR', reach: 0, anchors: points('X-TRR', TRANSFERABLE) },
 	{ id: 'X-ETS', hub: 'X-ATT', reach: 10, anchors: points('X-ETS', SALT) },
 	{ id: 'X-NGM', hub: 'GBP', reach: 0, anchors: points('X-NGM', MANILLA) },

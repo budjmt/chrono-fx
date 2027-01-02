@@ -36,7 +36,15 @@ import {
 } from './american-goods.js';
 import { ERCKMANN, FALUS_MATHEWS, GODARD, LEARED, NASIRI, WINDUS } from './missing-currencies.js';
 import { CHUMASH_TRADE, DENTALIUM_MONEY, DENTALIUM_STRINGS } from './american-goods-more.js';
-import { CAPSULE_DIARY, CAPSULE_TRIALS } from './prison-money.js';
+import {
+	CAPSULE_DIARY,
+	CAPSULE_TRIALS,
+	DULUTH,
+	MORGANTOWN,
+	PJP_2022,
+	STAMPS_2024,
+	WSJ_2008
+} from './prison-money.js';
 import { HANSEN_WANG, TAN_HORSES } from './rice-silk.js';
 import { GOODS_HISTORIES } from './goods-histories.js';
 import { OLDER_HISTORIES, OLDER_LANGUAGES } from './older-money.js';
@@ -192,6 +200,46 @@ const LUXEMBOURG_1940: Citation = {
 
 export const HISTORIES: History[] = [
 	// R-191
+	{
+		id: 'X-USR',
+		excerpts: [
+			en(
+				WSJ_2008([
+					"There's been a mackerel economy in federal prisons since about 2004, former inmates and some prison consultants say. That's when federal prisons prohibited smoking and, by default, the cigarette pack, which was the earlier gold standard.",
+					"Prisoners need a proxy for the dollar because they're not allowed to possess cash."
+				])
+			),
+			en(
+				MORGANTOWN([
+					'This usually runs for 1 mack per garment with some sort of volume discount for large orders.',
+					'In FPC Morgantown, that is pouches of Mackerel, and they are worth roughly $1.00'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-USP',
+		excerpts: [
+			en(
+				DULUTH(
+					'stamps were in circulation like dollar bills circulate on the streets. A lot of them were older, many had been on the compound for years.'
+				)
+			),
+			en(
+				STAMPS_2024([
+					'the federal Bureau of Prisons does not provide us with sufficient food, toilet paper and other necessities of daily life. The rest we must buy.',
+					'We can’t get dollars easily here, so we use stamps.',
+					'Then came April 2007, when the U.S. Postal Service converted to “FOREVER” stamps; we found our new currency.'
+				])
+			),
+			en(
+				PJP_2022([
+					'Stamps, mackerel and soups — they are all prison currency that is the most commonly used in the Bureau of Prisons',
+					'Their exact values vary, but in the end, the idea is based on stamps.'
+				])
+			)
+		]
+	},
 	{
 		id: 'X-GBV',
 		excerpts: [

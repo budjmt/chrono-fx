@@ -2,7 +2,16 @@
  * Notes on a currency's data that no single rate carries, such as why its first years have no
  * rate, shown in its details (Details.notes).
  */
-import { CAPSULE_DEBT, CAPSULE_DIARY, CAPSULE_MONEY } from './prison-money.js';
+import {
+	CAPSULE_DEBT,
+	CAPSULE_DIARY,
+	CAPSULE_MONEY,
+	DULUTH,
+	MORGANTOWN,
+	PJP_2022,
+	TRADE_FORBIDDEN,
+	WSJ_2008
+} from './prison-money.js';
 import { GORDUS } from './ancient.js';
 import { CATTLE_MONEY_QUOTES, RIGVEDA_DATE, SAXON_WARS } from './cattle-money.js';
 import type { CurrencyId, CurrencyNote } from '../../../src/lib/domain/types.js';
@@ -207,6 +216,34 @@ const MEXICO_DOLLAR_1809 = read(
 
 export const NOTES: Note[] = [
 	// R-191
+	{
+		id: 'X-USR',
+		text: 'Mackerel took over from cigarettes when federal prisons banned smoking, about 2004. The value here is what a pouch passed for between prisoners, by their own accounts, not the shop’s price, which ran from about $1.00 to $1.40. A haircut was two in 2008, and washing a garment one in 2025. The prison service forbids such trade. Pouches are still in use, and 2025 is the last year with a value here.',
+		cites: [
+			WSJ_2008([
+				"That's when federal prisons prohibited smoking and, by default, the cigarette pack, which was the earlier gold standard.",
+				'"A haircut is two macks,"',
+				'Those who are caught bartering can end up in the "Special Housing Unit"'
+			]),
+			MORGANTOWN(['One pouch goes for $1.40', 'This usually runs for 1 mack per garment'])
+		]
+	},
+	{
+		id: 'X-USP',
+		text: 'One loose stamp, new or used, as prisoners count it, not one in an unbroken book. From 2012 to 2022 it passed for 30 to 35 cents, when the prison shop charged 45 to 55 for a new one. Many pass around for years, and some are no longer good for post. They go up when gamblers hold them, as in the football season. Prison rules forbid paying another prisoner without permission. They are still in use, and 2024 is the last year with a value here.',
+		cites: [
+			PJP_2022(
+				'Older stamps — singles and new — even cancelled stamps are considered “compound stamps,” which are currently valued at 35 cents each.'
+			),
+			DULUTH(
+				'During football season, stamps become scarce on the weekends as bookies and pool organizers hold onto bets and take the "stickers" out of circulation.'
+			),
+			DULUTH(
+				'the stamps in circulation were so old that they actually weren\'t "forever" stamps, and therefore valueless'
+			),
+			TRADE_FORBIDDEN
+		]
+	},
 	{
 		id: 'X-GBV',
 		text: 'Capsules took tobacco’s place as money when smoking was banned in closed prisons. Staff and officials told researchers in 2019 that debt and bullying, known before with tobacco, came with capsules too; no prisoners were interviewed. The value here is the prison shop’s price. Between prisoners, in 2024, one capsule bought a week’s milk ration, one or two bought a kilo of sugar, and three a haircut: goods worth about 68p to £2.08 a capsule at the shop. Borrowed capsules are often paid back double. No cash price was found. They are still in use, and 2026 is the last year with a price here.',

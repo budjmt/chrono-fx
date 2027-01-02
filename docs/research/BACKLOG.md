@@ -8599,6 +8599,7 @@ The user's rule: none is added without an exchange rate, against a commodity if 
 - **Prisons, 2027-01-01:** a mackerel pouch cost $0.95 to $1.40 at US federal prison shops, 2010–2026, with no trend to speak of. Vape capsules in England and Wales have a national shop price: £1.33 in 2017, £0.96 in 2024 and 2026. Tobacco is priced in Portugal (2023) and Western Australia (2015, 2021). The Lagermark was officially one Reichsmark, and Culion's coins were at par with the peso.
 - **Decided by the user, 2027-01-01:** the Made Beaver and the labour note are company or private money, a new kind (`private`).
 - **Added 2027-01-01, as the user asked:** the vape capsule of English and Welsh prisons (`X-GBV`), 2017–2026, D.
-- **What they pass for between prisoners, 2027-01-01:** capsules, goods worth 68p to £2.08 in 2024, about the shop's price; mackerel, about half to seven tenths of it in dollars; stamps, about half to four fifths. An entry for mackerel or stamps should use these, not the shop's price.
+- **What they pass for between prisoners, 2027-01-01:** capsules, goods worth 68p to £2.08 in 2024, about the shop's price; mackerel, about half to seven tenths of it in dollars; stamps, about half to four fifths. An account of 2022 has mackerel at about the shop's price.
+- **Added 2027-01-01, as the user asked:** mackerel pouches (`X-USR`, 2004–2025) and stamps (`X-USP`, 2004–2024) of US federal prisons, D, at those values.
 - **For the user:** which of the others, if any, to add to the app.
 - **Acceptance:** for each money, rates read in the source with page and quotation, and a tier, or the reason for leaving it out; the Łódź mark reviewed for sensitivity before it is added.

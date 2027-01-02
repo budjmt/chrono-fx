@@ -1,6 +1,6 @@
 # R-191: Company scrip, camp money and prison money that have an exchange rate
 
-2027-01-01, Claude Code. The vape capsule has been added to the app (`X-GBV`), as the user asked. Nothing else has.
+2027-01-01, Claude Code. The vape capsule (`X-GBV`), mackerel pouches (`X-USR`) and US prison stamps (`X-USP`) have been added to the app, as the user asked. Nothing else has.
 
 **Question.** Which of these monies have a dated rate against a national currency, or failing that against a commodity? The user's rule (2027-01-01): none is added without one.
 
@@ -10,7 +10,7 @@
 | --------------------------------------------------------- | --------------------------------------------------- | -------------------------------------------------------- |
 | Łódź ghetto mark, 1940–44                                 | Yes, against the Reichsmark: 1940–42 and 1944       | Add, once the printed Chronicle has been checked         |
 | US coal scrip                                             | 1890; 1934 at second hand; two undated              | Possible, D: find the 1935 article first                 |
-| Mackerel and stamps, US federal prisons                   | Yes, 2010–2026; trades below it                     | Possible, D: a commodity, not a scrip                    |
+| Mackerel and stamps, US federal prisons                   | Yes, 2010–2026; trades below it                     | Added, D, at what each passed for                        |
 | Vape capsules, English and Welsh prisons                  | Shop price, 2017–2026, in pounds                    | Added, D: the same price in every public prison          |
 | Tobacco, prisons in Portugal and Western Australia        | Shop price: 2023 in euros; 2015 and 2021 in dollars | Possible, D: a commodity                                 |
 | Lagermark, German camps for prisoners of war, 1939–44     | 1 Reichsmark, 2 złoty: official, at second hand     | Possible, C, once an order or a catalogue is read        |
@@ -105,18 +105,20 @@ Cash or goods for a dollar of scrip. At the company's own store it was worth its
 
 **What they passed for between prisoners** (searched again 2027-01-01). Shares are derived.
 
-| Money    | Date             | Shop's price | Passed for                                                       | Share of the shop's price | Source                                                                                       |
-| -------- | ---------------- | ------------ | ---------------------------------------------------------------- | ------------------------- | -------------------------------------------------------------------------------------------- |
-| Mackerel | about 2003–05    | $1.05        | $0.70, a prisoners' "bank" paying dollars                        | 67%                       | Memoir of Fort Dix, [part 1](https://wanderingsteps.substack.com/p/mackerel-economics)       |
-| Mackerel | about 2003–05    | $1.05        | $0.57 (35 for $20), a seasonal low; $0.50 (200 for $100) in bulk | 48–54%                    | the same, [part 2](https://wanderingsteps.substack.com/p/mackerel-economics-part-two)        |
-| Mackerel | undated, by 2026 | $1.00        | $1.00 in trade; $0.60 when sold for money on an account          | 60–100%                   | [Former prisoner](https://brand316.org/prison-currency-101)                                  |
-| Mackerel | 2025-12          | $1.40        | "roughly $1.00"                                                  | 71%                       | [Morgantown](https://bitcoinmagazine.com/culture/samourai-letter-2-notes-from-the-inside)    |
-| Stamps   | before 2023      | not given    | "about 30¢", a worn stamp; a haircut is ten                      |                           | [Ashland](https://www.wealthsimple.com/en-ca/magazine/nico-walker-money-diaries)             |
-| Stamps   | 2020-08          | $0.55        | $0.30 in trade; $0.25 when bought for cash ($5 a book of 20)     | 45–55%                    | [Prisoner's account](https://prisondaddy.home.blog/2020/08/12/prison-economics/)             |
-| Stamps   | 2022-01          | $0.55        | $0.35, a worn stamp; $8.75 a new book sold at $11                | 64%; 80%                  | [Prison Journalism Project](https://prisonjournalismproject.org/2022/01/21/prison-currency/) |
-| Stamps   | 2027-01          | $0.82        | $0.41, from a dealer outside                                     | 50%                       | [Dealer's page](https://prisonstampexchange.com/)                                            |
+| Money    | Date             | Shop's price      | Passed for                                                       | Share of the shop's price | Source                                                                                                       |
+| -------- | ---------------- | ----------------- | ---------------------------------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Mackerel | about 2003–05    | $1.05             | $0.70, a prisoners' "bank" paying dollars                        | 67%                       | Memoir of Fort Dix, [part 1](https://wanderingsteps.substack.com/p/mackerel-economics)                       |
+| Mackerel | about 2003–05    | $1.05             | $0.57 (35 for $20), a seasonal low; $0.50 (200 for $100) in bulk | 48–54%                    | the same, [part 2](https://wanderingsteps.substack.com/p/mackerel-economics-part-two)                        |
+| Mackerel | undated, by 2026 | $1.00             | $1.00 in trade; $0.60 when sold for money on an account          | 60–100%                   | [Former prisoner](https://brand316.org/prison-currency-101)                                                  |
+| Mackerel | 2025-12          | $1.40             | "roughly $1.00"                                                  | 71%                       | [Morgantown](https://bitcoinmagazine.com/culture/samourai-letter-2-notes-from-the-inside)                    |
+| Stamps   | before 2023      | not given         | "about 30¢", a worn stamp; a haircut is ten                      |                           | [Ashland](https://www.wealthsimple.com/en-ca/magazine/nico-walker-money-diaries)                             |
+| Stamps   | 2020-08          | $0.55             | $0.30 in trade; $0.25 when bought for cash ($5 a book of 20)     | 45–55%                    | [Prisoner's account](https://prisondaddy.home.blog/2020/08/12/prison-economics/)                             |
+| Stamps   | 2022-01          | $0.55             | $0.35, a worn stamp; $8.75 a new book sold at $11                | 64%; 80%                  | [Prison Journalism Project](https://prisonjournalismproject.org/2022/01/21/prison-currency/)                 |
+| Mackerel | 2022-01          | $1.05–1.25 (2021) | three to four worn stamps, so $1.05–1.40                         | about 100%                | [Prison Journalism Project](https://prisonjournalismproject.org/2022/01/21/prison-currency/)                 |
+| Stamps   | 2024-12          | $0.73             | $0.20: 25 stamps for $5                                          | 27%                       | [More Than Our Crimes](https://morethanourcrimes.org/?p=2328); the shop's price is the postage of that month |
+| Stamps   | 2027-01          | $0.82             | $0.41, from a dealer outside                                     | 50%                       | [Dealer's page](https://prisonstampexchange.com/)                                                            |
 
-- **Both pass well below the shop's price:** mackerel for about half to seven tenths in dollars, stamps for about half to four fifths. An entry for either should use these values, not the shop's.
+- **Stamps pass well below the shop's price**, for about a quarter to four fifths of it. **Mackerel varies:** half to seven tenths in 2003–05 and 2025, but about the shop's price in 2022. The app uses these values, not the shop's.
 - **Why:** cash can come from outside, but the shop limits what each prisoner may buy, and gamblers and sellers pile up more than they can use (the memoir's explanation).
 - **In services:** a haircut was two mackerel in about 2008 (_Wall Street Journal_), laundry one a garment in December 2025 (Morgantown).
 - **The memoir's date is inferred** from its 37-cent stamp (2002 to January 2006) and the new smoking ban. Its book of stamps, 20 at 37 cents, is given as $6.40, which should be $7.40: take its figures as recollection.

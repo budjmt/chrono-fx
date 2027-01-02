@@ -1370,6 +1370,12 @@ export const CONTEXT: Record<
 		context:
 			'The vape capsules prisoners in England and Wales use as money, 2017–26: what the prison shop charges for them, with what they bought in 2024 as its range.'
 	},
+	'us-prison-accounts': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Mackerel pouches and stamps as money in US federal prisons, 2004–25: what prisoners say each passed for among them, not the shop’s price.'
+	},
 	'podmore-1907': {
 		group: 'fx',
 		tier: 'C',

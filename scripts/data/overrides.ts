@@ -2,7 +2,15 @@
  * Hand-curated corrections and enrichments layered over CLDR.
  * Keep entries small and sourced where possible.
  */
-import { CAPSULE_DIARY, CAPSULE_MONEY, STAFFORD_2024 } from './sources/prison-money.js';
+import {
+	CAPSULE_DIARY,
+	CAPSULE_MONEY,
+	MORGANTOWN,
+	PJP_2022,
+	STAFFORD_2024,
+	STAMPS_2024,
+	WSJ_2008
+} from './sources/prison-money.js';
 import type {
 	CurrencyKind,
 	EconomyId,
@@ -878,6 +886,8 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-MBV': ['CA', 'US'], // the Hudson's Bay Company's lands and the Columbia (R-144)
 	'X-LBN': ['GB'], // R-147
 	'X-GBV': ['GB'], // R-191
+	'X-USR': ['US'], // R-191
+	'X-USP': ['US'], // R-191
 	'X-ETS': ['ET'], // R-146
 	'X-NGM': ['NG'], // R-146
 	'X-UGC': ['UG'], // R-166
@@ -15821,6 +15831,8 @@ export const FLAG_NOT_ICON = new Set(['SUR', 'X-SUB', 'X-SUL']);
  */
 export const NO_FLAG: Record<string, string> = {
 	'X-GBV': 'what prisoners use among themselves, not the state’s money', // R-191
+	'X-USR': 'what prisoners use among themselves, not the state’s money', // R-191
+	'X-USP': 'what prisoners use among themselves, not the state’s money', // R-191
 	'X-AUC': 'the British colony of New South Wales, not the Commonwealth of Australia',
 	'X-CWP': 'the Dutch colony, not the Curaçao of 2010', // R-136
 	'X-PEC': 'Prince Edward Island, which joined Canada in 1873',
@@ -15914,6 +15926,14 @@ export const ISSUED_BY: Record<string, { text: string; cites: Citation[] }> = {
 	'X-GBV': {
 		text: 'No one: sold by prison shops as a vape refill, and used as money by prisoners',
 		cites: [CAPSULE_MONEY]
+	},
+	'X-USR': {
+		text: 'No one: sold by prison shops as food, and used as money by prisoners',
+		cites: [MORGANTOWN('The shadow economy of FPC Morgantown runs on pouches of mackerel.')]
+	},
+	'X-USP': {
+		text: 'No one, as money: the Postal Service sells them for letters, and prisoners pay each other with them',
+		cites: [STAMPS_2024('We can’t get dollars easily here, so we use stamps.')]
 	},
 	// R-171
 	'X-CNC': {
@@ -16503,6 +16523,12 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		position: 'after',
 		space: true,
 		cite: CAPSULE_DIARY('An innocent transaction would be a box (three vape caps) for a haircut.')
+	},
+	'X-USR': { position: 'after', space: true, cite: WSJ_2008('"A haircut is two macks,"') },
+	'X-USP': {
+		position: 'after',
+		space: true,
+		cite: STAMPS_2024('which converts into 25 stamps (traded in books of five)')
 	},
 	// R-057
 	'X-CNB': {
@@ -26419,6 +26445,18 @@ export const CITED_SYMBOLS: Record<
 		),
 		also: STAFFORD_2024('caps priced at £2.60'),
 		note: 'The word prisoners and their newspaper use for them.'
+	},
+	'X-USR': {
+		symbol: 'macks',
+		cite: WSJ_2008('"A haircut is two macks,"'),
+		also: MORGANTOWN('This usually runs for 1 mack per garment'),
+		note: 'The word prisoners use for them.'
+	},
+	'X-USP': {
+		symbol: 'stamps',
+		cite: STAMPS_2024('which converts into 25 stamps (traded in books of five)'),
+		also: PJP_2022('Mackerels have a value of three to four stamps, and soups a stamp or so.'),
+		note: 'The word prisoners use for them.'
 	},
 	// R-057
 	'X-LBN': {
