@@ -8,6 +8,7 @@
  * strokes together. The "m" is as a flat nib writes it: straight downstrokes with slanting feet, and
  * hairlines that run on from the cut of each foot to the next peak. The swoop is read as an S in one
  * line, with the spine unbroken from the top of the loop into the hook (the user's choices, 2027-01-01).
+ * The spine thins on its way down from the loop, as in the print, and swells again in the hook's bowl.
  *
  * All in the scan's pixels, y down.
  */
@@ -26,10 +27,10 @@ const LETTER = `
 	Q66.6 80 71.6 99
 	Q77 84.5 84 67.8
 	L87.2 69.4
-	Q97.5 83.5 110.5 98.5
-	L116 102
-	L109 118
-	L104.2 118
+	Q97.5 83.8 109.6 97.6
+	L112.4 101.5
+	L106.4 115.6
+	L102.6 116.4
 	Q93.5 107.5 82.4 97.4
 	Q76.6 110.5 67.6 127
 	L63.4 126.4
@@ -64,21 +65,21 @@ const SWOOP: Pen[] = [
 	[114.5, 33, 7.5],
 	[127, 29.5, 7],
 	[139, 31.5, 8.2],
-	[148.7, 38.8, 10.8],
-	[152.8, 50.3, 12.6],
-	[148.6, 62.8, 11.2],
-	[138, 74.2, 8.6],
-	[126, 84.8, 7.6],
-	[115.3, 96.3, 8],
-	[107.4, 109, 9],
-	[102, 123, 10.6],
-	[99.4, 138, 12.2],
-	[101, 152, 11.5],
-	[107.8, 163.8, 9.8],
-	[118.8, 170.6, 8.2],
-	[131, 171.2, 7.6],
-	[142, 167.2, 7.2],
-	[149.5, 162, 5.5]
+	[148.7, 38.8, 10.6],
+	[152.8, 50.3, 11.6],
+	[148.6, 62.8, 9.2],
+	[138, 74.2, 6.7],
+	[126, 84.8, 5.6],
+	[115.3, 96.3, 5.4],
+	[107.4, 109, 5.7],
+	[102, 123, 6.7],
+	[99.4, 138, 8.7],
+	[101, 152, 9.9],
+	[107.8, 163.8, 9.5],
+	[118.8, 170.6, 8.4],
+	[131, 171.2, 7.3],
+	[142, 167.2, 6.4],
+	[149.5, 162, 4.6]
 ];
 
 /** Where the sign begins and ends, and the line its first foot stands on. */
