@@ -2137,6 +2137,22 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2027-01-01'
 		}
 	},
+	'van-zanden-leeuwen-2018': {
+		id: 'van-zanden-leeuwen-2018',
+		name: 'Van Zanden and van Leeuwen, Reconstruction National Accounts of Holland, 1500–1800 (Utrecht University)',
+		url: 'https://doi.org/10.24416/UU01-NCTC93',
+		license: 'CC BY-SA 4.0; a few figures cited as facts',
+		ref: {
+			type: 'dataset',
+			author: 'van Zanden, J. L., & van Leeuwen, B.',
+			date: '2018',
+			title: 'Reconstruction National Accounts of Holland, 1500-1800',
+			detail: 'EstimatesHolland1510-1807.xlsx, sheet “banking”, column B (“is cpi”)',
+			container: 'Utrecht University',
+			url: 'https://doi.org/10.24416/UU01-NCTC93',
+			retrieved: '2027-01-01'
+		}
+	},
 	'maluquer-2013': {
 		id: 'maluquer-2013',
 		name: 'Maluquer de Motes, a consumer price index for Spain, 1830–2012 (Banco de España, 2013)',

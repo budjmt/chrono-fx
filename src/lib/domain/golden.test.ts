@@ -2475,16 +2475,29 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(v(1812) / v(1900), 141.6 / 78.8, 1e-4);
 		near(v(1850) / v(1900), 87.3 / 78.8, 1e-4);
 		near(v(1863) / v(1862), 93 / 100.5, 1e-4); // Clio Infra has a rise of 44%
-		// Rescaled to it, 1500 stands where England's prices do.
-		const gb = history.cpi.GB!;
-		const g = (y: number) => gb.values[y - gb.start]!;
-		near(v(1500) / v(1913), g(1500) / g(1913), 0.05);
 		for (const [year, tier] of [
+			[1794, 'C'],
 			[1799, 'C'],
 			[1800, 'B'],
 			[1899, 'B']
 		] as const)
 			expect(tierAt(nl, year)).toBe(tier);
+	});
+
+	it('carries Dutch prices across 1795–1799 by van Zanden’s index (R-185)', () => {
+		const nl = history.cpi.NL!;
+		const v = (y: number) => nl.values[y - nl.start]!;
+		const mean = (from: number, to: number) => {
+			let sum = 0;
+			for (let y = from; y <= to; y++) sum += Math.log(v(y));
+			return Math.exp(sum / (to - from + 1));
+		};
+		// His index: 101.244 in 1795 and 85.293 in 1799; means of 96.566 over 1800–1807 and 60.76 over 1750–1794.
+		near(v(1795) / v(1799), 101.244 / 85.293, 1e-4);
+		near(v(1799) / mean(1800, 1807), 85.293 / 96.566, 1e-4);
+		near(mean(1750, 1794) / mean(1800, 1807), 60.76 / 96.566, 1e-4);
+		// The yearly course before 1795 is still Clio Infra's.
+		near(v(1709) / v(1708), 1.4, 0.01);
 	});
 
 	it('takes Spain’s prices for 1501–1800 from New Castile’s, in vellón (R-152)', () => {

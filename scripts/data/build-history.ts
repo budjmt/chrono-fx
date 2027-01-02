@@ -224,7 +224,7 @@ import { RU_PRICES, RU_PRICES_1885, SOVIET_FX } from './sources/soviet.js';
 import { CH_PRICES_BEFORE_1914 } from './sources/swiss-prices.js';
 import { CASTILE_TO, castilePrices } from './sources/castile-prices.js';
 import { ES_PRICES } from './sources/spain-prices.js';
-import { NL_BEFORE_NOTE, NL_JOIN, NL_PRICES } from './sources/dutch-prices.js';
+import { NL_BEFORE_NOTE, NL_BRIDGE, NL_JOIN, NL_PRICES } from './sources/dutch-prices.js';
 import { VALENCIA, VALENCIA_PRICES } from './sources/valencia-prices.js';
 import {
 	VENICE,
@@ -3324,17 +3324,25 @@ async function main() {
 				base.set(year, { value: (y1914 * index) / 100, source: 'bfs-hsso', tier, note });
 		}
 		// The Netherlands 1800–1899 (R-185): van Riel's index of what working families paid, joined at 1900, in
-		// place of Clio's rates; the years before 1800 keep those, rescaled to the new 1800.
+		// place of Clio's rates. The years to 1794 keep those, carried across 1795–1799 by van Zanden's index.
 		if (e === 'NL') {
-			const old1800 = base.get(1800)!.value;
 			const join = base.get(NL_JOIN)!.value / NL_PRICES.find((p) => p.year === NL_JOIN)!.index;
 			for (const { year, index, tier, note } of NL_PRICES)
 				if (year < NL_JOIN)
 					base.set(year, { value: index * join, source: 'van-riel-2021', tier, note });
-			const k = base.get(1800)!.value / old1800;
+			const mean = (from: number, to: number) => {
+				let sum = 0;
+				for (let y = from; y <= to; y++) sum += Math.log(base.get(y)!.value);
+				return Math.exp(sum / (to - from + 1));
+			};
+			const { before, after, years, source, tier, note } = NL_BRIDGE;
+			const level = mean(after.from, after.to) / after.mean;
+			const k = (before.mean * level) / mean(before.from, before.to);
 			for (const [y, p] of base)
-				if (y < 1800)
+				if (y <= before.to)
 					base.set(y, { ...p, value: p.value * k, note: `${p.note} ${NL_BEFORE_NOTE}` });
+			for (const [year, index] of years)
+				base.set(year, { value: index * level, source, tier, note });
 		}
 		// Spain 1830–1953 (R-103): Maluquer de Motes's index, joined at 1954, in place of Clio's
 		// rates; the years before 1830 keep Clio's rates, rescaled to the new 1830.

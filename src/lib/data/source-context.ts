@@ -3474,6 +3474,12 @@ export const CONTEXT: Record<
 		context:
 			'Dutch prices from 1800 to 1899, from Arthur van Riel’s database (Utrecht University, 2021), built largely from the accounts of welfare institutions and the price lists of shops. The index follows what working families paid, weighed by household budgets of 1853–63, 1886–97 and 1910–11; before 1853 the weights stay the same. His index for all households, richer ones too, stands up to about a quarter higher, in the 1820s. It is joined at 1900 to the later series.'
 	},
+	'van-zanden-leeuwen-2018': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Dutch prices for 1795–1799, from the consumer price index in van Zanden and van Leeuwen’s national accounts of Holland (Utrecht University, 2018). It also sets the level of the years before, whose yearly course is Clio Infra’s: that misses part of the rise of 1795. The workbook doesn’t say which goods the index is made from.'
+	},
 	'maluquer-2013': {
 		group: 'prices',
 		tier: 'B',

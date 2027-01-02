@@ -8433,9 +8433,9 @@ P3 · Suited to: any · Origin: user questions of 2027-01-01 · No brief
 P2 · Suited to: Claude Code · Origin: R-179, and a user request of 2027-01-01 · No brief
 
 **Done 2027-01-01** (the commits named R-185). The guilder's exchange rate was right and its price index wrong. Clio Infra's rates for 1800–1899 gave way to van Riel's index of what working families paid (2021, CC BY 4.0),
-joined at 1900. Earlier years are rescaled to it. [Evidence, figures and licence](m0-data-sources.md#dutch-prices-18001899-2027-01-01-r-185).
+joined at 1900. Earlier years are rescaled to it, by way of 1795–1799. [Evidence, figures and licence](m0-data-sources.md#dutch-prices-18001899-2027-01-01-r-185).
 
-- **Left open:** the user's choice on the years before 1800. Clio Infra's Dutch rates are sound to about 1790 but miss part of the rise of 1795, by van Zanden and van Leeuwen's index (2018, CC BY-SA 4.0). Joined by it, a guilder of 1510–1794 would be worth about 1.20 times as much. Recommended: take only the figures for the join from it.
+- **Before 1800, corrected the same day:** Clio Infra's rates are sound to about 1790 but miss part of the rise of 1795. By the user's choice, only the figures for the join come from van Zanden and van Leeuwen's index (2018, CC BY-SA 4.0). A guilder of 1499–1794 is worth 1.20 times as much as before.
 
 <a id="r-186"></a>
 

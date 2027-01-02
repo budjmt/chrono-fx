@@ -6243,7 +6243,7 @@ price index was. Clio Infra's yearly rates for 1800–1899 have Dutch prices fal
   1913 = 100. It has every year from 1800. The file agrees with the printed appendix table F.9 (pp. 708–709) in all 114 years.
 - **Which of his indices:** "adaptive manual worker", which he calls his standard (p. 691): retail prices, weighed by what working families' budgets show they spent in 1853–63, 1886–97 and 1910–11. Before 1853 the weights stay the same.
   His index for all households ("macro-expenditure") stands higher, joined the same way: 5% in 1800, 27% in 1824 and 11% in 1850 (**derived**).
-- **How it is joined:** at 1900 to the BIS's index (B). Before 1800 Clio Infra's rates are kept, rescaled to the new 1800 (C).
+- **How it is joined:** at 1900 to the BIS's index (B). Before 1795 Clio Infra's rates are kept, rescaled (C); 1795–1799 are van Zanden's (C, below).
 
 | Change in prices | Clio Infra | Smits and others | Van Riel | Britain |
 | ---------------- | ---------- | ---------------- | -------- | ------- |
@@ -6261,14 +6261,14 @@ figure for 1809–1814 and states no licence. Van Riel collected the prices it i
 
 - The food prices of Statistics Netherlands ([table 80345ned](https://opendata.cbs.nl/statline/#/CBS/nl/dataset/80345ned/table), CC BY 4.0). From 1830 to 1850, in five-year averages, coffee keeps 0.93 of its price, bread 0.98,
   butter 1.00 and cheese 1.08. Sugar (0.67) falls most of the eight foods compared. Clio Infra has all prices falling to 0.53, and van Riel to 0.87.
-- Dutch prices of 1500 are now 12.0 (1913 = 100), against England's 11.9. They were 26.1.
+- Dutch prices of 1500 came to 12.0 (1913 = 100), against England's 11.9, where they had been 26.1. Since the correction of 1795 they are 10.0.
 - **Not independent:** the Macrohistory database's Dutch prices for 1870–1899 are those of Smits and others: the two differ by less than 1 in every year. Its agreement says nothing more about them.
 
-**What it changes:** a guilder of 1505–1785 comes to 2.2 times as much in today's money. British prices now give 1.41 times the guilder's own result, where they gave 3.06 (**derived**).
+**What it changes:** a guilder of 1505–1785 comes to 2.2 times as much in today's money. British prices then gave 1.41 times the guilder's own result, where they had given 3.06 (**derived**). Both changed again with the years before 1795, below.
 
 **Getting the files:** the dataset's site checks for bots, so scripts can't download it. They were downloaded in the user's own browser, where the check clears by itself. The copies are in `.cache/books/van-riel-2021/`.
 
-**Checked later the same day: Clio Infra's Dutch rates for 1499–1799.** They are sound to about 1790, and miss part of a rise in 1795. So the join at 1800 sets everything before it too high. Nothing is changed yet: the better index has a share-alike licence, and the user decides.
+**Checked later the same day: Clio Infra's Dutch rates for 1499–1799.** They are sound to about 1790, and miss part of a rise in 1795. So the join at 1800 set everything before it too high. It is corrected, by the user's choice of the same day (below).
 
 - **The check:** the consumer price index by which van Zanden and van Leeuwen deflate banking and trade in [Reconstruction National Accounts of Holland, 1500–1800](https://doi.org/10.24416/UU01-NCTC93) (Utrecht University, 2018; CC BY-SA 4.0), "estimatesHolland1510-1807.xlsx", sheet "banking", column B, marked "is cpi". It has every year from 1503 to 1807. The workbook doesn't say what it is made from. It may share its sources with Clio Infra's, so their agreement is not independent proof.
 - **1510s to 1780s:** with the two set level over 1750–1799, each decade's mean is within 5% of Clio Infra's, but for the 1680s (10% lower).
@@ -6282,7 +6282,11 @@ figure for 1809–1814 and states no licence. Van Riel collected the prices it i
 | The app (Clio Infra, van Riel)     | 1.25   |
 | Britain                            | 1.58   |
 
-**The choice:** (1) keep Clio Infra's yearly rates (CC0) to 1794 and take from van Zanden only the figures that carry them across 1795–1807, cited as facts; or (2) use the whole index for 1503–1799, which would put share-alike data in what the app ships, as was avoided for the Macrohistory database. Recommended: (1). The yearly figures it gives up differ little.
+**The user's choice: correct the join only.** The index is share-alike, and the app ships no such dataset. So Clio Infra's yearly rates (CC0) stay to 1794, and seven figures are taken from van Zanden, cited as facts:
+
+- his five years 1795–1799 (C), set level with van Riel by the geometric mean of 1800–1807, 96.566 (**derived**);
+- his geometric mean of 1750–1794, 60.76 (**derived**), which sets the level of Clio Infra's years before 1795. Over 1510–1794 that leaves them within 0.5% of his level. Matched over 1785–1794 alone they would be 3% high.
+- **The cost:** the rise from 1794 to 1795 is 45% here and 34% in his index, as Clio Infra's last years before it are a little low.
 
 **Getting the file:** the same site and the same check as for van Riel's, in the user's own browser. The copy is in `.cache/books/van-zanden-van-leeuwen-2018/`. The IISH's page with van Zanden's first index is closed, and the Internet Archive refused our requests as automated.
 
