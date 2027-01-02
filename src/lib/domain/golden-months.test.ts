@@ -51,6 +51,12 @@ describe('golden: months', () => {
 		near(amount(run(1, 'USD@1944-01', 'X-MYJ@1944-01')), (4.55 * 60) / 7 / 4.03, 1e-5);
 	});
 
+	it('follows Chile’s corrected prices by month, 1972–1977 (R-192)', () => {
+		// Díaz and Wagner, table 4.1: the months either side of October 1973, when prices were freed.
+		near(rise('CLE', '1973-09', '1973-12'), 0.0294112865 / 0.01416064, 1e-3);
+		expect(monthPointAt(monthly.cpi.CL, monthAt(monthNumber(1977, 12)))!.tier).toBe('B');
+	});
+
 	it('values the wartime drachma by the gold sovereign in Athens (R-174)', () => {
 		// 21,500, 353,000 and 2.583 trillion drachmas to a sovereign, 7.32 g of gold at $35 an ounce.
 		const sovereign = (7.322381 / 31.1034768) * 35;

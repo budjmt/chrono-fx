@@ -14,6 +14,7 @@ import { BULGARIA_1952 } from './second-pass-prices.js';
 import { GIBRALTAR_IRP } from './gibraltar.js';
 import { BERMUDA_CPI, BERMUDA_FILLED, FALKLANDS_CPI, SAINT_HELENA_CPI } from './ilo-yearbooks.js';
 import { yearMean } from '../monthly.js';
+import { CHILE_CPI, SAN_LUIS_CPI } from './corrected-prices.js';
 import { AUSTRIA_CPI, austriaUnitNote } from './oenb-cpi.js';
 import { GR_YEARS_NOTE, greekYears } from './older-inflations.js';
 import { seemhn } from './seemhn.js';
@@ -86,6 +87,8 @@ export interface YearbookCpi {
 		| 'marton-2012'
 		| 'panic-2023'
 		| 'oenb-cpi'
+		| 'diaz-wagner-cpi'
+		| 'san-luis-ipc'
 		| 'gi-irp'
 		| 'ilo-ylb'
 		| 'ine-ultramar-1953'
@@ -842,6 +845,31 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 		replaces: [1981, 1987],
 		tier: () => 'C',
 		scope: () => 'IMF staff estimates, for a country with official and parallel-market prices.'
+	},
+	{
+		// R-192. The official index recorded set prices while many goods sold for more.
+		area: 'CL',
+		source: 'diaz-wagner-cpi',
+		where: 'table 4.1, the mean of the year’s months',
+		values: CHILE_CPI,
+		replaces: [1971, 1980],
+		chain: 'end',
+		replaced:
+			'Replaces the official index, which used set prices to August 1973 while many goods sold for more, and then changed its weights. Prices rose about 10,600 times over from 1970 to 1981, against about 5,000 times in the official figures.',
+		tier: () => 'B'
+	},
+	{
+		// R-192. INDEC's notice of 14 January 2016 recommends San Luis's index and Buenos Aires City's in place of its own.
+		area: 'AR',
+		source: 'san-luis-ipc',
+		where: 'all items, the mean of the year’s months',
+		values: SAN_LUIS_CPI,
+		replaces: [2007, 2015],
+		chain: 'end',
+		replaced:
+			'Replaces the national statistics office’s index. In January 2016 the office said the section that calculated it had been dismantled, and recommended this one. Prices rose 10 times over from 2006 to 2016, against 3.5 times in the national figures; Neuquén’s index has 10.9 times.',
+		tier: () => 'B',
+		scope: () => 'Prices in one province, used for the whole country.'
 	},
 	{
 		// R-022. The World Bank's and IMF's months fall 34% from December 1994 to January 1995, a change of

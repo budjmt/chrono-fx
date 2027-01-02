@@ -7982,6 +7982,13 @@ export const BOOKS = {
 			['ofbarley', 'of barley']
 		]
 	},
+	'indec-2016': {
+		citation:
+			'INDEC (14 January 2016). Consideraciones sobre el uso de Índices de Precios al Consumidor alternativos. Buenos Aires: Instituto Nacional de Estadística y Censos',
+		url: 'https://www.indec.gob.ar/ftp/cuadros/economia/consideraciones_IPC_alternativos.pdf',
+		file: '.cache/books/indec-ipc-alternativos-2016.pdf',
+		offset: 0
+	},
 	'de-zwart-2013': {
 		citation:
 			'Zwart, P. de (2013). Real wages at the Cape of Good Hope: a long-term perspective, 1652–1912. Tijdschrift voor Sociale en Economische Geschiedenis, 10(2), 28–58',

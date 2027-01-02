@@ -48,6 +48,7 @@ import { PRIMORYE_MONTHLY } from './civil-war-roubles.js';
 import { CHITA_MONTHLY, FER_MONTHLY } from './far-east-roubles.js';
 import { HT_WAR_RATES } from './haiti-war.js';
 import { SO_SL, SOMALILAND_MONTHS } from './somaliland.js';
+import { CHILE_CPI_MONTHS } from './corrected-prices.js';
 import { VE_MONTHLY_RATES } from './venezuela-parallel.js';
 
 export type { CuratedRates };
@@ -723,6 +724,18 @@ export const HYPERINFLATIONS: Hyperinflation[] = [
 			note: () => 'The statistical office’s retail price index, on the household spending of 1926.'
 		},
 		rates: [...AT_1919_RATES, ...AT_RATES]
+	},
+	{
+		// R-192. The same corrected index as the years'.
+		economy: 'CL',
+		years: [1972, 1977],
+		prices: {
+			source: 'diaz-wagner-cpi',
+			values: CHILE_CPI_MONTHS,
+			tier: () => 'B',
+			note: () =>
+				'Corrected for goods sold above the official prices, and for later changes of weights.'
+		}
 	},
 	{
 		// R-025. Prices are the databases'.

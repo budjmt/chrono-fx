@@ -4071,6 +4071,19 @@ export const CONTEXT: Record<
 		context:
 			'Cost of living for Southern Rhodesia 1929–1944 (six towns), the base of Rhodesian prices before 1980, which Clio Infra’s rates extend; Hungary 1929–1943 (Budapest), the pengő-era index; Colombia 1938–1943 (Bogotá), replacing Clio Infra’s figures, which leave 1941 blank, chained at 1937 and 1944; the link between Egypt’s 1938 and 1939; and Indochina 1931–1942 (Saigon), at C. Transcribed from the printed table.'
 	},
+	'diaz-wagner-cpi': {
+		group: 'prices',
+		tier: 'B',
+		tierNote: 'D inside 1972–1977, when prices more than doubled each year.',
+		context:
+			'Chile’s consumer prices for 1971–1980, yearly and by month. The official index recorded set prices while many goods sold for more; this one follows the correction published by Cortázar and Marshall in 1980. Joined to the World Bank’s index at 1981.'
+	},
+	'san-luis-ipc': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Argentina’s consumer prices for 2007–2015, from the province of San Luis. The national statistics office recommended it in January 2016 in place of its own index for those years’ methods, which it could not explain. Joined to the national index at 2016.'
+	},
 	'oenb-cpi': {
 		group: 'prices',
 		tier: 'B',

@@ -439,6 +439,8 @@ const SHORT: Record<string, string> = {
 	'hsus-2006': 'Lerner (1955)',
 	seemhn: 'the south-east European central banks’ data volume',
 	'oenb-cpi': 'the Austrian central bank',
+	'diaz-wagner-cpi': 'Díaz and Wagner',
+	'san-luis-ipc': 'San Luis province',
 	'oenb-dinar': 'The Austrian central bank study',
 	'wb-yugoslavia-1961': 'The World Bank’s 1961 report',
 	'nby-lists': 'The National Bank of Yugoslavia',

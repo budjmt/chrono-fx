@@ -8798,6 +8798,37 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://bankofalbania.org/Publications/SEEMHN/SEEMHN_Data_Volume'
 		}
 	},
+	'diaz-wagner-cpi': {
+		id: 'diaz-wagner-cpi',
+		name: 'Díaz and Wagner (2008), Inflación y tipo de cambio, table 4.1: Chilean consumer prices by month, with the 1970s corrected',
+		url: 'https://economia.uc.cl/wp-content/uploads/2022/10/dt_328.pdf',
+		license: 'Working paper; figures cited with attribution',
+		ref: {
+			type: 'book',
+			author: 'Díaz, J., & Wagner, G.',
+			date: '2008',
+			title: 'Inflación y tipo de cambio: Chile 1810–2005',
+			detail: 'Documento de Trabajo 328, table 4.1, pp. 75–78',
+			publisher: 'Pontificia Universidad Católica de Chile',
+			url: 'https://economia.uc.cl/wp-content/uploads/2022/10/dt_328.pdf'
+		}
+	},
+	'san-luis-ipc': {
+		id: 'san-luis-ipc',
+		name: 'San Luis province, Argentina: consumer price index, 2003 = 100',
+		url: 'https://infra.datos.gob.ar/catalog/sspm/dataset/197/distribution/197.1/download/indice-precios-consumidor-san-luis-2003-100.csv',
+		license: 'CC BY 4.0',
+		ref: {
+			type: 'dataset',
+			author: 'Dirección Provincial de Estadística y Censos, San Luis',
+			date: '2026',
+			retrieved: '2027-01-01',
+			title: 'Índice de Precios al Consumidor de la Provincia de San Luis, base 2003 = 100',
+			detail: 'Series 197.1, nivel general',
+			publisher: 'Datos Argentina',
+			url: 'https://infra.datos.gob.ar/catalog/sspm/dataset/197/distribution/197.1/download/indice-precios-consumidor-san-luis-2003-100.csv'
+		}
+	},
 	'oenb-cpi': {
 		id: 'oenb-cpi',
 		name: 'Oesterreichische Nationalbank, A new long-run consumer price index for Austria',

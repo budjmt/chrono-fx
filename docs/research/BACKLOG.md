@@ -8668,8 +8668,9 @@ Each money was taken to dollars of 2019 two ways: by its own country's prices, a
 
 - **Austria, done 2027-01-01** (the commit named R-192): the index left out the gulden's changes of unit in 1811 and 1858. A gulden of 1811–1857 was 2.4 times too high, and one of 1800–1810 11.9 times.
 - **The Cape, done 2027-01-01** (the commit named R-192: South Africa): Clio Infra's rates for 1653–1911 divide each change by the later price. De Zwart's own basket replaces them, in the money in use.
-- **Venezuela, 1832–1878 (a 25th to a 40th):** first check whether the year compared, 2019, is the cause: its prices and rate are both hyperinflation's.
-- **Chile, 1817–1913 (an eighth to a fifth), Argentina, 1864–1885 (a seventh to a quarter), and the South African pound, 1825–1883 (a seventh to a quarter):** part is today's exchange rate, at which goods in these countries are cheap. The rest is unexplained.
+- **Argentina, done 2027-01-01** (the commit named R-192: Argentina and Chile): the national index of 2007–2015 rose too slowly. San Luis province's replaces it, as the statistics office itself recommended. Older money is worth 2.9 times what it was.
+- **Chile, 1970s done 2027-01-01** (the same commit): the official index of 1971–1980 used set prices. The corrected one makes older money worth 2.1 times what it was. **For the user:** whether to correct 1962–1968 too, for a further 1.27 times. **Open:** before 1928 Clio Infra's prices and Díaz and Wagner's differ by up to 1.9 times, unexplained.
+- **Venezuela, cause found, no better index:** the gap opens in 2010–2017, not in the 19th century. The central bank's index looks too low and the National Assembly's too high. **For the user:** whether to rate its prices of 2011–2017 lower.
 - **Scotland, 1570–1595 (a ninth to a quarter):** one grain stands for all prices there.
 - **Slightly over four:** Prussia 1825 and 1850, Japan 1873–1895, France 1590.
 - **Wheat's region:** wheat is Constantinople's to 1176 and England's from 1177, and is about seven times dearer in the first. So any money reached through wheat jumps about sevenfold there. Whether each money should use its own region's wheat is the user's choice; it bears on [R-190](#r-190) too.

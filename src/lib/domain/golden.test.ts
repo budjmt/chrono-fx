@@ -2552,6 +2552,25 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(v(1938) / v(1929), 1.691, 2e-3);
 	});
 
+	it('corrects Chile’s prices for 1971–1980 and Argentina’s for 2007–2015 (R-192)', () => {
+		const at = (e: string, y: number) => history.cpi[e]!.values[y - history.cpi[e]!.start]!;
+		const seg = (e: string, y: number) =>
+			history.cpi[e]!.segments.find(([a, b]) => a <= y && y <= b)!;
+		// Table 4.1, the means of the months: 0.000842892 in 1970, 0.0131633 in 1973 and 8.92756 in 1981.
+		near(at('CL', 1981) / at('CL', 1970), 8.92756 / 0.000842892, 1e-3);
+		near(at('CL', 1973) / at('CL', 1972), 0.0131633 / 0.00224042, 1e-3);
+		expect([1970, 1971, 1973, 1979, 1981].map((y) => seg('CL', y)[3])).toEqual([
+			'A',
+			'B',
+			'D',
+			'B',
+			'A'
+		]);
+		// San Luis: 122.49 in 2006 and 1231.42 in 2016, on 2003 = 100.
+		near(at('AR', 2016) / at('AR', 2006), 1231.42 / 122.49, 1e-4);
+		expect([2006, 2007, 2015, 2016].map((y) => seg('AR', y)[3])).toEqual(['A', 'B', 'B', 'A']);
+	});
+
 	it('takes Spain’s prices for 1830–1953 from Maluquer de Motes (R-103)', () => {
 		// Cuadro A1.4 on 1913 = 100: 85.55 in 1870; 1950 from Cuadro A1.7 (2,212 on 1935 = 416).
 		const es = history.cpi.ES!;
