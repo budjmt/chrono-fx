@@ -1356,6 +1356,11 @@ export const LISTED = {
 			'Nach Rußischem Gelde wird eine Mata auf 10 Copeken gerechnet.'
 		]
 	),
+	XZDb: read(
+		'A. Burton, The Bukharans: A Dynastic, Diplomatic and Commercial History 1550–1702 (Richmond, 1997), p. 365, note 7',
+		'https://openlibrary.org/works/OL2653386W',
+		'the market value at Yamysh fair (100 as against 50 den’gi for dyumendi and 130 as against 80 den’gi for semendi)'
+	),
 	XZDq: read(
 		'平定準噶爾方略, the Qing’s official history of the Dzungar campaigns, 續編 ch. 18, 1762',
 		'https://zh.wikisource.org/wiki/平定準噶爾方略_(四庫全書本)/續編卷18',
@@ -1921,8 +1926,8 @@ const XZD_POINTS: Point[] = [
 		grams: 2.07,
 		tier: 'D',
 		source: 'muller-cloth',
-		how: 'One mata, the small zenden: reckoned at 10 kopecks at the khan’s camp, at 20.74 g of silver to the ruble: 2.07 g (derived). Müller, who was in Siberia from 1733 to 1743, gives the figure, and Falk’s, published later, is the same. It is one round figure for the whole span. In 1762, just after the conquest, Qing officials put Yarkand cloth of about the same length at 0.41 to 0.42 tael, 15.5 g (derived): seven times as much. Whether it was wider or better, or the war had raised prices, isn’t known. The prices of 1723 don’t say whether they are in the small zenden or the large, which was worth two.',
-		cites: [LISTED.XZDm, LISTED.XZD, LISTED.XZDu, LISTED.XZDq]
+		how: 'One mata, the small zenden: reckoned at 10 kopecks at the khan’s camp, at 20.74 g of silver to the ruble: 2.07 g (derived). Müller, who was in Siberia from 1733 to 1743, gives the figure, and Falk’s, published later, is the same. It is one round figure for the whole span. In 1762, just after the conquest, Qing officials put Yarkand cloth of about the same length at 0.41 to 0.42 tael, 15.5 g (derived): seven times as much. At the fair at Lake Yamysh in Siberia in 1674, “double” zenden sold at 50 den’gi, or 25 kopecks: at most 11.3 g (derived). So 2.07 g may be low for the cloth outside the khan’s camp. The prices of 1723 don’t say whether they are in the small zenden or the large, which was worth two.',
+		cites: [LISTED.XZDm, LISTED.XZD, LISTED.XZDu, LISTED.XZDb, LISTED.XZDq]
 	}
 ];
 const XDF_POINTS: Point[] = [
