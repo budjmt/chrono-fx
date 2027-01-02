@@ -2336,6 +2336,15 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 	[
 		'X-MMA',
 		read(
+			'Robinson, M. (December 1982). The coinage of the Mrohaung Dynasty of Arakan: 1430–1635 AD, Part 1. Oriental Numismatic Society Newsletter 81',
+			'https://esnible.github.io/jons/ONS_081.html',
+			[
+				'During troubled times around 1404, king Narameikla of Arakan was driven from his country and took refuge in Bengal. The Bengal Sultan helped Narameikla to get back the Arakanese throne in 1430 when he founded the new city of Mrohaung, sometimes known at Mrauk-U.',
+				'Possibly out of deference to Bengal the Arakanese rulers gave themselves a Moslem title in addition to the Arakanese',
+				'This may also have been continued for the benefit of the large Moslem population of Chittagong'
+			]
+		),
+		read(
 			'Robinson, M., “Four new coins of the Mrohaung Dynasty of Arakan”, Oriental Numismatic Society Newsletter 77 (1982)',
 			'https://orientalnumismaticsociety.org/archive/ONS_077.pdf',
 			'He reports that after the coronation Thirithudhamma returned to the state apartments and with his queen threw down specially minted coins for the people assembled'

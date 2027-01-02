@@ -268,6 +268,8 @@ const ON_PAGE: Record<CurrencyId, Record<string, CurrencyId>> = {
 	'X-COB': { 'peso moneda corriente': 'X-COB' },
 	// Nicaragua's own "peso moneda corriente", not Buenos Aires's.
 	'X-NIP': { 'peso moneda corriente': 'X-NIP' },
+	// Geneva's florin ended in 1838: France's franc is the one of 1795.
+	'X-CHG': { 'french franc': 'X-FRR', 'french francs': 'X-FRR', 'le franc': 'X-FRR' },
 	// In February 1859 the lira of the Italian standard was Sardinia's; Tuscany's came that spring.
 	'X-ITC': { 'italian lire': 'X-ITS' },
 	// Elsewhere the word is any copper coin of an Islamic country.

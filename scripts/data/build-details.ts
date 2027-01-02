@@ -95,6 +95,10 @@ const GARBLED: Record<string, [garbled: string | RegExp, right: string][]> = {
 			' […]'
 		]
 	],
+	// Its coins were legal tender in Monaco alone, by the EU's summary of the agreements (2027-01-01).
+	'Monégasque franc': [
+		[/^The Monégasque franc was legal tender in Monaco, France and Andorra\.$/m, '']
+	],
 	'Hungarian pengő': [['2×1021', '2×10²¹']],
 	'United Arab Emirates dirham': [
 		['code: AED; ;)', 'code: AED)'],

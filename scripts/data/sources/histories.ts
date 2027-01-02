@@ -3736,7 +3736,17 @@ export const HISTORIES: History[] = [
 					'Danish rigsdaler',
 					'Several different currency systems have been used by Denmark from the 16th to 19th centuries. The krone (lit. "crown") first emerged in 1513 as a unit of account worth 8 marks. The more generally used currency system until 1813, however, was the Danish rigsdaler worth 1½ krone (or schlecht daler), 6 marks, or 96 skilling.'
 				)
-			)
+			),
+			{
+				lang: 'no',
+				cite: read(
+					'Norges Bank, “Om myntforringelser i Norge-Danmark etter oppløsningen av Kalmarunionen”',
+					'https://www.norges-bank.no/tema/Om-Norges-Bank/historie/norges-banks-historie/Epoke1-teaser/1537-/1537-utdyping/',
+					[
+						'Forholdet mellom lybsk og dansk-norsk mynt lå etter dette stabilt på nivået 1:2. Hver dansk-norsk daler tilsvarte 2 mark (32 skilling) lybsk mynt eller 4 mark (64 skilling) dansk mynt. Småmynt i Danmark-Norge hadde lavt sølvinnhold og ble bare regnet for å ha halvparten av verdien til tilsvarende lybsk småmynt.'
+					]
+				)
+			}
 		]
 	},
 	{
@@ -4880,6 +4890,15 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Monégasque franc',
 					'When the franc was revalued in 1960, Monaco issued nickel 1 franc and silver 5 franc coins. In 1962, aluminium-bronze 10, 20, and 50 centime coins were added, followed by nickel 1⁄2 franc coins in 1965, nickel-clad cupronickel 5 francs in 1971, nickel-brass 10 francs in 1974, stainless steel 1 centime and aluminium-bronze 5 centimes in 1976, bi-metallic 10 francs in 1989, and tri-metallic 20 francs 1992, respectively. All of these coins matched the sizes and compositions of corresponding French coins.'
+				)
+			),
+			fr(
+				read(
+					'EUR-Lex, “Accords sur les relations monétaires (Monaco, Saint-Marin, le Vatican, Andorre)”',
+					'https://eur-lex.europa.eu/FR/legal-content/summary/agreements-on-monetary-relations-monaco-san-marino-the-vatican-and-andorra.html',
+					[
+						'les billets et pièces émis par la France avaient, avant l’euro, cours légal dans la Principauté. Les pièces frappées par la Principauté de Monaco avaient cours légal dans la Principauté uniquement.'
+					]
 				)
 			)
 		]
@@ -11708,6 +11727,16 @@ export const HISTORIES: History[] = [
 					'If you lose it, you are poor and weak. If you gain it, you are prosperous and strong. Without wings, it flies. Without legs, it walks. It displays a solemn countenance. It unloosens a mouth hard to open. Those with more money are placed in front; those with less money stand behind.',
 					'there is no distance it does not go, no gorge into which it does not penetrate.'
 				])
+			),
+			en(
+				read(
+					'Smith, A. H. (1899). Village Life in China. New York: Fleming H. Revell, pp. 181–182',
+					'https://archive.org/details/villagelifeinchi00smit',
+					[
+						'In some places while the rate of “a share” for a funeral is 250 cash, that for a wedding is just double. This is because the food at a funeral is “plain” (su), while that for the wedding is of meat (hun) and much more expensive.',
+						'In some places it is well understood that though each guest contributes “a share” of 250 cash, it will take five “shares” to make 1,000, since every “hundred cash” is in reality only eighty.'
+					]
+				)
 			)
 		]
 	},
@@ -12640,6 +12669,15 @@ export const HISTORIES: History[] = [
 				doc('liganda-chge-history', [
 					'As the Swiss constitution of that time did not foresee a common monetary standard, Geneva did not adopt the Swiss Franc as accounting unit but restored the Genevan Florin in the pre-Napoleonic standard.'
 				])
+			),
+			fr(
+				read(
+					'Demole, E. (1892). Histoire monétaire de Genève de 1792 à 1848. Genève, p. 51',
+					'https://archive.org/details/memoiresetdocusocidarcgeninqu2',
+					[
+						'Bien que le florin et la livre courante fussent plus populaires à Genève que toutes les autres monnaies, il est certain que, même au moment de la Restauration genevoise, bien des personnes, surtout parmi les banquiers, auraient préféré le franc au florin; mais, comme nous l’avons dit, on ne pensait à ce moment-là qu’à écarter tout ce qui pouvait rappeler une époque malheureuse et l’ancien système fut rétabli.'
+					]
+				)
 			)
 		]
 	},
@@ -13458,6 +13496,16 @@ export const HISTORIES: History[] = [
 					[
 						'Das Werthverhältniss dieser Lira ist also das des französischen Franken',
 						'Scudi nuovi zu 5 Lire nuove, ebenfalls wie in Frankreich ausgebracht'
+					]
+				)
+			),
+			it(
+				read(
+					'Crespellani, A. (1884). La zecca di Modena nei periodi comunale ed estense. Modena, p. 175',
+					'https://archive.org/details/lazeccadimodena0cres',
+					[
+						'La caduta dell’Impero Francese, e con esso del primo regno italiano, non permise il totale ritiro delle monete estensi',
+						'Francesco, ligio ai voleri dell’Austria, rivolte le sue cure a fare dei Ducati uno staterello austriaco non si curò di aprire la Zecca e di battervi moneta, ma lasciato in vigore il sistema monetario introdotto nel regno italico, riformò con decreto 15 aprile 1819 le tariffe vigenti'
 					]
 				)
 			),

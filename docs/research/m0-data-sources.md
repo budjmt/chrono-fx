@@ -7055,3 +7055,25 @@ Italy, which finds French and Austrian coin in Modena but no Modenese lira. Gola
 its address at the Austrian National Bank, and central-bank.org.tt refuses scripts.
 
 **Still open.** `X-ITE` (which lira the _lire correnti_ were), `X-MMA`, `X-CNW`, `X-DKM`, `X-ITC`, `X-CHG` and `MCF`.
+
+## Six more short pages (R-128, 2027-01-01)
+
+| Page    | Added                                                                                             | Read                                                                                          |
+| ------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `X-CHG` | Why Geneva brought the florin back in 1813–16, though bankers would have preferred the franc      | Demole (1892), p. 51, page image                                                              |
+| `X-CNW` | Shares paid in cash at funerals and weddings, and a "hundred" of eighty coins                     | Smith (1899), pp. 181–182, page images                                                        |
+| `X-DKM` | Danish coin at half the value of Lübeck's from the 1570s: 4 Danish or 2 Lübeck marks to the daler | Norges Bank, web page                                                                         |
+| `X-ITC` | The restored duke didn't reopen the mint, and the old coins stayed in use by a tariff             | Crespellani (1884), p. 175, page image                                                        |
+| `X-MMA` | A king restored by Bengal in 1430, and the Muslim titles his successors took                      | [Robinson (1982)](https://esnible.github.io/jons/ONS_081.html), web copy of ONS Newsletter 81 |
+| `MCF`   | French money was legal tender in Monaco; Monaco's coins were legal tender only there              | EUR-Lex summary, web page (archived by EUR-Lex)                                               |
+
+The Wikipedia article on the Monégasque franc says it "was legal tender in Monaco, France and Andorra", with no source.
+The EU's summary says the opposite of Monaco's coins, so that sentence is left out of the page (`GARBLED` in `scripts/data/build-details.ts`).
+
+On `X-CHG`, "French Francs" linked to the franc of 1960; it now goes to that of 1795 (`X-FRR`), as does the new quote's "franc".
+
+Norges Bank's page dates the Count's Feud "1833–1836" by a slip for 1533–1536; the sentence isn't quoted.
+
+**Still open.** `X-ITE`: three more books on Venice in 1848–49 don't say which lira the _lire correnti_ were. One
+(_Venezia nel 1848 e 1849_, 1851) counts the treasury in Austrian lire, at about 85 centimes of a franc.
+Journal de Monaco and gouv.mc refuse scripts.
