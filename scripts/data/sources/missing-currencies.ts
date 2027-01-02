@@ -441,7 +441,16 @@ export const MISSING_CURRENCIES: Currency[] = [
 	{
 		id: 'X-INJ',
 		name: 'Kashmir chilki rupee',
-		aliases: ['chilki', 'chilkee', 'Jammu', 'Kashmir', 'Jammu and Kashmir', 'Srinagar', 'India'],
+		aliases: [
+			'chilki',
+			'chilkee',
+			'Jammu',
+			'Kashmir',
+			'Jammu and Kashmir',
+			'Srinagar',
+			'India',
+			'Pakistan'
+		],
 		minorUnits: 2,
 		issuers: [],
 		region: 'asia',

@@ -1203,13 +1203,18 @@ describe('who issued a currency (R-163)', () => {
 			'X-NGB',
 			'X-RUC',
 			'X-RUF',
-			'X-INJ',
 			'RHD',
 			'X-CNM',
 			'X-TWY',
 			'X-FJP'
 		])
 			expect(by(id).placeToday, id).toBe(true);
+		// Kashmir’s lie in two countries today, so neither is “the place today” (the user, 2027-01-02)
+		for (const id of ['X-INJ', 'X-INR']) {
+			expect(by(id).issuers, id).toEqual(['IN', 'PK']);
+			expect(by(id).placeToday, id).toBeUndefined();
+		}
+		expect(by('X-INJ').issuedBy?.text).toBe('State of Jammu and Kashmir');
 		for (const id of ['X-DER', 'X-FRA', 'X-USC', 'IEP', 'X-YUA', 'X-SUA', 'X-XTB', 'TRY'])
 			expect(by(id).placeToday, id).toBeUndefined();
 		for (const c of catalog.currencies) if (c.placeToday) expect(c.issuers, c.id).toHaveLength(1);

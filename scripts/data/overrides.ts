@@ -999,7 +999,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-INB': ['IN'],
 	'X-INL': ['IN'],
 	'X-INS': ['IN'],
-	'X-INJ': ['IN'],
+	'X-INJ': ['IN', 'PK'], // the state's lands lie in both (the user, 2027-01-02)
 	'X-YUL': ['YU'],
 	'X-XRP': ['HR'],
 	'X-ITA': ['IT'],
@@ -20139,7 +20139,6 @@ export const NO_FLAG: Record<string, string> = {
 	'X-INB': 'Kutch State, not the Republic of India',
 	'X-INL': 'the kingdom of Travancore, not the Republic of India',
 	'X-INS': 'Baroda State, not the Republic of India',
-	'X-INJ': 'the State of Jammu and Kashmir, not the Republic of India',
 	'X-CRM': 'the Spanish province of Costa Rica, not the Republic', // R-136
 	'X-MXQ': 'the Aztec Empire and its lands under Spain, not today’s Mexico',
 	'X-MXH': 'Oaxaca and Guerrero before and just after the conquest, not today’s Mexico',
