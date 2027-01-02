@@ -4839,8 +4839,10 @@ Looked for and not found: **State of Franklin (X-USF)**: its acts in Ramsey's An
 have "twenty-five pounds" in words. **Paraguayan peso hueco (X-PYH)**: nothing in El Archivo Nacional de la Asunción (1900) or the first volume of
 the Revista del Instituto Paraguayo. **Novgorod denga (X-NVD)**: not in Valk's charters (1949) in a short form.
 
-Lead that a person can open: the **Java rupee (X-IDV)**. The Bataviasche Courant of 7 September 1816 falls in its last year. The Internet
-Archive's copy is restricted, and the Dutch national library's site (Delpher) doesn't allow automated reading.
+The same day, a fifth sign, which leaves 100: **Java rupee (X-IDV) `Rop.`**, in the Java Government Gazette of 3 June 1815, p. 1 (page
+image). The user downloaded the Bataviasche Courant of 7 September 1816 from Delpher; its supplement has only the word, "2½ Ropy". The
+earlier searches of the Gazette missed the short form because they covered few issues and looked for the English word. The
+Gazette's issues on the Internet Archive are open; some of the Courant's are not, and Delpher doesn't allow automated reading.
 
 <a id="r-058"></a>
 

@@ -520,6 +520,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-RUG': 'грⷡн',
 			'X-INJ': 'Rs.',
 			'X-ITU': 'L.',
+			'X-IDV': 'Rop.',
 			'X-TZZ': 'Rs.',
 			'X-UAN': 'карб.',
 			'X-LRL': '$',

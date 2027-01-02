@@ -16878,6 +16878,16 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		)
 	},
 	// R-057
+	'X-IDV': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Java Government Gazette (Batavia), 3 June 1815, p. 1: hymn books for sale',
+			'https://archive.org/details/ddd_011023212_mpeg21',
+			'Een klein Exemplaar, .. Rop. 5'
+		)
+	},
+	// R-057
 	'X-XTB': {
 		position: 'before',
 		space: true,
@@ -19897,6 +19907,16 @@ export const CITED_SYMBOLS: Record<
 			'la perdita fatta in istabili per L. 693,900'
 		),
 		note: 'In Luccan lire: the author’s note says he uses Lucca’s own money, 100 lire being 75 francs.'
+	},
+	// R-057
+	'X-IDV': {
+		symbol: 'Rop.',
+		cite: read(
+			'Java Government Gazette (Batavia), 3 June 1815, p. 1: hymn books for sale',
+			'https://archive.org/details/ddd_011023212_mpeg21',
+			'Een klein Exemplaar, .. Rop. 5'
+		),
+		note: 'Short for ropyen, rupees; the same page has “Java Rupees” in English. The books were to be paid for in paper money. In English the Gazette also prints “Rs.” (21 January 1815), and the Bataviasche Courant of 7 September 1816 has the word in full, “2½ Ropy”.'
 	},
 	// R-057
 	'X-XTB': {
