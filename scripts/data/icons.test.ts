@@ -179,6 +179,13 @@ describe('choosePictures', () => {
 		]);
 	});
 
+	it('keeps a note marked `icon: false` to the gallery', () => {
+		// LTT's 1 talonas of 1992 (GALLERY_IMAGES): its icon is the infobox's note, not given here.
+		const p = choosePictures([{ ...cur('LTT', 'XX'), issuers: [] }], names, [], new Map());
+		expect(p.get('LTT')?.all.map((x) => x.kind)).toEqual(['note']);
+		expect(p.get('LTT')?.primary).toBeUndefined();
+	});
+
 	it('shows a period flag only when no other currency shows the same flag', () => {
 		const ao = [{ ...s('Flag of Angola.svg', 1975), code: 'AO', item: 'Q916' }];
 		const p = choosePictures(

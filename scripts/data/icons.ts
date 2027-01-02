@@ -309,6 +309,9 @@ export function captionOf(alt: string, file?: string): string {
 	return blank ? `${alt.replace(/\.$/, '')}. ${blank.text ?? 'The back is blank.'}` : alt;
 }
 
+/** Not marked `icon: false` (CuratedPicture), which keeps a picture to the gallery. */
+const mayBeIcon = (p: Plan) => !('icon' in p && p.icon === false);
+
 /** The lowest whole denomination ($1, ¥1,000), else the lowest: a currency's typical picture. */
 export function typical(list: Plan[]): Plan | undefined {
 	const valueOf = (p: Plan) => ('value' in p ? p.value : undefined);
@@ -558,7 +561,7 @@ export function choosePictures(
 		const lead = (list: Plan[]) =>
 			list.find((p) => p === objects[0] && curated) ??
 			typical(list.filter((p) => 'found' in p && p.found)) ??
-			list[0];
+			list.find(mayBeIcon);
 		const eras = (FLAG_ERAS[c.id] ?? [])
 			.filter(
 				(e) => e.from <= (c.validTo ?? Infinity) && (e.to ?? Infinity) >= (c.validFrom ?? -Infinity)
@@ -942,10 +945,14 @@ export async function buildIcons(
 		// A freely licensed picture is the icon where there is one; one used without a free license
 		// (D15) only where there is none.
 		const free = ok.filter((x) => !('file' in x && isRestricted(x.file)));
-		const pick = (list: Plan[]) =>
-			typical(list.filter((x) => x.kind === 'note')) ??
-			typical(list.filter((x) => x.kind === 'coin')) ??
-			list.find((x) => x.kind === 'object' && !('icon' in x && x.icon === false));
+		const pick = (all: Plan[]) => {
+			const list = all.filter(mayBeIcon);
+			return (
+				typical(list.filter((x) => x.kind === 'note')) ??
+				typical(list.filter((x) => x.kind === 'coin')) ??
+				list.find((x) => x.kind === 'object')
+			);
+		};
 		const primary =
 			p.primary && free.includes(p.primary)
 				? p.primary

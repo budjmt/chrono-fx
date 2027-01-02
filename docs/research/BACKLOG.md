@@ -6178,6 +6178,11 @@ the Berlin Münzkabinett. The Azores' law of 1795 on their coins is at the Bavar
     the formula gives 22,329 to 22,609 that month, and reaches the study's figure on 23 March. The study also says "early 1997", so its date may be loose.
 - **Not found for any of the ten:** a bond, passbook, stamp or advertisement under an open licence (Openverse, Commons and the web). Commons limited requests that
   day, so its categories were not read, and its search for "unidades indexadas" and the UVR got no answer.
+- **Thin galleries, 2027-01-01** (the user: "fill in more images and improve coverage"). 228 currencies had one picture of their own, flags aside. Added: 103 coins and notes from the American Numismatic Society for 59 of
+  them, and 55 pictures from Commons for 21, most with their other sides; details and what was left out are in the [pictures README](../../scripts/pictures/README.md#more-pictures-for-the-thinnest-galleries-2027-01-01).
+  - **Searched, and nothing usable:** the Smithsonian's open data has no image files for the American History museum's coins. Openverse and Commons's search refused or limited requests that day.
+  - **Still to read, one category at a time and slowly** (Commons answers 429 after a few): the renminbi of 1948–1955 ("First series of the renminbi" is empty or named otherwise), the Central Reserve Bank of China's notes by year, Transnistria's by value, Laos's by value, and Trinidad and Tobago's. Hungary's 2, 10, 50, 100 and 500 korona are there too, as the same owner's scans, and not used. Israel, Zambia, Malawi, Mozambique, Mali, Geneva, Lübeck, Bremen and British Honduras were read.
+  - **Wanted from an owner's own scan or a museum:** X-CNJ, X-TWL, X-PLM, YUM and X-YUK, whose Commons files mostly come from dealers and auction sites.
 
 <a id="r-087"></a>
 
