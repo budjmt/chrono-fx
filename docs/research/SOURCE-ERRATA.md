@@ -45,9 +45,9 @@ If the app still uses the wrong figure, add a task to [BACKLOG.md](BACKLOG.md).
 | [Clio Infra](#clio-infra)                                                                                         | CLIO-   | 28           | 28         | 0       | 0                | 7             |
 | [Liganda](#liganda)                                                                                               | LIG-    | 2            | 2          | 0       | 0                | 1             |
 | [Other datasets](#other-datasets)                                                                                 | DATA-   | 9            | 7          | 0       | 2                | 3             |
-| [Museums, archives, central banks and other institutions](#museums-archives-central-banks-and-other-institutions) | INST-   | 7            | 5          | 2       | 0                | 2             |
+| [Museums, archives, central banks and other institutions](#museums-archives-central-banks-and-other-institutions) | INST-   | 8            | 6          | 2       | 0                | 2             |
 | [Books, papers and periodicals](#books-papers-and-periodicals)                                                    | BOOK-   | 27           | 0          | 27      | 0                | 2             |
-| **Total**                                                                                                         |         | **168**      | **135**    | **31**  | **2**            | **43**        |
+| **Total**                                                                                                         |         | **169**      | **136**    | **31**  | **2**            | **43**        |
 
 An entry may cover several years, articles or countries with the same fault.
 
@@ -353,6 +353,7 @@ Web pages and papers of public bodies.
 | INST-5  | Central bank of Guinea, review, p. 11                                                                                                                           | 1 syli = 1 franc                                                  | 10 francs, as its own p. 14 and the Bundesbank have                                                                       | Uses 10                    | [R-128](BACKLOG.md#r-128) | Printed; not applicable | No       |
 | INST-6  | Internet Archive, [catalogue entry for Agote's book](https://archive.org/details/informesobrelad00cubagoog)                                                     | Dated 1881                                                        | Too early: its table of exchange rates runs to December 1883                                                              | Cites the edition read     | [R-030](BACKLOG.md#r-030) | **Stands**              | No       |
 | INST-10 | Harvard, Women's Worlds in Qajar Iran, [item 31a007](http://www.qajarwomen.org/en/items/31a007.html), the description                                           | A dower of "1500 tumans", with three male and three female slaves | The contract says "پانزده هزار تومان", 15,000, and its items add up to that. It counts four female slaves, by our reading | Doesn't use the figure     | [R-057](BACKLOG.md#r-057) | **Stands**              | No       |
+| INST-11 | The same archive, [item 14142A505](http://www.qajarwomen.org/en/items/14142A505.html), the description                                                          | A debt of 102 tomans and "two hundred and fifty dinars"           | The paper says "یکهزار و دویست و پنجاه دینار", 1,250 dinars                                                               | Doesn't use the figure     | [R-057](BACKLOG.md#r-057) | **Stands**              | No       |
 
 ### Disagreements and conventions
 
