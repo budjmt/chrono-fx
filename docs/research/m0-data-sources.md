@@ -6614,6 +6614,18 @@ The grams are of silver a hectolitre, at a solidus of 4.51 g and gold at 14.4 ti
 
 With a coin of 4 g, the price of 682 is then 27 to 55 g of silver a hectolitre, and the Talmud's is 7 to 14 g (**derived**). Egypt's middle for 675–698 is 15.2 g. So the two Persian figures lie on either side of Egypt's, and differ fourfold from each other whatever the measure held, if it stayed the same. They don't show that Egypt's wheat is wrong for Persia, nor that it is right.
 
+**The _grīw_ was probably about 10 litres, 8 to 13** (**derived**, R-190). No source read gives it in litres. It is reckoned from what people ate:
+
+- **A day's bread was one _kabīz_ of wheat**, a tenth of a _grīw_: Weber (2009), as summarised in his Festschrift (Macuch 2024, p. XXIV, [publisher's preview](https://api.pageplace.de/preview/DT0400.9783447395793_A50106807/preview-9783447395793_A50106807.pdf)). His article itself was not seen.
+- **So a _grīw_ fed one person for ten days.** At 0.8 kg of wheat a day, Dagron's maximum for early Byzantium (24 kg a month; "The urban economy", in _The Economic History of Byzantium_, 2002, p. 446), and 77 kg a hectolitre, that is 10.4 litres. At 0.6 to 1 kg it is 7.8 to 13.0. The ration's weight is our assumption.
+- **The _se'ah_ comes out alike.** The Mishnah's food for two meals is a loaf bought for a _pundeyon_, a 48th of a _sela_, "when four se'a of wheat are sold for a sela" ([Eruvin 8:2](https://www.sefaria.org/Mishnah_Eruvin.8.2)). At two meals a day a _se'ah_ is then 12 days' food, 12.5 litres at the same ration (**derived**). That speaks for the larger of Ajdler's two sizes, 13.1, over 7.3.
+- **Ten _kabīz_ to the _grīw_** is confirmed by Asefi and Mirfakhraie ([_Persian Language and Iranian Dialects_ 8/2](https://zaban.guilan.ac.ir/article_7834_57db0f5d2c523a36c0021e4e03448a70.pdf), PDF pp. 13–14), who read the _grīw_ as the later _jarīb_ of ten _qafīz_. They also cite a modern measure of ten _qafīz_ in south-west Iran, 12 kg of wheat.
+- **The Arab _jarīb_ may have been larger.** Umar had one of meal baked, fed thirty men one meal with it and then did the same in the evening, and set two a month for each person (al-Baladhuri, tr. Murgotten 1924, p. 254, [archive.org](https://archive.org/details/in.ernet.dli.2015.175259)). That is 15 days' food, not ten. So the later _jarīb_'s litres can't be carried back to the _grīw_.
+
+At 10.4 litres, the valuation of 682 is 38 g of silver a hectolitre (31 to 51), and Abaye's market price is 10 g (8 to 13). The first is two to three times Egypt's 15.2 g, the second below it.
+
+**Recommended: leave the app as it is.** One figure is a round rate for tax, at which lentils cost the same as wheat. The other is an example in a legal argument. They differ fourfold, and no market price joins them. Persia's own wheat would rest on weaker evidence than Egypt's does.
+
 **Constantinople, 626:** Morrisson and Cheynet (2002, pp. 829–830) put the year's price of "political bread" at 4 solidi in 578 and 3 in 618, for a daily ration which they estimate at "ca. 1 kg of second-quality bread", and set the 3 and 8 folles of 626 beside it. So they read the 3 coins of 618 as a yearly price, where the text above calls it a levy. If the loaf of 626 was that ration, bread cost about five times Egypt's wheat by weight (**derived**, from the 5.5 kg above). That is their estimate of the ration, not a recorded weight of the loaf, and it prices baked bread in a capital at war. It is not used.
 
 **India, 300–600:** two more searches found no grain price in coin.
