@@ -241,6 +241,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-200](#r-200) | Values for years before 1800 that have none                                      | P2  | done       | Claude Code | R-174                                        |
 | [R-201](#r-201) | The Łódź ghetto mark after May 1942                                              | P3  | open       |             |                                              |
 | [R-202](#r-202) | Cigarettes as money in US prisons after 1977                                     | P3  | open       |             |                                              |
+| [R-211](#r-211) | Follow Clio Infra's updates while keeping the CC0 copies                         | P2  | open       |             | R-205                                        |
 | [R-210](#r-210) | Prices of the Makassar mas, and money at Sulu in 1814                            | P3  | open       |             | R-208                                        |
 | [R-209](#r-209) | The dirhams of the taifas of al-Andalus, 1031 to the 1090s                       | P3  | open       |             | R-207                                        |
 | [R-208](#r-208) | Better evidence for eight weak reasons for a beginning                           | P3  | done       | Claude Code | R-203                                        |
@@ -250,7 +251,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-204](#r-204) | Venezuela's prices in December 2017, and Scotland's rent and cloth, 1547–1707    | P3  | open       |             | R-192                                        |
 | [R-203](#r-203) | Lineage reasons from history, not from what the catalogue holds                  | P2  | done       | Claude Code | R-199                                        |
 
-Next free ID: **R-211**.
+Next free ID: **R-212**.
 
 ---
 
@@ -9111,6 +9112,45 @@ P3 · Suited to: any · Origin: [R-191](#r-191), kept by the user, 2027-01-02 ·
 - **Lead:** Lankenau (2001) has a pack "valued at $2" in trade, and $1.25 to $2.25 at the shops of six prisons and jails. The article was read in part. How the $2 was found, and for which prisons and years, isn't checked.
 - **Not wanted:** the shop's price alone, or the price of a smuggled carton where tobacco was banned ($200 to $500), which is contraband's and not a currency's.
 - **Acceptance:** at least one dated rate between prisoners, read in the source with page and quotation, and added at a tier; or the reason for leaving the years after 1977 out.
+
+<a id="r-211"></a>
+
+### R-211 · Follow Clio Infra's updates while keeping the CC0 copies
+
+P2 · Suited to: Claude Code · Origin: [R-205](#r-205), 2027-01-02 · No brief
+
+**Decided by the user 2027-01-02:** keep the CC0 copies of Clio Infra's files, and plan for keeping up with later updates. The datasets became CC BY-SA 4.0 on 2026-12-14
+([licences and baseline](m0-data-sources.md)). About a fifth of the app's price years (3,926 of 20,134) and 6,232 exchange-rate years rest on them.
+
+**What is at risk**
+
+- **The copies can be lost.** They are only in the gitignored `.cache/`. A new machine, or `--refresh`, downloads them again under the new licence.
+- **An update would go unseen.** The code asks for fixed file numbers. Dataverse gives a replaced file a new number, so the old one should go on giving the old file (how that software
+  works in general; not tested here). The dataset's version number is what shows an update.
+- **A new file can't simply be swapped in.** Share-alike could reach the whole history file, and the app ships no share-alike dataset in its rates or prices.
+
+**Plan**
+
+1. **Keep the copies safe.** Commit the three files (730 KB, CC0) with their checksums, and read them from there, never from the network. `--refresh` then leaves them alone, and a clean build needs no download.
+2. **Notice an update.** A small command, `pnpm data:updates`, reads each dataset's version, date and licence from DataCite, which is open to scripts, and compares them with the baseline. It changes nothing.
+   Run it at each refresh of the historical data (README). It can watch other deposits with a DOI too, such as Allen and Unger's (CC0, version 2.2).
+   DataCite doesn't say whether a file changed, only that the version did.
+3. **Compare.** When a version is new, read its notes. If files changed, the user downloads the new one, or allows one download (the archive's robots file shuts scripts out). It stays out of the repository.
+   List every country and year that differs, and mark those the app uses. Check them against the [error log](SOURCE-ERRATA.md) as well: an update may mend one of its 35 entries.
+4. **Take up the changes, by kind:**
+
+   | What changed                        | What to do                                                                                                                            |
+   | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+   | Only the licence or the description | Move the baseline. Nothing else                                                                                                       |
+   | An error we already correct         | Keep our correction, and mark the log's entry as mended                                                                               |
+   | A few figures                       | Find each in the source Clio names, and enter it from there with its page, as corrections are made now                                |
+   | Many figures, or new series         | Ask the user: permission for CC0 (request 43 in [OUTREACH.md](OUTREACH.md)), or share-alike data in a file of its own, as CShapes has |
+
+5. **Record it.** Each pass gets a dated line in m0-data-sources.md, with the versions seen.
+
+**Accept when:** steps 1 and 2 are built and tested, a clean build gives the same `history.json` as now, and step 3 has been tried once with the present files (no difference expected).
+
+**Until then** the README has the check by hand. Updates look rare: the deposits date from 2015, and the newest Clio year the app uses is 2007.
 
 <a id="r-210"></a>
 

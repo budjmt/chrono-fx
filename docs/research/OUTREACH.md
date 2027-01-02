@@ -53,6 +53,7 @@ investigation reports.
 | 40  | A library, by interlibrary loan, or the publisher (World Scientific)                                                                  | A copy of Oliaiy and others, "Application of PIXE to study ancient Iranian silver coins", _International Journal of PIXE_ 9(3–4), 1999, pp. 495–500: its two tables                                                                                                                                                                                                                          | Which of the 47 Parthian coins in Tehran's museum of money are the first kings', and so the silver of the first drachms, 247–172 BCE, at a better tier than D    | R-184             | [The article](https://doi.org/10.1142/S0129083599000619). Not the article of the same title of 2008, which is on Sasanian coins. Failing that, the authors                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | 41  | A library, by interlibrary loan                                                                                                       | A copy of A. A. Gordus, "Non-destructive analysis of Parthian, Sasanian, and Umayyad silver coins", in D. K. Kouymjian (ed.), _Near Eastern Numismatics, Iconography, Epigraphy and History_ (Beirut, 1974), pp. 141–162                                                                                                                                                                     | Whether it prints the silver of each Sasanian coin, in place of points read off a plot to about 1%                                                               | R-184             | The Vienna catalogue cites its figs. 4 and 9 and p. 155. Failing that, the American Numismatic Society's library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | 42  | Prison Journalism Project, and through it the artist                                                                                  | Leave to show, non-commercially and with credit, the drawing at the head of ["Prison Currency"](https://prisonjournalismproject.org/2022/01/21/prison-currency/), 21 January 2022: a tied bundle of Forever stamps on a mackerel pouch, by a noodle packet. How the artist wishes to be credited, and whether the artist agrees                                                              | A picture of stamps and mackerel as money by someone who used them, for `X-USP` and `X-USR`. The app already cites the account                                   | R-086             | The article’s “Republish” box. The articles are CC BY-ND 4.0, but “No republishing of photographs, illustrations or graphics without specific permission”; it gives an address to write to. Draft below                                                                                                                                                                                                                                                                                                                                                                                         |
+| 43  | International Institute of Social History, for Clio Infra                                                                             | Whether later corrections to three datasets may be used under CC0, as the files were until December 2026: Inflation, Exchange Rates to US Dollar, and Exchange Rates to UK Pound                                                                                                                                                                                                             | They became CC BY-SA 4.0 on 2026-12-14. The app keeps its CC0 copies, but can't take up a new file without share-alike                                           | R-211             | The contact button on each dataset's page at DataverseNL. Draft below                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 
 ## Drafts
 
@@ -272,6 +273,25 @@ To the address in the article's "Republish" box. Fill in the sender before sendi
 >
 > We know that your licence for articles doesn't cover illustrations. Could you tell us whether the artist agrees, and how the artist
 > would like to be credited? If there is a fee or a condition, please let us know.
+>
+> With thanks,
+> [name, project role and contact]
+
+### 43. Clio Infra (drafted 2027-01-02)
+
+Fill in the sender before sending.
+
+> Subject: Reuse of updates to three Clio Infra datasets
+>
+> Hello,
+>
+> We maintain ChronoFX, a free, non-commercial website that converts money across currencies and time and cites a source for every
+> figure. It uses three of your datasets, with credit: Inflation (doi:10.34894/MMUGQL), Exchange Rates to US Dollar
+> (doi:10.34894/NBIFGP) and Exchange Rates to UK Pound (doi:10.34894/5NLBWR). We downloaded them in November and December 2026,
+> when they were under CC0 1.0. In December they became CC BY-SA 4.0.
+>
+> We combine them with many other sources, some of them under terms that don't fit share-alike. May we use later corrections to these three
+> datasets under CC0, or on terms that ask only for credit? And is there a list or notice of changes that we could follow?
 >
 > With thanks,
 > [name, project role and contact]

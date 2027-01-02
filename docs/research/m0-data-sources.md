@@ -25,7 +25,7 @@ on exact counts.
 
 **License verdicts, given the app is non-commercial (D11):**
 
-- **Clio Infra:** **CC0 1.0**. That is the license field on each DataverseNL record, reached via the handle in the site's citation:
+- **Clio Infra:** **CC0 1.0** for the copies used; **CC BY-SA 4.0** for anything downloaded since 2026-12-14. CC0 was the license field on each DataverseNL record when the copies were made, reached via the handle in the site's citation:
   - Exchange Rates to US Dollar: doi:10.34894/NBIFGP, formerly hdl:10622/KC0ZHV.
   - Exchange Rates to UK Pound: doi:10.34894/5NLBWR.
   - Inflation: doi:10.34894/MMUGQL.
@@ -35,6 +35,19 @@ on exact counts.
   (2026-01-08) are CC0 1.0; version 3.2 (2026-12-14 CET) changed only the licence, to CC BY-SA 4.0. The cached
   file was fetched under CC0, and the user decided (2026-12-13) to keep using it under those terms, credited as
   before. A newer download would be CC BY-SA.
+
+  **The other three changed with it** (read 2027-01-02 in DataCite's records, all updated 2026-12-13 23:09–23:10 UTC). The user decided the same day to
+  keep the CC0 copies of these too, and to plan for later updates ([R-211](BACKLOG.md#r-211)). Nobody has read their version
+  histories yet, so "only the licence changed" rests on the files: downloaded again on 2027-01-02, inflation and dollar rates were byte for byte the same.
+
+  The state to compare an update with:
+
+  | Dataset                     | Version, 2027-01-02 | File number | Our copy   | SHA-256 of our copy                                                |
+  | --------------------------- | ------------------- | ----------- | ---------- | ------------------------------------------------------------------ |
+  | Inflation                   | 1.2                 | 575954      | 2026-11-29 | `696f34884d3eea7f181753615d7d1a981549085693a4a98a7276722d6e84d4b4` |
+  | Exchange Rates to US Dollar | 1.2                 | 575908      | 2026-11-29 | `06533d2ef2e409d05e0cea786d8832c19676ef342151a89bc96fd485e9a7472f` |
+  | Exchange Rates to UK Pound  | 3.2                 | 575905      | 2026-12-04 | `3c7fd02291bcd9ca60ae4fca98e2d01a062ddfe5c2fe96ab0d5bc6857d2a17b8` |
+  | Gold Standard               | 1.3                 | –           | not used   | –                                                                  |
 
   The clio-infra.eu site itself states no license. Its disclaimer asks users to consult the underlying sources named in each dataset's working paper (for FX: Denzel 2010, Schneider/Schwarzer/Denzel 1994–97, IMF IFS), so we cite those alongside Clio Infra. **Used.**
 
