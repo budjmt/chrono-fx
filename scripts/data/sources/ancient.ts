@@ -4210,6 +4210,7 @@ export interface AncientSeries {
 		| 'X-MAC'
 		| 'X-DER'
 		| 'X-SCC'
+		| 'NLG'
 		| 'X-PTR';
 	reach: number;
 	anchors: AncientAnchor[];

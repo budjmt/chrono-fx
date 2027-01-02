@@ -9,7 +9,7 @@ test('the single-file build’s page has each data file whole, and the sprite', 
 	const html = withFiles(PAGE);
 	const files = new Map(
 		[...html.matchAll(/<script type="text\/plain" data-file="([^"]+)">([^<]*)<\/script>/g)].map(
-			(m) => [m[1], Buffer.from(m[2], 'base64')]
+			(m) => [m[1]!, Buffer.from(m[2]!, 'base64')]
 		)
 	);
 	for (const path of ['data/core/catalog.json', 'data/core/history.json', 'data/map/use.json'])
@@ -18,7 +18,7 @@ test('the single-file build’s page has each data file whole, and the sprite', 
 });
 
 test('only what the page is drawn from comes before its script', () => {
-	const [before, after] = withFiles(PAGE).split('app("</body>")');
+	const [before, after] = withFiles(PAGE).split('app("</body>")') as [string, string];
 	const names = (s: string) => [...s.matchAll(/data-file="([^"]+)"/g)].map((m) => m[1]);
 	expect(names(before)).toEqual(['data/core/catalog.json', 'data/rates/latest.json']);
 	expect(names(after)).toContain('data/core/history.json');
