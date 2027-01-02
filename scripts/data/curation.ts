@@ -5810,6 +5810,35 @@ export const FX_PEGS: Peg[] = [
 		note: 'The official buying rate, 16.80 to the US dollar from 19 October 1949, carried forward: the IMF has the same rate in 1955. On Kabul’s free market a dollar cost more than twice as much, 36.50, in January 1953.',
 		cite: book('imf-ar-1950', 88, ['AFGHANISTAN', 'Afghani 5.952 7.143'])
 	},
+	// R-174 (2027-01-01): the Indies guilder's own peg to the pound, before and after the occupation.
+	{
+		id: 'X-NIG',
+		to: 'GBP',
+		ratio: 7.6,
+		years: [1941, 1941],
+		tier: 'C',
+		note: 'Pegged to the pound from May 1940 at 7.58 to 7.62, taken at the middle. It held until the Japanese invasion early in 1942.',
+		cite: book('bis-ar-1941', 40, [
+			'the guilder of the Dutch East Indies was pegged to sterling at the rate of',
+			'7.58-7.62 = £1, and this rate has been maintained ever since'
+		])
+	},
+	{
+		id: 'X-NIG',
+		to: 'GBP',
+		ratio: 7.6,
+		years: [1945, 1945],
+		tier: 'C',
+		note: 'The pre-war rate, 7.60 to the pound, set again in September 1945 when the guilder came back. It was thought too high. Japanese notes still circulated in Java and were worth far less.',
+		cite: read(
+			'Bank for International Settlements, 15th Annual Report, 1945, pp. 95–96',
+			'https://www.bis.org/publications/annual-report-1945.pdf',
+			[
+				'The exchange value of the last-mentioned currency was fixed in the Anglo-Dutch monetary agreement (of September 1945) at the old rate of Fl. 7.60 = £1',
+				'the Dutch East Indian guilder was given too high an exchange value'
+			]
+		)
+	},
 	{
 		id: 'X-NIG',
 		to: 'NLG',
@@ -6530,21 +6559,9 @@ export const FX_PEGS: Peg[] = [
 		id: 'X-PRP',
 		to: 'ESP',
 		ratio: 0.2,
-		years: [1884, 1889],
-		tier: 'C',
-		note: 'Derived from a fixed rate. From the 1880s the peso was 100 centavos, equal to five pesetas. Held from 1884, the first coins for the island, to 1889 and from 1896; for 1890–1895 the market rate on New York is used (Kemmerer).',
-		cite: doc(
-			'eswiki-peso-pr',
-			'Para esa época el peso fue dividido en cien centavos los cuales eran equivalentes a cinco pesetas españolas.'
-		)
-	},
-	{
-		id: 'X-PRP',
-		to: 'ESP',
-		ratio: 0.2,
 		years: [1896, 1899],
 		tier: 'C',
-		note: 'Derived from a fixed rate. From the 1880s the peso was 100 centavos, equal to five pesetas. Held from 1884, the first coins for the island, to 1889 and from 1896; for 1890–1895 the market rate on New York is used (Kemmerer).',
+		note: 'Derived from a fixed rate. From the 1880s the peso was 100 centavos, equal to five pesetas, the value of the island’s own coins of 1895–96. Before them the Mexican peso’s silver is used to 1889, and the market rate on New York for 1890–1895 (Kemmerer).',
 		cite: doc(
 			'eswiki-peso-pr',
 			'Para esa época el peso fue dividido en cien centavos los cuales eran equivalentes a cinco pesetas españolas.'

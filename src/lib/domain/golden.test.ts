@@ -1291,12 +1291,14 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'X-PRP', 1870, 'XAG', 1870, 'cti')).toMatchObject({ tier: 'D' });
 	});
 
-	it('Puerto Rico’s peso at a Mexican peso’s silver in 1879–85 (R-174)', () => {
-		for (const y of [1879, 1883, 1885]) {
+	it('Puerto Rico’s peso at a Mexican peso’s silver in 1879–89 (R-174)', () => {
+		for (const y of [1879, 1885, 1889]) {
 			const silver = amount(run(1, 'X-PRP', y, 'XAG', y, 'cti')) * 31.1034768;
 			near(silver, 24.44, 1e-4);
 			expect(run(1, 'X-PRP', y, 'XAG', y, 'cti')).toMatchObject({ tier: 'D' });
 		}
+		// The telegraph company took a Mexican peso at 75 cents in June 1889.
+		near(amount(run(1, 'X-PRP', 1889, 'USD', 1889)), 0.737, 1e-2);
 	});
 
 	it('Puerto Rico’s peso at 1.05 to the US gold dollar in 1878 (R-104)', () => {
@@ -3842,6 +3844,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-XRP', 1486, 'X-XVD', 39.6667 / 12, 'C'],
 			['X-XRP', 1750, 'X-XVD', 182 / 12, 'C'],
 			['X-KPA', 1948, 'USD', 140, 'D'],
+			['X-KPA', 1951, 'USD', 110, 'E'], // between 1949 and 1954 (R-174)
 			['X-KPA', 1955, 'USD', 120, 'D'],
 			['X-LRK', 1975, 'USD', 713.425, 'C'],
 			['X-YUK', 1919, 'USD', 59.198, 'D'],
@@ -3852,7 +3855,6 @@ describe('golden: data backlog (2026-11-30)', () => {
 			expect(at(id, y, to), `${id} ${y}`).toMatchObject({ tier });
 		}
 		for (const [id, y, to] of [
-			['X-KPA', 1951, 'USD'],
 			['X-XRP', 1510, 'XAU'],
 			['X-INS', 1898, 'INR']
 		] as const)
@@ -5367,7 +5369,7 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(value('X-BRK', 'X-PTR', 1744), 1500, 1e-5);
 		near(value('X-BRK', 'X-PTR', 1747), 800, 1e-5);
 		near(value('X-BRK', 'X-PTR', 1750), 1000, 1e-5);
-		near(value('X-USL', 'X-XSD', 1799), 0.4, 1e-5);
+		near(value('X-USL', 'X-XSD', 1799), 0.4 / 1.25, 1e-5); // 40 cents in barter, 32 in silver
 		near(value('X-USL', 'X-XSD', 1805), 1 / 3, 1e-5);
 		near(value('X-USY', 'USD', 1850), 45, 1e-5);
 		near(value('X-VER', 'X-XSD', 1595), 1 / 88, 1e-5);
@@ -5883,7 +5885,18 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		const pts = history.cpi['ID-OCC']!;
 		expect(pts.start).toBe(1942);
 		[123.4, 179.1, 768.9, 2189.6].forEach((v, i) => near(pts.values[i]!, v, 1e-3));
-		near(amount(run(1, 'USD', 1942, 'X-IDJ', 1942, 'cti')), 1.87042, 1e-5);
+		near(amount(run(1, 'USD', 1942, 'X-IDJ', 1942, 'cti')), 1.885, 1e-5);
+		// The Indies guilder's peg of 7.60 to the pound, before and after the occupation (R-174).
+		for (const y of [1941, 1945]) {
+			near(amount(run(1, 'GBP', y, 'X-NIG', y, 'cti')), 7.6, 1e-4);
+			expect(run(1, 'GBP', y, 'X-NIG', y, 'cti')).toMatchObject({ tier: 'C' });
+		}
+		// Not carried across the years of occupation between them.
+		for (const y of [1942, 1943, 1944])
+			expect(run(1, 'GBP', y, 'X-NIG', y, 'cti')).toMatchObject({
+				ok: false,
+				reason: 'no-history-rate'
+			});
 		expect(run(1, 'X-IDJ', 1942, 'X-IDJ', 1945)).toMatchObject({ tier: 'D' });
 	});
 

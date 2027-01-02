@@ -1331,40 +1331,49 @@ export const PELTRY_MONEY = HOUCK(
 	259,
 	'a pound of shaved deer skin of good quality represented about twice the value of a livre'
 );
+/** What a silver dollar was worth in dollars of skins (Stoddard, who took over Upper Louisiana in 1804). */
+const SILVER_IN_PELTRY = 1.25;
+const STODDARD_PELTRY = read(
+	'Stoddard, A. (1812). Sketches, Historical and Descriptive, of Louisiana. Philadelphia: Mathew Carey, p. 282',
+	'https://archive.org/details/sketcheshistoric00stod',
+	'one silver dollar was always deemed equal to one dollar and twenty five cents in peltry'
+);
 const SOLD_FOR_MORE =
-	'That was the price at New Orleans, so in St. Louis goods cost more in skins than in coin.';
+	'That was a price in barter: a silver dollar counted as $1.25 in skins, so a pound was worth 32 cents in silver (derived). Skins brought the full 40 cents only at New Orleans.';
 export const DEERSKINS: Point[] = [
 	{
 		years: [1776, 1776],
-		value: 2.5,
+		value: 2.5 * SILVER_IN_PELTRY,
 		low: 2.5,
-		high: 5,
+		high: 5 * SILVER_IN_PELTRY,
 		tier: 'D',
 		source: 'houck-1908',
-		how: `2½ pounds to the dollar: 250 pounds paid for a house in St. Louis in 1776, which Billon reckoned as $100 in 1886, at the usual 40 cents. The poorest skins were 20 cents. ${SOLD_FOR_MORE}`,
+		how: `3⅛ pounds to the silver dollar, from 250 pounds paid for a house in St. Louis in 1776, which Billon reckoned as $100 in 1886, at the usual 40 cents. The poorest skins were 20 cents. ${SOLD_FOR_MORE}`,
 		cites: [
 			read(
 				'Billon, F. L. (1886). Annals of St. Louis in its Early Days, p. 251',
 				'https://archive.org/details/annalsofstlouisi00inbill',
 				'two hundred and fifty pounds of deer skins ($100)'
 			),
-			PELTRY_MONEY
+			PELTRY_MONEY,
+			STODDARD_PELTRY
 		],
 		alone: true
 	},
 	{
 		years: [1799, 1799],
-		value: 2.5,
+		value: 2.5 * SILVER_IN_PELTRY,
 		low: 2.5,
-		high: 5,
+		high: 5 * SILVER_IN_PELTRY,
 		tier: 'C',
 		source: 'houck-1908',
-		how: `40 cents a pound, 2½ pounds to the dollar, in the account of Upper Louisiana’s exports in 1799. Medium skins were 30 cents and poor ones 20. ${SOLD_FOR_MORE}`,
+		how: `3⅛ pounds to the silver dollar, from 40 cents a pound in the account of Upper Louisiana’s exports in 1799. Medium skins were 30 cents and poor ones 20. ${SOLD_FOR_MORE}`,
 		cites: [
 			HOUCK(238, 'each valued at forty cents per pound'),
 			HOUCK(203, 'deer skins at the rate of two and one half lbs. to the dollar'),
 			HOUCK(260, 'are taken in barter at the rate of forty cents per pound'),
-			PELTRY_MONEY
+			PELTRY_MONEY,
+			STODDARD_PELTRY
 		]
 	},
 	{

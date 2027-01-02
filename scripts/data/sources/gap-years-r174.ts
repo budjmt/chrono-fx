@@ -3301,7 +3301,7 @@ const TAEL: CrossRate[] = [
 	}
 ];
 
-// ── Puerto Rico on Mexican silver, 1879–85 ───────────────────────────────────
+// ── Puerto Rico on Mexican silver, 1879–89 ───────────────────────────────────
 const PR_ORDER = read(
 	'Navarro Zayas, Á. O. (2025). Índice documental sobre la legislación monetaria aplicable a Puerto Rico (1868–1894). Boletín de la Real Academia de la Historia 222(1), pp. 111 and 116',
 	'https://www.rah.es/wp-content/uploads/2025/06/Indice-Documental_legislacion-monetaria-aplicable-a-Puerto-Rico-1868-1894.-Angel-O.-Navarro-Zayas.pdf',
@@ -3320,14 +3320,43 @@ const PR_MEXICAN = book(
 	156,
 	'for all practical purposes the Mexican peso was the monetary unit of the country'
 );
-const PUERTO_RICO: CrossRate[] = [1879, 1880, 1881, 1882, 1883, 1884, 1885].map((year) => ({
+const PR_TELEGRAPH = read(
+	'Navarro Zayas, Á. O. (2023). Proyectos de reformas monetarias en Puerto Rico y los disturbios causados por la moneda de plata mexicana resellada (1888–1894). Boletín de la Real Academia de la Historia 220(1), pp. 107–108',
+	'https://www.rah.es/wp-content/uploads/2023/06/5_Proyectos-de-reformas-monetarias-en-Puerto-Rico-y-los-disturbios-causados-por-la-moneda-de-plata-mexicana-resellada-1888-1894_-Angel-Osvaldo-Navarro-Zayas.pdf',
+	[
+		'la Compañía Telegráfica, limitada de las Indias Occidentales y Panamá, admitiría',
+		'el peso mexicano a 75 centavos',
+		'dada la depreciación de la plata mexicana (que era la única moneda que circulaba en Puerto Rico)'
+	]
+);
+const PUERTO_RICO: CrossRate[] = Array.from({ length: 11 }, (_, i) => 1879 + i).map((year) => ({
 	id: 'X-PRP',
 	to: 'XAG',
 	year,
 	ratio: 1 / MEXICAN_DOLLAR,
 	tier: 'D',
 	source: 'kemmerer-pr-silver',
-	note: `The silver in a Mexican peso, 24.44 g, at the year’s price of silver (derived). Mexican pesos were let in from February 1879 and became the island’s money, which followed silver until their import was stopped in 1886. No exchange rate of these years was found.${year < 1881 ? ' Gold and Spanish coin were still leaving circulation.' : ''}${year > 1883 ? ' By law the peso was five pesetas, about 94 US cents, but in 1885 a Mexican one could be bought abroad for 85 centavos.' : ''} ${cited(PR_MEXICAN, PR_SILVER, PR_ORDER)}`
+	note: `The silver in a Mexican peso, 24.44 g, at the year’s price of silver (derived). Mexican pesos were let in from February 1879 and became the island’s money. No exchange rate of these years was found.${year < 1881 ? ' Gold and Spanish coin were still leaving circulation.' : ''}${year > 1883 ? ' By law the peso was five pesetas, about 94 US cents.' : ''}${year > 1883 && year < 1887 ? ' In 1885 a Mexican one could be bought abroad for 85 centavos.' : ''}${year > 1886 ? ' New Mexican coin was shut out late in 1886, but the peso still went at about its silver: 75 US cents for telegrams in June 1889, and the same as its silver on average in 1890.' : ''} ${cited(...(year > 1886 ? [PR_MEXICAN, PR_TELEGRAPH] : [PR_MEXICAN, PR_SILVER, PR_ORDER]))}`
+}));
+
+// ── North Korea’s won in the war, 1950–53 ────────────────────────────────────
+const WON_BEFORE = read(
+	'Central Intelligence Agency (1957). The Foreign Trade of North Korea 1946–56, CIA/RR 108, pp. 32–33',
+	'https://archive.org/details/cia-readingroom-document-cia-rdp79r01141a000900100002-8',
+	[
+		'North Korea has not announced an official exchange rate for the won.',
+		'1949, 100 won to US $1',
+		'which represents a crossrate of 120 won to US $1'
+	]
+);
+const WON_WAR: CrossRate[] = [1950, 1951, 1952, 1953].map((year) => ({
+	id: 'X-KPA',
+	to: 'USD',
+	year,
+	ratio: 110,
+	tier: 'E',
+	source: 'cia-north-korea-1957',
+	note: `An estimate for the war years, for which no rate was found: the middle of the CIA’s 100 won to the dollar in 1949 and 120 in 1954 (derived). No official rate was announced, and those in use in 1949 ran from 21 to 500, so this gives only the size. ${citeText(WON_BEFORE)}`
 }));
 
 export const R174_CROSS: CrossRate[] = [
@@ -3339,6 +3368,7 @@ export const R174_CROSS: CrossRate[] = [
 	...NICKEL,
 	...TAEL,
 	...PUERTO_RICO,
+	...WON_WAR,
 	...COUPON,
 	...BOLIVIA_KOREA.filter(isEarlyWon),
 	...SIAM,
@@ -3665,5 +3695,9 @@ export const R174_CITES: { label: string; cite: Citation }[] = [
 	{ label: 'GNS 1972–80', cite: GUINEA_1976 },
 	{ label: 'X-KRJ 1897–1904', cite: NICKEL_CHART },
 	{ label: 'X-CNT 1867–68', cite: SHANGHAI_1868 },
-	...[PR_MEXICAN, PR_SILVER, PR_ORDER].map((cite) => ({ label: 'X-PRP 1879–85', cite }))
+	{ label: 'X-KPA 1950–53', cite: WON_BEFORE },
+	...[PR_MEXICAN, PR_SILVER, PR_ORDER, PR_TELEGRAPH].map((cite) => ({
+		label: 'X-PRP 1879–89',
+		cite
+	}))
 ];

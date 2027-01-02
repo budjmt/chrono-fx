@@ -1595,7 +1595,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'kemmerer-pr-silver': {
 		id: 'kemmerer-pr-silver',
-		name: 'Puerto Rico’s silver standard, 1879–86 (Kemmerer, 1916)',
+		name: 'Puerto Rico’s Mexican silver from 1879 (Kemmerer, 1916)',
 		url: 'https://archive.org/details/moderncurrencyre00kemmuoft',
 		license: 'Public domain',
 		ref: {
@@ -5759,7 +5759,7 @@ export const SOURCES: Record<string, Source> = {
 			author: 'Houck, L.',
 			date: '1908',
 			title: 'A History of Missouri, vol. 2',
-			detail: 'Chicago: R. R. Donnelley, pp. 238, 259–260; with Billon 1886',
+			detail: 'Chicago: R. R. Donnelley, pp. 238, 259–260; with Billon 1886 and Stoddard 1812',
 			url: 'https://archive.org/details/historyofmissour02houc'
 		}
 	},

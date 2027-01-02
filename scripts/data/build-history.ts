@@ -863,7 +863,7 @@ const MONACO_EARLY_NOTE = `France’s consumer prices, standing in for Monaco’
 const BERMUDA_AMERICAN_NOTE = `American consumer prices, standing in for Bermuda’s: no index was kept from 1948 to 1960, and most of its imports were American. In 1962–67 the two rose within 0.7 points of each other each year. ${citeText(BERMUDA_NO_INDEX)}`;
 const BERMUDA_WARTIME_NOTE = `Bermuda’s wartime cost-of-living index: 100 in June 1939, then 158.39, 187.06 and 197.1 in the Decembers of 1945–47. 1946 and 1947 are averages of two Decembers (derived). It is joined to the index of 1961 by American prices. ${[BERMUDA_1946, BERMUDA_1947].map(citeText).join(' ')}`;
 /** Not where the gap is Japan’s occupation, which brought its own money. */
-const OCCUPIED = new Set(['HKD', 'PHP', 'X-ICP', 'X-MYD', 'X-MMR']);
+const OCCUPIED = new Set(['HKD', 'PHP', 'X-ICP', 'X-MYD', 'X-MMR', 'X-NIG']);
 const steady: string[] = [];
 
 const detections: string[] = [];

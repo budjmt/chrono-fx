@@ -2884,7 +2884,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'Puerto Rico’s money from 1879 to 1886, when Mexican silver pesos were let in and the island’s money followed the price of silver. It gives no exchange rate for those years, so the app uses the silver in the coin.'
+			'Puerto Rico’s money from 1879, when Mexican silver pesos were let in and the island’s money followed the price of silver. It gives no exchange rate before 1890, so the app uses the silver in the coin to 1889.'
 	},
 	'us-mint-gold-1933': {
 		group: 'fx',
@@ -5185,7 +5185,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'Two CIA reports of the 1950s. No official rate was announced, so they worked one out from trade recorded in two currencies, and from freight and train fares.'
+			'Two CIA reports of the 1950s. No official rate was announced, so they worked one out from trade recorded in two currencies, and from freight and train fares. The app’s 1950–53 is an estimate between their figures, rated E.'
 	},
 	'ragusa-ducat-rates': {
 		group: 'fx',

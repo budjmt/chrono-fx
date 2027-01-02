@@ -15,7 +15,7 @@
  *   these means give 1.8, 7.7 and 21.9. His last two fit December 1944 and August 1945; 7.0 fits
  *   nothing in the table. Unexplained.
  * - Rate: 1942 only, at par with the guilder, which circulated beside the notes at par in the
- *   occupation's first year (Huff, p. 88). The guilder's last rate here is 1940's, carried two years: D.
+ *   occupation's first year (Huff, p. 88). The guilder's last rate here is 1941's, carried a year: D.
  * - No monthly prices, as for Burma: the table prints quarters only.
  */
 import { monthNumber } from '../../../src/lib/domain/period.js';
@@ -43,8 +43,8 @@ const BATAVIA: [year: number, month: number, value: number][] = [
 	[1945, 8, 3197]
 ];
 
-/** Dutch guilders to the US dollar in 1940, the last year with a rate (Federal Reserve, as X-NIG's). */
-const GUILDERS_1940 = 1.87042;
+/** Indies guilders to the US dollar in 1941, the last year with a rate: 7.60 to the pound (BIS, as X-NIG's). */
+const GUILDERS_1941 = 1.885;
 
 const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 
@@ -88,16 +88,16 @@ export const ID_OCC_PRICES: { year: Year; value: number; tier: Tier; note: strin
 	}));
 })();
 
-/** Occupation guilders per US dollar in 1942: at par with the guilder of 1940 (derived). */
+/** Occupation guilders per US dollar in 1942: at par with the guilder of 1941 (derived). */
 export const ID_OCC_FX = [
 	{
 		id: 'X-IDJ',
 		to: 'USD' as const,
 		year: 1942,
-		ratio: GUILDERS_1940,
+		ratio: GUILDERS_1941,
 		source: 'huff-2020' as const,
 		tier: 'D' as Tier,
-		note: `At par with the Netherlands Indies guilder, which circulated beside the occupation notes at par in the occupation’s first year. The guilder had no market rate in 1942: its rate of 1940, ${GUILDERS_1940} to the US dollar, is carried two years. ${citeText(AT_PAR)}`
+		note: `At par with the Netherlands Indies guilder, which circulated beside the occupation notes at par in the occupation’s first year. The guilder had no market rate in 1942: its rate of 1941, ${GUILDERS_1941} to the US dollar, is carried a year. ${citeText(AT_PAR)}`
 	}
 ];
 
