@@ -7780,6 +7780,13 @@ export const BOOKS = {
 		file: '.cache/books/radic-2016.pdf',
 		offset: 12
 	},
+	'kluge-2008': {
+		citation:
+			'Kluge, B. (2008). Die Münzprägung in Brandenburg-Preußen von den Anfängen um 1150 bis zum Ende des Königreiches Preußen 1918. Das Kabinett 10, Berlin, 213–277',
+		url: 'https://www.klugenumismatik.de/pdfs/3_Brandenburg-Preussen/169a.pdf',
+		file: '.cache/books/kluge-2008.pdf',
+		offset: -212
+	},
 	'huffman-1995': {
 		citation:
 			'Huffman, J. P. (1995). Documentary Evidence of Anglo-German Currency Movement in the Central Middle Ages: Cologne and English Sterling. British Numismatic Journal, 65, 32–45',

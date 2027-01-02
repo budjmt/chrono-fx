@@ -6400,7 +6400,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'A study of the Vienna pfennig from documents. It gives a steward’s exchange of 1203 and the pfennigs to a Prague groschen from 1302. Years between are read in between.'
+			'A study of the Vienna pfennig from documents. It gives a steward’s exchange of 1203 and the pfennigs to a Prague groschen from 1302. Years between are read in between. In 1130–1299 it also stands for the German pfennig, as the middle of those known.'
 	},
 	'homan-1916': {
 		group: 'fx',
@@ -6437,7 +6437,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'E',
 		context:
-			'The pfennig of Cologne in the 12th and 13th centuries, 1.4 g at 92% silver by Spufford, quoted here. It stands for the German pfennig in 1101–1299 and for Frankfurt’s in 1160–1249, which was struck after it. Most mints’ coins held less.'
+			'The pfennig of Cologne in the 12th and 13th centuries, 1.4 g at 92% silver by Spufford, quoted here. It stands for the German pfennig in 1101–1129 and for Frankfurt’s in 1160–1249, which was struck after it. Most mints’ coins held less.'
 	},
 	'diepenbach-1940': {
 		group: 'fx',

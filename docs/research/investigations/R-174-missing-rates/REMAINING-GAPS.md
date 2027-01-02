@@ -43,7 +43,6 @@ The books named are leads, not read.
 
 | Money | Years | What would fill it |
 | --- | --- | --- |
-| `X-DEO` | 1300–1400 | A weight and fineness for a regional pfennig |
 | `X-PTR` | 1430–56 | Left to R-197 |
 | `X-IRO`, `X-INX`, `X-ING` | 224–450; before 350 BCE and 451–600; 518–50 | Dated coins with a weight, or prices |
 | `X-XSB`, `X-XBD` | 1429–1529; 1622–99 | The same |
@@ -68,7 +67,7 @@ Also off the list: _Medieval European Coinage_ 6, whose free preview (pp. 1–55
 
 | Book | For | Look for | Where |
 | --- | --- | --- | --- |
-| Kluge, _Numismatik des Mittelalters_ I (2007) | `X-DEO` 1300–1400; better figures for `X-DEF` 1160–1299 and `X-DEO` 1101–1299 | Weight and fineness of regional pfennigs | Loan: `numismatikdesmit00klug` |
+| Kluge, _Numismatik des Mittelalters_ I (2007) | `X-DEF` 1160–1299 and `X-DEO` 1101–1400, all E | Weight and fineness of regional pfennigs, pp. 71–184 | Library. archive.org doesn't lend it, and klugenumismatik.de lists it without the files |
 | Herlihy, “Pisan Coinage and the Monetary Development of Tuscany, 1150–1250”, _ANS Museum Notes_ 6 (1954), 143–168 | `X-ITP` 1155–1201, E | The silver of the first Pisan pennies | Library |
 | Kochnev, _Numizmaticheskaya istoriya Karakhanidskogo kaganata_ (2006) | `X-XEK` 1046–61, 1069–1138 | Silver in the dirham by decade | Library |
 | Hazard, _The Numismatic History of Late Medieval North Africa_ (1952) | `X-XHF` 1250–1574, now D and E | Dinar weights by ruler | Library |

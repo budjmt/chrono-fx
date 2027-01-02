@@ -7922,7 +7922,6 @@ describe('golden: old money for the map (R-166)', () => {
 		for (const [id, year] of [
 			['X-XGZ', 1650],
 			['X-XYU', -50],
-			['X-DEO', 1350],
 			['X-XMA', 1100]
 		] as const)
 			expect(run(1, id, year, 'XAG', year, 'cti').ok).toBe(false);
@@ -12377,8 +12376,14 @@ describe('golden: years the converter said had no rate (R-174, 2027-01-01)', () 
 			['X-RSM', 1430, 0.7408, 'D'],
 			['X-RSM', 1445, 0.8612, 'D'],
 			['X-RSM', 1458, 0.6394, 'E'],
-			// Cologne's pfennig of 1.4 g at 92%, and Frankfurt's at half of it.
-			['X-DEO', 1200, 1.288, 'E'],
+			// The German pfennig: Cologne's of 1.4 g at 92%, then the middle of the known ones.
+			['X-DEO', 1110, 1.288, 'E'],
+			['X-DEO', 1180, 1.0227, 'E'],
+			['X-DEO', 1225, 0.9025, 'E'],
+			['X-DEO', 1275, 0.66, 'E'],
+			['X-DEO', 1350, 0.3363, 'E'],
+			['X-DEO', 1395, 0.2565, 'E'],
+			// Frankfurt's, after Cologne's and then at half of it.
 			['X-DEF', 1200, 1.288, 'E'],
 			['X-DEF', 1270, 0.644, 'E'],
 			// Norway's penny: 0.44 g of silver, then 2 and 3 counted marks to the weighed mark.
@@ -12412,7 +12417,6 @@ describe('golden: years the converter said had no rate (R-174, 2027-01-01)', () 
 			const r = run(1, id, year, 'XAG', year, 'cti');
 			expect(r.ok && r.tier, `${id} ${year}`).toBe('E');
 		}
-		expect(run(1, 'X-DEO', 1310, 'XAG', 1310, 'cti').ok).toBe(false);
 		expect(run(1, 'X-XAH', 1100, 'XAG', 1100, 'cti').ok).toBe(false);
 	});
 });

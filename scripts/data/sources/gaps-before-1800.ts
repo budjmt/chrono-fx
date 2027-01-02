@@ -10,6 +10,7 @@
 import type { Tier, Year } from '../../../src/lib/domain/types.js';
 import { book, citeText, doc, read, wiki, type Citation } from '../cite.js';
 import type { AncientAnchor, AncientSeries } from './ancient.js';
+import { LUBECK_MARK_STANDARDS } from './before-1800.js';
 import { TROY_OUNCE } from './bullion.js';
 
 interface Found {
@@ -2159,6 +2160,26 @@ const SERBIA: Found[] = [
 const COLOGNE_PFENNIG = 1.4 * 0.92;
 const HUFFMAN = (page: number, quote: string | string[]) => book('huffman-1995', page, quote);
 const COLOGNE_WEIGHT = HUFFMAN(35, 'weighing 1.4 grams each, of silver 92% fine');
+/** Kluge on the Empire's pfennigs, read on the page images; the OCR lacks umlauts. */
+const KLUGE = (page: number, quote: string | string[]) =>
+	read(
+		`Kluge, B. (2006). Das Münzwesen des Mittelalters im Römisch-Deutschen Reich. Heiliges Römisches Reich Deutscher Nation 962 bis 1806, Essays, Dresden, p. ${page}`,
+		'https://www.klugenumismatik.de/pdfs/2_Numismatik_des_Mittelalters/160-Heiliges_Roemisches_Reich.pdf',
+		quote
+	);
+const COLOGNE_YARDSTICK = KLUGE(
+	378,
+	'der seinen Standard weitgehend hielt, ist dabei der bestimmende Maßstab gewesen, an dem sich die anderen Pfennigwährungen orientierten'
+);
+const BRANDENBURG = book('kluge-2008', 223, 'von 0,80 bis 0,90 Gramm im 12. Jahrhundert auf');
+const VIENNA_PFENNIG = LUSCHIN('pp. 305–306', 'dem Wechselgewinne auf 245');
+/** Vienna's pound in 1225, between its values of 1203 and 1302. */
+const VIENNA_1225 = VIENNA_1203 * (VIENNA_1302 / VIENNA_1203) ** (22 / 99);
+/** A pfennig of Lübeck, 192 to the mark, by the mark's standard of the year. */
+const lubeckPfennig = (year: Year) => {
+	const s = LUBECK_MARK_STANDARDS.find(({ years: [from] }) => from === year)!;
+	return { grams: s.grams / 192, source: s.source, cites: s.cites };
+};
 const HALVED = book('diepenbach-1940', 133, 'im Werte auf die Hälfte abgesunkenen einheimischen');
 const LEXICON = (quote: string) =>
 	read(
@@ -2186,19 +2207,74 @@ const counted = (
 const BEFORE_1300: Found[] = [
 	{
 		id: 'X-DEO',
-		years: [1101, 1299],
+		years: [1101, 1129],
 		grams: COLOGNE_PFENNIG,
-		low: COLOGNE_PFENNIG / 2,
+		low: 0.5,
 		high: COLOGNE_PFENNIG,
 		tier: 'E',
 		source: 'huffman-1995',
-		how: 'Cologne’s pfennig, the chief one of the Rhineland: 1.4 g at 92%, 1.29 g of silver (derived). It kept its weight and fineness through these two centuries. Most other mints’ pfennigs held less, and some had sunk to half.',
+		how: 'Cologne’s pfennig, 1.4 g at 92%, 1.29 g of silver (derived), in the last years when German pfennigs served trade over long distances. Others weighed down to about 0.5 g.',
 		cites: [
 			COLOGNE_WEIGHT,
 			HUFFMAN(34, 'the Cologne pfennig retained its weight and fineness'),
-			HALVED
+			KLUGE(373, 'die Zeit des Fernhandelsdenars 900 bis 1120/1130')
 		]
 	},
+	{
+		id: 'X-DEO',
+		years: [1130, 1200],
+		grams: VIENNA_1203 / 240,
+		low: 0.8,
+		high: COLOGNE_PFENNIG,
+		tier: 'E',
+		source: 'luschin-1876',
+		how: 'The middle of three pfennigs: Vienna’s of 1203, 1.02 g of silver (derived). Cologne’s held 1.29 g, and Brandenburg’s weighed 0.80 to 0.90 g. Each region had its own.',
+		cites: [VIENNA_PFENNIG, COLOGNE_YARDSTICK, COLOGNE_WEIGHT, BRANDENBURG]
+	},
+	{
+		id: 'X-DEO',
+		years: [1201, 1249],
+		grams: VIENNA_1225 / 240,
+		low: 0.5,
+		high: COLOGNE_PFENNIG,
+		tier: 'E',
+		source: 'luschin-1876',
+		how: 'Vienna’s pfennig, about 0.90 g of silver, read between its values of 1203 and 1302 (derived). Cologne’s held 1.29 g, and others weighed down to about 0.5 g.',
+		cites: [VIENNA_PFENNIG, COLOGNE_YARDSTICK, COLOGNE_WEIGHT]
+	},
+	{
+		id: 'X-DEO',
+		years: [1250, 1299],
+		grams: 0.66,
+		low: lubeckPfennig(1293).grams,
+		high: COLOGNE_PFENNIG,
+		tier: 'E',
+		source: 'luschin-1876',
+		how: 'The middle of four pfennigs, about 0.66 g of silver (derived): Cologne’s held 1.29 g, Vienna’s about 0.68 g, Frankfurt’s about 0.64 g and Lübeck’s about 0.48 g.',
+		cites: [VIENNA_PFENNIG, COLOGNE_WEIGHT, HALVED, ...lubeckPfennig(1293).cites]
+	},
+	...(
+		[
+			[[1300, 1314], 1305, 0.216, VIENNA_1302 / 240],
+			[[1315, 1337], 1325, 0.216, VIENNA_1328 / 240],
+			[[1338, 1364], 1350, 0.171, 100.8913 / 240],
+			[[1365, 1385], 1379, 0.165, 94.838 / 240],
+			[[1386, 1400], 1392, 0.141, 0.34]
+		] as [[Year, Year], Year, number, number][]
+	).map(([years, at, low, high]): Found => {
+		const { grams, source, cites } = lubeckPfennig(at);
+		return {
+			id: 'X-DEO',
+			years,
+			grams,
+			low,
+			high,
+			tier: 'E',
+			source,
+			how: `The middle of three pfennigs: Lübeck’s, ${grams.toFixed(2)} g of silver by its mark of 192 in ${at} (derived). Frankfurt’s held less, the low end, and Vienna’s more, the high end. Brandenburg’s weighed 0.30 to 0.40 g soon after 1400.`,
+			cites: [...cites, BRANDENBURG]
+		};
+	}),
 	{
 		id: 'X-DEF',
 		years: [1160, 1249],
@@ -2208,7 +2284,7 @@ const BEFORE_1300: Found[] = [
 		tier: 'E',
 		source: 'huffman-1995',
 		how: 'Frankfurt’s royal mint struck pfennigs after Cologne’s. They are taken to hold as much silver, 1.4 g at 92%: 1.29 g (derived). No Frankfurt coin’s weight is known here.',
-		cites: [COLOGNE_WEIGHT, HALVED]
+		cites: [COLOGNE_YARDSTICK, COLOGNE_WEIGHT, HALVED]
 	},
 	{
 		id: 'X-DEF',
