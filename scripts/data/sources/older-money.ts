@@ -2511,6 +2511,14 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 				'Arabia, like Egypt, had no silver mines, so silver was an exotic import. The earliest coins in the region were Athenian tetradrachms of the fifth century BCE.',
 				'As generations of die engravers made copies of copies, the designs deteriorated, so that the obverse head of Athena and the reverse owl become increasingly scraggly and schematic.'
 			]
+		),
+		read(
+			'Hill, G. F. (1922). Catalogue of the Greek Coins of Arabia, Mesopotamia and Persia. London: British Museum, p. xlviii (read on the page image)',
+			'https://archive.org/details/cataloguegreekco00brit',
+			[
+				'The coins of the class with which we are dealing bear nothing Sabaean or Himyarite about them save their style and the letter on the cheek of Athena',
+				'These coins must cover a fairly long period of time; for in proportion to the number of specimens known (the collections in London and Vienna provide all or nearly all of them), the number of varieties is comparatively large, at least nineteen different letters or monograms being represented; while to strike the thirty-eight specimens of the unit in the British Museum alone about twenty-nine obverse and twenty-seven reverse dies were required.'
+			]
 		)
 	],
 	[
@@ -2535,7 +2543,22 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			'CoinWeek, “Ancient Coinage of Yemen”',
 			'https://coinweek.com/coinweek-ancient-coin-series-ancient-coinage-of-yemen/',
 			[
-				'In 25 BCE, the Roman prefect of Egypt, Aelius Gallus, attempted to conquer South Arabia. He besieged Ma’rib, but was forced to withdraw when the desert climate decimated his army. Friendly trade relations with Rome followed, however, as shown by an extensive issue of coins bearing a crude image of Emperor Augustus',
+				'In 25 BCE, the Roman prefect of Egypt, Aelius Gallus, attempted to conquer South Arabia. He besieged Ma’rib, but was forced to withdraw when the desert climate decimated his army. Friendly trade relations with Rome followed, however, as shown by an extensive issue of coins bearing a crude image of Emperor Augustus'
+			]
+		),
+		read(
+			'The Periplus of the Erythraean Sea, 1st century CE, §§ 21 and 23, tr. W. H. Schoff (1912). New York: Longmans, Green, p. 30 (read on the page image)',
+			'https://archive.org/details/periplusoferythr00schouoft',
+			[
+				'there is a place by the shore called Muza, a market-town established by law',
+				'And the whole place is crowded with Arab shipowners and seafaring men, and is busy with the affairs of commerce; for they carry on a trade with the far-side coast and with Barygaza, sending their own ships there.',
+				'And after nine days more there is Saphar, the metropolis, in which lives Charibael, lawful king of two tribes, the Homerites and those living next to them, called the Sabaites; through continual embassies and gifts, he is a friend of the Emperors.'
+			]
+		),
+		read(
+			'CoinWeek, “Ancient Coinage of Yemen”',
+			'https://coinweek.com/coinweek-ancient-coin-series-ancient-coinage-of-yemen/',
+			[
 				'In the second century CE, most Himyarite coins bear a long-haired male head on each side, the obverse possibly a god, or dynastic ancestor; the reverse a ruler, with an inscription giving his name and the mint city (usually Raydan)'
 			]
 		)
@@ -2971,9 +2994,24 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		'X-XNB',
 		wiki('Nabataean coinage', [
 			'The coinage of Nabataea began under the reign of Aretas II, c. 110 – 96 BC but it was his heir Aretas III, who at the time was in control of land extending to Damascus.',
-			'The local name of the denominations are not known so the Latin denarius and Greek drachma equivalents are used interchangeably.',
 			'With a weight of roughly 4.5 grams the coins were issued by most of the kings, with the king and his wife on the obverse'
 		]),
+		read(
+			'Strabo, Geography 16.4.26, tr. H. L. Jones (1930), vol. 7. London: Heinemann, p. 367 (read on the page image)',
+			'https://archive.org/details/geographyofstrab07strauoft',
+			[
+				'The Nabataeans are a sensible people, and are so much inclined to acquire possessions that they publicly fine anyone who has diminished his possessions and also confer honours on anyone who has increased them.'
+			]
+		),
+		read(
+			'Tomb of Kamkâm at El-Ḥejra, 1 BCE or 1 CE, in Cooke, G. A. (1903). A Text-Book of North-Semitic Inscriptions. Oxford: Clarendon Press, no. 80, pp. 220–221 (read on the page images; line numbers left out)',
+			'https://archive.org/details/textbookofnorths00cookuoft',
+			[
+				'This is the tomb which Kamkâm, daughter of Wâilat, daughter of Ḥaramu, and Kulaibat her daughter made for themselves and their posterity',
+				'And may Dûshara and his throne (?), and Allât of ‘Amnad, and Manûthu, and Qaishah curse him who shall sell this tomb, or who shall buy it, or mortgage it, or give it away',
+				'and any one who shall not do according to what is written above, he shall be charged from Dûshara and Hubalu and from Manûthu with 5 curses, and to the magician (?) with a fine of a thousand sela‘s Ḥarethite'
+			]
+		),
 		LISTED.XNB
 	],
 	[

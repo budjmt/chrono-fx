@@ -8342,6 +8342,16 @@ export const HISTORIES: History[] = [
 					'Cape Verdean real',
 					'In 1865, Portuguese notes were overstamped for use in Cape Verde. In 1897, notes specifically designed for Cape Verde were introduced, in denominations of 1000, 2500 and 5000 réis. Notes for 10,000, 20,000 and 50,000 réis followed in 1909.'
 				)
+			),
+			en(
+				read(
+					'Cape Verde Islands. Handbooks prepared under the direction of the Historical Section of the Foreign Office, no. 117. London: HMSO, 1920, p. 35 (read on the page image)',
+					'https://archive.org/details/capeverdeislands00grearich',
+					[
+						'The monetary system is that of Portugal, the only local peculiarity being that the nickel coins of 100 reis and 50 reis, current in Portugal to this day notwithstanding the reform of the currency introduced by the Republic, are not current in this province. Their place is taken by an earlier silver coinage, still current but not very commonly used in Portugal.',
+						'Notes of the Bank of Portugal are accepted payable at a discount, the only paper money circulating at its face value being the note issue of the local branch of the Banco Nacional Ultramarino.'
+					]
+				)
 			)
 		]
 	},
@@ -9905,6 +9915,15 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-SUA',
 		excerpts: [
+			en(
+				read(
+					'Fisher, H. H. (1927). The Famine in Soviet Russia, 1919–1923. New York: Macmillan, p. 356, note 9 (read on the page image)',
+					'https://archive.org/details/famineinsovietru00haro',
+					[
+						'Even so, production could not keep pace with depreciation and there was a shortage of money in circulation. There were other complications. The money factories consumed huge amounts of paper and pulp which might be used as profitably for other purposes. The ruble had so depreciated that by the end of 1921 the sum of $3,000 in rubles of 50,000 or 100,000 denominations weighed from forty to eighty pounds and could be carried only in a sack.'
+					]
+				)
+			),
 			en(
 				doc('yurovsky-1925', [
 					'ordering the issue of new notes of the so-called 1922 pattern',

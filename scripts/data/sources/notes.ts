@@ -152,6 +152,22 @@ const CROAT_NOTES: Note[] = [
 				'The armed forces of Herzeg-Bosnia, the Croatian Defence Council (HVO)'
 			)
 		]
+	},
+	{
+		id: 'X-XNB',
+		text: 'The “sela‘s Ḥarethite” of the tomb inscription are silver coins of King Ḥarethath, called Aretas IV in Greek. Hill identified them with the drachms of his reign.',
+		cites: [
+			read(
+				'Hill, G. F. (1922). Catalogue of the Greek Coins of Arabia, Mesopotamia and Persia. London: British Museum, p. xxi (read on the page image)',
+				'https://archive.org/details/cataloguegreekco00brit',
+				'These ‘drachms’ are the סלעין of Aretas mentioned above.'
+			),
+			read(
+				'Cooke, G. A. (1903). A Text-Book of North-Semitic Inscriptions. Oxford: Clarendon Press, p. 221 (read on the page image)',
+				'https://archive.org/details/textbookofnorths00cookuoft',
+				'in the 9th year of Aretas iv the first half of Ṭebeth fell in B.C. 1, the second in A.D. 1.'
+			)
+		]
 	}
 ];
 /** Notes printed in the Serb-held parts of Bosnia and Croatia, at par with Yugoslavia's dinar. */

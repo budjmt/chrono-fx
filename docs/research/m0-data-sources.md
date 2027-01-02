@@ -7436,3 +7436,18 @@ Journal de Monaco and gouv.mc refuse scripts.
 - **Effect on amounts inflated from those years by local prices:** a rix-dollar of 1795 is worth 47 times what it was, one of 1818 10 times, a pound of 1850 1.9 times, and one of 1900 1.1 times (**derived**).
 - **Tier C**, one basket, more than half of it wheat; wheat of 1870–1910 is worked out from bread (p. 54). D for 1806–1810, which have no prices (p. 57).
 - **Other countries:** Clio's rates for twelve others before 1914 were tested the same way against the app's other sources. The gaps are too large to tell which price it divided by, except for 1914 on, where the rates are true ones. Colombia and China come nearer the Cape's pattern than a true rate, and the Netherlands, Australia and the United States do not.
+
+## Five short pages, three of them Arabian (R-128, 2027-01-01)
+
+| Page    | Added                                                                                                                          | Read                                                                                                   |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `X-XNB` | The Nabataeans fining anyone whose possessions shrank; a tomb's fine of a thousand "sela's Harethite", with a note on the name | Strabo 16.4.26, tr. Jones, p. 367; Cooke (1903), no. 80, pp. 220–221; Hill (1922), p. xxi: page images |
+| `X-YEH` | The port of Muza, and a king who was "a friend of the Emperors"                                                                | Periplus §§ 21 and 23, tr. Schoff (1912), p. 30, page image                                            |
+| `X-YES` | Coins that are South Arabian only in style and in the letter on Athena's cheek, and the many dies cut for them                 | Hill (1922), p. xlviii, page image                                                                     |
+| `X-CVR` | The old silver in place of Portugal's nickel, and Lisbon's notes taken only at a discount                                      | Foreign Office handbook no. 117 (1920), p. 35, page image                                              |
+| `X-SUA` | Why the notes of 1922 came: $3,000 in roubles weighed 40 to 80 pounds                                                          | Fisher (1927), p. 356, note 9, page image                                                              |
+
+- **`X-XNB`, removed:** Wikipedia's sentence that the coins' local name isn't known. Nabataean tombs fine in selas of Aretas, and Hill identifies these with the drachm.
+- **`X-SUA`:** the same note of Fisher's makes a 1923 rouble 10,000 of 1922. The decree says 100 (Yurovsky), so that part isn't quoted.
+- **`X-CVR`:** the handbook describes the islands shortly after the real ended, in 1914. It is used for what was still current.
+- **Searched without result:** Mazzarosa's history of Lucca, vol. 1 (`X-ITB`), which doesn't reach the 1780s; Stoddard, Brackenridge and Houck's Spanish Regime on deerskins as money (`X-USL`); Buchanan on the Arcot rupee (`X-INQ`); Chelmicki on Cape Verde, whose text is too garbled to search.
