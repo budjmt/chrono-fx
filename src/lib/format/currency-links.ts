@@ -251,6 +251,8 @@ const FUERTE: Record<string, CurrencyId> = {
 const ON_PAGE: Record<CurrencyId, Record<string, CurrencyId>> = {
 	// Until 1925.
 	MNT: { 'chinese dollar': 'X-CNU' },
+	// The tsar's gold ten roubles, not the Soviet note.
+	'X-AMR': { chervonets: 'X-RUE' },
 	// "1 Daric = 20 Siglos".
 	'X-XPD': { siglos: 'X-XPS' },
 	// Babylon's measure of grain, not the Gulf rupee's code.

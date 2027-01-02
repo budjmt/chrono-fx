@@ -437,8 +437,21 @@ export const GOODS_HISTORIES: Record<CurrencyId, Passage[]> = {
 	'X-BBS': [
 		en(
 			CHALMERS(46, [
+				'During the first years of the history of Barbados as a British colony, cotton and tobacco, as in other colonies in the New World at the same date, formed the staple produce',
+				'as penalties are expressed in terms of these commodities from at least 1631 onwards, it may be assumed that they formed part, if not the whole, of the circulatory medium of the infant colony.',
 				'About 1640, sugar supplanted cotton and tobacco as the staple commodity, and became the principal medium of exchange'
 			])
+		),
+		// Undated in the book; the act before it is put between 1642 and 1650.
+		en(
+			read(
+				'Acts, Passed in the Island of Barbados. From 1643, to 1762, Inclusive (1764), no. 3, “An Act concerning Morning and Evening Prayer in Families”, pp. 4–5',
+				'https://archive.org/details/bim_eighteenth-century_acts-passed-in-the-isla_barbados_1764',
+				[
+					'all Masters and Overseers of Families, have Prayers openly said or read every Morning and Evening with his Family, upon penalty of forty pounds of Sugar; the one half to the Informer, the other half to the public Treasury of this Island.',
+					'Whosoever shall Swear or Curse, whereby the Name of God is blasphemed, if a Master or Freeman, he shall forfeit for every such offence, four pounds of Sugar; if a servant, two pounds of Sugar; and if the Servant hath not wherewithal, then to be put into the Stocks.'
+				]
+			)
 		),
 		en(
 			CHALMERS(47, [

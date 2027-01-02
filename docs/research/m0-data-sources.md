@@ -6988,3 +6988,27 @@ describe the Rasulid dirham.
 
 The app attaches a section of the Wikipedia article only while a page is short, so the new quotes dropped those of `X-TZZ` and
 `X-IDJ`. Both are now chosen by name in `SECTION_FOR` (`scripts/data/build-details.ts`).
+
+## Nine more short pages (R-128, 2027-01-01)
+
+| Page    | Added                                                                                         | Read                                                                                                                                                                                                                                                                                                   |
+| ------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `X-AMR` | 600–800 million roubles printed a month; a gold ten-rouble coin from 900 to 200,000 in a year | Central Bank of Armenia, web page                                                                                                                                                                                                                                                                      |
+| `X-DMC` | The island's assembly, merchants and newspaper defeat the governor's proclamation of 1799     | Chalmers (1893), p. 74, page image; p. 73, the scan's text                                                                                                                                                                                                                                             |
+| `X-THC` | The shells' names, breakage and price about 1688; their value after the fall of Ayutthaya     | La Loubère (1693), part II, p. 73, and [Le May (1924)](https://thesiamsociety.org/knowledge-hub/uploads/research/457/665b3eb232e03.pdf), p. 194, page images                                                                                                                                           |
+| `X-YUF` | The devaluation of January 1952, and the free market before it                                | _Time_, 7 January 1952, web page                                                                                                                                                                                                                                                                       |
+| `X-YER` | The new dirham of 1335–36, the only one taken for taxes, and the peasants' flight             | al-Khazraji, translated by Redhouse, vol. II (1907), p. 52, page image                                                                                                                                                                                                                                 |
+| `X-BBS` | Fines in sugar for swearing and for missing family prayers, 1640s                             | Acts of Barbados (1764), pp. 4–5, page images. The act is undated; the one before it is put at 1642–50                                                                                                                                                                                                 |
+| `X-SVR` | The page's first quote: worn, cut silver, hard for a stranger to count                        | Dunlop (1847), pp. 322–323, page images. He writes of all Central America but Honduras                                                                                                                                                                                                                 |
+| `AOR`   | The law's own reason for the new unit; salaries "virtually symbolic" by 1996                  | Lei n.º 4/95, p. 1, page image; Angola Peace Monitor, 14 June 1996, web page                                                                                                                                                                                                                           |
+| `X-PHJ` | Barter for rice once the notes bought nothing                                                 | [Jose (1998)](https://nast.dost.gov.ph/images/pdf%20files/Publications/NAST%20Transactions/NAST%201998%20Transactions%20Volume%2020/SSD%204%20%20The%20Problem%20of%20Food%20and%20Inflation,A%20Case%20Study%20from%20the%20Japanese%20Occupation-Ricardo%20T.%20Jose%201998.pdf), p. 537, page image |
+
+La Loubère's English edition also says that "7 or 800" cowries "are hardly worth a Penny". That doesn't agree with its
+own 800 to the fuang without a value for the fuang in pence, so it isn't quoted.
+
+**Still open.** `X-ITE`: the Venice State Archive's article on the "patriotic money" of 1848–49
+([Alongi, 2020](https://www.filodiritto.com/la-moneta-patriottica-della-repubblica-di-san-marco)) tells its story well,
+but the notes are in _lire correnti_, and which lira that was has not been settled. Evidence for the
+Japanese Oceanian pound (how islanders met the notes) was not found: Robinson's _Villagers at War_ is the next lead, but
+core.ac.uk refuses scripts. Also refusing scripts: iris.uniroma1.it, dw.angonet.org, thenewhumanitarian.org and the
+Refworld web archive.

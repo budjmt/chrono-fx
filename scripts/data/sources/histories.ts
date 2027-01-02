@@ -942,6 +942,15 @@ export const HISTORIES: History[] = [
 					'This currency had absolutely no backing whatsoever and was issued by the Japanese army in payment for goods and property which it requisitioned.',
 					'toward the end of the year, this money was practically worthless.'
 				])
+			),
+			en(
+				read(
+					'Jose, R. T. (1998). The Problem of Food and Inflation: A Case Study from the Japanese Occupation. Transactions of the National Academy of Science and Technology (Philippines) 20, p. 537',
+					'https://nast.dost.gov.ph/images/pdf%20files/Publications/NAST%20Transactions/NAST%201998%20Transactions%20Volume%2020/SSD%204%20%20The%20Problem%20of%20Food%20and%20Inflation,A%20Case%20Study%20from%20the%20Japanese%20Occupation-Ricardo%20T.%20Jose%201998.pdf',
+					[
+						'When inflation became so bad that the Japanese-printed money had almost no value, those who needed rice bartered furniture, jewelry, clothes, and anything of value just to survive. Others stole rides aboard the few trains and jumped off with their rice sacks before reaching Tutuban station where the checkpoints were.'
+					]
+				)
 			)
 		]
 	},
@@ -1468,6 +1477,22 @@ export const HISTORIES: History[] = [
 		]
 	},
 	{
+		id: 'X-SVR',
+		excerpts: [
+			en(
+				read(
+					'Dunlop, R. G. (1847). Travels in Central America. London: Longman, pp. 322–323',
+					'https://archive.org/details/travelsincentral00dunl',
+					[
+						'The current money of Central America, with the exception of Honduras, is nearly the same as the Spaniards left it',
+						'It consists principally of pieces of silver rudely cut and stamped, of the value of from one half to four reals; it is rather finer than the current hard dollars, but from long use the coin, especially the smaller pieces, have lost a great part of their weight',
+						'It is also most embarrassing for a stranger to count any large amount, or even distinguish the different values.'
+					]
+				)
+			)
+		]
+	},
+	{
 		id: 'X-DMC',
 		excerpts: [
 			en(
@@ -1480,6 +1505,17 @@ export const HISTORIES: History[] = [
 						'for the purpose of having a piece not exceeding 2 dwts. cut out of the centre of each dollar.',
 						'The piece cut out is a scolloped round; on one side of each the letter D is stamped within a circle.',
 						'Dominica, following the lead of the Windward Islands, adopted for the uncut, or “round” dollar, the enhanced rating of 10s. 6d.'
+					]
+				)
+			),
+			en(
+				read(
+					'Chalmers, R. (1893). A History of Currency in the British Colonies. London: HMSO, pp. 73–74',
+					'https://archive.org/details/historyofcurrenc00chaluoft',
+					[
+						'The action taken by Martinique and Dominica was severely censured from home, and the Governors were instructed to restore the original currency. The Governor of Dominica, misunderstanding his instructions, issued on 30th January 1799 a proclamation in which, with fancy weights, he embodied the earlier ratings of the common coins of the Island',
+						'On 20th February a strong remonstrance was addressed to the Governor by the Assembly',
+						'The merchants went further; two days after the Assembly’s remonstrance they agreed in public meeting to pay and receive money at the rates prescribed not by the Governor’s Proclamation, but by the Island Act; and the “Dominica Journal” counselled the vigorous boycott of dissentients (as having “sinister motives in view”). Thus the Proclamation became a dead letter.'
 					]
 				)
 			)
@@ -4028,6 +4064,16 @@ export const HISTORIES: History[] = [
 	{
 		id: 'AOR',
 		excerpts: [
+			// The law's own reason for the new unit.
+			pt(
+				read(
+					'Angola, Lei n.º 4/95, de 1 de Julho, Diário da República, I série, n.º 26, preamble',
+					'https://files.lex.ao/assembleia-nacional/1995/lei-n-o-4-95-de-01-de-julho/download/lei-n-o-4-95-de-01-de-julho_assembleia-nacional_lex-ao.pdf',
+					[
+						'Os elevados índices de inflacção registados no nosso País têm provocado dificuldades nas transacções comerciais, pela necessidade de movimentação de grandes quantidades de massa monetária na realização das diversas operações'
+					]
+				)
+			),
 			en(
 				wiki(
 					'Angolan kwanza',
@@ -4038,6 +4084,15 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Angolan kwanza',
 					'Despite the exchange rate, such was the low value of the old kwanza that the smallest denomination of banknote issued was 1000 kwanzas reajustados.'
+				)
+			),
+			en(
+				read(
+					'Angola Peace Monitor, vol. II, no. 10, 14 June 1996',
+					'https://reliefweb.int/report/angola/angola-peace-monitor-issue-no10-volii-14-jun-1996',
+					[
+						'President Dos Santos drew a grim picture of the social crisis, pointing out that "most salaries have become virtually symbolic, notably salaries in the civil service"'
+					]
 				)
 			),
 			en(
@@ -4200,6 +4255,15 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Yugoslav dinar',
 					'The dinar was initially pegged to the US dollar at a rate of 50 dinara to the dollar. By 1955, the peg had been depreciated to 300 dinars to the dollar, but this was only applicable to a limited number of transactions.'
+				)
+			),
+			en(
+				read(
+					'“Yugoslavia: Dinar Devalued”, Time, 7 January 1952',
+					'https://time.com/archive/6618097/yugoslavia-dinar-devalued',
+					[
+						'Marshal Tito’s government took a step toward making its money honest. It announced last week that the Yugoslav dinar, pegged at a phony rate of 50 to $1 while its free market value dropped as low as 700 to $1, was being devalued to a rate of 300 to $1.'
+					]
 				)
 			)
 		]
@@ -11382,6 +11446,17 @@ export const HISTORIES: History[] = [
 				wiki('Armenian ruble', [
 					'Provisional cheques were issued by the First Republic of Armenia in denominations of 5, 10, 25, 50, 100, 250, 500, 1,000, 5,000, and 10,000 rubles. Most were quite crudely printed with mostly Russian text. However, three actual banknotes in denominations of 50, 100 and 250 rubles were printed in the UK by Waterlow and Sons Ltd. The notes were designed by artists Arshak Fetvadjian and Hakob Kojoyan.'
 				])
+			),
+			en(
+				read(
+					'Central Bank of Armenia, “Armenian Notes and Coins”',
+					'https://www.cba.am/en/SitePages/acharmeniannotescoins.aspx',
+					[
+						'“The Government covered growing public expenditures by issuing banknotes, the printing machine was functioning smoothly and quickly, printing 600-800 million rubles monthly.',
+						'Food prices grew at an abnormal rate”, Prime Minister Simon Vratsyan wrote.',
+						'Whereas in the summer of 1919 the gold chervonets of Russian Empire (10 rubles) was estimated to amount to 900 rubles in checks, the next summer it was already worth 200000 rubles.'
+					]
+				)
 			)
 		]
 	},

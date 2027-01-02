@@ -2277,6 +2277,14 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 				'All Rasulid dirhams can be classified into types based on the geometric frame surrounding the central fields on both obverse and reverse.'
 			]
 		),
+		read(
+			'Al-Khazraji (d. 1410), The Pearl-Strings; a History of the Resúliyy Dynasty of Yemen, trans. J. W. Redhouse (1907), vol. II, p. 52',
+			'https://archive.org/details/pearlstringsahi01browgoog',
+			[
+				'in this year the new silver coin, the Riyáhiyy dirhem, was issued, the Sultan commanding that in all the revenue receipts no other than this new dirhem should be accepted from either the peasantry or the merchants. The peasantry suffered loss through this.',
+				'A part of them took to flight, while a few had the fortitude to remain.'
+			]
+		),
 		wiki(
 			'Rasulid dynasty',
 			"The Rasulid state nurtured Yemen's commercial links with India and the Far East. They profited greatly by the Red Sea transit trade via Aden and Zabid."
@@ -2303,12 +2311,26 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			'contain many references to cowries, from which it is certain that cowries were not just ornamental, but were a currency used for purchase and sale, as well as serving as a store of wealth'
 		),
 		read(
+			'La Loubère, S. de (1693). A New Historical Relation of the Kingdom of Siam. London, part II, p. 73',
+			'https://archive.org/details/bub_gb_RvpBAQAAMAAJ',
+			[
+				'The base Coin at Siam is no other than those little Shells I have already mentioned',
+				'The Europeans which are at Siam do call them Coris, and the Siameses Bia.',
+				'It breaks much in the use; and as there is less of it, it is more worth in respect to the Silver Money; as likewise it lowers its price when there arrives any considerable cargo by any Ship: for it is a kind of Merchandise.'
+			]
+		),
+		read(
 			'History of Ayutthaya, “Ayutthayan Currency”',
 			'https://www.ayutthaya-history.com/Misc_Currency1.html',
 			[
 				'Next to coins which were merely used by the traders, common people widely used cowry shells as currency to buy daily commodities.',
 				'With 5 to 20 of these shells, or even with less, the people may buy on the market sufficient supplies for one day'
 			]
+		),
+		read(
+			'Le May, R. S. (1924). The Coinage of Siam: The Coins of the Bangkok Dynasty, 1782–1924. Journal of the Siam Society, p. 194',
+			'https://thesiamsociety.org/knowledge-hub/uploads/research/457/665b3eb232e03.pdf',
+			'After the fall of the Ayuthia Dynasty the value of ‘Bia’ rose to 200 to the Fuang on account of the troublous times, but later on it fell again and fluctuated between 800 and 1,300, according to the quantity available in the market.'
 		)
 	],
 	[
