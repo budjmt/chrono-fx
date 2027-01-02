@@ -7132,6 +7132,27 @@ Read on the page images for the baht and Uganda's ministry; the mark's figure is
 - **Uganda's other years:** 1981–85 and 1990 keep the official rate. The auction of 1982–84 sold dollars to private buyers, and the gap in 1985 and 1990 was 50 to 63%. Exchange bureaus were legal from July 1990. So the rate falls from 599 in 1989 to 429 in 1990. 1973–74 keep it too: no account of those years was found.
 - **Rhodesia 1976–78 keeps the official rate.** [Nyamunda's thesis](https://scholar.ufs.ac.za/bitstreams/670820b0-1f6f-44f5-a156-794607322240/download) (2015) describes importers competing for licences at the official rate, and gives no market rate or share.
 
+### Kabul's free market, 1985–2001, and Liberia in 2025 (2027-01-01, R-174)
+
+Table 7 of the FAO paper was read on the page images. The IMF's and the CIA's figures are from the texts, and Liberia's from the PDF's text.
+
+| Code  | Years     | To the dollar                                  | Was               | Tier | Source                                                                                                                                                  |
+| ----- | --------- | ---------------------------------------------- | ----------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `AFA` | 1985–90   | 136.9, 148.4, 178.8, 219.6, 320.5, 553.8       | 50.6              | D    | The IMF's yearly reports on exchange restrictions: averages of the rates at the ends of two years (derived)                                             |
+| `AFA` | 1991      | 850                                            | 50.6              | D    | CIA World Factbook 1995                                                                                                                                 |
+| `AFA` | 1992      | 1,202.5                                        | 50.6              | D    | The IMF's reports, as for 1985–90                                                                                                                       |
+| `AFA` | 1993–95   | 1,459.5, 3,647, 6,800                          | 50.6, none, 1,000 | D    | CIA World Factbooks 1995 and 1999, and for January 1996 the FAO paper: between two dates (derived)                                                      |
+| `AFA` | 1996–2001 | 14,150, 23,483, 35,831, 45,206, 61,964, 64,637 | 2,500, then 3,000 | C    | [Maletta (FAO, 2002)](https://ageconsearch.umn.edu/record/289100/files/a-ae033t.pdf), table 7, pp. 24–25: months, averaged                              |
+| `LRD` | 2025      | 192.94                                         | none              | A    | [Central Bank of Liberia](https://cbl.org.lr/sites/default/files/documents/CENTRAL%20BANK%20OF%20LIBERIA%20ANNUAL%20REPORT%202025.pdf), table 14, p. 49 |
+
+- **Why the free market:** it was legal. The IMF's report of 1986 (p. 77) says exchange for private imports "has to be acquired in the bazaar market", and that of 1991 (p. 3) that the official rate covered "no more than 10 percent of convertible currency transactions". This answers the question R-106 left open, a yearly free-market series.
+- **Bazaar and commercial rates:** the year ends of 1985–87 are the bazaar's. From 1988 the reports print only the commercial rate. It was kept within about 2% of the bazaar's from December 1989 to February 1991. After that it was held at 734 while the bazaar's rose, so 1991 uses the Factbook's figure instead.
+- **1994 is rough.** The rate rose 3.7 times between the two Januaries, so the geometric mean is used. The mean of the two would be 4,450.
+- **Conflicts:** the Factbook has 17,000 in December 1996 and 4,750 in February 1999, where the FAO paper has 22,000 and 45,000. The second looks like a slipped digit. Its 1991 edition has 586 in March 1991, below the commercial rate, and its 1995 edition has 700 for 1989–90.
+- **The north** used afghanis of its own issue from 1996, worth about half as much. They aren't in the app.
+- **1981–84 keep the official rate.** The bazaar's was "more depreciated" (IMF 1983–85), but no figure was found, so the step from 1984 to 1985 is partly a change of rate. A second official market stood at 55 to 56.25 at the end of 1984.
+- **Liberia:** the twelve monthly averages in the bank's Financial Statistics for 2026 (table 1.5, p. 17) give the same 192.94.
+
 ## Six more short pages, second batch (R-128, 2027-01-01)
 
 | Page    | Added                                                                                                     | Read                                                       |

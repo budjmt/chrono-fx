@@ -5369,6 +5369,19 @@ export const BOOKS = {
 		file: '.cache/books/stryker-1990.pdf',
 		offset: 14
 	},
+	'maletta-2002': {
+		citation:
+			'Maletta, H. (2002). Wages of War, Wages of Peace: Food prices and unskilled labour pay in Afghanistan, 1996–2002. FAO',
+		url: 'https://ageconsearch.umn.edu/record/289100/files/a-ae033t.pdf',
+		file: '.cache/research/R-174/op2/fao1.pdf',
+		offset: 2
+	},
+	'cbl-ar-2025': {
+		citation: 'Central Bank of Liberia (2026). Annual Report 2025',
+		url: 'https://cbl.org.lr/sites/default/files/documents/CENTRAL%20BANK%20OF%20LIBERIA%20ANNUAL%20REPORT%202025.pdf',
+		file: '.cache/research/R-174/op2/lr25.pdf',
+		offset: 14
+	},
 	'buxton-1926': {
 		citation: 'Buxton, H. (1926). Trans-Caucasia. London: The Faith Press',
 		url: 'https://archive.org/details/transcaucasia00buxtuoft',

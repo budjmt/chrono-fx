@@ -1909,6 +1909,157 @@ const KABUL: CrossRate[] = [
 		};
 	})
 ];
+/**
+ * Kabul's bazaar from 1985: year-end rates in the IMF's reports, dates in the CIA's Factbooks, and from 1996 the
+ * World Food Programme's weekly collection. Private importers and travellers had to use it. Before 1985 only
+ * that it was dearer than the official rate is known.
+ */
+const KABUL_1985 = book(
+	'imf-areaer-1986',
+	77,
+	'imports by the private sector has to be acquired in the bazaar market'
+);
+const KABUL_1990 = book(
+	'imf-areaer-1991',
+	3,
+	'applies to no more than 10 percent of convertible currency transactions'
+);
+const KABUL_ENDS: [year: number, rate: number, cite: Citation][] = [
+	[1985, 136.88, book('imf-areaer-1986', 77, 'the bazaar rate was Af 136.88')],
+	[1986, 160, book('imf-areaer-1987', 67, 'the bazaar rate was Af 160')],
+	[1987, 197.63, book('imf-areaer-1988', 63, 'the money-bazaar rate was Af 197.63')],
+	// From 1988 the commercial rate, near the bazaar's: the middle of buying and selling.
+	[1988, 241.5, book('imf-areaer-1989', 3, 'the commercial bank rate was Af 241.00')],
+	[1989, 399.5, book('imf-areaer-1990', 3, 'the commercial bank rate was Af 399.00')],
+	[1990, 708, book('imf-areaer-1991', 3, 'the commercial rate was Af 707.5')],
+	[1991, 1452.5, book('imf-areaer-1992', 3, 'the commercial rate was Af 1,455.00')],
+	[1992, 952.5, book('imf-areaer-1993', 3, 'were Af 950.00 and Af 955.00')]
+];
+const KABUL_CIA_1995 = factbook(
+	1995,
+	'Afghanistan',
+	'1,900 (January 1994), 1,019 (March 1993), 850 (1991), 700 (1989-90), 220 (1988-89)'
+);
+const KABUL_CIA_1999 = factbook(
+	1999,
+	'Afghanistan',
+	'7,000 (January 1995), 1,900 (January 1994), 1,019 (March 1993)'
+);
+const KABUL_OFFICIAL_1994 = book(
+	'imf-areaer-1995',
+	3,
+	'the official buying and selling exchange rates for the U.S. dollar were Af 1,000 and Af 1,025'
+);
+const KABUL_OFFICIAL_1996 = factbook(
+	1999,
+	'Afghanistan',
+	'finally became fixed again at 3,000.00 per dollar on April 1996'
+);
+const KABUL_WFP = (page: number, quote: string): Citation => book('maletta-2002', page, quote);
+/** Kabul's monthly rates: table 7. None for February or from October to December 1998. */
+export const KABUL_MONTHS_90S: Record<number, number[]> = {
+	1996: [
+		6600, 7000, 10_000, 11_000, 12_000, 12_500, 15_600, 18_500, 17_800, 17_000, 19_800, 22_000
+	],
+	1997: [
+		24_400, 23_200, 21_100, 22_700, 24_500, 22_100, 22_100, 22_800, 23_450, 22_900, 25_650, 26_900
+	],
+	1998: [30_350, 34_800, 34_000, 36_000, 40_000, 36_000, 37_000, 38_500],
+	1999: [
+		41_233, 45_000, 44_025, 43_675, 42_675, 43_450, 44_400, 44_500, 45_300, 47_488, 50_050, 50_675
+	],
+	2000: [
+		53_450, 54_275, 55_075, 61_000, 60_920, 68_400, 62_562, 62_420, 61_667, 63_875, 68_300, 71_625
+	],
+	2001: [
+		77_268, 80_151, 77_670, 77_300, 74_080, 70_575, 70_500, 72_112, 65_333, 42_500, 39_850, 28_300
+	]
+};
+const KABUL_LATER: CrossRate[] = [
+	...KABUL_ENDS.filter(([year]) => year !== 1991).map(([year, rate, cite]): CrossRate => {
+		const before = KABUL_ENDS.find(([y]) => y === year - 1);
+		const market =
+			year < 1988
+				? 'The legal free market in Kabul’s bazaar'
+				: year === 1988
+					? 'The free market’s rate, from the bazaar’s and the commercial banks’ near it'
+					: 'The commercial rate, set near the bazaar’s';
+		const when = before
+			? `the average of the rates at the end of ${year - 1} and of ${year} (derived)`
+			: 'at the end of the year, the only date known';
+		return {
+			id: 'AFA',
+			to: 'USD',
+			year,
+			ratio: before ? mean([before[1], rate]) : rate,
+			tier: 'D',
+			source: 'imf-kabul-bazaar',
+			note: `${market}: ${when}. The official rate was about 50.6. ${year < 1989 ? 'Private importers had to buy their dollars in the bazaar.' : 'By the end of 1990 it covered a tenth of dealings at most.'} ${cited(...(before ? [before[2]] : []), cite, year < 1989 ? KABUL_1985 : KABUL_1990)}`
+		};
+	}),
+	{
+		id: 'AFA',
+		to: 'USD',
+		year: 1991,
+		ratio: 850,
+		tier: 'D',
+		source: 'cia-factbook-1995',
+		note: `The free market’s rate in Kabul, without a date in the year. The government’s commercial rate was held at 734 from February and was about 1,450 at the end of the year. The official rate was about 50.6. ${cited(KABUL_CIA_1995, KABUL_ENDS[6]![2])}`
+	},
+	{
+		id: 'AFA',
+		to: 'USD',
+		year: 1993,
+		ratio: mean([1019, 1900]),
+		tier: 'D',
+		source: 'cia-factbook-1995',
+		note: `The free market’s rate in Kabul: halfway between 1,019 in March 1993 and 1,900 in January 1994 (derived). The official rate was about 50.6. ${cited(KABUL_CIA_1995)}`
+	},
+	{
+		id: 'AFA',
+		to: 'USD',
+		year: 1994,
+		ratio: Math.sqrt(1900 * 7000),
+		tier: 'D',
+		source: 'cia-factbook-1995',
+		note: `A rough estimate of the free market’s rate in Kabul: the geometric mean of 1,900 in January 1994 and 7,000 in January 1995 (derived). The official rate went from about 50 to 1,000 during the year. ${cited(KABUL_CIA_1999, KABUL_OFFICIAL_1994)}`
+	},
+	{
+		id: 'AFA',
+		to: 'USD',
+		year: 1995,
+		ratio: mean([7000, 6600]),
+		tier: 'D',
+		source: 'cia-factbook-1995',
+		note: `The free market’s rate in Kabul: halfway between 7,000 in January 1995 and 6,600 in January 1996 (derived). The official rate was 1,000. ${cited(KABUL_CIA_1999, KABUL_WFP(24, 'Exchange rates, 1996-2002 (Afghanis to the US dollar)'), KABUL_OFFICIAL_1994)}`
+	},
+	...Object.entries(KABUL_MONTHS_90S).map(([y, months]): CrossRate => {
+		const year = Number(y);
+		return {
+			id: 'AFA',
+			to: 'USD',
+			year,
+			ratio: mean(months),
+			tier: 'C',
+			source: 'maletta-2002',
+			note: `The money changers’ rate in Kabul, the average of ${months.length === 12 ? 'the' : 'eight'} months (derived). The official rate was ${year === 1996 ? '1,000, and 3,000 from April' : '3,000'}. ${year > 1996 ? 'In the north a separate issue of afghanis was worth about half as much. ' : ''}${cited(
+				KABUL_WFP(year < 2000 ? 24 : 25, 'Exchange rates, 1996-2002 (Afghanis to the US dollar)'),
+				KABUL_OFFICIAL_1996
+			)}`
+		};
+	})
+];
+/** Liberia's central bank for 2025, which the databases don't have yet. */
+const LIBERIA_2025_CITE = book('cbl-ar-2025', 49, 'LRD 191.31 192.94');
+const LIBERIA_2025: CrossRate = {
+	id: 'LRD',
+	to: 'USD',
+	year: 2025,
+	ratio: 192.94,
+	tier: 'A',
+	source: 'cbl-ar-2025',
+	note: `The central bank’s average for the year. ${cited(LIBERIA_2025_CITE)}`
+};
 /** The peso in 1961: a quarter of an exporter's dollars at 2.00 and the rest at the free rate of 3.00. */
 const PESO_1961: CrossRate = {
 	id: 'PHP',
@@ -2190,6 +2341,7 @@ export const R174_REPLACE: CrossRate[] = [
 	...BOLIVIA_KOREA_KNOWN,
 	...CHILE_BOLIVIA_SURINAME.filter((p) => p.year > 1945),
 	...KABUL.filter((p) => p.year > 1954),
+	...KABUL_LATER.filter((p) => p.year < 1994),
 	PESO_1961,
 	...EGYPT_70S,
 	...SRI_LANKA,
@@ -3046,6 +3198,8 @@ const COUPON: CrossRate[] = [
 export const R174_CROSS: CrossRate[] = [
 	...CHILE_BOLIVIA_SURINAME.filter((p) => p.year === 1945),
 	...KABUL.filter((p) => p.year < 1955),
+	...KABUL_LATER.filter((p) => p.year > 1993),
+	LIBERIA_2025,
 	...COUPON,
 	...BOLIVIA_KOREA.filter(isEarlyWon),
 	...SIAM,

@@ -9258,16 +9258,9 @@ describe('golden: the remaining Asian gaps and the afghani (R-013, R-106, 2026-1
 		for (const [y, v] of [
 			[1952, 16.8],
 			[1977, 45],
-			[1985, 50.6],
-			[1993, 50.6],
-			[1995, 1000],
-			[1996, 2500],
-			[2001, 3000]
+			[1984, 50.6]
 		] as const)
 			near(rate('AFA', y).value, v, 1e-4);
-		expect(rate('AFA', 1998).tier).toBe('C');
-		// The day in 1994 when the rate went from 50 to 1,000 isn't known.
-		expect(run(1, 'AFA', 1994, 'USD', 1994, 'cti').ok).toBe(false);
 	});
 
 	it('the pataca at par with the Hong Kong dollar, 1936–41 and 1946–49 (R-107)', () => {
@@ -10943,6 +10936,28 @@ describe('golden: currencies named in other currencies’ articles (2026-12-21)'
 		near(rate('DJF', 'X-FRR', 1947), 1 / 1.7, 1e-3);
 		near(rate('DJF', 'USD', 1948), 126, 1e-3);
 		near(rate('DJF', 'USD', 1949), 214.392, 1e-3);
+	});
+
+	it('uses Kabul’s free market from 1985, and Liberia’s central bank for 2025 (R-174)', () => {
+		for (const [y, v, tier] of [
+			[1985, 136.88, 'D'], // was the official 50.6, as to 1993
+			[1986, 148.44, 'D'],
+			[1988, 219.565, 'D'],
+			[1990, 553.75, 'D'],
+			[1991, 850, 'D'],
+			[1992, 1202.5, 'D'],
+			[1993, 1459.5, 'D'],
+			[1994, 3646.92, 'D'], // had none
+			[1995, 6800, 'D'], // was the official 1,000
+			[1996, 14_150, 'C'],
+			[1998, 35_831.25, 'C'], // was the official 3,000
+			[2001, 64_636.6, 'C']
+		] as const) {
+			near(rate('AFA', 'USD', y), v, 1e-4);
+			expect(run(1, 'USD', y, 'AFA', y, 'cti')).toMatchObject({ tier });
+		}
+		near(rate('LRD', 'USD', 2025), 192.94, 1e-5);
+		expect(run(1, 'USD', 2025, 'LRD', 2025, 'cti')).toMatchObject({ tier: 'A' });
 	});
 
 	it('uses Kabul’s legal bazaar, and what Philippine exporters got (R-174)', () => {

@@ -2733,6 +2733,63 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://history.state.gov/historicaldocuments/frus1947v04/d568'
 		}
 	},
+	'imf-kabul-bazaar': {
+		id: 'imf-kabul-bazaar',
+		name: 'IMF, Annual Reports on Exchange Arrangements and Exchange Restrictions 1986–1993: the afghani in Kabul’s bazaar and at its commercial banks',
+		url: 'https://www.imf.org/en/Publications/Annual-Report-on-Exchange-Arrangements-and-Exchange-Restrictions',
+		license: 'IMF publications; figures cited',
+		ref: {
+			type: 'report',
+			author: 'International Monetary Fund',
+			date: '1986',
+			title: 'Annual report on exchange arrangements and exchange restrictions',
+			detail: '1986 to 1993, “Afghanistan”',
+			url: 'https://www.imf.org/en/Publications/Annual-Report-on-Exchange-Arrangements-and-Exchange-Restrictions'
+		}
+	},
+	'maletta-2002': {
+		id: 'maletta-2002',
+		name: 'Maletta (2002), Wages of War, Wages of Peace (FAO), table 7: afghanis per dollar in Kabul, by month, 1996–2001',
+		url: 'https://ageconsearch.umn.edu/record/289100/files/a-ae033t.pdf',
+		license: 'FAO discussion paper; figures cited with attribution',
+		ref: {
+			type: 'report',
+			author: 'Maletta, Hector',
+			date: '2002',
+			title:
+				'Wages of war, wages of peace: Food prices and unskilled labour pay in Afghanistan, 1996–2002',
+			detail: 'table 7, pp. 24–25',
+			url: 'https://ageconsearch.umn.edu/record/289100/files/a-ae033t.pdf'
+		}
+	},
+	'cbl-ar-2025': {
+		id: 'cbl-ar-2025',
+		name: 'Central Bank of Liberia, Annual Report 2025, table 14: the Liberian dollar’s average in 2025',
+		url: 'https://cbl.org.lr/sites/default/files/documents/CENTRAL%20BANK%20OF%20LIBERIA%20ANNUAL%20REPORT%202025.pdf',
+		license: 'Central Bank of Liberia publication; figure cited',
+		ref: {
+			type: 'report',
+			author: 'Central Bank of Liberia',
+			date: '2026',
+			title: 'Annual report 2025',
+			detail: 'table 14, p. 49',
+			url: 'https://cbl.org.lr/sites/default/files/documents/CENTRAL%20BANK%20OF%20LIBERIA%20ANNUAL%20REPORT%202025.pdf'
+		}
+	},
+	'cia-factbook-1995': {
+		id: 'cia-factbook-1995',
+		name: 'CIA World Factbook 1995 and 1999 (Afghanistan’s free market rates)',
+		url: 'https://www.gutenberg.org/ebooks/571',
+		license: 'Public domain (US Government work)',
+		ref: {
+			type: 'book',
+			author: 'Central Intelligence Agency',
+			date: '1995',
+			title: 'The World Factbook 1995',
+			detail: '“Afghanistan”, exchange rates; also the 1999 edition',
+			url: 'https://www.gutenberg.org/ebooks/571'
+		}
+	},
 	'cia-factbook-1991': {
 		id: 'cia-factbook-1991',
 		name: 'CIA World Factbook 1991 (Egypt’s exchange rates)',

@@ -4761,6 +4761,29 @@ export const CONTEXT: Record<
 		tier: 'D',
 		context: 'The US embassy in Belgrade on what dinars cost outside the country in July 1947.'
 	},
+	'imf-kabul-bazaar': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The afghani in Kabul’s bazaar, a legal free market, and at the commercial banks’ rate near it. The IMF’s reports give each once a year, at its end, so the yearly figures are averages of two dates.'
+	},
+	'maletta-2002': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The afghani’s monthly rate in Kabul from 1996 to 2001. The World Food Programme collected it each week with the prices of food, and an FAO paper printed it.'
+	},
+	'cbl-ar-2025': {
+		group: 'fx',
+		tier: 'A',
+		context: 'The Liberian dollar’s average in 2025, from the country’s central bank.'
+	},
+	'cia-factbook-1995': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The afghani on Kabul’s free market in 1991 and from 1993 to 1995. The Factbook gives one date for each of these years at most, so the yearly figures are rough.'
+	},
 	'cia-factbook-1991': {
 		group: 'fx',
 		tier: 'C',
