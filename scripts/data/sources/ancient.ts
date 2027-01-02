@@ -4194,6 +4194,8 @@ export interface AncientSeries {
 		| 'XAU'
 		| 'USD'
 		| 'GBP'
+		| 'EUR'
+		| 'BRL'
 		| 'SUR'
 		| 'X-XRD'
 		| 'X-XRS'
