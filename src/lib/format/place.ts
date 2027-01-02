@@ -6,11 +6,11 @@ const WITH_ARTICLE =
 export const inSentence = (name: string): string =>
 	WITH_ARTICLE.test(name) ? `the ${name}` : name;
 
-/** A region's name for a small label, its compass point as a letter: "W Asia", "SE Asia". */
+/** A region's name for a small label, its direction as a letter: "W Asia", "SE Asia", "C America". */
 export const shortRegion = (name: string): string =>
 	name
 		.replace(
 			/^(North|South)(east|west)(ern)? /,
 			(_, a: string, b: string) => `${a[0]}${b[0]!.toUpperCase()} `
 		)
-		.replace(/^(North|South|East|West)(ern)? /, (_, a: string) => `${a[0]} `);
+		.replace(/^(North|South|East|West|Central)(ern)? /, (_, a: string) => `${a[0]} `);

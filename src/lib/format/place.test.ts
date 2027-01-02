@@ -7,7 +7,7 @@ it('gives places the article they take in a sentence', () => {
 	).toEqual(['the United States', 'the Netherlands', 'the Solomon Islands', 'India', 'Dominica']);
 });
 
-it('shortens compass points for small labels', () => {
+it('shortens a region’s direction for small labels', () => {
 	expect(
 		[
 			'Northern America',
@@ -16,5 +16,5 @@ it('shortens compass points for small labels', () => {
 			'Central America',
 			'Southern Africa'
 		].map(shortRegion)
-	).toEqual(['N America', 'W Asia', 'SE Asia', 'Central America', 'S Africa']);
+	).toEqual(['N America', 'W Asia', 'SE Asia', 'C America', 'S Africa']);
 });
