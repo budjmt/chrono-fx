@@ -692,8 +692,8 @@ PARS['X-BMC'] = [
  * Act that made sterling its money of account (p. 78). Montserrat shared the Leewards' 9s dollar
  * and £7 4s doubloon, 2.25, and converted at £225 to £100. Dominica took the 9s dollar in 1798
  * (2.25), later the Windward rating, and the proclamation of 1840 rated its doubloon at £8 (2.5),
- * its conversion rate of £250 to £100; when the rating rose is not dated, so the years between
- * are bridged at E. The Virgin Islands kept the old 8s 3d dollar; the proclamation of 29 July
+ * its conversion rate of £250 to £100; when the rating rose is not dated. Kelly still has 9s in 1821
+ * (R-174), so 1822–1824 are bridged at E. The Virgin Islands kept the old 8s 3d dollar; the proclamation of 29 July
  * 1839 rated the doubloon at £6 8s (2.0), its conversion rate of £200 to £100; no earlier gold
  * rating is given, so values start in 1839.
  */
@@ -723,6 +723,17 @@ PARS['X-DMC'] = [
 				'In the autumn of 1798 Dominica likewise passed a Currency Act',
 				'the doubloon was uniformly rated at 16 dollars'
 			])
+		]
+	},
+	{
+		// Kelly names Dominica among the islands where "the Dollar here is reckoned at 9s." (R-174).
+		years: [1800, 1821],
+		shillings: 144,
+		tier: 'D',
+		how: 'the dollar still at the 9s of the act of 1798, and the doubloon at 16 of them, £7 4s currency. Kelly’s handbook of 1821 names Dominica among the Leeward Islands that reckoned it so, and has their exchange with London at “generally about 200 per cent”, undated. It later rose to 10s, in a year that isn’t known',
+		cites: [
+			CHALMERS(73, 'In the autumn of 1798 Dominica likewise passed a Currency Act'),
+			book('kelly-cambist-1821', 362, 'The exchange with London is generally about 200 per cent')
 		]
 	},
 	{

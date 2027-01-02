@@ -271,6 +271,8 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 		near(of('X-MBV', 1808, 'GBP'), ((22 + 1 / 12) * 1.25) / 20, 1e-4);
 		near(of('X-MBV', 1792, 'GBP'), 35628.55 / 38930, 1e-4);
 		near(of('X-MBV', 1802, 'GBP'), 62 / 3 / 20, 1e-4);
+		// From 1837 a fixed unit of the company's accounts: 2 shillings, in the years between its witnesses too (R-174).
+		for (const y of [1849, 1855, 1872, 1883]) near(of('X-MBV', y, 'GBP'), 2 / 20, 1e-4);
 		near(of('X-MBV', 1804, 'GBP'), 16.8 / 20, 1e-4);
 		// 1806–07 between London's prices of 1802 and 1808, not from Quebec's of 1803–05.
 		const [y1802, y1808] = [62 / 3 / 20, ((22 + 1 / 12) * 1.25) / 20];
@@ -280,8 +282,10 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 		// A skin's price to 1836, and the company's unit after.
 		for (const y of [1828, 1836]) near(of('X-MBV', y, 'GBP'), (37 + 10 / 12) / 20, 1e-4);
 		for (const y of [1837, 1845, 1851]) near(of('X-MBV', y, 'GBP'), 2 / 20, 1e-4);
-		for (const y of [1775, 1791, 1812, 1823, 1855, 1873, 1900])
+		for (const y of [1775, 1791, 1812, 1823, 1900])
 			expect(run(1, 'X-MBV', y, 'GBP', y, 'cti')).toMatchObject({ tier: 'E' });
+		for (const y of [1855, 1873])
+			expect(run(1, 'X-MBV', y, 'GBP', y, 'cti')).toMatchObject({ tier: 'D' });
 		for (const y of [1862, 1868, 1878]) near(of('X-MBV', y, 'GBP'), 2 / 20, 1e-4);
 		expect(run(1, 'X-MBV', 1864, 'GBP', 1864, 'cti')).toMatchObject({ tier: 'C' });
 		for (const y of [1888, 1889, 1894, 1895]) near(of('X-MBV', y, 'GBP'), 0.5 / 4.8667, 1e-4);
@@ -4358,7 +4362,14 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-MLC', 1880, 'MXP', 4500, 'D'], // Lenz at Timbuktu
 			['X-MLC', 1890, 'X-FRR', 500, 'D'], // Jaime at Koulikoro
 			['X-NGC', 1898, 'GBP', 80_000, 'E'],
-			['X-INW', 1850, 'INR', 6600, 'E'],
+			['X-INW', 1850, 'INR', 6600, 'D'],
+			['X-INW', 1858, 'INR', 6500, 'D'], // Simmonds: 6,000 to 7,000
+			['X-MLC', 1865, 'X-FRR', 800 / 3, 'D'], // Mage at Ségou: 3 francs for 800
+			['X-MLC', 1881, 'X-FRR', 640, 'D'], // Gallieni: 2,400 to 4,000 for five francs
+			['X-MLC', 1895, 'X-FRR', 600, 'D'], // Dubois: 1,500 for 2 francs 50
+			['X-MLC', 1896, 'X-FRR', 800, 'D'], // Hourst: 3,000 to 5,000 for five francs
+			['X-NGC', 1845, 'MXP', 2000, 'D'], // Duncan: a head for a dollar
+			['X-NGC', 1850, 'MXP', 2500, 'D'], // Forbes: 2,400 to 2,600
 			['X-IDM', 1810, 'X-XSD', Math.sqrt(4 * 3.25), 'D'],
 			['X-USL', 1807, 'X-XSD', 3, 'D'],
 			['X-ZAT', 1869, 'GBP', 1 / 0.275, 'D']
@@ -6339,6 +6350,8 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		// Islands' £6 8s of 1839 (2.0): each its Act's conversion rate.
 		near(per('X-MSC', 1850), 2.25, 1e-5);
 		for (const y of [1825, 1841]) near(per('X-DMC', y), 2.5, 1e-5);
+		// Kelly still has Dominica's dollar at 9s in 1821, so £7 4s to the doubloon (R-174).
+		for (const y of [1818, 1821]) near(per('X-DMC', y), 2.25, 1e-3);
 		near(per('X-VGC', 1845), 2, 1e-5);
 	});
 
@@ -6573,6 +6586,18 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(gold('X-MLC', 1780), OZ / 20_000, 1e-4);
 		near(gold('X-NGC', 1780), OZ / 32_000, 1e-4);
 		expect(run(1, 'X-NGC', 1780, 'XAU', 1780, 'cti')).toMatchObject({ tier: 'D' });
+		// Park at Sansanding, 1805: 3,000 for 12s 6d of gold, within 2% of Table 9.2's rate.
+		near(gold('X-MLC', 1805), OZ / 20_000, 1e-4);
+		near((7.32238 * 0.625) / 3000 / (OZ / 20_000), 1, 0.02);
+		// Travellers: 200 to the franc in 1828, 500 in 1847 (R-174).
+		near(gold('X-MLC', 1828), 0.29032254 / 200, 1e-4);
+		near(gold('X-MLC', 1847), 0.29032254 / 500, 1e-4);
+		// Burton, 1861: 18s a bag of 20,000. Bouche, 1874: 1 franc 25 a head of 2,000.
+		near(gold('X-NGC', 1861), (7.32238 * 0.9) / 20_000, 1e-4);
+		near(gold('X-NGC', 1874), (0.29032254 * 1.25) / 2000, 1e-4);
+		// The dollar rates of 1826–52 stand alone, so the years after them are still joined in gold (R-174).
+		for (const y of [1854, 1857, 1871, 1880, 1888])
+			expect(run(1, 'X-NGC', y, 'XAU', y, 'cti')).toMatchObject({ tier: 'E' });
 		// Table 9.4: Lagos, 1s for 2,000 cowries in 1876, at the sovereign's gold.
 		near(gold('X-NGC', 1876), (7.32238 * 12) / 240 / 2000, 1e-4);
 	});
@@ -6838,6 +6863,26 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(r.ok).toBe(true);
 		near(amount(r), (170 * 0.06479891) / 31.1034768, 1e-6);
 		expect(r).toMatchObject({ tier: 'C' });
+	});
+
+	it('values Bengal’s cowries by Cuttack’s market in 1805–18 (R-174)', () => {
+		const sicca = (175.923 * 0.06479891) / 31.1034768;
+		// Toynbee (1873), p. 56: kahans of 1,280, pan of 80 and gandas of 4, to the sicca rupee.
+		for (const [y, kahan, pan, ganda, tier] of [
+			[1806, 3, 14, 10, 'C'],
+			[1808, 4, 0, 18, 'C'],
+			[1809, 4, 6, 0, 'C'],
+			[1810, 5, 0, 0, 'C'],
+			[1811, 5, 12, 0, 'C'],
+			[1812, 6, 8, 0, 'C'],
+			[1815, 7, 0, 0, 'D'],
+			[1818, 6, 0, 0, 'D'],
+			[1834, 5, 0, 0, 'D'] // Prinsep: 5 pun of 80 to the anna
+		] as const) {
+			const r = run(kahan * 1280 + pan * 80 + ganda * 4, 'X-INW', y, 'XAG', y, 'cti');
+			near(amount(r), sicca, 5e-6);
+			expect(r, String(y)).toMatchObject({ tier });
+		}
 	});
 
 	it('values Bengal’s cowries through its sultans’ tanka: 11,520 in 1349, 8,960 in 1512 (R-175)', () => {

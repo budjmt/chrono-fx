@@ -8359,6 +8359,75 @@ two coins passed alike (_Chōsen Ihō_ 1893, image 155), and Seoul's 646 coins t
 - **Looked for and not found:** Dominica's rating of the dollar in 1800–24
   (Chalmers gives no year), and the _Bulletin de la Société d'histoire de la Guadeloupe_ (Érudit asks for a bot check).
 
+## Cowries in Bengal and West Africa, 1800–1900 (2027-01-02, R-174)
+
+Dated rates from travellers, a history and a dictionary, all out of copyright, in place of estimates (E) between a few
+points.
+
+**Bengal (`X-INW`)**
+
+- **1805–12, C:** Toynbee, _A Sketch of the History of Orissa_ (1873), [p. 56](https://archive.org/details/india.history.resource.107602/page/n65), read on the
+  page image. He prints the market's rate at Cuttack for each Amli year, from the Collector's letter of December 1812: 3 kahans 14 pan 10 gandas
+  to the sicca rupee in 1805–06 and 1806–07, then 4-0-18, 4-6-0, 5-0-0, 5-12-0 and 6-8-0 in 1811–12. That is 5,000 to 8,320 shells (derived). The
+  Amli year begins in September, so each is put in its second calendar year; 1805 takes the first.
+- **Check:** Buchanan's money changers in [Dinajpur](https://archive.org/details/india.history.resource.36451) gave 5,760 shells for a rupee in the morning
+  and asked 5,920 in the evening. That survey is of about 1808, when Cuttack had 5,192 to 5,600.
+- **1813–17, D:** "from 6 to 8 kahans" (the same page), the middle. That it means the years after the table is an inference. **1818, D:** 6
+  kahans, in a tenant's petition of 7 August (appendix, p. lxxiv).
+- **1834, D:** Prinsep's _Useful Tables_, p. 1: 5 pun to the anna, 6,400 to the rupee. **1835–44, D:** 6,500, between that and Elliot's
+  6,600 of about 1845. **1846–57, D:** Elliot's rate carried, since [Simmonds](https://archive.org/details/dictionarytrade00simmgoog/page/n131) (1858, p. 112, page image)
+  has 6,000 to 7,000. 1858 takes his middle, and 1859–60 carry it, E.
+- **Milburn's rate of 1813 is no longer used.** His kahan "about ¼ of a rupee" (5,120) is a stock phrase, not that year's rate. It agrees with Lindsay's
+  table of about 1778, and the [_Bengal Almanac_ of 1834](https://archive.org/details/dli.bengal.10689.20851) and that
+  [for 1854](https://archive.org/details/in.ernet.dli.2015.20807) still print it.
+- **Still E:** 1800–04 and 1819–33.
+
+**The Niger Bend (`X-MLC`), all D**
+
+- **1800–09:** 20,000 to an ounce of gold, which Hogendorn and Johnson give for both c. 1780 and c. 1810. Park at Sansanding in 1805 had
+  3,000 for a minkalli of gold worth 12s 6d ([p. 161](https://archive.org/details/in.ernet.dli.2015.43040/page/n309), page image), which is within 2% (derived). His dollar at 6,000 to
+  12,000 is a price for a rare ornament and isn't used.
+- **1828:** Caillié, 200 to the franc, twice (1830, vol. 1, p. 424, and vol. 2, p. 13). 1821–27 lie between that and the gold rate of c. 1820, 187 to the franc.
+- **1847:** Raffenel, 2,500 for five francs, at Koghé in Kaarta. Carried to 1850, as Barth's rate of 1853–54 is about 556 to the franc.
+- **Hogendorn and Johnson's 25,000 to the ounce for c. 1850 is no longer used:** it is a price of gold where gold was cheap, and made the
+  shells worth twice what the silver rates on either side do.
+- **1864–66:** Mage at Ségou, 3 francs for a "thousand" that was 800 shells. **1881:** Gallieni near Ségou, 2,400 to 4,000 for five francs
+  ([p. 380](https://archive.org/details/missiondexplorat00gall/page/n389), page image). **1895:** Dubois, 1,500 for 2 francs 50
+  ([p. 191](https://archive.org/details/tombouctoulamys01dubogoog/page/n208), page image). **1896:** Hourst, 3,000 to 5,000 for five francs.
+- **Still E:** 1829–46, 1855–63, 1867–79, 1882–88, 1891–94 and 1897–1900. The rates come from places up to 800 km apart, and some of the
+  movement will be between places.
+
+**The Guinea coast (`X-NGC`), all D**
+
+- **1826–48:** a head of 2,000 for a silver dollar. Clapperton at Katunga in 1826
+  ([p. 59](https://archive.org/details/journalofsecond00clap/page/n98)), Duncan in Dahomey in 1845 (vol. 2, p. 123) and Forbes in 1849 (vol. 1, p. 36, "a nominal value") agree, and
+  Burton says so of "former times".
+- **1849–52:** Forbes's market rate, 2,400 to 2,600. It replaces Hogendorn and Johnson's 38,400 to the ounce of gold for c. 1850.
+  Both dollar rates are points that stand alone, not yearly values: yearly values from 1826 would stop the gold rates of 1853–95 being joined.
+- **1861:** Burton, 18 shillings for a bag of 20,000 ([p. 318](https://archive.org/details/abeokutaandcama00burtgoog/page/n341), page image). **1864–69:** 15½ pence a
+  head, between Lagos's 16 in 1863 and 15 in 1870. **1873–75:** Bouche, 8,000 to five francs (p. 198). His stay began in 1866, so 1864–69 may be too high.
+- **Still E:** 1800–09, 1817–19, 1821–25, 1854, 1856–58, 1860, 1862, 1871–72, 1877–81, 1883–94 and 1896–1900.
+
+**Read without a usable rate:** Hamilton (_Description of Hindostan_, 1820, repeats Buchanan), his _East India Gazetteer_ (1828: 2,500 to 5,000 "according
+to circumstances"), Buchanan on Purnea, Bhagalpur and Patna, Pemberton, Hunter's _Assam_, Fisher on Sylhet, Ward, Stocqueler, Ellis, Moloney,
+Skertchly, Laffitte, Toutée, Binger (500 to the franc at Kong, too far south) and Hacquard.
+
+**Newfoundland's cod (`X-NFC`), 1834–49, searched without result:** McCulloch's _Dictionary_ (1842, 1850 and 1852), Martin's _British Colonies_ and the _Newfoundland
+Almanac_ for 1848. McCulloch has 10 shillings a quintal at Labrador for 1832. Next: the House of Assembly's journals, which printed the customs returns.
+
+**For the years before 1800:** the [_Sylhet District Records_](https://archive.org/details/in.ernet.dli.2015.135622) have market rates at Dacca for the early 1780s, 4 kahans 4
+pan to 4 kahans 10 pan to the rupee.
+
+## Dominica's pound to 1821, and the Made Beaver from 1848 (2027-01-02, R-174)
+
+- **Dominica (`X-DMC`), 1800–21, D** (was E). Its act of 1798 rated the dollar at 9s. Kelly's _Universal Cambist_ of 1821 (p. 362) still names it among the
+  islands where "the Dollar here is reckoned at 9s.", so the coin par of 1799 is kept to then: 2.25 to the pound sterling in gold, less the paper pound's
+  discount before 1816 as for the other islands. His "exchange with London is generally about 200 per cent" has no date, so it is only a check. The rise to 10s falls between
+  1821 and 1825, which stays E for 1822–24. His facts could be some years older than the book.
+- **The Made Beaver (`X-MBV`), 1848–50, 1852–61, 1869–77 and 1879–87, D** (was E). The app already had it at 2 shillings or 50 cents in 1841–47, 1851, 1862–68,
+  1878 and 1888–95, by eleven witnesses. From 1837 it was a fixed unit of the company's accounts, not a skin's price, so the years between keep it. 1896–1907 stay E: by
+  1908 it was nearer 33 cents.
+
 ## Chinese cash, 1800–1869, and the złoty of Prussian Warsaw (2027-01-02, R-174)
 
 - **The source for cash (`X-CNW`):** Lin Man-houng's yearly series, as plotted in Chen, Li, Pang and Zi (2026), _A Thirst for

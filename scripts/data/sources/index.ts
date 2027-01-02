@@ -13756,19 +13756,109 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/ageographicalac00bowrgoog'
 		}
 	},
-	'milburn-1813': {
-		id: 'milburn-1813',
-		name: 'Milburn, Oriental Commerce (1813): Calcutta’s cowries',
-		url: 'https://archive.org/details/in.ernet.dli.2015.181635',
-		license: 'Public domain (published 1813)',
+	'toynbee-1873': {
+		id: 'toynbee-1873',
+		name: 'Toynbee, History of Orissa (1873): Cuttack’s cowries, 1805–1818',
+		url: 'https://archive.org/details/india.history.resource.107602',
+		license: 'Public domain (published 1873)',
 		ref: {
 			type: 'book',
-			author: 'Milburn, W.',
-			date: '1813',
-			title: 'Oriental Commerce',
-			detail: 'vol. 2, p. 108',
-			publisher: 'Black, Parry & Co.',
-			url: 'https://archive.org/details/in.ernet.dli.2015.181635'
+			author: 'Toynbee, G.',
+			date: '1873',
+			title: 'A Sketch of the History of Orissa, from 1803 to 1828',
+			detail: 'p. 56 and appendix, p. lxxiv',
+			publisher: 'Bengal Secretariat Press',
+			url: 'https://archive.org/details/india.history.resource.107602'
+		}
+	},
+	'caillie-1830': {
+		id: 'caillie-1830',
+		name: 'Caillié, Travels to Timbuctoo (1830): cowries in francs, 1828',
+		url: 'https://archive.org/details/india.history.resource.71284',
+		license: 'Public domain (published 1830)',
+		ref: {
+			type: 'book',
+			author: 'Caillié, R.',
+			date: '1830',
+			title: 'Travels through Central Africa to Timbuctoo',
+			detail: 'vol. 1, p. 424, and vol. 2, p. 13',
+			publisher: 'Colburn and Bentley',
+			url: 'https://archive.org/details/india.history.resource.71284'
+		}
+	},
+	'raffenel-1856': {
+		id: 'raffenel-1856',
+		name: 'Raffenel, Nouveau voyage (1856): Kaarta’s cowries in francs, 1847',
+		url: 'https://archive.org/details/nouveauvoyagedan01raff',
+		license: 'Public domain (published 1856)',
+		ref: {
+			type: 'book',
+			author: 'Raffenel, A.',
+			date: '1856',
+			title: 'Nouveau voyage dans le pays des nègres',
+			detail: 'vol. 1',
+			publisher: 'Chaix',
+			url: 'https://archive.org/details/nouveauvoyagedan01raff'
+		}
+	},
+	'burton-1863': {
+		id: 'burton-1863',
+		name: 'Burton, Abeokuta (1863): the coast’s cowries in shillings, 1861',
+		url: 'https://archive.org/details/abeokutaandcama00burtgoog',
+		license: 'Public domain (published 1863)',
+		ref: {
+			type: 'book',
+			author: 'Burton, R. F.',
+			date: '1863',
+			title: 'Abeokuta and the Camaroons Mountains',
+			detail: 'vol. 1, p. 318',
+			publisher: 'Tinsley',
+			url: 'https://archive.org/details/abeokutaandcama00burtgoog'
+		}
+	},
+	'duncan-1847': {
+		id: 'duncan-1847',
+		name: 'Duncan, Travels in Western Africa (1847): a head of cowries to the dollar in Dahomey, 1845',
+		url: 'https://archive.org/details/travelsinwester00duncgoog',
+		license: 'Public domain (published 1847)',
+		ref: {
+			type: 'book',
+			author: 'Duncan, J.',
+			date: '1847',
+			title: 'Travels in Western Africa, in 1845 & 1846',
+			detail: 'vol. 2, p. 123',
+			publisher: 'Bentley',
+			url: 'https://archive.org/details/travelsinwester00duncgoog'
+		}
+	},
+	'forbes-1851': {
+		id: 'forbes-1851',
+		name: 'Forbes, Dahomey and the Dahomans (1851): cowries to the silver dollar, 1849–50',
+		url: 'https://archive.org/details/dahomeyanddahom02forbgoog',
+		license: 'Public domain (published 1851)',
+		ref: {
+			type: 'book',
+			author: 'Forbes, F. E.',
+			date: '1851',
+			title: 'Dahomey and the Dahomans',
+			detail: 'vol. 1, p. 36',
+			publisher: 'Longman',
+			url: 'https://archive.org/details/dahomeyanddahom02forbgoog'
+		}
+	},
+	'bouche-1885': {
+		id: 'bouche-1885',
+		name: 'Bouche, La côte des Esclaves (1885): the coast’s cowries in francs, 1873–75',
+		url: 'https://archive.org/details/lactedesesclav00bouc',
+		license: 'Public domain (published 1885)',
+		ref: {
+			type: 'book',
+			author: 'Bouche, P.',
+			date: '1885',
+			title: 'La côte des Esclaves et le Dahomey',
+			detail: 'p. 198',
+			publisher: 'Plon',
+			url: 'https://archive.org/details/lactedesesclav00bouc'
 		}
 	},
 	'prinsep-1858': {

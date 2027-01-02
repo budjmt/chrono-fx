@@ -13090,6 +13090,34 @@ const perTanka = (
 	cites: [cite, doc('thomas-1866', '166 grains is the precise weight of the majority')],
 	source: 'bengal-tanka'
 });
+/**
+ * Cuttack's market rate for cowries (R-174), by the Collector's letter of December 1812, in kahans
+ * of 1,280 shells (16 pan of 80). The Amli year begins in September, so most of 1805–06 is 1806.
+ */
+const TOYNBEE = (quote: string | string[]) =>
+	read(
+		'Toynbee, G. (1873). A Sketch of the History of Orissa, from 1803 to 1828. Calcutta: Bengal Secretariat Press, p. 56',
+		'https://archive.org/details/india.history.resource.107602/page/n65',
+		quote
+	);
+const TOYNBEE_PETITION = read(
+	'Toynbee, G. (1873). A Sketch of the History of Orissa, from 1803 to 1828. Calcutta: Bengal Secretariat Press, appendix, p. lxxiv',
+	'https://archive.org/details/india.history.resource.107602',
+	'I am obliged to pay at the bazaar rate of 6 kahuns'
+);
+const CUTTACK_RATES: [years: [Year, Year], count: number, label: string, row: string][] = [
+	[[1805, 1807], 5000, '1805–06 and 1806–07', '3 kahans 14 pan 10 gandas'],
+	[[1808, 1808], 5192, '1807–08', '4 kahans 18 gandas'],
+	[[1809, 1809], 5600, '1808–09', '4 kahans 6 pan'],
+	[[1810, 1810], 6400, '1809–10', '5 kahans'],
+	[[1811, 1811], 7360, '1810–11', '5 kahans 12 pan'],
+	[[1812, 1812], 8320, '1811–12', '6 kahans 8 pan']
+];
+const BENGAL_RECKONING = read(
+	'Prinsep, J. (1834). Useful Tables, part 1: Coins, Weights, and Measures of British India. Calcutta, p. 1',
+	'https://archive.org/details/usefultablesfor01pringoog',
+	['their value is subject to considerable fluctuation', '5 Puns', '1 Anna']
+);
 const BENGAL_COWRIES: Standard[] = [
 	perTanka(
 		[1349, 1349],
@@ -13142,20 +13170,58 @@ const BENGAL_COWRIES: Standard[] = [
 		[ELLIOT('for 2,660 Cowrees'), SICCA_PURE],
 		'prinsep-1858'
 	),
+	...CUTTACK_RATES.map(([years, count, label, row]) =>
+		bengal(
+			years,
+			count,
+			175.923,
+			'C',
+			`Cuttack’s market, ${label}: ${row} to the sicca rupee. The treasury stopped taking cowries after 1808, and they fell`,
+			[TOYNBEE(['The market rate at various periods was as follows', 'Per Sicca Re.']), SICCA_PURE],
+			'toynbee-1873'
+		)
+	),
 	bengal(
-		[1813, 1813],
-		5120,
+		[1813, 1817],
+		8960,
 		175.923,
 		'D',
-		'Calcutta, 1813 (Milburn): a kahan of 1,280 “about ¼ of a rupee” (the fraction read from the page image), so about 5,120 to the sicca rupee',
+		'Cuttack, 1813–1817: the country rate “varied at different times from 6 to 8 kahans”. The middle is taken, for the years after the yearly figures end (inference)',
+		[TOYNBEE('varied at different times from 6 to 8 kahans'), SICCA_PURE],
+		'toynbee-1873',
+		[7680, 10240]
+	),
+	bengal(
+		[1818, 1818],
+		7680,
+		175.923,
+		'D',
+		'Near Cuttack, 1818: a tenant told the Commissioner’s court in August that he changed his cowries “at the bazaar rate of 6 kahuns”',
+		[TOYNBEE_PETITION, SICCA_PURE],
+		'toynbee-1873'
+	),
+	bengal(
+		[1834, 1834],
+		6400,
+		175.923,
+		'D',
+		'Bengal, 1834 (Prinsep): the usual reckoning, 5 pun of 80 to the anna. He adds that the value moved a good deal, and that copper had nearly replaced shells',
+		[BENGAL_RECKONING, SICCA_PURE],
+		'prinsep-1834'
+	),
+	bengal(
+		[1835, 1844],
+		6500,
+		165,
+		'D',
+		'Bengal, 1835–1844: between the 6,400 of 1834 and the 6,600 of about 1845. The rupee is the Company’s of 1835',
 		[
-			doc('milburn-1813-2', [
-				'Cowries are made use of for small payments in the Bazar, and are generally thus reckoned',
-				'which is about'
-			]),
-			SICCA_PURE
+			BENGAL_RECKONING,
+			ELLIOT('as many as 6,600 Cowrees may be obtained for the rupee'),
+			ACT_XVII_1835
 		],
-		'milburn-1813'
+		'prinsep-1834',
+		[6400, 6600]
 	),
 	bengal(
 		[1845, 1845],
@@ -13232,6 +13298,48 @@ const perOunceOfGold = (
 	cites: [COWRIES_TO_GOLD],
 	source: 'hogendorn-1986'
 });
+/** The franc's gold, 0.3225806 g at 900 parts in 1,000. */
+const FRANC_GOLD = 0.3225806 * 0.9;
+/** Cowries to the French franc, by travellers (R-174). */
+const perFranc = (
+	years: [Year, Year],
+	count: number,
+	how: string,
+	cites: Citation[],
+	source: string,
+	[fewest, most]: [number, number] = [count, count]
+): Standard => ({
+	years,
+	grams: FRANC_GOLD / count,
+	low: FRANC_GOLD / most,
+	high: FRANC_GOLD / fewest,
+	tier: 'D',
+	how: `${how}: ${count.toLocaleString('en-GB')} cowries to the franc of 0.2903 g of gold, ${(FRANC_GOLD / count).toFixed(6)} g a shell (derived).`,
+	cites,
+	source
+});
+const PARK_1805 = read(
+	'Park, M. (1815). The Journal of a Mission to the Interior of Africa, in the Year 1805, p. 161',
+	'https://archive.org/details/in.ernet.dli.2015.43040/page/n309',
+	'A minkalli of gold (12s. 6d. sterling)'
+);
+const CAILLIE = [
+	read(
+		'Caillié, R. (1830). Travels through Central Africa to Timbuctoo, vol. 1. London: Colburn and Bentley, p. 424',
+		'https://archive.org/details/india.history.resource.71284',
+		'equal to one franc and fifty centimes'
+	),
+	read(
+		'Caillié, R. (1830). Travels through Central Africa to Timbuctoo, vol. 2. London: Colburn and Bentley, p. 13',
+		'https://archive.org/details/india.history.resource.71285',
+		'a fine of five thousand cowries (a sum equal to twenty-five francs)'
+	)
+];
+const RAFFENEL = read(
+	'Raffenel, A. (1856). Nouveau voyage dans le pays des nègres, vol. 1. Paris: Chaix',
+	'https://archive.org/details/nouveauvoyagedan01raff',
+	"J'ai fait échanger à Koghé des pièces de 5 francs contre 2,500 cauris"
+);
 const NIGER_BEND_COWRIES: Standard[] = [
 	perOunceOfGold(
 		[1700, 1750],
@@ -13240,9 +13348,42 @@ const NIGER_BEND_COWRIES: Standard[] = [
 		[16_000, 20_000]
 	),
 	perOunceOfGold([1780, 1780], 20_000, 'The Niger Bend, c. 1780'),
+	{
+		...perOunceOfGold(
+			[1800, 1809],
+			20_000,
+			'The Niger Bend, 1800–1809: the rate of c. 1780 and c. 1810. In 1805 Mungo Park had 3,000 cowries for 12s 6d of gold at Sansanding, which is within 2% of it (derived)'
+		),
+		cites: [COWRIES_TO_GOLD, PARK_1805]
+	},
 	perOunceOfGold([1810, 1816], 20_000, 'The Niger Bend, c. 1810–1816'),
-	perOunceOfGold([1820, 1820], 20_000, 'The Niger Bend, c. 1820'),
-	perOunceOfGold([1850, 1850], 25_000, 'The Niger Bend, c. 1850')
+	perOunceOfGold(
+		[1817, 1820],
+		20_000,
+		'The Niger Bend, 1817–1820: the rate of c. 1810–1816 and of c. 1820'
+	),
+	perFranc(
+		[1821, 1827],
+		194,
+		'The Niger Bend, 1821–1827: between the gold rate of c. 1820, which is 187 to the franc, and the 200 of 1828',
+		[COWRIES_TO_GOLD, CAILLIE[1]!],
+		'caillie-1830',
+		[187, 200]
+	),
+	perFranc(
+		[1828, 1828],
+		200,
+		'East of Ségou and below Djenné, 1828 (Caillié): 300 cowries were 1 franc 50, and 5,000 were 25 francs',
+		CAILLIE,
+		'caillie-1830'
+	),
+	perFranc(
+		[1847, 1850],
+		500,
+		'Kaarta, north of the Niger, in 1847 (Raffenel): 2,500 cowries for a five-franc piece. It is carried to 1850, as Barth’s rate at Timbuktu in 1853–54 is within about 10%',
+		[RAFFENEL],
+		'raffenel-1856'
+	)
 ];
 /** The sovereign's gold, 7.32238 g to the pound (as in curation.ts), for Lagos's sterling values. */
 const SOVEREIGN = 7.32238;
@@ -13260,6 +13401,81 @@ const lagos = (
 	cites: [COWRIES_IN_STERLING],
 	source: 'hogendorn-1986'
 });
+const BURTON = read(
+	'Burton, R. F. (1863). Abeokuta and the Camaroons Mountains, vol. 1. London: Tinsley, p. 318',
+	'https://archive.org/details/abeokutaandcama00burtgoog/page/n341',
+	[
+		'10 heads, or 20,000 cowries = 1 bag (okkekan), now worth 18s',
+		'now varying from 2s. to 1s. 5d.'
+	]
+);
+const BOUCHE = read(
+	'Bouche, P. (1885). La côte des Esclaves et le Dahomey. Paris: Plon, p. 198',
+	'https://archive.org/details/lactedesesclav00bouc',
+	['Voici le taux des cauris pendant mon séjour', 'Ordinairement, 8,000 valaient un dollar']
+);
+const CLAPPERTON = read(
+	'Clapperton, H. (1829). Journal of a Second Expedition into the Interior of Africa. London: John Murray, p. 59',
+	'https://archive.org/details/journalofsecond00clap/page/n98',
+	'2000 cowries being equal to one Spanish dollar'
+);
+const DUNCAN = read(
+	'Duncan, J. (1847). Travels in Western Africa, in 1845 & 1846, vol. 2. London: Bentley, p. 123',
+	'https://archive.org/details/travelsinwester00duncgoog',
+	'four heads of cowries, equal to four Spanish dollars on the west coast of Africa'
+);
+const FORBES = read(
+	'Forbes, F. E. (1851). Dahomey and the Dahomans, vol. 1. London: Longman, p. 36',
+	'https://archive.org/details/dahomeyanddahom02forbgoog',
+	'the silver dollar is eagerly taken at 2,400 to 2,600 cowries'
+);
+const BOWEN = read(
+	'Bowen, T. J. (1857). Central Africa: Adventures and Missionary Labors. Charleston: Southern Baptist Publication Society',
+	'https://archive.org/details/centralafricaadv00bowe_0',
+	'It is usual to value two thousand cowries at one dollar, which is twenty to the cent, but of late they are generally cheaper on the coast'
+);
+/**
+ * The coast's cowries in silver dollars (R-174, 2027-01-02). Points that stand alone, not yearly
+ * values: those would start the series in 1826, and no year after them would be joined in gold.
+ */
+const coastDollar = (
+	[from, to]: [Year, Year],
+	value: number,
+	source: string,
+	note: string,
+	cites: Citation[],
+	range?: [low: number, high: number]
+): AncientAnchor => {
+	checked(`ANCIENT ${source} ${from}–${to}`, cites);
+	return {
+		year: (from + to) / 2,
+		span: (to - from) / 2,
+		value,
+		...(range ? { low: range[0], high: range[1] } : {}),
+		tier: 'D',
+		hub: 'MXP',
+		alone: true,
+		source,
+		note: `${note} ${cites.map(citeText).join(' ')}`
+	};
+};
+const coastDollars = (): AncientAnchor[] => [
+	coastDollar(
+		[1826, 1848],
+		2000,
+		'duncan-1847',
+		'A “head” of 2,000 cowries passed for a silver dollar: by Hugh Clapperton inland from Badagry in 1826, by John Duncan in Dahomey in 1845, and by Frederick Forbes as the nominal rate in 1849. The market may have given more.',
+		[DUNCAN, CLAPPERTON, FORBES]
+	),
+	coastDollar(
+		[1849, 1852],
+		2500,
+		'forbes-1851',
+		'A silver dollar was “eagerly taken at 2,400 to 2,600 cowries” in Dahomey, by Frederick Forbes, there in 1849–50. It is carried to 1852. Thomas Bowen, inland in those years, also has them cheaper on the coast than 2,000.',
+		[FORBES, BOWEN],
+		[2400, 2600]
+	)
+];
 const COAST_COWRIES: Standard[] = [
 	perOunceOfGold(
 		[1700, 1750],
@@ -13270,12 +13486,30 @@ const COAST_COWRIES: Standard[] = [
 	perOunceOfGold([1780, 1780], 32_000, 'The Guinea coast, c. 1780'),
 	perOunceOfGold([1810, 1816], 25_600, 'The Guinea coast, c. 1810–1816'),
 	perOunceOfGold([1820, 1820], 32_000, 'The Guinea coast, c. 1820'),
-	perOunceOfGold([1850, 1850], 38_400, 'The Guinea coast, c. 1850'),
 	lagos(1853, 48),
 	lagos(1855, 30),
 	lagos(1859, 19.75, [18, 21.5]),
+	{
+		...lagos(1861, 21.6, [17, 24]),
+		how: 'Abeokuta and Lagos, 1861 (Burton): 18 shillings for a bag of 20,000 cowries, 21.6 pence for a head of 2,000, at the sovereign’s 7.32238 g of gold to the pound: 0.000330 g a shell (derived).',
+		cites: [BURTON],
+		source: 'burton-1863'
+	},
 	lagos(1863, 16),
+	{
+		...lagos(1864, 15.5, [11.9, 16]),
+		years: [1864, 1869],
+		how: 'Lagos, 1864–1869: between the 16 pence of 1863 and the 15 of 1870 for a head of 2,000 cowries, at the sovereign’s 7.32238 g of gold to the pound: 0.000236 g a shell (derived). Father Bouche, there from 1866, has nearer 12 pence.',
+		cites: [COWRIES_IN_STERLING, BOUCHE]
+	},
 	lagos(1870, 15),
+	perFranc(
+		[1873, 1875],
+		1600,
+		'Lagos and Agoué, 1873–1875 (Bouche): usually 8,000 cowries to a dollar of five francs, and 12 francs 50 for a bag of 20,000',
+		[BOUCHE],
+		'bouche-1885'
+	),
 	lagos(1876, 12),
 	lagos(1882, 6.5),
 	lagos(1895, 6)
@@ -19969,7 +20203,12 @@ export const ANCIENT_FX: AncientSeries[] = [
 		reach: REACH,
 		anchors: anchorsOf([...COWRIE_STANDARDS, ...NIGER_BEND_COWRIES])
 	},
-	{ id: 'X-NGC', hub: 'XAU', reach: REACH, anchors: anchorsOf(COAST_COWRIES) },
+	{
+		id: 'X-NGC',
+		hub: 'XAU',
+		reach: REACH,
+		anchors: [...anchorsOf(COAST_COWRIES), ...coastDollars()].sort((a, b) => a.year - b.year)
+	},
 	{ id: 'X-CNB', hub: 'XAG', reach: REACH, anchors: anchorsOf(YUNNAN_COWRIES) },
 	{ id: 'X-INW', hub: 'XAG', reach: REACH, anchors: anchorsOf(BENGAL_COWRIES) },
 	{

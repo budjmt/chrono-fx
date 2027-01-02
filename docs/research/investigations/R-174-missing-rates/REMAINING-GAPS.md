@@ -13,7 +13,7 @@ month in `monthly.json`; a yearly average would mean little.
 
 `X-CLT`, `X-ETS`, `X-NGK`, `X-SNG`, `X-TDT`, `X-UGC`, `X-USM`, `X-USY`, `X-XDF` and `X-XKS`. They have values only in the years a
 source gives one, or between two such years (`X-SNG`, `X-UGC`). From 1800 on, `X-AFR`, `X-IDM`, `X-INW`, `X-KRJ`, `X-MAF`, `X-MLC`, `X-MXC`, `X-NGC`, `X-USL` and `X-XTB` were filled on 2 January 2027
-([notes](../../m0-data-sources.md#the-yang-the-kabul-rupee-and-others-18001900-2027-01-02-r-174)). Weakest: the yang in 1866–76 ([later evidence](../../m0-data-sources.md#the-korean-yang-again-18001891-2027-01-02-r-174)).
+([notes](../../m0-data-sources.md#the-yang-the-kabul-rupee-and-others-18001900-2027-01-02-r-174)). The cowries were made firmer the same day ([notes](../../m0-data-sources.md#cowries-in-bengal-and-west-africa-18001900-2027-01-02-r-174)). Weakest: the yang in 1866–76 ([later evidence](../../m0-data-sources.md#the-korean-yang-again-18001891-2027-01-02-r-174)).
 
 `X-PLE`, the Łódź ghetto's mark, has 1940 and 1942 only. No rate is known for 1941 or 1943–44.
 

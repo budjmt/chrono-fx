@@ -8498,6 +8498,9 @@ could be made at the stated rate ([sourcing guide](sourcing-guide.md#when-to-lea
 - **Done 2027-01-02, a day's wage in England, 1800–1963:** a figure for every year but six, C and D, in place of estimates between Bowley's inquiries; Cambodia's prak bat 1848–68 and Mexico's cacao beans 1802 and 1819–21, D ([evidence](m0-data-sources.md#a-days-wage-in-england-year-by-year-from-1800-2027-01-02-r-174)).
 - **Done 2027-01-02, Chinese cash 1800–69 and the złoty 1800–06:** `X-CNW` from Lin's yearly series, read off a chart, D (1856–58 E); `X-PLO` from
   Kruse (1808), C ([evidence](m0-data-sources.md#chinese-cash-18001869-and-the-złoty-of-prussian-warsaw-2027-01-02-r-174)).
+  Cowries, the same day: `X-INW` by Cuttack’s market in 1805–12, C, and D for most years to 1858; `X-MLC` and `X-NGC` by travellers’ rates in francs, dollars
+  and shillings, D ([evidence](m0-data-sources.md#cowries-in-bengal-and-west-africa-18001900-2027-01-02-r-174)).
+  Also `X-DMC` 1800–21 and most of `X-MBV` 1848–87, D ([evidence](m0-data-sources.md#dominicas-pound-to-1821-and-the-made-beaver-from-1848-2027-01-02-r-174)).
 - **Done 2027-01-02, the Kutch kori's end, the cacao peso 1798–1816 and the tögrög 1934–42:** the kori at 3 to the rupee in 1949, B; the others from E to D ([evidence](m0-data-sources.md#the-kutch-kori-the-cacao-peso-and-the-tögrög-2027-01-02-r-174)). Honduras was searched again without result.
 - **Done 2027-01-02, the Persian tūmān 1787–1824:** Album's silver standards, C from 1797 and D before, in place of Poole's gold coin and an estimate.
 - **Done 2027-01-02, other weak estimates:** Chinese cash 1807–52, C; Liberia's paper 1880–89 and Guadeloupe's franc 1862–82, D ([evidence](m0-data-sources.md#chinese-cash-liberian-paper-and-guadeloupes-franc-2027-01-02-r-174)).

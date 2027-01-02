@@ -2960,12 +2960,6 @@ export const DOCS: Record<
 		url: 'https://archive.org/details/ageographicalac00bowrgoog',
 		text: 'https://archive.org/download/ageographicalac00bowrgoog/ageographicalac00bowrgoog_djvu.txt'
 	},
-	'milburn-1813-2': {
-		citation:
-			'Milburn, W. (1813). Oriental Commerce, vol. 2. London: Black, Parry & Co., p. 108 (Calcutta, Coins)',
-		url: 'https://archive.org/details/in.ernet.dli.2015.181635',
-		text: 'https://archive.org/download/in.ernet.dli.2015.181635/2015.181635.Oriental-Commerce--Vol-2_djvu.txt'
-	},
 	'prinsep-1858-2': {
 		citation:
 			'Prinsep, J. (1858). Essays on Indian Antiquities, ed. E. Thomas, vol. 2: Useful Tables, p. 94 (Extracts from Elliot’s Glossary)',

@@ -4468,6 +4468,35 @@ const JAIME = read(
 	ia('dekoulikorotom00jaim'),
 	['2,000 cauris (4 francs)', 'cours de Koulikoro (89-90)']
 );
+/** Travellers on cowries (R-174, 2027-01-02). In Bambara a "hundred" is 80 and a "thousand" 800. */
+const MAGE_COWRIES = doc('mage-1868', [
+	'Sa valeur sur les bords du haut Niger est d’à peu près 3 francs le mille',
+	'que 1000 (_guiné oguinaïé_) n’est que 800'
+]);
+const GALLIENI = read(
+	'Gallieni, J. (1885). Voyage au Soudan français (Haut-Niger et pays de Ségou), 1879–1881. Paris: Hachette, p. 380',
+	ia('missiondexplorat00gall/page/n389'),
+	'On nous donnait généralement de 3 à 5000 cauris pour cinq francs ou plutôt 2400 à 4000'
+);
+const DUBOIS = read(
+	'Dubois, F. (1897). Tombouctou la mystérieuse. Paris: Flammarion, p. 191',
+	ia('tombouctoulamys01dubogoog/page/n208'),
+	'Moyennant 1.500 cauris (2 fr. 50)'
+);
+const HOURST = read(
+	'Hourst, É. (1898). La mission Hourst: sur le Niger et au pays des Touaregs. Paris: Plon, p. 15',
+	ia('lamissionhoursts00hour'),
+	'Il en faut de trois à cinq mille pour équivaloir à cinq francs'
+);
+const SIMMONDS = read(
+	'Simmonds, P. L. (1858). The Dictionary of Trade Products. London: Routledge, p. 112, “Cowries”',
+	ia('dictionarytrade00simmgoog/page/n131'),
+	'6000 to 7000 being equal to a rupee or two shillings'
+);
+/** Cowries to the franc: Barth’s 3,000 to a dollar of 5.4 francs, and Lenz’s 4,500 to one of 4.55. */
+const BARTH_PER_FRANC = 3000 / 5.4;
+const LENZ_PER_FRANC = 4500 / 4.55;
+const MAGE_PER_FRANC = 800 / 3;
 const HOGENDORN_1895 = read(
 	'Hogendorn, J. and Johnson, M. (1986). The Shell Money of the Slave Trade. Cambridge: Cambridge University Press, p. 140, Table 9.4',
 	'https://archive.org/details/shellmoneyofslav0000hoge',
@@ -5183,12 +5212,32 @@ const LEFT: Peg[] = (
 		],
 		[
 			'X-MLC',
-			'MXP',
-			between(3000, 4500),
+			'X-FRR',
+			between(BARTH_PER_FRANC, MAGE_PER_FRANC),
 			1855,
+			1863,
+			'E',
+			'An estimate, 385 cowries to the French franc: midway between Timbuktu’s rate in 1853–54 and Ségou’s in 1864–66 (derived).',
+			MAGE_COWRIES
+		],
+		[
+			'X-MLC',
+			'X-FRR',
+			MAGE_PER_FRANC,
+			1864,
+			1866,
+			'D',
+			'About 267 cowries to the French franc on the upper Niger, by Eugène Mage, who was held at Ségou: 3 francs for a “thousand”, which was 800 shells there.',
+			MAGE_COWRIES
+		],
+		[
+			'X-MLC',
+			'X-FRR',
+			between(MAGE_PER_FRANC, LENZ_PER_FRANC),
+			1867,
 			1879,
 			'E',
-			'An estimate, 3,670 cowries to the silver dollar: midway between the rates of 1854 and 1880 (derived).',
+			'An estimate, 514 cowries to the French franc: midway between Ségou’s rate in 1864–66 and Timbuktu’s in 1880 (derived).',
 			LENZ
 		],
 		[
@@ -5204,11 +5253,21 @@ const LEFT: Peg[] = (
 		[
 			'X-MLC',
 			'X-FRR',
-			700,
+			640,
 			1881,
+			1881,
+			'D',
+			'About 640 cowries to the French franc near Ségou, by Joseph Gallieni, who waited there until March 1881: 2,400 to 4,000 for a five-franc piece. The middle is taken.',
+			GALLIENI
+		],
+		[
+			'X-MLC',
+			'X-FRR',
+			between(640, 500),
+			1882,
 			1888,
 			'E',
-			'An estimate, 700 cowries to the French franc: midway between Timbuktu’s rate in 1880, near 990, and the 500 of 1889 (derived).',
+			'An estimate, 566 cowries to the French franc: midway between the rates of 1881 and 1889 (derived).',
 			JAIME
 		],
 		[
@@ -5224,12 +5283,42 @@ const LEFT: Peg[] = (
 		[
 			'X-MLC',
 			'X-FRR',
-			500,
+			between(500, 600),
 			1891,
+			1894,
+			'E',
+			'An estimate, 548 cowries to the French franc: midway between the rates of 1890 and 1895 (derived).',
+			DUBOIS
+		],
+		[
+			'X-MLC',
+			'X-FRR',
+			600,
+			1895,
+			1895,
+			'D',
+			'600 cowries to the French franc on the boats from Djenné to Timbuktu, by Félix Dubois: 1,500 shells, or 2 francs 50, for the passage.',
+			DUBOIS
+		],
+		[
+			'X-MLC',
+			'X-FRR',
+			800,
+			1896,
+			1896,
+			'D',
+			'About 800 cowries to the French franc on the Niger, by Émile Hourst: 3,000 to 5,000 for five francs. The middle is taken.',
+			HOURST
+		],
+		[
+			'X-MLC',
+			'X-FRR',
+			800,
+			1897,
 			1900,
 			'E',
-			'An estimate: the 500 cowries to the French franc of 1889–90, carried forward.',
-			JAIME
+			'An estimate: the 800 cowries to the French franc of 1896, carried forward.',
+			HOURST
 		],
 		[
 			'X-NGC',
@@ -5246,10 +5335,30 @@ const LEFT: Peg[] = (
 			'INR',
 			6600,
 			1846,
+			1857,
+			'D',
+			'The 6,600 cowries to the rupee of about 1845, carried forward. A dictionary of 1858 has 6,000 to 7,000.',
+			ELLIOT_COWRIES
+		],
+		[
+			'X-INW',
+			'INR',
+			6500,
+			1858,
+			1858,
+			'D',
+			'6,000 to 7,000 cowries to the rupee, in a trade dictionary of 1858. The middle is taken.',
+			SIMMONDS
+		],
+		[
+			'X-INW',
+			'INR',
+			6500,
+			1859,
 			1860,
 			'E',
-			'An estimate: the 6,600 cowries to the rupee of about 1845, carried forward.',
-			ELLIOT_COWRIES
+			'An estimate: the 6,500 cowries to the rupee of 1858, carried forward.',
+			SIMMONDS
 		]
 	] as const
 ).map(([id, to, ratio, from, until, tier, note, cite]) => ({
@@ -5262,6 +5371,7 @@ const LEFT: Peg[] = (
 	cite,
 	...(id === 'X-CNR' && from === 1949 && { also: [PEOPLES_FIRST, PEOPLES_DECEMBER] }),
 	...(id === 'X-KRJ' && from === 1880 && { also: [GRIFFIS_KOREA] }),
+	...(id === 'X-INW' && from === 1846 && { also: [SIMMONDS] }),
 	...(id === 'X-IDJ' && from === 1946 && { also: [JAPANESE_GUILDERS[1]!] })
 }));
 export const R174_PEGS: Peg[] = [

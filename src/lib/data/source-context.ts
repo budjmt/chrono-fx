@@ -1243,7 +1243,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'The Mughal rupee by its silver, 1662–1754, from the Calcutta mint’s assays of the emperors’ coins as Prinsep lists them: Aurangzeb’s 175.5 grains of pure silver, Muhammad Shah’s 170.0 and Ahmad Shah’s 172.8. One coin a reign, so C, and D for Ahmad Shah’s.'
+			'The Mughal rupee by its silver, 1662–1754, from the Calcutta mint’s assays of the emperors’ coins as Prinsep lists them: Aurangzeb’s 175.5 grains of pure silver, Muhammad Shah’s 170.0 and Ahmad Shah’s 172.8. One coin a reign, so C, and D for Ahmad Shah’s. Also Bengal’s cowries in 1834, D: 5 pun of 80 to the anna, 6,400 to the rupee.'
 	},
 	'thurston-1890': {
 		group: 'fx',
@@ -2052,7 +2052,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'West African cowries, 1700–1895: cowries to an ounce of gold at the Niger Bend and on the coast by period, and the coast’s value in sterling at Lagos from 1850, at the sovereign’s gold.'
+			'West African cowries, 1700–1895: cowries to an ounce of gold at the Niger Bend and on the coast by period, to about 1820, and the coast’s value in sterling at Lagos from 1853, at the sovereign’s gold.'
 	},
 	'gibson-1964': {
 		group: 'fx',
@@ -2246,11 +2246,48 @@ export const CONTEXT: Record<
 		context:
 			'Cowries in Bengal and Orissa in the 1670s: Bowrey’s 3,200 to the rupee, rarely moving more than 2 pun (160 shells); Marshall’s 2,480–3,200, in the editor’s note. Valued through Aurangzeb’s rupee of 175.5 grains of pure silver.'
 	},
-	'milburn-1813': {
+	'toynbee-1873': {
+		group: 'fx',
+		tier: 'C',
+		tierNote: 'D for 1813–18, from a stated range and one tenant’s petition.',
+		context:
+			'Cowries in Orissa: the market’s rate at Cuttack in each year from 1805–06 to 1811–12, 5,000 to 8,320 to the sicca rupee, from the Collector’s letter of December 1812; then 6 to 8 kahans of 1,280. Valued through the sicca rupee’s 175.923 grains of pure silver.'
+	},
+	'caillie-1830': {
 		group: 'fx',
 		tier: 'D',
 		context:
-			'Cowries at Calcutta, c. 1813: a kahan of 1,280 “about ¼ of a rupee”, so about 5,120 to the sicca rupee of 175.923 grains of pure silver.'
+			'Cowries between Ségou and Timbuktu in 1828: René Caillié gives 300 for 1 franc 50 and 5,000 for 25 francs, 200 to the franc both times. 1821–27 is set between that and the gold rate of about 1820, which is within 7% of it.'
+	},
+	'raffenel-1856': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Cowries in Kaarta, north of the upper Niger, in 1847: Anne Raffenel changed five-franc pieces at 2,500. Carried to 1850.'
+	},
+	'burton-1863': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Cowries at Abeokuta and Lagos in late 1861: Richard Burton has 18 shillings for a bag of 20,000. A head of 2,000 had varied from 2 shillings to 1 shilling 5 pence.'
+	},
+	'duncan-1847': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Cowries in Dahomey in 1845: John Duncan counts a head of 2,000 as a Spanish dollar. Hugh Clapperton has the same inland from Badagry in 1826.'
+	},
+	'forbes-1851': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Cowries in Dahomey in 1849–50: Frederick Forbes has the silver dollar eagerly taken at 2,400 to 2,600, against a nominal 2,000.'
+	},
+	'bouche-1885': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Cowries on the Slave Coast in 1873–75: Pierre Bouche, a missionary there, has 8,000 to a dollar of five francs as the usual rate of his stay.'
 	},
 	'prinsep-1858': {
 		group: 'fx',

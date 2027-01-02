@@ -469,6 +469,25 @@ const NWC_INVOICES: [Year, number, number][] = [
 	[1794, 42500, 38809 + 8 / 20],
 	[1795, 37530, 35408 + 4 / 20]
 ];
+/**
+ * The Made Beaver between its dated values (R-174, 2027-01-02). From 1837 it is a fixed unit of the
+ * company's accounts, which every witness from 1841 to 1895 puts at about 2 shillings or 50 cents.
+ */
+const beaverBetween = (years: [Year, Year], source: string, cites: Citation[]): Point => ({
+	years,
+	value: 20 / 2,
+	region: 'unit',
+	tier: 'D',
+	source,
+	how: 'The Made Beaver was by now a fixed unit of the Hudson’s Bay Company’s accounts. Witnesses of 1841–47, 1851, 1862–68, 1878 and 1888–95 put it at or near 2 shillings, or 50 cents, so that is carried over the years between them.',
+	cites
+});
+const PETITOT_UNIT = read(
+	'Petitot, É. (1889). Quinze ans sous le cercle polaire. Paris: Dentu, p. 10',
+	ia('cihm_15868', 'n33'),
+	'Sa valeur est de 2 schellings, soit 2 fr. 50.'
+);
+const INNIS_UNIT = doc('innis-1930', '1 Made Beaver in furs, 2/, and in provisions, 1/');
 const BEAVER: Point[] = [
 	...LONDON_BEAVER.map((s, i): Point => ({
 		years: [1713 + i, 1713 + i],
@@ -586,6 +605,7 @@ const BEAVER: Point[] = [
 			doc('ballantyne-1848', 'one to two shillings')
 		]
 	},
+	beaverBetween([1848, 1850], 'innis-1930', [INNIS_UNIT]),
 	{
 		years: [1851, 1851],
 		value: perPound(2),
@@ -597,6 +617,7 @@ const BEAVER: Point[] = [
 		how: 'In 1851, in the company’s northern districts, a Made Beaver was 2 shillings when paid in furs, and 1 shilling in provisions.',
 		cites: [doc('innis-1930', '1 Made Beaver in furs, 2/, and in provisions, 1/')]
 	},
+	beaverBetween([1852, 1861], 'innis-1930', [INNIS_UNIT, PETITOT_UNIT]),
 	{
 		years: [1862, 1868],
 		value: perPound(2),
@@ -627,6 +648,7 @@ const BEAVER: Point[] = [
 			)
 		]
 	},
+	beaverBetween([1869, 1877], 'petitot-1889', [PETITOT_UNIT]),
 	{
 		years: [1878, 1878],
 		value: perPound(2),
@@ -642,6 +664,7 @@ const BEAVER: Point[] = [
 			)
 		]
 	},
+	beaverBetween([1879, 1887], 'petitot-1889', [PETITOT_UNIT]),
 	{
 		years: [1888, 1888],
 		value: 4.8667 * 2,
