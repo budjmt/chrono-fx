@@ -241,10 +241,11 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-200](#r-200) | Values for years before 1800 that have none                                      | P2  | done       | Claude Code | R-174                                        |
 | [R-201](#r-201) | The Łódź ghetto mark after May 1942                                              | P3  | open       |             |                                              |
 | [R-202](#r-202) | Cigarettes as money in US prisons after 1977                                     | P3  | open       |             |                                              |
+| [R-205](#r-205) | Log of errors found in outside sources                                           | P3  | claimed    | Claude Code |                                              |
 | [R-204](#r-204) | Venezuela's prices in December 2017, and Scotland's rent and cloth, 1547–1707    | P3  | open       |             | R-192                                        |
 | [R-203](#r-203) | Lineage reasons from history, not from what the catalogue holds                  | P2  | claimed    | Claude Code | R-199                                        |
 
-Next free ID: **R-204**.
+Next free ID: **R-206**.
 
 ---
 
@@ -9082,6 +9083,21 @@ P3 · Suited to: any · Origin: [R-191](#r-191), kept by the user, 2027-01-02 ·
 - **Lead:** Lankenau (2001) has a pack "valued at $2" in trade, and $1.25 to $2.25 at the shops of six prisons and jails. The article was read in part. How the $2 was found, and for which prisons and years, isn't checked.
 - **Not wanted:** the shop's price alone, or the price of a smuggled carton where tobacco was banned ($200 to $500), which is contraband's and not a currency's.
 - **Acceptance:** at least one dated rate between prisoners, read in the source with page and quotation, and added at a tier; or the reason for leaving the years after 1977 out.
+
+<a id="r-205"></a>
+
+### R-205 · Log of errors found in outside sources
+
+P3 · Suited to: Claude Code · Origin: the user, 2027-01-02 · No brief
+
+**Claimed 2027-01-02 by Claude Code.**
+
+Errors found in the sources the app uses are recorded only in scattered reports, notes and code comments.
+
+- **Wanted:** one log, `docs/research/SOURCE-ERRATA.md`, so that corrections could later be sent to the sources. Each entry quotes the
+  source, gives the evidence against it, separates clear errors from disagreements, and says whether it still stands in the live source.
+- **Accept when:** the errors recorded so far are in it, grouped by source and rechecked where the source can be reached, and
+  PROTOCOL.md and AGENTS.md point to it. Reporting anything to a source stays the user's decision.
 
 <a id="r-204"></a>
 
