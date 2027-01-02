@@ -1,5 +1,5 @@
 /**
- * R-192. Two official price indices that later work corrects: Chile's for 1971–1980 and Argentina's for
+ * R-192. Two official price indices that later work corrects: Chile's for 1962–1980 and Argentina's for
  * 2007–2015. Both rose too slowly, so older money kept too little of its worth when carried to today.
  */
 import { monthAt } from '../../../src/lib/domain/period.js';
@@ -8,10 +8,47 @@ import { mean } from '../monthly.js';
 import { run } from './older-inflations.js';
 
 /**
- * Díaz and Wagner (2008), table 4.1, index C, December 1996 = 100, January 1970 to December 1981 (pp. 75–78).
- * December 1970 to December 1980 follow Cortázar and Marshall's correction, and the rest the official index.
+ * Díaz and Wagner (2008), table 4.1, index C, December 1996 = 100, January 1961 to December 1981 (pp. 73–78).
+ * 1962 to 1968 follow García and Freyhoffer's correction, December 1970 to December 1980 Cortázar and Marshall's,
+ * and the rest the official index.
  */
-export const CHILE_CPI_MONTHS = run(1970, 1, [
+export const CHILE_CPI_MONTHS = run(1961, 1, [
+	...[
+		6.51517e-5, 6.54207e-5, 6.59049e-5, 6.62212e-5, 6.67054e-5, 6.69203e-5, 6.77745e-5, 6.85276e-5,
+		6.94354e-5, 7.00747e-5, 7.00273e-5, 7.01819e-5
+	],
+	...[
+		7.06979e-5, 7.06634e-5, 7.04208e-5, 6.98652e-5, 6.9821e-5, 7.01278e-5, 7.01263e-5, 7.0412e-5,
+		7.1675e-5, 7.55344e-5, 7.95095e-5, 8.00569e-5
+	],
+	...[
+		8.22245e-5, 8.65451e-5, 8.8749e-5, 9.05046e-5, 9.32657e-5, 9.4283e-5, 9.61169e-5, 9.83917e-5,
+		0.000102283, 0.0001031798, 0.000106912, 0.0001095242
+	],
+	...[
+		0.0001114213, 0.0001227505, 0.0001289732, 0.0001330009, 0.0001348118, 0.0001382825,
+		0.0001419656, 0.0001460373, 0.0001501339, 0.0001556936, 0.0001544815, 0.0001577476
+	],
+	...[
+		0.0001615398, 0.0001667821, 0.0001747882, 0.0001889316, 0.0001944609, 0.0001968739,
+		0.0002002912, 0.0002071356, 0.000211368, 0.0002178175, 0.00022396, 0.0002274247
+	],
+	...[
+		0.0002366148, 0.0002467853, 0.0002560192, 0.0002631897, 0.0002695353, 0.000278634, 0.0002885784,
+		0.0002970071, 0.0003115631, 0.0003150203, 0.0003148916, 0.0003137442
+	],
+	...[
+		0.0003241347, 0.0003343687, 0.0003419524, 0.0003505744, 0.000360167, 0.0003703353, 0.0003805934,
+		0.0003828455, 0.0003954041, 0.0004005679, 0.0004029226, 0.0004052063
+	],
+	...[
+		0.0004285887, 0.0004405379, 0.0004476947, 0.000459175, 0.0004701685, 0.0004846529, 0.0004984858,
+		0.0005048776, 0.0005114501, 0.0005188841, 0.0005259058, 0.0005240849
+	],
+	...[
+		0.0005497995, 0.0005795158, 0.0005975673, 0.0006159594, 0.0006322227, 0.000646953, 0.0006546165,
+		0.0006647493, 0.0006678143, 0.0006701983, 0.0006758183, 0.0006778619
+	],
 	...[
 		0.0007239267, 0.0007606256, 0.0007875322, 0.0008064347, 0.0008235495, 0.0008397276,
 		0.0008559909, 0.0008777037, 0.000901119, 0.0009087826, 0.0009146578, 0.0009146578
@@ -64,7 +101,7 @@ export const CHILE_CPI_MONTHS = run(1970, 1, [
 
 /** The mean of each year's twelve months. */
 export const CHILE_CPI: Record<number, number> = Object.fromEntries(
-	Array.from({ length: 12 }, (_, i) => 1970 + i).map((y) => [
+	Array.from({ length: 21 }, (_, i) => 1961 + i).map((y) => [
 		y,
 		mean([...CHILE_CPI_MONTHS].filter(([m]) => monthAt(m).year === y).map(([, v]) => v))
 	])
@@ -90,6 +127,11 @@ export const CORRECTED_PRICE_CITES = [
 		'basaría su cálculo de inflación en precios oficiales o legales, hasta agosto de 1973',
 		'lleva al INE a subestimar el crecimiento de precios para todo el período 1969-1973'
 	]),
+	book(
+		'wagner-diaz-2008',
+		29,
+		'nuestra impresión es que IPC-C es el índice de precios al consumidor más apropiado'
+	),
 	book(
 		'wagner-diaz-2008',
 		12,

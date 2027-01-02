@@ -100,6 +100,7 @@ import {
 	splitCpi,
 	UNEXPLAINED_NOTE,
 	UNIT_RESTATEMENTS,
+	CPI_DOUBTED,
 	unexplainedMoves
 } from './curation.js';
 import {
@@ -3741,6 +3742,9 @@ async function main() {
 	const highInflation: string[] = [];
 	const episodes: InflationEpisode[] = [];
 	const monthlyPrices = monthlyPriceSources(bCpiM, iCpiM);
+	for (const { economy, years, tier, why } of CPI_DOUBTED)
+		for (let y = years[0]; y <= years[1]; y++)
+			downgrade(cpiPoints.get(economy)!.get(y)!, tier, why);
 	for (const [e, pts] of cpiPoints) {
 		// One grain's price doubles in a bad harvest: that isn't high inflation in the pound Scots.
 		if (e === 'GB-SCT') continue;

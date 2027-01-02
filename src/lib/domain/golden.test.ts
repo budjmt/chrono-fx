@@ -2561,23 +2561,32 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(v(1938) / v(1929), 1.691, 2e-3);
 	});
 
-	it('corrects Chile’s prices for 1971–1980 and Argentina’s for 2007–2015 (R-192)', () => {
+	it('corrects Chile’s prices for 1962–1980 and Argentina’s for 2007–2015 (R-192)', () => {
 		const at = (e: string, y: number) => history.cpi[e]!.values[y - history.cpi[e]!.start]!;
 		const seg = (e: string, y: number) =>
 			history.cpi[e]!.segments.find(([a, b]) => a <= y && y <= b)!;
 		// Table 4.1, the means of the months: 0.000842892 in 1970, 0.0131633 in 1973 and 8.92756 in 1981.
 		near(at('CL', 1981) / at('CL', 1970), 8.92756 / 0.000842892, 1e-3);
 		near(at('CL', 1973) / at('CL', 1972), 0.0131633 / 0.00224042, 1e-3);
-		expect([1970, 1971, 1973, 1979, 1981].map((y) => seg('CL', y)[3])).toEqual([
-			'A',
-			'B',
-			'D',
-			'B',
-			'A'
-		]);
+		// The 1960s: 6.76955e-05 in 1961, 0.000139608 in 1964 and 0.000484542 in 1968.
+		near(at('CL', 1968) / at('CL', 1964), 0.000484542 / 0.000139608, 1e-3);
+		near(at('CL', 1981) / at('CL', 1961), 8.92756 / 6.76955e-5, 1e-3);
+		expect([1961, 1962, 1970, 1973, 1979, 1981].map((y) => seg('CL', y)[3]).join('')).toBe(
+			'ABBDBA'
+		);
 		// San Luis: 122.49 in 2006 and 1231.42 in 2016, on 2003 = 100.
 		near(at('AR', 2016) / at('AR', 2006), 1231.42 / 122.49, 1e-4);
 		expect([2006, 2007, 2015, 2016].map((y) => seg('AR', y)[3])).toEqual(['A', 'B', 'B', 'A']);
+	});
+
+	it('rates Venezuela’s prices of 2011–2017 C, passing through as well (R-192)', () => {
+		const ve = history.cpi.VE!;
+		const seg = (y: number) => ve.segments.find(([a, b]) => a <= y && y <= b)!;
+		expect([2010, 2011, 2014, 2015, 2017].map((y) => seg(y)[3]).join('')).toBe('ACCDD');
+		expect([2015, 2016, 2017].map((y) => seg(y)[5]![0]).join('')).toBe('CCC');
+		expect(run(1000, 'VEF', 2008, 'VEF', 2010)).toMatchObject({ tier: 'A' });
+		expect(run(1000, 'VEF', 2010, 'VEF', 2012)).toMatchObject({ tier: 'C' });
+		expect(run(1000, 'VEF', 2010, 'VES', 2024)).toMatchObject({ tier: 'C' });
 	});
 
 	it('takes Spain’s prices for 1830–1953 from Maluquer de Motes (R-103)', () => {

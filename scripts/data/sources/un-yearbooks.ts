@@ -852,10 +852,10 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 		source: 'diaz-wagner-cpi',
 		where: 'table 4.1, the mean of the year’s months',
 		values: CHILE_CPI,
-		replaces: [1971, 1980],
+		replaces: [1962, 1980],
 		chain: 'end',
 		replaced:
-			'Replaces the official index, which used set prices to August 1973 while many goods sold for more, and then changed its weights. Prices rose about 10,600 times over from 1970 to 1981, against about 5,000 times in the official figures.',
+			'Replaces the official index, which used set prices to August 1973 while many goods sold for more, and then changed its weights. Prices rose about 132,000 times over from 1961 to 1981, against about 49,000 times in the official figures.',
 		tier: () => 'B'
 	},
 	{

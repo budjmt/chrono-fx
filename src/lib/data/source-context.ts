@@ -4094,7 +4094,7 @@ export const CONTEXT: Record<
 		tier: 'B',
 		tierNote: 'D inside 1972–1977, when prices more than doubled each year.',
 		context:
-			'Chile’s consumer prices for 1971–1980, yearly and by month. The official index recorded set prices while many goods sold for more; this one follows the correction published by Cortázar and Marshall in 1980. Joined to the World Bank’s index at 1981.'
+			'Chile’s consumer prices for 1962–1980, by year, and by month for 1972–1977. The official index recorded set prices while many goods sold for more; this one follows two published corrections, by García and Freyhoffer (1970) for the 1960s and by Cortázar and Marshall (1980) for the 1970s. Joined to the World Bank’s index at 1981.'
 	},
 	'san-luis-ipc': {
 		group: 'prices',
