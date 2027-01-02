@@ -671,6 +671,16 @@ export const HISTORIES: History[] = [
 		excerpts: [
 			en(
 				read(
+					'Abd-er-Razzak, who was there in 1443, in Major, R. H., ed. (1857). India in the Fifteenth Century. London: Hakluyt Society, p. 26 (read on the page image)',
+					'https://archive.org/details/indiainfifteenth00majorich',
+					[
+						'In this country they have three kinds of money, made of gold mixed with alloy: one called varahah weighs about one mithkal, equivalent to two dinars, kopeki; the second, which is called pertab, is the half of the first; the third, called fanom, is equivalent in value to the tenth part of the last-mentioned coin. Of these different coins the fanom is the most useful.',
+						'According to the practice adopted in this empire, all the provinces, at a fixed period, bring their gold to the mint. If any man receive from the divan an allowance in gold, he has to be paid by the darab-khâneh. The soldiers receive their pay every four months, and no payment is ever made by a draft upon the revenues of any province.'
+					]
+				)
+			),
+			en(
+				read(
 					'Domingo Paes, about 1520, in Sewell, R. (1900). A Forgotten Empire (Vijayanagar). London: Swan Sonnenschein, pp. 282–283 (read on the page image)',
 					'https://archive.org/details/aforgottenempir00paesgoog',
 					[
@@ -3872,6 +3882,16 @@ export const HISTORIES: History[] = [
 					'"may this please the country"',
 					'Similar mottoes were used by other kings.'
 				])
+			),
+			en(
+				read(
+					'Cosmas Indicopleustes, about 550, The Christian Topography, tr. J. W. McCrindle (1897). London: Hakluyt Society, pp. 52–53 (read on the page images)',
+					'https://archive.org/details/christiantopogr00cosmgoog',
+					[
+						'The King of the Axômites accordingly, every other year, through the governor of Agau, sends thither special agents to bargain for the gold, and these are accompanied by many other traders—upwards, say, of five hundred—bound on the same errand as themselves. They take along with them to the mining district oxen, lumps of salt, and iron',
+						'Then come the natives bringing gold in nuggets like peas, called tancharas, and lay one or two or more of these upon what pleases them—the pieces of flesh or the salt or the iron, and then they retire to some distance off. Then the owner of the meat approaches, and if he is satisfied he takes the gold away, and upon seeing this its owner comes and takes the flesh or the salt or the iron. If, however, he is not satisfied, he leaves the gold'
+					]
+				)
 			)
 		]
 	},
@@ -7449,9 +7469,82 @@ export const HISTORIES: History[] = [
 		id: 'X-PEL',
 		excerpts: [
 			en(
+				read(
+					'Enock, C. R. (1908). Peru: Its Former and Present Civilisation, History and Existing Conditions. London: T. Fisher Unwin, pp. 282–283 (read on the page image)',
+					'https://archive.org/details/peruitsformerpre00enocuoft',
+					[
+						'In 1897 the gold standard was adopted, and the Peruvian pound made the monetary unit',
+						'silver sols were melted down, and the bars sold in London for gold, and a surcharge of 5 per cent. levied on Custom House payments made in silver coin. Further, the gold pound was coined with the same weight and fineness as the British sovereign, and legalised as the equivalent of 10 silver sols.',
+						'The British gold sovereign, therefore, is legal tender in Peru to-day, and passes current everywhere.'
+					]
+				)
+			),
+			en(
 				wiki(
 					'Peruvian libra',
 					'Between 1914 and 1918, Cheques Circulares were issued redeemable by six banks for Lp. 1⁄2, Lp. 1, Lp. 5 and Lp. 10. The Reserve Bank of Peru took over the production of paper money in 1922, introducing notes for the same denominations as the earlier cheques.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-BMP',
+		excerpts: [
+			en(
+				read(
+					'Jones, J. M. (1876). The Visitor’s Guide to Bermuda. London: Reeves & Turner, “Memoranda” (read on the page image)',
+					'https://archive.org/details/cihm_64467',
+					'The money in circulation is principally English gold, silver, and copper. The sovereign, or £1 is equal to $4.86⅔ Canada currency. The American $20 gold piece is equal to £4-3-4; the $10- £2-1-8, and $5 £1-0-10. No paper currency exists in Bermuda, and what will be much regretted by visitors, no bank is established there.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-BCD',
+		excerpts: [
+			en(
+				read(
+					'Colonial Office minute on Governor Douglas’s despatch of 7 May 1860, CO 60:7, no. 6340, f. 231. The Colonial Despatches of Vancouver Island and British Columbia, University of Victoria',
+					'https://bcgenesis.uvic.ca/B60046.html',
+					[
+						'the general practice of both Colonies is to keep accounts in Dollars & cents, & pay them (as far as gold money is concerned, & chiefly) in gold Dollar pieces of the U. States.',
+						'The Governt however in both Colonies keeps accounts & expresses taxes & salaries in Sterling'
+					]
+				)
+			),
+			en(
+				read(
+					'Governor Seymour to Edward Cardwell, 15 May 1865, CO 60:21, no. 6412, f. 490. The Colonial Despatches of Vancouver Island and British Columbia, University of Victoria',
+					'https://bcgenesis.uvic.ca/B65054.html',
+					[
+						'I have the honor to forward an Authenticated and two plain Copies of an Ordinance of the recent Session of the Legislature of this Colony',
+						'Much as I approve of the simplicity of the Decimal system of Accounts, I do not approve of our taking a Foreign Coinage as the Standard, and regulating our own Gold Coins thereby.'
+					]
+				)
+			)
+		]
+	},
+	{
+		id: 'X-PAP',
+		excerpts: [
+			en(
+				read(
+					'House of Commons, 21 February 1927, Hansard, vol. 202, c. 1379 (the Secretary of State for the Colonies, answering why another king’s head was on the coins of Palestine)',
+					'https://api.parliament.uk/historic-hansard/commons/1927/feb/21/coinage',
+					[
+						'the currency at present in use in Palestine is Egyptian currency. This will be replaced by a new Palestine currency as soon as the latter is available, which will probably be by the autumn. The new coins will be the mil, or one thousandth of a Palestine pound, and multiples of the mil. The inscriptions will be in the three official languages of the country, English, Arabic and Hebrew.',
+						'Can the right hon. Gentleman tell us what King’s head is on the coins now?',
+						'Yes—that of King Fuad, of Egypt.',
+						'Will the King of England’s head appear on the new coinage?',
+						'No.'
+					]
+				)
+			),
+			en(
+				read(
+					'Jewish Telegraphic Agency, “New Palestine Currency Officially Introduced”, 3 November 1927',
+					'https://www.jta.org/archive/new-palestine-currency-officially-introduced',
+					'The population of Palestine went through a feverish day of financial transaction yesterday when the amount of one million Egyptian Pounds was withdrawn from circulation and the Palestine currency substituted. The new currency, the Palestinian pound, was officially introduced. Throughout the day banks were busy handing out the new currency in exchange for the old.'
 				)
 			)
 		]

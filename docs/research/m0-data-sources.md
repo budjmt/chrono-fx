@@ -8073,3 +8073,21 @@ All were read on the page images. The grams are derived.
 **Searched without result, for the tical's fineness:** Le May's articles of 1924 and 1932, Guehler's of 1944 and 1948 and Kneedler's (_Journal of the Siam Society_), searched in the scans' rough text and not read through: they give weights and call the silver good, with no assay found; X-ray analyses, in English and Thai; Newton's papers at the Mint; the Dutch company's letters, by web search only. A collectors' catalogue gives .958 for a coin dated 1680, with no source, so it isn't used. For the cruzado, Trigueiros's study of 106 coins (_Nvmmvs_, 2016) was not read, as the site's certificate had expired.
 
 **Other money reached through the two:** no other currency's rate in these years goes through the real or the tical.
+
+## A mint master in Córdoba and a day of exchange in Palestine: eight more short pages (R-128, 2027-01-02)
+
+| Page    | Added                                                                                                                        | Read                                                                                       |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `X-BMP` | The money a visitor to Bermuda met in 1876, and no bank or paper                                                             | Jones (1876), "Memoranda", page image                                                      |
+| `X-PEL` | How Peru moved to gold: silver melted and sold in London, and the sovereign legal tender                                     | Enock (1908), pp. 282–283, page images                                                     |
+| `X-ETA` | How Aksum's king got gold: meat, salt and iron left on a hedge                                                               | Cosmas (McCrindle 1897), pp. 52–53, page images                                            |
+| `X-INY` | The varaha, its half and the fanam, and soldiers paid at the mint, in 1443                                                   | Abd-er-Razzak in Major (1857), p. 26, page image                                           |
+| `X-XHF` | The gold coin of Tunis and its square silver                                                                                 | Leo Africanus (Brown 1896), vol. 3, p. 725, page image                                     |
+| `X-XCO` | A court page paid for his bridle in dirhams by the future al-Mansur                                                          | Al-Maqqari (Gayangos, vol. 2), p. 179, page image                                          |
+| `X-PAP` | Why another king's head was on Palestine's coins, and the exchange of November 1927; a note on the Hebrew initials           | Hansard, 21 February 1927; Jewish Telegraphic Agency; League of Nations minutes, June 1926 |
+| `X-BCD` | Accounts in dollars while the government reckoned in sterling (1860), and the governor's doubts about the decimal law (1865) | Colonial Despatches, University of Victoria                                                |
+
+- **For the rates, none changed:** Leo has the Tunis coin at 1⅓ ducats, and 30 to 32 _nasari_ to it. Abd-er-Razzak has the varaha at about one mithqal, half of it the _pertab_, and ten fanams to the _pertab_. Jones has the sovereign at $4.86⅔ in Bermuda.
+- **`X-PAP`:** changed after the sensitivity review, so that one Jewish news agency isn't the only period voice. That the initials were on the coins themselves was found only in a reader's comment, so the note names only the Anglo-Palestine Bank's later notes.
+- **`X-NLL`, a lead:** Maryland's assembly of 8 December 1708 wanted "Dog Dollars" current at 5 shillings, and the council refused (Archives of Maryland, vol. 27, p. 243, read on the page image). No page we could open says that these were lion dollars; Notre Dame's site didn't answer, and the others refuse scripts.
+- **Searched without result:** Wolley's New York journal (`X-NLL`), Macfie (1865) and Fawcett (1912) on British Columbia's money, Parish and MacCann on the Argentine real (`X-ARE`), which describe the paper dollar instead. Rutter's pilgrimage of 1925 (`X-SAH`) doesn't say which riyal he paid in.

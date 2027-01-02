@@ -494,6 +494,24 @@ export const NOTES: Note[] = [
 		]
 	},
 	{
+		id: 'X-PAP',
+		text: 'In Hebrew, official documents added the initials א״י, for Eretz Israel (Land of Israel), to the name “Palestine”. In 1926 the British administration told the League of Nations that it did so to meet Jewish wishes. Arab representatives had complained that this was against the Mandate, while the Arabic name they asked for, “Southern Syria”, was refused. The initials were later on money too: the Anglo-Palestine Bank’s notes in this pound called it לירה א״י in Hebrew.',
+		cites: [
+			read(
+				'League of Nations, Permanent Mandates Commission, Minutes of the Ninth Session, twenty-third meeting, 22 June 1926',
+				'https://www.un.org/unispal/document/auto-insert-203687',
+				[
+					'the Arabs claimed that it was not in conformity with Article 22 of the Mandate to print the initials and even the words "Eretz Israel" after the name "Palestine" while refusing the Arabs the title "Surial Janonbiah" ("Southern Syria").',
+					'The Hebrew name for the country was the designation "Land of Israel", and the Government, to meet Jewish wishes, had agreed that the word "Palestine" in Hebrew characters should be followed in all official documents by the initials which stood for that designation.'
+				]
+			),
+			wiki(
+				'Israeli pound',
+				'the Anglo-Palestine Bank issued banknotes denominated in Palestine pounds. They were in Hebrew לירה א״י (lira E.Y. i.e. lira Eretz-Yisraelit)'
+			)
+		]
+	},
+	{
 		id: 'X-ESR',
 		text: 'The real de vellón was reformed several times while people went on counting in it, so it is one currency here. In 1809 Joseph Bonaparte’s government made it the unit of account for gold and silver alike. The decree of 15 April 1848 made it a decimal unit of 10 décimas. In 1854 silver coins were made lighter, and copper coins of 5, 10 and 25 céntimos (hundredths of a real) were first struck. The maravedí was still struck in copper until 1855, when it ended as a unit of account. In 1864 the escudo of 10 reales took the real’s place.',
 		cites: [

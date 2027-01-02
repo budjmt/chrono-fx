@@ -2996,6 +2996,14 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			'Umayyad state of Córdoba',
 			'The economy of al-Andalus had been monetized by the end of the 8th century, but it was not until the 10th century that both gold and silver coins were minted, thanks in large part to the flow of gold from trans-Saharan trade. A new mint was established at Madinat al-Zahra circa 947 CE (336 AH), though it was moved back to Córdoba circa 975–976 CE (365 AH).'
 		),
+		read(
+			'Al-Maqqari, The History of the Mohammedan Dynasties in Spain, tr. P. de Gayangos, vol. 2 (1843). London: Oriental Translation Fund, p. 179 (read on the page image; of the later ruler al-Mansur, who ran the mint under al-Hakam II)',
+			'https://archive.org/details/bub_gb_Ie7TAAAAMAAJ',
+			[
+				'“I had spent at my daughter’s wedding,” said the page to the author who preserved the anecdote, “more money than I could well afford, so that I was actually reduced to poverty, and had nothing left save a bit and bridle ornamented [with silver], which I took to the mint, in order to obtain its value in money. Being introduced to Mohammed Ibn Abí ’A’mir, who was at that time master of the mint, and whom I found sitting behind piles of coined dirhems, I made known to him my errand',
+				'having weighed bridle, iron, leather, and all, he gave me the weight in dirhems, with which he filled my cap. I could hardly believe my senses'
+			]
+		),
 		read(LISTED.XCO.citation, LISTED.XCO.url, [
 			'Los valores de plata en dirhemes son para al-Ḥakam II, 0,778; Hišām II, 0,728, y Sulaymān, 0,730. Esto contrasta con la liga dada por el mismo autor para los dirhemes del emirato, que son para ‘Abd al-Raḥman I, 0,990; Hišām I, 0,958; al-Ḥakam I, 0,958; ‘Abd al-Raḥman II, 0,958, y Muḥammad I, 0,958.'
 		])
@@ -3134,6 +3142,11 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			'Bank Al-Maghrib Museum, “The great gold empires”',
 			'https://www.bkam.ma/museum/The-history-of-currency/The-great-gold-empires',
 			'The Merinids did not strike money until the rule of Abu Bakr Ben Abd Al-Haqq in the 13th Century. In 1275, his successor, Sultan Abu Yusuf Yaqoub, revived the workshop of Fez where, like Almohad Dobla, full-fledged dinars (that is to say 4.70 g) and silver qirats were stricken.'
+		),
+		read(
+			'Leo Africanus (finished 1526), The History and Description of Africa, tr. J. Pory (1600), ed. R. Brown (1896), vol. 3. London: Hakluyt Society, p. 725 (read on the page image)',
+			'https://archive.org/details/india.history.resource.88580',
+			'The golden coine of Tunis containeth fower and twenty charats apeece, that is to say, a duckat and one third part of the coine of Europe: there is a kind of siluer-money coined also, being fower square in forme, which waieth sixe charats apeece: and thirtie or two and thirtie of these peeces are equall in value to one peece of their gold coine, and they are called Nasari: the Italians call the gold-coine of Tunis Doble.'
 		)
 	],
 	[
