@@ -4350,7 +4350,7 @@ const LEFT: Peg[] = (
 			1946,
 			'D',
 			'About 17 of these notes to a guilder of the returning Dutch administration in Java’s markets: 33 on 6 March, 25 by the end of the month, 10 in June and 15 to 20 by October, averaged over those months (derived). The Dutch exchanged them at 100 for 3. The Republic of Indonesia banned those guilders, and took the notes at 50 to its rupiah in October.',
-			JAPANESE_GUILDERS[0]
+			JAPANESE_GUILDERS[0]!
 		],
 		['X-IDP', 'X-NIG', ORI_PER_GUILDER[0], 1948, 1948, 'E', ORI_NOTE, ORI_END],
 		['X-IDP', 'X-NIG', ORI_PER_GUILDER[1], 1949, 1949, 'E', ORI_NOTE, ORI_END],
