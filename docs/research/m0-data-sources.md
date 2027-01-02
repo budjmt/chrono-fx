@@ -7259,3 +7259,18 @@ Journal de Monaco and gouv.mc refuse scripts.
 - **Left out:** an account of Ashland, 30 cents a stamp, without a date; a former prisoner's $1.00 a pouch, or $0.60 for cash, without a date; a dealer outside, who pays half of face value; and a bookmaker's $7 for a $9.80 book, seen only in a search result, as its site refused the download.
 - **Their last years** are the last with a value. Both are still in use.
 - **No picture:** stamps of these years are the Postal Service's copyright, and no picture of a pouch from a prison was looked for beyond the sources.
+
+## Five more short pages, and who hit Mostar's bridge (R-128, 2027-01-01)
+
+| Page    | Added                                                                                                                                    | Read                                                                                          |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `X-MLC` | Cowries as the only money on the river to Timbuktu (1828), a loan of 50,000 shells (1854), and a money-changer's heaps at Djenné (1890s) | Caillié (1830), vol. 2, p. 7; Barth (1858), vol. 5, p. 17; Dubois (1896), p. 179: page images |
+| `X-XCA` | Roughly cut silver that strangers couldn't count, and Costa Rica's base coin refused elsewhere                                           | Dunlop (1847), pp. 322–324, page images                                                       |
+| `X-ITT` | A patriot's complaint that Tuscany struck a florin in July 1859, not "a fine Italian lira"; then the old coins withdrawn                 | Rubieri (1861), p. 207; Poggi (1867), p. 362: page images                                     |
+| `X-COB` | An orchid collector selling sovereigns for notes; notes multiplied by 9.9 in the war of 1899–1902                                        | Millican (1891), pp. 45–46, page images; Ocampo (1994), pp. 29 and 31                         |
+| `X-CNC` | A unit never coined, used through bank accounts and cheques                                                                              | Tamagna (1942), p. 140, page image                                                            |
+| `BAN`   | A note: the bridge fell on 9 November 1993 after an HVO tank had fired at it (the user's decision)                                       | Tribunal's summary of the Prlić trial judgement, p. 3                                         |
+
+- **`BAN`:** the appeal of 2017 overturned the convictions over the bridge, because it was a military target. It didn't change who fired. The note says only who and when.
+- **Left out:** Barth's 3,000 shells to the dollar at Bákadá (vol. 2, p. 485). That is in Bagirmi, near Lake Chad, not on the Niger. His sum in mithqals on p. 17 has a fraction that can't be read on the scan. Caillié's and Dubois' words on people's looks are cut.
+- **Not found:** how people met the escudo in Portuguese Guinea, or Saigon's exchange of September 1975 beyond the rate.

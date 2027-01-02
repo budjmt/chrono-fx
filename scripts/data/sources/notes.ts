@@ -91,7 +91,7 @@ const PRLIC = (volume: number, page: number, para: number, quote: string) =>
 		`https://www.icty.org/x/cases/prlic/tjug/en/130529-${volume}.pdf#page=${page}`,
 		quote
 	);
-/** Croatia's money in the parts of Bosnia that Herzeg-Bosnia held. */
+/** Croatia's money in the parts of Bosnia that Herzeg-Bosnia held, and the bridge its army destroyed. */
 const CROAT_NOTES: Note[] = [
 	{
 		id: 'HRD',
@@ -125,6 +125,24 @@ const CROAT_NOTES: Note[] = [
 				'imf-areaer-1999',
 				115,
 				'the Croatian kuna circulates widely in the Croat majority area of Bosnia and Herzegovina'
+			)
+		]
+	},
+	{
+		id: 'BAN',
+		text: 'Mostar’s old bridge, shown on the notes of 1994, collapsed on 9 November 1993. A tank of the HVO (Croatian Defence Council), the armed forces of Herzeg-Bosnia, had fired at it throughout the day before.',
+		cites: [
+			read(
+				'International Criminal Tribunal for the former Yugoslavia, summary of the trial judgement in Prosecutor v. Prlić et al., 29 May 2013, p. 3',
+				'https://www.icty.org/x/cases/prlic/tjug/en/130529_summary_en.pdf',
+				[
+					'On 8 November 1993, as part of the offensive, an HVO tank fired throughout the day at the Old Bridge until it was unusable and on the verge of collapse.',
+					'The Bridge then collapsed on the morning of 9 November 1993.'
+				]
+			),
+			wiki(
+				'Croatian Republic of Herzeg-Bosnia',
+				'The armed forces of Herzeg-Bosnia, the Croatian Defence Council (HVO)'
 			)
 		]
 	}

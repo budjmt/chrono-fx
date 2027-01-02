@@ -3084,6 +3084,35 @@ export const HISTORIES: History[] = [
 					'at the rate of 1,150 for a gold dinar.',
 					'fifty-three [28th June 1352] and of my departure from it 22nd Muharram of the year fifty-four [27th February 1353].'
 				])
+			),
+			en(
+				read(
+					'Caillié, R. (1830). Travels through Central Africa to Timbuctoo, vol. 2. London: Colburn & Bentley, p. 7 (read on the page image)',
+					'https://archive.org/details/travelsthroughce21830cail',
+					[
+						'The inhabitants hold a little market, to which they bring milk and dried fish',
+						'cowries, the only money current on the banks of the river as far as Timbuctoo. People came from all sides with earthen pots, calabashes, mats, and various other kinds of merchandise.'
+					]
+				)
+			),
+			en(
+				read(
+					'Barth, H. (1858). Travels and Discoveries in North and Central Africa, vol. 5. London: Longman, p. 17, on Timbuktu in January 1854 (read on the page image)',
+					'https://archive.org/details/travelsdiscoveri51858bart',
+					[
+						'being rather short of cash, and not being able to procure a loan from the people to whom I had been recommended, I was glad to obtain from a friendly Ghadámsi merchant, of the name of Mohammed ben ‘Alí ben Táleb, about 50,000 shells'
+					]
+				)
+			),
+			en(
+				read(
+					'Dubois, F. (1896). Timbuctoo the Mysterious. New York: Longmans, Green, p. 179, on the market of Djenné (read on the page image)',
+					'https://archive.org/details/timbuctoomysteri00duborich',
+					[
+						'The money-changer is stationed here also',
+						'For native gold (in rings like the moneys of the Pharaohs) and silver coins, varying from five-franc pieces to fifty centimes, he gives and takes hundreds and thousands of these little shells.'
+					]
+				)
 			)
 		]
 	},
@@ -7023,12 +7052,39 @@ export const HISTORIES: History[] = [
 		]
 	},
 	{
+		id: 'X-CNC',
+		excerpts: [
+			en(
+				read(
+					'Tamagna, F. M. (1942). Banking and Finance in China. New York: Institute of Pacific Relations, p. 140 (read on the page image)',
+					'https://archive.org/details/in.ernet.dli.2015.224313',
+					[
+						'The Central Bank of China also issued special notes, based on an accounting gold currency, the Customs Gold Unit, which was introduced in 1930 on the basis of a hypothetically pure gold content of 60.1866 centigrams, gold coins were never actually minted, however.',
+						'The buying and selling of Customs Gold Units became a general practice, and importers found it convenient to keep current accounts with the Central Bank of China and to pay duties by checks drawn on these accounts. This procedure actually hindered the issue of Customs Gold Unit notes, and the amount in actual circulation always remained rather insignificant.'
+					]
+				)
+			)
+		]
+	},
+	{
 		id: 'X-XCA',
 		excerpts: [
 			en(
 				wiki(
 					'Central American Republic real',
 					'Federation coins were minted in Guatemala, Costa Rica, and Honduras, while additional provisional issues were minted at various points in Costa Rica, Honduras, and El Salvador.'
+				)
+			),
+			en(
+				read(
+					'Dunlop, R. G. (1847). Travels in Central America. London: Longman, pp. 322–324 (read on the page images)',
+					'https://archive.org/details/travelsincentral00dunl',
+					[
+						'The current money of Central America, with the exception of Honduras, is nearly the same as the Spaniards left it',
+						'It consists principally of pieces of silver rudely cut and stamped, of the value of from one half to four reals',
+						'It is also most embarrassing for a stranger to count any large amount, or even distinguish the different values.',
+						'the government of Costa Rica, so much superior to that of the other states in most other respects, has lately given the bad example of coining a depreciated small silver money; which is not received except in that state, all the natives of Central America being excellent judges of the purity of the precious metals.'
+					]
 				)
 			),
 			en(
@@ -7782,6 +7838,24 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Tuscan fiorino',
 					'After a brief revolutionary coinage, the fiorino was replaced in 1859 by a provisional currency denominated in "Italian lira", equal to the Sardinian lira, with 1 fiorino = 1.4 Italian lire.'
+				)
+			),
+			it(
+				read(
+					'Rubieri, E. (1861). Storia intima della Toscana dal 1 gennaio 1859 al 30 aprile 1860. Prato, p. 207 (read on the page image)',
+					'https://archive.org/details/storiaintimadel00rubigoog',
+					[
+						'Si volle anche battere nuova moneta; e, con inesplicabile sconvenienza, invece di dare una prima consacrazione effettiva al sistema decimale, e di offrire un nuovo omaggio al nazionale principio, coniando una bella lira italiana, con decreto del 27 Luglio fu ordinato di coniare un nuovo fiorino, nel quale alla effigie del lorenese Leopoldo venne sostituito il fiorentino leone'
+					]
+				)
+			),
+			it(
+				read(
+					'Poggi, E. (1867). Memorie storiche del governo della Toscana nel 1859–60, vol. 1. Pisa, p. 362 (read on the page image)',
+					'https://archive.org/details/memoriestoriched01pogguoft',
+					[
+						'Pubblicò il Ministro delle finanze varie leggi pel ritiro della moneta toscana che non combinava col sistema decimale. Diminuì il prezzo del sale, e si occupò dell’applicazione alla Toscana della tariffa sarda con varie modificazioni.'
+					]
 				)
 			)
 		]
@@ -11793,8 +11867,32 @@ export const HISTORIES: History[] = [
 				])
 			),
 			en(
+				read(
+					'Millican, A. (1891). Travels and Adventures of an Orchid Hunter. London: Cassell, pp. 45–46 (read on the page image)',
+					'https://archive.org/details/travelsadventure00mill',
+					[
+						'I have sold English sovereigns at the rate of 125 per cent. premium; or for 100 dollars of English gold I have received 225 dollar-notes.',
+						'the dollar note may be divided into ten parts, each small note being called one real, worth about twopence-halfpenny in English money.',
+						'These, with several nickel coins of small value, make the whole system very intricate and very confusing.'
+					]
+				)
+			),
+			en(
 				wiki('Colombian peso', [
 					'1,000 peso notes were introduced in 1895 and 500 peso notes in 1900. In 1904, the Treasury took over paper money production, issuing 1, 2, 5, 10, 25, 50 and 100 peso notes'
+				])
+			),
+			es(
+				book(
+					'sanchez-1994',
+					29,
+					'Desde octubre de 1899 hasta el final de la guerra, en noviembre de 1902, el stock de papel moneda se multiplicó por 9,9, lo cual es equivalente con una tasa anual de crecimiento de 110%.'
+				)
+			),
+			es(
+				book('sanchez-1994', 31, [
+					'En 1902 y 1903, cuando la guerra terminó, la inflación seguía siendo alta',
+					'Para ese momento, los precios se habían multiplicado por 40 con respecto a los de 1899'
 				])
 			)
 		]
