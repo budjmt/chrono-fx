@@ -5,7 +5,43 @@
  * year was checked against the printed inflation rates (table 7). Prices in old schillings are
  * chained to those in Reichsmark at March 1938, and the new schilling took over the Reichsmark's, so
  * a schilling of 1938 counts as two thirds of one of 1945 (lineage.ts).
+ *
+ * The table leaves changes of unit out, as not inflation, and says they must be applied besides. The gulden
+ * (X-AHG) is one currency here, in the money in use: paper gulden to 1810, Wiener Währung to 1857 and
+ * Austrian currency from 1858, as its rates are. So its two changes of unit are counted in the
+ * index (2027-01-01, R-192): without them a gulden of 1811–1857 came out 2.4 times too high, and one of 1800–1810
+ * 11.9 times.
  */
+import { book, citeText } from '../cite.js';
+
+/** Crowns to 100 of each gulden: the paper's footnote 27. Its table 8 has the same steps, 5, 2.5 and 1.05. */
+const CROWNS = { paper: 16.8, wienerWaehrung: 84, austrian: 200 };
+export const AUSTRIA_UNIT_CITES = [
+	book('hubmann-jobst-maier-2020', 73, [
+		'100 paper florins (Bancozettel) = 16.80 crowns',
+		'100 florins (Vienna standard) = 84 crowns',
+		'100 florins (Austrian standard) = 200 crowns'
+	]),
+	book(
+		'hubmann-jobst-maier-2020',
+		63,
+		'the index presented here does not lend itself for directly converting historical prices into current prices'
+	)
+];
+/**
+ * Prices in paper money rose 2.4 times in 1811 (table 7: 143.4%), but five paper gulden became one that year, so the index
+ * here steps down and the rule for high inflation would miss it.
+ */
+export const AUSTRIA_HIGH_YEAR = 1811;
+const unitOf = (year: number) =>
+	year < 1811 ? CROWNS.paper : year < 1858 ? CROWNS.wienerWaehrung : CROWNS.austrian;
+
+/** The note for a year in an older gulden. */
+export const austriaUnitNote = (year: number) =>
+	year < 1858
+		? `In the gulden in use, ${year < 1811 ? 'the paper gulden to 1810, 11.9' : 'of Wiener Währung, 1811–1857, 2.38'} to the gulden of 1858: the published index leaves the changes of unit out. ${AUSTRIA_UNIT_CITES.map(citeText).join(' ')}`
+		: undefined;
+
 const run = (from: number, values: number[], scale: number) =>
 	values.map((v, i) => [from + i, v * scale] as const);
 
@@ -28,9 +64,9 @@ const FROM_1925 = [
 	1045.3, 1075.7, 1117.9, 1130.6, 1146.3, 1165.7
 ];
 
-/** 1800–1960, all on 1914 = 100. */
+/** 1800–1960, on 1914 = 100, each year in the money then in use (the crown after the gulden is in lineage.ts). */
 export const AUSTRIA_CPI: Record<number, number> = Object.fromEntries([
-	...run(1800, TO_1914, 1),
+	...run(1800, TO_1914, 1).map(([y, v]) => [y, (v * CROWNS.austrian) / unitOf(y)] as const),
 	...run(1915, TO_1925.slice(1), 100),
 	...run(1926, FROM_1925.slice(1), TO_1925.at(-1)!)
 ]);

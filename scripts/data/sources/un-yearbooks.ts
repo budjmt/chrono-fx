@@ -14,7 +14,7 @@ import { BULGARIA_1952 } from './second-pass-prices.js';
 import { GIBRALTAR_IRP } from './gibraltar.js';
 import { BERMUDA_CPI, BERMUDA_FILLED, FALKLANDS_CPI, SAINT_HELENA_CPI } from './ilo-yearbooks.js';
 import { yearMean } from '../monthly.js';
-import { AUSTRIA_CPI } from './oenb-cpi.js';
+import { AUSTRIA_CPI, austriaUnitNote } from './oenb-cpi.js';
 import { GR_YEARS_NOTE, greekYears } from './older-inflations.js';
 import { seemhn } from './seemhn.js';
 import { YU_PRICES } from './hyperinflations.js';
@@ -535,8 +535,14 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 			'Replaces figures up to 5% off in single years around 1950, and 9% over the whole time.',
 		tier: (y) => (y < 1820 || (y > 1914 && y < 1925) || (y > 1938 && y < 1948) ? 'C' : 'B'),
 		scope: (y) =>
-			y < 1820
-				? 'Based on the price of silver: the only measure of what paper money bought.'
+			y < 1858
+				? [
+						y < 1820 &&
+							'Based on the price of silver: the only measure of what paper money bought.',
+						austriaUnitNote(y)
+					]
+						.filter(Boolean)
+						.join(' ')
 				: (y > 1914 && y < 1925) || (y > 1938 && y < 1948)
 					? 'Official retail prices, which rationing held below what many people paid.'
 					: undefined

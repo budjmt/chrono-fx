@@ -230,8 +230,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-189](#r-189) | Cotton cloth as small change in the Dzungar Khanate                              | P3  | done       | Claude Code | R-175, R-180                                 |
 | [R-190](#r-190) | Wheat in Persia and Syria in their own coin, 300–700                             | P3  | open       |             | R-186                                        |
 | [R-191](#r-191) | Company scrip, camp money and prison money that have an exchange rate            | P3  | open       |             |                                              |
+| [R-192](#r-192) | National price indices that disagree with British prices, 1500–1914              | P2  | open       | Claude Code | R-179, R-185                                 |
 
-Next free ID: **R-192**.
+Next free ID: **R-193**.
 
 ---
 
@@ -8639,3 +8640,18 @@ The user's rule: none is added without an exchange rate, against a commodity if 
 - **Coal scrip and the Lagermark, 2027-01-01:** a dollar of scrip sold for 75 cents in 1890, 65 to 85 about 1908 and 75 to 85 in 1934, all read in the source, so it can be added at D. The Lagermark's voucher is itself for 1 Reichsmark. The Łódź books are on archive.org for loan only.
 - **For the user:** which of the others, if any, to add to the app.
 - **Acceptance:** for each money, rates read in the source with page and quotation, and a tier, or the reason for leaving it out; the Łódź mark reviewed for sensitivity before it is added.
+
+### R-192 · National price indices that disagree with British prices, 1500–1914
+
+P2 · Suited to: any · Origin: Claude Code's check of 2027-01-01, after R-179 and R-185 · No brief
+
+Each money was taken to dollars of 2019 two ways: by its own country's prices, and through British prices. Fourteen differ more than four times over. [Figures and method](m0-data-sources.md#national-prices-against-british-prices-2027-01-01-r-192).
+
+- **Austria, done 2027-01-01** (the commit named R-192): the index left out the gulden's changes of unit in 1811 and 1858. A gulden of 1811–1857 was 2.4 times too high, and one of 1800–1810 11.9 times.
+- **The Cape, before 1825, next:** a rix-dollar's own prices give a 21st to a 210th of the British result. Clio Infra's run falls about eightfold over 1813–1825, and the app then also divides by 13⅓ rix-dollars to the pound. The change of unit looks counted twice. Needs De Zwart's own figures, and their unit, before 1837.
+- **Venezuela, 1832–1878 (a 25th to a 40th):** first check whether the year compared, 2019, is the cause: its prices and rate are both hyperinflation's.
+- **Chile, 1817–1913 (an eighth to a fifth), Argentina, 1864–1885 (a seventh to a quarter), and the South African pound, 1825–1883 (a seventh to a quarter):** part is today's exchange rate, at which goods in these countries are cheap. The rest is unexplained.
+- **Scotland, 1570–1595 (a ninth to a quarter):** one grain stands for all prices there.
+- **Slightly over four:** Prussia 1825 and 1850, Japan 1873–1895, France 1590.
+- **Wheat's region:** wheat is Constantinople's to 1176 and England's from 1177, and is about seven times dearer in the first. So any money reached through wheat jumps about sevenfold there. Whether each money should use its own region's wheat is the user's choice; it bears on [R-190](#r-190) too.
+- **The pound Scots, 1136–1208,** gives no result through British prices, though it has a rate: it is quoted in the pound, which has no silver before 1209. The English penny has.

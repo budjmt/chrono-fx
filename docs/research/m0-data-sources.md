@@ -7310,3 +7310,30 @@ Journal de Monaco and gouv.mc refuse scripts.
 - **`BAN`:** the appeal of 2017 overturned the convictions over the bridge, because it was a military target. It didn't change who fired. The note says only who and when.
 - **Left out:** Barth's 3,000 shells to the dollar at Bákadá (vol. 2, p. 485). That is in Bagirmi, near Lake Chad, not on the Niger. His sum in mithqals on p. 17 has a fraction that can't be read on the scan. Caillié's and Dubois' words on people's looks are cut.
 - **Not found:** how people met the escudo in Portuguese Guinea, or Saigon's exchange of September 1975 beyond the rate.
+
+## National prices against British prices (2027-01-01, R-192)
+
+**The check:** every money in use in 1500–1914 with a price index of its own was taken to dollars of 2019 twice: by its own prices ("inflate, then convert") and through British prices. The figure is the first over the second (**derived**). Some difference is expected, since goods are cheap today in poorer countries at market rates. Over four times either way needs a reason.
+
+| Money                                    | Years     | Own prices over British prices |
+| ---------------------------------------- | --------- | ------------------------------ |
+| Cape rix-dollar                          | 1782–1822 | 0.005–0.05                     |
+| Venezuelan peso and venezolano           | 1832–1878 | 0.03–0.04                      |
+| Austro-Hungarian gulden, before this fix | 1804      | 19                             |
+| Austro-Hungarian gulden, before this fix | 1819–1854 | 4.6–5.7                        |
+| South African pound                      | 1825–1883 | 0.15–0.25                      |
+| Chilean peso                             | 1817–1913 | 0.13–0.19                      |
+| Pound Scots                              | 1570–1595 | 0.11–0.23                      |
+| Argentine pesos                          | 1864–1885 | 0.15–0.25                      |
+| Prussian thaler                          | 1825      | 6.0                            |
+| French livre tournois                    | 1590      | 0.21                           |
+| Japanese yen                             | 1873–1895 | 4.1–4.5                        |
+
+**Austria's index, corrected.** Hubmann, Jobst and Maier (2020), pp. 61–88, leave changes of unit out of their index, as not inflation. They say it "does not lend itself for directly converting historical prices into current prices" without the ratios between currencies (p. 63). The app had the ratios from 1892 on, but not the two inside the gulden, whose rates follow the money in use.
+
+- **The ratios (p. 73, note 27):** 100 paper gulden are 16.80 crowns, 100 of Wiener Währung 84, and 100 of Austrian currency 200. So one gulden of 1858 is 11.9 paper gulden or 2.38 of Wiener Währung (**derived**).
+- **Applied** to the index for 1800–1810 and 1811–1857. The index steps down in 1811 and 1858 as the unit does, which is not a fall in prices; the notes on those years say so.
+- **Their own example (table 9, p. 85):** bread at 4.3 kreuzer of convention money in 1830 is €1.55 of 2018. The app's index gives €1.54 (**derived**), and its conversion €1.49, since it follows the euro area's prices from 1999 rather than Austria's.
+- **Afterwards** the gulden's own prices are under three times the British result in 1804, 1830 and 1854.
+- Tiers are unchanged: C to 1819, B from 1820. 1811 is D for its own dates, as prices in paper rose 2.4 times in it, and C for an amount that only passes through it. The rule for high inflation no longer finds the year by itself, since the index steps down there with the unit, so it is named (`AUSTRIA_HIGH_YEAR`).
+- **On the timeline:** 1811 was there, and now says that five paper gulden became one. Two events are added: the rate of 2½ to the silver gulden, held from 1820 (p. 81, note 1 to table 8), and the gulden of Austrian currency of 1858, 45 to 500 g of fine silver (Conant 1915, p. 233). 1858 is a `peg`, a parity set by law. The ordinance is of 19 September 1857, and it took effect in Lombardy–Venetia on 1 November 1858 (Italian Wikipedia, “Lira austriaca”); no day was found for Austria itself, so the event has the year alone.

@@ -2901,6 +2901,12 @@ const EARLY_SOURCES: Source[] = (
 		['cannan-1919-intro', 'Cannan, E. (Ed.)', '1919', 'The paper pound of 1797–1821'],
 		['conant-1915', 'Conant, C. A.', '1915', 'A history of modern banks of issue'],
 		['feliu-1991', 'Feliu, G.', '1991', 'L’equivalent metàl·lic d’algunes monedes de compte'],
+		[
+			'hubmann-jobst-maier-2020',
+			'Hubmann, G., Jobst, C., & Maier, M.',
+			'2020',
+			'A new long-run consumer price index for Austria (1800–2018)'
+		],
 		['kemmerer-1916-text', 'Kemmerer, E. W.', '1916', 'Modern currency reforms'],
 		['laughlin-1895', 'Laughlin, J. L.', '1895', 'The history of bimetallism in the United States'],
 		[

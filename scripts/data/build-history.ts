@@ -272,6 +272,7 @@ import {
 	YEARBOOK_CPI,
 	type YearbookCpi
 } from './sources/un-yearbooks.js';
+import { AUSTRIA_HIGH_YEAR } from './sources/oenb-cpi.js';
 import { moveCapePrices } from './sources/cape-prices.js';
 import { china1912, polandOccupied } from './sources/city-prices.js';
 import { bulgaria1948, greeceBefore1914 } from './sources/second-pass-prices.js';
@@ -3735,6 +3736,7 @@ async function main() {
 		// One grain's price doubles in a bad harvest: that isn't high inflation in the pound Scots.
 		if (e === 'GB-SCT') continue;
 		const years = highYears(pts, monthlyPrices.get(e) ?? []);
+		if (e === 'AT') years.add(AUSTRIA_HIGH_YEAR);
 		const curated = HYPERINFLATIONS.filter((h) => h.economy === e).flatMap(({ years: [a, b] }) =>
 			Array.from({ length: b - a + 1 }, (_, i) => a + i)
 		);

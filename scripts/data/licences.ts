@@ -137,6 +137,11 @@ export const LICENCE_GROUPS: readonly LicenceGroup[] = [
 		ids: ['event-mateos-royo-2011']
 	},
 	{
+		licence: 'Reproduction permitted for non-commercial purposes, with the source acknowledged',
+		read: 'As recorded for the same study’s prices (`oenb-cpi` in scripts/data/sources/index.ts)',
+		ids: ['event-hubmann-jobst-maier-2020']
+	},
+	{
 		licence: 'CC BY-NC (American Numismatic Society); figures cited as facts, with short quotes',
 		read: 'As recorded in m0-data-sources.md when the chapter was read; the site has a bot check today',
 		ids: ['lineage-nnan75697']

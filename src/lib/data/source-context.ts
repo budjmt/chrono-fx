@@ -246,6 +246,12 @@ export const CONTEXT: Record<
 		context:
 			'The year the Bank of Spain stopped paying its notes in gold, 1891, from its own study of Spain’s exchange crises, marked on the peseta’s line.'
 	},
+	'event-hubmann-jobst-maier-2020': {
+		group: 'lineage',
+		tier: 'B',
+		context:
+			'Two changes in the Austrian gulden that made no new currency here, the notes’ fixed rate to silver from 1820 and the new unit of 1858, from the central bank’s study of Austrian prices, marked on its line in the lineage timeline.'
+	},
 	'event-laughlin-1895': {
 		group: 'lineage',
 		tier: 'B',
@@ -4039,7 +4045,7 @@ export const CONTEXT: Record<
 		tier: 'B',
 		tierNote: 'C before 1820 and for 1915–1924 and 1939–1947.',
 		context:
-			'Austria’s consumer prices for 1800–1959, as its central bank chained them through the empire’s end, the hyperinflation of 1921–1922 and the changes of currency; joined to the World Bank’s index at 1960.'
+			'Austria’s consumer prices for 1800–1959, as its central bank chained them through the empire’s end, the hyperinflation of 1921–1922 and the changes of currency; joined to the World Bank’s index at 1960. The bank leaves changes of unit out of its index, so the gulden’s two, in 1811 and 1858, are added from the rates it gives.'
 	},
 	'banrep-revista': {
 		group: 'prices',

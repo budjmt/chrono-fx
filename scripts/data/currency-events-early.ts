@@ -181,12 +181,47 @@ export const EARLY_EVENTS: EarlyEvent[] = [
 		'X-AHG',
 		'1811-03-15',
 		'devaluation',
-		'State bankruptcy: the paper gulden was cut to a fifth of its value and exchanged for new notes, the “Viennese money”, by a decree opened on this day.',
-		conant(
-			223,
-			'one-fifth of their original value and substituted redemption notes',
-			'ing on March 15, 1811'
-		)
+		'State bankruptcy: the paper gulden was cut to a fifth of its value, and five were exchanged for one in new notes, the “Viennese money” (Wiener Währung), by a decree opened on this day.',
+		[
+			conant(
+				223,
+				'one-fifth of their original value and substituted redemption notes',
+				'ing on March 15, 1811'
+			),
+			b('hubmann-jobst-maier-2020', 81, '1 Vienna standard florin = 5 paper florins')
+		]
+	),
+	// R-192: the notes' rate to silver, and the new unit of 1858.
+	early(
+		'X-AHG',
+		'1820',
+		'peg',
+		'The gulden’s notes (Wiener Währung), which had passed at a changing price, were held at 2½ to the silver gulden from this year. They were withdrawn in 1857.',
+		[
+			b(
+				'hubmann-jobst-maier-2020',
+				81,
+				'initially at fluctuating market prices and from 1820 at a stable rate of 1:2.5'
+			),
+			b('hubmann-jobst-maier-2020', 73, 'moved from circulation in 1857')
+		]
+	),
+	early(
+		'X-AHG',
+		'1858',
+		'peg',
+		'A new gulden of 100 kreuzer, 45 to the pound (500 g) of fine silver, took the place of the older ones. It was worth 2.38 of the notes used until then, and 1.05 went to the old silver gulden.',
+		[
+			b(
+				'hubmann-jobst-maier-2020',
+				73,
+				'100 florins (Vienna standard) = 84 crowns',
+				'100 florins (Austrian standard) = 200 crowns'
+			),
+			b('hubmann-jobst-maier-2020', 81, '1.05 Austrian standard florins = 1 Convention standard'),
+			conant(233, 'at the rate of forty-five florins to the pound of fine silver')
+		],
+		{ rate: (45 * 31.1034768) / 500, against: 'XAG' }
 	),
 	early(
 		'X-AHG',

@@ -4023,7 +4023,27 @@ describe('golden: data backlog (2026-11-30)', () => {
 	it('follows Austrian prices from 1800 to today', () => {
 		const s = history.cpi.AT!;
 		// Hubmann, Jobst and Maier (2020), table 6: 1914 = 100, 1925 = 1,504,300, 1937 = 100.9 on 1925.
-		near(at(s, 1914)! / at(s, 1800)!, 100 / 5.7, 0.001);
+		// In gulden: 16.8 crowns to 100 paper ones, 84 to 100 of Wiener Währung, 200 from 1858 (R-192).
+		near(at(s, 1914)! / at(s, 1800)!, (100 / 5.7) * (16.8 / 200), 0.001);
+		near(at(s, 1914)! / at(s, 1830)!, (100 / 54.1) * (84 / 200), 0.001);
+		expect([1810, 1811, 1812, 1857].map((y) => tierAt(s, y))).toEqual(['C', 'D', 'C', 'B']);
+		near(at(s, 1914)! / at(s, 1858)!, 100 / 82.8, 0.001);
+		// 1811 is D for its own dates; an amount that only passes through it keeps C.
+		expect(s.segments.find(([from]) => from === 1811)![5]![0]).toBe('C');
+		expect(run(1, 'X-AHG', 1811, 'USD', 2019).tier).toBe('D');
+		for (const [y, c, to] of [
+			[1805, 'USD', 2019],
+			[1809, 'EUR', 2018],
+			[1805, 'X-AHG', 1830]
+		] as const)
+			expect(run(1, 'X-AHG', y, c, to).tier, `${y} ${c}`).toBe('C');
+		// Their table 9: bread at 4.3 kreuzer of convention money in 1830 is €1.55 of 2018 (here €1.49, as prices from 1999 are the euro area's).
+		near(amount(run((4.3 / 60) * 2.5, 'X-AHG', 1830, 'EUR', 2018)), 1.55, 0.05);
+		// A gulden's own prices and British ones no longer disagree 19 times over in 1804.
+		for (const y of [1804, 1830, 1854]) {
+			const own = amount(run(1, 'X-AHG', y, 'USD', 2019));
+			expect(own / amount(run(1, 'X-AHG', y, 'USD', 2019, 'gb'))).toBeLessThan(3);
+		}
 		near(at(s, 1925)! / at(s, 1914)!, 15_043, 0.001);
 		near(at(s, 2018)! / at(s, 1925)!, 76.355, 0.03);
 		expect(s.breaks).toBeUndefined();

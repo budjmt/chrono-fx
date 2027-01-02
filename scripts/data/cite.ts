@@ -7942,6 +7942,13 @@ export const BOOKS = {
 			['ofbarley', 'of barley']
 		]
 	},
+	'hubmann-jobst-maier-2020': {
+		citation:
+			'Hubmann, G., Jobst, C., & Maier, M. (2020). A new long-run consumer price index for Austria (1800–2018). Monetary Policy & the Economy, Q3/20, 61–88. Oesterreichische Nationalbank',
+		url: 'https://www.oenb.at/dam/jcr:ca9a17b8-4fa3-4165-927b-b5e802a2d2e4/06_MOP_Q3_20_A-new-long-run-consumer-price-index.pdf',
+		file: '.cache/books/hubmann-jobst-maier-2020.pdf',
+		offset: -60
+	},
 	'jursa-2015': {
 		citation:
 			'Jursa, M. (2015). Labor in Babylonia in the first millennium BC. In P. Steinkeller and M. Hudson (Eds.), Labor in the Ancient World (pp. 345–396). Dresden: ISLET',
