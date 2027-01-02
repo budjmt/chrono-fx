@@ -12010,6 +12010,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.norges-bank.no/contentassets/1b97b1aef77f49fd966608232b2d1274/norges_bank_working_paper_2013_23.pdf'
 		}
 	},
+	'batson-1974': {
+		id: 'batson-1974',
+		name: 'Batson, The Fall of the Phibun Government, 1944 (Journal of the Siam Society, 1974)',
+		url: 'https://thesiamsociety.org/wp-content/uploads/1974/03/JSS_062_2e_Batson_FallOfPhibunGovernment1944.pdf',
+		license: 'In copyright, free to read online; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Batson, B. A.',
+			date: '1974',
+			title: 'The fall of the Phibun government, 1944',
+			container: 'Journal of the Siam Society, 62(2)',
+			detail: 'p. 96, from Direk Jayanama’s memoir (1966)',
+			url: 'https://thesiamsociety.org/wp-content/uploads/1974/03/JSS_062_2e_Batson_FallOfPhibunGovernment1944.pdf'
+		}
+	},
 	'bancaditalia-1945': {
 		id: 'bancaditalia-1945',
 		name: 'Banca d’Italia, Report for 1945 (Rome, 1946)',

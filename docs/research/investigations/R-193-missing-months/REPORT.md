@@ -8,9 +8,9 @@ Downloads were kept in `.cache/research/R-193/` and `.cache/books/`, not in the 
 
 ## Headline findings
 
-1. **35 of the 41 periods now have months**, eight of them since 2027-01-02 (Austria 1811, Poland 1940–44, Syria 2020–24, then
-   Norway 1812–13, Romania 1945–47, Finland 1918 and Cuba 2021, then Italy 1944). 6 have none,
-   for the reasons below. Of the app's 122 periods, 116 have months. That includes Korea 1945–47 and Taiwan 1945–50, which were not among the 41.
+1. **36 of the 41 periods now have months**, nine of them since 2027-01-02 (Austria 1811, Poland 1940–44, Syria 2020–24, then
+   Norway 1812–13, Romania 1945–47, Finland 1918 and Cuba 2021, then Italy 1944 and three months of Thailand 1944). 5 have none,
+   for the reasons below. Of the app's 122 periods, 117 have months. That includes Korea 1945–47 and Taiwan 1945–50, which were not among the 41.
 2. **Three have rates only, from a dataset the app already had** (Guyana, Lebanon and Mozambique, from the BIS).
    The pipeline asked for monthly prices or curated rates
    before it looked at the databases' monthly rates. It no longer does.
@@ -22,7 +22,7 @@ Downloads were kept in `.cache/research/R-193/` and `.cache/books/`, not in the 
    rate of Mejía and Parra to 0.6% in all 20 years, 1886–1905).
 6. **Norway's prices of 1777–1829 were wrong.** They fell to a third in 1813, when prices rose 2.8 times. They now follow Norges Bank.
 
-## The 35 with months
+## The 36 with months
 
 Prices are scaled so that a year's months average to its yearly value, as everywhere in the app (m6-spec §3.3). A month
 that rose by more than half is C at best, and one that more than doubled is D.
@@ -33,6 +33,7 @@ that rose by more than half is C at best, and one that more than doubled is D.
 | Cuba 2021 | None | Informal market, January to October, off a chart of elTOQUE’s figures in Miranda Parrondo (2021) (C) |
 | Finland 1918 | None | By way of Stockholm, without February to April, Bohlin (2010), pp. 373 and 391 (C) |
 | Italy 1944 | Food in Rome and Milan, off a chart in the Bank of Italy’s report for 1945, p. 123 (D) | None |
+| Thailand 1944 | Bangkok’s cost of living, January to March, Batson (1974), p. 96 (C) | None |
 | Norway 1812–13 | Wholesale prices, mostly Bergen’s, Klovland (2013), p. 155 (C) | None |
 | Romania 1945–47 | None | The National Bank’s rate with its premium, May 1945 – July 1947, SEEMHN workbook (D) |
 | Austria 1947               | Vienna cost of living, UN _Monthly Bulletin_, Feb. 1948 (B)                     | Parallel market, Reinhart and Rogoff                                                 |
@@ -81,15 +82,14 @@ which is the coupon's; Nicaragua's July 1988 (4,500 between 200 and 755) and Ira
 **Still partial:** Sierra Leone 1987–88 and Vietnam before December 1986 have rates and no prices. Transnistria's rate
 for 2000 was found by month only as a chart.
 
-## The 6 without months
+## The 5 without months
 
 | Period         | Searched                                                                                                                                                         | Why none, and the best lead                                                                                                                        |
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Spain 1811 | The datasets in use; papers on grain prices by Guigó (2004) and by Martínez Vara and Guigó | Medina de Rioseco has wheat and barley by month from 1800, printed only as a small chart. Grain alone rose far more than the yearly index, which is a basket. Lead: the market books behind that chart |
 | France 1524 | The datasets in use; a search for Baulant and Meuvret, _Prix des céréales extraits de la mercuriale de Paris_ (1960) | Grain prices only, and the yearly index is a basket. No open copy of the book was found |
 | France 1565    | The same                                                                                                                                                         | The same                                                                                                                                           |
-| Macao 1941 | The UN bulletins; the colonial yearbook for 1949, table 78, p. 117 (image-checked); the yearbook for 1943, pp. 66–68; the Banco Nacional Ultramarino’s branch report for 1938–45; Lopes’s Oxford thesis (2017); a British report of June 1942 | Table 78 has Macao's index for each year and “×”, not known, for every month of 1949. The 1943 yearbook prints average prices for its own year. No edition for 1941 was found. Lopes has rice by year only (p. 195: 0.08 patacas a catty in 1939, 2.70 in 1945), and the other two name single prices. “Jack Braga’s Notebook on the Price of Rice” (_Wartime Macau_, appendix II, pp. 186–187, in the [publisher’s preview](https://hkupress.hku.hk/image/catalog/pdf-preview/9789888390519.pdf)) is a page of dated notes from June 1942 to July 1945. Its only prices are for 19–25 June 1943: 160 to 300 silver dollars a picul. Lead, not read: graph 2.2 in the same book, “Average prices of basic goods”, p. 67 |
-| Thailand 1944 | Huff (2020); Huff and Anamwathana; an Oxford thesis, table 3.5; the World Bank's first report on Thailand, p. 16 (image-checked); Huff and Huff (2014) | Yearly averages only: 411 for wholesale prices and 470 for the cost of living (1938–39 = 100). The report names single months from April 1947. Huff calls the data “annual for Thailand”. Lead, not read: the Bank of Thailand’s report for 1945, p. 26. No copy is online; its site starts at 1998. The reports for 1943–46 are in Thai, and Japan’s National Diet Library has them on [microfiche](https://ndlsearch.ndl.go.jp/books/R100000002-I000009294957) (YA5-F133) |
+| Macao 1941 | The UN bulletins; the colonial yearbook for 1949, table 78, p. 117 (image-checked); the yearbook for 1943, pp. 66–68; the Banco Nacional Ultramarino’s branch report for 1938–45; Lopes’s Oxford thesis (2017); a British report of June 1942 | Table 78 has Macao's index for each year and “×”, not known, for every month of 1949. The 1943 yearbook prints average prices for its own year. No edition for 1941 was found. Lopes has rice by year only (p. 195: 0.08 patacas a catty in 1939, 2.70 in 1945), and the other two name single prices. “Jack Braga’s Notebook on the Price of Rice” (_Wartime Macau_, appendix II, pp. 186–187, in the [publisher’s preview](https://hkupress.hku.hk/image/catalog/pdf-preview/9789888390519.pdf)) is a page of dated notes from June 1942 to July 1945. Its only prices are for 19–25 June 1943: 160 to 300 silver dollars a picul. Graph 2.2 in the same book (p. 67, seen in an image from the user) averages rice and four other goods over 1939–40, 1941–42 and 1943–44. Lead, not read: the daily _A Voz de Macau_, which the graph cites. The Macao Public Library [lists it](https://www.library.gov.mo/pt/library-collections/newspapers/back-issue-newspapers/foreign-language-newspapers) for 1931–47 with no number missing after 1933, on microfilm. Its [Database of Foreign Language Periodicals](https://www.library.gov.mo/en/aboutus/library-publications/periodical/city-and-book/books-and-the-city-25/25-C07) includes the paper, searchable by date, on computers in its branches. No copy online was found |
 | Bukhara 1870 | The sources of the yearly figure; a search for Russian and English prices | A single observation |
 
 **Poland 1982, found later the same day.** GUS's site answered "503, maintenance", so its table was read from the Internet
@@ -196,7 +196,7 @@ These two periods came into the app after the 41 were counted, and had only year
 - **Korea 1945 has no months**, only the base, August. The parallel dollar in Reinhart and Rogoff's workbook is one figure a year, repeated in each month of
   1946–50, so it adds nothing.
 
-**Looked for again without result:** Thailand 1944. Italy 1944 had none in ISTAT's own publications, whose report on 1945–48 (pp. 65–67 of the file) explains the gap; the next section has another source.
+**Looked for again without result:** Italy 1944 had none in ISTAT's own publications, whose report on 1945–48 (pp. 65–67 of the file) explains the gap; the next section has another source.
 
 ## Italy 1944 (2027-01-02)
 
@@ -216,6 +216,25 @@ Rome and Milan, "calcolato con criteri omogenei" (calculated in the same way), f
 - **Limits, hence D.** It is food only, two cities only, and read off a chart. The average hides how far apart they were: food cost 3.9 times as much in Rome as in Milan in May. The yearly
   index has all prices at 12.1 times 1938 for 1944, where this average of food comes to 18.5. Only the movement within the year is taken from it, and no yearly figure changes.
 - **1945 isn't used.** It is outside the app's period, and the average of the two cities rises 1.55 times between the years, against 1.97 in the yearly index.
+
+## Thailand 1944 (2027-01-02)
+
+The Bank of Thailand's report for 1945 isn't online. The Ministry of Commerce's own index was found instead. The minister sent it to Direk Jayanama, the foreign minister, in 1944 to
+use against Japan's demands for credit, and Direk printed it in his memoir of 1966. Batson (1974, p. 96, read on the page) copies it.
+
+| 1938 = 100 | 1941 | 1942   | 1943   | January 1944 | February 1944 | March 1944 |
+| ---------- | ---- | ------ | ------ | ------------ | ------------- | ---------- |
+| Ministry   | 132  | 176.99 | 291.56 | 301.12       | 327.46        | 409.07     |
+| The app    | 131  | 177    | 225    | –            | –             | –          |
+
+- **Same index.** 1941 and 1942 agree with the yearly series the app uses, so the three months are set against its 1938, not scaled to its 1944. The [memoir online](https://vajirayana.org/ไทยกับสงครามโลกครั้งที่-๒)
+  (part two, chapter 4) has 327.47 for February. Two later Thai articles copy the table with slips.
+- **Wholesale prices, not used.** Prince Wiwat's memorial volume (1961, p. 424, image-checked, [Internet Archive](https://archive.org/details/unset0000unse_u9a5)) has the ministry's wholesale index by month, 1938 = 100: 297.7, 303.7, 307.0, 321.4,
+  320.4 and 341.3 for July to December 1943, then 329.5, 331.0, 369.2, 385.9 and 378.6 for January to May 1944. It rises 12% from January to March, where the cost of living rises 36%,
+  so it can't stand in for the missing months.
+- **An open question: are some of the yearly figures Decembers?** The Ministry of Finance's adviser gave the same cost of living as 133, 219 and 362 in the Decembers of 1942, 1943 and 1944 (December 1941 = 100; memoir, part three, chapter 3).
+  Put on 291.56 for December 1943, those are 177, 292 and 482 (**derived**). So 176.99 and 291.56 fit Decembers, and one later article labels 291.56 "December". The app's 470 for 1944 is hard to reconcile as an average:
+  the nine months after March would have to average 511. This is an inference. No yearly figure was changed. The Bank's report for 1945, p. 26, would settle it: Kyoto and Tokyo universities and Japan's National Diet Library have it on microfiche.
 
 ## Comparison with the app
 
@@ -238,6 +257,7 @@ Zimbabwe's months for 2019–24, which ended in January 2023, now run to Decembe
 
 | Key                       | Source                                                                       | Terms                               |
 | ------------------------- | ---------------------------------------------------------------------------- | ----------------------------------- |
+| `batson-1974` | Batson, _Journal of the Siam Society_ 62(2), 1974 | Free to read, figures cited |
 | `bancaditalia-1945` | Banca d’Italia, report for 1945 (Rome, 1946), chart on p. 123 | Figures read off a chart and cited |
 | `skig-1947` | US Army Military Government in Korea, _South Korean Interim Government Activities_, No. 27 (December 1947), on the Internet Archive | Public domain |
 | `norges-bank-cpi` | Norges Bank, price index workbook, and Klovland, Working Paper 2013/23 | Figures cited with attribution, as the bank asks |

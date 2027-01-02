@@ -14,10 +14,10 @@ The app now says "no rate available" for these instead of showing a wrong number
 
 ## 2. Price-index problems handled conservatively
 
-| Economy  | Years     | Current handling                                                                                                                                                                                                                      | What would fix it                                                 |
-| -------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| Thailand | 1943      | **Since 2026-12-18 (R-017)** one Bangkok index covers 1938–1960, and Clio Infra's rice-and-cloth prices for 1902–37 join it. 1943 is an estimate (225, D), as the UN's yearbooks and Ingram (265) disagree.                           | Ingram (1955), p. 164, or the Bank of Thailand's report for 1945. |
-| Colombia | 1932–1936 | **Since 2026-12-18 (R-017)** the Banco de la República's food index (C) links the League's 16-town index, to 1931, with Bogotá's, from 1937. 1930 is rated D (a 22% fall the yearbook's months confirm, but no cited event explains). | An index of all goods; none is known before February 1937.        |
+| Economy  | Years     | Current handling                                                                                                                                                                                                                                                                                                   | What would fix it                                                 |
+| -------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| Thailand | 1943      | **Since 2026-12-18 (R-017)** one Bangkok index covers 1938–1960, and Clio Infra's rice-and-cloth prices for 1902–37 join it. 1943 is an estimate (225, D), as the UN's yearbooks and Ingram (265) disagree. The Ministry of Commerce has 291.56, perhaps for December; 1942 and 1944 may be Decembers too (R-193). | Ingram (1955), p. 164, or the Bank of Thailand's report for 1945. |
+| Colombia | 1932–1936 | **Since 2026-12-18 (R-017)** the Banco de la República's food index (C) links the League's 16-town index, to 1931, with Bogotá's, from 1937. 1930 is rated D (a 22% fall the yearbook's months confirm, but no cited event explains).                                                                              | An index of all goods; none is known before February 1937.        |
 
 Clio Infra blanks are taken as 0% (a convention the pipeline's author checked against BIS) unless Clio's
 own neighbouring years show more than 50% inflation or deflation. Rated C either way.
@@ -74,7 +74,7 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
 - **High-inflation episodes (spec §6.4, M6).** Years when prices more than double are rated D
   automatically. Episodes, stable years and monthly series are done (m6-spec.md, with what is left). **Austria 1921–24 done
   2026-12-10 (R-029)**: monthly prices and New York rates, curated through 1924. **Hungary and Poland 1921–24, Greece
-  1941–46 and China 1947–49 done 2026-12-24 (R-029).** **35 more periods have months since 2027-01-02 (R-193)**; 6 of those searched have none,
+  1941–46 and China 1947–49 done 2026-12-24 (R-029).** **36 more periods have months since 2027-01-02 (R-193)**; 5 of those searched have none,
   with the leads in the [report](investigations/R-193-missing-months/REPORT.md).
 
 ## 4. Citations to strengthen

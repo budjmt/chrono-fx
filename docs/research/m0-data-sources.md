@@ -8087,9 +8087,9 @@ The user asked. In short: Babylonians grew, ate and priced barley.
 - **The céntimo's start:** the royal decree of 19 August 1853 (Gaceta no. 236, 24 August 1853), cited by Santiago Fernández, p. 386, n. 24, not read. The page uses 1854, the first year of the coins.
 - **Silver, unchanged:** the app has one value for about 1814–1864, 1.190 g fine a real (derived). The real of 1854 had 1.30 g at 900, or 1.17 g (derived), under 2% less.
 
-## Months for 35 periods of high inflation (2027-01-01 and 02, R-193)
+## Months for 36 periods of high inflation (2027-01-01 and 02, R-193)
 
-The [report](investigations/R-193-missing-months/REPORT.md) lists each period, its source and what was searched for the 6 without months.
+The [report](investigations/R-193-missing-months/REPORT.md) lists each period, its source and what was searched for the 5 without months.
 
 - **New sources:** World Bank reports on Kyrgyzstan (1995), Sierra Leone (1993) and Vietnam (1990); its handbooks of the former USSR for 1994 and 1996; the League's and the UN's _Monthly Bulletin of Statistics_ for 1944, 1948 and 1953; Terzi (2023) for Istanbul. All are cited for figures.
 - **Used further:** Reinhart and Rogoff's workbook by month (`derive/reinhart-months.py`), the IMF's table for Bosnia, Meisel's rate on London, the Bank of Japan's Rangoon and Batavia, and the Korea Development Institute's rice chart.
@@ -8101,6 +8101,7 @@ The [report](investigations/R-193-missing-months/REPORT.md) lists each period, i
 - **Romania 1945–47 (D), Finland 1918 (C) and Cuba 2021 (C), exchange rates by month:** SEEMHN’s workbook, table RO 3_M, with premium; Bohlin (2010), by way of Stockholm; a chart of elTOQUE’s informal rate in Miranda Parrondo (2021), to October. No yearly rate changes.
 - **Korea 1946–47 (C; D where a month more than doubled):** the Bank of Chosun’s index of 26 goods on Seoul’s open market, in the US military government’s report for December 1947, table 1, p. 26, public domain. 1947 is 2.51 times 1946, against 2.59 in the yearly index.
 - **Italy 1944 (D):** food prices in Rome and Milan, read off a chart in the Bank of Italy’s report for 1945, p. 123, as their plain average (**derived**). Official publication, figures cited as facts. No yearly figure changes.
+- **Thailand 1944 (C), January to March:** the Ministry of Commerce’s cost of living in Bangkok, 301.12, 327.46 and 409.07 (1938 = 100), from Batson (1974), p. 96, free to read. The yearly index’s own scale. No yearly figure changes.
 - **Taiwan 1945–50:** the months behind the yearly figures, from Wu (1992) and Lin (2013), now carried by month. No yearly figure changes.
 - **Units:** Meisel's column is headed pesos per pound and is pesos per fifth of a pound. Times 5 over 4.8665 it gives the yearly dollar rate to 0.6% in 20 years.
 - **Kyrgyz prices, corrected:** 1993 is 13.1 times 1992, not 11.9. The World Bank prints +1,311.5%, and the months average to it.

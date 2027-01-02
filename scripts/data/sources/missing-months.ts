@@ -141,6 +141,22 @@ const FSU_1996 =
 
 // ── The entries ───────────────────────────────────────────────────────────────
 
+// ── Thailand in 1944 ──────────────────────────────────────────────────────────
+
+/**
+ * Cost of living in Bangkok, January to March 1944, 1938 = 100: the Ministry of Commerce's index, sent to the
+ * foreign minister, Direk Jayanama, to use against Japan's demands for credit. From Direk's memoir by way of Batson
+ * (1974), p. 96. The memoir's online text has 327.47 for February.
+ *
+ * It is the yearly index's own scale: it has 132 and 176.99 for 1941 and 1942, where that has 131 and 177. So the
+ * months are set against 1938, and the other nine aren't known.
+ */
+const THAI_MONTHS = run(
+	1944,
+	1,
+	[301.12, 327.46, 409.07].map((x) => x / 100)
+);
+
 // ── Italy in 1944 ─────────────────────────────────────────────────────────────
 
 /**
@@ -445,6 +461,18 @@ export const MISSING_MONTHS: Hyperinflation[] = [
 		}
 	},
 	{
+		economy: 'TH',
+		years: [1944, 1944],
+		prices: {
+			source: 'batson-1974',
+			values: THAI_MONTHS,
+			tier: () => 'C',
+			base: 1938,
+			note: () =>
+				'The Ministry of Commerce’s cost of living in Bangkok. It was prepared to argue against Japan’s demands for credit, and only these three months of 1944 are known.'
+		}
+	},
+	{
 		economy: 'IT',
 		years: [1944, 1944],
 		prices: {
@@ -712,6 +740,18 @@ export const MISSING_MONTHS: Hyperinflation[] = [
 ];
 
 export const MISSING_MONTHS_CITES: { label: string; cite: Citation }[] = [
+	{
+		label: 'Months, TH 1944',
+		cite: book('batson-1974', 96, ['301.12', '327.46', '409.07'])
+	},
+	{
+		label: 'Months, TH 1944, whose index it is',
+		cite: book(
+			'batson-1974',
+			96,
+			'showed that taking 1938 as the base year(= 100) the cost of living index'
+		)
+	},
 	{
 		label: 'Months, IT 1944, the chart of Rome and Milan',
 		cite: book('bancaditalia-1945', 123, 'Un indice calcolato con criteri omogenei per le')

@@ -451,8 +451,8 @@ more in paper pounds.
   better join there; Hungary January–March 1945, Romania before October 1990, Japan before August 1946. 2008 has months for
   Zimbabwe (to November) but no yearly figure, which would be November's alone.
 
-- **6 of the 122 periods have no months** (R-193, 2027-01-02): Spain 1811, France 1524 and
-  1565, Macao 1941, Thailand 1944 and Bukhara 1870. What was searched and the leads left are in the
+- **5 of the 122 periods have no months** (R-193, 2027-01-02): Spain 1811, France 1524 and
+  1565, Macao 1941 and Bukhara 1870. What was searched and the leads left are in the
   [report](research/investigations/R-193-missing-months/REPORT.md).
 
 ## 11. What changed while building

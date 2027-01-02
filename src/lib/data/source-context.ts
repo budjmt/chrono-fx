@@ -3279,6 +3279,12 @@ export const CONTEXT: Record<
 		context:
 			'Norway’s prices from 1777 to 1830, and by month in 1812–13, when they averaged 4.5 times 1811’s by the second year. They are wholesale prices, mostly in Bergen, and count in one unit through two changes of money.'
 	},
+	'batson-1974': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Bangkok’s cost of living in January, February and March 1944. Thailand’s government prepared the figures that year to argue against Japan’s demands for credit, and its foreign minister printed them in his memoir.'
+	},
 	'bancaditalia-1945': {
 		group: 'prices',
 		tier: 'D',

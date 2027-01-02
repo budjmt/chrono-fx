@@ -867,6 +867,18 @@ describe('Four more periods by the month (R-193)', () => {
 	});
 });
 
+describe('Thailand 1944 by the month (R-193)', () => {
+	it('Bangkok’s cost of living for three months, on the yearly index’s own base of 1938', () => {
+		const at = (m: string) => monthPointAt(monthly.cpi.TH, parsePeriod(m)!);
+		const year = history.cpi.TH!;
+		const y1938 = year.values[1938 - year.start]!;
+		near(at('1944-01')!.value / y1938, 3.0112, 1e-4);
+		near(at('1944-03')!.value / y1938, 4.0907, 1e-4);
+		expect(at('1944-02')!.tier).toBe('C');
+		expect(at('1944-04')).toBeUndefined();
+	});
+});
+
 describe('Italy 1944 by the month (R-193)', () => {
 	it('food in Rome and Milan, read off the Bank of Italy’s chart, within the year’s own average', () => {
 		const at = (m: string) => monthPointAt(monthly.cpi.IT, parsePeriod(m)!);

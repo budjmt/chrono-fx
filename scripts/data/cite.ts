@@ -5883,6 +5883,13 @@ export const BOOKS = {
 		file: '.cache/books/klovland-2013.pdf',
 		offset: 3
 	},
+	'batson-1974': {
+		citation:
+			'Batson, B. A. (1974). The fall of the Phibun government, 1944. Journal of the Siam Society 62(2)',
+		url: 'https://thesiamsociety.org/wp-content/uploads/1974/03/JSS_062_2e_Batson_FallOfPhibunGovernment1944.pdf',
+		file: '.cache/books/batson-1974.pdf',
+		offset: -88
+	},
 	'bancaditalia-1945': {
 		citation:
 			'Banca d’Italia (1946). Adunanza generale ordinaria dei partecipanti tenuta in Roma il giorno 29 marzo 1946: anno 1945. Roma',
