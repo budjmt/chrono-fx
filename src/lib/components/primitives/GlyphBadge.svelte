@@ -159,8 +159,15 @@
 			if (first >= 0) edge.push([first + 0.5, y + 0.5], [last + 0.5, y + 0.5]);
 		}
 		const inkMidX = s ? (boxX + (sx / s - ox) / 100) / 2 : boxX;
-		const inkMidY = baseline - (s ? (boxY + (oy - sy / s) / 100) / 2 : boxY);
-		if (round && drawn && /^\p{Script=Latin}{2}/u.test(text) && edge.length) {
+		// How far above the baseline the middle is.
+		let rise = s ? (boxY + (oy - sy / s) / 100) / 2 : boxY;
+		const flourish = drawn && /^\p{Script=Latin}{2}/u.test(text);
+		// The Danish and Lübeck marks stand on the line with a tail below it, which shouldn't lift them
+		// as if it were part of the letter: halfway to the middle of what stands above the line.
+		if (flourish && m.actualBoundingBoxDescent > 5)
+			rise = (rise + m.actualBoundingBoxAscent / 200) / 2;
+		const inkMidY = baseline - rise;
+		if (round && flourish && edge.length) {
 			const [midX, midY] = [ox + inkMidX * 100, oy + (inkMidY - baseline) * 100];
 			k = (REACH * 100) / Math.max(...edge.map(([x, y]) => Math.hypot(x - midX, y - midY)));
 		}
