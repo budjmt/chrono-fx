@@ -444,6 +444,7 @@ export const REGIONS: Record<CurrencyId, string[]> = {
 	'X-BRP': ['BR-MA', 'BR-PI'],
 	'X-BRK': ['BR-PA'],
 	'X-MAI': ['US-MA'],
+	'X-BRC': ['BR-SP'], // R-191: the state of the one prison
 	'X-USG': ['US-CA', 'US-MI'], // R-191: the states of the two prisons studied
 	'X-UST': ['US-WV', 'US-KY', 'US-VA', 'US-TN', 'US-AL'], // R-191: where the survey of 1934 compared store prices, without South Carolina
 	'X-PLE': ['PL-LD'], // R-191: the ghetto, a small part of the city
@@ -1950,6 +1951,21 @@ export const AREA_NOTES: Record<CurrencyId, MapNote> = {
 		source: 'Jayes and others (2023)',
 		url: 'https://doi.org/10.1093/ntr/ntac296'
 	},
+	'X-BRC': {
+		text: 'Shown over the whole state of São Paulo, but used only inside prisons. The value comes from one of them, Carandiru, in the city of São Paulo.',
+		source: 'Varella (1999), p. 53',
+		url: 'https://archive.org/details/estacaocarandiru00vare/page/53'
+	},
+	'X-PTT': {
+		text: 'Shown over the whole of Portugal, but used only inside prisons. The value comes from interviews in five of them, which the study doesn’t name.',
+		source: 'Lopes (2025), p. 3',
+		url: 'https://doi.org/10.3989/arbor.2025.813.2893'
+	},
+	'X-GBT': {
+		text: 'Shown over the whole United Kingdom, which this map doesn’t divide, but each ticket was good only at one employer’s shop or an allied one. The price of 1869 is from Scotland. The source gives no place for that of 1829, and no price for Ireland.',
+		source: 'Hilton (1960), p. 26',
+		url: 'https://archive.org/details/trucksysteminclu0000geor/page/26'
+	},
 	'X-USG': {
 		text: 'Shown over the whole of California and Michigan, but used only inside prisons. The values come from one prison in each: San Quentin in 1966–68, and the State Prison of Southern Michigan in 1976–77. Prisoners elsewhere used cigarettes as money too.',
 		source: 'Davidson (1974), p. 119, and Kalinich (1980), p. 36',
@@ -2544,6 +2560,8 @@ export const SOMEWHERE_IN: Record<CurrencyId, true | string[]> = {
 	'X-IDJ': true,
 	'X-MBV': true,
 	'X-GBV': true, // inside prisons only (R-191)
+	'X-PTT': true,
+	'X-GBT': true, // at some employers only
 	'X-USR': true,
 	'X-USP': true,
 	// Portugal held little of the inland, and cowries went beside sterling, marks and gold dust (Chalmers 1893,

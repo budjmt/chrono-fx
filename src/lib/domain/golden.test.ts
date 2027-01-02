@@ -526,6 +526,38 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 			expect(run(1, 'X-USG', y, 'USD', y, 'cti').ok, `${y}`).toBe(false);
 	});
 
+	it('cigarettes at Carandiru (Varella, p. 53) and tobacco in Portuguese prisons (Lopes 2025, p. 8)', () => {
+		// "cada maço vale 50 centavos", undated: the real came in July 1994, and the book is of 1999.
+		for (const y of [1995, 1999]) {
+			near(of('X-BRC', y, 'BRL'), 0.5, 1e-4);
+			expect(run(1, 'X-BRC', y, 'BRL', y, 'cti'), `${y}`).toMatchObject({ ok: true, tier: 'D' });
+		}
+		// "roughly €7.00–€8.50" an ounce: the middle.
+		near(of('X-PTT', 2023, 'EUR'), 7.75, 1e-4);
+		expect(run(1, 'X-PTT', 2023, 'EUR', 2023, 'cti')).toMatchObject({ ok: true, tier: 'D' });
+		for (const [id, y, to] of [
+			['X-BRC', 1994, 'BRL'],
+			['X-BRC', 2000, 'BRL'],
+			['X-PTT', 2022, 'EUR'],
+			['X-PTT', 2024, 'EUR']
+		] as const)
+			expect(run(1, id, y, to, y, 'cti').ok, `${id} ${y}`).toBe(false);
+	});
+
+	it('a pound of British truck tickets at what it sold for in cash, not its face (Hilton, p. 26)', () => {
+		// 15 to 20 percent off in 1829, and about 25 in Scotland in 1869.
+		for (const [y, gbp] of [
+			[1829, 0.825],
+			[1869, 0.75]
+		] as const) {
+			near(of('X-GBT', y, 'GBP'), gbp, 1e-4);
+			expect(run(1, 'X-GBT', y, 'GBP', y, 'cti'), `${y}`).toMatchObject({ ok: true, tier: 'D' });
+		}
+		// Forty years and two countries part them, so they aren't joined.
+		for (const y of [1828, 1830, 1850, 1868, 1870])
+			expect(run(1, 'X-GBT', y, 'GBP', y, 'cti').ok, `${y}`).toBe(false);
+	});
+
 	it('a vape capsule at the prison shop’s price, a third of a box', () => {
 		for (const y of [2017, 2018]) near(of('X-GBV', y, 'GBP'), 3.99 / 3, 1e-4);
 		for (const y of [2024, 2025]) near(of('X-GBV', y, 'GBP'), 2.89 / 3, 1e-4);

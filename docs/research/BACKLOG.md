@@ -8867,7 +8867,7 @@ P3 · Suited to: any · Origin: the user, 2027-01-01 · No brief · [Report](inv
 
 The user's rule: none is added without an exchange rate, against a commodity if need be. The spec leaves out private currencies "unless trivially available", so each needs the user's yes.
 
-**Status:** `done`, 2027-01-02: six monies added, and two goals moved to R-201 and R-202.
+**Status:** `done`, 2027-01-02: nine monies added, and two goals moved to R-201 and R-202.
 
 - **Found 2027-01-01:** the Łódź ghetto mark has dated rates against the Reichsmark, 1940–42 and 1944, at second hand. US coal scrip sold at about 75 cents on the dollar. Mackerel and stamps in US federal prisons have dollar values, 2010–2026. Radford's camp, probably Oflag 79 rather than Stalag VII-A, has prices in goods only: a loaf was about 40 cigarettes or 45 Bully Marks in early 1945. British truck has no common unit.
 - **Still open then:** the pages of Poznański's diary that the Łódź rates of 1944 come from; a cigarette's price in pounds or Reichsmarks in any camp.
@@ -8889,7 +8889,8 @@ The user's rule: none is added without an exchange rate, against a commodity if 
   - cigarettes and the Bully Mark in prisoner-of-war camps, for which no price in money was found;
   - tobacco in Western Australian prisons, which has a shop's price but no rate between prisoners;
   - cigarettes in the Urals, with one journalist's figure.
-- **Looked at again 2027-01-02, as the user asked:** three that were left out that day do have rates, all D. Cigarettes at Carandiru were 50 centavos a pack inside (Varella, 1994–99). Tobacco in Portugal was €7.00–8.50 an ounce (2023). British truck tickets sold at 15 to 20 per cent below face in 1829 and about 25 in 1869 (Hilton). **For the user:** whether to add any.
+- **Looked at again 2027-01-02, as the user asked:** three that were left out that day do have rates, all D. Cigarettes at Carandiru were 50 centavos a pack inside (Varella, 1994–99). Tobacco in Portugal was €7.00–8.50 an ounce (2023). British truck tickets sold at 15 to 20 per cent below face in 1829 and about 25 in 1869 (Hilton).
+- **Added 2027-01-02, as the user asked:** those three, D: packs at Carandiru (`X-BRC`, 1995–99), tobacco in Portuguese prisons (`X-PTT`, 2023) and British truck tickets (`X-GBT`, 1829 and 1869).
 - **Left unsettled:** whether Polish law protects the design of the Łódź note. The app's picture is from a scan marked as public domain.
 - **Acceptance:** for each money, rates read in the source with page and quotation, and a tier, or the reason for leaving it out; the Łódź mark reviewed for sensitivity before it is added.
 

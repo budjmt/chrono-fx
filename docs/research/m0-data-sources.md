@@ -7668,6 +7668,30 @@ Journal de Monaco and gouv.mc refuse scripts.
 - **Left out:** a pack "valued at $2" in several prisons by 2001 (Lankenau), whose basis wasn't checked; what drugs cost.
 - **Map:** California and Michigan. **No picture**, as for the other prison monies.
 
+## Cigarettes at Carandiru and tobacco in Portuguese prisons (R-191, 2027-01-02)
+
+`X-BRC`, a pack, 1995–99, in reais, and `X-PTT`, an ounce, 2023, in euros, both D (`prison-money.ts`). The user asked for them.
+
+- **Carandiru, São Paulo:** R$0.50 a pack inside, when ten packs cost R$7 outside (Varella, _Estação Carandiru_, 1999, p. 53; also pp. 141 and 143). In copyright: single figures and short quotations, read in the previews of archive.org's search.
+- **Its years are inferred.** The passage has no date. The real came in July 1994 and the book is of 1999, so the price is given to 1995–99, the whole years in reais.
+- **Portugal:** €7.75, the middle of "roughly €7.00–€8.50" (Lopes 2025, _Arbor_ 201(813), pp. 7–9, CC BY 4.0). One prisoner's jacket, at two ounces or €14, agrees.
+- **What the study holds back from:** it found no steady prices in tobacco, and says that its data don't allow it to call tobacco "de facto informal prison money" (p. 9). The currency's page says so.
+- **Why D:** one writer's account of one prison, and one study of five.
+- **Left out:** the two dearer brands, at double; and the rates from Yekaterinburg (2020), a German prison (2017) and New Zealand (2021), one account each.
+- **Map:** the state of São Paulo; Portugal, as used in a part of it. **No picture**, as for the other prison monies.
+
+## British truck tickets (R-191, 2027-01-02)
+
+`X-GBT`, a pound of tickets, 1829 and 1869, in sterling, D (`truck-tickets.ts`): what it sold for in cash, not its face, which only the employer's or an allied shop gave. The user asked for it.
+
+- **Values:** £0.825 in 1829 (15 to 20 per cent off; the middle) and £0.75 in Scotland in 1869 (about 25 per cent off), both Hilton, _The Truck System_ (1960), p. 26. In copyright: single figures and short quotations, read in the previews of archive.org's search.
+- **Second hand:** Hilton cites the _Weekly Free Press_ of 24 October 1829, the _Birmingham Journal_ of 31 October 1829 and the _North British Daily Mail_ of 12 June 1869. None was read. They would firm up both figures.
+- **1830–68 is blank:** forty years and two countries part the prices.
+- **Why D:** each employer's tickets were its own, so one entry stands for a typical price.
+- **Left out:** tickets cashed by the employer's agent at a penny in the shilling off (Sullivan), which has no date, and goods sold again at a loss.
+- **Sign:** £, from a report of 1871 on the Truck Commission's hearings. **No picture:** none was found on Wikimedia Commons in seven searches.
+- **Map:** the United Kingdom, as used in a part of it.
+
 ## The Łódź ghetto mark (R-191, 2027-01-01)
 
 `X-PLE`, 1940–1944, in Reichsmarks, all D (`ghetto-money.ts`): the receipts that people held in the Łódź ghetto were made to use as money. The user asked for it, with months.

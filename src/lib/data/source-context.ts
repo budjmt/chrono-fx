@@ -1547,6 +1547,24 @@ export const CONTEXT: Record<
 		context:
 			'Packs of cigarettes as money in two US state prisons, 1966–68 and 1976–77: what a carton passed for in cash among prisoners.'
 	},
+	'varella-carandiru': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Packs of cigarettes as money in Carandiru prison, São Paulo, in the later 1990s: what one was worth inside, as a doctor who worked there wrote.'
+	},
+	'lopes-prison-money': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Ounces of tobacco as payment in five Portuguese prisons in 2023: what one counted for in exchange, from interviews with prisoners and staff.'
+	},
+	'hilton-truck': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Tickets that British employers gave in place of wages, 1829 and 1869: what a pound of them sold for in cash, not its face value, which only the employer’s shop gave.'
+	},
 	'us-coal-scrip': {
 		group: 'fx',
 		tier: 'D',

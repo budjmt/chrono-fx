@@ -118,7 +118,66 @@ export const KALINICH_1978 = (page: number, quote: string | string[]) =>
 		quote
 	);
 
+// ── Other countries ──────────────────────────────────────────────────────────
+/** By a doctor who saw patients in the prison. In copyright: read in the previews of archive.org's own search. */
+export const CARANDIRU = (page: number, quote: string | string[]) =>
+	read(
+		`Varella, D. (1999). Estação Carandiru. São Paulo: Companhia das Letras, p. ${page}`,
+		`https://archive.org/details/estacaocarandiru00vare/page/${page}`,
+		quote
+	);
+/** CC BY 4.0. */
+export const LOPES_2025 = (page: number, quote: string | string[]) =>
+	read(
+		`Lopes, D. S. (2025). “Behind bars: stories, old and new, of money in prison”, Arbor 201 (813), p. ${page}`,
+		'https://doi.org/10.3989/arbor.2025.813.2893',
+		quote
+	);
+
 export const PRISON_MONEY: Currency[] = [
+	{
+		id: 'X-BRC',
+		name: 'Pack of cigarettes (Carandiru prison, São Paulo)',
+		aliases: [
+			'cigarette',
+			'cigarettes',
+			'maço',
+			'maço de cigarro',
+			'cigarro',
+			'Brazil',
+			'Casa de Detenção',
+			'prison',
+			'jail'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'americas',
+		// The years the undated price can be of: whole years in reais, up to the book.
+		validFrom: 1995,
+		validTo: 1999,
+		kind: 'private'
+	},
+	{
+		id: 'X-PTT',
+		name: 'Ounce of tobacco (Portuguese prisons)',
+		aliases: [
+			'tobacco',
+			'tabaco',
+			'onça',
+			'rolling tobacco',
+			'Portugal',
+			'prison',
+			'jail',
+			'canteen'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// 2023 is the one year with a value.
+		validFrom: 2023,
+		validTo: 2023,
+		kind: 'private'
+	},
 	{
 		id: 'X-USG',
 		name: 'Pack of cigarettes (US prisons)',
@@ -316,6 +375,40 @@ export const CIGARETTES = [
 				'Six ounces of this product sells for five dollars green or two cartons of cigarettes.'
 			),
 			INMATE_ECONOMY(7, 'The interviews took place between March 12, 1976, and August 19, 1977.')
+		]
+	}
+];
+/** Packs to the real. */
+export const CARANDIRU_PACKS = [
+	{
+		years: [1995, 1999] as [number, number],
+		value: 1 / 0.5,
+		tier: 'D' as const,
+		source: 'varella-carandiru',
+		how: 'Inside Carandiru a pack of the cheapest brand was worth 50 centavos. Outside the gates ten packs sold for 7 reais, so 70 centavos each (derived). Two other brands cost double. The book gives no year: 1995 to 1999 is inferred, from Brazil’s change to the real in July 1994 and the book’s date. This is one writer’s account of one prison.',
+		cites: [CARANDIRU(53, ['Lá dentro, cada maço vale 50 centavos', 'a 7 reais o pacote de dez'])]
+	}
+];
+/** Ounces to the euro. */
+export const PORTUGUESE_TOBACCO = [
+	{
+		years: [2023, 2023] as [number, number],
+		value: 1 / 7.75,
+		low: 1 / 8.5,
+		high: 1 / 7,
+		tier: 'D' as const,
+		source: 'lopes-prison-money',
+		how: 'In five Portuguese prisons in 2023 an ounce of tobacco counted in exchange for its price at the prison shop, about €7.00 to €8.50; the middle is used (derived). One prisoner who had paid two ounces for a jacket put them at €14. What an ounce bought was settled case by case, and the study found no steady system of prices in tobacco.',
+		cites: [
+			LOPES_2025(
+				8,
+				'what counts as exchange value is the price of an ounce in euros (roughly €7.00–€8.50)'
+			),
+			LOPES_2025(7, [
+				'‘How much is two ounces?’ And I told her: ‘€14.’',
+				'with equivalences always established on a case-by-case basis'
+			]),
+			LOPES_2025(3, 'Between June and November 2023, I visited five Portuguese prisons')
 		]
 	}
 ];

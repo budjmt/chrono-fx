@@ -199,6 +199,21 @@ export const ENDINGS: Ending[] = [
 		cites: [wiki('Unidad de Valor Constante', 'and abolished with dollarization')]
 	},
 	{
+		id: 'X-BRC',
+		text: 'The app’s last year for it is that of the book its value comes from. The prison closed in 2002.',
+		cites: [wiki('Carandiru Penitentiary', 'It was deactivated and partially demolished in 2002')]
+	},
+	{
+		id: 'X-PTT',
+		text: 'It may still be in use. The app’s only year for it is that of the study its value comes from.',
+		cites: [held('X-PTT', 'the tobacco used in prison is divisible')]
+	},
+	{
+		id: 'X-GBT',
+		text: 'Tickets were used after 1869, the app’s last year with a value: a commission of 1871 still found them at a colliery in South Wales.',
+		cites: [held('X-GBT', 'Instead you were given tommy tickets')]
+	},
+	{
 		id: 'X-USG',
 		text: 'It went on after 1977, the app’s last year with a value. Federal prisons banned smoking in about 2004, and mackerel took its place there.',
 		cites: [held('X-USR', 'the cigarette pack, which was the earlier gold standard')]

@@ -17,7 +17,10 @@ import {
 	MLR_1935,
 	STEARNS_1964
 } from './coal-scrip.js';
+import { COMMONS_1887, HILTON_1960, SULLIVAN, TAN_2011 } from './truck-tickets.js';
 import {
+	CARANDIRU,
+	LOPES_2025,
 	SAN_QUENTIN,
 	CAPSULE_DEBT,
 	CAPSULE_DIARY,
@@ -334,6 +337,72 @@ export const NOTES: Note[] = [
 			TREASURY,
 			BREAD,
 			FOOD_MARKET
+		]
+	},
+	{
+		id: 'X-BRC',
+		text: 'One pack of the cheapest brand. The value is what it was worth inside Carandiru, São Paulo’s House of Detention, as a doctor who saw patients there wrote. It rose when visitors brought fewer cigarettes and fell when they brought more. Prisoners bought from each other and settled debts with packs or, discreetly, with cash. One prisoner charged others two packs each to get them seen by the doctor. On 2 October 1992, before the years shown here, military police stormed the prison after a riot and killed 111 prisoners, by the official count. Prisoners said that more than 250 died, counting the wounded who were taken away and never came back.',
+		cites: [
+			CARANDIRU(53, [
+				'maços de cigarro, a moeda oficial atrás das grades',
+				'entrou muito cigarro, o preço cai; faltou, sobe'
+			]),
+			CARANDIRU(
+				143,
+				'As compras são à base de troca, pagas com maços de cigarro ou, disfarçadamente, com dinheiro mesmo.'
+			),
+			CARANDIRU(141, 'ele cobrava dois maços de cigarro para conseguir a consulta'),
+			read(
+				'Human Rights Watch (1998). Behind Bars in Brazil',
+				'https://www.hrw.org/reports98/brazil/Brazil-09.htm',
+				'military police stormed the facility and killed 111 prisoners'
+			),
+			CARANDIRU(
+				295,
+				'Os presos afirmam que foram mais de duzentos e cinqüenta, contados os que saíram feridos e nunca retornaram.'
+			)
+		]
+	},
+	{
+		id: 'X-PTT',
+		text: 'One ounce of tobacco, as prisoners count it. The value is what it counted for in exchange, which was its price at the prison shop. A month’s laundry for one person was an ounce. Lent tobacco was paid back double within a week or two, and such debts fell mostly on poor and addicted prisoners. Cash has been forbidden in Portuguese prisons since 2011, and prisoners pay at the shop from an account. Tobacco did not buy everything: the dearest goods, which were forbidden, were sold for euros only. For that reason, and because prices in it weren’t steady, the study stops short of calling tobacco the prisons’ own money.',
+		cites: [
+			LOPES_2025(8, [
+				'I provide a washing service every month – I have no problems with that – and I receive an ounce.'
+			]),
+			LOPES_2025(9, [
+				'with the loan to be repaid in double after a week or two',
+				'Debt networks are indeed a part of prison life, mostly affecting poor and addicted inmates',
+				'its conversion capacity is limited, excluding those most highly valued and illegal goods which can be purchased only with official currency',
+				'my data do not allow me to attribute the status of ‘de facto informal prison money’'
+			]),
+			LOPES_2025(4, 'physical money has been strictly forbidden in prisons since 2011')
+		]
+	},
+	{
+		id: 'X-GBT',
+		text: 'A pound of tickets bought a pound’s worth of goods, at the shop’s own prices, at the employer’s shop or one that paid the employer a commission. Some employers paid wages in them. Others gave nothing else to workers who needed pay they had already earned before a payday that could be weeks away. The value here is what others gave for them in cash, so whoever sold them lost the difference. Goods at such shops were often dearer than elsewhere. Truck’s defenders said that the higher prices paid for what was in effect a loan, and for the clerks’ extra work. Older Acts had banned truck in some trades. An Act of 1831 replaced them and made it illegal in many trades in Great Britain, but not in Ireland, and tickets went on: in the third quarter of the 19th century the scrip of coal firms came to at least 9 to 24 percent of the value of the notes that England’s country banks, or Scotland’s, had issued.',
+		cites: [
+			HILTON_1960(
+				1,
+				'the employee was paid in tickets redeemable in goods at a store owned by his employer, or by a private shopkeeper who granted the employer a rebate on the employee’s purchases'
+			),
+			SULLIVAN([
+				'only men drawing subs in the long pay gaps were forced to accept it',
+				"Instead you were given tommy tickets, usable only in the company's overpriced store.",
+				"Overpriced, apologists claimed, to finance what amounted to a loan to the miner and to pay for the clerks' extra work."
+			]),
+			wiki('Truck Acts', [
+				'These tokens were exchangeable for goods at the company store, often at highly inflated prices.',
+				'made this practice illegal in many trades, and the law was extended to cover nearly all manual workers in 1887',
+				'The statutes were applied first to one branch of manufacture, and then in succession to others'
+			]),
+			COMMONS_1887(
+				'In the original Act there are words which declare that the Act shall only apply to Great Britain.'
+			),
+			TAN_2011(
+				'scrip issued by coal firms, which represented the foregone demand for official currency, was at least 9 to 24 per cent of the value of English country or Scottish banknote issues'
+			)
 		]
 	},
 	{

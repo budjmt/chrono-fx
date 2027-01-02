@@ -64,7 +64,10 @@ import {
 import { ERCKMANN, FALUS_MATHEWS, GODARD, LEARED, NASIRI, WINDUS } from './missing-currencies.js';
 import { CHUMASH_TRADE, DENTALIUM_MONEY, DENTALIUM_STRINGS } from './american-goods-more.js';
 import { IMMIGRATION_1911, LETTER_1890, MLR_1935 } from './coal-scrip.js';
+import { HILTON_1960, SULLIVAN, TAN_2011 } from './truck-tickets.js';
 import {
+	CARANDIRU,
+	LOPES_2025,
 	KALINICH_1978,
 	SAN_QUENTIN,
 	CAPSULE_DIARY,
@@ -293,6 +296,55 @@ export const HISTORIES: History[] = [
 				PJP_2022([
 					'Stamps, mackerel and soups — they are all prison currency that is the most commonly used in the Bureau of Prisons',
 					'Their exact values vary, but in the end, the idea is based on stamps.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-BRC',
+		excerpts: [
+			pt(
+				CARANDIRU(143, [
+					'As compras são à base de troca, pagas com maços de cigarro ou, disfarçadamente, com dinheiro mesmo.',
+					'O comércio interno é fundamental para a vitalidade da economia; por intermédio dele os bens são redistribuídos, as mercadorias circulam e as dívidas podem ser liquidadas.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-PTT',
+		excerpts: [
+			en(
+				LOPES_2025(9, [
+					'Even so, it is always possible to convert a surplus of packs of cigarettes or ounces of tobacco back to their (more or less) equivalent price in euros.',
+					'It can therefore be concluded that the tobacco used in prison is divisible and can also be accumulated and lent, generating a credit system with very high interest rates in which the value of both debts and interest is established in units of tobacco (normally packs).',
+					'Therefore, despite being easily exchangeable and convertible into various other things, tobacco appears insufficient to support a stabilised and autonomous price system in each of the five prisons I visited.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-GBT',
+		excerpts: [
+			en({
+				...SULLIVAN([
+					"Between the draw-days were the lie-days when money already earned lay in the company's books.",
+					'Cash could never be drawn on lie-days.',
+					"Instead you were given tommy tickets, usable only in the company's overpriced store."
+				]),
+				context:
+					'A colliery in South Wales, as the Truck Commission of 1871 found it. On a draw-day miners could take some of their wages in cash.'
+			}),
+			en(
+				TAN_2011([
+					'Scrip–promissory notes payable in goods at company stores–was issued by employers to pay workers, and was an important component of British money during the industrial revolution.',
+					'In some areas, scrip was 38 per cent of the total wages paid.'
+				])
+			),
+			en(
+				HILTON_1960(26, [
+					'These estimates are generally confirmed by the discount at which tickets for goods at truck shops were bought and sold.',
+					'In 1829 such tickets were said to circulate at discounts of 15 to 20 per cent.'
 				])
 			)
 		]

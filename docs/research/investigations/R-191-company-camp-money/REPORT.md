@@ -1,10 +1,10 @@
 # R-191: Company scrip, camp money and prison money that have an exchange rate
 
-2027-01-01, Claude Code. The vape capsule (`X-GBV`), mackerel pouches (`X-USR`), US prison stamps (`X-USP`), US coal scrip (`X-UST`), the Łódź ghetto mark (`X-PLE`) and, on 2027-01-02, packs of cigarettes in US prisons (`X-USG`) have been added to the app, as the user asked. Nothing else has.
+2027-01-01, Claude Code. The vape capsule (`X-GBV`), mackerel pouches (`X-USR`), US prison stamps (`X-USP`), US coal scrip (`X-UST`), the Łódź ghetto mark (`X-PLE`) and, on 2027-01-02, packs of cigarettes in US prisons (`X-USG`) have been added to the app, as the user asked. Three more followed (below).
 
 **Closed 2027-01-02, by the user's decision.** The Łódź mark after May 1942 goes on as [R-201](../../BACKLOG.md#r-201), and US prison cigarettes after 1977 as [R-202](../../BACKLOG.md#r-202). The monies marked "Left out" below are not to be added.
 
-**Looked at again 2027-01-02, as the user asked.** Three monies left out that day do have rates: cigarettes at Carandiru, tobacco in Portugal, and British truck tickets. None is in the app.
+**Looked at again 2027-01-02, as the user asked.** Three monies left out that day do have rates: cigarettes at Carandiru, tobacco in Portugal, and British truck tickets. The user asked for all three, and they were added that day: `X-BRC`, `X-PTT` and `X-GBT`.
 
 **Question.** Which of these monies have a dated rate against a national currency, or failing that against a commodity? The user's rule (2027-01-01): none is added without one.
 
@@ -17,13 +17,13 @@
 | Cigarettes, two US state prisons                          | Yes, in cash: 1966–68 and 1976–77                                                  | Added, D, at what a pack passed for                         |
 | Mackerel and stamps, US federal prisons                   | Yes, 2010–2026; trades below it                                                    | Added, D, at what each passed for                           |
 | Vape capsules, English and Welsh prisons                  | Shop price, 2017–2026, in pounds                                                   | Added, D: the same price in every public prison             |
-| Tobacco, prisons in Portugal                              | €7.00–8.50 an ounce between prisoners, 2023                                        | Can be added, D; the user decides                           |
+| Tobacco, prisons in Portugal                              | €7.00–8.50 an ounce between prisoners, 2023                                        | Added, D                                                    |
 | Tobacco, prisons in Western Australia                     | Shop price only: 2015 and 2021                                                     | Left out: no rate between prisoners                         |
 | Lagermark, German camps for prisoners of war, 1939–44     | 1 Reichsmark, printed on the voucher                                               | Left out: a conversion equals the Reichsmark's              |
 | Culion leper colony’s coins, Philippines                  | At par with the peso, 1925                                                         | Left out: a conversion equals the peso's                    |
 | Cigarettes and the Bully Mark, in Radford’s camp, 1944–45 | Against bread: a loaf of 1,500 g, 45 pfennigs at the official price (derived)      | Left out: prisoners couldn't buy at that price              |
-| British truck tickets                                     | Sold below face: 15–20% off in 1829, about 25% in Scotland in 1869, at second hand | Can be added, D; the user decides                           |
-| Cigarettes, Carandiru prison, São Paulo                   | 50 centavos a pack inside, 1994–99, read in the book                               | Can be added, D; the user decides                           |
+| British truck tickets                                     | Sold below face: 15–20% off in 1829, about 25% in Scotland in 1869, at second hand | Added, D                                                    |
+| Cigarettes, Carandiru prison, São Paulo                   | 50 centavos a pack inside, 1994–99, read in the book                               | Added, D                                                    |
 | Cigarettes, prisons in the Urals                          | 100 roubles a pack, 2020: one article                                              | Hold: one figure                                            |
 | Tobacco, a German prison; nicotine lozenges, New Zealand  | €22 a tin, 2017; $10–20 a box, 2021: one prisoner each                             | Hold                                                        |
 
@@ -202,7 +202,7 @@ What a dollar of scrip sold for in cash. At the company's own store it was "alwa
 **Portugal: tobacco by the ounce.** "What counts as exchange value is the price of an ounce in euros (roughly €7.00–€8.50)"; a pack is about €5, from a carton at €50 (Lopes, ["Behind bars"](https://doi.org/10.3989/arbor.2025.813.2893), _Arbor_ 201(813), 2025, pp. 8–9, CC BY 4.0; 73 interviews in five prisons, June–November 2023). He also finds "no stabilised pricing systems" (p. 11). This is the one study that says the shop's price is the value in exchange.
 
 - **Read again 2027-01-02: this is a rate between prisoners.** One bought a jacket for two ounces and put them at €14 (p. 7). A month's laundry for one person was an ounce (p. 8). Lent tobacco came back double. The finding of 2027-01-02 that Portugal had only a shop's price was wrong.
-- **Limits:** the author says that equivalences were set case by case, and that forbidden goods were sold only for euros.
+- **Limits:** the author says that equivalences were set case by case, and that forbidden goods were sold only for euros. For these reasons he says that his data don't allow him to call tobacco "de facto informal prison money" (p. 9). The currency's page says so.
 
 **Western Australia: tobacco.** A "de facto currency". A 25 g pouch of the most popular brand averaged $27.44 in 2015 and $57.60 in 2021 at the prisons' shops ([Inspector of Custodial Services](https://www.oics.wa.gov.au/wp-content/uploads/2021/09/2021_09_01-Smoking-review-FOR-WEBSITE.pdf), September 2021, PDF p. 8). Tobacco tax caused the rise. The inspector's infographic has $56.77.
 

@@ -2547,6 +2547,54 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2027-01-02'
 		}
 	},
+	'varella-carandiru': {
+		id: 'varella-carandiru',
+		name: 'Varella, Estação Carandiru: what a pack of cigarettes was worth inside the prison, 1990s',
+		url: 'https://archive.org/details/estacaocarandiru00vare',
+		license:
+			'Single figures and short quotations from a book in copyright, read in previews on archive.org',
+		ref: {
+			type: 'book',
+			author: 'Varella, D.',
+			date: '1999',
+			title: 'Estação Carandiru',
+			publisher: 'Companhia das Letras',
+			url: 'https://archive.org/details/estacaocarandiru00vare',
+			retrieved: '2027-01-02'
+		}
+	},
+	'lopes-prison-money': {
+		id: 'lopes-prison-money',
+		name: 'Lopes, money in five Portuguese prisons: what an ounce of tobacco counted for, 2023',
+		url: 'https://doi.org/10.3989/arbor.2025.813.2893',
+		license: 'CC BY 4.0',
+		ref: {
+			type: 'article',
+			author: 'Lopes, D. S.',
+			date: '2025',
+			title: 'Behind bars: stories, old and new, of money in prison',
+			container: 'Arbor',
+			volume: '201(813)',
+			url: 'https://doi.org/10.3989/arbor.2025.813.2893',
+			retrieved: '2027-01-02'
+		}
+	},
+	'hilton-truck': {
+		id: 'hilton-truck',
+		name: 'Hilton, The Truck System: what truck tickets sold for in cash, 1829 and 1869',
+		url: 'https://archive.org/details/trucksysteminclu0000geor',
+		license:
+			'Single figures and short quotations from a book in copyright, read in previews on archive.org',
+		ref: {
+			type: 'book',
+			author: 'Hilton, G. W.',
+			date: '1960',
+			title: 'The Truck System, including a History of the British Truck Acts, 1465–1960',
+			publisher: 'W. Heffer',
+			url: 'https://archive.org/details/trucksysteminclu0000geor',
+			retrieved: '2027-01-02'
+		}
+	},
 	'us-coal-scrip': {
 		id: 'us-coal-scrip',
 		name: 'Reports on US company scrip: what it sold for in cash, 1890, about 1908, 1922 and 1934',

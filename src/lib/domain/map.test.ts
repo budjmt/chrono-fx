@@ -525,7 +525,9 @@ it('draws a unit of account over the countries that shared it', () => {
 	expect(names('X-TRR', 1974)).toContain('Cuba');
 	expect(names('X-TRR', 1977)).toHaveLength(10);
 	expect(Object.keys(map.notes).sort()).toEqual([
+		'X-BRC',
 		'X-EUA',
+		'X-GBT',
 		'X-GBV',
 		'X-IDC',
 		'X-IDM',
@@ -537,6 +539,7 @@ it('draws a unit of account over the countries that shared it', () => {
 		'X-NFC',
 		'X-PHK',
 		'X-PLE',
+		'X-PTT',
 		'X-TRR',
 		'X-USG',
 		'X-USP',
@@ -1016,6 +1019,7 @@ describe('goods that were money in a part of a country (R-136)', () => {
 		expect(refs('X-USM', 1823)).toEqual(['r:X-CHUMASH']);
 		expect(refs('X-ECQ', 1595)).toEqual(['r:EC-N']);
 		expect(refs('X-COQ', 1570)).toEqual(['r:CO-NAR']);
+		expect(refs('X-BRC', 1997)).toEqual(['r:BR-SP']);
 		expect(refs('X-USG', 1967).sort()).toEqual(['r:US-CA', 'r:US-MI']);
 		expect(refs('X-UST', 1908).sort()).toEqual([
 			'r:US-AL',

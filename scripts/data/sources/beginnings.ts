@@ -1033,6 +1033,21 @@ export const BEGINNINGS: Beginning[] = [
 		'Dentalia of the largest size were exceedingly scarce.'
 	),
 	from(
+		'X-BRC',
+		'Prisoners used it beside cash: they paid with packs “ou, disfarçadamente, com dinheiro mesmo” (or, discreetly, with actual money).',
+		'pagas com maços de cigarro ou, disfarçadamente, com dinheiro mesmo'
+	),
+	from(
+		'X-PTT',
+		'It is used beside euros, and can be turned back into “their (more or less) equivalent price in euros”.',
+		'their (more or less) equivalent price in euros'
+	),
+	from(
+		'X-GBT',
+		'Employers issued tickets beside sterling, in place of wages.',
+		'was issued by employers to pay workers'
+	),
+	from(
 		'X-UST',
 		'Mining companies issued it beside the US dollar, as an advance on wages.',
 		'This scrip is issued between pay days'

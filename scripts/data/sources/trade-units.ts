@@ -49,7 +49,16 @@ import {
 	CHUMASH_BEADS,
 	TRADE_SKINS
 } from './american-goods-more.js';
-import { CAPSULES, CIGARETTES, MACKEREL, PRISON_MONEY, PRISON_STAMPS } from './prison-money.js';
+import {
+	CAPSULES,
+	CARANDIRU_PACKS,
+	CIGARETTES,
+	MACKEREL,
+	PORTUGUESE_TOBACCO,
+	PRISON_MONEY,
+	PRISON_STAMPS
+} from './prison-money.js';
+import { TICKET_PRICES, TRUCK_TICKETS } from './truck-tickets.js';
 import { COAL_SCRIP, SCRIP_PRICES } from './coal-scrip.js';
 import { LODZ_MARK, LODZ_RATES } from './ghetto-money.js';
 import { RICE_AND_SILK, SILK } from './rice-silk.js';
@@ -66,6 +75,7 @@ export const TRADE_UNITS: Currency[] = [
 	...RICE_AND_SILK,
 	...PRISON_MONEY,
 	COAL_SCRIP,
+	TRUCK_TICKETS,
 	LODZ_MARK,
 	{
 		id: 'X-ISV',
@@ -1370,6 +1380,10 @@ export const TRADE_UNIT_SERIES: AncientSeries[] = [
 	{ id: 'X-USP', hub: 'USD', reach: 8, anchors: points('X-USP', PRISON_STAMPS) },
 	// 1969–75 is left blank: the two prices are of two prisons (R-191).
 	{ id: 'X-USG', hub: 'USD', reach: 0, anchors: points('X-USG', CIGARETTES) },
+	{ id: 'X-BRC', hub: 'BRL', reach: 0, anchors: points('X-BRC', CARANDIRU_PACKS) },
+	{ id: 'X-PTT', hub: 'EUR', reach: 0, anchors: points('X-PTT', PORTUGUESE_TOBACCO) },
+	// 1830–68 is left blank: 40 years and two countries part the prices (R-191).
+	{ id: 'X-GBT', hub: 'GBP', reach: 0, anchors: points('X-GBT', TICKET_PRICES) },
 	// 18 years part the prices of 1890 and 1908 (R-191).
 	{ id: 'X-UST', hub: 'USD', reach: 18, anchors: points('X-UST', SCRIP_PRICES) },
 	// 1941 is left blank: a forced rate and a secret market's aren't joined (R-191).

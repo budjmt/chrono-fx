@@ -1237,7 +1237,18 @@ describe('who issued a currency (R-163)', () => {
 
 	it('tags company and private money, and names who issued it', () => {
 		const ids = catalog.currencies.filter((c) => c.kind === 'private').map((c) => c.id);
-		expect(ids.sort()).toEqual(['X-GBV', 'X-LBN', 'X-MBV', 'X-USG', 'X-USP', 'X-USR', 'X-UST']);
+		expect(ids.sort()).toEqual([
+			'X-BRC',
+			'X-GBT',
+			'X-GBV',
+			'X-LBN',
+			'X-MBV',
+			'X-PTT',
+			'X-USG',
+			'X-USP',
+			'X-USR',
+			'X-UST'
+		]);
 		expect(by('X-MBV').issuedBy?.text).toContain('Hudson’s Bay Company');
 		expect(by('X-LBN').issuedBy?.text).toContain('Robert Owen');
 		expect(by('X-GBV').issuedBy?.text).toContain('No one');

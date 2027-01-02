@@ -4,7 +4,10 @@
  */
 import { IMMIGRATION_1911 } from './sources/coal-scrip.js';
 import { USHMM_RECEIPT } from './sources/ghetto-money.js';
+import { HILTON_1960, PRESCOT_1871 } from './sources/truck-tickets.js';
 import {
+	CARANDIRU,
+	LOPES_2025,
 	SAN_QUENTIN,
 	CAPSULE_DIARY,
 	CAPSULE_MONEY,
@@ -889,6 +892,9 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-MBV': ['CA', 'US'], // the Hudson's Bay Company's lands and the Columbia (R-144)
 	'X-LBN': ['GB'], // R-147
 	'X-GBV': ['GB'], // R-191
+	'X-BRC': ['BR'], // R-191
+	'X-PTT': ['PT'], // R-191
+	'X-GBT': ['GB'], // R-191
 	'X-USG': ['US'], // R-191
 	'X-USR': ['US'], // R-191
 	'X-USP': ['US'], // R-191
@@ -1839,6 +1845,16 @@ export const PRE_DECIMAL: Record<string, PreDecimalPeriod | PreDecimalPeriod[]> 
 			'the Cypriot shilling was divided into 9 piastres',
 			'The Cypriot pound was decimalised in 1955 at 1,000 mils'
 		])
+	},
+	'X-GBT': {
+		until: 1869,
+		system: SUBUNITS.lsd,
+		subdivision: TWELVE,
+		// Tickets were counted in sterling.
+		cite: wiki(
+			'Decimal Day',
+			'Until then, the British pound sterling (£) and the Irish pound (£) were divided into 20 shillings, each of 12 (old) pence, for a total of 240 pence.'
+		)
 	},
 	MTP: {
 		until: 1971,
@@ -19985,6 +20001,8 @@ export const FLAG_NOT_ICON = new Set(['SUR', 'X-SUB', 'X-SUL']);
 export const NO_FLAG: Record<string, string> = {
 	'X-PLE': 'imposed on people held in the ghetto, not Poland’s money nor Germany’s', // R-191
 	'X-GBV': 'what prisoners use among themselves, not the state’s money', // R-191
+	'X-BRC': 'what prisoners use among themselves, not the state’s money', // R-191
+	'X-PTT': 'what prisoners use among themselves, not the state’s money', // R-191
 	'X-USG': 'what prisoners use among themselves, not the state’s money', // R-191
 	'X-USR': 'what prisoners use among themselves, not the state’s money', // R-191
 	'X-USP': 'what prisoners use among themselves, not the state’s money', // R-191
@@ -20081,6 +20099,33 @@ export const ISSUED_BY: Record<string, { text: string; cites: Citation[] }> = {
 	'X-GBV': {
 		text: 'No one: sold by prison shops as a vape refill, and used as money by prisoners',
 		cites: [CAPSULE_MONEY]
+	},
+	'X-BRC': {
+		text: 'No one: brought in by visitors to smoke, and used as money by prisoners',
+		cites: [
+			CARANDIRU(53, [
+				'maços de cigarro, a moeda oficial atrás das grades',
+				'nos períodos de crise nacional as visitas levam menos cigarro'
+			])
+		]
+	},
+	'X-PTT': {
+		text: 'No one: sold by prison shops to smoke, and used by prisoners to pay each other',
+		cites: [
+			LOPES_2025(
+				8,
+				'explains why certain service providers establish equivalences in ounces rather than in euros'
+			)
+		]
+	},
+	'X-GBT': {
+		text: 'Employers, each its own, for use at its own or an allied shop',
+		cites: [
+			HILTON_1960(
+				1,
+				'the employee was paid in tickets redeemable in goods at a store owned by his employer, or by a private shopkeeper'
+			)
+		]
 	},
 	'X-USG': {
 		text: 'No one: sold by prison shops to smoke, and used as money by prisoners',
@@ -20719,6 +20764,21 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		position: 'after',
 		space: true,
 		cite: CAPSULE_DIARY('An innocent transaction would be a box (three vape caps) for a haircut.')
+	},
+	'X-BRC': {
+		position: 'after',
+		space: true,
+		cite: CARANDIRU(141, 'ele cobrava dois maços de cigarro para conseguir a consulta')
+	},
+	'X-PTT': {
+		position: 'after',
+		space: true,
+		cite: LOPES_2025(7, '‘How much is two ounces?’')
+	},
+	'X-GBT': {
+		position: 'before',
+		space: false,
+		cite: PRESCOT_1871('It was charged to him for £6')
 	},
 	'X-USG': {
 		position: 'after',
@@ -31744,6 +31804,21 @@ export const CITED_SYMBOLS: Record<
 		),
 		also: STAFFORD_2024('caps priced at £2.60'),
 		note: 'The word prisoners and their newspaper use for them.'
+	},
+	'X-BRC': {
+		symbol: 'maços',
+		cite: CARANDIRU(141, 'ele cobrava dois maços de cigarro para conseguir a consulta'),
+		note: 'Portuguese for “packs”, the word prisoners counted in.'
+	},
+	'X-PTT': {
+		symbol: 'ounces',
+		cite: LOPES_2025(7, '‘How much is two ounces?’'),
+		note: 'What prisoners counted in, as the study puts it in English.'
+	},
+	'X-GBT': {
+		symbol: '£',
+		cite: PRESCOT_1871('It was charged to him for £6 and he sold it for £4-10s'),
+		note: 'Tickets were counted in sterling. The report is of the hearings on truck, and the sum is what an employer charged a worker for a watch, which the worker paid for by the week.'
 	},
 	'X-USG': {
 		symbol: 'packs',
