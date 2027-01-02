@@ -9123,8 +9123,8 @@ Two are in `history.json` as well.
 
 P3 · Suited to: Claude Code · Origin: the user, 2027-01-02 · No brief
 
-**Done 2027-01-02 by Claude Code** (commit `R-205: …`): [SOURCE-ERRATA.md](SOURCE-ERRATA.md), 206 entries, 163 of them clear errors and 43 disagreements or conventions. 63 clear errors were seen in the live source that day.
-70 couldn’t be checked live, among them all of Clio Infra’s and the World Bank’s prices, and 30 are in print. Nothing has been reported. PROTOCOL.md §8 has the rule for adding to it. What the app still quotes is [R-206](#r-206).
+**Done 2027-01-02 by Claude Code** (commit `R-205: …`): [SOURCE-ERRATA.md](SOURCE-ERRATA.md), 206 entries, 164 of them clear errors and 42 disagreements or conventions. 103 clear errors were seen in the live source that day.
+31 couldn’t be checked live, and 30 are in print. **Still to do:** the 27 of Clio Infra, whose site is shut until 2027-01-04. Nothing has been reported. PROTOCOL.md §8 has the rule for adding to it. What the app still quotes is [R-206](#r-206).
 
 Errors found in the sources the app uses are recorded only in scattered reports, notes and code comments.
 
