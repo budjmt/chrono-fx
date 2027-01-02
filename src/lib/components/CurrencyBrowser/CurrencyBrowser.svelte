@@ -19,7 +19,8 @@
 	import type { Preferences } from '#lib/stores/prefs.svelte.js';
 	import { currencyLinks, setCurrencyLinks } from '#lib/components/primitives/currency-links.js';
 	import Dialog from '#lib/components/primitives/Dialog.svelte';
-	import CurrencyCard, { KIND_LABELS, REGION_LABELS } from './CurrencyCard.svelte';
+	import CurrencyCard from './CurrencyCard.svelte';
+	import { KIND_LABELS, REGION_LABELS } from './CurrencyTags.svelte';
 	import CurrencyDetail from './CurrencyDetail.svelte';
 	import { setCoverageWhy, type CoverageWhy } from './coverage-why.js';
 	import { Layer } from '#lib/stores/layers.svelte.js';

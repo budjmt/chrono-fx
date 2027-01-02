@@ -31,19 +31,14 @@
 	import CurrencyText from '#lib/components/primitives/CurrencyText.svelte';
 	import { CONTEXT } from '#lib/data/source-context.js';
 	import type { Side } from '#lib/stores/converter.svelte.js';
-	import {
-		codesOverTime,
-		issuersLabel,
-		KIND_LABELS,
-		REGION_LABELS,
-		yearsInUse
-	} from './CurrencyCard.svelte';
+	import { codesOverTime, issuersLabel, yearsInUse } from './CurrencyCard.svelte';
 	import { showMap } from '#lib/stores/currency-map.svelte.js';
 	import { showPictures } from '#lib/stores/lightbox.svelte.js';
 	import PictureViewer from './PictureViewer.svelte';
 	import AssetPrices from './AssetPrices.svelte';
 	import UseButtons from './UseButtons.svelte';
 	import CoverageLines, { coverageLines } from './CoverageLines.svelte';
+	import CurrencyTags from './CurrencyTags.svelte';
 	import QuotedPassage from './QuotedPassage.svelte';
 	import IconButton from '#lib/components/primitives/IconButton.svelte';
 	import { ratioText } from '#lib/format/ratio.js';
@@ -300,11 +295,7 @@
 						</span>{/if}
 				</p>
 				<h3 id="detail-title" tabindex="-1">{name}</h3>
-				<ul class="tags" aria-label="Classification">
-					<li>{c.subregion?.name ?? REGION_LABELS[c.region]}</li>
-					<li>{c.validTo === undefined ? 'Current' : 'Historical'}</li>
-					<li>{KIND_LABELS[c.kind]}</li>
-				</ul>
+				<div class="tags"><CurrencyTags currency={c} /></div>
 			</div>
 			<button
 				type="button"
@@ -878,25 +869,6 @@
 	}
 	h3:focus {
 		outline: none;
-	}
-	.tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.3rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-	.tags li {
-		padding: 0.05rem 0.4rem;
-		border: 1px solid var(--border);
-		border-radius: var(--radius-sm);
-		background: var(--surface);
-		font-size: 0.68rem;
-		font-weight: 600;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--text-muted);
 	}
 	.star {
 		display: inline-grid;

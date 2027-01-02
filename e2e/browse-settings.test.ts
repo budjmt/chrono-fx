@@ -108,6 +108,7 @@ test.describe('browse dialog (S4–S5)', () => {
 		await expect(dem.getByRole('list', { name: 'Classification' })).toHaveText(
 			/Europe\s*Historical\s*National/
 		);
+		await expect(dem.getByText('W Europe', { exact: true })).toBeVisible();
 		// Clicking text in the card doesn't choose it.
 		await dem.getByRole('heading').click();
 		await expect(dialog).toBeVisible();

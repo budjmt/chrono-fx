@@ -1,26 +1,7 @@
 <script lang="ts" module>
 	import { firstYear } from '#lib/data/catalog.js';
 	import { formatPeriod, formatYear, formatYears, parsePeriod } from '#lib/domain/period.js';
-	import type { Currency, CurrencyKind, Region } from '#lib/domain/types.js';
-
-	export const REGION_LABELS: Record<Region, string> = {
-		africa: 'Africa',
-		americas: 'Americas',
-		asia: 'Asia',
-		europe: 'Europe',
-		oceania: 'Oceania',
-		international: 'International'
-	};
-	export const KIND_LABELS: Record<CurrencyKind, string> = {
-		national: 'National',
-		union: 'Monetary union',
-		colonial: 'Colonial',
-		private: 'Company or private money',
-		camp: 'Ghetto or camp money',
-		account: 'Unit of account',
-		other: 'Other',
-		digital: 'Digital asset'
-	};
+	import type { Currency } from '#lib/domain/types.js';
 
 	/** What its countries are: who issued it, where it was used, or today's name for the place. */
 	export function issuersLabel(c: Currency): string {
@@ -69,6 +50,7 @@
 	import { codeNote, isIsoCode, symbolLang } from '#lib/format/currency.js';
 	import { territoryName } from '#lib/format/coverage.js';
 	import CoverageLines, { coverageLines } from './CoverageLines.svelte';
+	import CurrencyTags from './CurrencyTags.svelte';
 	import CurrencyIcon from '#lib/components/primitives/CurrencyIcon.svelte';
 	import type { Side } from '#lib/stores/converter.svelte.js';
 	import UseButtons from './UseButtons.svelte';
@@ -185,11 +167,7 @@
 		</button>
 	</div>
 	<h3 id={headingId}>{name}</h3>
-	<ul class="tags" aria-label="Classification">
-		<li>{c.subregion?.name ?? REGION_LABELS[c.region]}</li>
-		<li>{c.validTo === undefined ? 'Current' : 'Historical'}</li>
-		<li>{KIND_LABELS[c.kind]}</li>
-	</ul>
+	<CurrencyTags currency={c} />
 	<dl>
 		<!-- None for gold and silver, which no one issues. -->
 		{#if issuers.length}<dt>{issuersLabel(c)}</dt>
@@ -307,25 +285,6 @@
 		font-size: 1.12rem;
 		font-weight: 600;
 		line-height: 1.2;
-	}
-	.tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.3rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-	.tags li {
-		padding: 0.05rem 0.4rem;
-		border: 1px solid var(--border);
-		border-radius: var(--radius-sm);
-		font-size: 0.68rem;
-		font-weight: 600;
-		font-stretch: 85%;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--text-muted);
 	}
 	.tool {
 		display: inline-grid;
