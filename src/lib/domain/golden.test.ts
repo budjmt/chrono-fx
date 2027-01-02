@@ -341,7 +341,8 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 		for (const y of [1800]) {
 			expect(run(1, 'X-KHM', y, 'X-XSD', y, 'cti').ok).toBe(false);
 		}
-		for (const y of [1847, 1869]) near(of('X-KHT', y, 'X-THS'), 1, 1e-4);
+		for (const y of [1847, 1858, 1869]) near(of('X-KHT', y, 'X-THS'), 1, 1e-4);
+		expect(run(1, 'X-KHT', 1858, 'X-THS', 1858, 'cti')).toMatchObject({ ok: true, tier: 'D' });
 	});
 
 	it('Makassar’s gold mas, and the cloth of Sulu (R-175)', () => {
@@ -4346,8 +4347,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(grams('X-XTB', 1850, 'XAG'), (6 / 16) * 165 * 0.0648, 1e-4);
 		for (const [id, y] of [
 			['X-MAF', 1815],
-			['X-MAF', 1830],
-			['X-MXC', 1820]
+			['X-MAF', 1830]
 		] as const)
 			expect(at(id, y, 'XAG'), `${id} ${y}`).toMatchObject({ ok: true, tier: 'E' });
 	});
@@ -6006,7 +6006,7 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(silver(1740)).toMatchObject({ tier: 'E' });
 	});
 
-	it('values cacao by Tabasco’s price at Veracruz, 1701–1818 (R-136)', () => {
+	it('values cacao by Tabasco’s price at Veracruz, 1701–1821 (R-136, R-174)', () => {
 		const OZ = 31.1034768;
 		const silver = (y: number) => run(1, 'X-MXC', y, 'XAG', y, 'cti');
 		const real = (y: number) => (y < 1728 ? 25.561 : y < 1772 ? 24.809 : 24.443) / 8;
@@ -6018,8 +6018,11 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 			[1784, 40, fanega], // by the fanega of 50 kg, a carga being 27 kg
 			[1793, 32, fanega],
 			[1799, 26, fanega],
+			[1802, 45, fanega], // Lerdo's trade balances: 313,002 pesos for 6,952 fanegas
 			[1805, 74, fanega], // the dearest
-			[1818, 60, fanega]
+			[1818, 60, fanega],
+			[1819, 55, fanega], // 80,025 pesos for 1,455 fanegas
+			[1820, 63.5, fanega] // between 55 and 1823's 72
 		] as const) {
 			near(beans(y), count / (pesos * 8), 1e-4);
 			expect(silver(y)).toMatchObject({ tier: 'D' });
@@ -8948,16 +8951,36 @@ describe('golden: a labourer’s day in England, 1401–2009 (R-034, R-083)', ()
 		expect(run(1, 'GBP', 1727, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'E' });
 	});
 
-	it('is a farm labourer’s week ÷ 6 from 1795 to 1893, Bowley’s general average (C)', () => {
-		// 9s 0d in 1795: 18 pence a day; 9s 7d in 1851; 13s 9d in 1879–81; 13s 4d in 1892–93.
+	it('is a farm labourer’s day, year by year, from 1800 to 1893 (R-174)', () => {
+		// Bowley's 9s 0d in 1795: 18 pence a day.
 		near(days(1795), 1440 / 108, 1e-5);
-		near(days(1851), 1440 / 115, 1e-5);
-		near(days(1881), 1440 / 165, 1e-5);
-		near(days(1893), 1440 / 160, 1e-5);
+		// Clark 2007, Table A2: 17.62d in 1800, 25.44d in 1813, 19.62d in 1824, 20.50d in 1849.
+		near(days(1800), 240 / 17.62, 1e-5);
+		near(days(1813), 240 / 25.44, 1e-5);
+		near(days(1824), 240 / 19.62, 1e-5);
+		near(days(1849), 240 / 20.5, 1e-5);
+		// Board of Trade, 12th Abstract, p. 69: 9s 3½d in 1850, 13s 8d in 1877, 13s 3½d in 1893.
+		near(days(1850), 1440 / 111.5, 1e-5);
+		near(days(1877), 1440 / 164, 1e-5);
+		near(days(1893), 1440 / 159.5, 1e-5);
+		// Within 6% of Bowley's averages for the years of the inquiries.
+		for (const [y, week] of [
+			[1824, 114],
+			[1832, 123],
+			[1837, 123],
+			[1851, 115],
+			[1860, 139],
+			[1869, 149],
+			[1880, 165],
+			[1892, 160]
+		] as const)
+			near(days(y) / (1440 / week), 1, 0.07);
 		expect(run(1, 'GBP', 1851, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'C' });
-		// Between the inquiries, and from Rogers' 1793 to 1795: interpolated, E.
+		// Before a second source agrees with Clark: D. From Rogers' 1793 to 1795: interpolated, E.
+		expect(run(1, 'GBP', 1810, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'D' });
 		expect(run(1, 'GBP', 1794, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'E' });
-		expect(run(1, 'GBP', 1845, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'E' });
+		for (const y of [1845, 1866, 1875, 1888])
+			expect(run(1, 'GBP', y, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'C' });
 	});
 
 	it('follows the Board of Trade’s farm-wage index from 1894 to 1913, chained to Bowley (C)', () => {
@@ -8977,6 +9000,15 @@ describe('golden: a labourer’s day in England, 1401–2009 (R-034, R-083)', ()
 	it('takes farm workers’ minimum wages from Hansard, 1921–1981 (C)', () => {
 		near(days(1921), 1440 / 559, 1e-5); // 46s 7d a week
 		near(days(1937), 1440 / 397, 1e-5);
+		// R-174: the Ministry's estimates of wages paid, and the wartime national minimum.
+		near(days(1922), 1440 / 372, 1e-5); // 31s
+		near(days(1923), 1440 / 336, 1e-5); // 28s
+		near(days(1941), 1440 / 576, 1e-5); // 48s
+		near(days(1942), 1440 / 720, 1e-5); // 60s
+		near(days(1944), 1440 / 780, 1e-5); // 65s
+		expect(run(1, 'GBP', 1942, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'C' });
+		expect(run(1, 'GBP', 1929, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'D' });
+		expect(run(1, 'GBP', 1933, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'E' });
 		near(days(1965), 240 / ((202 * 12 * 8) / 45), 1e-5); // £10 2s for 45 hours
 		near(days(1969), 240 / 504, 1e-5); // £11 11s for 44 hours: eight hours, 42s
 		near(days(1981), 240 / 3072, 1e-5); // £64.00 for 40 hours: £12.80 a day
@@ -9000,6 +9032,7 @@ describe('golden: a labourer’s day in England, 1401–2009 (R-034, R-083)', ()
 	});
 
 	it('takes the Wages Board’s reports for 1953–1961 and 2009 (C)', () => {
+		near(days(1952), 240 / ((108 * 12 * 8) / 47), 1e-5); // 108s, in force to 17 August
 		near(days(1955), 240 / ((127 * 12 * 8) / 47), 1e-5);
 		near(days(1961), 240 / ((169 * 12 * 8) / 46), 1e-5);
 		near(days(2009), 1 / (6.26 * 8), 1e-5);

@@ -1949,10 +1949,22 @@ export const DOCS: Record<
 		text: 'https://www.hai-nyzhnyk.in.ua/doc/2013doc.fin.pol.dyrektorii.php',
 		html: true
 	},
+	'hansard-1924-06-02': {
+		citation: 'Hansard, HC Deb 2 June 1924 vol 174 cc911–1035',
+		url: 'https://api.parliament.uk/historic-hansard/commons/1924/jun/02/agricultural-wages-bill',
+		text: 'https://api.parliament.uk/historic-hansard/commons/1924/jun/02/agricultural-wages-bill',
+		html: true
+	},
 	'hansard-1927-12-08': {
 		citation: 'Hansard, HC Deb 8 December 1927, written answers',
 		url: 'https://api.parliament.uk/historic-hansard/written-answers/1927/dec/08/wages-statistics',
 		text: 'https://api.parliament.uk/historic-hansard/written-answers/1927/dec/08/wages-statistics',
+		html: true
+	},
+	'hansard-1928-03-08': {
+		citation: 'Hansard, HC Deb 8 March 1928 vol 214 cc1225–7',
+		url: 'https://api.parliament.uk/historic-hansard/commons/1928/mar/08/wages',
+		text: 'https://api.parliament.uk/historic-hansard/commons/1928/mar/08/wages',
 		html: true
 	},
 	'hansard-1930-11-17': {
@@ -1971,6 +1983,36 @@ export const DOCS: Record<
 		citation: 'Hansard, HC Deb 12 December 1952 vol 509 cc108–9W',
 		url: 'https://api.parliament.uk/historic-hansard/written-answers/1952/dec/12/workers-wages-and-numbers',
 		text: 'https://api.parliament.uk/historic-hansard/written-answers/1952/dec/12/workers-wages-and-numbers',
+		html: true
+	},
+	'hansard-1935-07-31': {
+		citation: 'Hansard, HC Deb 31 July 1935 vol 304 cc2689–781 (T. Williams)',
+		url: 'https://api.parliament.uk/historic-hansard/commons/1935/jul/31/agriculture-1',
+		text: 'https://api.parliament.uk/historic-hansard/commons/1935/jul/31/agriculture-1',
+		html: true
+	},
+	'hansard-1940-07-24': {
+		citation: 'Hansard, HC Deb 24 July 1940 vol 363 cc801–2',
+		url: 'https://api.parliament.uk/historic-hansard/commons/1940/jul/24/agricultural-workers-wages-and-hours',
+		text: 'https://api.parliament.uk/historic-hansard/commons/1940/jul/24/agricultural-workers-wages-and-hours',
+		html: true
+	},
+	'hansard-1941-10-14': {
+		citation: 'Hansard, HL Deb 14 October 1941 vol 120 cc231–8',
+		url: 'https://api.parliament.uk/historic-hansard/lords/1941/oct/14/agricultural-wages',
+		text: 'https://api.parliament.uk/historic-hansard/lords/1941/oct/14/agricultural-wages',
+		html: true
+	},
+	'hansard-1941-11-20': {
+		citation: 'Hansard, HC Deb 20 November 1941 vol 376 cc460–1',
+		url: 'https://api.parliament.uk/historic-hansard/commons/1941/nov/20/wage-rates',
+		text: 'https://api.parliament.uk/historic-hansard/commons/1941/nov/20/wage-rates',
+		html: true
+	},
+	'hansard-1944-02-10': {
+		citation: 'Hansard, HC Deb 10 February 1944 vol 396 cc1900–1',
+		url: 'https://api.parliament.uk/historic-hansard/commons/1944/feb/10/national-minimum-wage',
+		text: 'https://api.parliament.uk/historic-hansard/commons/1944/feb/10/national-minimum-wage',
 		html: true
 	},
 	'hansard-1966-02-08': {

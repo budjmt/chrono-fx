@@ -460,6 +460,12 @@ export const CONTEXT: Record<
 		context:
 			'The Mesoamerican cacao bean, 1718–1735: the yearly price of a pound of cacao in Mexico City, turned into beans to the real at 320 beans to the pound, the count a witness of the time gives. It is the price of cacao as goods; no count of beans given in change was found for these years.'
 	},
+	'lerdo-1853': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Mesoamerican cacao bean in 1802 and 1819–1821: fanegas of Tabasco’s cacao landed at Veracruz and their value, in the merchants’ consulate’s yearly trade balances, 45 pesos a fanega in 1802, 55 in 1819 and 72 in 1823. The same balances give Ruiz Abreu’s prices for 1811, 1812 and 1816–1818. 1820–21 are put midway between 1819 and 1823. A wholesale price, not a count of beans given in change.'
+	},
 	'ruiz-abreu-1994': {
 		group: 'fx',
 		tier: 'D',
@@ -2501,7 +2507,19 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'A labourer’s day in England, 1795–1893: A. L. Bowley’s general average of farm labourers’ ordinary weekly wages across England’s counties, at the dates of the official inquiries (1795, 1824, 1833, 1837, 1851, 1860, 1867–71, 1879–81, 1892–93), without perquisites or harvest money. A sixth of the week is a day: 18 pence in 1795, 19 in 1851, 27 by 1880. Between the dates the value is interpolated, rated E.'
+			'A labourer’s day in England in 1795: A. L. Bowley’s general average of farm labourers’ ordinary weekly wages across England’s counties, 9s, without perquisites or harvest money. A sixth of the week is a day, 18 pence. His averages for eight later inquiries, 1824 to 1892–93, check the yearly series that the app uses from 1800, and his 13s 4d of 1892–93 is the base of the index for 1894–1913.'
+	},
+	'clark-farm-wages': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A labourer’s day in England, year by year, 1800–1849: Gregory Clark’s estimate of men’s day wages on farms across the country, outside hay and harvest, from wages recorded in farm accounts: 17.6 pence in 1800, 25.4 in 1813, 20.5 in 1849. Within about 3% of Bowley’s averages for 1824–1837. Before 1824 no second source is as close (in 1795 Clark has 14 pence and Bowley 18), so those years are rated D.'
+	},
+	'bot-farm-wages-1850': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A labourer’s day in England, year by year, 1850–1893: the average weekly cash wage of ordinary farm labourers on the same 69 farms in England and Wales, from the farms’ returns to the Board of Trade, without harvest money or allowances in kind. A sixth of the week is a day: 19 pence in 1850, 27 in the later 1870s. Bowley’s averages over all counties are the same or about 5% higher.'
 	},
 	'awb-foi-rates': {
 		group: 'fx',
@@ -2585,7 +2603,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'A labourer’s day in England, 1921–2007: the minimum wage of an ordinary adult farm worker in England and Wales, as stated in the Commons. Until 1939 an average of county committees’ rates; from 1940 one national rate. A sixth of the week is a day, or eight hours once the hours are given (1969 on). 1995 and 1997 come from House of Commons Library research papers and 1998 from the Wages Board’s report. Many earned more than the minimum. Years between statements are interpolated; 1953–1961 and 2009 come from the Board’s reports.'
+			'A labourer’s day in England, 1921–2007: the minimum wage of an ordinary adult farm worker in England and Wales, as stated in Parliament. Until 1939 an average of county committees’ rates; from 1940 one national rate. For 1922–26, 1929 and 1931 it is the average wage paid, as the Ministry of Agriculture or a member gave it. A sixth of the week is a day, or eight hours once the hours are given (1969 on). 1995 and 1997 come from House of Commons Library research papers and 1998 from the Wages Board’s report. Many earned more than the minimum. Years between statements are interpolated; 1953–1961 and 2009 come from the Board’s reports.'
 	},
 	'wiki-aureus': {
 		group: 'fx',

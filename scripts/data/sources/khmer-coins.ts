@@ -162,6 +162,15 @@ export const PRAK_BAT: Point[] = [
 		cites: [PRAK_BAT_TABLE]
 	},
 	{
+		years: [1848, 1868],
+		value: 1,
+		tier: 'D',
+		source: 'groslier-1921',
+		hub: 'X-THS',
+		how: 'One Siamese tical, carried between two sources that agree: Groslier’s table for the coins of 1847, and a list of Cambodia’s money printed in 1869.',
+		cites: [PRAK_BAT_TABLE]
+	},
+	{
 		years: [1869, 1869],
 		value: 1,
 		tier: 'C',

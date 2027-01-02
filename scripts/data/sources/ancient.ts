@@ -6049,8 +6049,11 @@ async function knownSeries(): Promise<AncientSeries[]> {
 				...curtlerWages(),
 				...rogersWages(),
 				...bowleyWages(),
+				...clarkWages(),
+				...boardOfTradeWeeks(),
 				...boardOfTradeWages(),
 				...bowleyWarWages(),
+				...hansardAverages(),
 				...hansardWages(),
 				...awbWages()
 			]
@@ -7103,18 +7106,12 @@ const BOWLEY_CITES = [
  * (14s 6d, 15s 9d) are left out. 1832–33 is the two inquiries of 1832 and 1833 together (the
  * 1834 commissioners' 10s 8d is a third, not used). 1767–70's 7s 3d (Young) agrees with Rogers
  * vol. VII's 14d a day and is not added.
+ *
+ * R-174 (2027-01-02): from 1800 the yearly series below take over, and Bowley's later averages are
+ * the check on them: 9s 6d (1824), 10s 3d (1832–33, 1837), 9s 7d (1851), 11s 7d (1860–61), 12s 5d
+ * (1867–71), 13s 9d (1879–81), 13s 4d (1892–93).
  */
-const BOWLEY_AGRICULTURE: [number, number, number, number, string][] = [
-	[1795, 0, 9, 0, '1795'],
-	[1824, 0, 9, 6, '1824'],
-	[1832, 1, 10, 3, '1832–33'],
-	[1837, 0, 10, 3, '1837'],
-	[1851, 0, 9, 7, '1851'],
-	[1860, 1, 11, 7, '1860–61'],
-	[1869, 2, 12, 5, '1867–71'],
-	[1880, 1, 13, 9, '1879–81'],
-	[1892, 1, 13, 4, '1892–93']
-];
+const BOWLEY_AGRICULTURE: [number, number, number, number, string][] = [[1795, 0, 9, 0, '1795']];
 const bowleyWages = (): AncientAnchor[] =>
 	BOWLEY_AGRICULTURE.map(([year, span, s, d, when]): AncientAnchor => {
 		const week = s * 12 + d;
@@ -7129,6 +7126,151 @@ const bowleyWages = (): AncientAnchor[] =>
 			hub: 'GBP'
 		};
 	});
+const CLARK_2007_CITE = read(
+	'Clark, G. (2007). The long march of history: Farm wages, population, and economic growth, England 1209–1869. Economic History Review, 60(1), 97–135, pp. 102 and 133–134',
+	'https://ideas.repec.org/a/bla/ehsrev/v60y2007i1p97-135.html',
+	'Appendix table A2 records the resulting estimated national day wage outside hay and harvest by year'
+);
+/**
+ * Clark's estimate of the day wage of men on English farms outside hay and harvest, pence (2007,
+ * Table A2, pp. 133–134): a regression on recorded wages (240 quotations in 1800–09, 236 to 345 a
+ * decade after), its level set to the national surveys of 1767–70, 1832, 1849–50 and 1859–60. It is
+ * 3% above Bowley's average in 1824, 1% above in 1832–33, 2% below in 1837. In 1795 it has 14.2d
+ * where Bowley has 18d, so the years before a second source agrees with it (1824) are D.
+ */
+const CLARK_FARM_DAY: [number, number][] = [
+	[1800, 17.62],
+	[1801, 17.66],
+	[1802, 17.55],
+	[1803, 18.06],
+	[1804, 18.98],
+	[1805, 19.68],
+	[1806, 19.77],
+	[1807, 19.39],
+	[1808, 20.58],
+	[1809, 21.83],
+	[1810, 21.77],
+	[1811, 22.57],
+	[1812, 24.48],
+	[1813, 25.44],
+	[1814, 24.09],
+	[1815, 22.56],
+	[1816, 21.19],
+	[1817, 22.52],
+	[1818, 21.8],
+	[1819, 22.1],
+	[1820, 22.69],
+	[1821, 20.87],
+	[1822, 18],
+	[1823, 18.69],
+	[1824, 19.62],
+	[1825, 21.19],
+	[1826, 21],
+	[1827, 20.5],
+	[1828, 20.31],
+	[1829, 20.59],
+	[1830, 20.02],
+	[1831, 21.3],
+	[1832, 20.87],
+	[1833, 20.43],
+	[1834, 19.69],
+	[1835, 19.08],
+	[1836, 19.3],
+	[1837, 20.19],
+	[1838, 20.39],
+	[1839, 21.2],
+	[1840, 21.51],
+	[1841, 21.65],
+	[1842, 21.48],
+	[1843, 20.55],
+	[1844, 20.76],
+	[1845, 20.83],
+	[1846, 21.07],
+	[1847, 21.89],
+	[1848, 21.43],
+	[1849, 20.5]
+];
+const clarkWages = (): AncientAnchor[] =>
+	CLARK_FARM_DAY.map(([year, day]): AncientAnchor => ({
+		year,
+		span: 0,
+		value: 240 / day,
+		tier: year < 1824 ? 'D' : 'C',
+		source: 'clark-farm-wages',
+		note: `A labourer’s day in England, ${year}: ${day.toFixed(2)} pence (${(240 / day).toFixed(1)} days for a pound), Clark’s estimate of farm workers’ day wage across the country outside hay and harvest, from recorded wages.${year < 1824 ? ' For 1795 he has 14 pence where Bowley has 18.' : ' Within about 3% of Bowley’s averages for 1824–1837.'} ${citeText(CLARK_2007_CITE)}`,
+		hub: 'GBP'
+	}));
+const BOT_1908_CITE = read(
+	'Board of Trade (1908). Twelfth Abstract of Labour Statistics of the United Kingdom, 1906–1907. London: HMSO, p. 69',
+	'https://archive.org/details/abstractlabours00tradgoog/page/n94',
+	[
+		'Average Cash Wages per Week of Ordinary Labourers employed on certain farms in England and Wales',
+		'The Cash Wages are exclusive of extra payments for piece-work, hay and corn harvests, overtime'
+	]
+);
+/**
+ * Ordinary farm labourers' average weekly cash wage on the same 69 farms in England and Wales,
+ * pence (Board of Trade, 12th Abstract, p. 69, "1850–1907. (69 farms.)"), read from the page image;
+ * every figure agrees with the index printed beside it (1900 = 100, 14s 5½d). 4–5% below Bowley's
+ * averages in 1851–81 and equal to his 13s 4d in 1892–93, where the 1894–1913 index is chained on.
+ * The column for 128 farms (1874 on) is 3% higher and isn't used: it would make a step.
+ */
+const BOT_FARM_WEEK: [number, number][] = [
+	[1850, 111.5],
+	[1851, 110.5],
+	[1852, 111],
+	[1853, 119],
+	[1854, 128],
+	[1855, 131.5],
+	[1856, 132.5],
+	[1857, 131.5],
+	[1858, 129.5],
+	[1859, 128.5],
+	[1860, 131],
+	[1861, 133],
+	[1862, 133],
+	[1863, 132],
+	[1864, 132.5],
+	[1865, 135],
+	[1866, 138],
+	[1867, 143],
+	[1868, 144],
+	[1869, 140.5],
+	[1870, 142.5],
+	[1871, 145],
+	[1872, 152.5],
+	[1873, 160],
+	[1874, 163],
+	[1875, 163],
+	[1876, 164],
+	[1877, 164],
+	[1878, 164],
+	[1879, 159.5],
+	[1880, 158.5],
+	[1881, 158],
+	[1882, 158.5],
+	[1883, 159],
+	[1884, 158.5],
+	[1885, 157],
+	[1886, 155],
+	[1887, 153.5],
+	[1888, 153.5],
+	[1889, 154.5],
+	[1890, 156.5],
+	[1891, 160],
+	[1892, 161],
+	[1893, 159.5]
+];
+const boardOfTradeWeeks = (): AncientAnchor[] =>
+	BOT_FARM_WEEK.map(([year, week]): AncientAnchor => ({
+		year,
+		span: 0,
+		value: 1440 / week,
+		tier: 'C',
+		source: 'bot-farm-wages-1850',
+		note: `A labourer’s day in England, ${year}: ${(week / 6).toFixed(1)} pence (${(1440 / week).toFixed(1)} days for a pound), a sixth of ordinary farm labourers’ average weekly cash wage of ${money(week)} on 69 farms in England and Wales, without harvest money or allowances in kind. Bowley’s averages for the inquiry years are the same or about 5% higher. ${citeText(BOT_1908_CITE)}`,
+		hub: 'GBP'
+	}));
 const BOWLEY_1921_CITES = [
 	book(
 		'bowley-1921',
@@ -7216,6 +7358,37 @@ const HANSARD_CITES = {
 		'hansard-1921-06-14',
 		'it is calculated that the average weekly minimum wage throughout the country is about 46s. 7d.'
 	),
+	// The newer Hansard site refuses scripts; read in a browser.
+	1923: read(
+		'Hansard, HC Deb 31 March 1924, Wages (answer by T. Shaw)',
+		'https://hansard.parliament.uk/Commons/1924-03-31/debates/d0810dd1-a96d-4793-8df3-a9d2c4a34dbe/Wages',
+		'it is estimated by the Ministry of Agriculture that the average weekly wages of ordinary adult male workers in England and Wales as a whole were approximately 43s. in 1920, 44s. in 1921, 31s. in 1922, and 28s. in 1923'
+	),
+	1924: doc(
+		'hansard-1924-06-02',
+		'A wage of 28s. is an increase of about 55 per cent, on the pre-War figure'
+	),
+	1926: doc(
+		'hansard-1935-07-31',
+		'The average wage of farm workers between 1925 and 1931 was 31s. 8d.'
+	),
+	1928: doc(
+		'hansard-1928-03-08',
+		'for ordinary adult male workers in the, various areas is 31s. 8d.'
+	),
+	1940: doc(
+		'hansard-1940-07-24',
+		'the weekly minimum wage of 48s. is payable for ordinary adult male workers'
+	),
+	1941: doc('hansard-1941-10-14', 'the minimum agricultural wage, which is 48s.'),
+	1942: doc(
+		'hansard-1941-11-20',
+		'increased the national minimum wage for regular adult male workers from 48s. to 60s. per week'
+	),
+	1944: doc(
+		'hansard-1944-02-10',
+		'The outcome was the decision by the Board to fix the national minimum at 65s.'
+	),
 	1927: doc(
 		'hansard-1927-12-08',
 		'The average of the ordinary minimum rates throughout England and Wales is in the case of male workers, 31s. 8d. per week'
@@ -7294,12 +7467,19 @@ const HANSARD_CITES = {
 const HANSARD_FARM_MINIMUM: [number, number, number, string, keyof typeof HANSARD_CITES][] = [
 	[1921, 559, 0, 'June 1921', 1921],
 	[1927, 380, 0, 'December 1927', 1927],
+	[1928, 380, 0, 'March 1928', 1928],
 	[1930, 380, 0, 'November 1930', 1930],
 	[1935, 380, 0, '1935, the year’s average of county rates', 1935],
 	[1936, 385.5, 0, '1936, the year’s average of county rates', 1935],
 	[1937, 397, 0, '1937, the year’s average of county rates', 1935],
 	[1938, 413.5, 0, '1938, the year’s average of county rates', 1935],
 	[1939, 416.5, 0, '1939, the year’s average of county rates', 1935],
+	// The national minimum in force in July; some counties set more (54s in Norfolk and Essex, 1941).
+	[1940, 576, 0, 'the national minimum in July 1940', 1940],
+	[1941, 576, 0, 'the national minimum until November 1941', 1941],
+	[1942, 720, 0, 'the national minimum from the end of 1941', 1942],
+	[1943, 720, 0, 'the national minimum until the 65s decided that year', 1942],
+	[1944, 780, 0, 'the national minimum set in 1943', 1944],
 	[1945, 825, 0, '1945', 1935],
 	[1946, 890, 0, '1946', 1935],
 	[1947, 992, 0, '1947', 1935],
@@ -7335,6 +7515,34 @@ const money = (pence: number): string => {
 		? `£${Math.floor(s / 20)} ${s % 20}s${d ? ` ${d}d` : ''}`
 		: `${s}s${d ? ` ${d}d` : ''}`;
 };
+/**
+ * Average wages paid, not minimum rates, where no minimum is at hand: [year, pence a week,
+ * tier, what was said, which answer]. 1922–23 the Ministry's estimates; 1924 the figure its
+ * minister used in June; 1925–26, 1929 and 1931 a member's average for 1925–31, the same 31s 8d
+ * that ministers gave as the average minimum in 1927, 1928 and 1930 (D).
+ */
+const HANSARD_FARM_AVERAGE: [number, number, Tier, string, keyof typeof HANSARD_CITES][] = [
+	[1922, 372, 'C', 'the Ministry of Agriculture’s estimate for the year', 1923],
+	[1923, 336, 'C', 'the Ministry of Agriculture’s estimate for the year', 1923],
+	[1924, 336, 'D', 'the Minister’s figure in June 1924', 1924],
+	...[1925, 1926, 1929, 1931].map((year): [number, number, Tier, string, 1926] => [
+		year,
+		380,
+		'D',
+		'a member’s average for 1925–1931',
+		1926
+	])
+];
+const hansardAverages = (): AncientAnchor[] =>
+	HANSARD_FARM_AVERAGE.map(([year, week, tier, when, cite]): AncientAnchor => ({
+		year,
+		span: 0,
+		value: 1440 / week,
+		tier,
+		source: 'hansard-agricultural-wages',
+		note: `A labourer’s day in England, ${year}: about ${money(week / 6)} (${(1440 / week).toFixed(2)} days for a pound), a sixth of farm workers’ average weekly wage, ${money(week)} (${when}). ${citeText(HANSARD_CITES[cite])}`,
+		hub: 'GBP'
+	}));
 const hansardWages = (): AncientAnchor[] =>
 	HANSARD_FARM_MINIMUM.map(([year, week, hours, when, cite]): AncientAnchor => {
 		const day = hours ? (week * 8) / hours : week / 6;
@@ -7346,7 +7554,7 @@ const hansardWages = (): AncientAnchor[] =>
 				? `eight hours at the farm worker’s minimum of £${(week / 8 / 240).toFixed(2)} an hour`
 				: hours
 					? `eight hours at the farm worker’s minimum of ${weekText} for ${hours} hours`
-					: `a sixth of the average minimum weekly wage of ordinary adult male farm workers in England and Wales, ${weekText}`;
+					: `a sixth of the ${year >= 1940 && year <= 1944 ? 'national' : 'average'} minimum weekly wage of ordinary adult male farm workers in England and Wales, ${weekText}`;
 		return {
 			year,
 			span: 0,
@@ -7395,6 +7603,7 @@ const AWB_CITES = {
  * in 1963–65, 44 in 1968, 40 in 1985, 39 in 1991).
  */
 const AWB_RATES: [number, number, number, string, keyof typeof AWB_CITES][] = [
+	[1952, 108 * 12, 47, '108s for 47 hours, 22 October 1951 to 17 August 1952', 1962],
 	[1953, 113 * 12, 47, '113s for 47 hours, 18 August 1952 to 16 August 1953', 1962],
 	[1954, 120 * 12, 47, '120s for 47 hours, 17 August 1953 to 23 January 1955', 1962],
 	[1955, 127 * 12, 47, '127s for 47 hours, 24 January 1955 to 22 January 1956', 1962],
@@ -11975,6 +12184,43 @@ const cacaoAtVeracruz = (
 		source: 'ruiz-abreu-1994'
 	};
 };
+const LERDO = (page: number, what: string, quote: string | string[]) =>
+	read(
+		`Lerdo de Tejada, M. (1853). Comercio esterior de México desde la conquista hasta hoy. México: Rafael Rafael, ${what}`,
+		`https://archive.org/details/comercioesterior00lerguat/page/n${page}`,
+		quote
+	);
+const LERDO_1802 = LERDO(93, 'no. 15, trade of Veracruz in 1802, imports from Spanish America', [
+	'6.952 id. id. de Tabasco',
+	'Total...... 1.607.729'
+]);
+const LERDO_1819 = LERDO(190, 'no. 29, trade of Veracruz in 1819, imports from America', [
+	'fanegas cacao Guayaquil',
+	'1.455 id. id. Tabasco',
+	'80.025'
+]);
+const LERDO_1823 = LERDO(
+	196,
+	'no. 30, trade of Veracruz in 1823',
+	'1.508 fanegas de cacao de Tabasco. 108.576'
+);
+/**
+ * The years that Ruiz Abreu's table lacks, from the Veracruz consulate's trade balances in Lerdo
+ * (R-174, 2027-01-02): value over fanegas, read from the page images. His 1811, 1812 and 1816–18
+ * give Ruiz's prices exactly (35, 32, 36, 42, 60). 1802: a digit of the value is damaged, so it is
+ * the column's total less its other entries, 313,002 pesos, 45 a fanega. 1813–15 have no balance.
+ */
+const cacaoInLerdo = (
+	years: [number, number],
+	pesos: number | [number, number],
+	more: string,
+	...cites: Citation[]
+): Standard => ({
+	...cacaoAtVeracruz(years[0], 'fanega', pesos, undefined, more),
+	years,
+	cites: [...cites, RUIZ_WEIGHTS, FANEGA_110, CACAO_POUND_RULE, CARGA_WEIGHT, CACAO_1779],
+	source: 'lerdo-1853'
+});
 /**
  * Cacao by the carga of 24,000 beans in the first years of Spanish rule (R-136, 2026-12-29): Borah and
  * Cook's table of prices, in pesos of common gold of 8 reales. Wholesale prices, so more beans to the
@@ -12198,6 +12444,12 @@ const CACAO_STANDARDS: Standard[] = [
 	cacaoAtVeracruz(1799, 'fanega', 26),
 	cacaoAtVeracruz(1800, 'fanega', 28),
 	cacaoAtVeracruz(1801, 'fanega', 40),
+	cacaoInLerdo(
+		[1802, 1802],
+		45,
+		' The port’s trade balance has 6,952 fanegas worth 313,002 pesos (derived from the column’s total).',
+		LERDO_1802
+	),
 	{
 		years: [1803, 1804],
 		grams: REAL_1772 / 144,
@@ -12241,11 +12493,15 @@ const CACAO_STANDARDS: Standard[] = [
 	cacaoAtVeracruz(1816, 'fanega', 36),
 	cacaoAtVeracruz(1817, 'fanega', 42),
 	cacaoAtVeracruz(1818, 'fanega', 60),
+	cacaoInLerdo(
+		[1819, 1819],
+		55,
+		' The port’s trade balance has 1,455 fanegas worth 80,025 pesos.',
+		LERDO_1819
+	),
 	{
-		...cacaoAtVeracruz(1818, 'fanega', 60),
-		years: [1819, 1821],
-		tier: 'E',
-		how: 'An estimate: the price of Tabasco’s cacao at the port of Veracruz in 1818, 60 pesos a fanega, carried forward to the end of Spanish rule.'
+		...cacaoInLerdo([1820, 1821], [55, 72], '', LERDO_1819, LERDO_1823),
+		how: 'Midway between two years’ prices of Tabasco’s cacao at the port of Veracruz, 55 pesos a fanega in 1819 and 72 in 1823 (derived from the port’s trade balances), at about 44,400 beans to the fanega of 50 kg. A wholesale price, not a count of beans in change; cacao was dearer in Mexico City.'
 	}
 ];
 /**
@@ -20047,7 +20303,9 @@ export const ANCIENT_CITES = [
 	...ROGERS_IV_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1401–1582 (Rogers)', cite })),
 	...ROGERS_V_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1583–1702 (Rogers)', cite })),
 	...ROGERS_VII_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1703–1793 (Rogers)', cite })),
-	...BOWLEY_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1795–1893 (Bowley)', cite })),
+	...BOWLEY_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1795 (Bowley)', cite })),
+	{ label: 'ANCIENT X-XWG 1800–1849 (Clark)', cite: CLARK_2007_CITE },
+	{ label: 'ANCIENT X-XWG 1850–1893 (Board of Trade)', cite: BOT_1908_CITE },
 	...BOT_1916_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1894–1913 (Board of Trade)', cite })),
 	...BOWLEY_1921_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1915–1920 (Bowley)', cite })),
 	...Object.values(HANSARD_CITES).map((cite) => ({

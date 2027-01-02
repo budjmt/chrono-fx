@@ -1150,6 +1150,8 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
 - **Figures:** 7s 3d (1767–70, Young), 9s 0d (1795), 9s 6d (1824), 10s 3d (1832–33; the 1834 commissioners' 10s
   8d not used), 10s 3d (1837), 9s 7d (1851), 11s 7d (1860–61), 12s 5d (1867–71), 13s 9d (1879–81), 13s 4d
   (1892–93). The earnings columns (14s 6d in 1867–70, 15s 9d in 1892) are left out.
+- **Replaced from 1800 by yearly series on 2027-01-02**
+  ([R-174](#a-days-wage-in-england-year-by-year-from-1800-2027-01-02-r-174)); 1795 stays.
 - **Rule:** one `X-XWG` point per inquiry, hub GBP, a sixth of the week a day (as Rogers vol. V), C, its span the
   inquiry's years; interpolated (E) between, and from Rogers' 1793 to 1795. 1767–70 is not added: its 14½d agrees
   with Rogers vol. VII's 14d (R-083), which covers those years. "In days of work" is offered before 1894 (spec D14).
@@ -8270,7 +8272,7 @@ The converter was asked for every year from 1800 again. Years before 1800 are an
 - **Cowries.** `X-MLC`: 3,000 to the Spanish dollar (Barth, 1853–54) and 4,500 in 1880 (Lenz 1884, vol. 2, p. 156), D; 500 to the franc at
   Koulikoro in 1889–90 (Jaime 1894), D; between and after, E. In gold this is less than half of Hogendorn and Johnson's 1850 figure,
   since gold was cheap at Timbuktu. `X-NGC` 1896–1900 and `X-INW` 1846–60: the last rate carried forward, E.
-- **Short extensions.** `X-IDM` 1800–19, midway, D. `X-ZAT` 1869, midway, D. `X-USL` 1806–07, 1805's rate, D. `X-MXC` 1819–21, 1818's price, E.
+- **Short extensions.** `X-IDM` 1800–19, midway, D. `X-ZAT` 1869, midway, D. `X-USL` 1806–07, 1805's rate, D. `X-MXC` 1819–21, 1818's price, E (since replaced, D).
   `X-MAF` 1806–20 and 1822–36: joined between 960, 1,296 and 1,536 to the dollar, E.
 - **Goods.** `X-SNG` 1843–94 (guinée cloth, 7½ to 22½ francs a piece throughout) and `X-UGC` 1898–99 and 1903 are joined, E.
   `X-ETS`, the salt bar, isn't joined further: its prices come from places far apart, 8 to the thaler in one and 30 in another.
@@ -8326,6 +8328,44 @@ two coins passed alike (_Chōsen Ihō_ 1893, image 155), and Seoul's 646 coins t
 - **Guadeloupe's franc (`X-GPF`), 1862–1882, D** (was E), still 1%: Martinique's premium stayed within 1% to 1882–83 (Denizet, p. 173), and both banks drew on the Comptoir d'escompte.
 - **Looked for and not found:** Dominica's rating of the dollar in 1800–24
   (Chalmers gives no year), and the _Bulletin de la Société d'histoire de la Guadeloupe_ (Érudit asks for a bot check).
+
+## A day's wage in England, year by year from 1800 (2027-01-02, R-174)
+
+`X-XWG` had one point for each of Bowley's inquiries and estimates (E) between them: 74 of the years 1800–1893, and 20
+of 1914–1963. All but 6 now have a figure.
+
+- **1800–1849:** Clark, "The long march of history", _Economic History Review_ 60(1), 2007, Table A2, pp. 133–134
+  (read from the library's copy, `R-036/clark2007.pdf`): the "estimated national day wage outside hay and harvest", a
+  regression on 236 to 345 recorded wages a decade, its level set to the surveys of 1767–70, 1832, 1849–50 and
+  1859–60 (p. 102). Source `clark-farm-wages`. His spreadsheet of 2006 (GPIH) differs by about 1% and isn't used.
+  C from 1824; D before, because in 1795 he has 14.2d and Bowley 18d, and no other source is at hand to 1824.
+- **1850–1893:** Board of Trade, _Twelfth Abstract of Labour Statistics_ (1908), p. 69 (page image
+  [n94](https://archive.org/details/abstractlabours00tradgoog/page/n94)): average weekly cash wages of ordinary
+  labourers on the same 69 farms in England and Wales, a sixth of the week a day, C. Source `bot-farm-wages-1850`. All
+  44 figures agree with the index printed beside them; the Tenth Abstract's table agrees where compared (1850–1868).
+  The column for 128 farms (from 1874, 3% higher) isn't used, as it would make a step.
+- **Bowley as a check:** the yearly series against his averages: 1824 +3%, 1832–33 +1%, 1837 −2%, 1851 −4%, 1860–61 −5%,
+  1867–71 −4%, 1879–81 −4%, 1892–93 0%. His points from 1824 to 1893 are replaced, so that one year isn't 5% above the
+  next because its source differs. 1795 stays, and his 13s 4d remains the base of the index for 1894–1913.
+- **1922–26, 1928–29, 1931:** the Ministry of Agriculture's estimates of wages paid, 31s (1922) and 28s (1923), C
+  ([HC Deb 31 March 1924](https://hansard.parliament.uk/Commons/1924-03-31/debates/d0810dd1-a96d-4793-8df3-a9d2c4a34dbe/Wages),
+  read in a browser); the Minister's 28s of June 1924, D; 31s 8d as the average minimum in March 1928, C; and a member's
+  average of 31s 8d for 1925–31, D. The same answer's 43s for 1920 and 44s for 1921 agree with the 42s 9d used for 1920
+  and are 6% below the minimum of 46s 7d used for 1921.
+- **1940–1944 and 1952:** the national minimum in force in July: 48s, 48s, 60s, 60s, 65s (Hansard), and 108s for 47
+  hours (MAFF 1962, Appendix VI), C. Some counties set more: 54s in Norfolk and Essex in 1941.
+- **Still estimates (E):** 1914 and 1916, between good years; 1932–34, when 19 committees cut the minimum in 1932 and 10
+  in 1933 (HC Deb 7 November 1934), by amounts not given; and 1963, the award's date unknown.
+- **Cacao beans in Mexico, 1802 and 1819–21 (`X-MXC`):** Lerdo de Tejada, _Comercio esterior de México_ (1853, public
+  domain), reprints the trade balances of Veracruz, with fanegas and value of Tabasco's cacao: 45 pesos a fanega in 1802,
+  55 in 1819 and 72 in 1823, D; 1820–21 midway. Read from the page images
+  ([1802](https://archive.org/details/comercioesterior00lerguat/page/n93),
+  [1819](https://archive.org/details/comercioesterior00lerguat/page/n190),
+  [1823](https://archive.org/details/comercioesterior00lerguat/page/n196)). A digit of 1802's value is damaged; the
+  column's total gives it. His 1811, 1812 and 1816–18 give Ruiz Abreu's prices exactly. 1812–15 stay E: no balance
+  for 1813–15.
+- **Cambodia's prak bat, 1848–1868 (`X-KHT`):** one Siamese tical in both 1847 (Groslier) and 1869 (Lemire); carried
+  between them, D instead of E.
 
 ## The Kutch kori, the cacao peso and the tögrög (2027-01-02, R-174)
 

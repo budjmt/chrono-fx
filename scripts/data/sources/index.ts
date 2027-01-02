@@ -8165,7 +8165,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'bowley-agricultural-wages': {
 		id: 'bowley-agricultural-wages',
-		name: 'Bowley, Wages in the United Kingdom in the Nineteenth Century (agricultural labourers’ weekly wages, England, 1795–1893)',
+		name: 'Bowley, Wages in the United Kingdom in the Nineteenth Century (agricultural labourers’ weekly wages, England, 1795 and 1892–93)',
 		url: 'https://archive.org/details/wagesinunitedkin00bowl',
 		license:
 			'Copyright Cambridge University Press (1900); figures cited as facts, with short quotes',
@@ -8178,6 +8178,39 @@ export const SOURCES: Record<string, Source> = {
 				'Table "Nominal weekly wages of agricultural labourers", at the end of the book, row "General Average"; pp. 25–35',
 			publisher: 'Cambridge University Press',
 			url: 'https://archive.org/details/wagesinunitedkin00bowl'
+		}
+	},
+	'clark-farm-wages': {
+		id: 'clark-farm-wages',
+		name: 'Gregory Clark, The Long March of History (farm workers’ day wages, England, yearly 1800–1849)',
+		url: 'https://ideas.repec.org/a/bla/ehsrev/v60y2007i1p97-135.html',
+		license: 'Copyright Economic History Society (2006); figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Clark, G.',
+			date: '2007',
+			title:
+				'The long march of history: Farm wages, population, and economic growth, England 1209–1869',
+			detail:
+				'Economic History Review, 60(1), 97–135. Table A2, “Nominal wage”, pp. 133–134; method, pp. 100–102',
+			publisher: 'Economic History Society',
+			url: 'https://ideas.repec.org/a/bla/ehsrev/v60y2007i1p97-135.html'
+		}
+	},
+	'bot-farm-wages-1850': {
+		id: 'bot-farm-wages-1850',
+		name: 'Board of Trade, Twelfth Abstract of Labour Statistics (farm labourers’ average weekly cash wages, England and Wales, yearly 1850–1893)',
+		url: 'https://archive.org/details/abstractlabours00tradgoog',
+		license: 'Crown copyright expired (HMSO, 1908); scan marked not in copyright',
+		ref: {
+			type: 'report',
+			author: 'Board of Trade (Labour Department)',
+			date: '1908',
+			title: 'Twelfth Abstract of Labour Statistics of the United Kingdom, 1906–1907',
+			detail:
+				'Ordinary agricultural labourers, England & Wales, and Ireland, 1850–1907, p. 69, column “1850–1907. (69 farms.)”',
+			publisher: 'HMSO',
+			url: 'https://archive.org/details/abstractlabours00tradgoog'
 		}
 	},
 	'awb-foi-rates': {
@@ -8400,7 +8433,7 @@ export const SOURCES: Record<string, Source> = {
 			date: '2008',
 			title: 'Hansard (Official Report): answers by the Minister of Agriculture',
 			detail:
-				'Ministers’ answers of 14 June 1921; 8 December 1927; 17 November 1930; 16 November 1950 (1935–39 and 1945–49); 12 December 1952 (1950–52); 8 February 1966 (1964–65); 22 January 1969; 29 January 1974; 7 December 1981; 4 March 1985 (1982–84); 29 September 2008 (2006–07). MAFF and Welsh Office, Report on Wages in Agriculture 1998 (1999), Appendix II, p. 25. House of Commons Library Research Papers 95/7, A Minimum Wage (17 January 1995), and 97/133, National Minimum Wage Bill (4 December 1997), p. 23',
+				'Ministers’ answers of 14 June 1921; 31 March 1924 (1922–23); 8 December 1927; 8 March 1928; 17 November 1930; 24 July 1940; 20 November 1941; 10 February 1944; the debates of 2 June 1924, 31 July 1935 (1925–31) and 14 October 1941; answers of 16 November 1950 (1935–39 and 1945–49); 12 December 1952 (1950–52); 8 February 1966 (1964–65); 22 January 1969; 29 January 1974; 7 December 1981; 4 March 1985 (1982–84); 29 September 2008 (2006–07). MAFF and Welsh Office, Report on Wages in Agriculture 1998 (1999), Appendix II, p. 25. House of Commons Library Research Papers 95/7, A Minimum Wage (17 January 1995), and 97/133, National Minimum Wage Bill (4 December 1997), p. 23',
 			publisher: 'UK Parliament',
 			url: 'https://api.parliament.uk/historic-hansard/'
 		}
@@ -8958,6 +8991,21 @@ export const SOURCES: Record<string, Source> = {
 			container: 'Secuencia',
 			detail: '88, 39–64',
 			url: 'https://doi.org/10.18234/secuencia.v0i88.1214'
+		}
+	},
+	'lerdo-1853': {
+		id: 'lerdo-1853',
+		name: 'Lerdo de Tejada (1853): Veracruz’s trade balances, the price of Tabasco’s cacao in 1802, 1819 and 1823',
+		url: 'https://archive.org/details/comercioesterior00lerguat',
+		license: 'Public domain (1853)',
+		ref: {
+			type: 'book',
+			author: 'Lerdo de Tejada, M.',
+			date: '1853',
+			title: 'Comercio esterior de México desde la conquista hasta hoy',
+			detail: 'Nos. 15, 29 and 30, the balances of Veracruz for 1802, 1819 and 1823',
+			publisher: 'Rafael Rafael',
+			url: 'https://archive.org/details/comercioesterior00lerguat'
 		}
 	},
 	'ruiz-abreu-1994': {
