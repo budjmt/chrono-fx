@@ -14,7 +14,8 @@ it('shortens a region’s direction for small labels', () => {
 			'Western Asia',
 			'Southeast Asia',
 			'Central America',
-			'Southern Africa'
+			'Southern Africa',
+			'International'
 		].map(shortRegion)
-	).toEqual(['N America', 'W Asia', 'SE Asia', 'C America', 'S Africa']);
+	).toEqual(['N America', 'W Asia', 'SE Asia', 'C America', 'S Africa', 'Intl']);
 });
