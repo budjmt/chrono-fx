@@ -2051,8 +2051,9 @@ export const CONTEXT: Record<
 	'hogendorn-1986': {
 		group: 'fx',
 		tier: 'D',
+		tierNote: 'E before 1591 at the Niger Bend and before 1700 on the coast.',
 		context:
-			'West African cowries, 1700–1895: cowries to an ounce of gold at the Niger Bend and on the coast by period, to about 1820, and the coast’s value in sterling at Lagos from 1853, at the sovereign’s gold.'
+			'West African cowries, 1403–1895: cowries to an ounce of gold at the Niger Bend and on the coast by period, to about 1820, and the coast’s value in sterling at Lagos from 1853, at the sovereign’s gold.'
 	},
 	'gibson-1964': {
 		group: 'fx',
@@ -6360,6 +6361,25 @@ export const CONTEXT: Record<
 		context:
 			'The last king of Poland’s coins, with the dates on which the złoty was made lighter: 83½ to the Cologne mark of fine silver from March 1787, and 84½ from June 1794.'
 	},
+	'sylhet-records': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Bengal’s cowries in 1783–1785, from the letters of the East India Company’s collector at Sylhet. The Company took the district’s taxes in shells and sold them at Dacca for rupees.'
+	},
+	'colebrooke-1817': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'Bengal’s cowries in 850–1298, by the reckoning of an Indian textbook of 1150: 1,280 shells to a silver dramma, or purāṇa. It is a rule for accounts, not a market rate, and the coin’s silver is assumed.'
+	},
+	'herlihy-1958': {
+		group: 'fx',
+		tier: 'D',
+		tierNote: 'E for 1155–1201, when the first coins may have held more silver.',
+		context:
+			'The Pisan lira in 1155–1251. The book says the penny kept its value until about 1250, and the value itself is Malanima’s from 1252.'
+	},
 	'alvares-1881': {
 		group: 'fx',
 		tier: 'E',
@@ -6368,9 +6388,9 @@ export const CONTEXT: Record<
 	},
 	'leo-africanus-1896': {
 		group: 'fx',
-		tier: 'D',
+		tier: 'E',
 		context:
-			'A traveller from Fez who saw Timbuktu about 1510 wrote that 400 shells were worth a ducat there, and that its gold pieces had no stamp. The weight of his ounce is assumed.'
+			'A traveller from Fez who saw Timbuktu about 1510 wrote that 400 shells were worth a ducat there, and that its gold pieces had no stamp. That is three times the older rate and is doubted, so it serves as the high end.'
 	},
 	'poncet-1709': {
 		group: 'fx',

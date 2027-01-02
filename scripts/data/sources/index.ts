@@ -2427,7 +2427,7 @@ export const SOURCES: Record<string, Source> = {
 			author: 'Deyell, J. S.',
 			date: '1990',
 			title: 'Living Without Silver: The Monetary History of Early Medieval North India',
-			detail: 'Oxford University Press, pp. 26–54, 122, 163–215',
+			detail: 'Oxford University Press, pp. 26–54, 114–122, 163–215',
 			url: 'https://archive.org/details/livingwithoutsil0000deye'
 		}
 	},
@@ -5706,6 +5706,47 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2027-01-02'
 		}
 	},
+	'sylhet-records': {
+		id: 'sylhet-records',
+		name: 'Sylhet District Records: cowries to the rupee at Dacca, 1783–1785',
+		url: 'https://archive.org/details/in.ernet.dli.2015.135622',
+		license: 'Public domain (Digital Library of India)',
+		ref: {
+			type: 'book',
+			title: 'Sylhet District Records',
+			detail: 'letters 208 and 293, pp. 155, 215–216',
+			url: 'https://archive.org/details/in.ernet.dli.2015.135622'
+		}
+	},
+	'colebrooke-1817': {
+		id: 'colebrooke-1817',
+		name: 'Bhāskara’s Līlāvatī (1150), in Colebrooke’s translation: cowries to the silver dramma',
+		url: 'https://archive.org/details/algebrawitharith00brahuoft',
+		license: 'Public domain (1817)',
+		ref: {
+			type: 'book',
+			author: 'Colebrooke, H. T. (tr.)',
+			date: '1817',
+			title:
+				'Algebra, with Arithmetic and Mensuration, from the Sanscrit of Brahmegupta and Bháscara',
+			detail: 'London: John Murray, p. 1, § 2',
+			url: 'https://archive.org/details/algebrawitharith00brahuoft'
+		}
+	},
+	'herlihy-1958': {
+		id: 'herlihy-1958',
+		name: 'Herlihy, Pisa in the Early Renaissance (1958): the Pisan penny before 1250',
+		url: 'https://archive.org/details/pisainearlyrenai0000herl',
+		license: 'Copyright; a fact cited, with a short quote',
+		ref: {
+			type: 'book',
+			author: 'Herlihy, D.',
+			date: '1958',
+			title: 'Pisa in the Early Renaissance: A Study of Urban Growth',
+			detail: 'Yale University Press, p. 63',
+			url: 'https://archive.org/details/pisainearlyrenai0000herl'
+		}
+	},
 	'alvares-1881': {
 		id: 'alvares-1881',
 		name: 'Alvares: salt bars to the drachm of gold in Ethiopia, 1520–1527',
@@ -7127,7 +7168,7 @@ export const SOURCES: Record<string, Source> = {
 			author: 'Hogendorn, J. and Johnson, M.',
 			date: '1986',
 			title: 'The Shell Money of the Slave Trade',
-			detail: 'Cambridge University Press, Tables 9.2 and 9.4, pp. 132, 140',
+			detail: 'Cambridge University Press, pp. 129–145, with Tables 9.2–9.5',
 			url: 'https://archive.org/details/shellmoneyofslav0000hoge'
 		}
 	},

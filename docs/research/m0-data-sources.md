@@ -8476,6 +8476,30 @@ From two leads of R-174. No year gained or lost a value; 28 złoty years go from
 - **Not used: Lin before 1798.** The line has no point for 1796–97, and from 1780 to 1793 it climbs by even steps of 15 to 20 a year, so those years are drawn between a few dates.
   The app's 1781–94 rest on two quotations, from Sichuan (1791: 1,550) and from Fujian and Zhejiang (1794: 1,400), well above Lin's 1,100 to 1,150. Lin's book, with its dated prices, would settle it.
 
+## Four borrowed books: cowries, Pisa and Gujarat (2027-01-02, R-200)
+
+Read page by page in the user's loans on archive.org; nothing was downloaded. The passages are cited with `read(...)`, so the build doesn't check them.
+
+- **Hogendorn and Johnson, _The Shell Money of the Slave Trade_ (1986).** The app had its Table 9.2. The text (pp. 104–113, 129–137, 144–145) adds:
+  - **Niger Bend (`X-MLC`), 1591–1699, D:** 3,000 shells to the mithqal, 20,000 to the ounce of gold, was the normal rate from the Moroccan invasion on (p. 130). Table 9.3 agrees: in 1595 a bar of salt was 20,000 shells, or about an ounce of gold.
+    Before, 1650–99 was an estimate and 1576–1649 ran down from Leo Africanus's rate.
+    The same passage has the rate normal until about 1830, so 1751–79 and 1781–99 rise from E to D. Timbuktu's cheaper _Marginella_ shells of the 1780s and 1790s are in the note, not the rate (p. 131).
+  - **Leo's 400 shells to the ducat is no longer the value for 1460–1575.** It is three times Ibn Battuta's rate, and the authors call it "either ambiguous or an anomaly": a famine's rate, or a silver ducat.
+    Ibn Battuta's 1,150 to the mithqal now stands until 1526, E, with Leo's as the high end of the range. 1527–90 runs down to the later rate, E, because nobody knows when shells lost their value.
+  - **Guinea coast (`X-NGC`), 1515–1699, E:** the authors' "?8,000" to the ounce for about 1520, and 15,680 from 1600. Table 9.5's "hen" of shells doubled from 40 to about 80 by the early 17th century, as the rate did.
+    They find no evidence of shells used beside gold there in the 16th century. **1500–14 stay empty:** the Portuguese shipped shells from about 1515, and the shell money seen at Benin before them was not certainly cowries (p. 106).
+- **Bengal's cowrie (`X-INW`), 850–1298, E.** Hogendorn and Johnson have no rate for India before the 17th century, but lead to Bhāskara's _Līlāvatī_ (1150): 1,280 shells to a dramma
+  ([Colebrooke 1817](https://archive.org/details/algebrawitharith00brahuoft), p. 1). The gift near Puri in 1140, above, counts 105 purāṇas as 134,400 shells, and the Senas' grants in Bengal name "kapardaka-purāṇas"
+  ([Majumdar, _Inscriptions of Bengal_ III](https://archive.org/details/in.ernet.dli.2015.280359)). At 3.3 g of silver to the purāṇa a shell is 2.6 mg. It is a rule for accounts, so the range reaches down to the rate of 1349. 1206–1298 runs between the two.
+- **Bengal's cowrie, 1783–85, C,** from a lead of R-174: [_Sylhet District Records_](https://archive.org/details/in.ernet.dli.2015.135622), read on the page images. At Dacca a sicca rupee bought 4 kahans 14 pan in June 1783 (p. 155),
+  4.65 kahans in the accounts of 1784 (p. 215: 50,000 for Rs 10,745) and 4 kahans 9–10 pan in November 1785 (p. 216). The app had run from 2,660 shells in 1766 to 5,120 in 1813, so shells were up to twice as dear as at Dacca.
+  Not used: 4 kahans 6–7 pan to the Arcot rupee in May 1782 (p. 108), since that rupee's silver in Bengal then was not found; and 4 kahans to the sicca, the rate for paying taxes.
+- **Gujarat's coin (`X-INC`), 843–939, E:** Deyell's Table 3 (p. 121) dates its first two types to 760–850 and 850–940. He has no assay of them. The next coins' 3.27 g is used, and the worn weights, 3.63 and 3.74 g, bound it.
+- **Pisa's lira (`X-ITP`):** Herlihy, _Pisa in the Early Renaissance_ (1958), p. 63: the penny kept its value "virtually up to 1250". So 1202–51 rise from E to D, and 1155–1201 are filled at E.
+  The silver of the first pennies is still not known. Herlihy's article on it, "Pisan Coinage and the Monetary Development of Tuscany, 1150–1250" (_ANS Museum Notes_ 6, 1954, 143–168), was not found free.
+- **Pankhurst, _An Introduction to the Economic History of Ethiopia_ (1961), pp. 260–267:** no new rate. It takes the salt bar's from Alvares, Almeida, Poncet and Bruce, whom the app cites directly, and agrees with them.
+- **Bornu's gabaga (`X-NGK`) is a cotton strip,** not a shell. The book list was wrong to send the reader to Hogendorn for it; the book has no rate for it in the pages read.
+
 ## A day's wage in England, year by year from 1800 (2027-01-02, R-174)
 
 `X-XWG` had one point for each of Bowley's inquiries and estimates (E) between them: 74 of the years 1800–1893, and 20

@@ -8,7 +8,7 @@
  * between (`REACH_TO`). `withGaps` adds them to the series of the other modules.
  */
 import type { Tier, Year } from '../../../src/lib/domain/types.js';
-import { book, citeText, doc, wiki, type Citation } from '../cite.js';
+import { book, citeText, doc, read, wiki, type Citation } from '../cite.js';
 import type { AncientAnchor, AncientSeries } from './ancient.js';
 import { TROY_OUNCE } from './bullion.js';
 
@@ -940,7 +940,8 @@ function slide(
 	source: string,
 	[from, to]: [Year, Year],
 	[start, end]: [number, number],
-	between: string
+	between: string,
+	hub = 'XAG'
 ): Found[] {
 	const steps = Math.ceil(Math.abs(Math.log(end / start)) / 0.03);
 	const edge = (i: number) => from + Math.round((i * (to + 1 - from)) / steps);
@@ -948,7 +949,7 @@ function slide(
 		id,
 		years: [edge(i), edge(i + 1) - 1],
 		grams: start * (end / start) ** ((i + 0.5) / steps),
-		hub: 'XAG',
+		hub,
 		tier: 'E',
 		source,
 		how: `No figure is known for these years. The value is read between those of ${between}.`,
@@ -1026,21 +1027,6 @@ const TRAVELLERS: Found[] = [
 		[SALT_1700, SALT_1770],
 		'1700 and 1770, for the land round Gondar'
 	),
-	{
-		id: 'X-MLC',
-		years: [1510, 1526],
-		grams: 28.3 / (6 + 2 / 3) / 400,
-		tier: 'D',
-		source: 'leo-africanus-1896',
-		how: 'At Timbuktu 400 shells were worth a ducat, and six and two thirds of its gold pieces weighed an ounce: 0.0106 g of gold a shell, at an ounce of 28.3 g (derived, the ducat taken as that piece, of fine gold). Leo was there about 1510 and wrote in 1526.',
-		cites: [
-			paged('leo-africanus-1896-3', 'p. 825', [
-				'fower hundred of which shels are worth a ducate',
-				'sixe peeces of their golden coine with two third parts weigh an ounce'
-			]),
-			wiki('Leo Africanus', 'best known for his 1526 book')
-		]
-	},
 	{
 		id: 'X-INY',
 		years: [1336, 1509],
@@ -1433,7 +1419,265 @@ const CASH_1798: Found[] = [
 	LIN_1798(1799, 1040, ' A quotation from Jiangsu has 1,450.', 1450)
 ];
 
+/**
+ * Four books read in the user's loans on archive.org (2027-01-02): their passages aren't checked
+ * again when the data is built. Pankhurst's had no rate the app lacked.
+ */
+const SHELL_MONEY = (page: string, quote: string | string[]) =>
+	read(
+		`Hogendorn, J. and Johnson, M. (1986). The Shell Money of the Slave Trade. Cambridge: Cambridge University Press, ${page}`,
+		'https://archive.org/details/shellmoneyofslav0000hoge',
+		quote
+	);
+/** Grams of gold in a shell: Ibn Battuta's 1,150 to a mithqal, Leo's 400 to a ducat, then by the ounce. */
+const BATTUTA_SHELL = 4.25 / 1150;
+const LEO_SHELL = 28.3 / (6 + 2 / 3) / 400;
+const perOunce = (shells: number) => TROY_OUNCE / shells;
+const LEO_DOUBTED = SHELL_MONEY(
+	'p. 130',
+	'It is unfortunate that Leo’s valuation is either ambiguous or an anomaly'
+);
+/** Grams of silver in a shell: 1,280 to a purāṇa of 32 rattis, and Wang Dayuan's of 1349. */
+const PURANA_SHELL = 3.3 / 1280;
+const WANG_SHELL = 0.000923;
+/** Bengal's sicca rupee in grams of silver: 175.923 grains (Prinsep). */
+const SICCA = 175.923 * 0.06479891;
+const dacca = (
+	year: Year,
+	shells: number,
+	tier: Tier,
+	how: string,
+	cites: Citation[],
+	most = shells
+): Found => ({
+	id: 'X-INW',
+	years: [year, year],
+	grams: SICCA / shells,
+	low: SICCA / most,
+	high: SICCA / shells,
+	tier,
+	source: 'sylhet-records',
+	how: `${how}: ${shells.toLocaleString('en-GB')} shells, at 1,280 to the kahan, or ${((SICCA / shells) * 1000).toFixed(2)} mg of silver each, the rupee’s silver by Prinsep (derived).`,
+	cites
+});
+const SYLHET = (page: number, quote: string) => paged('sylhet-records', `p. ${page}`, quote);
+const DACCA: Found[] = [
+	dacca(
+		1783,
+		6240,
+		'C',
+		'The East India Company’s collector would sell for no less at Dacca in June 1783 than 4 kahans 14 pan to the sicca rupee. He called cowries’ price “unusual low” and said his own buying kept it up, and a merchant offered a rupee for 5 kahans 12 pan',
+		[SYLHET(155, 'notwithstanding the unusual low price of cowries')],
+		7360
+	),
+	dacca(
+		1784,
+		5956,
+		'C',
+		'In the East India Company’s revenue accounts of July to December 1784, 50,000 kahans sent to Dacca for 10,745 sicca rupees, so 4.65 kahans to the rupee',
+		[SYLHET(215, '10,745 7 9 2')]
+	),
+	dacca(
+		1785,
+		5880,
+		'C',
+		'In Dacca’s bazaar in November 1785, 4 kahans and 9 to 10 pan to the sicca rupee, the middle taken. This was a “nominal” price for small quantities, and large loads found no buyers',
+		[SYLHET(216, '4 cawns and 9 to 10 pun per sicca rupee')]
+	)
+];
+const MALDIVE_NORMAL = SHELL_MONEY('p. 130', 'the normal exchange rate was 3,000 to the mithqal');
+const nigerBend = (years: [Year, Year], how: string): Found => ({
+	id: 'X-MLC',
+	years,
+	grams: perOunce(20_000),
+	low: perOunce(20_000),
+	high: perOunce(16_000),
+	hub: 'XAU',
+	tier: 'D',
+	source: 'hogendorn-1986',
+	how,
+	cites: [MALDIVE_NORMAL]
+});
+const COWRIES: Found[] = [
+	...DACCA,
+	nigerBend(
+		[1751, 1779],
+		'The normal rate at Timbuktu and Jenne until about 1830: 3,000 shells to the mithqal, or 20,000 to the ounce of gold.'
+	),
+	nigerBend(
+		[1781, 1799],
+		'The normal rate at Timbuktu and Jenne until about 1830: 3,000 shells to the mithqal, or 20,000 to the ounce of gold. In the 1780s and 1790s Timbuktu also used a cheaper shell, which passed at a far lower rate until it was withdrawn in 1795. Cowries then rose for a time to 1,500 to the mithqal.'
+	),
+	{
+		id: 'X-MLC',
+		years: [1403, 1509],
+		grams: BATTUTA_SHELL,
+		low: perOunce(20_000),
+		high: LEO_SHELL,
+		hub: 'XAU',
+		tier: 'E',
+		source: 'hogendorn-1986',
+		how: 'Ibn Battuta’s rate of the 1350s, 1,150 shells to a mithqal of gold, carried on. Hogendorn and Johnson think it may have held into the early 16th century. Leo Africanus gives shells three times as dear, and later ones were worth under half.',
+		cites: [LEO_DOUBTED]
+	},
+	{
+		id: 'X-MLC',
+		years: [1510, 1526],
+		grams: BATTUTA_SHELL,
+		low: BATTUTA_SHELL,
+		high: LEO_SHELL,
+		hub: 'XAU',
+		tier: 'E',
+		source: 'leo-africanus-1896',
+		how: 'Leo Africanus, at Timbuktu about 1510, has 400 shells to a ducat, 0.0106 g of gold each (derived). Hogendorn and Johnson doubt it: it may be a famine’s rate, or his ducat a silver coin, which would agree with Ibn Battuta’s 1,150 to the gold mithqal. That older rate is used here, and Leo’s is the high end.',
+		cites: [
+			paged('leo-africanus-1896-3', 'p. 825', [
+				'fower hundred of which shels are worth a ducate',
+				'sixe peeces of their golden coine with two third parts weigh an ounce'
+			]),
+			LEO_DOUBTED
+		]
+	},
+	...slide(
+		'X-MLC',
+		'hogendorn-1986',
+		[1527, 1590],
+		[BATTUTA_SHELL, perOunce(20_000)],
+		'the early 16th century and the 1590s: shells lost over half their value, and nobody knows when',
+		'XAU'
+	),
+	{
+		id: 'X-MLC',
+		years: [1591, 1699],
+		grams: perOunce(20_000),
+		low: perOunce(20_000),
+		high: perOunce(16_000),
+		hub: 'XAU',
+		tier: 'D',
+		source: 'hogendorn-1986',
+		how: 'The normal rate at Timbuktu and Jenne after Morocco invaded the Songhay Empire in 1591, 3,000 shells to the mithqal, or 20,000 to the ounce of gold (16,000 if the thousands were of 800). A bar of salt agrees in 1595: 20,000 shells, or about an ounce of gold. Famines made shells dearer for a time.',
+		cites: [
+			SHELL_MONEY('p. 130', 'the normal exchange rate was 3,000 to the mithqal'),
+			SHELL_MONEY('p. 133, Table 9.3', 'Cowries per bar of Taodeni salt, 1595–1902')
+		]
+	},
+	{
+		id: 'X-NGC',
+		years: [1515, 1550],
+		grams: perOunce(8000),
+		low: perOunce(16_000),
+		high: perOunce(8000),
+		hub: 'XAU',
+		tier: 'E',
+		source: 'hogendorn-1986',
+		how: 'Hogendorn and Johnson’s guess for about 1520, printed with a question mark: 8,000 shells to an ounce of gold. They read it from a later name for a string of 40, which was also a gold weight. The Portuguese brought shells from about 1515, and used them to buy enslaved people. No source of the time sets the shells against gold.',
+		cites: [
+			SHELL_MONEY('pp. 132 (Table 9.2) and 134–135', 'Cowries to one ounce of gold'),
+			SHELL_MONEY('p. 106', 'Cowries were being imported and used by the Portuguese to buy slaves')
+		]
+	},
+	...slide(
+		'X-NGC',
+		'hogendorn-1986',
+		[1551, 1599],
+		[perOunce(8000), perOunce(15_680)],
+		'about 1520 and the 17th century. In these years the Portuguese brought in shells, in part to buy enslaved people',
+		'XAU'
+	),
+	{
+		id: 'X-NGC',
+		years: [1600, 1699],
+		grams: perOunce(15_680),
+		low: perOunce(16_000),
+		high: perOunce(8000),
+		hub: 'XAU',
+		tier: 'E',
+		source: 'hogendorn-1986',
+		how: 'The rate of 1700–1750, about 15,680 shells to an ounce of gold, carried back. The “hen”, a count of shells named after a hen’s price, had doubled from 40 to about 80 by the early 17th century, as this rate had from the older guess.',
+		cites: [
+			SHELL_MONEY('p. 145, with Table 9.5', 'Prices of hens and gold ‘Taku’ expressed in cowries')
+		]
+	},
+	{
+		id: 'X-INW',
+		years: [850, 1205],
+		grams: PURANA_SHELL,
+		low: WANG_SHELL,
+		high: PURANA_SHELL,
+		hub: 'XAG',
+		tier: 'E',
+		source: 'colebrooke-1817',
+		how: 'The reckoning of the time, 1,280 shells to the silver purāṇa, or dramma: Bhāskara’s textbook of 1150 has it, and a gift near Puri, in Odisha, in 1140 is counted by it. The purāṇa is taken as the old coin of 32 rattis, 3.3 g, so 2.6 mg of silver a shell (derived). Little silver was coined in Bengal then, and market rates are not known. By 1349 a shell was worth a third as much.',
+		cites: [
+			paged('colebrooke-1817', 'p. 1, § 2', [
+				'Twice ten cowry shells',
+				'of which must be here considered as a dramma'
+			]),
+			read(
+				'Sircar, D. C., “Alagum Inscription of Anantavarman”, Epigraphia Indica 29, pp. 45–46',
+				'https://jainqq.org/pagetext/Epigraphia_Indica_Vol_29/032583/97',
+				'equivalent to 134,400 cowrie-shells'
+			),
+			wiki('Coinage of India', '1 Karshapana = 32 Rattis/ 3.3 grams of pure silver')
+		]
+	},
+	...slide(
+		'X-INW',
+		'colebrooke-1817',
+		[1206, 1298],
+		[PURANA_SHELL, WANG_SHELL],
+		'the 12th century and 1349'
+	)
+];
+const HERLIHY = read(
+	'Herlihy, D. (1958). Pisa in the Early Renaissance. New Haven: Yale University Press, p. 63',
+	'https://archive.org/details/pisainearlyrenai0000herl',
+	'to one-third the value it had maintained virtually up to 1250'
+);
+const LOANS: Found[] = [
+	{
+		id: 'X-INC',
+		years: [843, 939],
+		grams: 3.27,
+		low: 2.8,
+		high: 3.74,
+		hub: 'XAG',
+		tier: 'E',
+		source: 'deyell-1990',
+		how: 'The silver of the next coins, 3.27 g about 940–1010, taken for the two types before them, which Deyell dates to 760–850 and 850–940. They look like good silver but have no assay. Worn examples weigh 3.63 and 3.74 g, the most a coin could hold.',
+		cites: [
+			read(
+				'Deyell, J. S. (1990). Living Without Silver. Delhi: Oxford University Press, pp. 116, 118 and 121 (Table 3)',
+				'https://archive.org/details/livingwithoutsil0000deye',
+				'coins 154–9 generally appear bright silver when cleaned'
+			)
+		]
+	},
+	{
+		id: 'X-ITP',
+		years: [1155, 1201],
+		grams: 35,
+		hub: 'XAG',
+		tier: 'E',
+		source: 'herlihy-1958',
+		how: 'The lira of the 13th century, 35 g of silver, carried back to the mint’s first year. The first pennies may have held more, but their silver is not known.',
+		cites: [HERLIHY]
+	},
+	{
+		id: 'X-ITP',
+		years: [1202, 1251],
+		grams: 35,
+		hub: 'XAG',
+		tier: 'D',
+		source: 'herlihy-1958',
+		how: 'The Pisan penny kept its value “virtually up to 1250”, so Malanima’s 35 g of silver to the lira from 1252 is taken for these years.',
+		cites: [HERLIHY]
+	}
+];
+
 const OTHERS: Found[] = [
+	...COWRIES,
+	...LOANS,
 	...LAST_ZLOTY,
 	...CASH_1798,
 	...VIENNA,
@@ -1750,7 +1994,6 @@ const CARRIED: [id: string, at: Year, to: Year, alone?: 'alone'][] = [
 	['X-IDG', 1620, 1602],
 	['X-IDS', 1513, 1520],
 	['X-IEO', 1543, 1551],
-	['X-INC', 960, 890],
 	['X-ING', 460, 517],
 	['X-INW', 1349, 1299],
 	['X-INW', 1349, 1398],
@@ -1758,7 +2001,6 @@ const CARRIED: [id: string, at: Year, to: Year, alone?: 'alone'][] = [
 	['X-INW', 1513, 1565],
 	['X-INW', 1670, 1619],
 	['X-INY', 1540, 1615],
-	['X-ITP', 1283, 1202],
 	['X-JPK', 721, 712],
 	['X-JPK', 722, 728],
 	['X-KHM', 1720, 1770],
@@ -1769,12 +2011,7 @@ const CARRIED: [id: string, at: Year, to: Year, alone?: 'alone'][] = [
 	['X-MAI', 1685, 1686],
 	['X-MAM', 1700, 1672],
 	['X-MLC', 1352, 1324],
-	['X-MLC', 1352, 1402],
-	['X-MLC', 1520, 1460],
-	['X-MLC', 1520, 1575],
-	['X-MLC', 1725, 1650],
 	['X-MYC', 1511, 1456],
-	['X-NGC', 1700, 1650],
 	['X-NOP', 1066, 1116],
 	['X-OTK', 1692, 1688],
 	['X-RSM', 1343, 1395],

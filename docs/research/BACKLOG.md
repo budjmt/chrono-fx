@@ -9037,6 +9037,10 @@ add it at the tier it supports. R-174 keeps 1800 onwards.
 Hungary from 1020). Evidence: [m0-data-sources.md](m0-data-sources.md#long-carries-before-1800-and-the-salt-bar-2027-01-02-r-200). The books that would fill
 more are in [REMAINING-GAPS.md](investigations/R-174-missing-rates/REMAINING-GAPS.md#books-that-would-fill-gaps-before-1800).
 
+**Fourth pass, 2027-01-02, by Claude Code:** four books the user borrowed. Cowries on the Guinea coast from 1515, at the Niger Bend from the 1590s and in Bengal from 850, Pisa's lira from
+1155 and Gujarat's coin from 843. Leo Africanus's rate for cowries no longer stands for 1460–1575. Evidence:
+[m0-data-sources.md](m0-data-sources.md#four-borrowed-books-cowries-pisa-and-gujarat-2027-01-02-r-200).
+
 <a id="r-201"></a>
 
 ### R-201 · The Łódź ghetto mark after May 1942

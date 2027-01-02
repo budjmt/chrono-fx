@@ -1583,6 +1583,18 @@ export const DOCS: Record<
 		text: 'https://pl.wikipedia.org/wiki/Monety_Stanis%C5%82awa_Augusta_Poniatowskiego',
 		html: true
 	},
+	// The figures were read on the page images: the text layer garbles some of them.
+	'sylhet-records': {
+		citation: 'Sylhet District Records, letters of 1770–1785',
+		url: 'https://archive.org/details/in.ernet.dli.2015.135622',
+		text: 'https://archive.org/download/in.ernet.dli.2015.135622/2015.135622.Sylhet-District-Records_djvu.txt'
+	},
+	'colebrooke-1817': {
+		citation:
+			'Colebrooke, H. T., tr. (1817). Algebra, with Arithmetic and Mensuration, from the Sanscrit of Brahmegupta and Bháscara. London: John Murray',
+		url: 'https://archive.org/details/algebrawitharith00brahuoft',
+		text: 'https://archive.org/download/algebrawitharith00brahuoft/algebrawitharith00brahuoft_djvu.txt'
+	},
 	'alvares-1881': {
 		citation:
 			'Alvares, Narrative of the Portuguese Embassy to Abyssinia 1520–1527 (tr. Stanley, 1881)',

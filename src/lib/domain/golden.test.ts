@@ -6698,12 +6698,44 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		const gold = run(1150, 'X-MLC', 1352, 'XAU', 1352, 'cti');
 		near(amount(gold) * OZ, 4.25, 1e-4);
 		expect(gold).toMatchObject({ tier: 'D' });
-		// Leo Africanus at Timbuktu: 400 to the ducat, 6⅔ ducats to the ounce. Estimates beside both (R-200).
-		const leo = run(400, 'X-MLC', 1520, 'XAU', 1520, 'cti');
-		near(amount(leo) * OZ, 28.3 / (20 / 3), 1e-4);
-		expect(leo).toMatchObject({ tier: 'D' });
-		for (const y of [1324, 1351, 1400, 1430, 1500, 1560, 1620, 1690])
+		// Leo Africanus's 400 to the ducat is doubted: Ibn Battuta's rate stands until about 1526 (R-200).
+		near(amount(run(1150, 'X-MLC', 1520, 'XAU', 1520, 'cti')) * OZ, 4.25, 1e-4);
+		for (const y of [1324, 1351, 1400, 1430, 1500, 1520, 1560])
 			expect(run(1, 'X-MLC', y, 'XAU', y, 'cti'), `${y}`).toMatchObject({ ok: true, tier: 'E' });
+		// 3,000 to the mithqal, 20,000 to the ounce, from the 1590s (Hogendorn and Johnson).
+		for (const y of [1595, 1620, 1690]) {
+			const r = run(20_000, 'X-MLC', y, 'XAU', y, 'cti');
+			near(amount(r), 1, 1e-4);
+			expect(r, `${y}`).toMatchObject({ ok: true, tier: 'D' });
+		}
+	});
+
+	it('values cowries before 1700 on the Guinea coast and before 1299 in Bengal (R-200)', () => {
+		near(amount(run(8000, 'X-NGC', 1520, 'XAU', 1520, 'cti')), 1, 1e-4);
+		near(amount(run(15_680, 'X-NGC', 1640, 'XAU', 1640, 'cti')), 1, 1e-4);
+		expect(run(1, 'X-NGC', 1575, 'XAU', 1575, 'cti')).toMatchObject({ ok: true, tier: 'E' });
+		expect(run(1, 'X-NGC', 1510, 'XAU', 1510, 'cti').ok).toBe(false);
+		// 4 kahans 14 pan to the sicca rupee at Dacca in June 1783, and 4 kahans 9½ pan in 1785.
+		for (const [year, shells] of [
+			[1783, 6240],
+			[1785, 5880]
+		] as const) {
+			const sold = run(shells, 'X-INW', year, 'XAG', year, 'cti');
+			near(amount(sold) * 31.1034768, 175.923 * 0.06479891, 1e-4);
+			expect(sold).toMatchObject({ ok: true, tier: 'C' });
+		}
+		// 1,280 to the silver purāṇa (Bhāskara, 1150).
+		const r = run(1280, 'X-INW', 1150, 'XAG', 1150, 'cti');
+		near(amount(r) * 31.1034768, 3.3, 1e-4);
+		expect(r).toMatchObject({ ok: true, tier: 'E' });
+	});
+
+	it('takes the Pisan lira back to 1155 and Gujarat’s coin to 843 (R-200)', () => {
+		const silver = (id: string, y: number) => run(1, id, y, 'XAG', y, 'cti');
+		near(amount(silver('X-ITP', 1230)) * 31.1034768, 35, 1e-3);
+		expect(silver('X-ITP', 1230)).toMatchObject({ tier: 'D' });
+		expect(silver('X-ITP', 1160)).toMatchObject({ ok: true, tier: 'E' });
+		near(amount(silver('X-INC', 850)) * 31.1034768, 3.27, 1e-3);
 	});
 
 	it('weighs the Fatimid dinar as a fine mithqal (R-024)', () => {
@@ -7853,7 +7885,6 @@ describe('golden: old money for the map (R-166)', () => {
 		for (const [id, year] of [
 			['X-XGZ', 1650],
 			['X-XYU', -50],
-			['X-INW', 1000],
 			['X-NOP', 1200],
 			['X-DEO', 1200],
 			['X-XMA', 1100]
@@ -12311,7 +12342,7 @@ describe('golden: years the converter said had no rate (R-174, 2027-01-01)', () 
 	it('carries a known value a little way, at tier E, and no further', () => {
 		for (const [id, year] of [
 			['X-XLT', 1203],
-			['X-ITP', 1210],
+			['X-ITP', 1180],
 			['X-DEO', 1090],
 			['X-KRJ', 1760]
 		] as const) {
