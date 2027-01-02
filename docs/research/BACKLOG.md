@@ -235,7 +235,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-194](#r-194) | Wheat at Kanesh about 1900 BCE, and in Iraq from the 9th century                 | P3  | done       | Claude Code | R-090                                        |
 | [R-195](#r-195) | The Portuguese real's gold in 1511–1515, for Malacca's and Pasai's coins         | P3  | done       | Claude Code | R-175                                        |
 | [R-196](#r-196) | The silver of Siam's tical about 1690, for the cowrie                            | P3  | done       | Claude Code | R-024, R-178                                 |
-| [R-197](#r-197) | The Portuguese real's gold in 1457–1688, for the Kongo's nzimbu                  | P3  | claimed    | Claude Code | R-195                                        |
+| [R-197](#r-197) | The Portuguese real's gold in 1457–1688, for the Kongo's nzimbu                  | P3  | done       | Claude Code | R-195                                        |
 | [R-198](#r-198) | English wheat from 1157, and the step in wheat at 1177                           | P2  | open       | Claude Code | R-088, R-194                                 |
 
 Next free ID: **R-199**.
@@ -3214,7 +3214,7 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   inference) that is 13.72–13.95 g (derived): C for 1822, D for 1782–1821 and 1823–1855. La Loubère (_A New
   Historical Relation of the Kingdom of Siam_, 1693, tome II, p. 164) gives the Ayutthaya tical as "the weight of half an
   Ounce" (about 15.3 g) and worth 37½ sols, more than its weight in écus, but no fineness, so 1238–1781 stay
-  empty (1688–1690 filled 2027-01-02, [R-196](#r-196)). Still open: an assay of Ayutthaya-era bullet coins (Le May, _The Coinage of Siam_, 1932, not found open).
+  empty (1638 and 1688–1690 filled 2027-01-02, [R-196](#r-196)). Still open: an assay of Ayutthaya-era bullet coins (Le May, _The Coinage of Siam_, 1932, not found open).
 - 2026-12-15: predecessors for currencies that had none. 25 links from English Wikipedia, each with a checked quote
   (`scripts/data/lineage.ts`): sterling to the British pounds in South Africa, Australia and New Zealand, the Bahamian,
   Fijian, Falkland Islands, British West African, Cypriot, Maltese, Western Samoan, Saint Helena, Tongan and Southern
@@ -3404,7 +3404,7 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   Colombia's peso 1837–1846 (8 reales) at the Spanish dollar's silver (D); its decimal peso of 1847–1870 has no weight.
   Bermuda 1707–1737 at the Proclamation's 6s piece of eight (133⅓ to £100 sterling, D), from the 1707 gold Act and Popple's
   report of 1739 (Chalmers pp. 155–156); Chalmers's light-coin reading would give 1.48, McCusker's 1738 rate is 1.40.
-  The Portuguese real 1688–1721 by the moidore (4$800 for 9.86 g of fine gold, C); before 1688 it has no weights.
+  The Portuguese real 1688–1721 by the moidore (4$800 for 9.86 g of fine gold, C); before 1688 it has no weights (filled from 1457 on 2027-01-02, [R-197](#r-197)).
   The Netherlands Indies guilder 1817–1853 stays empty: its money was copper notes, at 6 to 5 against silver recepis,
   and no source ties its silver guilder to the Dutch standard before 1854.
   The Afghan rupee 1919–1922 at its last coins' silver, 9/1.1 g from the afghani's quoted rate (D); 1891–1918 is empty.
@@ -7511,7 +7511,7 @@ R-139 found too little to add these; its [handoff](investigations/R-139-missing-
 Nine currencies added: X-MAM, X-LRL, X-ZAT, X-AOZ, X-CHZ, X-XGH, X-XIK, X-CNQ and X-RSM. X-DKM now starts in 1231 and X-AFR in 1747, with rates
 for 1836, 1857 and 1898. Years without a figure stay empty. The Bengal tanka is unchanged: no fineness study could be opened. The report lists
 what was searched for each. Would add most: Ivanišević (2001) for the Serbian dinar after 1345, Hürlimann (1966) for Zurich before 1780, and a
-value for the Portuguese real before 1688, without which most of the nzimbu's figures don't convert.
+value for the Portuguese real before 1688, without which most of the nzimbu's figures don't convert (found 2027-01-02, [R-197](#r-197)).
 
 ## Additional currencies and measures requested on 2026-12-22
 
@@ -8827,7 +8827,7 @@ P3 · Suited to: any · Origin: batch checks by the CI session, 2027-01-01 · No
 
 **Done 2027-01-02** (the commit named R-195, R-196). The real now has its gold for 1496–1521, by the gold cruzado: 3.51 g of fine gold, for 390 réis and from 1517 for 400, B ([evidence](m0-data-sources.md#the-gold-cruzado-of-14961521-and-the-tical-of-16881690-2027-01-02-r-195-r-196)). Malacca's cash and Pasai's drama convert by it, C, and their cards show a line by metal.
 
-- **Left open:** the same book gives the cruzado other values before and after (253 réis in 1457, 324 in 1472, 380 in 1489; 400 at 22⅝ carats from 1538). The real's gold could be carried over 1457–1555 from it. Nothing in the app needs those years yet.
+- **The years before and after,** 1457–1687, came from the same book the same day ([R-197](#r-197)).
 
 Malacca's tin cash (`X-MYC`, 1511) and Pasai's gold drama (`X-IDS`, 1512–1515) are rated only in Portuguese réis, by Pires ([R-175](#r-175)). The app has the real's gold (`X-PTR`) only from 1688. So both convert to réis and no further, and their pages show no line of coverage.
 
@@ -8845,7 +8845,8 @@ P3 · Suited to: any · Origin: the user, 2027-01-02 · No brief
 
 **Done 2027-01-02** (the commit named R-195, R-196). The tical has a value for 1688–1690: 14.0 g of silver, D ([evidence](m0-data-sources.md#the-gold-cruzado-of-14961521-and-the-tical-of-16881690-2027-01-02-r-195-r-196)). The cowrie converts by it, D, and its card shows a line by metal.
 
-- **Left open:** an assay of an Ayutthaya coin. It would raise the tier, and could fill other years. Lead not read: Krisadaolarn and Mihailovs, _Siamese Coins_ (2012).
+- **Added the same day:** the tical and the cowrie in 1638, by Van Vliet's rates, C ([evidence](m0-data-sources.md#the-reals-gold-in-14571687-and-siams-money-in-1638-2027-01-02-r-197-r-196)).
+- **Left open:** an assay of an Ayutthaya coin. It would raise the tier of 1688–1690, and could fill other years. Leads not read: Krisadaolarn and Mihailovs, _Siamese Coins_ (2012); the Dutch company's _Uytrekening van de goude en silvere munts waardye_ (1691).
 
 Siam's cowrie (`X-THC`) is rated only in ticals, 5,200 in 1690. The app has the tical's silver (`X-THS`) only from 1782. So the cowrie converts to the tical and no further, and its card shows no line of coverage.
 
@@ -8860,6 +8861,10 @@ Siam's cowrie (`X-THC`) is rated only in ticals, 5,200 in 1690. The app has the 
 P3 · Suited to: any · Origin: what R-195 left open, 2027-01-02 · No brief
 
 **Claimed 2027-01-02 by Claude Code.**
+
+**Done 2027-01-02** (the commit named R-197). The real has its gold for 1457–1687, from Teixeira de Aragão: B to 1608 (1461–1472 D, an estimate between two prices), C from 1609 ([evidence](m0-data-sources.md#the-reals-gold-in-14571687-and-siams-money-in-1638-2027-01-02-r-197-r-196)). All the nzimbu's years now convert, D.
+
+- **Left open:** what gold really passed for in Portugal in 1609–1641, when its legal price was too low. It would narrow the range and could raise the tier.
 
 The Kongo's shell money (`X-AOZ`) is rated in Portuguese réis in 1540, 1553, 1622, 1651 and 1680. Those rates convert to réis and no further, as the app has no value for the real (`X-PTR`) in those years.
 

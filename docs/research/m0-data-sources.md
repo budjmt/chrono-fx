@@ -8083,7 +8083,7 @@ All were read on the page images. The grams are derived.
 - **Its price moved:** Garcia de Resende says changers gave 385 when it was plentiful, and that it later cost 410 (Aragão, p. 252). These are the low and high figures to 1516.
 - **Pires's own rate,** about 395 réis at Malacca, lies between 390 and 400.
 - **The first year, 1496,** is the first full year of Manuel I's reign. Aragão gives 390 for "this reign" without a date.
-- **Not joined to 1688.** By then a real had less than a quarter of this gold. The years between stay empty.
+- **The years after 1521** were filled the same day ([R-197](#the-reals-gold-in-14571687-and-siams-money-in-1638-2027-01-02-r-197-r-196)).
 
 **The tical**
 
@@ -8115,3 +8115,46 @@ All were read on the page images. The grams are derived.
 - **`X-PAP`:** changed after the sensitivity review, so that one Jewish news agency isn't the only period voice. That the initials were on the coins themselves was found only in a reader's comment, so the note names only the Anglo-Palestine Bank's later notes.
 - **`X-NLL`, a lead:** Maryland's assembly of 8 December 1708 wanted "Dog Dollars" current at 5 shillings, and the council refused (Archives of Maryland, vol. 27, p. 243, read on the page image). No page we could open says that these were lion dollars; Notre Dame's site didn't answer, and the others refuse scripts.
 - **Searched without result:** Wolley's New York journal (`X-NLL`), Macfie (1865) and Fawcett (1912) on British Columbia's money, Parish and MacCann on the Argentine real (`X-ARE`), which describe the paper dollar instead. Rutter's pilgrimage of 1925 (`X-SAH`) doesn't say which riyal he paid in.
+
+## The real's gold in 1457–1687, and Siam's money in 1638 (2027-01-02, R-197, R-196)
+
+The Kongo's nzimbu (`X-AOZ`) was rated in réis in 1540, 1553, 1622, 1651 and 1680, when the real had no value in the app. Teixeira de Aragão gives the gold coin's weight, fineness and price at each change, in tomo I (1875) and [tomo II](https://archive.org/details/descripogera02araguoft/page/n38) (1877). Every figure used was read on the page images. Grams are derived, at 229.5 g to the mark.
+
+| Years     | The coin                                    | Price                         | Gold in a real | Range           | Tier | Page        |
+| --------- | ------------------------------------------- | ----------------------------- | -------------- | --------------- | ---- | ----------- |
+| 1457–1460 | cruzado, 71¼ grãos at 23¾ carats            | 253 réis (255 from Aug. 1460) | 0.01388 g      |                 | B    | I, 230      |
+| 1461–1472 | the same                                    | between 255 and 324, so 289½  | 0.01213 g      | 0.01084–0.01377 | D    | I, 230      |
+| 1473–1489 | the same                                    | 324                           | 0.01084 g      |                 | B    | I, 230, 243 |
+| 1490–1495 | the same                                    | 380 (390 by Resende)          | 0.00924 g      | 0.00900–0.00924 | B    | I, 242      |
+| 1496–1516 | the same                                    | 390 (385–410)                 | 0.00900 g      | 0.00856–0.00912 | B    | I, 252      |
+| 1517–1538 | the same                                    | 400                           | 0.00878 g      |                 | B    | I, 252, 267 |
+| 1539–1554 | cruzado, 71¼ grãos at 22⅝ carats            | 400                           | 0.00836 g      | 0.00822–0.00836 | B    | I, 267, 281 |
+| 1555–1608 | São Vicente and later coins, 22⅛ carats     | 30,000 the mark               | 0.00705 g      |                 | B    | I, 268, 312 |
+| 1609–1641 | the same                                    | 30,000 the mark               | 0.00705 g      | 0.00598–0.00705 | C    | I, 320–321  |
+| 1642–1645 | four cruzados, 18¾ to the mark at 22 carats | 3,000                         | 0.00374 g      | 0.00374–0.00498 | C    | II, 15      |
+| 1646–1662 | the same                                    | 3,500                         | 0.00321 g      | 0.00321–0.00430 | C    | II, 16      |
+| 1663–1667 | the same                                    | 4,000                         | 0.00281 g      | 0.00281–0.00350 | C    | II, 36–37   |
+| 1668–1676 | the same                                    | 4,400                         | 0.00255 g      | 0.00255–0.00274 | C    | II, 51–52   |
+| 1677–1687 | moeda of 216 grãos, 21⅓ to the mark         | 4,000                         | 0.00247 g      |                 | C    | II, 53      |
+
+- **Years:** a price counts from the year it held for more than half of. The laws are of 16 September 1472, 25 December 1489, 26 November 1538, 10 June 1555, 29 March 1642, 19 May 1646, 20 November 1662, 12 April 1668 and 24 March 1677.
+- **It joins what was there.** The law of 4 August 1688 raised the coin of 216 grãos to 4,800 réis (II, p. 57). That is 0.002054 g a real, the figure the app already had for the moidore from another source.
+- **1461–1472 is an estimate.** Aragão says only that the price "foi subindo gradualmente". A rule of April 1471 paid 416 réis for a dobra's weight of gold fit for cruzados (I, p. 231), so much of the rise may have come before then.
+- **C from 1609:** Castile, under the same king, raised its gold by a tenth in January 1609, and again in 1612. Portugal's legal price did not move. At 40 réis to the Castilian real, Castile's price of 1609 is 35,200 réis the mark, which gives the low figure. The rise of 1612 isn't counted.
+- **C from 1642:** the crown raised the coin to pay for the war with Spain, and paid less for gold as metal. The high figure is what a real bought at the mint's price for metal, or in 1663 at the goldsmiths'.
+- **Not used:** António's coins of the Azores, 19 carats (1580s), and the São Tomé struck for India.
+
+**What follows:** 20,000 nzimbu, a cofo, were 112 g of gold about 1540, 167 g in 1553, 14.1 g in 1622, 3.2 g in 1651 and 2.7 g in 1680 (all D, from the shells' own rates).
+
+**Siam in 1638**
+
+The search for an Ayutthaya coin's assay found none, but it found rates. Jeremias van Vliet, chief of the Dutch factory at Ayutthaya, wrote in 1638 ([translation of 1910](https://thesiamsociety.org/wp-content/uploads/2020/02/JSS_007_1b_Ravenswaay_VanVlietsDescriptionOfTheKingdomOfSiam-2.pdf), pp. 95–96):
+
+| Money                 | 1638                                                           | Tier |
+| --------------------- | -------------------------------------------------------------- | ---- |
+| Siamese tical `X-THS` | 80 to 48 reals of eight, so 0.6 of one: worth 15.3 g of silver | C    |
+| Siam's cowrie `X-THC` | 600 to 700 to the fuang: 4,800 to 5,600 to the tical, 5,200    | C    |
+
+- **The date** is the one scholars give the book (the title in Baker and others, _Van Vliet's Siam_, 2005, seen in listings only). The text mentions nothing later than 1637.
+- **The tical passed for more than its silver,** about 14 g in 1688. La Loubère says the same. Van Vliet calls the silver "very fine", without a figure. Kaempfer has the same 30 stuivers in 1690.
+- **Still no assay.** Searched on 2027-01-02, by web search in English, Dutch and Thai: X-ray and other analyses; the Dutch company's papers (a report of 20 November 1727 gives the mint's charge, an eighth of a tical, and no fineness). Not found online: the company's printed handbook of coins, _Uytrekening van de goude en silvere munts waardye_ (Middelburg, 1691), the best lead. A dealer's X-ray reading of 70–73% is for another kind of money, the lat.

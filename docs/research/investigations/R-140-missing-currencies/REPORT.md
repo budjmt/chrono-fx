@@ -106,7 +106,7 @@ Entry: "Nzimbu (Kongo shell money)"; issuers AO, CD, CG; years 1540–1782 (the 
 - 1782 quote (p. 109): funda, 1,000 zimbos, "50 reis"; "Isto em relação ao melhor zimbo".
 - Left out: 1615 (25 cruzados a cofo, about 2 nzimbu per real, an outlier in a king's letter); 1619 (8.8–12.5); 1666–67 (200, small shells of Luanda).
 - X-PTR's own values start in 1688 in the app (anchors 1704.5 and 1761, then rates from 1801). So only 1692 and 1782 convert today.
-  The rest will show once the real is valued before 1688.
+  The rest will show once the real is valued before 1688. (Done 2027-01-02, R-197: all the years convert.)
 
 ## 5. Danish mark before 1541
 

@@ -2550,7 +2550,7 @@ export const ANCIENT: Currency[] = [
 		issuers: ['TH'],
 		region: 'asia',
 		// "Officially adopted during the Sukhothai period (1238–1438 CE)"; valued by its silver in
-		// 1688–1690 (AYUTTHAYA_TICAL, R-196), from 1782 (THAI_EARLY) and from 1856, the article's first
+		// 1638 (TICAL_1638) and 1688–1690 (AYUTTHAYA_TICAL, R-196), from 1782 (THAI_EARLY) and from 1856, the article's first
 		// dated standard, until it left pure silver on 27 November 1902 (THAI_STANDARDS, R-024).
 		validFrom: 1238,
 		validTo: 1902,
@@ -5120,6 +5120,25 @@ const AYUTTHAYA_TICAL: Standard[] = [
 		source: 'loubere-siam'
 	}
 ];
+/** The tical in Spanish reals of eight in 1638, as the chief of the Dutch factory at Ayutthaya reckoned it (R-196). */
+const VLIET_TICAL = read(
+	'Van Vliet, J. (1910). Description of the Kingdom of Siam [1638], translated by L. F. van Ravenswaay. Journal of the Siam Society, 7(1), pp. 95–96',
+	'https://thesiamsociety.org/wp-content/uploads/2020/02/JSS_007_1b_Ravenswaay_VanVlietsDescriptionOfTheKingdomOfSiam-2.pdf',
+	[
+		'The Siamese money is made of very fine silver, has the proper weight',
+		'ticals, maas, and foeanghs, which in Netherlands money are worth 30, 7½, and 3¾ stuiver. Usually the Siamese make their accounts in catties of silver, each of which is worth 20 tayls of 6 guilders, or 48 reals of 50 stuiver each. Each tayl is worth 4 ticals'
+	]
+);
+const TICAL_1638: AncientAnchor = {
+	alone: true,
+	hub: 'X-XSD',
+	value: 80 / 48,
+	tier: 'C',
+	source: 'van-vliet-1638',
+	year: 1638,
+	span: 0,
+	note: `A catty of 80 ticals was 48 Spanish reals of eight in 1638, so a tical was 0.6 of one, or 30 Dutch stuivers (derived). That is what it passed for, by the chief of the Dutch company’s factory at Ayutthaya. It comes to about a gram more silver than the coin is thought to have held. ${citeText(VLIET_TICAL)}`
+};
 const THAI_EARLY: Standard[] = [
 	tical([1782, 1821], 'D'),
 	tical([1822, 1822], 'C'),
@@ -14769,11 +14788,13 @@ const SWEDISH_DALER_STANDARDS: Standard[] = SWEDISH_MARKS.map(([year, marks, pag
 }));
 
 /**
- * The real by the gold cruzado of Manuel I, 1496–1521 (R-195), for the coins of Malacca and Pasai that Pires
- * priced in réis. Teixeira de Aragão: 71¼ grãos at 23¾ carats, for 390 réis and from 1517 for 400. The mark
- * of 4,608 grãos is 229.5 g, half the arrátel of 459 g weighed at the Lisbon mint in 1815 (his p. 40).
- * Money-changers gave 385 and later took 410, by Resende. Not joined to the moidore of 1688 (reach 0): the
- * cruzado's fineness fell in 1538 and the real lost three-quarters of its gold between.
+ * The real by Portugal's gold coins, 1457–1687 (R-195, R-197): their weight, fineness and price in réis at
+ * each change, from Teixeira de Aragão. The mark of 4,608 grãos is 229.5 g, half the arrátel of 459 g weighed
+ * at the Lisbon mint in 1815 (his tomo I, p. 40). A price counts from the year it held for more than half of.
+ * In 1688 his coin, at 102,400 réis to the mark of 22 carats, holds the same gold as the moidore below.
+ *
+ * C where the coin's price and the metal's were apart: from 1609, when Castile raised gold's price and Portugal
+ * didn't, and from 1642, when the crown's wars raised the coin above what the mint paid for gold.
  */
 const ARAGAO = (page: number, leaf: number, quote: string | string[]) =>
 	read(
@@ -14781,30 +14802,261 @@ const ARAGAO = (page: number, leaf: number, quote: string | string[]) =>
 		`https://archive.org/details/descripogera01araguoft/page/n${leaf}`,
 		quote
 	);
-const CRUZADO_GOLD = ((71.25 * 229.5) / 4608) * (23.75 / 24);
-const cruzado = (years: [Year, Year], reis: number, changers?: [number, number]): Standard => ({
+const ARAGAO_II = (page: number, leaf: number, quote: string | string[]) =>
+	read(
+		`Teixeira de Aragão, A. C. (1877). Descripção geral e historica das moedas cunhadas em nome dos reis, regentes e governadores de Portugal, tomo II, p. ${page}`,
+		`https://archive.org/details/descripogera02araguoft/page/n${leaf}`,
+		quote
+	);
+const PORTUGUESE_MARK = book('henriques-2008', 45, 'Portuguese marks of pure gold (229.5 g)');
+const MARK_GRAOS = 4608;
+/** Fine gold in a weight of grãos at a fineness in carats. */
+const fineGold = (graos: number, carats: number) => ((graos * 229.5) / MARK_GRAOS) * (carats / 24);
+const CRUZADO_GOLD = fineGold(71.25, 23.75);
+
+/** The cruzado of 23¾ carats, by its price in réis, with the lowest and highest price where there are any. */
+const cruzado = (
+	years: [Year, Year],
+	reis: number,
+	what: string,
+	cites: Citation[],
+	{ prices, tier = 'B' }: { prices?: [number, number]; tier?: Tier } = {}
+): Standard => ({
 	years,
 	grams: CRUZADO_GOLD / reis,
-	...(changers ? { low: CRUZADO_GOLD / changers[1], high: CRUZADO_GOLD / changers[0] } : {}),
-	tier: 'B',
-	how: `The gold cruzado weighed 71¼ grãos (3.549 g) at 23¾ carats, ${CRUZADO_GOLD.toFixed(3)} g of fine gold, and passed for ${reis} réis ${reis === 390 ? 'until 1517' : 'from 1517'}: ${(CRUZADO_GOLD / reis).toFixed(5)} g a real (derived).${changers ? ' Changers gave 385 when it was plentiful, and it later cost 410 when it was scarce.' : ''}`,
-	cites: [
-		ARAGAO(252, 259, [
-			'Entravam approximadamente 64½ peças em marco, e pesava cada uma 71¼ grãos. N’este reinado o seu valor foi de 390 reaes brancos, e em 1517 subiram a 400 reaes.',
-			...(changers
-				? [
-						'valendo 390 reaes se dava para os trocarem 5 reaes, ficando assim reputados em 385 reaes, mas que depois foram escasseando, e quem os precisava comprava-os por 410 reaes'
-					]
-				: [])
-		]),
-		ARAGAO(249, 256, 'Cruzado, N de 23¾ quilates.'),
-		book('henriques-2008', 45, 'Portuguese marks of pure gold (229.5 g)')
-	],
+	...(prices ? { low: CRUZADO_GOLD / prices[1], high: CRUZADO_GOLD / prices[0] } : {}),
+	tier,
+	how: `The gold cruzado weighed 71¼ grãos (3.549 g) at 23¾ carats, ${CRUZADO_GOLD.toFixed(3)} g of fine gold. ${what} That is ${(CRUZADO_GOLD / reis).toFixed(5)} g a real (derived).`,
+	cites: [...cites, PORTUGUESE_MARK],
 	source: 'aragao-1875'
 });
+
+/** Later gold, by the réis struck from a mark of it; `metal` is a lower price the mark had as metal. */
+const goldMark = (
+	years: [Year, Year],
+	reis: number,
+	carats: number,
+	tier: Tier,
+	what: string,
+	cites: Citation[],
+	{ low, metal }: { low?: number; metal?: number } = {}
+): Standard => {
+	const grams = fineGold(MARK_GRAOS, carats) / reis;
+	return {
+		years,
+		grams,
+		...(low ? { low, high: grams } : {}),
+		...(metal ? { low: grams, high: fineGold(MARK_GRAOS, carats) / metal } : {}),
+		tier,
+		how: `${what} That is ${grams.toFixed(5)} g of fine gold a real (derived).`,
+		cites: [...cites, PORTUGUESE_MARK],
+		source: years[0] < 1642 ? 'aragao-1875' : 'aragao-1877'
+	};
+};
+
+const CRUZADO_1457 = ARAGAO(230, 237, [
+	'O n.º 4 é o cruzado de oiro de 23 3/4 quilates, entrando 64 64/95 peças em marco, tendo de peso cada uma 71 1/4 grãos; o seu valor primitivo foi de 253 reaes brancos.'
+]);
+const CRUZADO_1460 = ARAGAO(230, 237, [
+	'ficavam os cruzados a 255 reaes',
+	'O valor do cruzado foi subindo gradualmente. Na lei de 16 de setembro de 1472 encontra-se com o preço de 324 reaes brancos'
+]);
+const CRUZADO_MANUEL = ARAGAO(252, 259, [
+	'Entravam approximadamente 64½ peças em marco, e pesava cada uma 71¼ grãos. N’este reinado o seu valor foi de 390 reaes brancos, e em 1517 subiram a 400 reaes.'
+]);
+const CRUZADO_FINENESS = ARAGAO(249, 256, 'Cruzado, N de 23¾ quilates.');
+const LAW_OF_1538 = ARAGAO(267, 274, [
+	'foi feita a lei de 26 de novembro de 1538, a qual suspende a cunhagem dos portuguezes, e que os cruzados se continuassem a lavrar do mesmo peso, mas de liga de 22 5/8 quilates largos, e no valor, cada um, de 400 reaes',
+	'o n.º 3 devia ter sido lavrado anteriormente com o toque de 23 3/4 quilates, como os de el-rei D. Manuel'
+]);
+
 const CRUZADO_STANDARDS: Standard[] = [
-	cruzado([1496, 1516], 390, [385, 410]),
-	cruzado([1517, 1521], 400)
+	cruzado(
+		[1457, 1460],
+		253,
+		'Afonso V’s first, of 1457, passed for 253 réis, and for 255 from August 1460.',
+		[CRUZADO_1457, CRUZADO_1460]
+	),
+	cruzado(
+		[1461, 1472],
+		(255 + 324) / 2,
+		'Its price rose “gradually” from 255 réis in 1460 to 324 by the law of September 1472. The years between aren’t given, so the middle, 289½, is used for all of them, with the two ends as the range.',
+		[CRUZADO_1457, CRUZADO_1460],
+		{ prices: [255, 324], tier: 'D' }
+	),
+	cruzado(
+		[1473, 1489],
+		324,
+		'It passed for 324 réis from September 1472 until the law of 25 December 1489.',
+		[
+			CRUZADO_1457,
+			CRUZADO_1460,
+			ARAGAO(243, 250, [
+				'A lei de 25 de dezembro de 1489 parece recapitular no começo disposições decretadas anteriormente, pois falla nos cruzados lavrados pelo toque, peso e valia dos de seu pae, que eram de 324 reaes brancos'
+			])
+		]
+	),
+	cruzado(
+		[1490, 1495],
+		380,
+		'The law of 25 December 1489 set it at 380 réis. The chronicler Resende gives 390, perhaps for the end of the reign.',
+		[
+			CRUZADO_1457,
+			ARAGAO(242, 249, [
+				'Em 1489 foram mandados correr por 380 reaes brancos. Garcia de Resende lhe dá o preço de 390 reaes, o que teria logar no fim d’este reinado.'
+			])
+		],
+		{ prices: [380, 390] }
+	),
+	cruzado(
+		[1496, 1516],
+		390,
+		'It passed for 390 réis until 1517. Changers gave 385 when it was plentiful, and it later cost 410 when it was scarce.',
+		[
+			CRUZADO_MANUEL,
+			ARAGAO(252, 259, [
+				'valendo 390 reaes se dava para os trocarem 5 reaes, ficando assim reputados em 385 reaes, mas que depois foram escasseando, e quem os precisava comprava-os por 410 reaes'
+			]),
+			CRUZADO_FINENESS
+		],
+		{ prices: [385, 410] }
+	),
+	cruzado(
+		[1517, 1538],
+		400,
+		'It passed for 400 réis from 1517. The law of November 1538 kept that price and lowered the gold’s fineness.',
+		[CRUZADO_MANUEL, CRUZADO_FINENESS, LAW_OF_1538]
+	),
+	{
+		years: [1539, 1554],
+		grams: fineGold(71.25, 22.625) / 400,
+		low: fineGold(71.5 + 3 / 32, 22.125) / 400,
+		high: fineGold(71.25, 22.625) / 400,
+		tier: 'B',
+		how: `From November 1538 the cruzado kept its weight of 71¼ grãos (3.549 g) and its price of 400 réis, at 22⅝ carats: ${(fineGold(71.25, 22.625) / 400).toFixed(5)} g of fine gold a real (derived). The cruzado with the Calvary cross, struck some years later, was of 22⅛ carats and a little heavier, 2% less gold.`,
+		cites: [
+			LAW_OF_1538,
+			ARAGAO(281, 288, [
+				'Cruzados com a cruz do monte calvario, de oiro de 22 1/8 quilates e o peso de 71 1/2 grãos e 3/4 de oitavo de grão'
+			]),
+			PORTUGUESE_MARK
+		],
+		source: 'aragao-1875'
+	},
+	goldMark(
+		[1555, 1608],
+		30_000,
+		22.125,
+		'B',
+		'By the law of 10 June 1555 a mark of gold (229.5 g) at 22⅛ carats made 30 São Vicentes of 1,000 réis. Later coins kept the 30,000 réis to the mark.',
+		[
+			ARAGAO(268, 275, [
+				'determina, com relação ás de oiro, se fizessem de 22 1/8 quilates',
+				'O marco de oiro assim amoedado passava por esta lei ao preço de 30:000 reaes.'
+			]),
+			ARAGAO(312, 319, [
+				'A modificação de cunho não alterou o preço do marco de oiro amoedado, que foi sempre de 30:000 reaes no reinado dos tres Filippes.'
+			])
+		]
+	),
+	goldMark(
+		[1609, 1641],
+		30_000,
+		22.125,
+		'C',
+		'A mark of gold (229.5 g) at 22⅛ carats was still coined into 30,000 réis, until João IV. But in January 1609 Castile, under the same king, raised its own gold to 29,920 maravedís the mark of 22 carats. At 40 réis to the Castilian real of 34 maravedís that is 35,200 réis, so gold was probably worth more than its legal price in Portugal. The lower figure follows Castile’s price.',
+		[
+			ARAGAO(320, 327, [
+				'A moeda de oiro continuou-se a lavrar pela lei de 18 de fevereiro de 1584, conservando o preço de 30:000 reaes o marco até D. João IV',
+				'O oiro era tambem de 22 1/8 quilates.',
+				'Em 1 de janeiro de 1609 acrescentou o valor á moeda de oiro, passando o marco amoedado de 22 quilates a 29:920 maravedises'
+			]),
+			ARAGAO(321, 328, [
+				'a cunhagem das moedas de oitenta e quarenta reaes',
+				'dos reales singellos de Castella, que lhe correspondiam em valor'
+			])
+		],
+		{ low: fineGold(MARK_GRAOS, 22) / ((29_920 / 34) * 40) }
+	),
+	goldMark(
+		[1642, 1645],
+		56_250,
+		22,
+		'C',
+		'By the decree of 29 March 1642 a mark of gold (229.5 g) at 22 carats made 18¾ coins of four cruzados, now 3,000 réis each. The mint paid 660 réis an oitava for uncoined gold, 42,240 the mark, which gives the higher figure.',
+		[
+			ARAGAO_II(15, 38, [
+				'os quatro cruzados n.º 1, no valor de 3$000 réis, pesavam como os dos Filippes 246 1/3 grãos, entrando 18 3/4 peças em marco',
+				'devia ser pesada e posta em lei de 22 quilates',
+				'O oiro do mesmo quilate, sem ser amoedado, pagar-se-hia a 660 réis a oitava'
+			])
+		],
+		{ metal: 660 * 64 }
+	),
+	goldMark(
+		[1646, 1662],
+		18.75 * 3500,
+		22,
+		'C',
+		'In May 1646 the coin of four cruzados, 18¾ to the mark (229.5 g) of 22 carats, was let pass for 3,500 réis. The mint paid 48,960 réis for a mark of uncoined gold, which gives the higher figure.',
+		[
+			ARAGAO_II(16, 39, [
+				'pagar o oiro que ali levassem por mais 32 ½ réis em oitava do preço até ali estabelecido, ficando assim o marco a 48$960 réis',
+				'por essa occasião se permittiu que as moedas de quatro cruzados de 3$000 réis corressem a 3$500'
+			]),
+			ARAGAO_II(15, 38, 'entrando 18 3/4 peças em marco')
+		],
+		{ metal: 48_960 }
+	),
+	goldMark(
+		[1663, 1667],
+		18.75 * 4000,
+		22,
+		'C',
+		'From 20 November 1662 the coin of four cruzados, 18¾ to the mark (229.5 g) of 22 carats, was countermarked to pass for 4,000 réis. Goldsmiths’ work was priced at 940 réis an oitava in December 1663, 60,160 the mark, which gives the higher figure.',
+		[
+			ARAGAO_II(36, 59, [
+				'Só a 20 de novembro de 1662 se levou a effeito o augmento na moeda de oiro, imprimindo-se-lhe uma contramarca, para as de quatro cruzados, que valiam 3$500 réis, passarem a 4$000 réis'
+			]),
+			ARAGAO_II(37, 60, [
+				'A 17 de dezembro ordenou-se que o oiro lavrado pelos ourives seria de 22 quilates e do preço de 940 réis a oitava. Reputava-se assim o marco, manufacturado em obra pelos ourives, em 60$160 réis'
+			]),
+			ARAGAO_II(15, 38, 'entrando 18 3/4 peças em marco')
+		],
+		{ metal: 60_160 }
+	),
+	goldMark(
+		[1668, 1676],
+		18.75 * 4400,
+		22,
+		'C',
+		'By the law of 12 April 1668 the coin of 4,000 réis, 18¾ to the mark (229.5 g) of 22 carats, passed for 4,400. The mint paid 1,200 réis an oitava for uncoined gold, 76,800 the mark, which gives the higher figure.',
+		[
+			ARAGAO_II(51, 74, 'deu em resultado a lei de 12 de abril do mesmo anno'),
+			ARAGAO_II(52, 75, [
+				'na qual as moedas de oiro de 4$000 réis passaram a valer 4$400 réis',
+				'Ordenou-se a 10 de outubro que o oiro dos dobrões hespanhoes, e em pasta, sendo de lei de 22 quilates, se pagasse nas casas de moeda a 1$200 réis a oitava'
+			]),
+			ARAGAO_II(15, 38, 'entrando 18 3/4 peças em marco')
+		],
+		{ metal: 1200 * 64 }
+	),
+	goldMark(
+		[1677, 1687],
+		(64 / 3) * 4000,
+		22,
+		'C',
+		'By the order of 24 March 1677 a mark of gold (229.5 g), taken at 22 carats as before, made 21⅓ new coins of 4,000 réis, of 216 grãos each. In August 1688 the coin was raised to 4,800 réis.',
+		[
+			ARAGAO_II(53, 76, [
+				'determinando que na nova fundição as moedas de oiro tivessem o valor de 4$000 réis',
+				'entrando no marco 21 1/3 peças de 4$000 réis, devendo pesar cada uma 216 grãos'
+			]),
+			ARAGAO_II(57, 80, [
+				'A lei de 4 de agosto de 1688 levantou 20 por cento ao valor corrente da moeda de prata e oiro; por isso as moedas da fabrica nova de 4$000 réis, n.º 13, subiram a 4$800 réis'
+			])
+		]
+	)
 ];
 
 const PEÇA_STANDARDS: Standard[] = [
@@ -18963,6 +19215,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 		hub: 'XAG',
 		reach: REACH,
 		anchors: [
+			TICAL_1638,
 			...anchorsOf(AYUTTHAYA_TICAL).map((a) => ({ ...a, alone: true as const })),
 			...anchorsOf([...THAI_EARLY, ...THAI_STANDARDS])
 		]
@@ -19073,6 +19326,7 @@ export const ANCIENT_CITES = [
 		label: `ANCIENT X-XVL ${from} (Papadopoli)`,
 		cite: PAPADOPOLI(quote)
 	})),
+	{ label: 'ANCIENT X-THS 1638 (in reals of eight)', cite: VLIET_TICAL },
 	{ label: 'ANCIENT X-XRD', cite: DENARIUS_CITE },
 	{ label: 'ANCIENT X-XRS', cite: SOLIDUS_CITE },
 	{ label: 'ANCIENT X-XWT (kg a hectolitre)', cite: BUSHEL_CITE },

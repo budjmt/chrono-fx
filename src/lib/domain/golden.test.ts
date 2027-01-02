@@ -306,8 +306,6 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 		near(gold('X-IDS', 1513), 0.39526, 1e-3);
 		expect(tier('X-MYC', 1511, 'XAU')).toBe('C');
 		expect(tier('X-IDS', 1513, 'XAU')).toBe('C');
-		// It isn't carried past Manuel I's reign, nor joined to the moidore of 1688
-		for (const y of [1495, 1522, 1600, 1687]) expect(tier('X-PTR', y, 'XAU')).toBe(false);
 		near(of('X-IDM', 1599, 'X-XSD'), 9.5 / 45, 1e-4);
 		near(of('X-IDM', 1602, 'X-XSD'), 1 / 6, 1e-4);
 		for (const y of [1613, 1617]) near(of('X-IDM', y, 'X-XSD'), 1 / 5, 1e-4);
@@ -1004,6 +1002,49 @@ describe('golden: historical exchange rates', () => {
 
 	it('the Afghan rupee’s last coins, 1919–1922, at 9/1.1 g of silver', () => {
 		near(amount(run(1, 'X-AFR', 1920, 'XAG', 1920, 'cti')) * 31.1034768, 9 / 1.1, 1e-3);
+	});
+
+	it('the Portuguese real 1457–1687 by its gold coins, and the Kongo’s nzimbu by it (R-197)', () => {
+		const at = (id: string, y: number) => run(1, id, y, 'XAU', y, 'cti');
+		const grams = (id: string, y: number) => amount(at(id, y)) * 31.1034768;
+		// The cruzado of 71¼ grãos at 23¾ carats; then réis to the mark of 229.5 g
+		const table: [year: number, gramsPerReal: number, tier: string][] = [
+			[1457, 3.5117 / 253, 'B'],
+			[1460, 3.5117 / 253, 'B'],
+			[1465, 3.5117 / 289.5, 'D'],
+			[1473, 3.5117 / 324, 'B'],
+			[1489, 3.5117 / 324, 'B'],
+			[1490, 3.5117 / 380, 'B'],
+			[1496, 3.5117 / 390, 'B'],
+			[1538, 3.5117 / 400, 'B'],
+			[1539, 3.3453 / 400, 'B'],
+			[1555, (229.5 * 22.125) / 24 / 30000, 'B'],
+			[1608, (229.5 * 22.125) / 24 / 30000, 'B'],
+			[1622, (229.5 * 22.125) / 24 / 30000, 'C'],
+			[1642, 210.375 / 56250, 'C'],
+			[1651, 210.375 / 65625, 'C'],
+			[1665, 210.375 / 75000, 'C'],
+			[1670, 210.375 / 82500, 'C'],
+			[1680, 210.375 / 85333.33, 'C'],
+			// His coin of 1688 and the moidore agree: 21⅓ to the mark, at 4,800 réis
+			[1688, 210.375 / 102400, 'C']
+		];
+		for (const [y, g, tier] of table) {
+			near(grams('X-PTR', y), g, 1e-3);
+			expect(at('X-PTR', y)).toMatchObject({ tier });
+		}
+		expect(at('X-PTR', 1456).ok).toBe(false);
+		// 20,000 shells to 33⅓, 50, 5, 2½ and 2¾ cruzados of 400 réis
+		for (const [y, cruzados, g] of [
+			[1540, 100 / 3, 3.3453 / 400],
+			[1553, 50, 3.3453 / 400],
+			[1622, 5, (229.5 * 22.125) / 24 / 30000],
+			[1651, 2.5, 210.375 / 65625],
+			[1680, 2.75, 210.375 / 85333.33]
+		] as const) {
+			near(grams('X-AOZ', y) * 20_000, cruzados * 400 * g, 1e-3);
+			expect(at('X-AOZ', y)).toMatchObject({ tier: 'D' });
+		}
 	});
 
 	it('the Portuguese real 1688–1721 by the moidore’s gold', () => {
@@ -4150,7 +4191,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 		// Years without a figure stay empty: nothing is joined across them.
 		for (const [id, y] of [
 			['X-MAM', 1745], // no rate between 1721 and 1767
-			['X-AOZ', 1553], // no value for the real before 1688
+			['X-AOZ', 1600], // no rate between 1553 and 1622
 			['X-DKM', 1380],
 			['X-DKM', 1538],
 			['X-CHZ', 1600],
@@ -7324,6 +7365,20 @@ describe('golden: old money for the map (R-166)', () => {
 		const r = run(1, 'X-THS', 1690, 'X-THC', 1690, 'cti');
 		near(amount(r), 5200, 1e-4);
 		expect(r).toMatchObject({ ok: true, tier: 'D' });
+	});
+	it('has the tical at 0.6 of a real of eight and 5,200 cowries in 1638 (R-196)', () => {
+		const at = (id: string, hub: string, y = 1638) => run(1, id, y, hub, y, 'cti');
+		near(amount(at('X-THS', 'X-XSD')), 0.6, 1e-4);
+		near(amount(at('X-THS', 'X-THC')), 5200, 1e-4);
+		near(amount(at('X-THS', 'XAG')) * 31.1034768, 0.6 * 25.561, 1e-3);
+		near(amount(at('X-THC', 'XAG')) * 5200 * 31.1034768, 0.6 * 25.561, 1e-3);
+		for (const [id, hub] of [
+			['X-THS', 'X-XSD'],
+			['X-THS', 'XAG'],
+			['X-THC', 'XAG']
+		] as const)
+			expect(at(id, hub)).toMatchObject({ tier: 'C' });
+		for (const y of [1637, 1639, 1660]) expect(at('X-THS', 'XAG', y).ok).toBe(false);
 	});
 	it('weighs the tical of 1688–1690 by half a French ounce of crown silver, for the cowrie (R-196)', () => {
 		const grams = (id: string, y: number) => amount(run(1, id, y, 'XAG', y, 'cti')) * 31.1034768;

@@ -1292,7 +1292,7 @@ const NZIMBU: Point[] = (
 			value,
 			tier: 'D',
 			source: 'dartevelle-1953',
-			how: `${what} That is ${round(value, 3)} shells to the real (derived). ${KONGO_KIND}${year < 1688 ? ' It doesn’t convert today: the app has no value for the Portuguese real before 1688.' : ''}`,
+			how: `${what} That is ${round(value, 3)} shells to the real (derived). ${KONGO_KIND}`,
 			cites: [DARTEVELLE(111, row)]
 		};
 	})
@@ -1301,7 +1301,7 @@ const NZIMBU: Point[] = (
 		value: 1000 / 50,
 		tier: 'C',
 		source: 'dartevelle-1953',
-		how: 'In 1782 a funda of 1,000 shells of the best kind was 50 réis, by Silva Corrêa’s manuscript history of Angola: 20 to the real (derived). Of the years with a figure, only this one and 1692 convert today, as the app has no value for the Portuguese real before 1688.',
+		how: 'In 1782 a funda of 1,000 shells of the best kind was 50 réis, by Silva Corrêa’s manuscript history of Angola: 20 to the real (derived).',
 		cites: [DARTEVELLE(110, ['1 funda, 1.000 zimbos, 50 reis', 'Isto em relação ao melhor zimbo'])]
 	});
 

@@ -4557,6 +4557,22 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://zh.wikisource.org/wiki/續日本紀/卷第五'
 		}
 	},
+	'van-vliet-1638': {
+		id: 'van-vliet-1638',
+		name: 'Van Vliet, Description of the Kingdom of Siam (1638): the tical and the cowrie',
+		url: 'https://thesiamsociety.org/wp-content/uploads/2020/02/JSS_007_1b_Ravenswaay_VanVlietsDescriptionOfTheKingdomOfSiam-2.pdf',
+		license: 'Translation of 1910, free to read online; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Van Vliet, J.',
+			date: '1910',
+			title: 'Description of the Kingdom of Siam (L. F. van Ravenswaay, Trans.; written in 1638)',
+			container: 'Journal of the Siam Society',
+			volume: '7(1)',
+			pages: '95–96',
+			url: 'https://thesiamsociety.org/wp-content/uploads/2020/02/JSS_007_1b_Ravenswaay_VanVlietsDescriptionOfTheKingdomOfSiam-2.pdf'
+		}
+	},
 	'kaempfer-siam': {
 		id: 'kaempfer-siam',
 		name: 'Kaempfer: cowries in Siam in 1690',
@@ -12595,7 +12611,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'aragao-1875': {
 		id: 'aragao-1875',
-		name: 'Teixeira de Aragão, Descripção geral e historica das moedas (1875): the gold cruzado, 1496–1521',
+		name: 'Teixeira de Aragão, Descripção geral e historica das moedas I (1875): Portugal’s gold coins, 1457–1641',
 		url: 'https://archive.org/details/descripogera01araguoft/page/n259',
 		license: 'Public domain',
 		ref: {
@@ -12604,8 +12620,23 @@ export const SOURCES: Record<string, Source> = {
 			date: '1875',
 			title:
 				'Descripção geral e historica das moedas cunhadas em nome dos reis, regentes e governadores de Portugal',
-			detail: 'Tomo I, pp. 249 and 252',
+			detail: 'Tomo I, pp. 230–321',
 			url: 'https://archive.org/details/descripogera01araguoft/page/n259'
+		}
+	},
+	'aragao-1877': {
+		id: 'aragao-1877',
+		name: 'Teixeira de Aragão, Descripção geral e historica das moedas II (1877): Portugal’s gold coins, 1642–1687',
+		url: 'https://archive.org/details/descripogera02araguoft/page/n38',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Teixeira de Aragão, A. C.',
+			date: '1877',
+			title:
+				'Descripção geral e historica das moedas cunhadas em nome dos reis, regentes e governadores de Portugal',
+			detail: 'Tomo II, pp. 15–57',
+			url: 'https://archive.org/details/descripogera02araguoft/page/n38'
 		}
 	},
 	'crawfurd-1828': {

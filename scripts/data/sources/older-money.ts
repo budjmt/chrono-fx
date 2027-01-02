@@ -1164,6 +1164,14 @@ export const LISTED = {
 			'The Cowers differ very much in value; One may buy for a Phuang from 500 to 800.'
 		]
 	),
+	THCv: read(
+		'Van Vliet, J. (1910). Description of the Kingdom of Siam [1638], translated by L. F. van Ravenswaay. Journal of the Siam Society, 7(1), p. 96',
+		'https://thesiamsociety.org/wp-content/uploads/2020/02/JSS_007_1b_Ravenswaay_VanVlietsDescriptionOfTheKingdomOfSiam-2.pdf',
+		[
+			'each tical 4 maas or 8 foeangs',
+			'for the use of the common people, small shells are used, which come from Manilla and Borneo. 600 to 700 of these are worth one foeang'
+		]
+	),
 	MMAw: read(
 		'Robinson, M., “Four new coins of the Mrohaung Dynasty of Arakan”, Oriental Numismatic Society Newsletter 77 (1982)',
 		'https://orientalnumismaticsociety.org/archive/ONS_077.pdf',
@@ -1540,6 +1548,7 @@ for (const [label, cite] of [
 	['X-JPK 711', LISTED.JPK],
 	['X-JPK 729', LISTED.JPKm],
 	['X-JPK 850', LISTED.JPKr],
+	['X-THC 1638', LISTED.THCv],
 	['X-THC 1690', LISTED.THC]
 ] as const)
 	CITES.push({ label: `OLDER ${label}`, cite });
@@ -1588,6 +1597,17 @@ const KOCHOSEN: AncientAnchor[] = [
 	}
 ];
 const BIA: AncientAnchor[] = [
+	{
+		alone: true,
+		value: 5200,
+		low: 4800,
+		high: 5600,
+		tier: 'C',
+		source: 'van-vliet-1638',
+		year: 1638,
+		span: 0,
+		note: `600 to 700 cowries to the fuang, an eighth of a tical, in 1638: 4,800 to 5,600 to the tical, taken as 5,200 (derived). ${citeText(LISTED.THCv)}`
+	},
 	{
 		alone: true,
 		value: 5200,

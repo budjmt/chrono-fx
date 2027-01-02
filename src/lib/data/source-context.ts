@@ -1213,7 +1213,13 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'B',
 		context:
-			'The Portuguese real in 1496–1521, by the gold cruzado it was counted in: 3.51 g of fine gold, for 390 réis and from 1517 for 400. A 19th-century catalogue of Portugal’s coins, from its laws and from coins the author weighed.'
+			'The Portuguese real in 1457–1641, by the gold coins it was counted in. The cruzado of 1457 had 3.51 g of fine gold and passed for 253 réis, later for 324, 380, 390 and 400. From 1555 a mark of gold was coined into 30,000 réis. A 19th-century history of Portugal’s coins, from its laws and from coins the author weighed. From 1609 it is less sure (C), because gold was probably worth more than its legal price.'
+	},
+	'aragao-1877': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Portuguese real in 1642–1687, by its gold coins. The crown raised their price five times in these years, mostly to pay for the war with Spain. Uncoined gold was cheaper, so a real was worth between the coin’s gold and the somewhat larger weight it bought as metal; the range gives both. The second volume of a 19th-century history of Portugal’s coins, from its laws.'
 	},
 	'enwiki-hamburg-mark': {
 		group: 'fx',
@@ -5706,6 +5712,12 @@ export const CONTEXT: Record<
 		tier: 'E',
 		context:
 			'The rates that Japan’s court set for its new coin: in grain in 711, and in silver in 721 and 722. They are what the state wished, not market prices, and the measures’ sizes then are uncertain.'
+	},
+	'van-vliet-1638': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Siam’s money in 1638, by the chief of the Dutch East India Company’s factory at Ayutthaya. The tical passed for 0.6 of a Spanish real of eight, and for 4,800 to 5,600 cowries. These are the round rates he reckoned with, in an English translation of 1910.'
 	},
 	'kaempfer-siam': {
 		group: 'fx',
