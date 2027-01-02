@@ -281,8 +281,13 @@ const ON_PAGE: Record<CurrencyId, Record<string, CurrencyId>> = {
 	MXP: { 'chinese yuan': 'X-CNU' },
 	// Colombia's own paper peso, not Buenos Aires's.
 	'X-COB': { 'peso moneda corriente': 'X-COB' },
-	// Nicaragua's own "peso moneda corriente", not Buenos Aires's.
-	'X-NIP': { 'peso moneda corriente': 'X-NIP' },
+	// Nicaragua's own "peso moneda corriente", not Buenos Aires's. Its handbook of 1893 names Peru's sol of 1863,
+	// and "old Spanish reals of 12½ cents": eighths of the dollar, not Spain's reales de vellón.
+	'X-NIP': {
+		'peso moneda corriente': 'X-NIP',
+		'peruvian sol': 'PES',
+		'spanish reals': 'X-XSD'
+	},
 	// Geneva's florin ended in 1838: France's franc is the one of 1795.
 	'X-CHG': { 'french franc': 'X-FRR', 'french francs': 'X-FRR', 'le franc': 'X-FRR' },
 	// In February 1859 the lira of the Italian standard was Sardinia's; Tuscany's came that spring.

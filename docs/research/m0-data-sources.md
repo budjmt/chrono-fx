@@ -8601,3 +8601,20 @@ A second pass over what stayed empty. It adds 1,236 currency-years. None lost it
 - **Pasai's drama (`X-IDS`), 1416–62, E:** the coin of 1511–15. Ma Huan (瀛涯勝覽) has it seven tenths fine (以七成淡金鑄造) and 0.035 of a liang (官秤三分五釐), the high end.
 - **Carried further, E:** `X-IDM` to 1530, `X-XYP` to 1635 and `X-XHF` to 1574: 69, 65 and 86 years from the last known value.
 - **Looked at, no rate:** Ludolf's _New History of Ethiopia_ (1684).
+
+## Seven short pages, from Crete’s oil to Cartago’s cacao (2027-01-02, R-128)
+
+| Page    | Added                                                                                                                                 | Read                                        |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `X-NLL` | Tournefort on Crete in 1700: olive oil priced in lion dollars, and their Turkish name                                                 | Page image, p. 19                           |
+| `X-GYG` | Bolingbroke, 1807: Demerara’s paper money and the coins beside it                                                                     | Page images, pp. 70–71                      |
+| `X-CRR` | Wagner and Scherzer: cacao beans as change for half a real. They travelled after 1850, when the real still circulated beside the peso | Page image, p. 241                          |
+| `X-ARE` | Beaumont: the price of sheep in reals, 1825; and Wikipedia’s history section, quoted so that it stays on the page                     | Page image, p. 35                           |
+| `X-NIP` | The handbook of 1893: foreign coins in use, and the price of meals                                                                    | Page images, pp. 70 and 80                  |
+| `X-STE` | The Foreign Office’s handbook of 1920: the Banco Nacional Ultramarino’s notes                                                         | Page images, pp. 35–36                      |
+| `X-BMP` | Why Bermuda went decimal, and the three days the banks closed                                                                         | The Royal Gazette’s and Bernews’s own sites |
+
+- Left out of Bolingbroke’s passage: a sentence on the figures printed on the notes for people who could not read,
+  which uses the period’s word for Black people.
+- Looked for and not found: a passage for Cambodia’s tical (Aymonier, Lemire, Mouhot and Delaporte say nothing of it
+  in its own years), the Hejaz riyal and Nevis’s pound. Notre Dame’s page on the lion dollar did not load.

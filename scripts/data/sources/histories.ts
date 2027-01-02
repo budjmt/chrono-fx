@@ -694,6 +694,16 @@ export const HISTORIES: History[] = [
 					'De aanmaak van leeuwendaalders werd gestaakt in 1713.',
 					'De namen van de Bulgaarse lev en de Roemeense en Moldavische leu zijn afgeleid van de leeuwendaalder.'
 				])
+			),
+			en(
+				read(
+					'Tournefort, J. P. de (1718). A Voyage into the Levant, vol. I. London, p. 19, with its marginal note (on Crete, where he landed in 1700; “abouquel” was a local name for the lion dollar, and “parats” are paras; read on the page image)',
+					'https://archive.org/details/voyageintolevant01tour/page/19',
+					[
+						"In 1700, the Oils were worth but 36 to 40 Parats a Measure, or at most but an Abouquel, which is worth 44 Parats at Canea, and but 42 at Retimo. The Eagerness of our Merchants, notwithstanding your Lordship's Orders that no Ship should go out of its turn, rais'd the Market to 60 or 66 Parats the Measure",
+						'A Crown Dutch, which answers to one of our Crown-Pieces French. The Abouquel has also another Name, Aslani, from the Figure of a Lion, which the Turks call Aslan.'
+					]
+				)
 			)
 		]
 	},
@@ -835,6 +845,16 @@ export const HISTORIES: History[] = [
 					'chalmers-1893',
 					127,
 					'In 1806, owing to the dearth of silver money, the Court of Policy issued "goods" to the amount of 73,000 florins, ranging in denomination from 1 to 100 guilders.'
+				)
+			),
+			en(
+				read(
+					'Bolingbroke, H. (1807). A Voyage to the Demerary. London: R. Phillips, pp. 70–71 (read on the page images)',
+					'https://archive.org/details/voyagetodemerary00boli/page/70',
+					[
+						'The paper money which is in circulation in Essequebo and Demerary amounts to about one hundred thousand guilders. The smallest amount is 5d. sterling, or one bit, and the largest 5s. viz. three guilders.',
+						"They are current all over the colonies, and were made to obviate the difficulty of obtaining small change; when a person has got a quantity of them, he may turn them into gold by applying at the receiver's office for colonial taxes, whence they are issued again. The colonial currency is like that of Holland, and consists of pennings, stivers, and guilders, though the coin in circulation is various. Guineas are worth twenty-five per cent more here than in England."
+					]
 				)
 			),
 			en(
@@ -3642,6 +3662,40 @@ export const HISTORIES: History[] = [
 				wiki('Independent State of Croatia kuna', [
 					'The kuna replaced the Yugoslav dinar at par and was fixed to the Reichsmark with dual exchange rates, one fixed at 20 kuna = 1 RM, the other a state-stimulated rate of:\n31 December 1941 - 25.00 Kn = 1 ℛℳ\n31 December 1942 - 37.50 Kn = 1 ℛℳ\n31 December 1943 - 40.00 Kn = 1 ℛℳ\n31 December 1944 - 80.00 Kn = 1 ℛℳ\n6 May 1945 - 120.00 Kn = 1 ℛℳ\nThe kuna was withdrawn from circulation from 30 June to 9 July 1945 and replaced by the 1944 issue of the Yugoslav dinar at a rate of 40 kuna = 1 dinar.'
 				])
+			)
+		]
+	},
+	{
+		id: 'X-CRR',
+		excerpts: [
+			{
+				lang: 'de',
+				cite: read(
+					'Wagner, M. & Scherzer, C. (1856). Die Republik Costa Rica in Central-Amerika. Leipzig: Arnold, p. 241 (on the market of Cartago, where cacao beans served as change for the medio, or half real; 30–40 beans were given for one, and oranges and bananas were mostly bought with beans; read on the page image)',
+					'https://archive.org/details/dierepublikcosta00wagn',
+					[
+						'Um nun für Artikel des täglichen Lebens, welche einen geringern Werth haben, einen noch kleinern Theilungsbetrag zu erzielen, benutzt man die Cacaokörner als Münze, und zwar erhält man je, nachdem gerade größere oder geringere Quantitäten auf dem Markte vorhanden sind, 6—8 Manos (Handvoll) oder 30—40 Körner für einen Medio. Früchte wie Orangen, Bananen, Anonen u. s. w., die sehr billig sind, werden meistentheils nicht gegen Baargeld, sondern gegen Cacaokörner gekauft.'
+					]
+				)
+			}
+		]
+	},
+	{
+		id: 'X-ARE',
+		excerpts: [
+			en(
+				wiki('Argentine real', [
+					'Spanish colonial reales circulated alone until 1813, when Argentina began issuing its own coins. From 1820, paper money was also issued. In 1826, the peso moneda corriente and peso fuerte were introduced in paper money only. In 1854, coins were issued denominated in centavos. However, decimalization did not occur until in 1881, when the real was replaced by the peso moneda nacional at a rate of 8 reales to 1 peso.'
+				])
+			),
+			en(
+				read(
+					'Beaumont, J. A. B. (1828). Travels in Buenos Ayres, and the Adjacent Provinces of the Rio de la Plata. London: Ridgway, p. 35 (a rial is a real; read on the page image)',
+					'https://archive.org/details/travelsinbuenosa00beau/page/35',
+					[
+						'half a rial per head, or three pence a-piece, was many years back the current price of sheep; four thousand sheep were bought in 1825, for the Rio de la Plata Agricultural Association, at the rate of four rials a head; and when I left Buenos Ayres in the summer of 1827, sheep were selling there at a dollar each.'
+					]
+				)
 			)
 		]
 	},
@@ -7201,6 +7255,16 @@ export const HISTORIES: History[] = [
 					'Nicaraguan peso',
 					'In 1878, cupro-nickel 1 centavo coins were introduced, followed, in 1880, by silver 5, 10 and 20 centavos. In 1898 and 1899, cupro-nickel 5 centavos coins were issued. These were the last coins of this currency to be minted.'
 				)
+			),
+			en(
+				read(
+					'Bureau of the American Republics (1893). Nicaragua [a handbook]. Washington, pp. 70, 80 (read on the page images)',
+					'https://archive.org/details/nicaraguaahandb00nicagoog',
+					[
+						'The unit of monetary value is the peso fuerte, or dollar; but foreign coins are allowed to circulate for their value in pesos fuertes. The Peruvian sol, the United States silver dollar, and all other Spanish American coins, are found in circulation, and received without difficulty. The subsidiary small coins are 5, 10, and 25 cents, and many of the old Spanish reals of 12½ cents are in circulation.',
+						'The rates usually charged by the meal at the best hotels are: Early coffee, 25 cents; breakfast, 75 cents; dinner, 80 cents to $1. Board by the month is from $25 to $30, without room. An extra charge of $5 per month is usually made when meals are sent to the house of the boarder. Tea is rarely used and is only prepared at special request. Coffee and chocolate are the usual beverages, and both are invariably excellent.'
+					]
+				)
 			)
 		]
 	},
@@ -7262,6 +7326,15 @@ export const HISTORIES: History[] = [
 				wiki('São Tomé and Príncipe escudo', [
 					'Initially, only banknotes were issued in the name of São Tomé and Príncipe and the colony used Portuguese coins. Only in 1929 were coins also issued for the colony.'
 				])
+			),
+			en(
+				read(
+					'Foreign Office, Historical Section (1920). San Thomé and Principe (Peace Handbooks, no. 119). London: HMSO, pp. 35–36 (read on the page images)',
+					'https://archive.org/details/peace-handb-v19-portuguese-poss',
+					[
+						'The only bank operating in the islands is the Banco Nacional Ultramarino, which was founded at Lisbon in 1865 and for four years received a Government subsidy. Under its charter it possesses the right to issue notes in the colonies but not at Lisbon. As its notes, unlike those of the Bank of Portugal, are convertible on demand, each branch maintains a silver reserve equal to one-third of its local circulation. The notes of one branch presented at another for encashment or credit, however, are subjected to a charge for exchange'
+					]
+				)
 			),
 			en(
 				wiki(
@@ -7789,6 +7862,24 @@ export const HISTORIES: History[] = [
 					'Jones, J. M. (1876). The Visitor’s Guide to Bermuda. London: Reeves & Turner, “Memoranda” (read on the page image)',
 					'https://archive.org/details/cihm_64467',
 					'The money in circulation is principally English gold, silver, and copper. The sovereign, or £1 is equal to $4.86⅔ Canada currency. The American $20 gold piece is equal to £4-3-4; the $10- £2-1-8, and $5 £1-0-10. No paper currency exists in Bermuda, and what will be much regretted by visitors, no bank is established there.'
+				)
+			),
+			en(
+				read(
+					'The Royal Gazette (Bermuda), “Taking note of decimal currency, 25 years on”, 7 February 1995',
+					'https://www.royalgazette.com/other/news/article/20110209/taking-note-of-decimal-currency-25-years-on/',
+					[
+						"The reasons for Bermuda's decision to decimalise were based on the fact that American and Canadian decimal currencies were already in circulation, on the serious concern that a 1967 devaluation of the British pound might have prohibited the use of UK coinage locally, and on the desire to get in an order for new coins to the Royal Mint before the other Commonwealth countries that were also planning to decimalise."
+					]
+				)
+			),
+			en(
+				read(
+					'Bernews, “Bermuda Dollar Introduced 52 Years Ago”, 6 February 2022',
+					'https://bernews.com/2022/02/introduction-bermuda-dollar/',
+					[
+						'‘Decimalisation Day’ was declared and all local banks were closed for three days in order to facilitate the changeover of currency, which the BMA and Government had spent the previous year planning. The former Bermuda currency notes were gradually withdrawn from circulation, and by 30 June 1970, all of the old currency was demonetised, or stripped of its value and status as money.'
+					]
 				)
 			)
 		]
