@@ -301,7 +301,10 @@ const ON_PAGE: Record<CurrencyId, Record<string, CurrencyId>> = {
 	// Paraguay's, not Argentina's.
 	PYG: { 'peso fuerte': 'X-PYP', 'pesos fuerte': 'X-PYP' },
 	// "The austral was replaced by the convertible peso".
-	ARA: { 'convertible peso': 'ARS' }
+	ARA: { 'convertible peso': 'ARS' },
+	// The gold coin of the empire, in a Visigothic law and in Cosmas's story of two kings' money.
+	'X-XVT': { 'golden solidus': 'X-XRS' },
+	'X-XSN': { nomisma: 'X-XRS' }
 };
 
 /**

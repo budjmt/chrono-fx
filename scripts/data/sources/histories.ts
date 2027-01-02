@@ -567,6 +567,15 @@ export const HISTORIES: History[] = [
 				])
 			),
 			en(
+				read(
+					'The Visigothic Code (Forum Judicum), translated by S. P. Scott (1910), Boston, p. 262: book VII, title VI, law V, marked “ancient law”',
+					'https://archive.org/details/cu31924072483419',
+					[
+						'No one shall dare to refuse to accept a golden solidus of legal weight, provided it is genuine; nor demand other money in exchange for the same, unless it should be of short weight. Whoever shall act contrary to this law, and refuse to accept a golden solidus of legal weight, or shall demand a premium, in exchange for the same, as aforesaid; shall be compelled by the judge to pay three solidi to him from whom he refused to accept the coin. This law shall also apply to tremisæ.'
+					]
+				)
+			),
+			en(
 				book('yoon-2026', 48, [
 					'At moments of royal attention, they could achieve highly controlled results, but most of the time the standards of weight and fineness were variable and prone to gradual decay.'
 				])
@@ -2753,7 +2762,18 @@ export const HISTORIES: History[] = [
 					'Under the Sasanian emperors, numerous mints throughout Persia issued large quantities of silver drahms (Plate XXIX.a), while scarcely any silver coins were issued elsewhere in the world. These coins have the image and name of the Sasanian emperor on the obverse and on the reverse a Zoroastrian fire altar with two attendants and inscriptions in Pahlavi giving the date and mint. Since the Arabs knew and used Sasanian coins, it was natural that they allowed minting of silver coins like those of the Sasanians to continue when they conquered Persia in the mid-7th century.'
 				)
 			),
-			en(DIRHAM(2, 'The weight standard of the new dirhams was 7/10 of the old Sasanian standard.'))
+			en(
+				DIRHAM(2, 'The weight standard of the new dirhams was 7/10 of the old Sasanian standard.')
+			),
+			en(
+				read(
+					'Cosmas Indicopleustes, The Christian Topography, book XI, translated by J. W. McCrindle (1897), London: Hakluyt Society, p. 369 (about 547; a Roman and a Persian merchant before the king of Ceylon, told to Cosmas by the Roman)',
+					'https://archive.org/details/christiantopogr00cosmgoog',
+					[
+						'You have, replied Sopatrus, the money of both — the nomisma of the one, and the drachma, that is, the miliarision of the other. Examine the image of each, and you will see the truth. The king thought well of the suggestion, and, nodding his consent, ordered both the coins to be produced. Now the Roman coin had a right good ring, was of bright metal and finely shaped, for pieces of this kind are picked for export to the island. But the miliarision, to say it in one word, was of silver, and not to be compared with the gold coin.'
+					]
+				)
+			)
 		]
 	},
 	{
@@ -4232,6 +4252,26 @@ export const HISTORIES: History[] = [
 					'McCusker, J. J. (1978). Money and Exchange in Europe and America, 1600–1775: A Handbook. Chapel Hill: University of North Carolina Press, p. 282',
 					'https://archive.org/details/moneyexchangeine0000mccu',
 					'From 1727 till 1775, and well beyond that year, the par of exchange for the French colonies (other than Canada) was 150 livres colonial currency per 100 livres tournois.'
+				)
+			),
+			fr(
+				read(
+					'Moreau de Saint-Méry, Loix et constitutions des colonies françoises de l’Amérique sous le Vent, vol. 6, p. 143: the administrators’ ordinance of 10 July 1781',
+					'https://archive.org/details/loixetconstituti06fran/page/n162',
+					[
+						'Étant informés qu’il s’introduit journellement dans les différens Quartiers de la Colonie un grand nombre de petite monnoie d’argent sous le nom d’Escalins ou demi-Escalins coupés, qui n’ont ni poids ni forme régulière',
+						'Que toutes les pièces d’argent coupées et désignées sous le nom de Piastres, demi-Piastres, double-Escalins, Escalins et demi-Escalins, n’auront plus cours dans cette Colonie, à commencer du jour de la publication de la présente, et ne seront réputées que comme matière ou marchandises.'
+					]
+				)
+			),
+			fr(
+				read(
+					'Moreau de Saint-Méry, Loix et constitutions des colonies françoises de l’Amérique sous le Vent, vol. 6, p. 148: the ordinance of 13 July 1781, three days later',
+					'https://archive.org/details/loixetconstituti06fran/page/n167',
+					[
+						'Il sera de plus frappé sur le bord de chacune de ces pièces ainsi arrondies, le Poinçon de la Colonie par le Garde-Poinçon des Orfèvres.',
+						'Ces Escalins et demi-Escalins ainsi arrondis, et mis à leur véritable valeur, auront cours dans la Colonie, de manière cependant que personne ne pourra donner ou recevoir plus de quatre de chacune de ces pièces dans toute espèce de payemens ou d’achats, à quelque prix qu’ils se montent.'
+					]
 				)
 			),
 			en(
@@ -8921,6 +8961,17 @@ export const HISTORIES: History[] = [
 				doc('enwiki-algerian-dinar', [
 					'In 1964, coins in denominations of 1, 2, 5, 10, 20 and 50 centimes, and 1 dinar were introduced, with the 1, 2 and 5 centimes struck in aluminium, the 10, 20 and 50 centimes in aluminium bronze and the 1 dinar in cupro-nickel. The obverses showed the emblem of Algeria, while the reverses carried the values in Eastern Arabic numerals.'
 				])
+			),
+			fr(
+				read(
+					'TSA (Algiers), “L’histoire de l’évolution des billets de banque algériens”, 8 November 2022 (from an interview with Abderrahmane Ammour, who ran the bank’s printing works from 1964 to 2009)',
+					'https://www.tsa-algerie.com/lhistoire-de-levolution-des-billets-de-banque-algeriens/',
+					[
+						'Les tout premiers billets de banque algériens émis en remplacement des billets français sont ceux du 10 avril 1964. Pour des raisons de délais, ce sont des maquettes préparées avant l’indépendance qui ont été utilisées et sur lesquelles la Banque centrale d’Algérie a remplacé les textes et les valeurs par ceux qui figurent actuellement. Le recto était en arabe et le verso en français.',
+						'La première émission de billets de banque faite par les cadres algériens a eu lieu entre 1970 et 1973. M. Ammour a engagé un illustre artiste pour la conception : M’hamed Issiakhem.',
+						'En 1975, le fameux billet vert de 50 dinars est sorti. C’est le premier entièrement arabisé.'
+					]
+				)
 			)
 		]
 	},
@@ -9166,6 +9217,15 @@ export const HISTORIES: History[] = [
 	{
 		id: 'ARP',
 		excerpts: [
+			en(
+				read(
+					'“[No headline]”. The Christian Science Monitor, 1 June 1983',
+					'https://www.csmonitor.com/1983/0601/060128.html',
+					[
+						'Inflation-hit Argentina changes its currency today (June 1), knocking four zeroes off the old peso. Old pesos will be traded in for new ones at the rate of 10,000 to 1. One dollar is now worth 8.1 of the new currency.'
+					]
+				)
+			),
 			en(
 				doc(
 					'enwiki-argentine-peso-1983-1985',
@@ -12646,6 +12706,16 @@ export const HISTORIES: History[] = [
 	{
 		id: 'VND',
 		excerpts: [
+			{
+				lang: 'vi',
+				cite: read(
+					'Hà Minh Thảo, “Ba lần đổi tiền”, Radio Free Asia, 24 April 2015 (the author worked for a private firm at the time)',
+					'https://www.rfa.org/vietnamese/SpecialTopic/40years-april30/change-money-haminhthao-04242015124546.html',
+					[
+						'Ngày 12-9-1985, báo Tuổi Trẻ đăng tại trang nhất: ‘Bẻ gãy thủ đoạn tung tin đổi tiền của gian thương’và đã viết: ‘Với sự tăng cường hiệu lực của bộ máy chuyên chính vô sản mọi hậu quả tin đồn phải được thanh toán triệt để’. Thế rồi, sáng 14.09.1985, hệ thống loa phóng thanh đường phố loan tin Đổi Tiền.'
+					]
+				)
+			},
 			en(
 				wiki('Vietnamese đồng', [
 					'On 14 September 1985, the dong was revalued again, with one new dong worth 10 old dong. At that time, Vietnamese economists believed that revaluing the currency would increase its value, but it turned out to have the opposite effect: savings of many people were wiped out, the currency experienced unprecedentedly heavy inflation that peaked at 700% in September 1986 and prices skyrocketed.'

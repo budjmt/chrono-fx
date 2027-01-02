@@ -8205,3 +8205,18 @@ Successors for the ended currencies that had none, predecessors where a source n
 the currencies' histories (`held.ts` looks them up); the others are English Wikipedia articles, quoted. Ratios marked derived are the two
 currencies' values in this app's data. Nothing converts through these links. Choices and limits:
 [report](investigations/R-199-lineage-gaps/REPORT.md).
+
+## Six short pages: cut coins in Saint-Domingue, and a Persian drachm in Ceylon (2027-01-02, R-128)
+
+| Page    | Added                                                                                                | Read                      |
+| ------- | ---------------------------------------------------------------------------------------------------- | ------------------------- |
+| `X-HTL` | The ordinances of 10 and 13 July 1781 against cut silver, then for rounding and stamping it          | Page images, pp. 143, 148 |
+| `X-XSN` | Cosmas, about 547: a Roman and a Persian compare their kings' coins in Ceylon                        | Page image, p. 369        |
+| `X-XVT` | The Visigothic Code's law against refusing a good solidus or tremissis                               | Page image, p. 262        |
+| `ARP`   | The Christian Science Monitor on the day of the change, 1 June 1983                                  | The paper's site          |
+| `DZD`   | The printing works' former head on the first notes, whose designs were older than independence       | TSA's site                |
+| `VND`   | Tuổi Trẻ denies the rumour of an exchange on 12 September 1985; loudspeakers announce it on the 14th | Radio Free Asia's site    |
+
+- **`X-XSN`:** Cosmas calls the Persian coin a "miliarision", a Roman name for a silver coin. The story came to him from the Roman merchant.
+- **`X-XVT`:** the code marks this law "ancient" and names no king for it. The page quotes Scott's translation.
+- **Searched without result:** The Herald (Harare) on Rhodesia's change of 1970 and the Algerian gazette of 10 April 1964 refuse scripts; Brazil's Medida Provisória 32 and Kenya's legal notice 253 of 1966 didn't load. The Kenyan pages that opened (Kenya Bankers Association, The Star) add little to the `KES` page.
