@@ -16598,6 +16598,11 @@ const parthian = (
 	],
 	source: PARTHIAN_SILVER
 });
+const VOLOGASES_VI = read(
+	'Alram, M., & Gyselen, R. (2003). Sylloge Nummorum Sasanidarum I: Ardashir I. – Shapur I. Vienna: Austrian Academy of Sciences, p. 162',
+	'https://austriaca.at/0xc1aa5572%200x000587f7.pdf',
+	'erbrachten einen Silbergehalt von 70,2 bis 73,5% (±3,0 rel.%)'
+);
 /** The drachm's silver by reign: 3.9 g at first, 2.3 g at the end. */
 const PARTHIAN_STANDARDS: Standard[] = [
 	{
@@ -16674,7 +16679,21 @@ const PARTHIAN_STANDARDS: Standard[] = [
 		[2.62, 2.47, 2.83],
 		'C'
 	),
-	parthian([191, 224], 'The last kings', 7, [3.71, 62], [2.33, 2.15, 2.4], 'D')
+	{
+		years: [191, 224],
+		grams: 2.33,
+		low: 2.15,
+		high: 3.71 * 0.735,
+		tier: 'D',
+		how: 'The last kings: seven drachms with a median weight of 3.71 g and 62% silver. The median of each coin’s own silver is 2.33 g, and half of them hold 2.15–2.40 g (derived). Three more, of Vologases VI, read 70.2–73.5% at the surface, which would be up to 2.73 g.',
+		cites: [
+			GORDUS(
+				'The measured silver contents of 194 Parthian drachms are displayed on the enclosed graph, sorted by the approximate year of the coinage.'
+			),
+			VOLOGASES_VI
+		],
+		source: PARTHIAN_SILVER
+	}
 ];
 const KARSHAPANA_STANDARDS: Standard[] = [
 	{

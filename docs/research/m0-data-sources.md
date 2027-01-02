@@ -6349,10 +6349,11 @@ Each value is the median, over a reign's coins, of weight times silver (derived)
 | 40–50       | Vardanes I, Gotarzes II                   | 14    | 3.64      | 74.9      | 2.81      | 2.69–2.84 | C    |
 | 51–104      | Vologases I to Pacorus II                 | 12    | 3.60      | 69.5      | 2.44      | 2.25–2.64 | C    |
 | 105–190     | Mithridates IV, Vologases IV, Osroes II   | 23    | 3.74      | 73.1      | 2.62      | 2.47–2.83 | C    |
-| 191–224     | The last kings                            | 7     | 3.71      | 62.0      | 2.33      | 2.15–2.40 | D    |
+| 191–224     | The last kings                            | 7     | 3.71      | 62.0      | 2.33      | 2.15–2.73 | D    |
 
 - **Why the neutron figures.** They are near Caley's chemistry: 92.2% against 91.7% for Mithridates I, 74.9% against 77.6% for Gotarzes II. Gordus's other method, from a streak of metal, reads 4–22 points higher, by reign.
 - **Orodes II** has no good neutron figures. His value is the median of 144 coins of one hoard, which Caley measured in another way.
+- **The last kings, checked 2027-01-02.** Three drachms of Vologases VI in Vienna read 73.5, 71.3 and 70.2% silver by X-ray ([_Sylloge Nummorum Sasanidarum_ I](https://austriaca.at/3224-7inhalt), pp. 78 and 162), against the 62% median of Gordus's seven coins. The value stays at 2.33 g: Gordus's neutrons go through the whole coin, and X-rays read only the surface, where silver can be enriched. The range now reaches 2.73 g (3.71 g at 73.5%, derived). Gordus also found 61% in a drachm of Ardashir I as king of Fars, on the Parthian model (p. 162).
 - **Against an older view.** [Alram](https://www.kavehfarrokh.com/iranica/parthian-era/professor-m-alam-parthian-coinage/) has weight and fineness almost unchanged for four centuries outside the north-eastern mints. The coins measured don't bear that out.
 - **Limits.** The kings are those of Sellwood (1971), and some types have since been given to others. Collections favour good coins. Phraates II's one assay by Caley, 70.9%, is below Gordus's.
 - **Links** that compare silver were worked out again: Babylonian shekel, Seleucid drachm and Sasanian drachm. The Sasanian held about 1.7 times the last Parthian (1.4 since 2027-01-01, with [its silver by reign](#the-sasanian-drachms-silver-by-reign-2027-01-01-r-184)).
@@ -6516,7 +6517,7 @@ The same team's statistical study (_Motale'at-e Bastanshenasi_ 7, 2015) prints a
 - **Ardashir's first coins, as king of Fars** (before 224), were at 61%, on the Parthian model (Alram). They are outside the currency's years.
 - **Checked against:** 26 coins by X-ray in Khademi Nadooshan and Khazaie (2011), Table 2, 15 of Peroz by PIXE ([Sodaei and Agha-Aligol 2026](https://doi.org/10.36868/ejmse.2026.11.03.221), 84.97–97.33%), and Jozi and Saadatmehr (2024). These are surface readings and run from about 72% up. One is lower on average: 66 Sasanian coins at 86.43% (Oliaiy and others 2015). Corrosion and the copper at a coin's surface can lower such a reading, as with Khusrau II's coins above, so Gordus's whole-coin figures were preferred.
 - **Trieste's coins:** [Marussi and others (2024)](https://doi.org/10.1016/j.culher.2024.10.007), _Journal of Cultural Heritage_ 70, pp. 381–387, measured 29 drachms of 499–628 at the surface by X-ray: over 90% silver in nearly all, and Khusrau I's slightly lower than Kavad I's and Hormizd IV's, as here. Khusrau II's coins marked "afid" have over 99.8%, all but one of six. It prints no table of silver.
-- **Not read:** the Encyclopaedia Iranica's "Sasanian coinage", which refused the request.
+- **Not read:** the Encyclopaedia Iranica's "Sasanian coinage", which refused the request. Gordus, "Non-destructive analysis of Parthian, Sasanian, and Umayyad silver coins", in _Near Eastern Numismatics, Iconography, Epigraphy and History_ (Beirut, 1974), pp. 141–162: no copy online was found on 2027-01-02. The volume's notes cite its figs. 4 and 9, and it may print more than the report of 1972 (OUTREACH.md).
 - **Links:** 1.4 Parthian drachms to the Sasanian in 224 (was 1.7), and 0.76 Sasanian drachm to the dirham of 698 (was 0.70).
 
 ## The yearly rebuild (2027-01-01, R-183)

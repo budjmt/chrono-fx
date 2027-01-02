@@ -8687,7 +8687,7 @@ P3 · Suited to: any · Origin: user questions of 2027-01-01 · No brief
 
 - **Parthian silver before Mithridates I:** one assay, of a coin whose king is in doubt, now supported by five coins measured in Tehran (2015). That study doesn't say which sample is which king's, though the order of its table shows it nearly, so it stays D. The same coins' first publication, Oliaiy and others (1999), _International Journal of PIXE_ 9, pp. 495–500, would settle it: a copy is needed (OUTREACH.md).
 
-**The Sasanian drachm, done 2027-01-01 (Claude Code):** [its silver by reign](m0-data-sources.md#the-sasanian-drachms-silver-by-reign-2027-01-01-r-184), 3.3–4.0 g, C and D, in place of 4 g throughout. Still open: Gordus's figures as a table (his article of 1972 with Bacharach has none).
+**The Sasanian drachm, done 2027-01-01 (Claude Code):** [its silver by reign](m0-data-sources.md#the-sasanian-drachms-silver-by-reign-2027-01-01-r-184), 3.3–4.0 g, C and D, in place of 4 g throughout. Still open: Gordus's figures as a table. His article of 1972 with Bacharach has none; his chapter of 1974 was not found online (OUTREACH.md).
 
 **Settled 2027-01-01 (Claude Code):** Tyre's silver fell between 395 and 358 BCE, [from 98–99% to 66%](m0-data-sources.md#three-dead-ends-tried-again-2027-01-01-r-182-r-184). The shekel of 450–394 BCE was corrected.
 
