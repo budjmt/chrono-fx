@@ -1623,10 +1623,20 @@ function buildMonthly(
 			const ms = curated.flatMap((r) => [...r.values.keys()]).sort((a, b) => a - b);
 			ep.ratesOnly = true;
 			ep.months = [monthText(ms[0]!), monthText(ms.at(-1)!)];
-			for (const { currency, source, values, tier, note } of curated) {
+			for (const { currency, source, values, hub, tier, note, market } of curated) {
 				const out = fxOut.get(currency) ?? new Map<number, MonthPoint>();
-				for (const [m, value] of values)
-					out.set(m, { value, source, tier, ...(note ? { note } : {}) });
+				for (const [m, printed] of values) {
+					const y = monthAt(m).year;
+					const perDollar = hub ? fxPoints.get(hub)?.get(y)?.value : 1;
+					if (perDollar === undefined) throw new Error(`${currency} ${y}: no rate for ${hub}`);
+					out.set(m, {
+						value: printed * perDollar,
+						source,
+						tier,
+						...(note ? { note } : {}),
+						...(market ? { market } : {})
+					});
+				}
 				fxOut.set(currency, out);
 			}
 			report.push(`${e} ${ep.from}–${ep.to}: exchange rates only, ${ms.length} months`);

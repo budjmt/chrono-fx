@@ -134,6 +134,17 @@ describe('golden: months', () => {
 		expect(run(1, 'X-SUA@1922-04', 'USD@1922', 'cti')).toMatchObject({ tier: 'D' });
 	});
 
+	it('Primorye 1920 by month: printed in roubles to the yen, not the dollar (Pogrebetsky 1924, pp. 90, 128)', () => {
+		const at = (id: string, when: string) => run(1, `JPY@${when}`, `${id}@${when}`, 'cti');
+		for (const [when, perYen] of [
+			['1920-06', 19.12],
+			['1920-08', 84.22],
+			['1920-11', 1938],
+			['1920-12', 1760]
+		] as const)
+			near(amount(at('X-RUP', when)), perYen, 1e-3);
+	});
+
 	it('Chita and the Far Eastern Republic 1920–21, rates without prices (Pogrebetsky 1924; R-096, 2026-12-25)', () => {
 		const at = (id: string, when: string) => run(1, `USD@${when}`, `${id}@${when}`, 'cti');
 		// Roubles to the gold rouble, taken to the dollar by their gold.
