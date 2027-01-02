@@ -5645,6 +5645,26 @@ export const BOOKS = {
 		file: '.cache/research/R-174/ge2/wp9965.pdf',
 		offset: 1
 	},
+	'klovland-2004': {
+		citation:
+			'Klovland, J. T. (2004). Historical exchange rate data 1819–2003. In Historical Monetary Statistics for Norway 1819–2003 (Norges Bank Occasional Papers 35), chapter 7',
+		url: 'https://www.norges-bank.no/globalassets/upload/hms/pdf/hmsi_chapter7.pdf',
+		file: '.cache/research/R-174/gap3/no7.pdf',
+		offset: -288
+	},
+	'skrabo-2010': {
+		citation: 'Škrabo, I. (2010). Posljednje novčanice SFR Jugoslavije. Numizmatičke vijesti 63',
+		url: 'https://hrcak.srce.hr/file/344665',
+		file: '.cache/research/R-174/gap3/hrcak.pdf',
+		offset: -162
+	},
+	'cribb-1981': {
+		citation:
+			'Cribb, R. (1981). Political Dimensions of the Currency Question, 1945–1947. Indonesia 31',
+		url: 'https://hdl.handle.net/1813/53717',
+		file: '.cache/research/R-174/gap3/cribb1981.pdf',
+		offset: -112
+	},
 	'wb-fsu-handbook-1996': {
 		citation: 'World Bank (1996). Statistical Handbook 1996: States of the Former USSR',
 		url: 'https://documents1.worldbank.org/curated/en/849321468753273923/pdf/multi0page.pdf',

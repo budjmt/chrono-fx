@@ -10712,6 +10712,51 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://web.archive.org/web/20101221230231/http://www.nbg.gov.ge/uploads/exchangeratesunglisurad/official_daily_exchange_rates_19932000eng.xls'
 		}
 	},
+	'skrabo-2010': {
+		id: 'skrabo-2010',
+		name: 'Škrabo (2010), The last banknotes of the SFR Yugoslavia: the Croatian dinar’s first value, 1991',
+		url: 'https://hrcak.srce.hr/file/344665',
+		license: 'Open access at Hrčak; figures cited',
+		ref: {
+			type: 'article',
+			author: 'Škrabo, Ivan',
+			date: '2010',
+			title: 'Posljednje novčanice SFR Jugoslavije',
+			container: 'Numizmatičke vijesti 63',
+			detail: 'p. 165',
+			url: 'https://hrcak.srce.hr/file/344665'
+		}
+	},
+	'cribb-1981': {
+		id: 'cribb-1981',
+		name: 'Cribb (1981), Political Dimensions of the Currency Question, 1945–1947: the Republic’s rupiah in Jakarta',
+		url: 'https://hdl.handle.net/1813/53717',
+		license: 'Open access at Cornell eCommons; figures cited',
+		ref: {
+			type: 'article',
+			author: 'Cribb, Robert',
+			date: '1981',
+			title: 'Political Dimensions of the Currency Question, 1945–1947',
+			container: 'Indonesia 31',
+			detail: 'p. 133',
+			url: 'https://hdl.handle.net/1813/53717'
+		}
+	},
+	'mk-nbrm-1993': {
+		id: 'mk-nbrm-1993',
+		name: 'National Bank of the Republic of Macedonia, Annual Report 1993: the denar’s rate at the start of 1993',
+		url: 'https://www.nbrm.mk/WBStorage/Files/annual_report_1993.pdf',
+		license: 'Central bank publication; figures cited',
+		ref: {
+			type: 'report',
+			author: 'National Bank of the Republic of Macedonia',
+			date: '1994',
+			title: 'Annual Report 1993',
+			container: 'National Bank of the Republic of Macedonia',
+			detail: 'pp. 30 and 32',
+			url: 'https://www.nbrm.mk/WBStorage/Files/annual_report_1993.pdf'
+		}
+	},
 	'imf-wp-1999-65': {
 		id: 'imf-wp-1999-65',
 		name: 'Wang, The Georgian Hyperinflation and Stabilization, IMF Working Paper 99/65, table 5 and chart 2, pp. 25 and 31',
@@ -11242,9 +11287,9 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'norges-bank-fx': {
 		id: 'norges-bank-fx',
-		name: 'Norges Bank, Historical exchange rates, yearly averages (from 1819)',
+		name: 'Norges Bank, Historical exchange rates (from 1819)',
 		url: 'https://www.norges-bank.no/globalassets/upload/hms/data/fx.xlsx',
-		license: 'Norges Bank; two figures cited with attribution',
+		license: 'Norges Bank; figures cited with attribution, as it asks',
 		ref: {
 			type: 'report',
 			author: 'Klovland, J. T.',
@@ -11252,7 +11297,7 @@ export const SOURCES: Record<string, Source> = {
 			title: 'Historical exchange rate data 1819–2003',
 			container:
 				'Norges Bank, Historical Monetary Statistics for Norway 1819–2003 (Occasional Papers 35)',
-			detail: 'chapter 7, table A3',
+			detail: 'chapter 7, tables A1 and A3',
 			url: 'https://www.norges-bank.no/globalassets/upload/hms/data/fx.xlsx'
 		}
 	},

@@ -643,6 +643,24 @@ export const CONTEXT: Record<
 		context:
 			'The National Bank of Georgia’s official rate for each day from 7 August 1993. August 1993 is averaged from it; the later months were checked against it.'
 	},
+	'skrabo-2010': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A collector’s article on Yugoslavia’s last notes. It gives the value Croatia set for its dinar on introducing it in December 1991, in German marks, and what exchange offices asked for a mark in the months before.'
+	},
+	'cribb-1981': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A historian’s study of the rival moneys of Java after 1945, from Dutch archives. It follows the Republic’s rupiah against Dutch guilders at one Jakarta money-changer’s, from its issue in October 1946 to July 1947.'
+	},
+	'mk-nbrm-1993': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The central bank’s own report. It has the official rate at the start of 1993, and says the parallel one was far higher, but not by how much. 1992 is worked out from it and the first rate of April 1992.'
+	},
 	'imf-wp-1999-65': {
 		group: 'fx',
 		tier: 'D',
@@ -3169,7 +3187,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'B',
 		context:
-			'Norway’s krone to the dollar in 1914 and 1945, the central bank’s averages for years the other sources leave out. Oslo quoted the dollar from September 1914.'
+			'What the pound cost at the Christiania exchange each month from April 1819, which gives Norway’s speciedaler to 1874, and the krone to the dollar in 1914 and 1945. Oslo quoted the dollar from September 1914.'
 	},
 	'michel-1959': {
 		group: 'fx',

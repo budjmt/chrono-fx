@@ -1789,6 +1789,14 @@ const PERU_SOLES: Peg[] = [
 		'Derived: 26.13 paper soles to the silver sol, which was 34.71 pence. In October 1886 the official rate was 25.50 and the free one 33.33.',
 		bcrpSeries('CD12047DA', bcrpRow(1886, 26.13))
 	),
+	solPeg(
+		'X-PEB',
+		1887,
+		34.56 / 26.13,
+		'D',
+		'An estimate: 1886’s 26.13 paper soles to the silver sol, carried to the notes’ last year, as no figure for it was found.',
+		bcrpSeries('CD12047DA', bcrpRow(1886, 26.13))
+	),
 	...[1875, 1876, 1877, 1878, 1879]
 		.map((y) => [y, PENCE_PER_PAPER_SOL[y]!, PAPER_PER_SILVER_SOL[y]!] as const)
 		.map(([y, paper, agio]) =>
@@ -6959,18 +6967,7 @@ export const FX_PEGS: Peg[] = [
 			'the Macau pataca fluctuated with the value of silver, just like the Hong Kong unit.'
 		])
 	},
-	{
-		id: 'X-NOR',
-		to: 'X-DKR',
-		ratio: 0.5,
-		years: [1819, 1874],
-		tier: 'C',
-		note: 'Derived from a fixed rate. Norway kept the specie daler of 25.28 g of fine silver, renamed the speciedaler in 1816; Denmark’s rigsbankdaler of 1813 was half of it (96 skilling to 192), and the krone of 1875 replaced them at the same proportion (a quarter of a speciedaler, half a rigsdaler). Notes and coin did not always trade at this par.',
-		cite: wiki('Danish rigsdaler', [
-			'96 skilling made one rigsbankdaler and 192 skilling made one Rigsdaler specie of 25.28 g fine silver.',
-			'An equal valued krone/krona of the monetary union replaced the three currencies at the rate of 1 krone/krona'
-		])
-	},
+
 	{
 		id: 'CHF',
 		to: 'X-FRR',

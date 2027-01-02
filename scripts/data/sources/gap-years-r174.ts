@@ -14,7 +14,18 @@
  * drachma 1942–44, the baht 1946–47, the tögrög 1929–42, and estimates between known years.
  */
 import { SOVEREIGN_GOLD } from './older-inflations.js';
-import { book, citeText, doc, factbook, read, wiki, type Citation } from '../cite.js';
+import {
+	book,
+	butlin1953,
+	citeText,
+	doc,
+	factbook,
+	mccullough1983,
+	novaScotia1864,
+	read,
+	wiki,
+	type Citation
+} from '../cite.js';
 import type { CurrencyId, Tier } from '../../../src/lib/domain/types.js';
 
 interface CrossRate {
@@ -3152,10 +3163,13 @@ const YEN_ZONE_1942: CrossRate[] = [
 ];
 /** Korea's and Taiwan's yen, equal to Japan's and changed for it at par: the yen's own estimates. */
 const COLONIAL_YEN: CrossRate[] = (['X-KRY', 'X-TWY'] as const).flatMap((id) =>
-	R174_YEN.filter((p) => p.year < 1945).map((p) => ({
+	R174_YEN.filter((p) => p.year <= 1945).map((p) => ({
 		...p,
 		id,
-		note: `The yen’s own estimate, as Japan kept this money equal to it. ${NOT_DEALT_AT} The yen’s comes from black-market food prices in Japan, and could be several times out. Official prices here rose far less, but Japan’s wartime controls held them down.${id === 'X-TWY' ? ` At the end of 1944 rice cost 5 yen a shō (about 1.8 litres) on Taipei’s black market, 12 times its official price (derived). ${cited(TAIPEI_RICE)}` : ''}`
+		note:
+			p.year === 1945
+				? `The yen’s own estimate for the whole year, though Japan’s rule here, which kept this money equal to the yen, ended in 1945. It comes from black-market food prices in Japan, and could be several times out. ${NOT_DEALT_AT}`
+				: `The yen’s own estimate, as Japan kept this money equal to it. ${NOT_DEALT_AT} The yen’s comes from black-market food prices in Japan, and could be several times out. Official prices here rose far less, but Japan’s wartime controls held them down.${id === 'X-TWY' ? ` At the end of 1944 rice cost 5 yen a shō (about 1.8 litres) on Taipei’s black market, 12 times its official price (derived). ${cited(TAIPEI_RICE)}` : ''}`
 	}))
 );
 /**
@@ -3266,7 +3280,786 @@ const OCCUPIED_CITES = [
 	TAIPEI_RICE
 ];
 
+// ── Years the converter still said had no rate (2027-01-01) ───────────────────
+// Found by asking the app's own converter for every national currency and year since 1793.
+/** Of points on a line, the average up to the last: rates read on dated days. */
+const overDays = (points: readonly (readonly [day: number, rate: number])[]) =>
+	points.slice(1).reduce((sum, [d, r], i) => {
+		const [d0, r0] = points[i]!;
+		return sum + ((r + r0) / 2) * (d - d0);
+	}, 0) /
+	(points.at(-1)![0] - points[0]![0]);
+
+const KLOVLAND = [
+	book('klovland-2004', 292, 'have been multiplied by four'),
+	book('klovland-2004', 304, 'Table A1. Exchange rates monthly 1819 - 1914')
+];
+/** Speciedaler to the pound, 1819–74: each year's average of the month-ends, a quarter of the printed figure. */
+export const SPECIEDALER = [
+	...[6.124, 6.6672, 7.9794, 8.9855, 7.6211, 6.4672, 4.9459, 5.8461, 6.1083, 6.169, 6.2034, 6.1626],
+	...[
+		6.0872, 6.3315, 6.0519, 5.422, 5.1445, 5.0445, 5.0657, 5.1537, 4.9813, 4.7244, 4.4488, 4.4806
+	],
+	...[4.6575, 4.6039, 4.5544, 4.5599, 4.5316, 4.6035, 4.6382, 4.5853, 4.5247, 4.5612, 4.39, 4.3968],
+	...[4.4723, 4.4861, 4.464, 4.4609, 4.4326, 4.4361, 4.4854, 4.475, 4.466, 4.4646, 4.4736, 4.4788],
+	...[4.4944, 4.5372, 4.5387, 4.5019, 4.4882, 4.4988, 4.5161, 4.5323]
+];
+const NORWAY: CrossRate[] = SPECIEDALER.map((ratio, i) => ({
+	id: 'X-NOR',
+	to: 'GBP',
+	year: 1819 + i,
+	ratio,
+	tier: 'B',
+	source: 'norges-bank-fx',
+	note: `What a pound cost at the Christiania exchange: the average of the ${i ? 'month-ends' : 'month-ends from April, when quotations began'} (derived), and the pound’s rate to the dollar.${i < 23 ? ' Until April 1842 the notes couldn’t be changed for silver at their face, and were worth less than it: 45% of it in July 1822.' : ''} ${cited(...KLOVLAND)}`
+}));
+
+const MOLDOVA_TABLE = book('wb-fsu-handbook-1996', 373, [
+	'TABLE 7-1. Price indices and exchange rates',
+	'MOLDOVA'
+]);
+const TURKMEN_TABLE = book('wb-fsu-handbook-1996', 465, [
+	'TABLE 7-1. Price indices and exchange rates',
+	'TURKMENISTAN'
+]);
+const TURKMEN_START = book(
+	'imf-areaer-1994',
+	522,
+	'at the conversion rate of manat 1 to Russian ruble 500, and the official exchange rate was set at manat 2 per US$1'
+);
+/** Lei to the dollar, January to November 1993; the coupon was a thousandth of a leu. */
+export const MOLDOVA_1993 = [0.5, 0.6, 0.7, 0.8, 0.9, 1.1, 1.0, 1.2, 1.4, 2.2, 3.4];
+const ZAGREB_1991 = [
+	book('skrabo-2010', 165, 'utvrđena na 55 hrvatskih dinara za 1 njemačku marku'),
+	book('skrabo-2010', 165, 'na 48-50 u prosincu te 1991. godine')
+];
+const DENAR_PEG = wiki('Macedonian denar', [
+	'The denar was introduced with a fixed exchange rate of 360 denars to the Deutsche Mark',
+	'There was a devaluation in October 1992 and change to the basket peg, new devaluation in December 1992'
+]);
+const DENAR_1993 = book(
+	'mk-nbrm-1993',
+	32,
+	'an increase from Denar 7.6556, at the beginning of the year'
+);
+const DENAR_PARALLEL = book(
+	'mk-nbrm-1993',
+	30,
+	'the existence of parallel exchange rate, significantly higher than the official'
+);
+/** The mark's monthly averages to the dollar, May to December 1992 (BIS). */
+const MARKS_1992 = [1.6207, 1.5742, 1.4903, 1.4516, 1.447, 1.4829, 1.5873, 1.5814];
+/** 360 to the mark to September; then midway between 360 and the 765.56 (old denars) of January 1993. */
+export const DENARS_1992 = mean(
+	MARKS_1992.map((m, i) => m * (i < 5 ? 360 : Math.sqrt(360 * 765.56)))
+);
+const WON_2009 = book('kdi-2024-06', 105, ['1,200', '2,500', '3,824']);
+const CRIBB = book('cribb-1981', 133, [
+	'dropped during its first week of official circulation from f.5.00',
+	'par with the NICA-guilder and still sinking'
+]);
+/** Dutch guilders to the Republic's rupiah at a Jakarta money-changer's: day of the run, and the rate. */
+export const RUPIAH_1946 = overDays([
+	[0, 5],
+	[7, 2],
+	[32, 1.5],
+	[62, 1]
+]);
+export const RUPIAH_1947 = overDays([
+	[0, 1],
+	[45, 0.85],
+	[81, 0.5],
+	[181, 0.3]
+]);
+const silver = (grams: number) => 31.1034768 / grams;
+const NO_LATER = 'No rate was found for these years';
+const PROBED: CrossRate[] = [
+	...NORWAY,
+	{
+		id: 'MDC',
+		to: 'USD',
+		year: 1993,
+		ratio: 1000 * mean(MOLDOVA_1993),
+		tier: 'D',
+		source: 'wb-fsu-1996',
+		note: `The average of the months from January to November, when the leu replaced the coupon at 1,000 to one (derived). A dollar went from about 500 coupons to 3,400. ${cited(MOLDOVA_TABLE)}`
+	},
+	{
+		id: 'MDL',
+		to: 'USD',
+		year: 1993,
+		ratio: 3.7,
+		tier: 'D',
+		source: 'wb-fsu-1996',
+		note: `December’s average: the leu was introduced on 29 November. ${cited(MOLDOVA_TABLE)}`
+	},
+	{
+		id: 'TMM',
+		to: 'USD',
+		year: 1993,
+		ratio: 2,
+		tier: 'D',
+		source: 'wb-fsu-1996',
+		note: `The official rate in November and December, set when the manat was introduced on 1 November. By the next April it was 33.5. ${cited(TURKMEN_TABLE, TURKMEN_START)}`
+	},
+	{
+		id: 'HRD',
+		to: 'USD',
+		year: 1991,
+		ratio: 55 * 1.567,
+		tier: 'D',
+		source: 'skrabo-2010',
+		note: `For December, as the dinar was introduced on the 23rd: Croatia set it at 55 to the German mark, and a dollar was 1.567 marks (derived). It was changed at par for Yugoslavia’s dinars, of which exchange offices had asked 48 to 50 for a mark that month. ${cited(...ZAGREB_1991)}`
+	},
+	{
+		id: 'MKN',
+		to: 'USD',
+		year: 1992,
+		ratio: DENARS_1992,
+		tier: 'D',
+		source: 'mk-nbrm-1993',
+		note: `An estimate of the official rate from May: 360 denars to the German mark, and from the devaluations of October and December midway between that and January 1993’s 765.56, with the mark’s monthly rate to the dollar (derived). The parallel rate was far higher, by how much isn’t said. ${cited(DENAR_PEG, DENAR_1993, DENAR_PARALLEL)}`
+	},
+	{
+		id: 'KPW',
+		to: 'USD',
+		year: 2009,
+		ratio: 38.24,
+		tier: 'D',
+		source: 'kdi-2024-06',
+		note: `What a dollar cost on the market in October 2009, 3,824 old won, at the 100 to 1 of the currency reform that began on 30 November (derived). The new won fell fast: a year later a dollar cost over 1,000. ${cited(WON_2009)}`
+	},
+	{
+		id: 'X-PLB',
+		to: 'USD',
+		year: 1945,
+		ratio: 270,
+		tier: 'D',
+		source: 'pl-official-fx',
+		note: 'What a dollar cost on Warsaw’s open market in October 1945, the only figure found for the year. No official rate was set until April 1946, at 100. Source: Federal Reserve, Review of Foreign Developments no. 37.'
+	},
+	...(
+		[
+			[
+				1946,
+				RUPIAH_1946,
+				'from its issue at the end of October to December, when it fell from 5 guilders to 1'
+			],
+			[
+				1947,
+				RUPIAH_1947,
+				'from January to July, when it fell from 1 guilder to 0.30; no later figure was found'
+			]
+		] as const
+	).map(([year, guilders, when]): CrossRate => ({
+		id: 'X-IDP',
+		to: 'NLG',
+		year,
+		ratio: 1 / guilders,
+		tier: 'D',
+		source: 'cribb-1981',
+		note: `The Republic of Indonesia’s rupiah at the largest money-changer’s in Jakarta: an average of ${Number(guilders.toPrecision(2))} guilders of the returning Dutch administration, ${when} (derived). Those guilders are taken at their official par with the Netherlands’, which few could deal at. Rates differed from region to region. ${cited(CRIBB)}`
+	})),
+	...[1810, 1811, 1812].map((year): CrossRate => ({
+		id: 'NLG',
+		to: 'GBP',
+		year,
+		ratio: Math.sqrt((2.358 / 0.2189) * (2.396 / 0.2669)),
+		tier: 'D',
+		source: 'clio-gbp',
+		note: 'An estimate: no rate was found for 1810–1812, when the Netherlands was part of France, so it is taken midway between Clio Infra’s 10.8 guilders to the pound in 1809 and 8.98 in 1813 (derived).'
+	})),
+	{
+		id: 'NLG',
+		to: 'GBP',
+		year: 1801,
+		ratio: Math.sqrt((2.607 / 0.22) * (2.459 / 0.2231)),
+		tier: 'D',
+		source: 'clio-gbp',
+		note: 'An estimate: no rate was found for 1801, so it is taken midway between Clio Infra’s 11.9 guilders to the pound in 1800 and 11 in 1802 (derived).'
+	},
+	// By the silver or gold in the coin, where its own years (missing-currencies.ts, allen-unger.ts) leave gaps.
+	...(
+		[
+			[
+				'X-CHZ',
+				1793,
+				1820,
+				'XAG',
+				Math.sqrt(10.44 * 10.63),
+				'D',
+				'kelly-zurich',
+				'The gulden’s silver, taken midway between the 10.44 g of 1780 and the 10.63 g of 1821 (derived).'
+			],
+			[
+				'X-CHZ',
+				1822,
+				1850,
+				'XAG',
+				Math.sqrt(10.63 * 10.5),
+				'C',
+				'kelly-zurich',
+				'The gulden’s silver, taken midway between the 10.63 g of 1821 and the 10.5 g of 1851 (derived).'
+			],
+			[
+				'X-CHG',
+				1799,
+				1815,
+				'XAG',
+				2.138,
+				'D',
+				'kelly-geneva',
+				'The florin’s silver, 2.138 g, as before 1798. Geneva was part of France until 1813, and French money was legal there; the old money’s own rate wasn’t found.'
+			],
+			[
+				'X-ESB',
+				1809,
+				1849,
+				'XAG',
+				12.78,
+				'D',
+				'allen-unger-europe',
+				`${NO_LATER}: the lliura’s 12.78 g of silver in 1808 is carried on. It was money of account.`
+			],
+			[
+				'X-ESY',
+				1801,
+				1858,
+				'XAG',
+				16.23,
+				'D',
+				'allen-unger-europe',
+				`${NO_LATER}: the lliura’s 16.23 g of silver in 1770–1800 is carried on. It was money of account.`
+			],
+			[
+				'X-INP',
+				1793,
+				1799,
+				'XAG',
+				31.1034768 / Math.sqrt(2.77778 * 2.91368),
+				'D',
+				'wiki-goa-rupia',
+				'Taken at par with the Mughal rupee’s silver, midway between the years before and after (derived).'
+			],
+			[
+				'X-INH',
+				1818,
+				1818,
+				'XAU',
+				2.725,
+				'C',
+				'chalmers-1893',
+				'The star pagoda’s legal 2.725 g of fine gold, as in the years before. Madras changed its accounts to the rupee in 1818.'
+			],
+			[
+				'X-SVR',
+				1877,
+				1877,
+				'XAG',
+				31.1034768 / 11.059,
+				'D',
+				'young-1925',
+				'Taken as an eighth of a silver peso of 25 g at .900, as in the years before (derived).'
+			],
+			[
+				'X-PTI',
+				1793,
+				1800,
+				'XAU',
+				13.145 / 6400 / 1.25,
+				'D',
+				'wiki-portuguese-peca',
+				'The mainland real’s gold, 0.002054 g, at 1.25 island réis to the real (derived). The premium is an average.'
+			],
+			[
+				'X-NOR',
+				1816,
+				1818,
+				'XAG',
+				25.28,
+				'D',
+				'norges-bank-fx',
+				'The speciedaler’s legal 25.28 g of silver. Notes weren’t changed for it and were worth less, by how much wasn’t found: in April 1819, when quotations began, 18% less.'
+			]
+		] as const
+	).flatMap(([id, from, to, metal, grams, tier, source, note]) =>
+		Array.from({ length: to - from + 1 }, (_, i): CrossRate => ({
+			id,
+			to: metal as CurrencyId,
+			year: from + i,
+			ratio: silver(grams),
+			tier,
+			source,
+			note
+		}))
+	)
+];
+
+const SYDNEY_STERLING = butlin1953(
+	129,
+	'in February 1819 Store receipts were accepted for bills on the Treasury at par'
+);
+const CEYLON = (page: number, quote: string) => book('chalmers-1893', page, quote);
+const TIMOR_1976 = read(
+	'UN General Assembly, resolution 31/53 of 1 December 1976, as copied by the East Timor and Indonesia Action Network',
+	'https://etan.org/etun/genasRes.htm',
+	'Rejects the claim that East Timor has been integrated into Indonesia'
+);
+const PROBED_PEGS: Peg[] = (
+	[
+		[
+			'X-BZH',
+			'X-GTP',
+			1,
+			1894,
+			1894,
+			'B',
+			'The Guatemalan dollar was the standard from 1887, until the gold dollar replaced it that year.',
+			book('chalmers-1893', 145, 'the Guatemalan dollar was made the standard of value')
+		],
+		[
+			'X-TWY',
+			'X-TWL',
+			1,
+			1946,
+			1946,
+			'D',
+			'The Bank of Taiwan, by then under the Republic of China, replaced the yen one for one in May 1946 with what is now called the Old Taiwan dollar. This is that dollar’s rate for the months after.',
+			wiki('Old Taiwan dollar', 'replacement for the Taiwan yen at the rate of one to one')
+		],
+		[
+			'X-PAP',
+			'GBP',
+			1,
+			1927,
+			1927,
+			'B',
+			'One Palestine pound was one pound sterling.',
+			wiki('Palestine pound', '1:1 with sterling and divided into 1,000 mils')
+		],
+		[
+			'X-PAP',
+			'GBP',
+			1,
+			1948,
+			1949,
+			'C',
+			'One Palestine pound was one pound sterling. Its notes stayed in use after the Mandate ended in May 1948, until Israel’s pound, Jordan’s dinar and, in Gaza in 1951, Egypt’s pound replaced them.',
+			wiki('Palestine pound', [
+				'1:1 with sterling and divided into 1,000 mils',
+				'In the Gaza Strip, the Palestine pound continued to circulate until April 1951'
+			])
+		],
+		[
+			'FRF',
+			'X-FRR',
+			1 / 100,
+			1959,
+			1959,
+			'B',
+			'One new franc was 100 old ones. It was introduced on 1 January 1960.',
+			book(
+				'imf-ar-1960',
+				127,
+				'A "new franc," equivalent to 100 old francs, was made legal tender on January 1 in France'
+			)
+		],
+		[
+			'SKK',
+			'CSK',
+			1,
+			1992,
+			1992,
+			'B',
+			'At par with the Czechoslovak koruna, which it replaced on 8 February 1993.',
+			book('sk-27-1993', 1, 'Dňom prechodu na slovenskú menu je 8. február 1993.')
+		],
+		[
+			'RUR',
+			'SUR',
+			1,
+			1991,
+			1991,
+			'D',
+			'At par with the Soviet rouble, which it continued.',
+			wiki('Russian ruble', 'The currency replaced the Soviet ruble at par')
+		],
+		[
+			'MDC',
+			'RUR',
+			1,
+			1992,
+			1992,
+			'D',
+			'The coupon replaced the rouble at par, so the rouble’s rate for the year is taken.',
+			wiki('Moldovan cupon', 'It replaced the Soviet rouble at par')
+		],
+		[
+			'IQD',
+			'GBP',
+			1,
+			1931,
+			1931,
+			'C',
+			'One Iraqi dinar was one pound sterling. It was first issued in April 1932.',
+			wiki('Iraqi dinar', 'The dinar was pegged at par with sterling until 1959')
+		],
+		[
+			'X-LSP',
+			'X-FRR',
+			1 / 20,
+			1919,
+			1919,
+			'B',
+			'One pound was 20 French francs.',
+			wiki(
+				'Syrian pound',
+				'The pound (or livre in French) was introduced in 1919 and was set at a value of 20 francs.'
+			)
+		],
+		[
+			'BEF',
+			'X-FRR',
+			1,
+			1831,
+			1831,
+			'C',
+			'One Belgian franc was one French franc. It was introduced in 1832.',
+			wiki('Belgian franc', 'which was equivalent to the French franc')
+		],
+		[
+			'TPE',
+			'PTE',
+			1,
+			1976,
+			1976,
+			'C',
+			'One Timorese escudo was one Portuguese escudo. Indonesia, which had invaded in December 1975, brought in its rupiah. The UN General Assembly rejected its claim to have integrated the territory.',
+			book(
+				'pt-dg-277-1957',
+				1278,
+				'A unidade monetária da província de Timor é o escudo, trocável ao par pelo escudo da metrópole'
+			)
+		],
+		[
+			'X-NSD',
+			'GBP',
+			5,
+			1871,
+			1871,
+			'B',
+			'The colony’s law made the sovereign five dollars. Canada’s dollar replaced it on 1 July 1871.',
+			novaScotia1864(
+				320,
+				'a sovereign, being of full weight at the rate of one pound sterling or five dollars'
+			)
+		],
+		[
+			'X-NSC',
+			'GBP',
+			1.25,
+			1860,
+			1860,
+			'B',
+			'£125 of Nova Scotia’s currency to £100 sterling, until the province’s dollar replaced it that year.',
+			mccullough1983(
+				89,
+				'The change was apparently complete in 1837 and from that date until Nova Scotia adopted decimal currency in 1860 the par was £125'
+			)
+		],
+		[
+			'X-PEC',
+			'GBP',
+			1.5,
+			1871,
+			1871,
+			'B',
+			'The sovereign was rated at 30 shillings, until the act of 1871 brought in the dollar.',
+			mccullough1983(84, 'in 1848 Prince Edward Island adopted a par of £150 currency')
+		],
+		[
+			'X-ICP',
+			'MXP',
+			1,
+			1885,
+			1887,
+			'C',
+			'Taken as the Mexican silver dollar it was struck to match. In 1888, when the piastre has a rate of its own, the two were the same to within 1%.',
+			wiki(
+				'French Indochinese piastre',
+				'The piastre was initially equivalent to the Spanish silver dollar or Philippine peso or Mexican peso'
+			)
+		],
+		[
+			'X-NIG',
+			'NLG',
+			1,
+			1817,
+			1853,
+			'D',
+			'Taken at par with the Dutch guilder. The colony’s copper and paper were worth less than silver for much of this time, by how much wasn’t found.',
+			wiki('Netherlands Indies gulden', 'in earlier years regular Dutch coins of')
+		],
+		[
+			'X-ITN',
+			'X-FRR',
+			1 / 4.25,
+			1861,
+			1861,
+			'B',
+			'United Italy took the piastra of 1.2 ducats at 5.1 lire, 4.25 to the ducat (derived), and a lira was a French franc.',
+			wiki('Two Sicilies ducat', 'a rate of 1 piastra = 5.1 lire was established')
+		],
+		[
+			'X-GHA',
+			'GBP',
+			40 / 9,
+			1889,
+			1889,
+			'B',
+			'Gold dust at its legal £3 12s the ounce, 4s 6d the ackie, until the colonial government demonetised it on 12 April 1889.',
+			book('chalmers-1893', 215, 'to demonetise gold dust and nuggets')
+		],
+		[
+			'X-JMP',
+			'GBP',
+			1,
+			1840,
+			1840,
+			'B',
+			'The currency of the United Kingdom, made Jamaica’s from 31 December 1840.',
+			book(
+				'chalmers-1893',
+				111,
+				'That existing contracts in local currency should be settled at the rate of 166'
+			)
+		],
+		[
+			'X-PEL',
+			'PES',
+			1 / 10,
+			1931,
+			1931,
+			'C',
+			'One libra was ten silver soles. It went out of use as Peru left the gold standard.',
+			wiki('Peruvian libra', 'It was fixed in value to 10 soles de plata')
+		],
+		[
+			'X-SUB',
+			'USD',
+			5.3,
+			1947,
+			1947,
+			'D',
+			'The State Bank’s official rate, until the reform of December 1947 replaced these notes. On the black market a dollar bought far more.',
+			GOSBANK
+		],
+		[
+			'X-TZR',
+			'INR',
+			1,
+			1915,
+			1920,
+			'D',
+			'The silver rupie, taken at par with India’s. British and Belgian forces occupied the colony in 1916. The paper the Germans issued in the war was worth less.',
+			wiki('German East African rupie', [
+				'The Rupie was initially equivalent to the Indian rupee.',
+				'German East Africa was occupied by British and Belgian forces'
+			])
+		],
+		[
+			'X-PGM',
+			'X-DEP',
+			1,
+			1915,
+			1915,
+			'C',
+			'Taken at the German mark. Australia occupied the colony in 1914 and replaced the mark with its pound in 1915.',
+			wiki(
+				'New Guinean mark',
+				'It was equal to the German Mark, which was also legal tender in the colony.'
+			)
+		],
+		[
+			'X-PLM',
+			'X-DEP',
+			1,
+			1917,
+			1918,
+			'C',
+			'The marka was made equal to the German mark when the German occupation authorities set it up in December 1916.',
+			wiki('Polish marka', 'equivalent to the German mark')
+		],
+		[
+			'X-DET',
+			'X-DEG',
+			1 / 3,
+			1873,
+			1873,
+			'B',
+			'The coinage act of 9 July 1873 counted the thaler at three marks.',
+			doc('de-muenzgesetz-1873', 'der Thaler zum Werthe von 3 Mark')
+		],
+		[
+			'X-SER',
+			'SEK',
+			1,
+			1873,
+			1873,
+			'B',
+			'One riksdaler riksmynt became one krona under the act of 1873.',
+			book('se-rskr-1873-97', 40, 'en Krona räknas lika med En Riksdaler Riksmynt')
+		],
+		[
+			'X-TZS',
+			'INR',
+			8 / 17,
+			1908,
+			1908,
+			'B',
+			'The Zanzibari rupee replaced the dollar (ryal) at 2⅛ rupees.',
+			doc('syb-1896', 'The dollar has a fixed value of 2 rupees 2 annas')
+		],
+		[
+			'X-NIR',
+			'USD',
+			1,
+			1912,
+			1912,
+			'C',
+			'The conversion law of 20 March 1912 gave the córdoba the gold of a US dollar: 1.672 g at .900 (derived). Notes were exchanged for it from March 1913.',
+			book('ni-conversion-1912', 1, [
+				'contendrá un gramo y seiscientos setenta y dos miligramos de oro'
+			])
+		],
+		[
+			'X-CDK',
+			'USD',
+			50,
+			1963,
+			1963,
+			'D',
+			'The official rate of Katanga’s government, until the Congo took over its money, one for one, in January 1963. The market paid much less for it.',
+			read(
+				'International Bank for Reconstruction and Development (1964). The Economy of the Republic of Congo (Léopoldville), vol. 2, report AF-23a, “Currency Equivalents”',
+				'https://documents1.worldbank.org/curated/en/867701468028818383/pdf/multi0page.pdf#page=2',
+				['Franc katangais (FK)', 'U. S. $1.00 = FK 50']
+			)
+		],
+		[
+			'X-MUL',
+			'X-FRR',
+			2,
+			1822,
+			1839,
+			'D',
+			'Two livres to the franc on Bourbon (Réunion), a London handbook’s round figure of 1821. The Spanish dollar passed there at 11 livres in 1824.',
+			book('kelly-cambist-1821', 110, '2 of which equal 1 French Franc')
+		],
+		[
+			'X-LKR',
+			'GBP',
+			Math.sqrt((28 / 3) * (80 / 7)),
+			1806,
+			1811,
+			'D',
+			'An estimate, 10.3 rix-dollars to the pound: midway between the 1s 9d of 1812, which the government fixed, and the 9⅓ of the years to 1805 (derived). From the end of 1805 bills were sold at what bidders offered, and the money fell.',
+			CEYLON(353, 'invited public tenders at competition rates')
+		],
+		[
+			'X-LKR',
+			'GBP',
+			Math.sqrt(18 * 15),
+			1814,
+			1824,
+			'D',
+			'An estimate, 16.4 rix-dollars to the pound: midway between 18 at the end of 1813 and about 15 in 1825 (derived). The money was paper that couldn’t be changed for silver.',
+			CEYLON(
+				354,
+				'Inconvertible paper, with subsidiary coins, now formed the local standard of value'
+			)
+		],
+		[
+			'X-AUC',
+			'GBP',
+			1.5,
+			1816,
+			1816,
+			'D',
+			'Taken at the 50% premium on sterling of late 1815. It rose further through 1816, by how much isn’t said, until “currency” notes were forbidden in November.',
+			butlin1953(104, 'throughout 1816 was deliberately increased')
+		],
+		[
+			'X-AUC',
+			'GBP',
+			1.015,
+			1817,
+			1818,
+			'C',
+			'Only notes in sterling were allowed from 23 November 1816. The Bank of New South Wales charged 1 to 2% for bills on London until August 1818, and 1% after: 1.5% is taken (derived).',
+			SYDNEY_STERLING
+		],
+		[
+			'X-AUC',
+			'GBP',
+			1,
+			1819,
+			1821,
+			'C',
+			'At par with sterling: from February 1819 bills on London were sold at par.',
+			SYDNEY_STERLING
+		],
+		[
+			'X-AUC',
+			'GBP',
+			(1.025 + 1.09) / 2,
+			1822,
+			1822,
+			'D',
+			'The middle of the two premiums on bills on London that are known for the year: 2½% from June and 8 to 10% in November (derived).',
+			butlin1953(154, 'temporarily sell bills on the Treasury at a premium of 21')
+		],
+		[
+			'X-AUC',
+			'GBP',
+			60 / 52,
+			1829,
+			1829,
+			'C',
+			'The Spanish dollar was five shillings of currency, and the government took it at 4s 4d sterling until 15 August 1829.',
+			butlin1953(
+				179,
+				'At 4s. 4d. sterling per dollar the local valuation of 5s. “currency” represented a premium of 15.38 per cent.'
+			)
+		]
+	] as const
+).map(([id, to, ratio, from, until, tier, note, cite]) => ({
+	id,
+	to,
+	ratio,
+	years: [from, until],
+	tier,
+	note: `Derived from a fixed rate. ${note}`.replace(
+		'Derived from a fixed rate. An estimate',
+		'An estimate'
+	),
+	cite,
+	...(id === 'TPE' && { also: [TIMOR_1976] })
+}));
+const PROBED_CITES = [
+	...KLOVLAND,
+	MOLDOVA_TABLE,
+	TURKMEN_TABLE,
+	TURKMEN_START,
+	...ZAGREB_1991,
+	DENAR_PEG,
+	DENAR_1993,
+	DENAR_PARALLEL,
+	CRIBB
+];
+
 export const R174_PEGS: Peg[] = [
+	...PROBED_PEGS,
 	...OLD,
 	...SRANG,
 	...FOURTH,
@@ -3586,6 +4379,7 @@ const WON_WAR: CrossRate[] = [1950, 1951, 1952, 1953].map((year) => ({
 }));
 
 export const R174_CROSS: CrossRate[] = [
+	...PROBED,
 	...YEN_ZONE_1942,
 	...CHILE_BOLIVIA_SURINAME.filter((p) => p.year === 1945),
 	...KABUL.filter((p) => p.year < 1955),
@@ -3800,6 +4594,7 @@ export const R174_LINKS: Record<CurrencyId, CurrencyId> = {
 };
 
 export const R174_CITES: { label: string; cite: Citation }[] = [
+	...PROBED_CITES.map((cite) => ({ label: 'Years without a rate (2027-01-01)', cite })),
 	...OCCUPIED_CITES.map((cite) => ({ label: 'Japan’s yen zone 1942–44', cite })),
 	...[
 		KABUL_1953,

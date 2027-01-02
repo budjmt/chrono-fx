@@ -802,6 +802,22 @@ const MITHQAL: Point[] = [
 				'During last month the accumulation of floos increased the exchange of the silver dollar to 60 ounces, and brought the Spanish and French dollar to an equal value. The exchange of these coins now are 55 ounces.'
 			])
 		]
+	},
+	{
+		years: [1880, 1881],
+		value: 1.05,
+		low: 1,
+		high: 1.3,
+		hub: 'X-FRR',
+		tier: 'D',
+		source: 'frus-1879-morocco',
+		how: '1879’s market rate carried to the reform of 1881, as no figure was found. The copper coins were falling, so the mithqal was probably worth a little less.',
+		cites: [
+			MATHEWS([
+				'In January last the Spanish dollar circulated for 51 copper ounces of 4 blankils, and the 5-franc piece for 50.',
+				'The exchange of these coins now are 55 ounces.'
+			])
+		]
 	}
 ];
 
@@ -2378,6 +2394,24 @@ const BARODA: Point[] = [
 		source: 'gazetteer-baroda-1923',
 		how: 'The usual range before the plague and famine at the end of the century, 113 to 120 to 100 British rupees: 1.165 at the middle (derived). The source gives no years.',
 		cites: [BARODA_1923('ordinarily ranged from 113 to 120 Babashahi coins for 100 British coins')]
+	},
+	{
+		years: [1896, 1898],
+		value: 1.165,
+		low: 1.13,
+		high: 1.2,
+		tier: 'D',
+		source: 'gazetteer-baroda-1923',
+		how: 'Taken at the usual range before the plague and famine, 113 to 120 to 100 British rupees: 1.165 at the middle (derived). No figure was found for these years, when the coins may already have been falling.',
+		cites: [BARODA_1923('ordinarily ranged from 113 to 120 Babashahi coins for 100 British coins')]
+	},
+	{
+		years: [1899, 1899],
+		value: 1.4,
+		tier: 'D',
+		source: 'gazetteer-baroda-1923',
+		how: 'In the famine the market went above 140 Baroda rupees to 100 British, and once to 148: 140 is taken. It is a peak, not an average.',
+		cites: [BARODA_1923('at the rate of 100 British rupees for every 130 Babashahi rupees')]
 	},
 	{
 		years: [1900, 1901],
