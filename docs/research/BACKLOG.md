@@ -6361,6 +6361,7 @@ the Berlin Münzkabinett. The Azores' law of 1795 on their coins is at the Bavar
 - **The phoenix, stand-ins and single pictures, 2027-01-02** (the user: "Start with standins, then poor sources, then one picture"). The Greek phoenix has a clear silver coin; 30 of the American Numismatic Society's pieces went to 18 currencies,
   with a few from Commons and Flickr; four poorly sourced pictures were taken out. Real objects replace two stand-ins (X-IRO, X-XBR); the Muisca cloth found for X-COT is from a burial, so the cotton stays. Korea's sealed cloth doesn't survive.
   **For the user:** 227 Commons files in use, on 89 pages, come from sources the picture rules exclude. 13 of the 15 currencies with nothing else now have a free picture too (all but `GEK` and `X-DZF`), and the excluded files were removed from 12 of them (the user, 2027-01-02); `X-CNT` keeps its notes. The rest wait for the user's decision. Details in the [pictures README](../../scripts/pictures/README.md#the-phoenix-stand-ins-and-single-pictures-2027-01-02).
+- **The ten currencies without a picture, 2027-01-02:** all have one: coins of the American Numismatic Society for `X-IDC`, `X-IDS`, `X-KHM`, `X-KHT` and `X-XEK`; stand-ins for `X-PHK` and `X-GBV`; packs of 1969 for `X-USG`; Forever stamps for `X-USP`; a prison shop list for it and `X-USR`. **Still wanted:** a kangan, a dirham of Kashgar or Yarkand after 1046, and a mackerel pouch. Details in the [pictures README](../../scripts/pictures/README.md#the-ten-currencies-without-a-picture-2027-01-02).
 
 <a id="r-087"></a>
 

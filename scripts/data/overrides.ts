@@ -2307,6 +2307,170 @@ export const COMMONS_AUTHORS: Record<string, string> = {
 };
 
 export const OUTSIDE_FILES: Record<string, OutsideFile> = {
+	// R-086, 2027-01-02: the ten currencies then without a picture.
+	'Gold coin of Hasanuddin of Gowa, front (ANS 0000.999.21064)': {
+		image: 'scripts/pictures/originals/makassar-gold-coin-hasanuddin-ans-0000-999-21064-obv.jpg',
+		page: 'https://numismatics.org/collection/0000.999.21064',
+		license: 'Public domain',
+		author: 'ANS 0000.999.21064. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Gold coin of Hasanuddin of Gowa, back (ANS 0000.999.21064)': {
+		image: 'scripts/pictures/originals/makassar-gold-coin-hasanuddin-ans-0000-999-21064-rev.jpg',
+		page: 'https://numismatics.org/collection/0000.999.21064',
+		license: 'Public domain',
+		author: 'ANS 0000.999.21064. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Gold mas of Abdallah, Sumatra, front (ANS 1987.75.2)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1987/1987.75.2.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1987.75.2',
+		license: 'Public domain',
+		author: 'ANS 1987.75.2. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Gold mas of Abdallah, Sumatra, back (ANS 1987.75.2)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1987/1987.75.2.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1987.75.2',
+		license: 'Public domain',
+		author: 'ANS 1987.75.2. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Cambodian silver coin with a cock, front (ANS 1975.187.9)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1975/1975.187.9.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1975.187.9',
+		license: 'Public domain',
+		author: 'ANS 1975.187.9. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Cambodian silver coin with a cock, back (ANS 1975.187.9)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1975/1975.187.9.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1975.187.9',
+		license: 'Public domain',
+		author: 'ANS 1975.187.9. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Cambodian silver coin with a beast, front (ANS 1975.187.81)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1975/1975.187.81.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1975.187.81',
+		license: 'Public domain',
+		author: 'ANS 1975.187.81. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Cambodian silver coin with a beast, back (ANS 1975.187.81)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1975/1975.187.81.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1975.187.81',
+		license: 'Public domain',
+		author: 'ANS 1975.187.81. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Tical of Ang Duong, front (ANS 1928.2.9)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1928/1928.2.9.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1928.2.9',
+		license: 'Public domain',
+		author: 'ANS 1928.2.9. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Tical of Ang Duong, back (ANS 1928.2.9)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1928/1928.2.9.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1928.2.9',
+		license: 'Public domain',
+		author: 'ANS 1928.2.9. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Second tical of Ang Duong, front (ANS 1940.125.393)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1940/1940.125.393.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1940.125.393',
+		license: 'Public domain',
+		author: 'ANS 1940.125.393. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Second tical of Ang Duong, back (ANS 1940.125.393)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1940/1940.125.393.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1940.125.393',
+		license: 'Public domain',
+		author: 'ANS 1940.125.393. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Quarter tical of Ang Duong, front (ANS 1936.27.7)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1936/1936.27.7.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1936.27.7',
+		license: 'Public domain',
+		author: 'ANS 1936.27.7. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Quarter tical of Ang Duong, back (ANS 1936.27.7)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1936/1936.27.7.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1936.27.7',
+		license: 'Public domain',
+		author: 'ANS 1936.27.7. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Dirham of Quz Ordu, 1003–04, front (ANS 1971.316.320)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1971/1971.316.320.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1971.316.320',
+		license: 'Public domain',
+		author: 'ANS 1971.316.320. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Dirham of Quz Ordu, 1003–04, back (ANS 1971.316.320)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1971/1971.316.320.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1971.316.320',
+		license: 'Public domain',
+		author: 'ANS 1971.316.320. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Stockings of Chinese cotton (Cooper Hewitt 1956-55-6)': {
+		image: 'https://ids.si.edu/ids/deliveryService?id=CHSDM-1956-55-6-abMattFlynn&max=1600',
+		page: 'https://collection.cooperhewitt.org/view/objects/asitem/id/115518',
+		license: 'CC0',
+		author: 'Matt Flynn. Cooper Hewitt, Smithsonian Design Museum',
+		via: 'Smithsonian Open Access'
+	},
+	'Diagram of an e-cigarette with refill capsules (Flickr, E-Cigarette Direct)': {
+		image: 'https://live.staticflickr.com/7815/32356041977_6bc1909656_b.jpg',
+		page: 'https://www.flickr.com/photos/142551821@N08/32356041977',
+		license: 'CC BY 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
+		author: 'E-Cigarette Direct (ecigarettedirect.co.uk)',
+		via: 'Flickr'
+	},
+	'Cigarette packs in a gift box, 1969 (Flickr, France1978)': {
+		image: 'scripts/pictures/originals/us-cigarette-packs-1969-gift-box-france1978.jpg',
+		page: 'https://www.flickr.com/photos/51764518@N02/8357970006',
+		license: 'CC BY-SA 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
+		author: 'France1978 (cropped)',
+		via: 'Flickr'
+	},
+	// The photograph is CC BY-NC-SA 2.0; the stamps' design is used under the Postal Service's terms (D15).
+	'Flag and fireworks Forever stamps, 2014 (Flickr, Joe Shlabotnik)': {
+		image: 'https://live.staticflickr.com/5589/14941365148_0573b5aa72_b.jpg',
+		page: 'https://www.flickr.com/photos/40646519@N00/14941365148',
+		license:
+			"CC BY-NC-SA 2.0 (the photograph); the Postal Service's terms: non-commercial educational use, with credit (the stamps)",
+		licenseUrl: 'https://about.usps.com/what/business-services/rights-permissions/welcome.htm',
+		author: 'Joe Shlabotnik. Stamps © United States Postal Service. All rights reserved',
+		via: 'Flickr',
+		use: {
+			basis: 'terms',
+			rationale: 'Shows the stamps themselves, whose designs are under copyright.'
+		}
+	},
+	'Shop list of the prison camp at Florence, Colorado: stamps': {
+		image: 'scripts/pictures/originals/us-prison-camp-florence-shop-list-stamps.png',
+		page: 'https://commons.wikimedia.org/wiki/File:Commissary_List,_Florence,_CO_Prison_Camp.pdf',
+		license: 'Public domain',
+		author: 'US Federal Bureau of Prisons',
+		via: 'Wikimedia Commons'
+	},
+	'Shop list of the prison camp at Florence, Colorado: mackerel': {
+		image: 'scripts/pictures/originals/us-prison-camp-florence-shop-list-mackerel.png',
+		page: 'https://commons.wikimedia.org/wiki/File:Commissary_List,_Florence,_CO_Prison_Camp.pdf',
+		license: 'Public domain',
+		author: 'US Federal Bureau of Prisons',
+		via: 'Wikimedia Commons'
+	},
 	// R-128, 2026-12-31: six more currencies that had no picture.
 	'Drachm of Alexander, Babylon, front (ANS 1944.100.80994)': {
 		image: 'https://numismatics.org/collectionimages/19001949/1944/1944.100.80994.obv.noscale.jpg',
@@ -10662,6 +10826,31 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		alt: '10 đồng note of the National Liberation Front of South Vietnam, dated 1968, issued 1975'
 	},
 	// From outside Commons (OUTSIDE_FILES).
+	'X-IDC': {
+		file: 'Gold coin of Hasanuddin of Gowa, front (ANS 0000.999.21064)',
+		shape: 'coin',
+		alt: 'Gold coin of Sultan Hasanuddin of Gowa, Makassar, 1653–1669'
+	},
+	'X-IDS': {
+		file: 'Gold mas of Abdallah, Sumatra, front (ANS 1987.75.2)',
+		shape: 'coin',
+		alt: 'Gold mas of Sultan Abdallah, northern Sumatra, 1501–1513'
+	},
+	'X-KHM': {
+		file: 'Cambodian silver coin with a cock, front (ANS 1975.187.9)',
+		shape: 'coin',
+		alt: 'Silver coin of Cambodia, about 1700: a cock. Pierced'
+	},
+	'X-KHT': {
+		file: 'Tical of Ang Duong, front (ANS 1928.2.9)',
+		shape: 'coin',
+		alt: 'Silver tical of King Ang Duong of Cambodia, 1847: a bird, with a Chinese chop mark'
+	},
+	'X-XEK': {
+		file: 'Dirham of Quz Ordu, 1003–04, front (ANS 1971.316.320)',
+		shape: 'coin',
+		alt: 'Silver dirham of the Karakhanids, struck at Quz Ordu in the country of the Chu and the Ili, 1003–04, four decades before the eastern khanate. No picture of its own later coins was found'
+	},
 	'X-CNG': {
 		file: 'China 100,000 Gold Yuan 1949 obverse.jpg',
 		shape: 'note',
@@ -11250,6 +11439,73 @@ export const PICTURE_YEARS: Record<string, number> = {
  * like the rest.
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
+	'X-KHM': [
+		{
+			file: 'Cambodian silver coin with a beast, front (ANS 1975.187.81)',
+			shape: 'coin',
+			alt: 'Silver coin of Cambodia, 18th century: a beast with a curling tail'
+		}
+	],
+	'X-KHT': [
+		{
+			file: 'Second tical of Ang Duong, front (ANS 1940.125.393)',
+			shape: 'coin',
+			alt: 'Silver tical of King Ang Duong of Cambodia, 1847: a bird'
+		},
+		{
+			file: 'Quarter tical of Ang Duong, front (ANS 1936.27.7)',
+			shape: 'coin',
+			alt: 'Silver quarter tical of King Ang Duong of Cambodia, 1847: a bird. Pierced'
+		}
+	],
+	'X-PHK': [
+		{
+			file: 'Stockings of Chinese cotton (Cooper Hewitt 1956-55-6)',
+			shape: 'object',
+			icon: false,
+			alt: 'Stockings of plain Chinese cotton, 19th century. Sulu’s kangan was coarse cotton cloth from China; no picture of one was found'
+		}
+	],
+	'X-GBV': [
+		{
+			file: 'Diagram of an e-cigarette with refill capsules (Flickr, E-Cigarette Direct)',
+			shape: 'object',
+			icon: false,
+			drawing: true,
+			alt: 'How a refill capsule fits an e-cigarette: a British shop’s diagram, 2019. The make sold in prisons looks different'
+		}
+	],
+	'X-USG': [
+		{
+			file: 'Cigarette packs in a gift box, 1969 (Flickr, France1978)',
+			shape: 'object',
+			icon: false,
+			alt: 'American cigarette packs of 1969, in a box that a tobacco company gave its shareholders'
+		}
+	],
+	'X-USP': [
+		{
+			file: 'Flag and fireworks Forever stamps, 2014 (Flickr, Joe Shlabotnik)',
+			shape: 'object',
+			icon: false,
+			trim: false,
+			alt: 'Forever stamps of the United States, 2014: the flag and fireworks'
+		},
+		{
+			file: 'Shop list of the prison camp at Florence, Colorado: stamps',
+			shape: 'object',
+			icon: false,
+			alt: 'Stamps in the shop list of the federal prison camp at Florence, Colorado, about 2013: a Forever stamp is 46 cents'
+		}
+	],
+	'X-USR': [
+		{
+			file: 'Shop list of the prison camp at Florence, Colorado: mackerel',
+			shape: 'object',
+			icon: false,
+			alt: 'Mackerel fillets at $1.20 in the shop list of the federal prison camp at Florence, Colorado, about 2013'
+		}
+	],
 	// Never the icon unless it is shown to be the money (the user, 2027-01-01).
 	'X-COQ': [
 		{

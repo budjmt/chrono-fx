@@ -1382,12 +1382,31 @@ The user asked for the Greek phoenix's scan to be replaced, then the stand-ins, 
 - **Commons files from sources this file excludes:** all 2,809 Commons files in use were read for their stated source. 227 name a dealer, an auction, eBay or a collector's site: Banknote.ws 57, uCoin 31, Numista 20, eBay 19, greekbanknotes.com 16,
   banknoteworld 16, banknotes.it 11, others fewer. They are on 89 currencies' pages. Most predate the rule at the top of this file being applied. What to do with them is the user's decision.
 - **Free pictures beside the excluded ones, 2027-01-02:** of the 15 currencies that had nothing but such files, 13 now have a free picture as well; `GEK` and `X-DZF` don't.
+  - **`GEK` and `X-DZF` searched again, 2027-01-02, without result:** Commons's notes of Georgia's second to fourth series of 1993 and of 1994 all come from Ron Wise's site or oldcoffer.narod.ru (the category of the first series couldn't be read: too many requests). Its two files of 10 new francs come from banknote.ws; its other Algerian photos that looked possible are of dinars. Openverse and the American Numismatic Society have neither money.
   - **Removed** (the user, 2027-01-02: "remove the dealer and ebay photos on those 13 if they are now redundant"): all such photos on 12 of the 13 pages. `X-CNT` keeps its two notes, as its only free picture is a pattern, not money that was used.
   - **American Numismatic Society:** coins for `DJF`, `MRO`, `X-DZB`, `X-IDB` and `X-IDK` (the last two cropped and turned), Sydney sovereigns for `X-GBP-AU`, notes for `X-AMR`, and for `X-CNT` a coin of 1867 that its record calls a pattern.
   - **Commons, own work:** `X-CNG` (Desmaraijes), a bond coin for `ZWL` (Hayko), a 40-franc note for `DJF` (Flosegura, CC0). **Flickr:** a bond note for `ZWL`.
   - **Added at the user's word, 2027-01-02:** Transnistria's 1,000 roubles of 1994 (`X-MDK`), with a portrait of Suvorov, scanned by its uploader ([sensitivities](../../docs/sensitivities.md)).
   - **Not used:** 1974.26.486, catalogued as a budju, whose photo is of a Greek coin; 1997.65.3009, a third of a budju whose date doesn't seem to match its record; 1943.147.89, whose front has the number of 1943.147.90; the Algerian scans "فئه العمله 78–102", which are dinars;
     the Central Reserve Bank's two files (one in use, one uncertain).
+
+## The ten currencies without a picture, 2027-01-02
+
+Ten currencies added on 1 and 2 January 2027 had none. The user asked for the six historical ones and the four of prisons.
+
+- **Coins, from the American Numismatic Society (public domain):** `X-IDC` 0000.999.21064 (cropped into `originals`, to leave out the ruler); `X-IDS` 1987.75.2; `X-KHM` 1975.187.9 and 1975.187.81; `X-KHT` 1928.2.9, 1940.125.393 and 1936.27.7; `X-XEK` 1971.316.320.
+  - `X-IDS`: the record gives the region as "Atjih". Abdallah is a sultan of Samudra-Pasai who died in 1513 in J. Leyten, _Gold coins of Samudra-Pasai and Acheh_ ([Jaarboek voor Munt- en Penningkunde 91, 2004](https://jaarboekvoormuntenpenningkunde.nl/jaarboek/2004/2004a.pdf)), which dates his coins about 1475–1513; the caption has the society's 1501–1513. Its 1987.75.1 ("dubious identification; not legible on coin") is not used.
+  - `X-XEK`: a coin of the undivided khanate, 43 years before the currency begins, from a mint in the same country; the caption says so. The society has none of Kashgar or Yarkand.
+- **`X-PHK`, a stand-in:** stockings of plain Chinese cotton, 19th century (Cooper Hewitt, CC0). No kangan was found.
+- **Prisons** (in the gallery only, never the icon):
+  - `X-GBV`: E-Cigarette Direct's diagram (Flickr, CC BY 2.0). The prison service's [factsheet of November 2017](https://assets.publishing.service.gov.uk/media/60a3868fe90e0735727c81d5/Factsheet.pdf) pictures the capsules sold, but as the maker's branded packs, which the Open Government Licence may not cover.
+  - `X-USG`: four packs in a gift box that American Brands gave its shareholders in 1969 (France1978 on Flickr, CC BY-SA 2.0), cropped to the packs in `originals`, which leaves out a signed letter. It replaces a CDC photograph of 2012 (image 14542, public domain), chosen the same day.
+  - `X-USP`: Forever stamps of 2014, photographed by Joe Shlabotnik (Flickr, CC BY-NC-SA 2.0). The designs are the Postal Service's, which [says](https://about.usps.com/what/business-services/rights-permissions/welcome.htm) that "no prior permission is required" for "Noncommercial, educational uses", with a credit and the image unaltered: so it is shown whole, under D15.
+  - `X-USP`, `X-USR`: two parts of the Florence camp's shop list, about 2013 (Commons, public domain as a work of the US government), cut from the PDF into `originals`.
+- **The real goods, looked for at the user's request, 2027-01-02:**
+  - **Vape capsules, found but not used:** the factsheet above names the model, Logic Pro, and pictures it; [Open Products Facts](https://world.openproductsfacts.org/product/4033100076138) has the same capsules in a French pack (CC BY-SA); a paper on [e-cigarettes seized in Scottish prisons](https://discovery.dundee.ac.uk/ws/files/118630448/1-s2.0-S037907382400046X-main.pdf) has five used ones (CC BY-NC-ND), but they held drugs, and `X-GBV` is of England and Wales.
+  - **A mackerel pouch, not found:** nothing on Flickr under a free licence or on Openverse. Open Food Facts has American cans and foreign tins; its pouch-sized 85 g pack of fillets (0048000007131) has no photograph.
+- **Searched without result:** Openverse, the Smithsonian, the V&A, museum-digital, Berlin's coin cabinet and DigitaltMuseum (in a browser). Not reached: the Fitzwilliam's dirham of Kashghar (object 106385), as its certificate is for another name. National Museums Scotland's Chinese cottons are printed, of the 1850s.
 
 ## Three captions checked on 2026-12-25
 

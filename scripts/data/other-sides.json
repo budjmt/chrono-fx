@@ -1362,5 +1362,34 @@
 	},
 	"大清帝國 100 Taels - Imperial Bank of China, Shanghai branch (1898) 01.jpg": {
 		"file": "大清帝國 100 Taels - Imperial Bank of China, Shanghai branch (1898) 02.jpg"
+	},
+	"Gold coin of Hasanuddin of Gowa, front (ANS 0000.999.21064)": {
+		"file": "Gold coin of Hasanuddin of Gowa, back (ANS 0000.999.21064)"
+	},
+	"Gold mas of Abdallah, Sumatra, front (ANS 1987.75.2)": {
+		"file": "Gold mas of Abdallah, Sumatra, back (ANS 1987.75.2)"
+	},
+	"Cambodian silver coin with a cock, front (ANS 1975.187.9)": {
+		"file": "Cambodian silver coin with a cock, back (ANS 1975.187.9)",
+		"alt": "The back is blank"
+	},
+	"Cambodian silver coin with a beast, front (ANS 1975.187.81)": {
+		"file": "Cambodian silver coin with a beast, back (ANS 1975.187.81)",
+		"alt": "The back is blank"
+	},
+	"Tical of Ang Duong, front (ANS 1928.2.9)": {
+		"file": "Tical of Ang Duong, back (ANS 1928.2.9)",
+		"alt": "A temple with three towers"
+	},
+	"Second tical of Ang Duong, front (ANS 1940.125.393)": {
+		"file": "Second tical of Ang Duong, back (ANS 1940.125.393)",
+		"alt": "A temple with three towers"
+	},
+	"Quarter tical of Ang Duong, front (ANS 1936.27.7)": {
+		"file": "Quarter tical of Ang Duong, back (ANS 1936.27.7)",
+		"alt": "A temple"
+	},
+	"Dirham of Quz Ordu, 1003–04, front (ANS 1971.316.320)": {
+		"file": "Dirham of Quz Ordu, 1003–04, back (ANS 1971.316.320)"
 	}
 }
