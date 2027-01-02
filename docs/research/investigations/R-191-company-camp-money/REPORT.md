@@ -152,6 +152,9 @@ What a dollar of scrip sold for in cash. At the company's own store it was "alwa
 | by 2001 | several prisons and jails         | not given                  | $2               | Lankenau, below: a pack "valued at $2" in trade                                                                                                                                                                                            |
 
 - **Range at San Quentin:** $1.75 to $7 a carton, when a gang that held most of the money refused one kind or the other (pp. 119–120).
+- **These are rates between prisoners** (checked 2027-01-02). At San Quentin goods had one price in either money, $35 or ten cartons (p. 119), and money changers took 5 packs for every $10 or $15 (p. 120). In Michigan a contraband good sold for "$5 green or two cartons of cigarettes" (p. 48), so $2.50 a carton (derived), beside the $2 of p. 36.
+- **What a pack bought at San Quentin:** a shirt or a pair of trousers, or 4 or 5 bars of stolen soap; five packs, a one-day shoe repair (pp. 140, 144). Small goods were priced in packs; above about $100, cash was usual (p. 114).
+- **Not between prisons:** neither book gives a rate from one prison to another, and the two prisons' rates differ.
 - **Prison scrip** has a rate here too: in Michigan, a dollar of it was worth about 50 cents in cash through cigarettes (derived from the same sentence).
 - **So they can be added**, as a pack of cigarettes in US prisons, at D. The rates are one prison each, and the years between them would be E or blank.
 
