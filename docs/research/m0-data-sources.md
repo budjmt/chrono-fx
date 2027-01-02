@@ -7857,7 +7857,9 @@ The [report](investigations/R-193-missing-months/REPORT.md) lists each period, i
 - **After 1150 nothing tests it** but dear years: Egypt in 1154–1160 and Damascus in 1154.
 - **Left out:** Aleppo in 1146, about 1.2 g, which is called cheap; 1.3 dinars in Egypt early in the 12th century, as the measure isn't given.
 - **No Byzantine price was found for 1074–1169.** Morrisson and Cheynet's table (pp. 822–828) has only crisis prices of 1076–1078, a famine at Melitene about 1101, and Crete in "1161", which the app has at 1176. The monasteries' charters of 1077 to 1136 give wages and rations of wheat, without its price.
-- **Still wanted:** Maniatis, "The wheat market in Byzantium, 900–1200", _Byzantinoslavica_ 62 (2004), pp. 103–124. No open copy was found.
+- **An older survey agrees.** Antoniadis-Bibicou ([_Annales_ 27/1, 1972](https://www.persee.fr/doc/ahess_0395-2649_1972_num_27_1_422492), pp. 231–233) lists the 11th century's wheat prices: Rhaidestos, Miletos in 1073 and the dearth of about 1076. Miletos is "le seul prix qui puisse être qualifié de « normal »" (p. 232). These pages give none between about 1076 and the 13th century.
+- **Still wanted:** Maniatis, "The wheat market in Byzantium, 900–1200", _Byzantinoslavica_ 62 (2004), pp. 103–124. No open copy was found. His collected essays, [_Guilds, Price Formation and Market Structures in Byzantium_](https://www.routledge.com/Guilds-Price-Formation-and-Market-Structures-in-Byzantium/Maniatis/p/book/9780754659914) (2009), don't list it among their contents. The nearest essay there, "Price formation in the Byzantine economy" ([_Byzantion_ 73/2, 2003](https://www.jstor.org/stable/44172605), pp. 401–444), was searched for wheat: it gives no price.
+- **Older articles:** Zakythinos's article on the price of wheat (1936) covers 1204–1456, by its abstract. Ostrogorsky's "Löhne und Preise in Byzanz" (_Byzantinische Zeitschrift_ 32, 1932) wasn't read; the 1972 survey cites its pages on wheat (319–323).
 
 ## Wedding coins, a night in Nice and Rwanda's missing notes: six more short pages (R-128, 2027-01-01)
 

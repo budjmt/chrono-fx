@@ -8760,7 +8760,7 @@ P3 · Suited to: any · Origin: the user's question on Babylonia's wheat, 2027-0
 - **Kanesh, about 1900 BCE:** wheat at 1⅔ to 20 shekels a sack, at least 2.5 times the app's Babylonian price. It can't stand for Babylonia.
 - **Iraq, 769–1225:** seven ordinary prices from Ashtor (1969), read in a transcription. They are 0.8 to 2.2 times the app's wheat from 918 to about 1105, and 1.3 times in 1225.
 - **Added later that day:** the Abbasid dinar's gold in 1056–1101 (D) and 1201–1213 (E), with 1102–1200 joined (E), where the app had no value. Egypt's and Baghdad's prices of 1101–1150 lie either side of the app's joined wheat, which stays. [Evidence](m0-data-sources.md#wheat-in-10741169-checked-and-the-seljuk-dinars-gold-2027-01-01-r-194).
-- **Left open:** a measured dinar of 1102–1213; a Byzantine price of wheat between 1074 and 1169 (Maniatis 2004, _Byzantinoslavica_ 62, not read); the Kanesh sack's size in litres from a work that has been read.
+- **Left open:** a measured dinar of 1102–1213; a Byzantine price of wheat between 1074 and 1169 (Maniatis 2004, _Byzantinoslavica_ 62, not read, and not in his collected essays of 2009); the Kanesh sack's size in litres from a work that has been read.
 
 <a id="r-195"></a>
 
