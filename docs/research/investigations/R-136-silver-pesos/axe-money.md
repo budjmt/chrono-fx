@@ -127,7 +127,11 @@ chilli. The lists of tribute themselves give amounts and no values (a thesis of 
   members" (_sic_; Calero, p. 199, n. 17, ff. 206–218). So it seems to be settlers' and priests' evidence, and not the judge's own tariff (inferred).
 - **A check.** At the list's prices, Gualmatán's peso, cloth and half fathom come to 8 + 12 + 1 tomines, which is 2 pesos 5 (derived). That is
   Calero's whole total, with nothing left for the chicken.
-- A tomín is taken as the usual eighth of a peso.
+- A tomín was an eighth of a peso in this very assessment: 30 men at 6 tomines each made "22p. 4 Tomin." (Landázuri, tables 7 and 9, pp. 100 and 109; derived).
+- **What the towns owed in 1571** (Landázuri, table 9, pp. 108–109, read on the page images): half a fathom a man, to his own lord, in 23 towns, 2,812 fathoms a year in all (derived). None went to the Spaniards (table 7, p. 100). In 1558 the lists had set about as many fathoms for the Spaniards as cotton cloths (pp. 129–155).
+- **A sale of beads in 1596, without a quantity.** At the auction of the goods of Luisa Tota, of Amboquí, "unas chaquiras" went for four reales (Landázuri, p. 205, read on the page image). The place is in the valley of the Mira, south of the Pastos' towns. By the price of 1570 a fathom was worth
+  about 3½ silver reales (derived, at 11½ to 12½ of silver to one of gold, a real being 3.2 g of fine silver), so the sum is of the right size for a small lot. It can't be used as a price.
+- Landázuri thinks that the markets had no standard measure of value, "no existió patrones de cambio estandarizados" (p. 104), but that the traders probably used things that served as money (p. 112).
 - Area: Nariño (`CO-NAR`). The book covers the towns of San Juan de Pasto and Almaguer. Salomon uses the list for the Pastos. Carchi came
   under Quito, and no price was found there.
 - The beads were of bone, red or white, "intercambiables por bienes de todas clases" (Salomon, p. 174) and "cuasi-monetarios" (p. 361). He
@@ -185,10 +189,11 @@ For the shell string:
   in the Pastos' country (p. 109), and says that _chaquiras_ were among the goods the Pastos and Quillacingas owed in tribute (p. 217). Pandiaco, the town by the cemetery, paid in them too (p. 21). But it doesn't say that the beads of the
   tribute were of shell, and it nowhere speaks of money (_Arqueología del valle de Atríz_, Alzani, 2020, read from a copy in the user's cache).
 
-- Landázuri takes _chaquira_ for sea shell, "concha marina (mullu o chaquira)", brought from the coast by the river Mira (_Los curacazgos pastos prehispánicos_, Quito, 1995, p. 96, read in a page preview). The tribute lists of 1558
-  that the book prints name no material (pp. 129, 133 and 136).
-- Red beads were worn by a Pasto noble in the money's time. The will of Doña Catalina Tuza, of 1605, has "varios collares y pulseras de chaquiras … rojas y cuentas de coral". It names no material. Don Cristóbal Cuatín, also of Tuza, left two sea snails
-  (Rappaport, "Cultura material a lo largo de la frontera septentrional", [_Revista de Antropología y Arqueología_ 6(2)](https://museoelchalguar.com/wp-content/uploads/2021/07/Arqueologia-2.pdf); the wills are printed in Landázuri, pp. 183–206, not read).
+- Landázuri's [_Los curacazgos pastos prehispánicos_](https://www.ioaotavalo.com.ec/download/pendoneros_n13/) (Pendoneros 13, Otavalo and Quito, 1995, free from its publisher) calls _chaquira_ sea shell in one place, "concha marina (mullu o chaquira)", from the coast by the river Mira (p. 96), without a source. But elsewhere
+  it quotes the report of 1582, with its beads "de hueso blanco o colorado", on the traders of the Pasto towns about Tulcán (p. 110). The tribute lists of 1558 that it prints name no material (pp. 129–155).
+- Red beads were worn by a Pasto noble in the money's time. The will of Doña Catalina Tuza, of 1606 (1605 in Rappaport), has "una gargantilla de plata mezclado con unas chaquiras de colorado", and a bracelet "de chaquiras de colorada" beside one of coral
+  (Landázuri, p. 210, read on the page image; Rappaport, [_Revista de Antropología y Arqueología_ 6(2)](https://museoelchalguar.com/wp-content/uploads/2021/07/Arqueologia-2.pdf)). It gives them no material and no price, though it values the silver and gold.
+  Don Cristóbal Cuatín, also of Tuza, left "dos caracoles" (snail shells) in 1592 (Landázuri, p. 184).
 
 Against it:
 
