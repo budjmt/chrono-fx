@@ -2955,12 +2955,15 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		read(
 			'Scull, C., Minter, F., & Plouviez, J. (2016). Social and economic complexity in early medieval England. Antiquity, 90(354), 1594–1612',
 			'https://www.cambridge.org/core/product/FE9E1DB3180F1390E97D97BF28B637D5/core-reader',
-			'it would appear that the gold coinage was circulating as currency and not just as bullion or raw material for the jeweller'
+			'Both gold coins and sceattas are found across the settlement area with no significant clustering and very similar distributions; they cannot be explained as hoards and must therefore represent loss through transactions. Rendlesham was a place to which coin flowed disproportionately from the later sixth to the earlier eighth centuries, and it would appear that the gold coinage was circulating as currency and not just as bullion or raw material for the jeweller.'
 		),
 		read(
 			'The Laws of Æthelberht, about 600, in Medieval Sourcebook: The Anglo-Saxon Dooms',
 			'https://sourcebooks.web.fordham.edu/source/560-975dooms.asp',
-			'If any one slay a freeman, fifty shillings to the king'
+			[
+				"If a man slay another in the king's tun, let him make bot with fifty shillings. 6. If any one slay a freeman, fifty shillings to the king, as drihtinbeah.",
+				'If there be an exposure of the bone, let bot be made with three shillings. 35. If there be an injury of the bone, let bot be made with four shillings.'
+			]
 		)
 	],
 	[
