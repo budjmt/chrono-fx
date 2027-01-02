@@ -75,9 +75,9 @@ export const CATTLE_MONEY: Currency[] = [
 		issuers: [],
 		region: 'asia',
 		aliases: ['cow', 'cows', 'go', 'dhenu', 'cattle', 'Vedic', 'Rigveda', 'India', 'dakshina'],
-		// By the Rigveda's latest usual date, to the latest date Kane gives Kātyāyana, whose price is used
+		// By the Rigveda's latest usual date, to the last price used (R-187). Law books count penances in cows later still.
 		validFrom: -999,
-		validTo: 600
+		validTo: 700
 	},
 	{
 		...cow,
@@ -254,6 +254,30 @@ const JATAKA_DATE = read(
 	'https://en.wikipedia.org/wiki/Jataka_tales',
 	'The tales are dated between 300 BCE and 400 CE.'
 );
+/** A cow's price in a Jain teaching story of the later 7th century (R-187, 2027-01-02), read on the page images. */
+const CURNI_COW = read(
+	'Āvaśyakacūrṇi, part I (Ratlam: Rishabhdev Kesharimal, 1928), leaf 117, in Prakrit: “How is she to be had? For fifty.”',
+	'https://jainqq.org/explore/006203/123',
+	'किह लब्भति ?, पंचासतेण'
+);
+const CURNI_JAIN = read(
+	'Jain, J. C. (1947). Life in Ancient India as Depicted in the Jain Canons. Bombay: New Book Company, p. 121',
+	'https://jainqq.org/explore/011077/123',
+	'a cow for fifty coins'
+);
+const CURNI_DATE = read(
+	'Chatterjee, A. K. (2000). A Comprehensive History of Jainism. New Delhi: Munshiram Manoharlal, p. 229',
+	'https://jainqq.org/explore/022803/255',
+	[
+		'he wrote this work in Śaka 598 corresponding to AD 676',
+		'The following cūrṇīs are generally attributed to him'
+	]
+);
+const CURNI_RUPAKAS = read(
+	'Sen, M. (1975). A Cultural Study of the Niśītha Cūrṇi. Amritsar: Sohanlal Jaindharma Pracharak Samiti, pp. 225–226',
+	'https://jainqq.org/explore/001743/246',
+	'the prices of all the articles in the NC. are given according to this standard of Pāḍaliputtaga money'
+);
 const VENDIDAD = (page: string, quote: string | string[]) =>
 	read(
 		`The Zend-Avesta, part I: The Vendîdâd, translated by J. Darmesteter (Sacred Books of the East IV, Oxford, 1880), p. ${page}`,
@@ -311,7 +335,15 @@ export const CATTLE_MONEY_QUOTES: Record<CurrencyId, Citation[]> = {
 	'X-GBB': [GALANAS, WELSH_COW, WELSH_POUNDS],
 	'X-GBK': [CRO, INNES],
 	'X-ISG': [SIGURDSON, KUGILDI, MCCOOEY],
-	'X-INX': [VEDIC_INDEX, KANE_COWS, JATAKA_OXEN, JATAKA_KAHAPANA, JATAKA_DATE],
+	'X-INX': [
+		VEDIC_INDEX,
+		KANE_COWS,
+		JATAKA_OXEN,
+		JATAKA_KAHAPANA,
+		JATAKA_DATE,
+		CURNI_COW,
+		CURNI_DATE
+	],
 	'X-IRO': [OX_CONTRACT, OX_ISTIRS, HEALER, CLEANSER],
 	'X-DEY': [SAXON, SAXON_LAW]
 };
@@ -466,7 +498,29 @@ const VALUES: Record<CurrencyId, Value[]> = {
 			cites: [JATAKA_OXEN, JATAKA_KAHAPANA, JATAKA_DATE]
 		},
 		{ ...JATAKA_CARRIED('back'), years: [-349, -300] },
-		{ ...JATAKA_CARRIED('on'), years: [401, 450] }
+		{ ...JATAKA_CARRIED('on'), years: [401, 450] },
+		{
+			years: [601, 650],
+			each: 50,
+			low: 50,
+			high: 200,
+			hub: 'X-INZ',
+			tier: 'E',
+			source: 'avasyaka-curni',
+			how: 'No price of a cow or an ox is known for these years. This is the one of the later 7th century, carried back up to 50 years: fifty coins in a Jain teaching story, taken as silver rūpakas. The story doesn’t name the coin.',
+			cites: [CURNI_COW, CURNI_DATE]
+		},
+		{
+			years: [651, 700],
+			each: 50,
+			low: 50,
+			high: 200,
+			hub: 'X-INZ',
+			tier: 'E',
+			source: 'avasyaka-curni',
+			how: 'A cow in a Jain teaching story: a rogue sells a good milker that can no longer stand, as if she were sound, for fifty. The coin isn’t named. It is taken as the silver rūpaka of the Deccan, 1.88 g, so 94 g (derived). The text is generally given to Jinadāsa, who dated another work to 676, so the later 7th century is used. Another of his works puts its prices in rūpakas of Pāṭaliputra, each worth four of the Deccan’s: the high figure.',
+			cites: [CURNI_COW, CURNI_JAIN, CURNI_DATE, CURNI_RUPAKAS]
+		}
 	],
 	'X-IRO': [
 		{
@@ -598,7 +652,7 @@ export const SAME_CATTLE: SameAnimal[] = [
 	},
 	{
 		id: 'X-INX',
-		years: [-999, 600],
+		years: [-999, 700],
 		source: 'vedic-index',
 		how: 'A cow of ancient India’s prices, fees and penances, taken as a head of cattle.',
 		cites: [VEDIC_INDEX]

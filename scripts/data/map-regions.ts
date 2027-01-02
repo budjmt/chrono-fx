@@ -1009,7 +1009,8 @@ export const ALSO: Record<
 		['h:Kingdom of Scotland', 1294, 1304, true]
 	],
 	'X-IRO': [['h:Sasanian Empire', 224, 643, true]],
-	// The northern states of the time, as for the punch-marked coins. The texts don't say how far counting in cows went.
+	// The northern states of the time, as for the punch-marked coins; after Harsha's, Gujarat's. The texts don't say how
+	// far counting in cows went.
 	'X-INX': [
 		...EARLY_INDIA,
 		['h:Maurya Empire', -317, -170, true],
@@ -1019,7 +1020,9 @@ export const ALSO: Record<
 		['h:Kushan Empire', 30, 237, true],
 		['h:Eastern Kushans', 238, 323, true],
 		['h:Gupta Empire', 324, 554, true],
-		['h:Maukhari Dynasty', 555, 600, true]
+		['h:Maukhari Dynasty', 555, 611, true],
+		["h:Harsha's Empire", 612, 655, true],
+		['h:Maitraka Dynasty', 656, 700, true]
 	],
 	// Medieval money ("Medieval money for the map" there). Solid under Timur; later, copper took the
 	// tanga's place in Transoxania and eastern Khorasan. Kebek's reform was for a land mostly of nomads,

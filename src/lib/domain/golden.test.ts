@@ -6266,8 +6266,14 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		// Carried 50 years at each end, and no further (R-187).
 		for (const year of [-349, 450])
 			near(amount(run(1, 'X-INX', year, 'XAG', year, 'cti')) * OZ, 39.6, 1e-5);
-		for (const year of [-900, -350, 451])
+		for (const year of [-900, -350, 451, 600])
 			expect(run(1, 'X-INX', year, 'XAG', year, 'cti').ok, `${year}`).toBe(false);
+		// Fifty coins in a Jain story of the later 7th century, as rūpakas of 29 grains; carried back to 601 (R-187).
+		for (const year of [601, 676, 700]) {
+			const cow = run(1, 'X-INX', year, 'XAG', year, 'cti');
+			near(amount(cow) * OZ, 50 * 29 * 0.06479891, 1e-5);
+			expect(cow).toMatchObject({ tier: 'E' });
+		}
 		// The Vendidad's commentary: 12 stērs of 4 drachms.
 		near(amount(run(1, 'X-IRO', 600, 'X-XSN', 600, 'cti')), 48, 1e-5);
 		expect(run(1, 'X-IRO', 600, 'X-XSN', 600, 'cti')).toMatchObject({ tier: 'D' });
@@ -6295,6 +6301,7 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 			['X-GBK', 1300],
 			['X-ISG', 1450],
 			['X-INX', -900],
+			['X-INX', 700],
 			['X-IRO', 300]
 		] as const) {
 			near(amount(run(1, id, year, 'X-XCT', year, 'cattle')), 1, 1e-6);

@@ -8598,7 +8598,7 @@ A cow or ox used as money has a value in metal in one year, or a few, of the cen
 - **The note on weight is in.**
 - **The user's answer, the same day:** look for real prices in the gaps first; carrying 50 years is fine in principle, if nothing better is found. No gap needs the 200 years first proposed. The longest is 1107–1160, within the 100 years over which other moneys' points join.
 - **Ireland:** eleven more dated values, 1161–1540. Every year from 600 to 1500 now has one, or is filled between two (E).
-- **Greece, Iran, India:** no further price found. The first or last is carried 50 years (E).
+- **Greece, Iran, India:** the first or last value is carried 50 years (E). A second search on 2027-01-02 found a cow for fifty coins in a Jain story of the later 7th century, so India now has values for 601–700 too. It also found a scale of 634–644 at 50 dirhams a head, which supports Iran's 48 drachms. Nothing was found for Greece.
 
 **What would improve it:** the books named at the end of the report. Most are for loan or download, and the user decides on those.
 

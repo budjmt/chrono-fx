@@ -30,6 +30,8 @@ Grain is wheat unless marked. All grams, litres and ratios are derived.
 | Roman Egypt | 124 and 128 CE | cow, 100 and 62 drachmas | 55 g | 4.3 and 2.0 hl | P.Sarap. 10 and 11 |
 | Roman Egypt | 225 CE | 300 drachmas | not worked out | 5.8–9.7 hl | SB XII 11152 |
 | Roman Egypt | 346 CE | cow, 600 talents | not worked out | 4.7 hl | P.Abinn. 60 |
+| India | 300 BCE – 400 CE | ox, 12 kahāpaṇas | 40 g | | Jātaka 257 |
+| India | later 7th c. | cow, fifty coins, taken as rūpakas | 94 g, to 376 g | | _Āvaśyakacūrṇi_ I, leaf 117 |
 | Ireland | 7th–8th c. (law) | 1 ounce | 28 g | | Kelly 1997, p. 587 |
 | Ireland | 1106 | ¾ ounce | 21 g | | Annals of Ulster |
 | Ireland, Ossory | 1161 | ox, 3 ounces; cow put at 2.7 | 84 g; cow 76 g | | Annals of Ulster II, pp. 138–139 |
@@ -85,8 +87,8 @@ The Irish Pipe Roll was read later still. Filling from 1106 to 1260 had given 40
 On 2027-01-01 the user agreed in principle to carrying a value 50 years (2), if nothing better was found. On filling between two values (1), the user asked for real prices first. They were found, and no gap needs the 200 years first proposed. For a cattle money in a year without a value, at tier E and in silver:
 
 1. **Fill between two values of the same society, as the app does for other moneys.** That joins points up to 100 years apart. Only Ireland needs it, and its longest gap is now 1107–1160, 54 years.
-2. **Carry its first or last value up to 50 years beyond.** Greece 644–595 BCE, Iran 451–500, India 350–301 BCE and 401–450. Ireland no longer needs this, as its values now run past 1500.
-3. **Give no value beyond that.** "In cattle" still works there, as it counts animals: Greece 750–645 BCE, India 1000–351 BCE and 451–600, Iran 224–450.
+2. **Carry its first or last value up to 50 years beyond.** Greece 644–595 BCE, Iran 451–500, India 350–301 BCE, 401–450 and 601–650. Ireland no longer needs this, as its values now run past 1500.
+3. **Give no value beyond that.** "In cattle" still works there, as it counts animals: Greece 750–645 BCE, India 1000–351 BCE and 451–600, Iran 224–450. India's two prices are 250 years apart, too far to fill between.
 
 None of these has a grain price of its own at both ends. Where one is found, use grain.
 
@@ -150,15 +152,21 @@ The entries are in [irish-cow-prices.csv](data/irish-cow-prices.csv) and [irish-
 
 ## Greece, Iran and India, looked at again
 
-Two subagents looked for prices beyond the known ones. They found none, so the values are carried.
+Two subagents looked for prices beyond the known ones, and found none. The main session looked again on 2027-01-02. It found one more for India, and a check on Iran's.
 
 - **Greece before 594 BCE:** no price in metal. Homer has an ox for a cauldron and 12 oxen for a tripod, and a law of Gortyn has a tripod for ten cauldrons, but neither is given a weight. Solon's 5 drachmas are themselves disputed: Davis (_Historia_ 61, 2012) argues that the drachmas in Solon's laws can't be weights of silver. His article wasn't read, only its abstract in a search result.
 - **Iran:** the Vendidad's commentary has three grades of cow: "a cow 12, 14, or 30 stērs, depending on whether it was of inferior, medium, or superior quality (Vd. 7.41)" (Gignoux, "Dirham i", _Encyclopædia Iranica_ VII/4, read in the source library's copy). So the app's 48 drachms are the lowest grade, and 120 is now the high figure. A Bactrian list has cows at one dinar each, but it is undated and not from Iran.
-- **India:** full-text searches for the price of a cow in Pāṇini, his commentators, the _Arthaśāstra_ and Gupta inscriptions found none. This was a short search. Kane on priests' fees, the Nāsik and Nānāghāṭ inscriptions, and Fleet's and Mirashi's volumes were not read.
+  - **A check from outside (2027-01-02).** Abū Yūsuf (died 798), of Kūfa, reports the scale that the caliph ʿUmar (634–644) set for the compensation due for a killing: "pour les gens de l'argent dix mille dirhems", "pour les gens de bêtes à cornes deux cents bovins" (_Le livre de l'impôt foncier_, translated by Fagnan, 1921, p. 239, on the page image). That is 50 dirhams a head (derived), against the commentary's 48 drachms. ʿUmar had just taken Iraq from the Sasanians. The same page says that Medina counted 12,000, which makes 60.
+  - It sets equal sums, not prices, and the report was written down over a century later. But it supports both the amount and the use of the last Sasanian drachms, which the commentary leaves open. The value stays at 48, D. The scale isn't quoted in the app, as sums for a killing are quoted only for Wales and Scotland ([sensitivities](../../../sensitivities.md)).
+- **India, a second price (2027-01-02).** In the _Āvaśyakacūrṇi_, a Jain commentary in Prakrit, a man has a cow that gave much milk and can no longer stand. He sets her out at dawn among the herd. "How is she to be had? For fifty" (_kiha labbhati? paṃcāsateṇa_; part I, 1928, leaf 117, page image). The buyer thinks it fair, so fifty is what a sound milch cow would fetch. J. C. Jain read it the same way: "a cow for fifty coins" (1947, p. 121).
+  - **Date:** the printed title page gives the work to Jinadāsa, who dated another to 676 (Chatterjee 2000, p. 229). None of the manuscripts in Poona names him (Kapadia, p. 175, as text). The later 7th century is used.
+  - **The coin isn't named.** The author's other commentary states its prices in silver rūpakas (Sen 1975, pp. 225–226), and calls the kāhāvaṇa a small copper coin. So fifty of the app's rūpaka are used: 1.88 g each, 94 g (derived). One rūpaka of Pāṭaliputra was worth four of the Deccan's by one scheme in that work. That gives the high figure, 200.
+  - **The end of the cow's years moves from 600 to 700.** 600 was only the latest date of the jurist Kātyāyana, whose price was withdrawn.
+- **India, not found:** full-text searches for the price of a cow in Pāṇini, his commentators, the _Arthaśāstra_ and Gupta inscriptions found none. This was a short search. Nahapāna's inscription at Nāsik gives 3,000 cows and buys a field for 4,000 kāhāpaṇas, but prices no cow (_Epigraphia Indica_ VIII, as text). Kane on priests' fees, the Nānāghāṭ inscription, and Fleet's and Mirashi's volumes were not read.
 
 ## How it was checked
 
-- **On page images:** every Irish entry of 1161–1297, 1306–1463 and 1537–1540 in the CSV marked “read on the page”; the annal of 1497; the justiciary rolls I, pp. 8 and 31, II, pp. 20 and 165, and III, p. 301; the Dublin will, p. 94; Ruthin, p. 4; the Exchequer Rolls I, pp. 4, 11 and 16; Kashikar, p. 54; Pran Nath's text of the _Mūlyādhyāya_ (1929, appendix A); the _Smārtollāsa_, p. 56.
+- **On page images:** every Irish entry of 1161–1297, 1306–1463 and 1537–1540 in the CSV marked “read on the page”; the annal of 1497; the justiciary rolls I, pp. 8 and 31, II, pp. 20 and 165, and III, p. 301; the Dublin will, p. 94; Ruthin, p. 4; the Exchequer Rolls I, pp. 4, 11 and 16; Kashikar, p. 54; the _Āvaśyakacūrṇi_, leaf 117; Jain, p. 121; Sen, pp. 225–226; Chatterjee, p. 229; Fagnan, p. 239; Pran Nath's text of the _Mūlyādhyāya_ (1929, appendix A); the _Smārtollāsa_, p. 56.
 - **As text:** Farber, Jursa, Pritchett p. 257, the Jātaka, Rhys Davids, and the papyri in the Heidelberg catalogue.
 - **Less certain:** most of the 103 Irish entries were read only in archive.org's search text. Where a fraction of a mark was garbled, half a mark is assumed, and the file says so. Entries with calves, mixed lots or unclear figures were left out.
 - **Not checked by the main session:** the prices of Egypt in 153–152 BCE and 115 CE, Cos, Lusitania, and early Rome by Plutarch. None is used.
@@ -166,9 +174,9 @@ Two subagents looked for prices beyond the known ones. They found none, so the v
 ## Dead ends
 
 - **Iran:** the Talmud's oxen at 100 and 200 zuz are round sums in legal examples. Gariboldi (2017) on the Tabaristan documents and Weber (2020) have no price of cattle. The Encyclopaedia Iranica refused the request.
-- **India:** no inscription found gives money for a cow. The _Arthaśāstra_'s 2 paṇas (III.16) is a fee for reclaiming a lost animal. The _Mūlyādhyāya_ also prices a maidservant; that line is not used or quoted.
+- **India:** no inscription found gives money for a cow. Haribhadra's later version of the Jain story leaves the price out. Altekar (_The Rashtrakutas_) has prices of cows, but from the Tamil country about 1000 CE. He also rejects Pran Nath's 12 paṇas for the 5th century, which were worked out from fines. The _Arthaśāstra_'s 2 paṇas (III.16) is a fee for reclaiming a lost animal. The _Mūlyādhyāya_ also prices a maidservant; that line is not used or quoted.
 - **Rome:** no price found between the 5th century BCE and 301 CE.
-- **Before 594 BCE in Greece:** no price in metal. Pollux has two drachmas an ox at a Delian festival, without a date.
+- **Before 594 BCE in Greece:** no price in metal. Pollux has two drachmas an ox at a Delian festival, without a date. The Arcadian calendar of sacrifices of the 5th century BCE (Rosamilia, _Axon_ 3.2, 2019) has oxen, but no price for one.
 - **papyri.info** has a bot check. A subagent's script made 18 requests before it was noticed, and then stopped.
 
 ## What would settle more
@@ -176,7 +184,7 @@ Two subagents looked for prices beyond the known ones. They found none, so the v
 - Ireland, 1107–1209: no source is known that prices a cow itself. CELT's texts of the Annals of Ulster, Tigernach, Inisfallen, Loch Cé and the Four Masters, _Mac Carthaigh's Book_ and the _Chronicon Scotorum_ were searched for cattle with a sum: only 1106 and 1161 set one against the animals. So were the English pipe rolls of 1172, 1185 and 1186, King John's rolls of fines and of payments, and the register of St Thomas's, Dublin (search text only). No price of cattle in Ireland was seen in them. The roll of 1211–1212 is the earliest of the Irish exchequer to come to light (its editors, p. 4). Lucas, _Cattle in Ancient Ireland_, and Kelly, pp. 587–598 in full, may name others.
 - Scotland: Gemmill and Mayhew, _Changing Values in Medieval Scotland_.
 - Greece: Leão and Rhodes, _The Laws of Solon_, fr. 92; Kroll 1998, "Silver in Solon's Laws"; Davis 2012.
-- Iran: Moazami (2014) for the Pahlavi text of Vd. 4.2 and 7.41; Cantera (2004) for its date; Sperber, _Roman Palestine 200–400: Money and Prices_; Weber's editions of the Pahlavi documents from Qom.
+- Iran: Sperber's thesis, _Currencies and Prices in 3rd and 4th Century Palestine_ (SOAS, about 97 MB, free), whose appendix C has Babylonian prices; SOAS refused the script. Skaff (1998) on Sasanian coins at Turfan. Moazami (2014) for the Pahlavi text of Vd. 4.2 and 7.41; Cantera (2004) for its date; Sperber, _Roman Palestine 200–400: Money and Prices_; Weber's editions of the Pahlavi documents from Qom.
 - Egypt: Drexhage (1991), pp. 303 f.; Johnson (1936), about pp. 230–232.
 - Babylonia: Snell (1982), _Ledgers and Prices_; Pirngruber on the Seleucid years.
 - India: the Ujjain edition of the _Mūlyādhyāyapariśiṣṭa_; the _Prāyaścittatattva_, pp. 517–518, which Kane cites.

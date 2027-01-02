@@ -4482,6 +4482,22 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2027-01-01'
 		}
 	},
+	'avasyaka-curni': {
+		id: 'avasyaka-curni',
+		name: 'The Āvaśyakacūrṇi: a cow for fifty, in a Jain teaching story',
+		url: 'https://jainqq.org/explore/006203/123',
+		license: 'Public domain (7th-century text, printed in 1928)',
+		ref: {
+			type: 'book',
+			author: 'Jinadāsa Gaṇi Mahattara (attributed)',
+			date: '1928',
+			title: 'Āvaśyakacūrṇi, part I',
+			detail: 'leaf 117',
+			publisher: 'Rishabhdev Kesharimal Shvetambar Sanstha, Ratlam',
+			url: 'https://jainqq.org/explore/006203/123',
+			retrieved: '2027-01-02'
+		}
+	},
 	'jataka-257': {
 		id: 'jataka-257',
 		name: 'The Jātaka, no. 257: the price of two oxen in a Buddhist birth story',

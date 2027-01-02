@@ -380,7 +380,7 @@ export const NOTES: Note[] = [
 	},
 	{
 		id: 'X-INX',
-		text: 'The Vedas give few prices, and where no unit is named it was probably the cow. Later Vedic texts also name a weight of gold. Later law books still counted some gifts and penances in cows. The one price known is for two oxen, in a Buddhist birth story, so only 300 BCE – 400 CE has a value in silver. That’s when the stories are dated. It is carried 50 years further at each end. The years begin about 1000 BCE, by when most scholars think that the Rigveda was complete. Other estimates are earlier, and the custom may be older.',
+		text: 'The Vedas give few prices, and where no unit is named it was probably the cow. Later Vedic texts also name a weight of gold. Later law books still counted some gifts and penances in cows. Two prices are known, both in teaching stories. Two oxen cost 24 kahāpaṇas in a Buddhist one, dated between 300 BCE and 400 CE. A cow cost fifty coins, which aren’t named, in a Jain one of the later 7th century. Each is carried up to 50 years further, so 350 BCE – 450 CE and 601–700 have a value in silver. The years begin about 1000 BCE, by when most scholars think that the Rigveda was complete. Other estimates are earlier, and the custom may be older.',
 		cites: [...CATTLE_MONEY_QUOTES['X-INX']!, RIGVEDA_DATE]
 	},
 	{

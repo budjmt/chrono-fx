@@ -6129,7 +6129,7 @@ What the first pass left. The test is the same: people counted or paid in cattle
 
 | Currency                       | Years          | What was reckoned in it                                                              | One animal                             | Tier |
 | ------------------------------ | -------------- | ------------------------------------------------------------------------------------ | -------------------------------------- | ---- |
-| Ancient India `X-INX`          | 1000 BCE – 600 | Prices where no unit is named, “probably the cow”; gifts and penances                | corrected by R-187, below              | E    |
+| Ancient India `X-INX`          | 1000 BCE – 700 | Prices where no unit is named, “probably the cow”; gifts and penances                | corrected by R-187, below              | E    |
 | Sasanian Iran `X-IRO`          | 224–651        | The “ox-contract”; healers' fees by the worth of an ox; cleansers' fees in livestock | 12 istīrs, 48 drachms, in 501–651 only | D    |
 | Old Saxony `X-DEY`, a yearling | 797–803        | The Saxons' solidus: a year-old ox, or grain, honey or 12 pence                      | 12 Frankish pence                      | C    |
 
@@ -6166,7 +6166,7 @@ What the first pass left. The test is the same: people counted or paid in cattle
 
 **Pictures** come from each currency's own country, all free: an ox on cast bronze (Rome), a Welsh Black at Dolgellau, Highland cattle, a cow in Iceland, a relief at Mahabalipuram, a Persian seal, and red upland cattle in Westphalia. The seal is 700 years older than the Sasanians, and its caption says so. The Metropolitan Museum's service no longer answers, so no Sasanian seal was found.
 
-**The map:** `X-IRO` takes the empire's borders to 643, then today's Iran, as the empire fell. `X-INX` is over today's India and Pakistan, dotted, to 600 BCE, as no borders of its states are known before. Then it follows the northern states of each time, as the punch-marked coins do. The texts don't say how far counting in cows went.
+**The map:** `X-IRO` takes the empire's borders to 643, then today's Iran, as the empire fell. `X-INX` is over today's India and Pakistan, dotted, to 600 BCE, as no borders of its states are known before. Then it follows the northern states of each time, as the punch-marked coins do, and Gujarat's from 656. The texts don't say how far counting in cows went.
 
 ## The Persian governors' stater of Tarsus (2027-01-01, R-182)
 
@@ -6927,7 +6927,9 @@ Asked for by the user. The [report](investigations/R-187-cattle-worth/REPORT.md)
 - **The rest is filled, at E:** between two values of one society, in silver, as for other moneys. The longest gap is 1107–1160. On Ireland's own prices of 1356–1452 it would have been 1.01 to 1.75 times out.
 - **1107–1209 has no price of a cow itself,** only the oxen of 1161. The _Calendar of Ormond Deeds_ I (1172–1350) prices no cow, and a royal settlement of 1237 for 600 cows is no price (the report).
 - **The Pipe Roll of 1211–1212** is under copyright and was read online on JSTOR. Only figures and short quotations are used.
-- **First and last values are carried 50 years, at E:** Greece 644–595 BCE, Iran 451–500, India 350–301 BCE and 401–450. No price was found there.
+- **First and last values are carried 50 years, at E:** Greece 644–595 BCE, Iran 451–500, India 350–301 BCE, 401–450 and 601–650. No price was found there.
+- **India, a second price (2027-01-02, E):** a cow for fifty coins in a Jain teaching story, the [_Āvaśyakacūrṇi_](https://jainqq.org/explore/006203/123) I, leaf 117, used for 651–700. The coin isn't named and is taken as the silver rūpaka `X-INZ`: 94 g (derived), up to four times that by a scheme of the same author. The cow's years now end in 700, not 600, which rested on the withdrawn price.
+- **Iran's 48 drachms have a check:** ʿUmar's scale of 634–644 sets 10,000 dirhams against 200 head of cattle, 50 each (derived; [Abū Yūsuf](https://archive.org/details/lelivredelimpotf00abysuoft), translated by Fagnan, 1921, p. 239). It is a scale of compensation for a killing, so it is a check only and isn't in the app.
 - **The Sasanian ox is the lowest of three grades:** 12, 14 or 30 stērs (Gignoux, [Dirham i](https://www.iranicaonline.org/articles/dirham/dirham-i-in-pre-islamic-iran/)). 120 drachms is now the high figure.
 - **Licence:** the _Calendar of Ormond Deeds_ is the Irish Manuscripts Commission's, free to read. Only figures and short quotations are used.
 

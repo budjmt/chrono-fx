@@ -5570,11 +5570,17 @@ export const CONTEXT: Record<
 		context:
 			'That prices in the Vedas were probably counted in cows where no unit is named. It gives no value for one, so it only ties the cow of ancient India to cattle, head for head.'
 	},
+	'avasyaka-curni': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'A cow for fifty coins, in a Jain teaching story of the later 7th century. The coin isn’t named, and is taken as a silver rūpaka.'
+	},
 	'jataka-257': {
 		group: 'fx',
 		tier: 'E',
 		context:
-			'The price of two oxen, 24 kahāpaṇas, in a story of the Buddha’s former births. It is the only price of cattle found for ancient India. The stories are dated between 300 BCE and 400 CE, and the coin’s metal isn’t certain.'
+			'The price of two oxen, 24 kahāpaṇas, in a story of the Buddha’s former births. It is one of two prices of cattle found for ancient India. The stories are dated between 300 BCE and 400 CE, and the coin’s metal isn’t certain.'
 	},
 	'vendidad-1880': {
 		group: 'fx',
