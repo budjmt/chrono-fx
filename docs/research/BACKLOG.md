@@ -233,8 +233,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-192](#r-192) | National price indices that disagree with British prices, 1500–1914              | P2  | open       | Claude Code | R-179, R-185                                 |
 | [R-193](#r-193) | Months for the high-inflation periods that have only years                       | P2  | done       | Claude Code |                                              |
 | [R-194](#r-194) | Wheat at Kanesh about 1900 BCE, and in Iraq from the 9th century                 | P3  | done       | Claude Code | R-090                                        |
+| [R-195](#r-195) | The Portuguese real's gold in 1511–1515, for Malacca's and Pasai's coins         | P3  | open       |             | R-175                                        |
 
-Next free ID: **R-195**.
+Next free ID: **R-196**.
 
 ---
 
@@ -8759,3 +8760,15 @@ P3 · Suited to: any · Origin: the user's question on Babylonia's wheat, 2027-0
 - **Iraq, 769–1225:** seven ordinary prices from Ashtor (1969), read in a transcription. They are 0.8 to 2.2 times the app's wheat from 918 to about 1105, and 1.3 times in 1225.
 - **Added later that day:** the Abbasid dinar's gold under the Seljuks, 1056–1101 (D), where the app had no value. Egypt's and Baghdad's prices of 1101–1150 lie either side of the app's joined wheat, which stays. [Evidence](m0-data-sources.md#wheat-in-10741169-checked-and-the-seljuk-dinars-gold-2027-01-01-r-194).
 - **Left open:** the dinar's gold in 1102–1213; a Byzantine price of wheat between 1074 and 1169, above all before 1100, where the app looks low; the Kanesh sack's size in litres from a work that has been read.
+
+<a id="r-195"></a>
+
+### R-195 · The Portuguese real's gold in 1511–1515, for Malacca's and Pasai's coins
+
+P3 · Suited to: any · Origin: batch checks by the CI session, 2027-01-01 · No brief
+
+Malacca's tin cash (`X-MYC`, 1511) and Pasai's gold drama (`X-IDS`, 1512–1515) are rated only in Portuguese réis, by Pires ([R-175](#r-175)). The app has the real's gold (`X-PTR`) only from 1688. So both convert to réis and no further, and their pages show no line of coverage.
+
+- **Wanted:** the weight and fineness of the Portuguese gold cruzado, and the réis it passed for, in about 1511–1515, from a source that has been read. Pires's own figures give about 395 réis at Malacca (derived).
+- **Then propose** an anchor for `X-PTR` in those years, with its tier.
+- **Acceptance:** the anchor with its quotation, or a record of what was searched. If it is added, take `X-MYC` and `X-IDS` off the exception in `scripts/data/build-summary.test.ts`.

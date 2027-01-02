@@ -111,7 +111,7 @@ No other yearly price or rate changed. Zimbabwe's months for 2019–24, which en
 | Key                       | Source                                                                       | Terms                               |
 | ------------------------- | ---------------------------------------------------------------------------- | ----------------------------------- |
 | `wb-kgz-1995`             | World Bank, _Kyrgyz Republic_ (1995), table 9-2A                              | World Bank report, figures cited    |
-| `wb-fsu-1994`, `wb-fsu-1996` | World Bank, _Statistical Handbook: States of the Former USSR_, 1994 and 1996 | The same                            |
+| `wb-fsu-1994`, `wb-fsu-1996-prices` | World Bank, _Statistical Handbook: States of the Former USSR_, 1994 and 1996 | The same                            |
 | `wb-sle-1993`             | World Bank report on Sierra Leone (1993), tables 9.1 and 9.2                 | The same                            |
 | `wb-vnm-1990`             | World Bank report on Vietnam (1990), table 2.4                               | The same                            |
 | `un-mbs-1948`, `un-mbs-1953` | United Nations, _Monthly Bulletin of Statistics_                          | Figures cited                       |

@@ -10768,8 +10768,8 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://documents.worldbank.org/curated/en/839471468774310020'
 		}
 	},
-	'wb-fsu-1996': {
-		id: 'wb-fsu-1996',
+	'wb-fsu-1996-prices': {
+		id: 'wb-fsu-1996-prices',
 		name: 'World Bank, Statistical Handbook 1996: States of the former USSR, table 7-1, pp. 433–434, 465–466 and 533–534',
 		url: 'https://documents.worldbank.org/curated/en/849321468753273923',
 		license: 'World Bank document, publicly disclosed; no licence stated',

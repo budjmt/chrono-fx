@@ -115,8 +115,9 @@ describe('the committed summary', () => {
 		// Known as money, with no rate found (R-178). Adding to this list needs the user's decision.
 		expect(unvalued).toEqual(['X-CNS']);
 		// Siam's cowrie has a rate to the tical (1690), whose own silver is known only from 1801: it
-		// converts between the two, and no line of its coverage can show it.
-		const unshown = [...unvalued, 'X-THC'];
+		// converts between the two, and no line of its coverage can show it. So too Malacca's cash and
+		// Pasai's drama to the Portuguese real (1511–1515), whose gold is known only from 1688 (R-195).
+		const unshown = [...unvalued, 'X-THC', 'X-MYC', 'X-IDS'];
 		for (const [id, s] of Object.entries(currencies))
 			expect(!!(s.prices.length || s.fx.length || Object.keys(s.goods ?? {}).length), id).toBe(
 				!unshown.includes(id)

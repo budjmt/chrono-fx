@@ -332,7 +332,7 @@ export const MISSING_MONTHS: Hyperinflation[] = [
 		economy: 'TJ',
 		years: [1993, 1996],
 		prices: {
-			source: 'wb-fsu-1996',
+			source: 'wb-fsu-1996-prices',
 			values: TJ_MONTHS,
 			tier: () => 'C',
 			note: () => FSU_1996
@@ -344,7 +344,7 @@ export const MISSING_MONTHS: Hyperinflation[] = [
 		economy: 'TM',
 		years: [1993, 1996],
 		prices: {
-			source: 'wb-fsu-1996',
+			source: 'wb-fsu-1996-prices',
 			values: TM_MONTHS,
 			tier: () => 'C',
 			note: () => FSU_1996
@@ -352,7 +352,7 @@ export const MISSING_MONTHS: Hyperinflation[] = [
 		rates: [
 			{
 				currency: 'TMM',
-				source: 'wb-fsu-1996',
+				source: 'wb-fsu-1996-prices',
 				values: run(1994, 1, [
 					...[2, 2, 5.9, 33.5, 57, 57, 57, 66, 75, 75, 75, 220],
 					...[220, 205, 195, 195, 195, 195, 195, 195, 347.5, 500, 975, 1971.7],
@@ -374,7 +374,7 @@ export const MISSING_MONTHS: Hyperinflation[] = [
 		economy: 'UZ',
 		years: [1992, 1995],
 		prices: {
-			source: 'wb-fsu-1996',
+			source: 'wb-fsu-1996-prices',
 			values: UZ_MONTHS,
 			tier: () => 'C',
 			note: () => FSU_1996,

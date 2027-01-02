@@ -4678,7 +4678,7 @@ export const CONTEXT: Record<
 		tier: 'C',
 		context: 'Uzbekistan’s consumer prices by month in 1992, as printed by the World Bank.'
 	},
-	'wb-fsu-1996': {
+	'wb-fsu-1996-prices': {
 		group: 'prices',
 		tier: 'C',
 		context:
