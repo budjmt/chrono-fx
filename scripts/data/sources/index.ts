@@ -974,7 +974,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'martin-1839': {
 		id: 'martin-1839',
-		name: 'Martin, R. M., Statistics of the Colonies of the British Empire (the exchanges of Jamaica and British Guiana, 1836)',
+		name: 'Martin, R. M., Statistics of the Colonies of the British Empire (the exchanges of Jamaica and British Guiana, and Newfoundland’s cod, 1836)',
 		url: 'https://archive.org/details/statisticsofcolo00mart_0',
 		license: 'Public domain (1839)',
 		ref: {
@@ -983,7 +983,7 @@ export const SOURCES: Record<string, Source> = {
 			date: '1839',
 			title: 'Statistics of the Colonies of the British Empire',
 			publisher: 'W. H. Allen',
-			detail: 'pp. 20 and 134',
+			detail: 'pp. 20, 134 and 271',
 			url: 'https://archive.org/details/statisticsofcolo00mart_0',
 			retrieved: '2026-12-18'
 		}
@@ -4534,6 +4534,35 @@ export const SOURCES: Record<string, Source> = {
 				'The South Avalon Planters, 1630 to 1700: Residence, Labour, Demand and Exchange in Seventeenth-Century Newfoundland',
 			detail: 'PhD thesis, Memorial University of Newfoundland, table 1.1',
 			url: 'https://memorial.scholaris.ca/bitstreams/c66122d2-4903-488a-98d8-cdedfd8df258/download'
+		}
+	},
+	'andrews-1851': {
+		id: 'andrews-1851',
+		name: 'Andrews: Newfoundland’s exports of dried cod and their value, 1840–50',
+		url: 'https://archive.org/details/cihm_64050',
+		license: 'Public domain (US Senate documents of 1851 and 1853)',
+		ref: {
+			type: 'book',
+			author: 'Andrews, I. D.',
+			date: '1851',
+			title:
+				'Report on the Trade and Commerce of the British North American Colonies with the United States and Other Countries',
+			detail: 'Senate Ex. Doc. no. 23, pp. 474, 480 and 489; for 1850, his report of 1853, p. 582',
+			url: 'https://archive.org/details/cihm_64050'
+		}
+	},
+	'murray-1839': {
+		id: 'murray-1839',
+		name: 'Murray: the price of Newfoundland’s cod, 1834–35',
+		url: 'https://archive.org/details/10281079bsb',
+		license: 'Public domain (1839)',
+		ref: {
+			type: 'book',
+			author: 'Murray, H.',
+			date: '1839',
+			title: 'An Historical and Descriptive Account of British America',
+			detail: 'vol. 2, p. 311',
+			url: 'https://archive.org/details/10281079bsb/page/n318'
 		}
 	},
 	'ryan-1971': {

@@ -818,7 +818,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'The course of exchange at Jamaica in each month of 1836, from the colonial returns: 12 to 19 per cent above the legal £140 currency to £100 sterling. Also British Guiana’s exchange at the end of that year.'
+			'The course of exchange at Jamaica in each month of 1836, from the colonial returns: 12 to 19 per cent above the legal £140 currency to £100 sterling. Also British Guiana’s exchange at the end of that year. Also the quantity and value of Newfoundland’s dried cod, which the book doesn’t say is in sterling.'
 	},
 	'chalmers-1893': {
 		group: 'fx',
@@ -1495,6 +1495,17 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context: 'Newfoundland’s cod, 1681–1702: shillings to the quintal there.'
+	},
+	'andrews-1851': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Newfoundland’s dried cod, 1840–50: the colony’s export returns, as a US consul printed them. Value divided by quantity gives the average price, all grades together.'
+	},
+	'murray-1839': {
+		group: 'fx',
+		tier: 'D',
+		context: 'Newfoundland’s cod in 1834 and 1835: round prices a quintal, from official tables.'
 	},
 	'ryan-1971': {
 		group: 'fx',

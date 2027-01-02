@@ -5135,10 +5135,10 @@ The first is a fine and the second a levy by officials, so both were paid inside
 | 1765 (replaced)  | 10 to 17 shillings; 13s 6d taken                                                                  | Governor Palliser, in [NL GenWeb's](https://nlgenweb.dreamhosters.com/pwr_earlynlvessels.htm) copy                                                           | E    |
 | 1790, 1792, 1798 | 14s; 15s 6d; 9s                                                                                   | [Ryan 1983](https://journals.lib.unb.ca/index.php/Acadiensis/article/download/11587/12336/15581), from the Board of Trade's and the governors' papers        | D, C |
 | 1801–1833        | The middle of each year's lowest and highest; 1802 and 1806 blank                                 | [Ryan 1971](https://memorial.scholaris.ca/bitstreams/95c56296-a25d-4825-af33-1d1cc50638a3/download), table 15, p. 234, from C.O. 194, read on the page image | C    |
-| 1850–1864        | 10 to 19 shillings, the average of exports                                                        | Ryan 1971, table 36, p. 269, from the colony's _Journals_                                                                                                    | D    |
+| 1851–1864        | 10 to 19 shillings, the average of exports                                                        | Ryan 1971, table 36, p. 269, from the colony's _Journals_                                                                                                    | D    |
 | 1865–1901        | $2.56 to $5.32, the average of exports; 1892 blank. At $4.80 to the pound, then $4.8667 from 1895 | Ryan 1971, table 36, pp. 269–270                                                                                                                             | C    |
 
-- **Sterling or currency, 1850–64:** the table doesn't say. Sterling is assumed. In the island's currency, at 24 shillings to the sovereign, they would be a sixth less, which is the upper bound given.
+- **Sterling or currency, 1851–64:** the table doesn't say. Sterling is assumed, and the table's 10 shillings for 1850 agrees with the sterling value of that year's exports ([below](#newfoundlands-cod-183450-2027-01-02-r-174)). In the island's currency, at 24 shillings to the sovereign, they would be a sixth less, which is the upper bound given.
 - **Between the points** the value is joined, over at most 17 years (1833 to 1850), since the prices of 1700–75 were added (the section above).
 - **1813:** Ryan's table has 24 to 32 shillings, and his paper of 1983 has the best fish at 32 to 42. The table is used.
 - **Not used:** 18s in Anspach for 1795 and 20s in Griffith Williams (1765), which are values abroad or for export; Canso's 8 to 10s of the 1720s and 1730s, which is Nova Scotia.
@@ -9051,3 +9051,25 @@ More prices for the piece of guinée cloth (`X-SNG`), to add to [the table of 20
 - **Read without a rate for the kori:** the Indian States Enquiry Committee (Financial), 1932; the States' finances committee of 1948–49; _Kathiawar Economics_ (1943); the census of 1931 for the Western India States; the other 20 sets of the same papers, whose text layers are poor.
 - **Coal scrip.** Lawson's 10 percent is for Colorado "up to" 1 January 1913, when the largest company gave scrip up. The company's president denied knowing of any discount (vol. 7). Read without a figure: the Paint Creek hearings (1913), Lane (1921) and Bloch (1922).
 - **Mackerel.** The article gives the shop's price and says that the pouch stood in for the dollar, so about $1. The lines between it and its neighbours stay E.
+
+## Newfoundland's cod, 1834–50 (2027-01-02, R-174)
+
+The price of a quintal (`X-NFC`), for years that were joined, E. All the pages were read as images.
+
+| Year | Exports                               | Shillings a quintal | Source                                                                                                                              | Tier |
+| ---- | ------------------------------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ---- |
+| 1834 |                                       | about 13            | Murray, _British America_, vol. 2, [p. 311](https://archive.org/details/10281079bsb/page/n318)                                      | D    |
+| 1835 |                                       | 10                  | the same                                                                                                                            | D    |
+| 1836 | 860,354 quintals, £517,457            | 12.03               | Martin, _Statistics of the Colonies_, [p. 271](https://archive.org/details/statisticscolon00martgoog/page/n292), from the Blue Book | D    |
+| 1840 | 915,795 quintals, £576,245 sterling   | 12.58               | Andrews 1851, [p. 480](https://archive.org/details/cihm_64050/page/n497)                                                            | C    |
+| 1845 | 1,000,233 quintals, £596,990 sterling | 11.94               | Andrews 1851, [p. 489](https://archive.org/details/cihm_64050/page/n506)                                                            | C    |
+| 1848 | 920,366 quintals, £491,924 sterling   | 10.69               | Andrews 1851, [p. 474](https://archive.org/details/cihm_64050/page/n491)                                                            | C    |
+| 1849 | 1,175,167 quintals, £588,728 sterling | 10.02               | the same                                                                                                                            | C    |
+| 1850 | 1,089,182 quintals, $2,558,251        | 9.79 (was 10, D)    | Andrews 1853, [p. 582](https://archive.org/details/cu31924006088193/page/n605), at $4.80 to the pound                               | C    |
+
+- **Checks:** the values by destination add up to the totals of 1840 and 1845. Andrews's dollars for 1849 are its sterling at $4.80 exactly.
+- **1850–64 in sterling:** Ryan's table has 10 shillings for 1850, and the official value gives 9.79 sterling. So its first figure is sterling. The later ones stay D, as nothing was found to check them with.
+- **1836** stays D, because Martin doesn't say that the pounds are sterling.
+- **Not used:** Bonnycastle's "export price about 10s. 9d." in _Newfoundland in 1842_ (vol. 2, p. 189). It is the average of 1832 in Martin's appendix, copied. His own retail price, 12s 6d in the island's currency, is some 10s 10d sterling (derived), below the export values of 1840 and 1845.
+- **Still joined, E:** 1800, 1802, 1806, 1837–39, 1841–44, 1846–47 and 1892. Prowse's history (1895) has no price for them. Next: the Board of Trade's _Tables of the Revenue, Population, Commerce_, of which archive.org has only part 1.
+- **Searched on the same day, nothing new:** Stearns, "Aboriginal Shell Money" (1877) for `X-USB`: a necklace of 1,160 large beads at $232, which is not the small bead. Jonveaux, _Two Years in East Africa_ (1875), and _Sport in Abyssinia_ (1876) for Ethiopia's salt bars.

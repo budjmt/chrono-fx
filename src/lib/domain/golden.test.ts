@@ -386,6 +386,13 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 		near(of('X-NFC', 1798, 'GBP'), 9 / 20, 1e-4);
 		near(of('X-NFC', 1813, 'GBP'), 28 / 20, 1e-4);
 		near(of('X-NFC', 1833, 'GBP'), 9.5 / 20, 1e-4);
+		near(of('X-NFC', 1834, 'GBP'), 13 / 20, 1e-4);
+		near(of('X-NFC', 1836, 'GBP'), 517457 / 860354, 1e-4);
+		near(of('X-NFC', 1840, 'GBP'), 576245 / 915795, 1e-4);
+		near(of('X-NFC', 1845, 'GBP'), 596990 / 1000233, 1e-4);
+		near(of('X-NFC', 1849, 'GBP'), 588728 / 1175167, 1e-4);
+		near(of('X-NFC', 1850, 'GBP'), 2558251 / 4.8 / 1089182, 1e-4);
+		expect([1835, 1836, 1838, 1840, 1848, 1850].map(tier)).toEqual(['D', 'D', 'E', 'C', 'C', 'C']);
 		near(of('X-NFC', 1864, 'GBP'), 19 / 20, 1e-4);
 		near(of('X-NFC', 1865, 'GBP'), 4.23 / 4.8, 1e-4);
 		near(of('X-NFC', 1901, 'GBP'), 4.19 / 4.8667, 1e-4);

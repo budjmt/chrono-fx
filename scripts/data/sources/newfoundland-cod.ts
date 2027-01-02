@@ -359,6 +359,61 @@ const toThePound = (year: Year) => (year < 1895 ? 4.8 : 4.8667);
 const one = (year: Year, s: number, tier: Tier, source: string, how: string, cites: Citation[]) =>
 	({ years: [year, year], value: quintals(s), tier, source, how, cites }) satisfies Point;
 
+const ANDREWS_1851 = (page: number, leaf: number, quote: string | string[]): Citation =>
+	read(
+		`Andrews, I. D. (1851). Report on the Trade and Commerce of the British North American Colonies (31st Congress, 2nd session, Senate Ex. Doc. no. 23), p. ${page}`,
+		`https://archive.org/details/cihm_64050/page/n${leaf}`,
+		quote
+	);
+const ANDREWS_1853 = (quote: string | string[]): Citation =>
+	read(
+		'Andrews, I. D. (1853). Report on the Trade and Commerce of the British North American Colonies (32nd Congress, 1st session, Senate Ex. Doc. no. 112), p. 582',
+		'https://archive.org/details/cu31924006088193/page/n605',
+		quote
+	);
+const MURRAY_1839 = (quote: string): Citation =>
+	read(
+		'Murray, H. (1839). An Historical and Descriptive Account of British America, vol. 2. Edinburgh: Oliver and Boyd, p. 311',
+		'https://archive.org/details/10281079bsb/page/n318',
+		quote
+	);
+
+/** What the colony's returns say was exported: quintals of dried cod, and their value in pounds sterling. */
+const EXPORTED: { year: Year; quintals: number; pounds: number; cite: Citation }[] = [
+	{
+		year: 1840,
+		quintals: 915_795,
+		pounds: 576_245,
+		cite: ANDREWS_1851(480, 497, [
+			'Articles exported in the year 1840, with their estimated value in sterling.',
+			'915,795',
+			'576,245'
+		])
+	},
+	{
+		year: 1845,
+		quintals: 1_000_233,
+		pounds: 596_990,
+		cite: ANDREWS_1851(489, 506, [
+			'Articles exported in 1845, with their estimated value in sterling.',
+			'1,000,233',
+			'596,990'
+		])
+	},
+	{
+		year: 1848,
+		quintals: 920_366,
+		pounds: 491_924,
+		cite: ANDREWS_1851(474, 491, ['Sterling value.', '920,366', '£491,924'])
+	},
+	{
+		year: 1849,
+		quintals: 1_175_167,
+		pounds: 588_728,
+		cite: ANDREWS_1851(474, 491, ['Sterling value.', '1,175,167', '£588,728'])
+	}
+];
+
 export const NEWFOUNDLAND_COD: Point[] = [
 	...SEVENTEENTH.map(([year, s], i) =>
 		one(
@@ -452,14 +507,63 @@ export const NEWFOUNDLAND_COD: Point[] = [
 					])
 				]
 	})),
-	...SHILLINGS.map((s, i): Point => ({
-		years: [1850 + i, 1850 + i],
+	one(
+		1834,
+		13,
+		'D',
+		'murray-1839',
+		'A quintal of cod rose to about 13 shillings in 1834, in a geographer’s summary of the official tables. His 10 shillings at most for 1831–33 agrees with the governor’s returns.',
+		[MURRAY_1839('In 1834 it rose to about 13s.')]
+	),
+	one(
+		1835,
+		10,
+		'D',
+		'murray-1839',
+		'A quintal of cod fell back to 10 shillings in 1835, in a geographer’s summary of the official tables.',
+		[MURRAY_1839('but in 1835 again fell to 10s.')]
+	),
+	one(
+		1836,
+		(517_457 * 20) / 860_354,
+		'D',
+		'martin-1839',
+		'Newfoundland’s 860,354 quintals of dried cod in 1836 were worth £517,457 in its official return: 12 shillings each (derived). The pounds are taken as sterling (inference), since the return doesn’t say.',
+		[
+			read(
+				'Martin, R. M. (1839). Statistics of the Colonies of the British Empire. London: W. H. Allen, p. 271',
+				'https://archive.org/details/statisticscolon00martgoog/page/n292',
+				'Dried cod fish, 860,354 quintals, value 517,457l.'
+			)
+		]
+	),
+	...EXPORTED.map(({ year, quintals: count, pounds, cite }): Point => ({
+		years: [year, year],
+		value: count / pounds,
+		tier: 'C',
+		source: 'andrews-1851',
+		how: `Newfoundland’s exports of dried cod in ${year} were ${count.toLocaleString('en-GB')} quintals, worth £${pounds.toLocaleString('en-GB')} sterling in the official return: ${said((pounds * 20) / count)} each (derived).`,
+		cites: [cite]
+	})),
+	{
+		years: [1850, 1850],
+		value: 1_089_182 / (2_558_251 / 4.8),
+		tier: 'C',
+		source: 'andrews-1851',
+		how: `Newfoundland’s exports of dried cod in 1850 were 1,089,182 quintals, worth $2,558,251: ${said((2_558_251 / 4.8 / 1_089_182) * 20)} sterling each (derived). The pound is $4.80, the rate at which the same table turns 1849’s sterling into dollars. The colony’s own average is 10 shillings.`,
+		cites: [
+			ANDREWS_1853(['1,089,182', '$2,558,251']),
+			RYAN_TABLES('p. 269, table 36', 'Average price of Dried Cod exported from Newfoundland')
+		]
+	},
+	...SHILLINGS.slice(1).map((s, i): Point => ({
+		years: [1851 + i, 1851 + i],
 		value: quintals(s),
 		low: quintals(s),
 		high: quintals(s / 1.2),
 		tier: 'D',
 		source: 'ryan-1971',
-		how: `Dried cod left Newfoundland at ${s} shillings a quintal on average in ${1850 + i}. They are taken as sterling (inference). The table doesn’t say, and in the island’s own money they would be a sixth less.`,
+		how: `Dried cod left Newfoundland at ${s} shillings a quintal on average in ${1851 + i}. They are taken as sterling (inference). The table doesn’t say, but its figure for 1850 agrees with the sterling value of that year’s exports. In the island’s own money they would be a sixth less.`,
 		cites: i
 			? []
 			: [RYAN_TABLES('p. 269, table 36', 'Average price of Dried Cod exported from Newfoundland')]
