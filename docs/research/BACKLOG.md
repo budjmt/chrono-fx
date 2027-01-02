@@ -238,7 +238,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-197](#r-197) | The Portuguese real's gold in 1457–1688, for the Kongo's nzimbu                  | P3  | done       | Claude Code | R-195                                        |
 | [R-198](#r-198) | English wheat from 1157, and the step in wheat at 1177                           | P2  | done       | Claude Code | R-088, R-194                                 |
 | [R-199](#r-199) | Lineage gaps, and why a currency has no predecessor                              | P2  | done       | Claude Code |                                              |
-| [R-200](#r-200) | Values for years before 1800 that have none                                      | P2  | claimed    | Claude Code | R-174                                        |
+| [R-200](#r-200) | Values for years before 1800 that have none                                      | P2  | done       | Claude Code | R-174                                        |
 
 Next free ID: **R-201**.
 
@@ -8955,14 +8955,18 @@ P2 · Suited to: Claude Code · Origin: the user, 2027-01-01 and 2027-01-02 · [
 a predecessor or a cited beginning, a new line in its details. `pnpm data:validate` checks it, so a new currency needs one or
 the other. Six older links were corrected or replaced. All the new links are shown only and no conversion uses them.
 
+<a id="r-200"></a>
+
 ### R-200 · Values for years before 1800 that have none
 
 P2 · Suited to: Claude Code · Origin: R-174, 2027-01-02
 
-**Claimed 2027-01-02 by Claude Code**, in a worktree of its own.
+**Done 2027-01-02 by Claude Code** (commit `R-200: …`). About 8,750 currency-years before 1800 gained a value and none lost one. Evidence:
+[m0-data-sources.md](m0-data-sources.md#years-before-1800-that-had-no-value-2027-01-02-r-200). What stays empty, and what would fill it, is in
+[REMAINING-GAPS.md](investigations/R-174-missing-rates/REMAINING-GAPS.md#before-1800).
 
 **Question.** On 2 January 2027, 118 currencies had a year before 1793 that the converter couldn't value
-([the list](investigations/R-174-missing-rates/REMAINING-GAPS.md#before-1793)). Find a standard, a rate or a price for each, and
+([the list](investigations/R-174-missing-rates/REMAINING-GAPS.md)). Find a standard, a rate or a price for each, and
 add it at the tier it supports. R-174 keeps 1800 onwards.
 
 **Acceptance criteria.**

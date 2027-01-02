@@ -4,12 +4,6 @@ Found by asking the app's own converter for every national currency and year sin
 m0-data-sources.md, for [1 January](../../m0-data-sources.md#years-the-converter-had-no-rate-for-2027-01-01-r-174) and
 [2 January](../../m0-data-sources.md#single-years-and-short-lived-money-2027-01-02-r-174).
 
-## Money that had a use, by what is known
-
-| Money | Years | What is known |
-| --- | --- | --- |
-| `X-MUL` | 1779, 1792 and nearby | no figure |
-
 The hyperinflations are not gaps. `X-HUP` 1945–46, `X-HUT` 1946, `ZWR` and `X-ZWN` 2008 and `X-PLM` 1923 have a rate for each
 month in `monthly.json`; a yearly average would mean little.
 
@@ -27,20 +21,47 @@ source gives one, or between two such years (`X-SNG`, `X-UGC`). From 1800 on, `X
 
 - `BGO` 1879–80: no money of the Congo had been struck.
 
-## Before 1793
+## Before 1800
 
-Asked in the same way on 2 January 2027: 118 currencies have a year before 1793 with no value in silver. Most are goods, or coins
-whose standard is known only in the years a source gives. What was filled that day is in m0-data-sources.md. These were looked at
-and stay open:
+R-200 searched these on 2 January 2027. What it filled is in
+[m0-data-sources.md](../../m0-data-sources.md#years-before-1800-that-had-no-value-2027-01-02-r-200). These stay empty.
 
-| Money | Years | What is known, and what is needed |
+**No conversion at a rate could be made, or the money wasn't yet in use**
+
+| Money | Years | Why |
 | --- | --- | --- |
-| `X-PLO` | 1602–1697 | The grosz fell from 0.66 g to 0.11 g of silver. The Allen–Unger table's "Krakow Gold" runs 7 to 15 over these years and reads like the price of gold in silver, not a weight of the grosz. Allen's Gdańsk workbook is in silver already. Needed: the ducat's or thaler's price in grosz by year (Tomaszewski 1934, Hoszowski 1928) |
-| `X-IRT` | 1501–51, 1553–1628 | Poole calls the earliest Safavid silver "as yet an enigma" |
-| `X-XLT`, `X-XLP` | 1203–53 | No source read gives the weight of Philip II's deniers |
-| `X-ITG`, `X-ITM`, `X-ITP` | 1139–1249 | Malanima's table of the lire starts in 1252 |
-| `X-DET` | 1757–63 | The war's debased thalers; no dated table of their silver found |
-| `X-IEO` | 1467–70, 1544–60, 1601–06 | Light or base coins; Simon gives no rate for them |
-| `X-ESM`, `X-XVL`, `X-ESB`, `X-ESY`, `X-ESV`, `X-DKM`, `X-CHZ`, `X-PTI`, `X-NJC` | various | Not yet searched |
+| `X-GAC`, `X-SCC`, `X-VAT` | 1781–82 | The paper had become worthless, and no rate is given until hard money returned |
+| `X-CNZ`, `X-CNQ` | 1351–68, 1216–56 | Paper in its final collapse. A price in copper or silver for a dated year would do |
+| `X-CNW` | 1276–1367 | The Yuan used paper |
+| `X-GBS` | 1124–35 | No Scots coin is known before about 1136 |
+| `X-KRJ` | 1633–77 | The first coins hardly circulated before 1678 |
+| `X-XAH` | 1050–1234 | Few dirhams were struck. A dirham-to-dinar rate at Baghdad would do |
 
-Siam's tical about 1690 and the Portuguese real of 1511–15 are R-196 and R-195.
+**No figure found within about 50 years**
+
+The books named are leads, not read.
+
+| Money | Years | What would fill it |
+| --- | --- | --- |
+| `X-DEF`, `X-DEO` | 1160–1299, 1101–1400 | A weight and fineness for a regional pfennig |
+| `X-HUA` | 1020–44, 1167–1325 | Hungarian denars assayed by reign (Huszár, Réthy) |
+| `X-ATP` | 1194–1304 | Vienna's pfennig before 1305 (Luschin von Ebengreuth) |
+| `X-NOP` | 1117–1274 | Norwegian pennies assayed by reign (Skaare) |
+| `X-ESN`, `X-ESB` | 1134–93, 928–49 | A fineness for Navarre's first pennies; Barcelona's 10th-century penny |
+| `X-ITP` | 1155–1201 | The parity of 1172 in the _Liber iurium_ of Genoa (I, 271), or Herlihy's _Pisa_ (1958) |
+| `X-PTR` | 1430–56 | Left to R-197 |
+| `X-RSM` | 1396–1459 | Serbian dinars of the Despotate, by weight |
+| `X-IRO`, `X-INX`, `X-ING`, `X-INC` | 224–450; before 350 BCE and 451–600; 518–50; 843–89 | Dated coins with a weight, or prices |
+| `X-INY`, `X-XSB`, `X-XBD` | 1336–1459 and 1616–46; 1429–1529; 1622–99 | The same |
+| `X-XHF`, `X-XEK`, `X-XKS`, `X-XGZ` | 1539–74; 1046–61 and 1069–1138; 1700–76; 1620–1727 | The same. R-175 values the Karakhanid dirham only in 1062–68 |
+| `X-XYU`, `X-XNB`, `X-AFB`, `X-CNO`, `X-TNC`, `X-XMK`, `X-XOX` | the first or last years of each, BCE | Weights for the earliest and latest issues. |
+| `X-CNW`, `X-XSK` | 59–712; 221–724 and 889–1149 | A price of gold, silver or silk in cash between Han and Tang |
+| `X-JPK`, `X-KRC` | 708–11 and 729–1000; 244–1050 | The coin has prices in rice (711–855), but rice has no price in metal then |
+| `X-XMA` | 900–1299 | The coins soon held less silver; no assay found |
+| `X-THS`, `X-THC` | 1238–1781, but for a few years | R-196. The cowrie follows the tical |
+| `X-IDM`, `X-IDS`, `X-MYC`, `X-KHM` | 1530–49; 1416–62; 1456; 1771–99 | A visitor's rate |
+| `X-MXC`, `X-MXH`, `X-MXQ` | to 1527; to 1547; 1486–1527 | None before the conquest: Mexico had no silver money to price them in |
+| `X-ETS` | 1520–1740 | Alvares (1520s) gives salt for goods, and for gold in places; not read for a rate |
+| `X-INW`, `X-NGC`, `X-NGK`, `X-MLC` | 850–1618; 1500–1649; to 1799; 1324–51 and 1354–1699 | Shell prices. Hogendorn and Johnson, _The Shell Money of the Slave Trade_. R-175 found Mali's only for 1352–53 |
+| `X-BBS` | 1640–50 | The Barbados pound has no rate before 1651 either |
+| `X-XYP` | 1635–49 | A dated rate |

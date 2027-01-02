@@ -1516,6 +1516,29 @@ export const DOCS: Record<
 		text: 'https://archive.org/download/commercialinte1933p2cana/commercialinte1933p2cana_djvu.txt'
 	},
 	// The Irish money's rate against sterling, 1460–1695. Public domain (1810). Pages checked against the scan.
+	// R-200: standards before 1800. All four are archive.org's or the site's own text.
+	'botet-1908': {
+		citation: 'Botet i Sisó, J. (1908). Les monedes catalanes, vol. 1. Institut d’Estudis Catalans',
+		url: 'https://archive.org/details/lesmonedescatala01boteuoft',
+		text: 'https://archive.org/download/lesmonedescatala01boteuoft/lesmonedescatala01boteuoft_djvu.txt'
+	},
+	'campaner-1879': {
+		citation: 'Campaner y Fuertes, A. (1879). Numismática balear. Palma',
+		url: 'https://archive.org/details/numismticbalear00fuergoog',
+		text: 'https://archive.org/download/numismticbalear00fuergoog/numismticbalear00fuergoog_djvu.txt'
+	},
+	'schrotter-1910': {
+		citation:
+			'Schrötter, F. Frhr. von (1910). Das preußische Münzwesen im 18. Jahrhundert: Münzgeschichtlicher Teil, vol. 3, Das Geld des siebenjährigen Krieges (Acta Borussica)',
+		url: 'https://archive.org/details/Krieges',
+		text: 'https://archive.org/download/Krieges/Krieges_djvu.txt'
+	},
+	'sillokwiki-sangpyeong': {
+		citation: 'Academy of Korean Studies, Sillokwiki, “상평통보” (Sangpyeong Tongbo)',
+		url: 'https://dh.aks.ac.kr/sillokwiki/index.php/상평통보(常平通寶)',
+		text: 'https://dh.aks.ac.kr/sillokwiki/index.php/상평통보(常平通寶)',
+		html: true
+	},
 	'simon-1810': {
 		citation:
 			'Simon, J. (1810). Essay on Irish coins, and of the currency of foreign monies in Ireland (with Snelling’s supplement). Dublin: printed for the editors',
@@ -9378,6 +9401,41 @@ export const BOOKS = {
 		]
 	},
 	// R-139: the mark penningar, 1277–1533. The Riksbank's copy; PDF page 1 is printed page 67.
+	// R-200: standards before 1800. Printed page p is PDF page p plus the offset.
+	'album-2011': {
+		citation: 'Album, S. (2011). Checklist of Islamic Coins, 3rd edition',
+		url: 'https://www.stevealbum.com/pdfs/ChecklistOfIslamicCoins3rdEdition2011Free.pdf',
+		file: '.cache/books/album-2011.pdf',
+		offset: 4
+	},
+	'mikolajczyk-1980': {
+		citation:
+			'Mikołajczyk, A. (1980). Obieg pieniężny w Polsce środkowej w wiekach od XVI do XVIII. Acta Archaeologica Lodziensia, 28',
+		url: 'https://bazhum.muzhp.pl/media/texts/acta-archaeologica-lodziensia/1980-numer-28/acta_archaeologica_lodziensia-r1980-t-n28-s7-159.pdf',
+		file: '.cache/books/mikolajczyk-1980.pdf',
+		offset: -5
+	},
+	'francisco-olmos-2003': {
+		citation:
+			'Francisco Olmos, J. M. de (2003). La moneda de la Castilla bajo medieval. Universidad Complutense de Madrid',
+		url: 'https://www.ucm.es/data/cont/docs/446-2013-08-22-11%20mone.pdf',
+		file: '.cache/books/francisco-olmos-2003.pdf',
+		offset: -276
+	},
+	'desimoni-1887': {
+		citation:
+			'Desimoni, C. Le prime monete d’argento della zecca di Genova ed il loro valore (1139–1493). Atti della Società Ligure di Storia Patria, 19',
+		url: 'https://memoriedigitaliliguri.it/Docs/Biblioteca_Digitale/SB/619ed2f0c43179836ebfd1c242eb3493/Estratti/3a352aa28744431693ae230d23eabd61.pdf',
+		file: '.cache/books/desimoni-1887.pdf',
+		offset: -176
+	},
+	'gianazza-2013': {
+		citation:
+			'Gianazza, L. (2013). La zecca di Milano (961 – metà sec. XIII). Bollettino di Numismatica online, Materiali 12',
+		url: 'https://www.sibrium.org/wp-content/uploads/BdNonline_Materiali_12_2013.pdf',
+		file: '.cache/books/gianazza-2013.pdf',
+		offset: 0
+	},
 	'edvinsson-2010-ch3': {
 		citation:
 			'Edvinsson, R., Franzén, B., & Söderberg, J. (2010). “Swedish payment systems 995–1534”, in Edvinsson, Jacobson and Waldenström (eds.), Exchange rates, prices, and wages, 1277–2008 (Historical Monetary and Financial Statistics for Sweden I, Sveriges Riksbank), ch. 3',

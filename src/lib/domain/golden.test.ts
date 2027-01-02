@@ -319,7 +319,9 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 			'D',
 			'D'
 		]);
-		for (const y of [1650, 1740]) expect(run(1, 'X-IDM', y, 'X-XSD', y, 'cti').ok).toBe(false);
+		// Estimated between the visits (R-200).
+		for (const y of [1650, 1740])
+			expect(run(1, 'X-IDM', y, 'X-XSD', y, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 	});
 
 	it('Cambodia’s silver mas by the king’s order of 1636, and the tical of 1847 (R-175)', () => {
@@ -333,7 +335,10 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 		near(of('X-KHM', 1648, 'X-XSD'), 3.6 / 52, 1e-4);
 		near(of('X-KHM', 1720, 'X-XSD'), 4 / 54, 1e-4);
 		expect([1595, 1636, 1648, 1720].map(tier)).toEqual(['D', 'B', 'C', 'D']);
-		for (const y of [1610, 1690, 1800]) {
+		// Estimated between the dated rates (R-200).
+		for (const y of [1610, 1690])
+			expect(run(1, 'X-KHM', y, 'X-XSD', y, 'cti')).toMatchObject({ ok: true, tier: 'E' });
+		for (const y of [1800]) {
 			expect(run(1, 'X-KHM', y, 'X-XSD', y, 'cti').ok).toBe(false);
 		}
 		for (const y of [1847, 1869]) near(of('X-KHT', y, 'X-THS'), 1, 1e-4);
@@ -347,7 +352,9 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 		expect(grams).toBeLessThan(0.8);
 		near(of('X-PHK', 1762, 'X-XSD'), 1, 1e-4);
 		near(of('X-PHK', 1776, 'X-XSD'), 10 / 25, 1e-4);
-		for (const y of [1649, 1669]) expect(run(1, 'X-IDC', y, 'NLG', y, 'cti').ok).toBe(false);
+		// 1648's rate, carried (R-200).
+		for (const y of [1649, 1669])
+			expect(run(1, 'X-IDC', y, 'NLG', y, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 	});
 
 	it('dried cod in Newfoundland, by the quintal (R-175)', () => {
@@ -517,7 +524,9 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 			expect(run(1, 'X-ETS', y, 'X-ATT', y, 'cti')).toMatchObject({ tier: 'E' });
 		// Estimated between 1900 and 1929 (R-174).
 		expect(run(1, 'X-ETS', 1915, 'X-ATT', 1915, 'cti')).toMatchObject({ ok: true, tier: 'D' });
-		for (const y of [1771, 1816, 1825, 1850, 1868, 1880, 1890])
+		// 1770's rate, carried to 1799 (R-200).
+		expect(run(1, 'X-ETS', 1771, 'X-ATT', 1771, 'cti')).toMatchObject({ ok: true, tier: 'E' });
+		for (const y of [1816, 1825, 1850, 1868, 1880, 1890])
 			expect(run(1, 'X-ETS', y, 'X-ATT', y, 'cti').ok).toBe(false);
 	});
 
@@ -3701,8 +3710,10 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(amount(run(1, 'X-ITO', 1735, 'XAG', 1735, 'cti')) * OZ, 57.789, 1e-4);
 		near(amount(run(1, 'X-ITO', 1819, 'X-ITN', 1819, 'cti')), 3.0226, 1e-3); // 3 by law
 		for (const y of [1821, 1839]) near(amount(run(1, 'X-ITO', y, 'X-ITN', y, 'cti')), 3, 1e-5);
-		// R-139: from 1531, with no value for 1607–1696.
-		for (const y of [1530, 1607, 1650, 1696, 1840])
+		// R-139: from 1531. 1607–1696 are estimated between their neighbours (R-200).
+		for (const y of [1607, 1650, 1696])
+			expect(run(1, 'X-ITO', y, 'XAG', y, 'cti'), `${y}`).toMatchObject({ ok: true, tier: 'E' });
+		for (const y of [1530, 1840])
 			expect(run(1, 'X-ITO', y, 'XAG', y, 'cti').ok, `${y}`).toBe(false);
 		const onzaG = (y: number) => amount(run(1, 'X-ITO', y, 'XAG', y, 'cti')) * OZ;
 		for (const [y, grams] of [
@@ -3920,12 +3931,12 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(run(1, 'X-AMT', 1250, 'XAG', 1250, 'cti')).toMatchObject({ tier: 'C' });
 		near(of('X-AMT', 1280), 2.0445, 1e-3);
 		near(of('X-AMT', 1320), 1.653, 1e-3); // Pegolotti's 91 to a mark of 225.6 g, 8/12 fine
-		expect(run(1, 'X-AMT', 1357, 'XAG', 1357, 'cti').ok).toBe(false); // no figure for 1351–1364
+		expect(run(1, 'X-AMT', 1357, 'XAG', 1357, 'cti')).toMatchObject({ ok: true, tier: 'E' }); // between 1350 and 1365 (R-200)
 		near(of('X-XTA', 1260), 2.7877, 1e-3);
 		expect(run(1, 'X-XTA', 1260, 'XAG', 1260, 'cti')).toMatchObject({ tier: 'C' });
 		near(of('X-XTA', 1314), 1.4803, 1e-3);
 		near(of('X-XTA', 1440), 0.3496, 1e-3);
-		expect(run(1, 'X-XTA', 1400, 'XAG', 1400, 'cti').ok).toBe(false); // 1349–1429 blank
+		expect(run(1, 'X-XTA', 1400, 'XAG', 1400, 'cti')).toMatchObject({ ok: true, tier: 'E' }); // between 1349 and 1429 (R-200)
 		near(of('X-BDT', 1350), 10.6383, 1e-3);
 		expect(run(1, 'X-BDT', 1350, 'XAG', 1350, 'cti')).toMatchObject({ tier: 'C' });
 		near(of('X-BDT', 1400), 10.5307, 1e-3);
@@ -3940,7 +3951,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(cash(1210), (1000 * 350) / 770, 1e-3); // 454.5, between 300 and 400 coins
 		expect(run(1, 'X-CNH', 1195, 'X-CNW', 1195, 'cti')).toMatchObject({ tier: 'D' });
 		near(amount(run(150, 'X-CNH', 1276, 'X-CNZ', 1276, 'cti')), 1, 1e-6); // the redemption of 1276
-		expect(run(1, 'X-CNH', 1250, 'X-CNW', 1250, 'cti').ok).toBe(false); // 1234 and 1264 are not joined
+		expect(run(1, 'X-CNH', 1250, 'X-CNW', 1250, 'cti')).toMatchObject({ ok: true, tier: 'E' }); // between 1234 and 1264 (R-200)
 	});
 
 	it('values the Ming baochao in silver (R-139)', () => {
@@ -4099,7 +4110,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-MUL', 1779, 'X-XSD'],
 			['X-MUL', 1792, 'X-XSD']
 		] as const)
-			expect(at(id, y, to).ok, `${id} ${y}`).toBe(false);
+			expect(at(id, y, to), `${id} ${y}`).toMatchObject({ ok: true, tier: 'E' }); // between two rates (R-200)
 		const link = (from: string, to: string) =>
 			history.lineage.find((l) => l.from === from && l.to === to);
 		for (const [from, to, date, ratio, tier] of [
@@ -4156,8 +4167,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 			near(1 / amount(at(id, y, to)), units, 1e-4);
 			expect(at(id, y, to), `${id} ${y}`).toMatchObject({ tier });
 		}
-		for (const [id, y, to] of [['X-XRP', 1510, 'XAU']] as const)
-			expect(at(id, y, to).ok, `${id} ${y}`).toBe(false);
+		expect(at('X-XRP', 1510, 'XAU')).toMatchObject({ ok: true, tier: 'E' }); // between two standards (R-200)
 	});
 
 	it('values seven currencies by the money each was reckoned in (R-024)', () => {
@@ -4281,7 +4291,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(at('X-CNQ', 1210, 'X-CNW')).toMatchObject({ tier: 'E' });
 		near(1 / amount(at('X-AFR', 1836, 'GBP')), 14.375, 1e-6);
 		near(1 / amount(at('X-AFR', 1898, 'GBP')), 20, 1e-6);
-		// Years without a figure stay empty: nothing is joined across them.
+		// Years without a figure are estimated between the ones known (R-200).
 		for (const [id, y] of [
 			['X-MAM', 1745], // no rate between 1721 and 1767
 			['X-AOZ', 1600], // no rate between 1553 and 1622
@@ -4292,7 +4302,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-CNQ', 1180],
 			['X-RSM', 1300]
 		] as const)
-			expect(at(id, y, 'XAG').ok).toBe(false);
+			expect(at(id, y, 'XAG'), `${id} ${y}`).toMatchObject({ ok: true, tier: 'E' });
 	});
 
 	it('values the older currencies whose fineness was found later (R-137)', () => {
@@ -4350,12 +4360,12 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-PLT', 1409, 'C']
 		] as const)
 			expect(run(1, id, y, 'XAG', y, 'cti')).toMatchObject({ tier });
-		// No standard is sourced for these years.
+		// No standard is sourced for these years: estimates from those beside them (R-200).
 		for (const [id, y] of [
 			['X-CZG', 1450],
 			['X-INY', 1600]
 		] as const)
-			expect(run(1, id, y, 'XAG', y, 'cti').ok).toBe(false);
+			expect(run(1, id, y, 'XAG', y, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 	});
 
 	it('carries the occupation yuans of North and Central China back by Beijing’s and Shanghai’s prices (R-095)', () => {
@@ -5781,7 +5791,7 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 			near(value('X-PYH', 'X-XSD', y), 1 / 3, 1e-5);
 			expect(run(1, 'X-PYH', y, 'X-XSD', y, 'cti')).toMatchObject({ ok: true, tier });
 		}
-		expect(run(1, 'X-PYH', 1700, 'X-XSD', 1700, 'cti').ok).toBe(false);
+		expect(run(1, 'X-PYH', 1700, 'X-XSD', 1700, 'cti')).toMatchObject({ ok: true, tier: 'E' }); // R-200
 		near(value('X-PYH', 'X-XSD', 1789), 2 / 8, 1e-5);
 		near(value('X-CLT', 'X-XSD', 1783), 1.25 / 8, 1e-5);
 		near(value('X-CLT', 'X-CLS', 1842), 1 / 32, 1e-5);
@@ -6359,10 +6369,10 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 
 	it('values Navarre’s penny and Pisa’s lira by Allen–Unger’s silver (R-024)', () => {
 		const OZ = 31.1034768;
-		// The Prussian thaler by Graumann's standard, 1750–1820, without the war years 1757–1763.
+		// The Prussian thaler by Graumann's standard, 1750–1820, with the war years 1757–1763 by their own standards (R-200).
 		near(amount(run(1, 'X-DET', 1750, 'XAG', 1750, 'cti')) * OZ, 16.704, 1e-4);
 		near(amount(run(1, 'X-DET', 1800, 'XAG', 1800, 'cti')) * OZ, 16.704, 1e-4);
-		expect(run(1, 'X-DET', 1760, 'XAG', 1760, 'cti').ok).toBe(false);
+		expect(run(1, 'X-DET', 1760, 'XAG', 1760, 'cti')).toMatchObject({ tier: 'C' });
 		// The tical before 1856, from Crawfurd's assay of 1822: about 13.8 g of silver, D, from 1782.
 		near(amount(run(1, 'X-THS', 1822, 'XAG', 1822, 'cti')) * OZ, 13.834, 1e-3);
 		expect(run(1, 'X-THS', 1822, 'XAG', 1822, 'cti')).toMatchObject({ tier: 'C' });
@@ -6454,7 +6464,7 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(gold(1770)) * OZ, 11.016, 1e-4);
 		expect(gold(1770)).toMatchObject({ tier: 'C' });
 		expect(gold(1740)).toMatchObject({ tier: 'E' });
-		expect(run(1, 'X-IRT', 1600, 'XAU', 1600, 'cti').ok).toBe(false);
+		expect(run(1, 'X-IRT', 1600, 'XAU', 1600, 'cti')).toMatchObject({ tier: 'C' }); // Album's silver (R-200)
 		// In silver from 1629 (R-174): 50 ʿabbāsī at Hanway's and Poole's weights in grains.
 		const silver = (y: number) => run(1, 'X-IRT', y, 'XAG', y, 'cti');
 		for (const [y, grains, tier] of [
@@ -7116,8 +7126,8 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 			near(amount(r), 1, 1e-3);
 			expect(r).toMatchObject({ tier });
 		}
-		// No rate for the light and base coins between: 1467–70, Henry VIII's to Mary's, 1601–03.
-		for (const y of [1468, 1550, 1602]) expect(run(1, 'X-IEO', y, 'GBP', y, 'cti').ok).toBe(false);
+		// The light and base coins between: 1467–70, Henry VIII's to Mary's, 1601–03 (R-200).
+		for (const y of [1468, 1550, 1602]) expect(run(1, 'X-IEO', y, 'GBP', y, 'cti').ok).toBe(true);
 		// Simon's general statements between the dated rates (R-174).
 		for (const [y, perPound, tier] of [
 			[1465, 1.25, 'D'],
@@ -7214,9 +7224,12 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 			near(amount(r), 1, 1e-4);
 			expect(r).toMatchObject({ tier: 'D' });
 		}
-		// Years without a quotation stay empty.
+		// Years without a quotation are estimated from those beside them (R-200).
 		for (const year of [1601, 1604, 1607, 1619, 1664, 1682, 1690, 1703, 1711, 1716])
-			expect(run(1000, 'X-JPC', year, 'XAU', year, 'cti').ok, `${year}`).toBe(false);
+			expect(run(1000, 'X-JPC', year, 'XAU', year, 'cti'), `${year}`).toMatchObject({
+				ok: true,
+				tier: 'E'
+			});
 	});
 
 	it('values the mon before the koban by a weight of unparted gold (R-038)', () => {
@@ -7239,9 +7252,12 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 			near(amount(r) * OZ, monme * 3.75 * (year < 1588 ? 0.88 : 0.82), 1e-3);
 			expect(r).toMatchObject({ tier });
 		}
-		// Not carried across the fall of the 1540s, nor to the koban.
+		// Estimated across the fall of the 1540s, and to the koban (R-200).
 		for (const year of [1545, 1560, 1580, 1596, 1601])
-			expect(run(1000, 'X-JPC', year, 'XAU', year, 'cti').ok, `${year}`).toBe(false);
+			expect(run(1000, 'X-JPC', year, 'XAU', year, 'cti'), `${year}`).toMatchObject({
+				ok: true,
+				tier: 'E'
+			});
 	});
 
 	it('takes the mon at Tokyo’s market rate in 1868–70, then at 10,000 to the yen, as a unit of account (R-038)', () => {
@@ -7403,7 +7419,7 @@ describe('golden: old money for the map (R-166)', () => {
 		near(amount(at(1570)), 9.5, 1e-6);
 		expect(at(1485)).toMatchObject({ tier: 'D' });
 		expect(at(1545)).toMatchObject({ tier: 'E' });
-		expect(at(1650).ok).toBe(false);
+		expect(at(1650)).toMatchObject({ tier: 'D' }); // the coins' own silver (R-200)
 	});
 
 	it.each([
@@ -7512,7 +7528,7 @@ describe('golden: old money for the map (R-166)', () => {
 		near(amount(silver(700)) * 31.1034768, 1.116, 1e-4);
 		expect(silver(730)).toMatchObject({ ok: true, tier: 'E' });
 		near(amount(silver(730)) * 31.1034768, 0.57375, 1e-4);
-		expect(silver(780).ok).toBe(false);
+		expect(silver(780)).toMatchObject({ ok: true, tier: 'E' }); // carried on (R-200)
 	});
 	it('values the eastern Karakhanids’ dirham only while Balasaghun’s silvered coin is dated (R-175)', () => {
 		const gold = (year: number) => run(47, 'X-XEK', year, 'XAU', year, 'cti');
@@ -7534,7 +7550,7 @@ describe('golden: old money for the map (R-166)', () => {
 		near(amount(coins(711)), 41.575, 1e-4);
 		near(amount(coins(850)), 6236.25, 1e-4);
 		expect(coins(711)).toMatchObject({ ok: true, tier: 'E' });
-		expect(coins(780).ok).toBe(false);
+		expect(coins(780)).toMatchObject({ ok: true, tier: 'E' }); // between 772 and 845 (R-200)
 	});
 	it('has 5,200 of Siam’s cowries to the tical in 1690', () => {
 		const r = run(1, 'X-THS', 1690, 'X-THC', 1690, 'cti');
@@ -7581,18 +7597,23 @@ describe('golden: old money for the map (R-166)', () => {
 		near(amount(r), 7200, 1e-5);
 		expect(r).toMatchObject({ ok: true, tier: 'D' });
 	});
-	it('has no value for years without a weight', () => {
+	it('has no value for years far from a weight, and an estimate near one (R-200)', () => {
 		for (const [id, year] of [
 			['X-INC', 900],
 			['X-XIS', 10],
-			['X-XKB', 1350],
 			['X-XSH', 1660],
-			['X-XGZ', 1650],
 			['X-XCO', 920],
 			['X-XMK', -380],
+			['X-XHF', 1300]
+		] as const)
+			expect(run(1, id, year, 'XAG', year, 'cti'), `${id} ${year}`).toMatchObject({
+				ok: true,
+				tier: 'E'
+			});
+		for (const [id, year] of [
+			['X-XGZ', 1650],
 			['X-XYU', -50],
 			['X-INW', 1000],
-			['X-XHF', 1300],
 			['X-NOP', 1200],
 			['X-HUA', 1200],
 			['X-DEO', 1200],
@@ -7611,7 +7632,7 @@ describe('golden: rice and silk (R-166)', () => {
 			[838, 667]
 		] as const)
 			near(amount(run(1, 'X-XSK', year, 'X-CNW', year, 'cti')), coins, 1e-5);
-		expect(run(1, 'X-XSK', 760, 'X-CNW', 760, 'cti').ok).toBe(false);
+		expect(run(1, 'X-XSK', 760, 'X-CNW', 760, 'cti')).toMatchObject({ ok: true, tier: 'E' }); // between two prices (R-200)
 	});
 	it('prices rice by the hectolitre from 1960', () => {
 		// 497 dollars a tonne on average in 2020, and 83.15 kg a hectolitre: about 41 dollars.
@@ -11507,7 +11528,9 @@ describe('golden: currencies named in other currencies’ articles (2026-12-21)'
 			near(grams('X-IDG', y), g, 1e-3);
 			expect(run(1, 'X-IDG', y, 'XAG', y, 'cti')).toMatchObject({ tier });
 		}
-		for (const y of [1652, 1744]) expect(run(1, 'X-IDG', y, 'XAG', y, 'cti').ok).toBe(false);
+		// Between two standards (R-200).
+		for (const y of [1652, 1744])
+			expect(run(1, 'X-IDG', y, 'XAG', y, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 		near(rate('X-IDG', 'X-IDV', 1770), 1.5, 1e-3); // 30 stuivers to the rupee
 		expect(history.lineage.find((l) => l.from === 'X-IDG' && l.to === 'X-NIG')?.ratio).toBe(1.5);
 	});
@@ -11947,5 +11970,69 @@ describe('golden: years the converter said had no rate (R-174, 2027-01-01)', () 
 		// The Republic's rupiah at a Jakarta money-changer's, in guilders.
 		near(amount(run(1, 'X-IDP', 1946, 'NLG', 1946, 'cti')), 1.7056, 1e-3);
 		near(amount(run(1, 'X-IDP', 1947, 'NLG', 1947, 'cti')), 0.58522, 1e-3);
+	});
+
+	// R-200: gaps before 1800, in grams of silver a unit.
+	it('values the coins of 1000–1800 that had no standard, by their silver', () => {
+		const standards: [string, number, number, string][] = [
+			['X-IRT', 1510, 1843.2, 'C'],
+			['X-IRT', 1535, 1228.8, 'C'],
+			['X-IRT', 1552, 921.6, 'C'],
+			['X-IRT', 1560, 576, 'C'],
+			['X-IRT', 1600, 384, 'C'],
+			['X-PLO', 1610, 18.85, 'C'],
+			['X-PLO', 1625, 9.145, 'C'],
+			['X-PLO', 1650, 8.408, 'C'],
+			['X-PLO', 1675, 4.204, 'C'],
+			['X-PLO', 1690, 3.604, 'C'],
+			['X-ESM', 1260, 23.4, 'C'],
+			['X-ESM', 1270, 15.3, 'C'],
+			['X-ESM', 1280, 3.3, 'D'],
+			['X-ITG', 1150, 87.92, 'C'],
+			['X-ITG', 1245, 63.24, 'C'],
+			['X-ITM', 1030, 172.8, 'D'],
+			['X-ITM', 1170, 120, 'D'],
+			['X-XVL', 1045, 55.86, 'C'],
+			['X-XVL', 1185, 23.46, 'C'],
+			['X-ESB', 1176, 86.77, 'C'],
+			['X-ESB', 1230, 53.28, 'C'],
+			['X-ESB', 1350, 62.37, 'C'],
+			['X-ESV', 1300, 62.37, 'C'],
+			['X-ESY', 1350, 53.69, 'C'],
+			['X-ESY', 1400, 35.79, 'C'],
+			['X-DET', 1759, 11.841, 'C'],
+			['X-DET', 1762, 7.795, 'D'],
+			['X-IEO', 1468, 80.91, 'C'],
+			['X-IEO', 1556, 46.66, 'C'],
+			['X-DKM', 1386, 32.81, 'D'],
+			['X-NOP', 1280, 0.2923, 'D'],
+			['X-KRJ', 1679, 9.375, 'D'],
+			['X-CHZ', 1750, 10.63, 'D'],
+			['X-ESN', 1244, 0.3765, 'D'],
+			['X-CNW', 880, 0.0373, 'D'],
+			['X-UAC', 1620, 0.33, 'D'],
+			['X-XTB', 1780, 4.05, 'E']
+		];
+		for (const [id, year, grams, tier] of standards) {
+			const r = run(1, id, year, 'XAG', year, 'cti');
+			near(amount(r) * 31.1034768, grams, 2e-3);
+			expect(r.ok && r.tier, `${id} ${year}`).toBe(tier);
+		}
+		near(amount(run(1, 'X-PTR', 1770, 'X-PTI', 1770, 'cti')), 1.25, 1e-3);
+		near(amount(run(1, 'GBP', 1602, 'X-IEO', 1602, 'cti')), 3, 1e-3);
+	});
+
+	it('carries a known value a little way, at tier E, and no further', () => {
+		for (const [id, year] of [
+			['X-XLT', 1203],
+			['X-ITP', 1210],
+			['X-DEO', 1090],
+			['X-KRJ', 1760]
+		] as const) {
+			const r = run(1, id, year, 'XAG', year, 'cti');
+			expect(r.ok && r.tier, `${id} ${year}`).toBe('E');
+		}
+		expect(run(1, 'X-DEO', 1150, 'XAG', 1150, 'cti').ok).toBe(false);
+		expect(run(1, 'X-XAH', 1100, 'XAG', 1100, 'cti').ok).toBe(false);
 	});
 });

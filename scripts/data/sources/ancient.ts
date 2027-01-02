@@ -138,6 +138,7 @@ import {
 	MISSING_SERIES
 } from './missing-currencies.js';
 import { LIVESTOCK, LIVESTOCK_CITES, LIVESTOCK_SERIES } from './livestock.js';
+import { GAPS_BEFORE_1800_CITES, withGaps } from './gaps-before-1800.js';
 import { OLDER_CITES, OLDER_MONEY, OLDER_SERIES } from './older-money.js';
 import { TRANSNISTRIAN_CURRENCIES } from './transnistria.js';
 import { SOMALILAND_CURRENCY } from './somaliland.js';
@@ -5686,7 +5687,7 @@ const IRISH_TARIFFS: {
 		years: [1510, 1543],
 		value: 4 / 3,
 		tier: 'E',
-		text: 'Sir John Davies wrote that money coined for Ireland was generally worth a fourth less than the English. No rate of Henry VIII’s own years was found, and the base coins from 1544 to 1560 are left out',
+		text: 'Sir John Davies wrote that money coined for Ireland was generally worth a fourth less than the English. No rate of Henry VIII’s own years was found, and the base coins of 1544–51 are left out',
 		cite: simon('24', 'generally one fourth part, so that')
 	},
 	{
@@ -5852,6 +5853,10 @@ const CANADIAN_FIRST_YEARS: AncientAnchor[] = [1760, 1761].map((year) => ({
 
 /** The denarius's, wheat's and wages' ancient points (the last two from Harper's sheets). */
 export async function ancientSeries(): Promise<AncientSeries[]> {
+	return withGaps(await knownSeries());
+}
+
+async function knownSeries(): Promise<AncientSeries[]> {
 	const late = await harperGoldDenarius();
 	const florence = await florenceGoldRatios();
 	const irish = await irishExchange();
@@ -19734,6 +19739,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 ];
 
 export const ANCIENT_CITES = [
+	...GAPS_BEFORE_1800_CITES,
 	...TRADE_UNIT_CITES,
 	...MISSING_CITES,
 	...COLLECTOR_CITES,

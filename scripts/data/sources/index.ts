@@ -5342,6 +5342,235 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://dsr.nii.ac.jp/toyobunko/III-2-F-b-2/V-1/page/0390.html.en'
 		}
 	},
+	'album-2011': {
+		id: 'album-2011',
+		name: 'Album, Checklist of Islamic Coins (2011): standards of silver coins',
+		url: 'https://www.stevealbum.com/pdfs/ChecklistOfIslamicCoins3rdEdition2011Free.pdf',
+		license: 'Copyright Stephen Album; facts and short quotes cited',
+		ref: {
+			type: 'book',
+			author: 'Album, S.',
+			date: '2011',
+			title: 'Checklist of Islamic Coins, 3rd edition',
+			detail: 'pp. 49, 216, 225–227 and 275–279',
+			publisher: 'Stephen Album Rare Coins',
+			url: 'https://www.stevealbum.com/pdfs/ChecklistOfIslamicCoins3rdEdition2011Free.pdf',
+			retrieved: '2027-01-02'
+		}
+	},
+	'mikolajczyk-1980': {
+		id: 'mikolajczyk-1980',
+		name: 'Mikołajczyk, Obieg pieniężny w Polsce środkowej (1980): Polish coins in silver and their market rates, 1604–1795',
+		url: 'https://bazhum.muzhp.pl/media/texts/acta-archaeologica-lodziensia/1980-numer-28/acta_archaeologica_lodziensia-r1980-t-n28-s7-159.pdf',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Mikołajczyk, A.',
+			date: '1980',
+			title: 'Obieg pieniężny w Polsce środkowej w wiekach od XVI do XVIII',
+			detail: 'Acta Archaeologica Lodziensia, 28, pp. 14 and 35',
+			publisher: 'Łódzkie Towarzystwo Naukowe',
+			url: 'https://bazhum.muzhp.pl/media/texts/acta-archaeologica-lodziensia/1980-numer-28/acta_archaeologica_lodziensia-r1980-t-n28-s7-159.pdf',
+			retrieved: '2027-01-02'
+		}
+	},
+	'francisco-olmos-2003': {
+		id: 'francisco-olmos-2003',
+		name: 'Francisco Olmos, La moneda de la Castilla bajo medieval (2003): the maravedí of account in silver',
+		url: 'https://www.ucm.es/data/cont/docs/446-2013-08-22-11%20mone.pdf',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Francisco Olmos, J. M. de',
+			date: '2003',
+			title: 'La moneda de la Castilla bajo medieval: medio de propaganda e instrumento económico',
+			detail: 'pp. 290–294',
+			publisher: 'Universidad Complutense de Madrid',
+			url: 'https://www.ucm.es/data/cont/docs/446-2013-08-22-11%20mone.pdf',
+			retrieved: '2027-01-02'
+		}
+	},
+	'desimoni-1887': {
+		id: 'desimoni-1887',
+		name: 'Desimoni, Le prime monete d’argento della zecca di Genova: the soldo in silver, 1139–1288',
+		url: 'https://memoriedigitaliliguri.it/Docs/Biblioteca_Digitale/SB/619ed2f0c43179836ebfd1c242eb3493/Estratti/3a352aa28744431693ae230d23eabd61.pdf',
+		license: 'Public domain (19th century; Società Ligure di Storia Patria’s copy)',
+		ref: {
+			type: 'article',
+			author: 'Desimoni, C.',
+			date: '1887',
+			title: 'Le prime monete d’argento della zecca di Genova ed il loro valore (1139–1493)',
+			detail: 'Atti della Società Ligure di Storia Patria, 19, pp. 181 and 198',
+			publisher: 'Società Ligure di Storia Patria',
+			url: 'https://memoriedigitaliliguri.it/Docs/Biblioteca_Digitale/SB/619ed2f0c43179836ebfd1c242eb3493/Estratti/3a352aa28744431693ae230d23eabd61.pdf',
+			retrieved: '2027-01-02'
+		}
+	},
+	'gianazza-2013': {
+		id: 'gianazza-2013',
+		name: 'Gianazza, La zecca di Milano (2013): assays of Milanese pennies',
+		url: 'https://www.sibrium.org/wp-content/uploads/BdNonline_Materiali_12_2013.pdf',
+		license: 'Copyright Ministero dei beni culturali; figures cited as facts, with short quotes',
+		ref: {
+			type: 'report',
+			author: 'Gianazza, L.',
+			date: '2013',
+			title: 'La zecca di Milano (961 – metà sec. XIII)',
+			detail: 'Bollettino di Numismatica online, Materiali 12, p. 29',
+			publisher: 'Ministero dei beni e delle attività culturali',
+			url: 'https://www.sibrium.org/wp-content/uploads/BdNonline_Materiali_12_2013.pdf',
+			retrieved: '2027-01-02'
+		}
+	},
+	'mulazzani-1888': {
+		id: 'mulazzani-1888',
+		name: 'Mulazzani, Studii economici sulle monete di Milano (1888)',
+		url: 'https://it.wikisource.org/wiki/Studii_economici_sulle_monete_di_Milano',
+		license: 'Public domain (1888; Italian Wikisource)',
+		ref: {
+			type: 'book',
+			author: 'Mulazzani, G.',
+			date: '1888',
+			title: 'Studii economici sulle monete di Milano',
+			detail: 'p. 56',
+			url: 'https://it.wikisource.org/wiki/Studii_economici_sulle_monete_di_Milano',
+			retrieved: '2027-01-02'
+		}
+	},
+	'botet-1908': {
+		id: 'botet-1908',
+		name: 'Botet i Sisó, Les monedes catalanes, vol. 1 (1908): Barcelona’s and Valencia’s pennies',
+		url: 'https://archive.org/details/lesmonedescatala01boteuoft',
+		license: 'Public domain (1908; the author died in 1917)',
+		ref: {
+			type: 'book',
+			author: 'Botet i Sisó, J.',
+			date: '1908',
+			title: 'Les monedes catalanes',
+			detail: 'vol. 1, pp. 4, 28–57 and 250–251',
+			publisher: 'Institut d’Estudis Catalans',
+			url: 'https://archive.org/details/lesmonedescatala01boteuoft',
+			retrieved: '2027-01-02'
+		}
+	},
+	'campaner-1879': {
+		id: 'campaner-1879',
+		name: 'Campaner, Numismática balear (1879): Majorca’s silver real',
+		url: 'https://archive.org/details/numismticbalear00fuergoog',
+		license: 'Public domain (1879)',
+		ref: {
+			type: 'book',
+			author: 'Campaner y Fuertes, A.',
+			date: '1879',
+			title: 'Numismática balear',
+			detail: 'pp. 112, 144 and 153–154',
+			url: 'https://archive.org/details/numismticbalear00fuergoog',
+			retrieved: '2027-01-02'
+		}
+	},
+	'schrotter-1910': {
+		id: 'schrotter-1910',
+		name: 'Schrötter, Das Geld des siebenjährigen Krieges (1910): Prussia’s coinage standards, 1756–1763',
+		url: 'https://archive.org/details/Krieges',
+		license: 'Public domain (1910; the author died in 1944)',
+		ref: {
+			type: 'book',
+			author: 'Schrötter, F. Frhr. von',
+			date: '1910',
+			title:
+				'Das preußische Münzwesen im 18. Jahrhundert: Münzgeschichtlicher Teil, vol. 3, Das Geld des siebenjährigen Krieges',
+			detail: 'pp. 25–26, 155 and 163',
+			publisher: 'Paul Parey, Berlin',
+			url: 'https://archive.org/details/Krieges',
+			retrieved: '2027-01-02'
+		}
+	},
+	'ibanez-navarra-2': {
+		id: 'ibanez-navarra-2',
+		name: 'Ibáñez Artica, Catálogo numismático de Navarra II: sanchetes and deniers tournois in 1244',
+		url: 'https://dialnet.unirioja.es/descarga/articulo/78976.pdf',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Ibáñez Artica, M.',
+			title: 'Catálogo numismático de Navarra II: Monetarios',
+			detail: 'p. 176',
+			url: 'https://dialnet.unirioja.es/descarga/articulo/78976.pdf',
+			retrieved: '2027-01-02'
+		}
+	},
+	'wiki-zurich-thaler': {
+		id: 'wiki-zurich-thaler',
+		name: 'Wikipedia, “Zürich thaler”',
+		url: 'https://en.wikipedia.org/wiki/Zürich_thaler',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			author: 'Wikipedia contributors',
+			title: 'Zürich thaler',
+			publisher: 'Wikimedia Foundation',
+			url: 'https://en.wikipedia.org/wiki/Zürich_thaler',
+			retrieved: '2027-01-02'
+		}
+	},
+	'sillokwiki-sangpyeong': {
+		id: 'sillokwiki-sangpyeong',
+		name: 'Academy of Korean Studies, Sillokwiki: Sangpyeong Tongbo, 1678–1680',
+		url: 'https://dh.aks.ac.kr/sillokwiki/index.php/상평통보(常平通寶)',
+		license: 'Academy of Korean Studies; figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Academy of Korean Studies',
+			title: '상평통보 (Sangpyeong Tongbo)',
+			publisher: 'Sillokwiki',
+			url: 'https://dh.aks.ac.kr/sillokwiki/index.php/상평통보(常平通寶)',
+			retrieved: '2027-01-02'
+		}
+	},
+	'wiki-tibet-money': {
+		id: 'wiki-tibet-money',
+		name: 'Wikipedia, “Historical money of Tibet”',
+		url: 'https://en.wikipedia.org/wiki/Historical_money_of_Tibet',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			author: 'Wikipedia contributors',
+			title: 'Historical money of Tibet',
+			publisher: 'Wikimedia Foundation',
+			url: 'https://en.wikipedia.org/wiki/Historical_money_of_Tibet',
+			retrieved: '2027-01-02'
+		}
+	},
+	'acoriano-oriental-2023': {
+		id: 'acoriano-oriental-2023',
+		name: 'Açoriano Oriental (2023): the islands’ money against the mainland’s',
+		url: 'https://www.acorianooriental.pt/noticia/livro-conta-a-historia-da-moeda-insulana-nos-acores-350655',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Açoriano Oriental',
+			date: '2023',
+			title: 'Livro conta a história da moeda insulana nos Açores',
+			url: 'https://www.acorianooriental.pt/noticia/livro-conta-a-historia-da-moeda-insulana-nos-acores-350655',
+			retrieved: '2027-01-02'
+		}
+	},
+	'dallet-1874': {
+		id: 'dallet-1874',
+		name: 'Dallet, Histoire de l’Église de Corée (1874): the yang in French francs, 1839',
+		url: 'https://archive.org/details/histoiredeleglis0000parc',
+		license: 'Public domain (1874)',
+		ref: {
+			type: 'book',
+			author: 'Dallet, C.',
+			date: '1874',
+			title: 'Histoire de l’Église de Corée',
+			detail: 'vol. 2, p. 136',
+			publisher: 'Victor Palmé, Paris',
+			url: 'https://archive.org/details/histoiredeleglis0000parc',
+			retrieved: '2027-01-02'
+		}
+	},
 	'hafsid-dinar': {
 		id: 'hafsid-dinar',
 		name: 'Berlin’s Münzkabinett and Classical Numismatic Group: two Hafsid dinars',

@@ -8344,3 +8344,39 @@ currencies' values in this app's data. Nothing converts through these links. Cho
 - **Lindsay's table gives the page's own rate:** 4 × 20 × 16 × 4 = 5,120 cowries to the rupee, the figure Hobson-Jobson takes from him.
 - **Left out:** Malcom's remarks on the Burmese character, and Lindsay's on his treasurer.
 - **Nothing worth adding in:** Nachtigal's French edition on Bornu's cotton strips (`X-NGK`), Marsden on Aceh's gold coins (`X-IDM`, one line), Symes on Burma; nor by web search on Angola's exchange of 1990 (`AON`) and Brazil's of 1989 (`BRN`).
+
+## Years before 1800 that had no value (2027-01-02, R-200)
+
+The converter was asked for every currency and year before 1800. About 8,750 currency-years that had no value now have one, and none
+lost its value. One value changed: the tūmān in 1552. It all is in `scripts/data/sources/gaps-before-1800.ts`, in three parts: standards
+found in sources (`FOUND`), known values carried up to about 50 years (`CARRIED`, all E), and longer joins between known years
+(`REACH_TO`, read as E). Grams are of silver, and derived unless quoted. "Taken as pure" means no assay was found.
+
+- **Persia's tūmān (`X-IRT`), 1501–1628, C.** Album's _Checklist_ (2011), pp. 275–279, gives each standard in nokhod to the tūmān:
+  9,600, 8,100, 6,400, 5,400, 4,800, 3,000, 2,400 and 2,000. At his 0.192 g to the nokhod, 1,843 g falls to 384 g, next to Poole's
+  389 g for 1629. This replaces the gold point of 1552, which would have made gold only five times as dear as silver. Album also has standards for
+  1719–1824, not used here.
+- **Poland's złoty (`X-PLO`), 1601–1700, C.** Mikołajczyk (1980), tables 5 and 10 (pp. 14, 35), read on the page images. The mint ordinances of 1604–1627
+  take it from 18.9 g to 9.1 g. From 1627 it is the talar of 25.225 g at its market price: 3, then 6, 7 and 7½ złoty. From 1663 that is in copper money; in silver
+  money it was 3½ to 4, the high end.
+- **Castile's maravedí (`X-ESM`), 1252–1302, C and D.** Francisco Olmos (2003), pp. 290–294: 23.4, 15.3, 3.3, 4.68 and 4 g.
+- **Genoa (`X-ITG`), 1139–1251, C and D.** Desimoni, p. 198: a soldo of 4.396 g in 1139 down to 3.162 g in 1241.
+- **Venice (`X-XVL`), 970–1199.** Papadopoli's weights and fineness, coin by coin. The mint struck nothing in 1126–1177, which are read in between.
+- **Milan (`X-ITM`), 774–1185, D.** The Franks' penny to 887 (Mulazzani: Charlemagne's was struck there), then three assays in Gianazza (2013), p. 29.
+- **Barcelona, Valencia and Majorca (`X-ESB`, `X-ESV`, `X-ESY`).** Botet i Sisó (1908) and Campaner (1879). Barcelona's lliura was 86.8 g in 1174, 106 g from 1180,
+  53.3 g from 1208 and 62.4 g from 1258. For 1000–1173 it is by the sous given for a gold mancus.
+- **Prussia's thaler (`X-DET`), 1757–1763.** Schrötter (1910), pp. 25–26, 155 and 163: officially 14 to the mark to 1758, 19¾ from 1759, 30 (some 40)
+  from late 1760, 19¾ from March 1763. The edict of 1763 settled debts by the same periods.
+- **Ireland's base coin (`X-IEO`).** 1467–70: ten double groats of 8d to the ounce, 80.9 g (Simon). 1552–60: forty shillings to the pound troy, three
+  ounces fine, 46.7 g (Lindsay 1839, bound with Simon). 1601–03: a third of sterling, as the proclamation of 1603 called it down. Until then the law had it almost at par.
+- **Denmark and Norway (`X-DKM`, `X-NOP`).** Edvinsson et al. (2010), pp. 92 and 117–118. Their "2 Danish marks" to Lübeck's in 1424 would make 14 g; the treaty coin already
+  used for that year gives 30.4 g, and stays. The old mark of 1336 is carried to 1385 and not joined to the new one.
+- **Korea's yang (`X-KRJ`).** 1678–80, D: 200, 400, then 800 mun to a nyang of silver (Sillokwiki). 1750–99, E: the value of 1800, itself 1839's, carried back.
+- **Others found:** the Crimean akçe by the coins' weight (Album; taken as pure); the Chagatai dinar and the last caliphs' dirham (Album); Zurich's gulden
+  (Wikipedia); Navarre's sanchete in 1244 (Ibáñez Artica); Tibet's Nepalese coins (Wikipedia, half to all of 5.4 g); the Azores' real at 1.25 to the mainland's;
+  China's cash in 117–81 BCE and 860–907 (Peng); Carthage's shekel in Sicily, 264–241 BCE.
+- **Looked at and not used:** Spufford's figures in MEMDB (for checking only, R-077); the Allen–Unger "Krakow Gold" column; an Irish standard for 1544–51, which Simon
+  doesn't give (the old ratio to sterling is carried, E).
+
+**China's cash in the 9th century.** The gold price used for 836–859 reads as 0.079 g of silver, and Peng's silver price for the century as 0.037 g. Gold was
+five or six times silver in China then, not about seventeen, as the app's figures imply. The older points were left as they are.

@@ -6111,6 +6111,96 @@ export const CONTEXT: Record<
 		context:
 			'What a Persian historian of the time gives as the weight of the Mongols’ silver ingot. The weight of the mithqal is the gold dinar’s.'
 	},
+	'album-2011': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Weight standards by ruler and year: Persia’s tūmān in 1501–1628, the akçe of the Crimean khans, the Chagatai dinar and the last caliphs’ dirham. The weights are converted to silver here, taken as pure where no fineness is given.'
+	},
+	'mikolajczyk-1980': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The silver in each coin by the mint ordinances of 1604–1627, and the talar’s price in złoty from 1627. After 1663 prices were counted in copper money, which the app follows; the same talar in silver money is the other end of the range.'
+	},
+	'francisco-olmos-2003': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'How much silver the billon pennies that made a maravedí held, at each change of the coinage from 1252 to 1302.'
+	},
+	'desimoni-1887': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The fine silver in Genoa’s soldo of account in 1139, 1172, 1201, 1220 and 1241, worked out from contracts of the time. Each is held until the next.'
+	},
+	'gianazza-2013': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Silver found in the 19th century in pennies of Conrad II, Henry IV and Frederick I. Few coins were tested, and which ruler struck some of them is debated.'
+	},
+	'mulazzani-1888': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Milan struck Charlemagne’s penny, so its lira is counted as 240 of the Franks’ pennies.'
+	},
+	'botet-1908': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The weight and fineness of each issue of pennies from 1174, and before that the sous given for a gold mancus in deeds of 1000–1173. Each standard is held until the next.'
+	},
+	'campaner-1879': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The laws of 1300, 1379 and 1422 on the silver real’s weight, fineness and value in pennies, turned into silver to the lliura at Barcelona’s mark.'
+	},
+	'schrotter-1910': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'How many thalers were struck from a mark of silver in each part of the war. An edict of 1763 settled old debts by the same periods.'
+	},
+	'ibanez-navarra-2': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Pamplona’s accounts of 1244 put old and new sanchetes in deniers tournois, whose silver is known from 1258.'
+	},
+	'wiki-zurich-thaler': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The gulden as a twenty-second of a Cologne mark in the 18th century, and the thaler’s weight and value in schillings in the 16th.'
+	},
+	'sillokwiki-sangpyeong': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'How many copper mun were given for a nyang of silver in the coin’s first three years. Its value fell fast.'
+	},
+	'wiki-tibet-money': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'The weight of the Nepalese coins that Tibet used and copied in the 18th century. Their silver was mixed and no assay is given, so the value is the middle of a wide range.'
+	},
+	'acoriano-oriental-2023': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A newspaper’s account of a book on the money of the Azores: one silver coin passed for 240 réis on the mainland and 300 in the islands. That ratio is used from 1750, when the records begin, to 1792.'
+	},
+	'dallet-1874': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'A bishop’s letter of 1839 gives Korean yang in French francs. With no earlier rate after 1680, its silver is used back to 1750.'
+	},
 	'hafsid-dinar': {
 		group: 'fx',
 		tier: 'D',
