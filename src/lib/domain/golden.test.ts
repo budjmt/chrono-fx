@@ -10986,14 +10986,14 @@ describe('golden: Hungary 1914–24 and Poland across the war (R-020, 2026-12-19
 		near(at('HU', 1918)! / at('HU', 1914)!, 554.1 / 107.8, 1e-4);
 	});
 
-	it('joins Poland’s prices across the war, at D, with 1940–44 as E', () => {
+	it('joins Poland’s prices across the war, at D, with Kraków’s for 1940–44 (R-193)', () => {
 		near(at('PL', 1945)! / at('PL', 1938)!, 7597 / 98, 1e-4);
 		expect(history.cpi.PL!.breaks).toBeUndefined();
 		expect(history.cpi.PL!.segments.find((s) => s[0] === 1945)?.[3]).toBe('D');
-		[4, 5, 7, 30, 40].forEach((times, i) => {
-			near(at('PL', 1940 + i)! / at('PL', 1939)!, times, 1e-5);
+		[5.35, 11.26, 24.68, 42.4, 58.79].forEach((times, i) => {
+			near(at('PL', 1940 + i)! / at('PL', 1939)!, times, 2e-3);
 			const seg = history.cpi.PL!.segments.find(([a, b]) => 1940 + i >= a && 1940 + i <= b);
-			expect(seg?.[3]).toBe('E');
+			expect(seg?.[3]).toBe('D');
 		});
 	});
 

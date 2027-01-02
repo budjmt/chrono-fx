@@ -131,10 +131,7 @@ describe('the committed summary', () => {
 	});
 	it('rates the last year of prices by its own figure', () => {
 		expect(currencies['X-INO']!.prices).toEqual([[1854, 1959, 'C']]);
-		expect(currencies['X-PLG']!.prices).toEqual([
-			[1940, 1944, 'E'],
-			[1945, 1945, 'D']
-		]);
+		expect(currencies['X-PLG']!.prices).toEqual([[1940, 1945, 'D']]);
 		expect(currencies.GBP!.prices.at(-1)![2]).toBe('A');
 	});
 	it('values by goods only the years that prices and rates leave empty', () => {

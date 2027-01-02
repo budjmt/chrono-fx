@@ -6316,6 +6316,14 @@ export const BOOKS = {
 		file: '.cache/sources/imf-djibouti-stat-annex.1996.issue-044-en.pdf',
 		offset: 7
 	},
+	// Its text layer is damaged; the figure titles and the appendix read well. Cato refuses automated downloads.
+	'hanke-gg-2020': {
+		citation:
+			'Hanke, S. H., Krus, N. and Gawlik, J. (2020). Hyperinflation in the General Government: German-Occupied Poland During World War II. World Economics 21(2), 115–134',
+		url: 'https://www.cato.org/sites/cato.org/files/2020-07/hanke-world-economics-spring-2020.pdf',
+		file: '.cache/books/hanke-gg-2020.pdf',
+		offset: -114
+	},
 	'imf-bosnia-1996': {
 		citation:
 			'International Monetary Fund, Bosnia and Herzegovina—Recent Economic Developments (IMF Staff Country Report No. 96/104)',

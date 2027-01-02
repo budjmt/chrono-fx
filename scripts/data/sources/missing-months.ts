@@ -17,6 +17,7 @@ import { TROY_OUNCE } from './bullion.js';
 import { MM_OCC, MM_OCC_MONTHLY_PRICES } from './burma-occupation.js';
 import type { Hyperinflation } from './hyperinflations.js';
 import { ID_OCC, ID_OCC_MONTHLY_PRICES } from './java-occupation.js';
+import { KRAKOW_CITES, KRAKOW_MONTHS, KRAKOW_NOTE } from './krakow-prices.js';
 import { type CuratedRates, run } from './older-inflations.js';
 import { CO_PAPER } from './second-pass-prices.js';
 import { MD_SN, TRANSNISTRIA_MONTHLY_PRICES, TRANSNISTRIA_MONTHLY_RATES } from './transnistria.js';
@@ -419,6 +420,16 @@ export const MISSING_MONTHS: Hyperinflation[] = [
 				'The statistics office’s consumer prices: each month’s change, chained. Most prices were set by the state, and shortages hid part of the rise.'
 		}
 	},
+	{
+		economy: 'PL',
+		years: [1940, 1944],
+		prices: {
+			source: 'hanke-gg-2020',
+			values: KRAKOW_MONTHS,
+			tier: () => 'D',
+			note: () => KRAKOW_NOTE
+		}
+	},
 	// Exchange rates only, for a period whose prices are known by year.
 	{
 		// Each month is the median of the 24 to 55 markets with a reading; the file's own "Market Average" rows have gaps.
@@ -600,6 +611,7 @@ export const MISSING_MONTHS_CITES: { label: string; cite: Citation }[] = [
 		cite: doc('beer-1877', ['Wechselcours auf Augsburg', '178 225 140', '169 255 139', '285 216'])
 	},
 	{ label: 'Months, SY 2020–24', cite: doc('wb-rtfx-syr', 'exchange_rate_unofficial') },
+	...KRAKOW_CITES,
 	{ label: 'Months, BA 1993–94', cite: book('imf-bosnia-1996', 86, ['35.5', '135.2', '181.9']) },
 	{
 		label: 'Months, KP 2011',

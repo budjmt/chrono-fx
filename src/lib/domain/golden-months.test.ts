@@ -802,3 +802,21 @@ describe('Syria’s market and Vienna’s exchange by the month (R-193)', () => 
 		);
 	});
 });
+
+describe('Kraków under the occupation by the month (R-193)', () => {
+	it('has the two hyperinflations the paper names, and years that are the months’ averages', () => {
+		// Hanke, Krus and Gawlik 2020, p. 122: 71.4% in January 1940, 54.4% in August 1944.
+		near(rise('X-PLG', '1944-07', '1944-08'), 1.544, 1e-3);
+		near(rise('X-PLG', '1941-04', '1941-06'), 1.396 * 1.403, 1e-3);
+		// December on December, printed 93.4% (p. 126).
+		near(rise('X-PLG', '1943-12', '1944-12'), 1.934, 0.02);
+		const { values, start } = history.cpi.PL!;
+		for (const y of [1940, 1941, 1942, 1943, 1944]) {
+			const months = Array.from({ length: 12 }, (_, i) =>
+				monthPointAt(monthly.cpi.PL, monthAt(monthNumber(y, i + 1)))!
+			);
+			expect(months.every((m) => m.tier === 'D')).toBe(true);
+			near(months.reduce((a, m) => a + m.value, 0) / 12, values[y - start]!, 1e-4);
+		}
+	});
+});

@@ -3356,7 +3356,7 @@ Wheat's other stand-ins are kept knowingly (R-090). What was searched:
 - **Prices from yearbooks and national offices (2026-12-24, R-007, R-018, R-020, R-021):** `sources/city-prices.ts`, each figure read on the page image.
   From the UN's yearbooks: Iran 1936–47 (B; 1943 D), Rangoon 1931–41 (C), Saigon 1943–73 (C; 1945–46 D), Jakarta 1948 and 1950–59 (D), East Germany 1950–54 (C).
   From national offices: Belgium 1914 and 1920–39 (`statbel-1980`, B) and 1945 (`ires-leuven-1952`, C), Manila 1935–37 (`bcs-manila-1954`, B). Aden for South Yemen, 1965–67 and 1970–89 (C), from
-  five reports. Warsaw 1940–44 as round multiples (`lazowska-gg`, E). China 1912 from a Beijing basket (`allen-china-2011`, D), in place of Clio Infra's halving.
+  five reports. Warsaw 1940–44 as round multiples (`lazowska-gg`, E), replaced 2027-01-02 by Kraków's months (`hanke-gg-2020`, D; R-193). China 1912 from a Beijing basket (`allen-china-2011`, D), in place of Clio Infra's halving.
   The UN marks a year where two indices were linked with a dash on each side; such years are joined, not broken. The 14th yearbook's 35 for Saigon in 1949 is 1948's figure.
 - **Czechoslovak prices (2026-12-24, R-154):** `sources/czech-prices.ts`, C. The UN yearbooks' index of state prices, 1953–89, joined at 1990 by the 38th issue
   (113 and 124, 1980 = 100), and Prague's cost of living, 1929–48, apart from it.
@@ -7815,14 +7815,15 @@ The user asked. In short: Babylonians grew, ate and priced barley.
 - **The céntimo's start:** the royal decree of 19 August 1853 (Gaceta no. 236, 24 August 1853), cited by Santiago Fernández, p. 386, n. 24, not read. The page uses 1854, the first year of the coins.
 - **Silver, unchanged:** the app has one value for about 1814–1864, 1.190 g fine a real (derived). The real of 1854 had 1.30 g at 900, or 1.17 g (derived), under 2% less.
 
-## Months for 29 periods of high inflation (2027-01-01 and 02, R-193)
+## Months for 30 periods of high inflation (2027-01-01 and 02, R-193)
 
-The [report](investigations/R-193-missing-months/REPORT.md) lists each period, its source and what was searched for the 12 without months.
+The [report](investigations/R-193-missing-months/REPORT.md) lists each period, its source and what was searched for the 11 without months.
 
 - **New sources:** World Bank reports on Kyrgyzstan (1995), Sierra Leone (1993) and Vietnam (1990); its handbooks of the former USSR for 1994 and 1996; the League's and the UN's _Monthly Bulletin of Statistics_ for 1944, 1948 and 1953; Terzi (2023) for Istanbul. All are cited for figures.
 - **Used further:** Reinhart and Rogoff's workbook by month (`derive/reinhart-months.py`), the IMF's table for Bosnia, Meisel's rate on London, the Bank of Japan's Rangoon and Batavia, and the Korea Development Institute's rice chart.
 - **Poland 1982 (A):** Statistics Poland's monthly consumer prices, from the Internet Archive's copy of 2017-05-15, as its site was down. The data file archived in 2025 and 2026 agrees. Chained, they put 1982 at 2.002 times 1981, against 2.008 in the yearly figure; 1983 comes out 2.2% above it. Only 1982 is used.
 - **Austria 1811 (C):** Vienna's exchange on Augsburg by month, Beer (1877), p. 395, public domain. In gulden an ounce of silver, the year averages 5.826, against Pribram's 5.818.
+- **Poland 1940–44 (D):** Kraków's retail prices by month, off a chart in Hanke, Krus and Gawlik (2020), p. 123, in place of round multiples for Warsaw. Against 1939: 5.4, 11.3, 24.7, 42.4 and 58.8 times, before 4, 5, 7, 30 and 40. Figures cited as facts.
 - **Syria 2020–24 (C):** the World Bank's market rates by town, on the UN's data exchange, CC BY 4.0; the median of 24 to 55 towns a month (**derived**). The yearly rates are now these months' averages: 1,907, 3,351, 4,375, 10,486 and 14,695 a dollar, 4–23% above the World Bank's conversion factor used before. The Syrian Center for Policy Research has figures within 2% for 2020–23.
 - **Units:** Meisel's column is headed pesos per pound and is pesos per fifth of a pound. Times 5 over 4.8665 it gives the yearly dollar rate to 0.6% in 20 years.
 - **Kyrgyz prices, corrected:** 1993 is 13.1 times 1992, not 11.9. The World Bank prints +1,311.5%, and the months average to it.

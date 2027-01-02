@@ -279,7 +279,8 @@ import {
 } from './sources/un-yearbooks.js';
 import { AUSTRIA_HIGH_YEAR } from './sources/oenb-cpi.js';
 import { capePrices } from './sources/cape-prices.js';
-import { china1912, polandOccupied } from './sources/city-prices.js';
+import { china1912 } from './sources/city-prices.js';
+import { polandOccupied } from './sources/krakow-prices.js';
 import { bulgaria1948, greeceBefore1914 } from './sources/second-pass-prices.js';
 import { imfPars } from './sources/imf-par.js';
 
@@ -520,6 +521,7 @@ const SHORT: Record<string, string> = {
 	'wb-gha-2019': 'the World Bank’s 2019 report',
 	'gus-cpi': 'Statistics Poland',
 	'gus-cpi-months': 'Statistics Poland',
+	'hanke-gg-2020': 'Hanke, Krus and Gawlik',
 	'ins-gn-2015': 'Guinea’s statistics office',
 	'cso-lc': 'the Central Statistical Office of Saint Lucia',
 	'bceao-prix-2019': 'the BCEAO',
@@ -2131,7 +2133,7 @@ const PLACE_OF: Record<
 	'bcs-manila-1954': () => ({ place: 'Manila', kind: 'city', measure: 'basket' }),
 	'jeon-2019': () => ({ place: 'Seoul', kind: 'city', measure: 'basket' }),
 	'wu-1992': () => ({ place: 'Taipei', kind: 'city', measure: 'basket' }),
-	'lazowska-gg': () => ({ place: 'Warsaw', kind: 'city', measure: 'basket' }),
+	'hanke-gg-2020': () => ({ place: 'Kraków', kind: 'city', measure: 'basket' }),
 	'allen-china-2011': () => ({ place: 'Beijing', kind: 'city', measure: 'basket' }),
 	'destatis-ydr-1970': aden,
 	'wb-ydr-1976': aden,

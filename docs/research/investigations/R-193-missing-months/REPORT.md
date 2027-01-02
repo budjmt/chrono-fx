@@ -8,8 +8,8 @@ Downloads were kept in `.cache/research/R-193/` and `.cache/books/`, not in the 
 
 ## Headline findings
 
-1. **29 of the 41 periods now have months**, two of them (Austria 1811 and Syria 2020–24) since 2027-01-02. 12 have none, for the
-   reasons below. Of the app's 122 periods, 108 have months; Korea 1945–47 and Taiwan 1945–50 were added later by other work.
+1. **30 of the 41 periods now have months**, three of them (Austria 1811, Poland 1940–44 and Syria 2020–24) since 2027-01-02. 11 have none,
+   for the reasons below. Of the app's 122 periods, 109 have months; Korea 1945–47 and Taiwan 1945–50 were added later by other work.
 2. **Three have rates only, from a dataset the app already had** (Guyana, Lebanon and Mozambique, from the BIS).
    The pipeline asked for monthly prices or curated rates
    before it looked at the databases' monthly rates. It no longer does.
@@ -20,7 +20,7 @@ Downloads were kept in `.cache/research/R-193/` and `.cache/books/`, not in the 
 5. **Meisel's "pesos per pound" is pesos per fifth of a pound** (derived: times 5 over 4.8665 it gives the yearly dollar
    rate of Mejía and Parra to 0.6% in all 20 years, 1886–1905).
 
-## The 29 with months
+## The 30 with months
 
 Prices are scaled so that a year's months average to its yearly value, as everywhere in the app (m6-spec §3.3). A month
 that rose by more than half is C at best, and one that more than doubled is D.
@@ -39,6 +39,7 @@ that rose by more than half is C at best, and one that more than doubled is D.
 | Lebanon 1987–88            | None                                                                            | BIS monthly rate                                                              |
 | Mozambique 1987            | None                                                                            | Official monthly rate, BIS (C)                                                            |
 | Nicaragua 1985–91          | None                                                                            | Parallel market, Reinhart and Rogoff, in the córdoba of each month, without July 1988 |
+| Poland 1940–44 | Kraków retail prices, off figure 2 of Hanke, Krus and Gawlik (2020), p. 123 (D) | None |
 | Poland 1982                | The statistics office (GUS), each month over the one before (A) | Official monthly rate, BIS                                                                |
 | Paraguay 1952              | Asunción cost of living, UN _Monthly Bulletin_, Dec. 1953, p. 139 (B)           | Parallel market, Reinhart and Rogoff                                                 |
 | Syria 2020–24 | None | Market rate, the median of 24 to 55 towns, World Bank Real Time Prices (C) |
@@ -73,7 +74,7 @@ which is the coupon's; Nicaragua's July 1988 (4,500 between 200 and 755) and Ira
 **Still partial:** Sierra Leone 1987–88 and Vietnam before December 1986 have rates and no prices. Transnistria's rate
 for 2000 was found by month only as a chart.
 
-## The 12 without months
+## The 11 without months
 
 | Period         | Searched                                                                                                                                                         | Why none, and the best lead                                                                                                                        |
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -85,7 +86,6 @@ for 2000 was found by month only as a chart.
 | Italy 1944     | League and UN bulletins; Reinhart and Rogoff; ISTAT's historical volumes; Turin's yearbook                                                                       | The bulletins start in July 1945, the workbook in 1946. Turin has yearly averages only. Lead: ISTAT's _Bollettino mensile_ for 1944–45            |
 | Macao 1941 | The UN bulletins; the colonial yearbook for 1949, table 78, p. 117 (image-checked); the yearbook for 1943, pp. 66–68 | Table 78 has Macao's index for each year and “×”, not known, for every month of 1949. The 1943 yearbook prints average prices for its own year. No edition for 1941 was found |
 | Norway 1812    | Wilcke; Norges Bank's historical statistics                                                                                                                      | Wilcke's table is quarterly and starts in 1813. Norges Bank's rates start in 1819                                                                 |
-| Poland 1940–43 | Kochanowski (2019); a Polish Statistical Association study, p. 141; Landau (1964); the UN yearbooks; the Cato Institute's page for Hanke, Krus and Gawlik (2020) | The best lead: that paper has the black market's dollar by month from January 1940. Its site refuses automated access, so it wasn't read: someone has to open it by hand. Kochanowski has no monthly table, and the study has Kraków's cost of living for January 1943 (4,060, July 1939 = 100) and October 1944 (9,060) only. Not read: Skalniak (1966), p. 137, and Landau (1957), pp. 113–150 |
 | Romania 1945–47 | The south-east European central banks' data volume and its workbook; League and UN bulletins                                                                   | The volume has neither retail prices nor rates by month for these years, and the bulletins print no Romanian index                               |
 | Thailand 1944 | Huff (2020); Huff and Anamwathana; an Oxford thesis, table 3.5; the World Bank's first report on Thailand, p. 16 (image-checked) | Yearly averages only: 411 for wholesale prices and 470 for the cost of living (1938–39 = 100). The report names single months from April 1947. Huff calls the data “annual for Thailand”. Lead, not read: the Bank of Thailand's report for 1945, p. 26 |
 | Bukhara 1870   | The sources of the yearly figure                                                                                                                                 | A single observation                                                                                                                               |
@@ -96,7 +96,7 @@ of 1981 they put 1982 at 2.002 times that year (**derived**); the yearly figure 
 
 ## Five leads followed up (2027-01-02)
 
-At the user's request, the five best leads were read. Two gave months.
+At the user's request, the five best leads were read. Three gave months.
 
 - **Austria 1811.** Beer prints paper gulden for 100 on Augsburg, by month, 1805–1808 and 1811–1813, and the
   Bankozettel's rate by month, 1799 to March 1811 (pp. 394–397, image-checked). The twelve months of 1811 average the
@@ -108,7 +108,8 @@ At the user's request, the five best leads were read. Two gave months.
 - **Syria 2020–24.** The World Bank's rates by market, on the UN's data exchange (CC BY 4.0). Each month is the median
   of the markets with a reading (**derived**); the file's own national average has gaps. Syria is no longer in the
   Bank's combined table, and its own page asks for a login; the data exchange doesn't.
-- **Macao, Thailand and Poland** have none; see the table above. Syria's prices stay yearly.
+- **Poland 1940–44.** See the next section. The user downloaded the paper, since its site refuses automated access.
+- **Macao and Thailand** have none; see the table above. Syria's prices stay yearly.
 
 **Syria's yearly rates changed with them**, so that a year is its months' average. The World Bank's conversion factor,
 used before, lies between the official and the market rate. The Syrian Center for Policy Research's yearly averages are within 2% of the new ones.
@@ -123,6 +124,34 @@ used before, lies between the official and the market rate. The Syrian Center fo
 
 **Left open:** Syria's 2019 is still the official 436.5, when the same markets averaged 608.
 
+## Poland 1940–44: Kraków in place of Warsaw (2027-01-02)
+
+Hanke, Krus and Gawlik (2020, p. 123) chart the monthly change of Kraków's retail prices, 1939–46, after a price study of
+1947. The line was fitted between its points on the image, where 1% is 4.9 pixels. The four months that the text prints are used as printed.
+
+| Check                                       | Printed | Read off the chart |
+| ------------------------------------------- | ------- | ------------------ |
+| January 1940 and August 1944                | 71.4%, 54.4% | 71.4%, 53.5%  |
+| December on December, 1944                  | 93.4%   | 92%                |
+| December on December, 1945                  | 11.2%   | 10%                |
+| Kraków's cost of living, January 1943 (July 1939 = 100; Łazowska, same study as below) | 4,060 | about 3,800 |
+| The same, October 1944                      | 9,060   | about 7,100        |
+
+**The yearly prices changed.** Before, they were round multiples for a worker's family in Warsaw, one for each spring (Łazowska, p. 119, E).
+Now each is the average of Kraków's months against January to August 1939 (**derived**, D).
+
+| Times 1939 | 1940 | 1941 | 1942 | 1943 | 1944 | 1945 (unchanged) |
+| ---------- | ---- | ---- | ---- | ---- | ---- | ---------------- |
+| Before     | 4    | 5    | 7    | 30   | 40   | 78.3             |
+| Now        | 5.4  | 11.3 | 24.7 | 42.4 | 58.8 | 78.3             |
+
+- **They disagree most in spring 1942:** 7 times in Warsaw, about 24 in Kraków. Kraków was preferred: it is a monthly series, its own cost-of-living
+  index supports it, and the paper's free-market prices rose 5.3 times from 1941 to 1942 (figure 4, p. 125). The note on 1942 gives Warsaw's figure.
+- **The black market's dollar isn't used as a rate.** The paper prints it for 16 months (figure 3.1, p. 124, after Łuczak 1979, p. 432): 100, 200, 100,
+  170, 65 and 30 złoty in January, February, March, April, June and August 1940; 50 in November 1942; 130, 165, 110, 85, 80, 75, 95, 95 and 95 in
+  January to March, May to July, September, November and December 1943; and 95 in January 1944. Occupation pegs stay, by the user's rule (2 złoty to the
+  Reichsmark, about 5 to the dollar). Nothing covers 1941. The note on the rate now gives the range.
+
 ## Comparison with the app
 
 | Figure                             | Before | Now    | Why                                               |
@@ -133,7 +162,7 @@ used before, lies between the official and the market rate. The Syrian Center fo
 | Leone 1982–86, 1988–89             | A      | C      | The parallel dollar cost up to 3.8 times as much   |
 | Riel 1992                          | A      | C      | 16% more on the parallel market                   |
 
-Apart from Syria's rates (above), no other yearly price or rate changed. One more rating did: Tajik prices of 1994 go from D to C. Prices rose 2.8 times
+Apart from Syria's rates and Poland's prices of 1940–44 (above), no other yearly price or rate changed. One more rating did: Tajik prices of 1994 go from D to C. Prices rose 2.8 times
 in December 1993 and then hardly moved: 1994's average is 0.83 times that December (**derived** from `wb-fsu-1996-prices`).
 The app's rule for a calm year, which needs months, now applies to it.
 
@@ -146,6 +175,7 @@ Zimbabwe's months for 2019–24, which ended in January 2023, now run to Decembe
 | ------------------------- | ---------------------------------------------------------------------------- | ----------------------------------- |
 | `gus-cpi-months` | Statistics Poland, _Miesięczne wskaźniki cen towarów i usług konsumpcyjnych od 1982 r._, in the Internet Archive | Free use with the source named |
 | `beer-1877` | Beer, _Die Finanzen Oesterreichs im XIX. Jahrhundert_ (1877), notes III and V | Public domain |
+| `hanke-gg-2020` | Hanke, Krus and Gawlik, _World Economics_ 21(2), 2020; in the user's source library | Figures cited |
 | `wb-rtfx-syr` | World Bank, _Syrian Arab Republic – Real Time Prices_, file of June 2026, on the Humanitarian Data Exchange | CC BY 4.0 |
 | `wb-kgz-1995`             | World Bank, _Kyrgyz Republic_ (1995), table 9-2A                              | World Bank report, figures cited    |
 | `wb-fsu-1994`, `wb-fsu-1996-prices` | World Bank, _Statistical Handbook: States of the Former USSR_, 1994 and 1996 | The same                            |

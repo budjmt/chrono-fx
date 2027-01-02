@@ -4263,11 +4263,11 @@ export const CONTEXT: Record<
 		context:
 			'What wage earners’ families paid in Manila, 1935–37, and the falls of 1946 and 1947 after the war.'
 	},
-	'lazowska-gg': {
+	'hanke-gg-2020': {
 		group: 'prices',
-		tier: 'E',
+		tier: 'D',
 		context:
-			'Warsaw’s cost of living under the occupation, 1940–44: round multiples of 1939, each for one spring.'
+			'Kraków’s retail prices by month under the German occupation, 1940–44, read off a chart. Prices in other cities could differ widely.'
 	},
 	'simeonova-2023': {
 		group: 'prices',

@@ -6144,7 +6144,7 @@ export const FX_PEGS: Peg[] = [
 		ratio: 2,
 		years: [1940, 1944],
 		tier: 'C',
-		note: 'The official rate fixed by the occupation, 2 złoty to the Reichsmark.',
+		note: `The official rate fixed by the occupation, 2 złoty to the Reichsmark. On the black market, where dealers risked prison, a dollar cost 30 to 200 złoty in 1940 and 75 to 165 in 1943. ${citeText(book('hanke-gg-2020', 124, 'Exchange of certain currencies on the black market in the General'))}`,
 		cite: wiki('Polish złoty', 'The fixed exchange rate was 2 złoty per 1 Reichsmark.')
 	},
 	// R-095: the Croatian kuna at its official rate (the user's choice, 2026-12-16).

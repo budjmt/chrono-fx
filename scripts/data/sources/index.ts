@@ -9638,18 +9638,19 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://repository.mainlib.upd.edu.ph/omekas/files/original/01ce2e13e5b98813d2892edc7c635f14613413d1.pdf'
 		}
 	},
-	'lazowska-gg': {
-		id: 'lazowska-gg',
-		name: 'Łazowska, Generalne Gubernatorstwo w świetle danych statystycznych (1939–1944)',
-		url: 'https://pts.stat.gov.pl/media/GeneralneGubernatorstwo.pdf',
-		license: 'No licence stated; figures cited as facts',
+	'hanke-gg-2020': {
+		id: 'hanke-gg-2020',
+		name: 'Hanke, Krus and Gawlik, Hyperinflation in the General Government (2020)',
+		url: 'https://www.cato.org/sites/cato.org/files/2020-07/hanke-world-economics-spring-2020.pdf',
+		license: '© World Economics; figures cited as facts',
 		ref: {
-			type: 'book',
-			author: 'Łazowska, B.',
-			title: 'Generalne Gubernatorstwo w świetle danych statystycznych (1939–1944)',
-			detail: 'p. 119, from the files of the Rada Główna Opiekuńcza',
-			publisher: 'Polskie Towarzystwo Statystyczne',
-			url: 'https://pts.stat.gov.pl/media/GeneralneGubernatorstwo.pdf'
+			type: 'article',
+			author: 'Hanke, S. H., Krus, N. and Gawlik, J.',
+			date: '2020',
+			title: 'Hyperinflation in the General Government: German-Occupied Poland During World War II',
+			detail: 'figure 2, p. 123, Kraków’s prices by month, read off the chart',
+			container: 'World Economics 21(2)',
+			url: 'https://www.cato.org/sites/cato.org/files/2020-07/hanke-world-economics-spring-2020.pdf'
 		}
 	},
 	'simeonova-2023': {

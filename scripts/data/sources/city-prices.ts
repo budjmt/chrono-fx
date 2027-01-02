@@ -226,21 +226,6 @@ export const CITY_CPI: YearbookCpi[] = [
 	}
 ];
 
-/** Warsaw's cost of living in spring, as a multiple of 1939 (Łazowska, p. 119): "over five" and "thirty-odd" rounded down. */
-export const WARSAW_OCCUPIED = from(1940, 4, 5, 7, 30, 40);
-
-/** Poland under the occupation, before the join across the war (CPI_JOINS). */
-export function polandOccupied(base: Points): void {
-	const y1939 = base.get(1939)!.value;
-	for (const [y, times] of Object.entries(WARSAW_OCCUPIED))
-		base.set(Number(y), {
-			value: y1939 * times,
-			source: 'lazowska-gg',
-			tier: 'E',
-			note: `What a worker’s family of four in Warsaw needed in the spring of ${y}, as a round multiple of 1939 (${times} times). Prices rose fast within each year, so a yearly average would differ.`
-		});
-}
-
 /** China in 1912, where Clio Infra has prices halving and then doubling: Allen et al.'s basket for Beijing. */
 export const BEIJING_BASKET = { 1911: 369.172, 1912: 388.387, 1913: 379.5 };
 export function china1912(base: Points): void {
@@ -264,7 +249,7 @@ export const CITY_CITES: { label: string; cite: Citation }[] = [
 	{ label: 'CPI VN 1970–1973 (UN)', cite: book('un-syb-26', 617, 'Viet-Nam, Rep. of') },
 	{ label: 'CPI ID 1953–1960 (UN)', cite: book('un-syb-14', 482, 'Indonesia') },
 	{
-		label: 'CPI PL 1940–1944 (Łazowska)',
+		label: 'CPI PL 1942, Warsaw (a check on krakow-prices.ts)',
 		cite: read(
 			'Łazowska, B. Generalne Gubernatorstwo w świetle danych statystycznych (1939–1944). Polskie Towarzystwo Statystyczne, p. 119',
 			'https://pts.stat.gov.pl/media/GeneralneGubernatorstwo.pdf',
