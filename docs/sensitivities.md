@@ -184,7 +184,7 @@ Pages opened on 2026-12-24.
 - **Lira B** (`X-YUL`): called "Yugolira" until 2026-12-25. Bolzon (2014, p. 119, n. 239) calls "jugolira" an "appellativo dispregiativo" for the Lira Triestina or Lira B, though elsewhere the commoner name. Raised by a reviewer; the user decided the same day to rename the entry "Lira B (Yugoslav zone of Trieste)" and keep the old name for search.
 - **Transnistria:** its bank writes "Pridnestrovian ruble" ([bank](https://www.cbpmr.net/?lang=en)).
 - **Pictures for Transnistria and Kashmir** (added 2026-12-25 after a reviewer's check, not yet seen by the user): every Transnistrian coupon note
-  shows Suvorov, as a portrait or his statue in Tiraspol; the one shown has the statue. The notes of 2007 shown are those with Shevchenko and Cantemir. Odesa's
+  shows Suvorov, as a portrait or his statue in Tiraspol; the first shown has the statue, and the 1,000 roubles of 1994, with the portrait, was added on 2027-01-02 (the user: “Add it”); each caption names him. The notes of 2007 shown are those with Shevchenko and Cantemir. Odesa's
   council voted in 2022 to move its statues of Catherine II and Suvorov ([Meduza](https://meduza.io/en/news/2022/11/30/odesa-city-council-votes-to-move-catherine-ii-and-suvorov-monuments-from-city-streets-to-fine-arts-museum), cited by the reviewer). Kashmir's is
   the State's own rupee of 1862.
 - **Manchukuo:** Britain listed the League's recommendations to its members, among them "the non-recognition of 'Manchukuo' passports" ([Hansard, 27 November 1933](https://api.parliament.uk/historic-hansard/written-answers/1933/nov/27/manchukuo)).

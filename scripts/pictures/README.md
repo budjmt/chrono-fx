@@ -1385,8 +1385,9 @@ The user asked for the Greek phoenix's scan to be replaced, then the stand-ins, 
   - **Removed** (the user, 2027-01-02: "remove the dealer and ebay photos on those 13 if they are now redundant"): all such photos on 12 of the 13 pages. `X-CNT` keeps its two notes, as its only free picture is a pattern, not money that was used.
   - **American Numismatic Society:** coins for `DJF`, `MRO`, `X-DZB`, `X-IDB` and `X-IDK` (the last two cropped and turned), Sydney sovereigns for `X-GBP-AU`, notes for `X-AMR`, and for `X-CNT` a coin of 1867 that its record calls a pattern.
   - **Commons, own work:** `X-CNG` (Desmaraijes), a bond coin for `ZWL` (Hayko), a 40-franc note for `DJF` (Flosegura, CC0). **Flickr:** a bond note for `ZWL`.
+  - **Added at the user's word, 2027-01-02:** Transnistria's 1,000 roubles of 1994 (`X-MDK`), with a portrait of Suvorov, scanned by its uploader ([sensitivities](../../docs/sensitivities.md)).
   - **Not used:** 1974.26.486, catalogued as a budju, whose photo is of a Greek coin; 1997.65.3009, a third of a budju whose date doesn't seem to match its record; 1943.147.89, whose front has the number of 1943.147.90; the Algerian scans "فئه العمله 78–102", which are dinars;
-    Transnistria's 1,000 roubles of 1994, with a portrait of Suvorov ([sensitivities](../../docs/sensitivities.md)); the Central Reserve Bank's two files (one in use, one uncertain).
+    the Central Reserve Bank's two files (one in use, one uncertain).
 
 ## Three captions checked on 2026-12-25
 

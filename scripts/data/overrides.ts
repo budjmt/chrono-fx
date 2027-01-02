@@ -19659,6 +19659,14 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			icon: false,
 			alt: '5 dollars bond note of the Reserve Bank of Zimbabwe, dated 2016, both sides'
 		}
+	],
+	'X-MDK': [
+		{
+			file: 'Приднестровье 1 тысяча рублей 1994 аверс.jpg',
+			shape: 'note',
+			icon: false,
+			alt: '1,000 roubles note of the Transnistrian bank, dated 1994: the Russian general Alexander Suvorov'
+		}
 	]
 };
 
