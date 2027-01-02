@@ -597,6 +597,7 @@ const SHORT: Record<string, string> = {
 	'imf-cr-96-44': 'the IMF Djibouti Statistical Annex (1996)',
 	'imf-cr-96-104': 'the IMF report on Bosnia (1996)',
 	'wb-arm-1996': 'Armenia’s statistics office',
+	'wb-kgz-1995': 'Kyrgyzstan’s State Statistical Agency',
 	'wb-khm-1999': 'the National Bank of Cambodia',
 	'wb-mng-1997': 'Mongolia’s State Statistical Office',
 	'wb-moz-1990': 'the Government of Mozambique',
@@ -1667,7 +1668,7 @@ function buildMonthly(
 			// Estonia, 1919: monthly rates, and no monthly prices at all.
 			report.push(`${e} ${ep.from}–${ep.to}: exchange rates only`);
 			ep.ratesOnly = true;
-		} else continue;
+		}
 		const priced = scaled?.points ?? new Map<number, MonthPoint>();
 		// Months with a rate only: still right by "convert, then inflate", which is picked for them (keepsMonth).
 		const rateOnly = curated
@@ -1676,8 +1677,6 @@ function buildMonthly(
 				const y = monthAt(m).year;
 				return y >= ep.from && y <= ep.to;
 			});
-		const ms = [...priced.keys(), ...rateOnly].sort((a, b) => a - b);
-		ep.months = [monthText(ms[0]!), monthText(ms.at(-1)!)];
 		const peak = peakOf(priced);
 		if (peak) ep.peak = peak;
 
@@ -1704,6 +1703,7 @@ function buildMonthly(
 			fxOut.set(currency, out);
 		}
 
+		const databaseMonths: number[] = [];
 		for (let y = ep.from; y <= ep.to; y++) {
 			// The yearly rate, in the currency that year's average is in.
 			const own = catalog.currencies.filter((c) => c.economy === e && c.kind === 'national');
@@ -1747,9 +1747,18 @@ function buildMonthly(
 					const out = fxOut.get(c.id) ?? new Map<number, MonthPoint>();
 					out.set(m, rateMonth(point, rise(m)));
 					fxOut.set(c.id, out);
+					databaseMonths.push(m);
 				}
 			}
 		}
+		// A database's rates are months on their own where nothing else has any (Lebanon, 1987–88).
+		if (!scaled && !rateOnly.length) {
+			if (!databaseMonths.length) continue;
+			report.push(`${e} ${ep.from}–${ep.to}: exchange rates only, from the databases`);
+			ep.ratesOnly = true;
+		}
+		const ms = [...priced.keys(), ...rateOnly, ...databaseMonths].sort((a, b) => a - b);
+		ep.months = [monthText(ms[0]!), monthText(ms.at(-1)!)];
 	}
 	for (const [e, { points, used }] of cpiOut) {
 		const s = toMonthlySeries(points, monthlySources.at, monthlyNotes.at);

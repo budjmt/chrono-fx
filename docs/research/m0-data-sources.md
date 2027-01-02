@@ -7808,3 +7808,13 @@ The user asked. In short: Babylonians grew, ate and priced barley.
 - **The maravedí's end:** Santiago Fernández (p. 384) has the decree of 1848 end its system. Santacreu Soler has copper maravedís struck until 1855 and the unit of account ended by the minister Juan Bruil. The page follows the second, which gives the coins' dates. Bruil's decree itself wasn't found. The date 1855 is that of his measures (p. 512). Santacreu also notes a small striking of 2 and 8 maravedís at Barcelona in 1858.
 - **The céntimo's start:** the royal decree of 19 August 1853 (Gaceta no. 236, 24 August 1853), cited by Santiago Fernández, p. 386, n. 24, not read. The page uses 1854, the first year of the coins.
 - **Silver, unchanged:** the app has one value for about 1814–1864, 1.190 g fine a real (derived). The real of 1854 had 1.30 g at 900, or 1.17 g (derived), under 2% less.
+
+## Months for 27 periods of high inflation (2027-01-01, R-193)
+
+The [report](investigations/R-193-missing-months/REPORT.md) lists each period, its source and what was searched for the 14 without months.
+
+- **New sources:** World Bank reports on Kyrgyzstan (1995), Sierra Leone (1993) and Vietnam (1990); its handbooks of the former USSR for 1994 and 1996; the League's and the UN's _Monthly Bulletin of Statistics_ for 1944, 1948 and 1953; Terzi (2023) for Istanbul. All are cited for figures.
+- **Used further:** Reinhart and Rogoff's workbook by month (`derive/reinhart-months.py`), the IMF's table for Bosnia, Meisel's rate on London, the Bank of Japan's Rangoon and Batavia, and the Korea Development Institute's rice chart.
+- **Units:** Meisel's column is headed pesos per pound and is pesos per fifth of a pound. Times 5 over 4.8665 it gives the yearly dollar rate to 0.6% in 20 years.
+- **Kyrgyz prices, corrected:** 1993 is 13.1 times 1992, not 11.9. The World Bank prints +1,311.5%, and the months average to it.
+- **Exchange controls added (C at best):** the metical 1986–89, the leone 1982–91, the riel 1990–92 and the dong 1986–88, each from a World Bank report that names the parallel rate.

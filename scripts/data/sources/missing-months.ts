@@ -1,0 +1,525 @@
+/**
+ * Months for periods of high inflation that had only years (R-193): monthly prices from the United
+ * Nations' and the League of Nations' bulletins, World Bank reports and an Ottoman index, and the parallel
+ * market's dollar from Reinhart and Rogoff's workbook. Every table was read on its page image, and each year's months
+ * compared with the yearly figure printed beside them or used here.
+ *
+ * What was searched without result is in docs/research/investigations/R-193-missing-months/REPORT.md.
+ */
+import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { monthNumber } from '../../../src/lib/domain/period.js';
+import type { CurrencyId, Year } from '../../../src/lib/domain/types.js';
+import { book, type Citation } from '../cite.js';
+import type { Months } from '../monthly.js';
+import { MM_OCC, MM_OCC_MONTHLY_PRICES } from './burma-occupation.js';
+import type { Hyperinflation } from './hyperinflations.js';
+import { ID_OCC, ID_OCC_MONTHLY_PRICES } from './java-occupation.js';
+import { type CuratedRates, run } from './older-inflations.js';
+import { CO_PAPER } from './second-pass-prices.js';
+import { MD_SN, TRANSNISTRIA_MONTHLY_PRICES, TRANSNISTRIA_MONTHLY_RATES } from './transnistria.js';
+import { GOLD_DOLLARS_PER_POUND } from './us-mint.js';
+
+/** An index from each month's figure as a percentage of the month before; the month before the first is 100. */
+const chain = (year: Year, steps: readonly number[]): Months => {
+	let v = 100;
+	return run(
+		year,
+		1,
+		steps.map((s) => (v *= s / 100))
+	);
+};
+const yearMeans = (values: Months, years: readonly Year[]): Record<Year, number> =>
+	Object.fromEntries(
+		years.map((y) => [
+			y,
+			Array.from({ length: 12 }, (_, i) => values.get(monthNumber(y, 1) + i)!).reduce(
+				(a, b) => a + b,
+				0
+			) / 12
+		])
+	);
+
+// ── Reinhart and Rogoff's parallel market ─────────────────────────────────────
+
+const ROWS: Record<string, Record<string, [(number | null)[], (number | null)[]]>> = JSON.parse(
+	readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), 'reinhart-months.json'), 'utf8')
+).rows;
+
+/** The parallel rate from month `from` to month `to` ([year, month]), in units of `times` the workbook's. */
+function parallel(
+	currency: CurrencyId,
+	area: string,
+	from: [Year, number],
+	to: [Year, number],
+	note: string,
+	times = 1,
+	without: readonly [Year, number][] = []
+): CuratedRates {
+	const [a, b] = [monthNumber(...from), monthNumber(...to)];
+	const left = new Set(without.map(([y, m]) => monthNumber(y, m)));
+	const values: Months = new Map();
+	for (let n = a; n <= b; n++) {
+		const v = ROWS[area]![Math.floor(n / 12)]?.[1][n % 12];
+		if (v != null && !left.has(n)) values.set(n, v * times);
+	}
+	return {
+		currency,
+		source: 'reinhart-parallel',
+		values,
+		tier: 'C',
+		market: true,
+		note: `The dollar’s price on the parallel market. ${note}`
+	};
+}
+
+const IRAQ_GAP: [Year, number][] = [
+	...[9, 10, 11, 12].map((m): [Year, number] => [1993, m]),
+	[1994, 1],
+	[1994, 2]
+];
+const NICARAGUA =
+	'The official rate was 30 to over 100 times lower from 1985 to 1987, and about a third lower by 1991.';
+const UGANDA = 'The official rate was between a quarter and two thirds of it.';
+
+// ── The former Soviet republics, from the World Bank ──────────────────────────
+
+/**
+ * Kyrgyzstan, each month as a percentage of the month before, 1992–1994: World Bank report 14643-KG,
+ * table 9-2A, column CPI (State Statistical Agency). Its averages give 1993 at 13.09 times 1992 and 1994 at
+ * 3.781 times 1993. The Bank's 1995 handbook prints 1,311.5% for 1993 (table 8-1) and the report 378.1%
+ * for 1994 (table 9-2C). The IMF's yearly index has 11.86 and 2.81.
+ */
+const KG_MONTHS = chain(1992, [
+	...[257, 129.4, 115.8, 117.9, 104.3, 105.2, 108.2, 104.8, 126.9, 126.3, 122.8, 122.2],
+	...[146.3, 139.9, 124.4, 116.6, 121.4, 117.1, 116.5, 119.6, 132.8, 133.1, 121.9, 115.7],
+	...[112.8, 116.9, 107.4, 104.9, 103.5, 103.5, 102.8, 101.7, 100.2, 105, 103.2, 103.6]
+]);
+/** The averages of its months, for un-yearbooks.ts. */
+export const KYRGYZ_CPI = yearMeans(KG_MONTHS, [1992, 1993, 1994]);
+
+/** Statistical Handbook 1996, table 7-1, p. 433–434: each month as a percentage of the month before. */
+const TJ_MONTHS = chain(1993, [
+	...[119, 124.4, 134.6, 163.9, 133.7, 117.3, 131.8, 143, 136.4, 125.1, 163.2, 276.9],
+	...[76.8, 95.6, 95.8, 103.1, 105.1, 102.7, 104, 105.9, 103.4, 106.6, 101.6, 104.7],
+	...[113.3, 110.9, 117.9, 120.9, 127.9, 108.2, 106.7, 178.1, 162.9, 156.9, 123.1, 167.5],
+	...[110.8, 119.6, 116, 102.8, 100.5]
+]);
+
+/**
+ * The same table, pp. 465–466. Its 1993 is left out: from its months 1994 is 26.6 times 1993, and by the
+ * IMF's yearly index 18.5. 1995 is 11.05 times 1994 by both.
+ */
+const TM_MONTHS = chain(1994, [
+	...[125.5, 118.8, 135, 132.2, 115, 115, 120, 138.9, 125.6, 125.8, 115.5, 133.4],
+	...[146.8, 121.1, 118.2, 111.7, 106.7, 99.6, 105.8, 123.5, 130.5, 132.9, 154.7, 155.7],
+	...[162.5, 125, 119.1, 114.8, 108.5, 105.4, 103.6]
+]);
+
+/**
+ * Uzbekistan: 1992 from the 1994 handbook, table 8-1, p. 712 (goods and services), and 1993–1995 from the
+ * 1996 one, table 7-1, p. 533 and the next page. 1993 is 6.34 times 1992 by these months and by the yearly index.
+ */
+const UZ_MONTHS = chain(1992, [
+	...[218.4, 157, 109.5, 127.1, 108.8, 100, 105.8, 105.5, 103.7, 118.2, 124.3, 114],
+	...[127.9, 117.4, 107.3, 112.5, 109.3, 131.8, 114.5, 116, 108.1, 129.2, 144.5, 140.7],
+	...[125.1, 123.5, 128.7, 143.8, 126.8, 134.4, 112.7, 107.5, 119, 120, 129.3, 111.7],
+	...[115, 111.9, 107.3, 113.7, 105.9, 95.8, 96.7, 100.7, 105.3, 109, 104.3, 107.1]
+]);
+
+const FSU_1996 =
+	'The national statistics, as the World Bank printed them: each month’s rise, chained.';
+
+// ── The entries ───────────────────────────────────────────────────────────────
+
+export const MISSING_MONTHS: Hyperinflation[] = [
+	{
+		// UN Monthly Bulletin, February 1948, table 64, p. 151. The months average to the 316 printed for the year.
+		economy: 'AT',
+		years: [1947, 1947],
+		prices: {
+			source: 'un-mbs-1948',
+			values: run(1946, 4, [
+				...[144, 144, 145, 155, 157, 160, 172, 181, 183],
+				...[185, 197, 212, 215, 240, 241, 332, 383, 436, 446, 452, 455]
+			]),
+			tier: () => 'B',
+			note: () =>
+				'The cost of living in Vienna. Goods sold on the black market cost far more than it shows.'
+		},
+		rates: [
+			parallel('ATS', 'AT', [1947, 1], [1947, 12], 'The official rate was 10 schillings all year.')
+		]
+	},
+	{
+		// UN Monthly Bulletin, September 1948, table 59, p. 150 (July 1946 on) and February 1948, p. 155 (March to
+		// June 1946). January and February 1946 aren't printed. 1947's months average to its printed 2,508.
+		economy: 'VN',
+		years: [1946, 1946],
+		prices: {
+			source: 'un-mbs-1948',
+			values: run(1946, 3, [
+				...[1292, 1266, 1253, 1382, 1537, 1667, 1705, 1848, 1848, 1874],
+				...[2108, 2298, 2359, 2410, 2402, 2378, 2522, 2552, 2706, 2784, 2769, 2802]
+			]),
+			tier: () => 'C',
+			note: () => 'The cost of living in Saigon.'
+		}
+	},
+	{
+		// League of Nations Monthly Bulletin, February 1944, table 7. The months average to the 656 printed for the year.
+		economy: 'IR',
+		years: [1943, 1943],
+		prices: {
+			source: 'lon-mbs-1944',
+			values: run(1942, 12, [392, 444, 513, 563, 683, 658, 632, 663, 709, 718, 745, 772, 778]),
+			tier: () => 'B',
+			note: () => 'The central bank’s cost-of-living index.'
+		}
+	},
+	{
+		// UN Monthly Bulletin, December 1953, table 53, p. 139. The months average to the 687 printed for the year.
+		economy: 'PY',
+		years: [1952, 1952],
+		prices: {
+			source: 'un-mbs-1953',
+			values: run(1951, 10, [
+				...[355, 361, 362],
+				...[412, 435, 514, 604, 604, 632, 683, 817, 849, 846, 902, 951],
+				...[1011, 1058, 1163, 1174, 1207, 1234, 1216, 1178]
+			]),
+			tier: () => 'B',
+			note: () => 'The cost of living in Asunción.'
+		},
+		rates: [
+			parallel(
+				'PYG',
+				'PY',
+				[1952, 1],
+				[1952, 12],
+				'The official rate averaged 9.75 guaraníes, and there were several others.'
+			)
+		]
+	},
+	{
+		// Terzi's table I, after Çavdar (1971), pp. 117–118: the Public Debt Administration's index, 1914 = 100.
+		economy: 'TR',
+		years: [1917, 1918],
+		prices: {
+			source: 'terzi-2023',
+			values: run(1917, 1, [
+				...[405, 475, 565, 580, 605, 670, 790, 800, 975, 1255, 1480, 1465],
+				...[1645, 1640, 1700, 1860, 1730, 1850, 1905, 1920, 1860, 1485, 1675, 2205]
+			]),
+			tier: () => 'C',
+			note: () =>
+				'Consumer prices in Istanbul, from the Ottoman Public Debt Administration’s index.'
+		}
+	},
+	{
+		// Meisel (1994), appendix 1, p. 183, Bogotá. He heads the column pesos per pound sterling, but it is per
+		// gold peso of five to the pound: for every year from 1886 to 1905 five times its average, over 4.8665, is within
+		// 0.6% of Mejía and Parra's pesos per dollar (derived).
+		economy: CO_PAPER,
+		years: [1901, 1903],
+		rates: [
+			{
+				currency: 'X-COB',
+				source: 'meisel-1994',
+				values: run(
+					1901,
+					1,
+					[
+						...[12.23, 13.4, 15.37, 18.5, 22.59, 21.72, 25, 26, 29, 49, 49, 47],
+						...[42, 40, 42, 45, 42.5, 43.5, 47, 70, 110, 190, 110, 92],
+						...[88, 80, 101, 104, 96, 99, 95, 93, 96, 106, 107, 101]
+					].map((x) => (5 * x) / GOLD_DOLLARS_PER_POUND)
+				),
+				tier: 'C',
+				market: true,
+				note: 'The rate in Bogotá. The source calls it pesos per pound; its yearly averages match another source’s dollar rate if it counts a fifth of a pound, and it is converted that way here.'
+			}
+		]
+	},
+	{
+		economy: MM_OCC,
+		years: [1943, 1945],
+		prices: MM_OCC_MONTHLY_PRICES
+	},
+	{
+		economy: ID_OCC,
+		years: [1944, 1945],
+		prices: ID_OCC_MONTHLY_PRICES
+	},
+	{
+		economy: MD_SN,
+		years: [1999, 2000],
+		prices: TRANSNISTRIA_MONTHLY_PRICES,
+		rates: TRANSNISTRIA_MONTHLY_RATES
+	},
+	{
+		// World Bank (1999), table 6, p. 109: March, June, September and December only. The yearly index is the average of
+		// these four (un-yearbooks.ts), so an index of 1 is 1990's 458.825.
+		economy: 'KH',
+		years: [1990, 1993],
+		prices: {
+			source: 'wb-khm-1999',
+			values: new Map(
+				[
+					...[293.2, 378.7, 558.9, 604.5],
+					...[925, 1137.4, 1767.8, 1135.6],
+					...[1360.6, 1971.1, 3224.3, 3143],
+					...[6003.8, 5651.2, 4832.4, 4117]
+				].map((v, i) => [monthNumber(1990, 3) + 3 * i, v / 458.825])
+			),
+			base: 1990,
+			tier: () => 'C',
+			note: () =>
+				'The National Bank of Cambodia’s index, printed for the last month of each quarter only.'
+		}
+	},
+	{
+		// World Bank report 11371-SL (1993), table 9.2, Freetown, all items. The months average to the years printed
+		// beside them (11,005, 23,215 and 47,047). No months were found for 1987 and 1988.
+		economy: 'SL',
+		years: [1987, 1991],
+		prices: {
+			source: 'wb-sle-1993',
+			values: run(1989, 1, [
+				...[7955, 8625, 8992, 9864, 10498, 10136, 10863, 11408, 11994, 12579, 14445, 14705],
+				...[17240, 18873, 19419, 19929, 20755, 21627, 23802, 25397, 26891, 27157, 28335, 29158],
+				...[34972, 37593, 37268, 37865, 38729, 42394, 46582, 51444, 53956, 58859, 62106, 62800]
+			]),
+			tier: () => 'B',
+			note: () => 'Consumer prices in Freetown.'
+		}
+	},
+	{
+		// World Bank report 8249-VN (1990), table 2.4, p. 19: rises over the month before, on the free market. The general
+		// index has no months before July 1987, and moves 21% apart from the yearly one; this moves 8% apart.
+		economy: 'VN',
+		years: [1986, 1988],
+		prices: {
+			source: 'wb-vnm-1990',
+			values: new Map([
+				[monthNumber(1986, 12), 100],
+				...chain(
+					1987,
+					[
+						...[11.8, 11.2, 11.4, 12.7, 13.2, 13.4, 13.5, 9, 7.9, 7, 6.1, 6.5],
+						...[13.1, 21.2, 17.6, 24.2, 26.4, 15.1, 9.5, 10.3, 7.9, 6.3, 7.8, 3.4]
+					].map((r) => 100 + r)
+				)
+			]),
+			tier: () => 'C',
+			note: () =>
+				'Prices on the free market, from the General Statistics Office’s monthly rises. The state’s own prices moved at other times.'
+		}
+	},
+	{
+		economy: 'KG',
+		years: [1992, 1994],
+		prices: {
+			source: 'wb-kgz-1995',
+			values: KG_MONTHS,
+			tier: () => 'C',
+			note: () =>
+				'The State Statistical Agency’s consumer prices, as the World Bank printed them: each month’s rise, chained.'
+		}
+	},
+	{
+		economy: 'TJ',
+		years: [1993, 1996],
+		prices: {
+			source: 'wb-fsu-1996',
+			values: TJ_MONTHS,
+			tier: () => 'C',
+			note: () => FSU_1996
+		}
+	},
+	{
+		// The rates are the handbook's to July 1996 and the IMF's after it. The IMF's before that are the official ones:
+		// 10 manats from April to October 1994, and 1,000 in March 1996 between 1,800 and 2,333.
+		economy: 'TM',
+		years: [1993, 1996],
+		prices: {
+			source: 'wb-fsu-1996',
+			values: TM_MONTHS,
+			tier: () => 'C',
+			note: () => FSU_1996
+		},
+		rates: [
+			{
+				currency: 'TMM',
+				source: 'wb-fsu-1996',
+				values: run(1994, 1, [
+					...[2, 2, 5.9, 33.5, 57, 57, 57, 66, 75, 75, 75, 220],
+					...[220, 205, 195, 195, 195, 195, 195, 195, 347.5, 500, 975, 1971.7],
+					...[2562.3, 2315.9, 2604.2, 3113.3, 3423.1, 3867.8, 4110]
+				]),
+				tier: 'C',
+				market: true,
+				note: 'The World Bank’s figure for the month, which it doesn’t describe. The official rate was far lower until 1996: 10 manats from April to October 1994.'
+			},
+			{
+				currency: 'TMM',
+				source: 'imf-fx',
+				values: run(1996, 8, [4017, 4064, 4056, 4048, 4055]),
+				tier: 'B'
+			}
+		]
+	},
+	{
+		economy: 'UZ',
+		years: [1992, 1995],
+		prices: {
+			source: 'wb-fsu-1996',
+			values: UZ_MONTHS,
+			tier: () => 'C',
+			note: () => FSU_1996,
+			own: new Map(
+				Array.from({ length: 12 }, (_, i) => [monthNumber(1992, 1) + i, { source: 'wb-fsu-1994' }])
+			)
+		}
+	},
+	{
+		// Table 15, p. 86, the Federation's column, read on the page image. Republika Srpska, which used the Yugoslav
+		// dinar, has its own.
+		economy: 'BA',
+		years: [1993, 1994],
+		prices: {
+			source: 'imf-cr-96-104',
+			values: run(1993, 12, [
+				35.5,
+				...[48, 56.9, 61.3, 59.8, 68.1, 89.4, 109.9, 135.2, 112.2, 107.3, 90.5, 100]
+			]),
+			tier: () => 'D',
+			note: () =>
+				'Retail prices under siege and shortage, in the area the government held (the Federation from 1994). The IMF prints no month before December 1993.'
+		}
+	},
+	// Exchange rates only, for a period whose prices are known by year.
+	{
+		// The markers of figure 3-4 (1), p. 107: won for a kilogram of rice over dollars for one, measured on the image
+		// (52 won and 0.008 dollars to a pixel) and rounded to 50. They average 3,188, against the year's 3,210.
+		economy: 'KP',
+		years: [2011, 2011],
+		rates: [
+			{
+				currency: 'KPW',
+				source: 'kdi-2024-06',
+				values: run(2011, 1, [
+					...[3250, 3050, 2950, 2900, 2950, 2900],
+					...[2750, 2750, 2900, 3100, 3900, 4850]
+				]),
+				tier: 'D',
+				market: true,
+				note: 'What a dollar cost on the markets of Pyongyang, Sinuiju and Hyesan, read off a chart by the Korea Development Institute from the price of rice in won and in dollars. The official rate was 96.'
+			}
+		]
+	},
+	{
+		// 1991 is 6.7 dinars here and 10 in the yearly figure; 1992 and 1995 agree within a tenth.
+		economy: 'IQ',
+		years: [1991, 1995],
+		rates: [
+			parallel(
+				'IQD',
+				'IQ',
+				[1991, 1],
+				[1995, 12],
+				'The official rate stayed at 0.31 dinars. September 1993 to February 1994 are left out: the source’s figures jump tenfold, then fall back to a hundredth.',
+				1,
+				IRAQ_GAP
+			)
+		]
+	},
+	{
+		economy: 'LA',
+		years: [1985, 1985],
+		rates: [parallel('LAK', 'LA', [1985, 1], [1985, 12], 'The official rate was 55 kip.')]
+	},
+	{
+		// The reforms of 15 February 1988 (1,000 to 1) and 30 April 1991 (5,000,000 to 1). July 1988's
+		// 4,500 stands between 200 and 755: a slip, left out.
+		economy: 'NI',
+		years: [1985, 1991],
+		rates: [
+			parallel('X-NIR', 'NI', [1985, 1], [1988, 1], NICARAGUA, 5e9),
+			parallel('NIC', 'NI', [1988, 2], [1991, 4], NICARAGUA, 5e6, [[1988, 7]]),
+			parallel('NIO', 'NI', [1991, 5], [1991, 12], NICARAGUA)
+		]
+	},
+	{
+		economy: 'UG',
+		years: [1981, 1981],
+		rates: [parallel('UGS', 'UG', [1981, 1], [1981, 12], UGANDA, 100)]
+	},
+	{
+		// The reform of 15 May 1987 (100 to 1): May is in the new shilling.
+		economy: 'UG',
+		years: [1985, 1988],
+		rates: [
+			parallel('UGS', 'UG', [1985, 1], [1987, 4], UGANDA, 100),
+			parallel('UGX', 'UG', [1987, 5], [1988, 12], UGANDA)
+		]
+	}
+];
+
+export const MISSING_MONTHS_CITES: { label: string; cite: Citation }[] = [
+	{
+		label: 'Months, AT 1947',
+		cite: book('un-mbs-1948-02', 151, 'Cost of living in Vienna; base: April 1938 = 100')
+	},
+	{
+		label: 'Months, VN 1946, March to June',
+		cite: book('un-mbs-1948-02', 155, 'Cost of living in Saigon')
+	},
+	{
+		label: 'Months, VN 1946–47',
+		cite: book('un-mbs-1948-09', 150, ['2,108', '2,298', '2,508'])
+	},
+	{
+		label: 'Months, IR 1943',
+		cite: book('lon-mbs-1944-02', 16, 'Index Numbers of the Cost of Living')
+	},
+	{ label: 'Months, PY 1952', cite: book('un-mbs-1953-12', 139, ['Paraguay', '951']) },
+	{
+		label: 'Months, TR 1917–18',
+		cite: book('terzi-2023', 297, ['bu indekste 1914=100', 'Ocak 405 1645', 'Aralık 1465 2205'])
+	},
+	{
+		label: 'Months, CO-PAP 1901–03',
+		cite: book('meisel-1994', 183, ['12,23', '190,00', '101,00'])
+	},
+	{ label: 'Months, SL 1989–91', cite: book('wb-sle-1993', 144, ['28335', '29,158']) },
+	{
+		label: 'Months, VN 1987–88',
+		cite: book('wb-vnm-1990', 19, 'percentage change over the previous month')
+	},
+	{
+		label: 'Months, KG 1992–94',
+		cite: book('wb-kgz-1995', 122, ['257.0', '129.4', '146.3', '112.8'])
+	},
+	{
+		label: 'Months, KH 1990–93',
+		cite: book('wb-khm-1999', 109, ['3224.3', '6003.8', '1767.8'])
+	},
+	{
+		label: 'CPI KG 1993 (a check)',
+		cite: book('wb-fsu-handbook-1995', 301, '1311.5')
+	},
+	{ label: 'Months, TJ 1993–96', cite: book('wb-fsu-handbook-1996', 433, ['6,831.3', '276.9']) },
+	{ label: 'Months, TM 1994–96', cite: book('wb-fsu-handbook-1996', 465, ['1,427.9', '33.5']) },
+	{
+		label: 'Months, UZ 1993–95 (printed p. 533; the scan runs two pages ahead there)',
+		cite: book('wb-fsu-handbook-1996', 535, ['1,217.0', '984.9'])
+	},
+	{ label: 'Months, BA 1993–94', cite: book('imf-bosnia-1996', 86, ['35.5', '135.2', '181.9']) },
+	{
+		label: 'Months, KP 2011',
+		cite: book('kdi-2024-06', 107, '북한 시장 및 중국 시장 쌀 가격 추이')
+	},
+	{ label: 'Months, UZ 1992', cite: book('wb-fsu-handbook-1994', 712, ['218.4', '157.0', '124.3']) }
+];

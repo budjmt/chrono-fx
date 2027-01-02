@@ -30,6 +30,7 @@ import {
 	PL_RATES,
 	run
 } from './older-inflations.js';
+import { MISSING_MONTHS } from './missing-months.js';
 import { AT_1919_RATES, EE_1919_RATES, HU_1919_RATES } from './gap-years-fx.js';
 import {
 	BOLIVIA_PESO,
@@ -423,6 +424,8 @@ const CEDI_MONTHS: Months = new Map([
 ]);
 
 export const HYPERINFLATIONS: Hyperinflation[] = [
+	// R-193.
+	...MISSING_MONTHS,
 	{
 		// Bolivia's legal free market; the yearly rates average these months (R-174).
 		economy: 'BO',

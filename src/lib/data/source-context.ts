@@ -3613,7 +3613,7 @@ export const CONTEXT: Record<
 		tierNote:
 			'D for the war: from 1899 in coin and 1900 in paper, when paper prices soared and the sources differ.',
 		context:
-			'Prices in Colombia’s paper pesos from 1886 to 1905: Pardo’s index of some goods, printed by Meisel. Used for the paper peso, and to 1904 for the silver peso, divided by what a silver peso was worth in paper.'
+			'Prices in Colombia’s paper pesos from 1886 to 1905: Pardo’s index of some goods, printed by Meisel. Used for the paper peso, and to 1904 for the silver peso, divided by what a silver peso was worth in paper. Meisel also gives the exchange rate on London by month, used for 1901 to 1903.'
 	},
 	'buscemi-ridolfi-2026': {
 		group: 'prices',
@@ -3756,7 +3756,7 @@ export const CONTEXT: Record<
 		tierNote:
 			'D where a dollar cost five times the official rate or more on the parallel market; B where the parallel market asked no more, or there wasn’t one.',
 		context:
-			'Rates the reliability of official exchange rates for 1946–1998: where a dollar cost over 10% more on the parallel (black) market than the official rate shown, or one of several, it is rated C (Uncertain). Also gives the rate itself for about 200 years between 1942 and 1987 that no other source has or has right, or when few people could buy at the official one (China, Indonesia, Japan, Turkey, Bolivia, Ghana, Guinea, Suriname, Uganda and others).'
+			'Rates the reliability of official exchange rates for 1946–1998: where a dollar cost over 10% more on the parallel (black) market than the official rate shown, or one of several, it is rated C (Uncertain). Also gives the rate itself for about 200 years between 1942 and 1987 that no other source has or has right, or when few people could buy at the official one (China, Indonesia, Japan, Turkey, Bolivia, Ghana, Guinea, Suriname, Uganda and others), and by month in periods of high inflation in Austria, Iraq, Laos, Nicaragua, Paraguay and Uganda.'
 	},
 	'irr-unified': {
 		group: 'fx',
@@ -4659,7 +4659,7 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'D',
 		context:
-			'Bosnian retail prices for 1992–94, from the yearly changes the statistical office in Sarajevo gave the IMF, chained to the IMF World Economic Outlook at 1995. They cover the government-held area in wartime, so they show orders of magnitude only.'
+			'Bosnian retail prices for 1992–94, from the yearly changes the statistical office in Sarajevo gave the IMF, chained to the IMF World Economic Outlook at 1995. They cover the government-held area in wartime, so they show orders of magnitude only. The months from December 1993 are the Federation’s.'
 	},
 	'wb-arm-1996': {
 		group: 'prices',
@@ -4667,11 +4667,61 @@ export const CONTEXT: Record<
 		context:
 			'Armenia’s monthly consumer prices, 1992–96, as printed by the World Bank. Used where the World Bank’s database has a wrong or missing year.'
 	},
+	'wb-kgz-1995': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Kyrgyzstan’s monthly consumer prices, 1992–94, as printed by the World Bank. Also the yearly prices of 1992 and 1993, which the IMF’s index has wrong.'
+	},
+	'wb-fsu-1994': {
+		group: 'prices',
+		tier: 'C',
+		context: 'Uzbekistan’s consumer prices by month in 1992, as printed by the World Bank.'
+	},
+	'wb-fsu-1996': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Consumer prices by month in Tajikistan from 1993 to May 1996, Turkmenistan from 1994 to July 1996 and Uzbekistan from 1993 to 1995, as printed by the World Bank. Also the Turkmen manat’s monthly rate for 1994 to July 1996.'
+	},
+	'wb-sle-1993': {
+		group: 'prices',
+		tier: 'B',
+		context: 'Consumer prices in Freetown (Sierra Leone) by month, 1989–91.'
+	},
+	'wb-vnm-1990': {
+		group: 'prices',
+		tier: 'C',
+		context: 'Vietnam’s free-market prices by month, 1987–88.'
+	},
+	'un-mbs-1948': {
+		group: 'prices',
+		tier: 'B',
+		tierNote: 'C for Saigon, whose first two months of 1946 aren’t printed.',
+		context:
+			'The cost of living by month in Vienna in 1947 and in Saigon from March 1946. Vienna’s leaves out the black market.'
+	},
+	'un-mbs-1953': {
+		group: 'prices',
+		tier: 'B',
+		context: 'The cost of living in Asunción (Paraguay) by month in 1952.'
+	},
+	'lon-mbs-1944': {
+		group: 'prices',
+		tier: 'B',
+		context: 'The cost of living in Iran by month in 1943.'
+	},
+	'terzi-2023': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Consumer prices in Istanbul by month, 1917–18, from the index of the Ottoman Public Debt Administration.'
+	},
 	'wb-khm-1999': {
 		group: 'prices',
 		tier: 'C',
 		context:
-			'Cambodia’s consumer prices by quarter, 1990–95, as printed by the World Bank. Used where the World Bank’s database has a wrong or missing year.'
+			'Cambodia’s consumer prices by quarter, 1990–95, as printed by the World Bank. Used where the World Bank’s database has a wrong or missing year, and for single months in 1990–93.'
 	},
 	'wb-mng-1997': {
 		group: 'prices',
@@ -4991,7 +5041,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'A',
 		context:
-			'The rouble used in Transnistria, by year since 2000, from the bank that issues it. Its official rate was held far below the market’s in 1998 and 1999, so the app uses the price at the bank’s currency auction for 1999 and another source for 1998.'
+			'The rouble used in Transnistria, by year since 2000, from the bank that issues it. Its official rate was held far below the market’s in 1998 and 1999, so the app uses the price at the bank’s currency auction for 1999 and another source for 1998. The months of 1999 are the market’s too.'
 	},
 	'sl-early-fx': {
 		group: 'fx',

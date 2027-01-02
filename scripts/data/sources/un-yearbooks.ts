@@ -6,6 +6,7 @@
  * Each run is chained into the main series where the two overlap (scripts/data/build-history.ts,
  * fillGaps), so only year-on-year movements matter, not the base.
  */
+import { KYRGYZ_CPI } from './missing-months.js';
 import { DANZIG_CPI, PL_DZ } from './danzig.js';
 import { CZECH_CPI } from './czech-prices.js';
 import { CITY_CPI } from './city-prices.js';
@@ -80,6 +81,7 @@ export interface YearbookCpi {
 		| 'imf-cr-96-104'
 		| 'imf-weo'
 		| 'wb-arm-1996'
+		| 'wb-kgz-1995'
 		| 'wb-khm-1999'
 		| 'wb-mng-1997'
 		| 'wb-moz-1990'
@@ -827,6 +829,18 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 		values: { 1992: 33.3417, 1993: 1277.667, 1994: 64389.77 },
 		replaces: [1992, 1993],
 		replaced: 'Replaces the World Bank’s figure for 1993, which isn’t the average of its months.',
+		tier: () => 'C'
+	},
+	{
+		// R-193. WEO has 1993 at 11.86 times 1992 and 1994 at 2.81 times 1993. The statistics office's months
+		// average to 13.09 and 3.78; the World Bank prints 1,311.5% and 378.1% for the same years.
+		area: 'KG',
+		source: 'wb-kgz-1995',
+		where: 'table 9-2A (World Bank, 1995), the mean of the year’s months',
+		values: KYRGYZ_CPI,
+		replaces: [1992, 1993],
+		replaced:
+			'Replaces the IMF’s figures for 1992 and 1993, which aren’t the averages of the months: 1994 comes out at 2.8 times 1993 there, and 3.8 times by the country’s own statistics.',
 		tier: () => 'C'
 	},
 	{

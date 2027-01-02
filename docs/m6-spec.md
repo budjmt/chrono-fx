@@ -168,6 +168,8 @@ parallel market's rate for 1976–92 instead (R-028; 1976 is an estimate): over 
   dollar rate; the official one was about half of it. **Don't use Danyi's monthly rates** (2022, table 6).
   Each is an average over the month of daily 30-day changes, which can't be multiplied into an index: doing
   so puts the dollar of December 1945 about a hundred times too high.
+- **Rates alone are enough.** A period without monthly prices still gets the months of its exchange rate, curated or from
+  the BIS and the IMF (since R-193). Its prices stay yearly.
 - **Ratings** follow §6.3, with one more rule. A month in which prices rose by more than half is C at
   best (Cagan's threshold), and one in which they more than doubled is D. Other months keep their
   source's own rating. So most of Brazil 1981–94 goes from D as years to A or B as months.
@@ -448,6 +450,10 @@ more in paper pounds.
 - **Dropped 2026-12-24, after searches (R-026, R-027):** prices in Zimbabwe from mid-November 2008 to January 2009 and a
   better join there; Hungary January–March 1945, Romania before October 1990, Japan before August 1946. 2008 has months for
   Zimbabwe (to November) but no yearly figure, which would be November's alone.
+
+- **14 of the 118 periods have no months** (R-193, 2027-01-01): Austria and Spain 1811, Cuba 2021, Finland 1918, France 1524 and
+  1565, Italy 1944, Macao 1941, Norway 1812, Poland 1940–43, Romania 1945–47, Syria 2020–24, Thailand 1944 and Bukhara 1870. What was searched and the leads left are in the
+  [report](research/investigations/R-193-missing-months/REPORT.md).
 
 ## 11. What changed while building
 

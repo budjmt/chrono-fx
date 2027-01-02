@@ -59,6 +59,7 @@ import { FIFE_CITES } from './sources/scots-fiars.js';
 import { ISTANBUL_CITES } from './sources/pamuk-istanbul.js';
 import { POLAND_FX_CITES } from './sources/poland.js';
 import { POLITIKA_CITE } from './sources/hyperinflations.js';
+import { MISSING_MONTHS_CITES } from './sources/missing-months.js';
 import { PREMIUM_1994 } from './sources/yugoslavia.js';
 import { MIDCENTURY_FX_CITES } from './sources/midcentury-fx.js';
 import { URUGUAY_FX_CITES } from './sources/uruguay-fx.js';
@@ -263,6 +264,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...TAIPEI_CITES.map((cite) => ({ label: 'Taipei’s prices 1939–51', cite })),
 		...HAITI_CITES,
 		...TRANSNISTRIA_CITES,
+		...MISSING_MONTHS_CITES,
 		...SOMALILAND_CITES,
 		{ label: 'YUM 1994, the black market’s premium', cite: PREMIUM_1994 },
 		{ label: 'YUN and YUR, Politika’s black-market mark', cite: POLITIKA_CITE },

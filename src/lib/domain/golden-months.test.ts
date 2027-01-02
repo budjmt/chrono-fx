@@ -57,6 +57,60 @@ describe('golden: months', () => {
 		expect(monthPointAt(monthly.cpi.CL, monthAt(monthNumber(1977, 12)))!.tier).toBe('B');
 	});
 
+	it('gives months to periods that had only years (R-193)', () => {
+		const cpi = (e: string, m: string) => monthPointAt(monthly.cpi[e], parsePeriod(m)!)!;
+		const fx = (id: string, m: string) => monthPointAt(monthly.fx[id], parsePeriod(m)!)!;
+		// Printed indices: Vienna 241 and 332, Saigon 1,292 and 1,874, Iran 444 and 778, Asunción 412 and 951,
+		// Istanbul 405 and 1,465, Freetown 7,955 and 14,705, Rangoon 705 and 185,648.
+		for (const [e, a, b, rise, tier] of [
+			['AT', '1947-06', '1947-07', 332 / 241, 'B'],
+			['VN', '1946-03', '1946-12', 1874 / 1292, 'C'],
+			['IR', '1943-01', '1943-12', 778 / 444, 'B'],
+			['PY', '1952-01', '1952-12', 951 / 412, 'B'],
+			['TR', '1917-01', '1917-12', 1465 / 405, 'C'],
+			['SL', '1989-01', '1989-12', 14705 / 7955, 'B'],
+			['KH', '1990-03', '1993-03', 6003.8 / 293.2, 'C'],
+			['ID-OCC', '1944-03', '1945-08', 3197 / 304, 'D'],
+			['MM-OCC', '1943-03', '1945-08', 185648 / 705, 'D'],
+			// December against the December before, as the World Bank prints it: 1,466.0% and 2,438.4%.
+			['KG', '1992-12', '1993-12', 14.66, 'C'],
+			['TM', '1994-12', '1995-12', 13.615, 'C'],
+			['BA', '1993-12', '1994-12', 2.817, 'D']
+		] as const) {
+			near(cpi(e, b).value / cpi(e, a).value, rise, 1e-3);
+			expect(cpi(e, b).tier, e).toBe(tier);
+		}
+		// Only the months Burma's table prints.
+		expect(monthPointAt(monthly.cpi['MM-OCC'], parsePeriod('1943-04')!)).toBeUndefined();
+		// The parallel market's dollar, in the money of the month either side of a reform.
+		near(fx('ATS', '1947-11').value, 125, 1e-6);
+		near(fx('X-NIR', '1988-01').value, 50000, 1e-6);
+		near(fx('NIC', '1988-02').value, 55, 1e-6);
+		near(fx('UGS', '1987-04').value, 18000, 1e-6);
+		near(fx('UGX', '1987-05').value, 150, 1e-6);
+		// Left out as slips: Nicaragua in July 1988, Iraq from September 1993.
+		for (const [id, m] of [
+			['NIC', '1988-07'],
+			['IQD', '1993-09'],
+			['IQD', '1994-02']
+		] as const)
+			expect(monthPointAt(monthly.fx[id], parsePeriod(m)!)).toBeUndefined();
+		// Colombia's paper peso: 190 a fifth of a pound in October 1902, 5 over 4.8665 of it to the dollar.
+		near(fx('X-COB', '1902-10').value, (190 * 5) / 4.8665, 1e-4);
+		// North Korea's dollar, read off the chart its yearly rate comes from.
+		near(fx('KPW', '2011-12').value, 4850, 1e-6);
+		// Rates from a database alone, where no monthly prices exist; C where a parallel market asked more.
+		near(fx('LBP', '1987-11').value, 498.2, 1e-3);
+		expect(fx('MZM', '1987-12').tier).toBe('C');
+	});
+
+	it('corrects Kyrgyz prices of 1992 and 1993 from their months (R-193)', () => {
+		// The World Bank prints 1,311.5% for 1993 and 378.1% for 1994; the months average to 13.09 and 3.781.
+		const at = (y: number) => history.cpi.KG!.values[y - history.cpi.KG!.start]!;
+		near(at(1993) / at(1992), 13.0875, 1e-4);
+		near(at(1994) / at(1993), 3.781, 1e-3);
+	});
+
 	it('values the wartime drachma by the gold sovereign in Athens (R-174)', () => {
 		// 21,500, 353,000 and 2.583 trillion drachmas to a sovereign, 7.32 g of gold at $35 an ounce.
 		const sovereign = (7.322381 / 31.1034768) * 35;

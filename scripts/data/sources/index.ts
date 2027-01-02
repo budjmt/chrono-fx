@@ -10740,6 +10740,137 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://documents.worldbank.org/curated/en/954471468768598640'
 		}
 	},
+	'wb-kgz-1995': {
+		id: 'wb-kgz-1995',
+		name: 'World Bank, Kyrgyz Republic: Economic report, Report No. 14643-KG, table 9-2A',
+		url: 'https://documents.worldbank.org/curated/en/370441676269167102',
+		license: 'World Bank document, publicly disclosed; no licence stated',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '1995',
+			title: 'Kyrgyz Republic: Economic report',
+			detail: 'Report No. 14643-KG, table 9-2A',
+			url: 'https://documents.worldbank.org/curated/en/370441676269167102'
+		}
+	},
+	'wb-fsu-1994': {
+		id: 'wb-fsu-1994',
+		name: 'World Bank, Statistical Handbook 1994: States of the former USSR, table 8-1, p. 712',
+		url: 'https://documents.worldbank.org/curated/en/839471468774310020',
+		license: 'World Bank document, publicly disclosed; no licence stated',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '1994',
+			title: 'Statistical handbook 1994: States of the former USSR',
+			detail: 'table 8-1, p. 712',
+			url: 'https://documents.worldbank.org/curated/en/839471468774310020'
+		}
+	},
+	'wb-fsu-1996': {
+		id: 'wb-fsu-1996',
+		name: 'World Bank, Statistical Handbook 1996: States of the former USSR, table 7-1, pp. 433–434, 465–466 and 533–534',
+		url: 'https://documents.worldbank.org/curated/en/849321468753273923',
+		license: 'World Bank document, publicly disclosed; no licence stated',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '1996',
+			title: 'Statistical handbook 1996: States of the former USSR',
+			detail: 'table 7-1, pp. 433–434, 465–466 and 533–534',
+			url: 'https://documents.worldbank.org/curated/en/849321468753273923'
+		}
+	},
+	'wb-sle-1993': {
+		id: 'wb-sle-1993',
+		name: 'World Bank, Sierra Leone: Policies for sustained economic growth and poverty alleviation, Report No. 11371-SL, table 9.2',
+		url: 'https://documents.worldbank.org/curated/en/977601468113353742',
+		license: 'World Bank document, publicly disclosed; no licence stated',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '1993',
+			title: 'Sierra Leone: Policies for sustained economic growth and poverty alleviation',
+			detail: 'Report No. 11371-SL, table 9.2',
+			url: 'https://documents.worldbank.org/curated/en/977601468113353742'
+		}
+	},
+	'wb-vnm-1990': {
+		id: 'wb-vnm-1990',
+		name: 'World Bank, Vietnam: Stabilization and structural reforms, Report No. 8249-VN, table 2.4, p. 19',
+		url: 'https://documents.worldbank.org/curated/en/453021468143044423',
+		license: 'World Bank document, publicly disclosed; no licence stated',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '1990',
+			title: 'Vietnam: Stabilization and structural reforms',
+			detail: 'Report No. 8249-VN, table 2.4, p. 19',
+			url: 'https://documents.worldbank.org/curated/en/453021468143044423'
+		}
+	},
+	'un-mbs-1948': {
+		id: 'un-mbs-1948',
+		name: 'United Nations, Monthly Bulletin of Statistics, February 1948, table 64, and September 1948, table 59',
+		url: 'https://archive.org/details/sim_united-nations-statistical-office-monthly-bulletin_1948-02_2_2',
+		license: 'United Nations publication',
+		ref: {
+			type: 'book',
+			author: 'United Nations',
+			date: '1948',
+			title: 'Monthly bulletin of statistics',
+			detail: 'February 1948, table 64, pp. 151 and 155; September 1948, table 59, p. 150',
+			publisher: 'United Nations',
+			url: 'https://archive.org/details/sim_united-nations-statistical-office-monthly-bulletin_1948-02_2_2'
+		}
+	},
+	'un-mbs-1953': {
+		id: 'un-mbs-1953',
+		name: 'United Nations, Monthly Bulletin of Statistics, December 1953, table 53, p. 139',
+		url: 'https://archive.org/details/sim_united-nations-statistical-office-monthly-bulletin_1953-12_7_12',
+		license: 'United Nations publication',
+		ref: {
+			type: 'book',
+			author: 'United Nations',
+			date: '1953',
+			title: 'Monthly bulletin of statistics',
+			detail: 'December 1953, table 53, p. 139',
+			publisher: 'United Nations',
+			url: 'https://archive.org/details/sim_united-nations-statistical-office-monthly-bulletin_1953-12_7_12'
+		}
+	},
+	'lon-mbs-1944': {
+		id: 'lon-mbs-1944',
+		name: 'League of Nations, Monthly Bulletin of Statistics, February 1944, table 7',
+		url: 'https://archive.org/details/united-nations-statistical-office-monthly-bulletin_1944-02_25_2',
+		license: 'League of Nations publication',
+		ref: {
+			type: 'book',
+			author: 'League of Nations',
+			date: '1944',
+			title: 'Monthly bulletin of statistics',
+			detail: 'February 1944, table 7',
+			publisher: 'League of Nations',
+			url: 'https://archive.org/details/united-nations-statistical-office-monthly-bulletin_1944-02_25_2'
+		}
+	},
+	'terzi-2023': {
+		id: 'terzi-2023',
+		name: 'Terzi (2023), table I, p. 297: the Ottoman Public Debt Administration’s consumer prices in Istanbul, after Çavdar (1971)',
+		url: 'https://doi.org/10.53478/TUBA.978-625-8352-73-3.ch06',
+		license: '© Türkiye Bilimler Akademisi; figures cited as facts',
+		ref: {
+			type: 'chapter',
+			author: 'Terzi, A.',
+			date: '2023',
+			title: 'Mütareke Dönemi İstanbul’unda İktisâdi Düzenlemeler',
+			detail: 'table I, p. 297, after Çavdar (1971), pp. 117–118',
+			container: 'Millî Mücadele’nin Yerel Tarihi 1918–1923',
+			publisher: 'Türkiye Bilimler Akademisi',
+			url: 'https://doi.org/10.53478/TUBA.978-625-8352-73-3.ch06'
+		}
+	},
 	'wb-khm-1999': {
 		id: 'wb-khm-1999',
 		name: 'World Bank, Cambodia: Public expenditure review, volume 2, statistical appendix, table 6, p. 109',

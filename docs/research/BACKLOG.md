@@ -231,7 +231,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-190](#r-190) | Wheat in Persia and Syria in their own coin, 300–700                             | P3  | open       |             | R-186                                        |
 | [R-191](#r-191) | Company scrip, camp money and prison money that have an exchange rate            | P3  | open       |             |                                              |
 | [R-192](#r-192) | National price indices that disagree with British prices, 1500–1914              | P2  | open       | Claude Code | R-179, R-185                                 |
-| [R-193](#r-193) | Months for the high-inflation periods that have only years                       | P2  | claimed    | Claude Code |                                              |
+| [R-193](#r-193) | Months for the high-inflation periods that have only years                       | P2  | done       | Claude Code |                                              |
 | [R-194](#r-194) | Wheat at Kanesh about 1900 BCE, and in Iraq from the 9th century                 | P3  | done       | Claude Code | R-090                                        |
 
 Next free ID: **R-195**.
@@ -8718,6 +8718,10 @@ Each money was taken to dollars of 2019 two ways: by its own country's prices, a
 P2 · Suited to: any · Origin: the user's question, 2027-01-01 · [Brief](investigations/R-193-missing-months/TASK.md)
 
 **Claimed 2027-01-01 by Claude Code.**
+
+**Done 2027-01-01 by Claude Code** ([report](investigations/R-193-missing-months/REPORT.md)). 27 of the 41 have months, in
+`scripts/data/sources/missing-months.ts`. 14 are recorded as searched, with the reason and the best lead. Kyrgyz prices of
+1992 and 1993 are corrected, and the official rates of Mozambique, Sierra Leone, Cambodia and Vietnam are C while a parallel market existed.
 
 - **Question:** 77 of the app's 118 periods of high inflation have months, and 41 have only years. Which of the 41 have a source for monthly prices or exchange rates?
 - **Not part of this:** the Łódź ghetto mark ([R-191](#r-191)).

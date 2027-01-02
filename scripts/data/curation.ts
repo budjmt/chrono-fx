@@ -10444,6 +10444,37 @@ export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; c
 				'was quoted at 131.22 pesos at the official rate and 298 pesos, 2.27 times higher (+127%), in unregulated markets.'
 			)
 		},
+		// R-193: countries Reinhart and Rogoff's workbook doesn't cover, rated as its premiums over 10% are.
+		{
+			ids: ['MZM'],
+			from: 1986,
+			to: 1989,
+			cite: book('wb-moz-cem-1990', 19, [
+				'the official rate being around 2.5% of the parallel market rate',
+				'had reduced the official rate to about 50% of the parallel rate'
+			])
+		},
+		{
+			// The parallel rate over the official one by fiscal year: 2.40 in 1981/82, 3.80 in 1985/86, 1.21 to 1.66 to
+			// 1989/90, and 1.03 to 1.42 by month in 1991 (table 9.1, p. 143 of the PDF, read on the page image).
+			ids: ['SLL'],
+			from: 1982,
+			to: 1991,
+			cite: book('wb-sle-1993', 143, ['42.17', '1.51'])
+		},
+		{
+			// Table 6, p. 109: the parallel dollar cost on average 16% more in 1990, 11% in 1991 and 16% in 1992.
+			ids: ['KHR'],
+			from: 1990,
+			to: 1992,
+			cite: book('wb-khm-1999', 109, 'Consumer Price Index and Exchange Rates')
+		},
+		{
+			ids: ['VND'],
+			from: 1986,
+			to: 1988,
+			cite: book('wb-vnm-1990', 30, 'terribly overvalued exchange rate against the dollar')
+		},
 		// R-004 (2026-12-09). The official annual averages (WDI PA.NUS.FCRF) are unchanged and agree
 		// with WDI's November 2026 release to the shipped precision; only their rating falls, A → C.
 		// Nigeria: multiple windows and restricted FX access from 2015 until the unification of

@@ -11,11 +11,11 @@
  *   too, where the table has nothing; each year's figure is the mean of its months.
  * - Rate: 1942 only, at par with the Burmese rupee, which circulated beside the notes at par in the
  *   occupation's first year (Huff, p. 88), at its par of one shilling and sixpence.
- * - No monthly prices: the monthly build scales each year's months to its yearly figure and needs a
- *   year of twelve printed months, and the table prints quarters only.
+ * - By month, only the printed ones are shown (R-193); the filled ones count in the year's average.
  */
 import { monthNumber } from '../../../src/lib/domain/period.js';
 import type { Tier, Year } from '../../../src/lib/domain/types.js';
+import type { MonthlyPrices } from '../monthly.js';
 import { book, citeText, read, wiki } from '../cite.js';
 
 export const MM_OCC = 'MM-OCC';
@@ -107,3 +107,18 @@ export const MM_OCC_CITES = [TABLE_57, AT_PAR, BURMESE_PAR].map((cite, i) => ({
 	label: `Burmese occupation ${i}`,
 	cite
 }));
+
+/** The printed months. The filled ones are marked so that they aren't shown. */
+export const MM_OCC_MONTHLY_PRICES: MonthlyPrices = (() => {
+	// From 1943: nothing of 1942 is printed, so it has no months to show.
+	const values = new Map([...filled()].filter(([n]) => n >= monthNumber(1943, 1)));
+	const printed = new Set(RANGOON.map(([y, m]) => monthNumber(y, m)));
+	return {
+		source: 'boj-1947',
+		values,
+		tier: (y) => (y === 1945 ? 'D' : 'C'),
+		note: () =>
+			'Rangoon’s price index, in the occupation notes. The table prints one month in three.',
+		wrong: new Set([...values.keys()].filter((n) => !printed.has(n)))
+	};
+})();

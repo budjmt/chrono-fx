@@ -16,10 +16,11 @@
  *   nothing in the table. Unexplained.
  * - Rate: 1942 only, at par with the guilder, which circulated beside the notes at par in the
  *   occupation's first year (Huff, p. 88). The guilder's last rate here is 1941's, carried a year: D.
- * - No monthly prices, as for Burma: the table prints quarters only.
+ * - By month, only the printed ones are shown (R-193), as for Burma.
  */
 import { monthNumber } from '../../../src/lib/domain/period.js';
 import type { Tier, Year } from '../../../src/lib/domain/types.js';
+import type { MonthlyPrices } from '../monthly.js';
 import { book, citeText, read } from '../cite.js';
 
 export const ID_OCC = 'ID-OCC';
@@ -105,3 +106,17 @@ export const ID_OCC_CITES = [TABLE_57, AT_PAR].map((cite, i) => ({
 	label: `Netherlands Indies occupation ${i}`,
 	cite
 }));
+
+/** The printed months. The filled ones are marked so that they aren't shown. */
+export const ID_OCC_MONTHLY_PRICES: MonthlyPrices = (() => {
+	const values = filled();
+	const printed = new Set(BATAVIA.map(([y, m]) => monthNumber(y, m)));
+	return {
+		source: 'boj-1947',
+		values,
+		tier: () => 'D',
+		note: () =>
+			'Batavia’s price index, in the occupation notes. The table prints about one month in three, and some of its digits are hard to read.',
+		wrong: new Set([...values.keys()].filter((n) => !printed.has(n)))
+	};
+})();

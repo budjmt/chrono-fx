@@ -14,8 +14,11 @@
  * The bank's bulletin of 1999 and those of 2003–04 survive on its site as Word files; what is taken from
  * them is cited with `read`, as the citation check can't open them.
  */
-import { book, read, type Citation } from '../cite.js';
+import { monthNumber } from '../../../src/lib/domain/period.js';
 import type { Currency, Tier, Year } from '../../../src/lib/domain/types.js';
+import { book, read, type Citation } from '../cite.js';
+import type { MonthlyPrices } from '../monthly.js';
+import type { CuratedRates } from './older-inflations.js';
 
 export const MD_SN = 'MD-SN';
 
@@ -310,17 +313,21 @@ const SERVICE =
 const ROUND_1999 = `${SERVICE} July to November 1999 are given in whole per cent only.`;
 const BACK_1997 = `${SERVICE} The months of 1997 are worked back from those of 1998 and the rise over a year before.`;
 
+/** Every month of 1998–2000 on December 1997 = 100; those of July to November 1999 from rounded steps. */
+const SECOND_1999 = STEPS_1999.reduce<number[]>(
+	(out, step) => [...out, (out.at(-1) ?? CPI_1999_H1.at(-1)!) * step],
+	[]
+);
+const DECEMBER_1999 = CPI_1998.at(-1)! * YEAR_1999;
+const MONTHS_1999 = [...CPI_1999_H1, ...SECOND_1999, DECEMBER_1999];
+
 function yearly(): { year: Year; value: number; tier: Tier; note: string }[] {
 	// Every month on December 1997 = 100, averaged by year.
-	const second = STEPS_1999.reduce<number[]>(
-		(out, step) => [...out, (out.at(-1) ?? CPI_1999_H1.at(-1)!) * step],
-		[]
-	);
-	let december = CPI_1998.at(-1)! * YEAR_1999;
+	let december = DECEMBER_1999;
 	const levels: [Year, number, Tier, string][] = [
 		[1997, mean(CPI_1998.map((x, i) => x / OVER_1997[i]!)), 'B', BACK_1997],
 		[1998, mean(CPI_1998), 'A', SERVICE],
-		[1999, mean([...CPI_1999_H1, ...second, december]), 'B', ROUND_1999]
+		[1999, mean(MONTHS_1999), 'B', ROUND_1999]
 	];
 	for (const [y, months] of Object.entries(OVER_DECEMBER)) {
 		levels.push([Number(y), (december * mean(months)) / 100, 'A', SERVICE]);
@@ -331,6 +338,36 @@ function yearly(): { year: Year; value: number; tier: Tier; note: string }[] {
 }
 /** 2010 = 100. */
 export const TRANSNISTRIA_PRICES = yearly();
+
+const monthsFrom = (year: Year, values: readonly number[]): Map<number, number> =>
+	new Map(values.map((v, i) => [monthNumber(year, 1) + i, v]));
+
+/** The same prices by month, 1998–2000 (R-193): the years above are these months' averages. */
+export const TRANSNISTRIA_MONTHLY_PRICES: MonthlyPrices = {
+	source: 'prb-cpi',
+	values: monthsFrom(1998, [
+		...CPI_1998,
+		...MONTHS_1999,
+		...OVER_DECEMBER[2000]!.map((x) => (DECEMBER_1999 * x) / 100)
+	]),
+	tier: (y) => (y === 1999 ? 'B' : 'A'),
+	note: (y) =>
+		y === 1999
+			? 'Transnistria’s own statistical service. July to November 1999 are given in whole per cent only.'
+			: 'Transnistria’s own statistical service.'
+};
+
+/** The auction's monthly averages, July to December 1999; no month of 2000 was found as a figure. */
+export const TRANSNISTRIA_MONTHLY_RATES: CuratedRates[] = [
+	{
+		currency: 'X-MDK',
+		source: 'prb-fx',
+		values: new Map(AUCTION_1999.map((v, i) => [monthNumber(1999, 7) + i, v])),
+		tier: 'B',
+		market: true,
+		note: 'The month’s average at the Transnistrian Republican Bank’s currency auction. The official rate, used for budget payments, was held at 1,120,000.'
+	}
+];
 
 const PRICE_TABLES = read(
 	`${BANK}, consumer price indices by month, 2000–2007 and each year since, after the State Statistical Service`,

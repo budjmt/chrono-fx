@@ -5553,6 +5553,77 @@ export const BOOKS = {
 		file: '.cache/research/R-174/lk/gn77.pdf',
 		offset: 0
 	},
+	// R-193: months for periods of high inflation that had only years.
+	'wb-kgz-1995': {
+		citation:
+			'World Bank (1995). Kyrgyz Republic: Economic report, Report No. 14643-KG (page of the PDF)',
+		url: 'https://documents.worldbank.org/curated/en/370441676269167102/pdf/Kyrgyz-Republic-Economic-Report.pdf',
+		file: '.cache/books/wb-kgz-1995.pdf',
+		offset: 0
+	},
+	'wb-moz-cem-1990': {
+		citation: 'World Bank (1990). Mozambique: Country Economic Memorandum, main report',
+		url: 'https://documents.worldbank.org/curated/en/522231584653155851/pdf/Mozambique-Country-Economic-Memorandum-Main-Report.pdf',
+		file: '.cache/books/wb-moz-cem-1990.pdf',
+		offset: 14
+	},
+	'wb-khm-1999': {
+		citation: 'World Bank (1999). Cambodia: Public expenditure review, volume 2',
+		url: 'https://documents.worldbank.org/curated/en/857481468020056187/pdf/multi-page.pdf',
+		file: '.cache/books/wb-khm-1999.pdf',
+		offset: 8
+	},
+	'wb-fsu-handbook-1994': {
+		citation: 'World Bank (1994). Statistical Handbook 1994: States of the Former USSR',
+		url: 'https://documents.worldbank.org/curated/en/839471468774310020/pdf/multi-page.pdf',
+		file: '.cache/books/wb-fsu-handbook-1994.pdf',
+		offset: 20
+	},
+	'wb-sle-1993': {
+		citation:
+			'World Bank (1993). Sierra Leone: Policies for sustained economic growth and poverty alleviation, Report No. 11371-SL (page of the PDF)',
+		url: 'https://documents.worldbank.org/curated/en/977601468113353742/pdf/multi0page.pdf',
+		file: '.cache/books/wb-sle-1993.pdf',
+		offset: 0
+	},
+	'wb-vnm-1990': {
+		citation:
+			'World Bank (1990). Vietnam: Stabilization and structural reforms, Report No. 8249-VN',
+		url: 'https://documents.worldbank.org/curated/en/453021468143044423/pdf/multi0page.pdf',
+		file: '.cache/books/wb-vnm-1990.pdf',
+		offset: 21
+	},
+	'un-mbs-1948-02': {
+		citation: 'United Nations, Monthly Bulletin of Statistics, February 1948',
+		url: 'https://archive.org/details/sim_united-nations-statistical-office-monthly-bulletin_1948-02_2_2',
+		file: '.cache/books/un-mbs-1948-02.pdf',
+		offset: 6
+	},
+	'un-mbs-1948-09': {
+		citation: 'United Nations, Monthly Bulletin of Statistics, September 1948',
+		url: 'https://archive.org/details/sim_united-nations-statistical-office-monthly-bulletin_1948-09_2_9',
+		file: '.cache/books/un-mbs-1948-09.pdf',
+		offset: 10
+	},
+	'un-mbs-1953-12': {
+		citation: 'United Nations, Monthly Bulletin of Statistics, December 1953',
+		url: 'https://archive.org/details/sim_united-nations-statistical-office-monthly-bulletin_1953-12_7_12',
+		file: '.cache/books/un-mbs-1953-12.pdf',
+		offset: 26
+	},
+	'lon-mbs-1944-02': {
+		citation: 'League of Nations, Monthly Bulletin of Statistics, February 1944 (page of the PDF)',
+		url: 'https://archive.org/details/united-nations-statistical-office-monthly-bulletin_1944-02_25_2',
+		file: '.cache/books/lon-mbs-1944-02.pdf',
+		offset: 0
+	},
+	'terzi-2023': {
+		citation:
+			'Terzi, A. (2023). Mütareke Dönemi İstanbul’unda İktisâdi Düzenlemeler. In Millî Mücadele’nin Yerel Tarihi 1918–1923. Ankara: Türkiye Bilimler Akademisi',
+		url: 'https://www.tuba.gov.tr/files/yayinlar/tarih-serisi/TUBA-978-625-8352-73-3_ch06.pdf',
+		file: '.cache/books/tuba-978-625-8352-73-3-ch06.pdf',
+		offset: -292
+	},
 	'wb-fsu-handbook-1995': {
 		citation: 'World Bank (1995). Statistical Handbook 1995: States of the Former USSR',
 		url: 'https://documents.worldbank.org/en/publication/documents-reports/documentdetail/271611468757191932',
