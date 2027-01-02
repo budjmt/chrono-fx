@@ -8810,3 +8810,17 @@ All were read on the page images, and each goes first on its page, in order of d
 
 Opened without finding a usable passage: Keyssler (1757) and Townson (1797) for Hungary’s florin, Born (1777) for the same, Lichtenstein (1812) for the Cape,
 Crawfurd (1830) for the quan, Eaton (1852) and Murray’s handbook (1843) for the Roman scudo.
+
+## Five more short pages, from Parthia’s royal faces to Franklin’s press (2027-01-02, R-128)
+
+The passages from books were read on the page images; the _Eryxias_ and Franklin in Project Gutenberg’s texts.
+
+| Page    | Added                                                                                                                      | Pages    |
+| ------- | -------------------------------------------------------------------------------------------------------------------------- | -------- |
+| `X-XPA` | The _Book of Han_ on Parthia: the king’s face, his consort’s, and new coins at each king’s death (Hirth’s translation)     | 139      |
+| `X-TNC` | The _Eryxias_: Carthage’s sealed leather money. The dialogue isn’t Plato’s, and the caption says it isn’t about the shekel | –        |
+| `X-HUD` | Moryson, 1617: Saxon law hanged a thief for more than five Hungarian ducats                                                | IV, 295  |
+| `X-NJC` | Franklin printing New Jersey’s bills at Burlington about 1728, with a committee of the Assembly watching                   | –        |
+| `X-ITR` | Story, 1876: the papal lottery’s stakes and prizes, and its dowries of 40 scudi                                            | 132, 150 |
+
+Opened without finding a usable passage: Clavijo (Markham, 1859) for Trebizond’s asper; Busbecq (1881), whose ducats aren’t said to be Hungarian.

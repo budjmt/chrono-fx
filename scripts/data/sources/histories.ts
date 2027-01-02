@@ -3257,6 +3257,15 @@ export const HISTORIES: History[] = [
 					'enwiki-carthaginian-currency',
 					'During the Second Punic War, the Carthaginians minted coinage in electrum, silver, bronze and billon in several different theatres. In North Africa, coinage was minted throughout the war. Coinage was minted in Spain until it was lost to the Romans in 205 BC.'
 				)
+			),
+			en(
+				read(
+					'Eryxias, trans. B. Jowett (a Greek dialogue handed down among Plato’s works, but not thought to be his; it describes sealed leather money at Carthage, not the silver shekel)',
+					'https://www.gutenberg.org/ebooks/1681',
+					[
+						'the Carthaginians use money of this sort. Something which is about the size of a stater is tied up in a small piece of leather: what it is, no one knows but the makers. A seal is next set upon the leather, which then passes into circulation, and he who has the largest number of such pieces is esteemed the richest and best off. And yet if any one among us had a mass of such coins he would be no wealthier than if he had so many pebbles from the mountain.'
+					]
+				)
 			)
 		]
 	},
@@ -3599,6 +3608,15 @@ export const HISTORIES: History[] = [
 					147,
 					'The Venetian ducat together with the Hungarian gold piece in the Balkans remained the most important gold coins.'
 				)
+			),
+			en(
+				read(
+					'Moryson, F. (1617). An Itinerary, vol. 4 (reprint, Glasgow: MacLehose, 1908), p. 295 (on the law of Saxony, where the Hungarian ducat measured a theft; read on the page image)',
+					'https://archive.org/details/itinerarycontain04moryuoft',
+					[
+						'But the law of Saxony expressely condemnes a thiefe to be hanged, if he steale above the value of five Hungarian Ducates of gold, or under that value to bee beaten with rods, and to be marked with a burning iron, in the eares or cheekes and forehead, and so to be banished.'
+					]
+				)
 			)
 		]
 	},
@@ -3766,6 +3784,21 @@ export const HISTORIES: History[] = [
 					[
 						'A system of paper money had been adopted to facilitate trade with the natives. These first notes were of a most original nature. Writing, which would have been unintelligible to the natives, was replaced by pictures, generally of natural objects akin to the value of the note, which was also transcribed in figures.',
 						'During this visit, however, Liberian coins were struck in England with the financial assistance of Mr. Samuel Gurney (after whom Roberts had named a settlement in the Gallinhas country).'
+					]
+				)
+			)
+		]
+	},
+	{
+		id: 'X-NJC',
+		excerpts: [
+			en(
+				read(
+					'Franklin, B. Autobiography (on printing New Jersey’s bills at Burlington about 1728, for his employer Samuel Keimer)',
+					'https://www.gutenberg.org/ebooks/20203',
+					[
+						"The New Jersey jobb was obtained, I contriv'd a copperplate press for it, the first that had been seen in the country; I cut several ornaments and checks for the bills. We went together to Burlington, where I executed the whole to satisfaction; and he received so large a sum for the work as to be enabled thereby to keep his head much longer above water.",
+						'Several of them had been appointed by the Assembly a committee to attend the press, and take care that no more bills were printed than the law directed. They were therefore, by turns, constantly with us, and generally he who attended, brought with him a friend or two for company.'
 					]
 				)
 			)
@@ -4530,6 +4563,15 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-XPA',
 		excerpts: [
+			en(
+				read(
+					'Book of Han (Qian Hanshu), chapter 96, 1st century CE, trans. F. Hirth (1885). China and the Roman Orient. Shanghai: Kelly & Walsh, p. 139 (on “An-hsi”, which is Parthia; read on the page image)',
+					'https://archive.org/details/chinaandromanor01hirtgoog',
+					[
+						"They also make coins of silver, which have the king's face on the obverse, and the face of his consort on the reverse. When the king dies, they cast new coins."
+					]
+				)
+			),
 			en(
 				doc('head-1911-parthia', [
 					'The coinage of the Arsacid dynasty of the Parthian Empire covers a period of more than 450 years',
@@ -8692,6 +8734,16 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Roman scudo',
 					"In 1808, the Papal States were annexed by France, and the French franc circulated officially. When the Pope's authority was restored in 1814, the scudo was restored as the currency. However, outside Rome solely the coinage of Bologna was resumed. In 1849, another Roman Republic was established which issued coins centrally and in Ancona."
+				)
+			),
+			en(
+				read(
+					'Story, W. W. (1876). Roba di Roma (7th ed.). London: Chapman & Hall, pp. 132, 150 (on the papal lottery, where an ambo is a bet on two numbers and a terno on three; 100 baiocchi made a scudo; read on the page images)',
+					'https://archive.org/details/robadiroma1876stor',
+					[
+						'For instance, if two baiocchi be staked on an ambo, the prize is one scudo; but if the sum be staked on a terno, the prize is a hundred scudi.',
+						'Among these may be mentioned the dowry of forty scudi which is given out of the profits received by the government at the drawing of every lottery to some five or six of the poor girls of Rome. The list of those who would profit by this charity is open to all, and contains thousands of names. The first number drawn in the lottery decides the fortunate persons; and on the subsequent day, each receives a draft for forty scudi on the government, payable on the presentation of the certificate of marriage.'
+					]
 				)
 			)
 		]
