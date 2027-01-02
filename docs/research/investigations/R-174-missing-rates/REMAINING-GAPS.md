@@ -48,8 +48,8 @@ The books named are leads, not read.
 | `X-XSB`, `X-XBD` | 1429–1529; 1622–99 | The same |
 | `X-XEK`, `X-XKS`, `X-XGZ` | 1046–61 and 1069–1138; 1700–76; 1620–1727 | The same. R-175 values the Karakhanid dirham only in 1062–68; for most other years the coins were copper and lead, so a market rate is needed, not an assay |
 | `X-XYU`, `X-XNB`, `X-AFB`, `X-CNO`, `X-TNC`, `X-XMK`, `X-XOX` | the first or last years of each, BCE | Weights for the earliest and latest issues. |
-| `X-CNW`, `X-XSK` | 59–712; 221–724 and 889–1149 | A price of gold, silver or silk in cash between Han and Tang |
-| `X-JPK`, `X-KRC` | 708–11 and 729–1000; 244–1050 | The coin has prices in rice (711–855), but rice has no price in metal then |
+| `X-XSK` | 221–316 | A price of silk in cash under Wei, Wu or the Western Jin |
+| `X-JPK`, `X-KRC` | 708–11 and 729–1000; 244–1050 | The coin has prices in rice (711–855), but rice has no price in metal then. In 760 a gold coin (Kaiki shōhō) was set at 10 silver coins, 100 new copper coins or 1,000 old ones (Shoku Nihongi, book 22): its weight and gold content would give a value, and weren't found online |
 | `X-XMA` | 900–1299 | The coins soon held less silver; no assay found |
 | `X-THS`, `X-THC` | 1238–1781, but for a few years | R-196. The cowrie follows the tical |
 | `X-MYC`, `X-KHM` | 1456; 1771–99 | A visitor’s rate. `X-MYC` is counted in the Portuguese real, so it waits for R-197 |

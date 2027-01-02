@@ -5870,9 +5870,21 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1, 'X-CNW', -49, 'XAU', -49, 'cti')).toMatchObject({ tier: 'D' });
 		// High Tang: 100,000 to the catty of 16 × 37.3 g.
 		near(gold(100_000, 734), 596.8, 1e-6);
-		// Nothing between: the gold points are centuries apart. In the Tang's years silver comes
-		// through the caliphate's gold:silver ratio (Ashtor, 698–983).
-		expect(run(1, 'X-CNW', 400, 'XAU', 400, 'cti').ok).toBe(false);
+		// Between them, the arithmetics' prices and Ge Hong's (R-200): 6,250 a catty in the Nine
+		// Chapters, then 6,250 an ounce of 16 g, and 300,000 for 32 ounces early in the 4th century.
+		near(gold(6250, 150), 245, 1e-4);
+		near(gold(6250, 290), 16, 1e-4);
+		near(gold(300_000, 330), 512, 1e-4);
+		near(gold(6250, 500), 16, 1e-4);
+		near(gold(100_000, 620), 596.8, 1e-4);
+		expect(run(1, 'X-CNW', 330, 'XAU', 330, 'cti')).toMatchObject({ tier: 'D' });
+		for (const year of [150, 230, 290, 380, 500, 620])
+			expect(run(1, 'X-CNW', year, 'XAU', year, 'cti'), `${year}`).toMatchObject({ tier: 'E' });
+		// At Turfan in 692 a Persian drachm was 32 cash.
+		near(amount(run(32, 'X-CNW', 692, 'XAG', 692, 'cti')) * OZ, 3.652, 1e-4);
+		expect(run(1, 'X-CNW', 692, 'XAG', 692, 'cti')).toMatchObject({ tier: 'D' });
+		expect(run(1, 'X-CNW', 660, 'XAG', 660, 'cti')).toMatchObject({ tier: 'E' });
+		// In the Tang's years silver comes through the caliphate's gold:silver ratio (Ashtor, 698–983).
 		expect(run(1, 'X-CNW', 850, 'XAG', 850, 'cti').ok).toBe(true);
 	});
 
@@ -7979,9 +7991,26 @@ describe('golden: old money for the map (R-166)', () => {
 describe('golden: rice and silk (R-166)', () => {
 	it('prices silk in the coins of the Tang, only in the years with a price', () => {
 		for (const [year, coins] of [
+			[317, 3000],
+			[330, 4000],
+			[421, 1500],
+			[440, 900],
+			[467, 1000],
+			[484, 300],
+			[495, 200],
+			[529, 300],
+			[692, 320],
 			[725, 210],
 			[773, 4000],
-			[838, 667]
+			[838, 667],
+			[970, 950],
+			[1000, 1000],
+			[1016, 800],
+			[1078, 1450],
+			[1101, 1450],
+			[1128, 2000],
+			[1135, 5405],
+			[1145, 7360]
 		] as const)
 			near(amount(run(1, 'X-XSK', year, 'X-CNW', year, 'cti')), coins, 1e-5);
 		expect(run(1, 'X-XSK', 760, 'X-CNW', 760, 'cti')).toMatchObject({ ok: true, tier: 'E' }); // between two prices (R-200)

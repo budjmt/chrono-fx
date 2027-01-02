@@ -9156,3 +9156,20 @@ The price of a quintal (`X-NFC`), for years that were joined, E. All the pages w
 - **Check, not used:** Lambert's [table of exports from Quebec](https://archive.org/details/travelsthroughc03lambgoog) in 1808 has 126,927 beavers at 18s 9d sterling, the value there, against 27s 7d here for a skin in London.
 - **Still joined, E:** 1809–17 and 1821–26. Next: Hammond's thesis, ["Any Ordinary Degree of System"](https://dspace.library.uvic.ca/items/18b3d5f0-8736-4708-9b52-ad9524fb182c) (University of Victoria), p. 151, which has auction prices of the Columbia's beaver for 1825–49. The university's archive is closed to outsiders until 3 January 2027.
 - **Read without a rate:** Hanbury (1904), Seton (1911), Stewart (1913), Mair (1908), Cowie (1913), Stefansson (1922), Bell (1931), Preble (1908), Footner (1912), the report on Treaty no. 9; for 1809–26, Simpson's Athabasca journal, the _Minutes of Council_, Wallace's _Documents_ and two pamphlets of 1811 and 1816. Tyrrell's pay of eighty skins a month in 1893 seems to read $40, 50 cents each, in the scan's poor text, which agrees.
+
+## China between Han and Tang, and silk to 1149 (2027-01-02, R-200)
+
+- **Cash (`X-CNW`) by the price of gold, 59–648.** The arithmetics set their problems in prices of their time, and none is dated to a year. All but 317–343 are E.
+  - **59–189:** 6,250 cash a catty, in the [_Nine Chapters_](https://zh.wikisource.org/wiki/九章算術) 6.15. With Peng's Han catty of 245 g, 0.0392 g of gold a cash. The range goes down to the earlier 10,000 a catty.
+  - **265–316:** 100,000 a catty, 6,250 an ounce, in [_Sunzi_](https://zh.wikisource.org/wiki/孫子算經). Peng (pp. 202–203) puts that price in the Western Jin and 10,000 an ounce in the Eastern. His ounce of 16 g gives 0.00256 g.
+  - **317–343, D:** Ge Hong has two catties fetch a little over 300,000 ([_Baopuzi_](https://zh.wikisource.org/wiki/抱朴子/卷04), ch. 4): about 9,400 an ounce, 0.0017 g.
+  - **420–589:** 100 strings a catty, in Xiahou Yang's arithmetic, which Peng puts in these dynasties or a little before. Gold was cheaper in the north.
+  - **590–648:** no price. 100,000 a catty stands on both sides, and the Tang's heavier catty of 596.8 g is used.
+  - 190–264 and 344–419 are read between their neighbours.
+  - **Weakness:** coins of very different weights passed, and a single value hides that.
+- **Cash by silver, 649–703.** At Turfan a silver coin was 32 cash in a receipt of 692 ([Hansen and Rong 2013](https://history.yale.edu/sites/default/files/files/VALERIE%20HANSEN%20and%20XINJIANG%20RONG.pdf), p. 293), and loans of 703 were of 320 cash ([Hansen 2005](https://history.yale.edu/sites/default/files/files/hansen-silk-road-trade.pdf), p. 303). With 3.65 g of silver to the drachm, 0.114 g a cash (692–703, D). 649–691 is that, carried back (E), and 704–712 is the gold price of 713, carried back (E). Silver reads higher than gold here, as it does in the 9th century.
+- **Silk (`X-XSK`) in cash a bolt:** 3,000 in 317 and 4,000 under Shi Le (E); 1,500 in 421 and 900 in 440, from cloth at three bolts to two of silk (E); 1,000 in 467, 300 in 484, 200 in 495 and 300 in 529 (Peng, pp. 212–213; the _Book of Wei_ 110 and the _Book of Southern Qi_ 26 agree); 320 in 692 (D).
+  - **Song, D:** 950 about 960, 1,300 in 978, 1,000 about 1000, 800 in 1016, 1,050 in 1046, 1,300 about 1060, 1,000–1,500 in 1068–79, 1,750 about 1090 and 1,450 in 1101 (Peng, pp. 396–400). Most are official rates or from one province. 2,000 in 1127–30, then his averages in silver at 2,300 cash an ounce: 5,405 and 7,360 (p. 429).
+  - Years between are read in between, at most 88 years apart. 530–579 and 642–691 are carried (E).
+  - Left empty: 221–316, without a price.
+- **Japan's coins (`X-JPK`), not found:** a weight for the gold coin of 760, which was set at 1,000 old copper coins (_Shoku Nihongi_, book 22).

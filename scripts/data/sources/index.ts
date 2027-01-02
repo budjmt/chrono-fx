@@ -6491,6 +6491,20 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.cuhk.edu.hk/ics/journal/articles/v64p035.pdf'
 		}
 	},
+	'hansen-rong-2013': {
+		id: 'hansen-rong-2013',
+		name: 'Hansen and Rong, on textiles as money at Turfan (2013): cash to the silver coin and to the bolt of silk, 692',
+		url: 'https://history.yale.edu/sites/default/files/files/VALERIE%20HANSEN%20and%20XINJIANG%20RONG.pdf',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Hansen, V., & Rong, X.',
+			date: '2013',
+			title: 'How the Residents of Turfan used Textiles as Money, 273–796 CE',
+			detail: 'Journal of the Royal Asiatic Society 23 (2), pp. 281–305',
+			url: 'https://history.yale.edu/sites/default/files/files/VALERIE%20HANSEN%20and%20XINJIANG%20RONG.pdf'
+		}
+	},
 	'hansen-wang-2013': {
 		id: 'hansen-wang-2013',
 		name: 'Hansen and Wang, on textiles as money on the Silk Road (2013): a bolt of silk in coins, 731–732',

@@ -9072,6 +9072,9 @@ more are in [REMAINING-GAPS.md](investigations/R-174-missing-rates/REMAINING-GAP
 **Sixth pass, 2027-01-02, by Claude Code:** Serbia's dinar in 1346–1459 (1346–95 corrected), the German pfennig in 1101–1400, Frankfurt's in 1160–1299 and Norway's penny in 1093–1274, from sources free to read. Evidence:
 [m0-data-sources.md](m0-data-sources.md#serbia-13461459-and-the-pfennigs-and-norways-penny-before-1300-2027-01-02-r-200).
 
+**Seventh pass, 2027-01-02, by Claude Code:** Chinese cash in 59–712 and bolts of silk in 317–724 and 889–1149, from Peng, period texts and the Turfan documents. Evidence:
+[m0-data-sources.md](m0-data-sources.md#china-between-han-and-tang-and-silk-to-1149-2027-01-02-r-200).
+
 <a id="r-201"></a>
 
 ### R-201 · The Łódź ghetto mark after May 1942

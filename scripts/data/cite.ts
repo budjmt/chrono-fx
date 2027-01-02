@@ -7788,6 +7788,14 @@ export const BOOKS = {
 		file: '.cache/books/crusafont-2013-preview.pdf',
 		offset: 36
 	},
+	// Printed page p is PDF page p - 280.
+	'hansen-rong-2013': {
+		citation:
+			'Hansen, V. and Rong, X. (2013). How the Residents of Turfan used Textiles as Money, 273–796 CE. Journal of the Royal Asiatic Society 23 (2), 281–305',
+		url: 'https://history.yale.edu/sites/default/files/files/VALERIE%20HANSEN%20and%20XINJIANG%20RONG.pdf',
+		file: '.cache/books/hansen-rong-2013.pdf',
+		offset: -280
+	},
 	'radic-2016': {
 		citation:
 			'Radić, V. R. (2016). Новац српске деспотовине. Doctoral thesis, University of Belgrade',

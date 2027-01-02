@@ -2331,6 +2331,320 @@ const BEFORE_1300: Found[] = [
 	)
 ];
 
+// ── China: cash between Han and Tang, and bolts of silk ───────────────────────
+const PENG = (page: number, quote: string | string[]) => book('peng-1994-early', page, quote);
+const HANSEN_RONG = (page: number, quote: string | string[]) =>
+	book('hansen-rong-2013', page, quote);
+/** Peng's weight for the ounce of the Western Jin, in grams. */
+const JIN_OUNCE = 16;
+const JIN_OUNCE_CITE = PENG(203, 'During Western Jin an ounce was 16 grams');
+const GOLD_BY_OUNCE = PENG(202, 'The price of one ounce ranged from 6,250 cash');
+/** The silver in a Sasanian drachm of 632–651 in this app, in grams. */
+const LATE_DRACHM = 3.652;
+const SILVER_COIN = HANSEN_RONG(
+	293,
+	'in 692 the exchange rate was one silver coin to 32 copper coins'
+);
+const silk = (
+	years: [Year, Year],
+	cash: number,
+	tier: Tier,
+	how: string,
+	cites: Citation[],
+	range?: [number, number],
+	source = 'peng-1994'
+): Found => ({
+	id: 'X-XSK',
+	years,
+	value: 1 / cash,
+	...(range ? { low: 1 / range[1], high: 1 / range[0] } : {}),
+	tier,
+	source,
+	how: `${cash.toLocaleString('en-GB')} cash a bolt. ${how}`,
+	cites
+});
+const CHINA: Found[] = [
+	{
+		id: 'X-CNW',
+		years: [59, 189],
+		grams: 245 / 6250,
+		low: 245 / 10_000,
+		high: 245 / 6250,
+		hub: 'XAU',
+		tier: 'E',
+		source: 'peng-1994',
+		how: 'A problem in the Nine Chapters, an arithmetic of Han times whose year isn’t known, makes a catty of gold 6,250 cash: 0.0392 g of gold a cash, with a catty of 245 g (derived). It is taken to hold for the Eastern Han. The low end is the earlier 10,000 a catty.',
+		cites: [
+			read(
+				'The Nine Chapters on the Mathematical Art, chapter 6, problem 15 (in Chinese)',
+				'https://zh.wikisource.org/wiki/九章算術',
+				['金一斤值錢幾何', '六千二百五十']
+			),
+			PENG(148, 'the price of gold was 6,250 wen per catty')
+		]
+	},
+	{
+		id: 'X-CNW',
+		years: [265, 316],
+		grams: JIN_OUNCE / 6250,
+		low: JIN_OUNCE / 10_000,
+		high: JIN_OUNCE / 6250,
+		hub: 'XAU',
+		tier: 'E',
+		source: 'peng-1994',
+		how: 'Sunzi’s arithmetic makes a catty of gold 100,000 cash, so 6,250 an ounce. Peng thinks the price is the Western Jin’s: 0.00256 g of gold a cash, with an ounce of 16 g (derived). The low end is 10,000 an ounce. Coins of very different weights passed.',
+		cites: [
+			read(
+				'Sunzi Suanjing, part 3 (in Chinese)',
+				'https://zh.wikisource.org/wiki/孫子算經',
+				'今有黃金一觔直錢一十萬'
+			),
+			GOLD_BY_OUNCE,
+			JIN_OUNCE_CITE
+		]
+	},
+	{
+		id: 'X-CNW',
+		years: [317, 343],
+		grams: (32 * JIN_OUNCE) / 300_000,
+		low: JIN_OUNCE / 10_000,
+		high: JIN_OUNCE / 6250,
+		hub: 'XAU',
+		tier: 'D',
+		source: 'peng-1994',
+		how: 'Ge Hong, writing early in the 4th century, has two catties of gold of his day fetch a little over 300,000 cash: about 9,400 an ounce, or 0.0017 g of gold a cash, with an ounce of 16 g (derived).',
+		cites: [
+			read(
+				'Ge Hong, Baopuzi, chapter 4 (in Chinese)',
+				'https://zh.wikisource.org/wiki/抱朴子/卷04',
+				'古秤金一斤於今為二斤，率不過直三十許萬'
+			),
+			PENG(203, 'it exchanges for only a little over 300,000 cash'),
+			JIN_OUNCE_CITE
+		]
+	},
+	{
+		id: 'X-CNW',
+		years: [420, 589],
+		grams: JIN_OUNCE / 6250,
+		low: JIN_OUNCE / 10_000,
+		high: JIN_OUNCE / 6250,
+		hub: 'XAU',
+		tier: 'E',
+		source: 'peng-1994',
+		how: 'Xiahou Yang’s arithmetic makes a catty of gold 100 strings of cash, so 6,250 an ounce. Peng puts the book in the Northern and Southern Dynasties or a little before: 0.00256 g of gold a cash, with an ounce of 16 g (derived). Gold was cheaper in the north, and coins of very different weights passed.',
+		cites: [
+			PENG(202, 'there is one catty of gold, which is worth 100 strings of cash'),
+			GOLD_BY_OUNCE,
+			JIN_OUNCE_CITE
+		]
+	},
+	{
+		id: 'X-CNW',
+		years: [590, 648],
+		grams: 596.8 / 100_000,
+		low: JIN_OUNCE / 6250,
+		high: 596.8 / 100_000,
+		hub: 'XAU',
+		tier: 'E',
+		source: 'peng-1994',
+		how: 'No price is known for these years. A catty of gold is 100,000 cash both in the arithmetics before them and in the Tang’s figure from 713. With the Tang’s catty of 596.8 g that is 0.00597 g of gold a cash (derived). The low end keeps the lighter ounce from before.',
+		cites: [PENG(202, 'there is one catty of gold, which is worth 100 strings of cash')]
+	},
+	{
+		id: 'X-CNW',
+		years: [692, 703],
+		grams: LATE_DRACHM / 32,
+		tier: 'D',
+		source: 'hansen-rong-2013',
+		how: 'At Turfan a tax receipt of 692 counts a silver coin as 32 cash, and loans of 703 were of 320 cash, or ten such coins. The coins were Persian drachms, taken to hold 3.65 g of silver, as those of 632–651 do in this app: 0.114 g a cash (derived).',
+		cites: [
+			SILVER_COIN,
+			read(
+				'Schindel, N. (2014). Sylloge Nummorum Sasanidarum: The Schaaf collection. Vienna: Austrian Academy of Sciences, p. 16',
+				'https://www.ciando.com/img/books/extract/3700178794_lp.pdf',
+				'This weight remains canonical until the end of Arab-Sasanian coinage.'
+			),
+			read(
+				'Hansen, V. (2005). The Impact of the Silk Road Trade on a Local Community: the Turfan Oasis, 500–800. Les Sogdiens en Chine, pp. 303–304',
+				'https://history.yale.edu/sites/default/files/files/hansen-silk-road-trade.pdf',
+				'in 703 two different people borrow 320 bronze coins each, the equivalent of ten silver coins'
+			)
+		]
+	},
+	silk(
+		[317, 318],
+		3000,
+		'E',
+		'In 484 a prince of the Southern Qi wrote that silk had been worth ten times as much when the Jin moved south, and that a bolt then fetched 300 (derived).',
+		[
+			read(
+				'Book of Southern Qi, chapter 26 (in Chinese)',
+				'https://zh.wikisource.org/wiki/南齊書/卷26',
+				['匹裁三百', '昔晉氏初遷，江左草創，絹布所直，十倍於今']
+			)
+		]
+	),
+	silk(
+		[319, 333],
+		4000,
+		'E',
+		'The market’s price for middling silk in the north under Shi Le, when coins were refused. He had set 1,200, and the lower grade fetched 2,000.',
+		[PENG(213, 'The market price for middling grade heavy was as much as 4,000')],
+		[1200, 4000]
+	),
+	silk(
+		[421, 422],
+		1500,
+		'E',
+		'Official cloth was 1,000 cash, and three bolts of cloth went for two of silk (derived).',
+		[
+			PENG(213, 'official plain cloth was 1,000 wen'),
+			PENG(212, 'the rate was 3 bolts of plain cloth to 2 bolts of heavy silk')
+		],
+		[1000, 1500]
+	),
+	silk(
+		[440, 440],
+		900,
+		'E',
+		'The market’s price for cloth was 600 cash, and three bolts of cloth went for two of silk (derived). Officials took cloth at 500.',
+		[
+			PENG(213, 'In Emperor Wen’s yuanjia 17 (440), the market price was'),
+			PENG(212, 'the rate was 3 bolts of plain cloth to 2 bolts of heavy silk')
+		],
+		[750, 900]
+	),
+	silk([467, 467], 1000, 'D', 'The price in the north in years of drought.', [
+		PENG(213, 'drought brought the price to 1,000 cash'),
+		read(
+			'Book of Wei, chapter 110 (in Chinese)',
+			'https://zh.wikisource.org/wiki/魏書/卷110',
+			'歲頻大旱，絹匹千錢'
+		)
+	]),
+	silk([484, 484], 300, 'D', 'The price in the south, by a prince of the Southern Qi.', [
+		PENG(213, 'a bolt has been cut to 300')
+	]),
+	silk([495, 495], 200, 'D', 'The rate at which the Northern Wei paid salaries in coin.', [
+		PENG(213, 'with each bolt discounted to 200 cash')
+	]),
+	silk(
+		[529, 529],
+		300,
+		'D',
+		'The market’s price. The Northern Wei sold silk at 200, to make its new coins pass.',
+		[
+			PENG(213, 'Private purchases were at 300'),
+			read(
+				'Book of Wei, chapter 110 (in Chinese)',
+				'https://zh.wikisource.org/wiki/魏書/卷110',
+				'絹匹止錢二百，而私市者猶三百'
+			)
+		],
+		[200, 300]
+	),
+	silk(
+		[692, 692],
+		320,
+		'D',
+		'At Turfan a bolt of degummed silk was worth ten silver coins, of 32 cash each.',
+		[
+			SILVER_COIN,
+			HANSEN_RONG(293, 'one bolt of silk was worth 10 silver coins, or 320 bronze coins')
+		],
+		undefined,
+		'hansen-rong-2013'
+	),
+	silk(
+		[960, 976],
+		950,
+		'D',
+		'900 or 1,000 at the beginning of the Song.',
+		[PENG(396, 'a bolt was probably 900 or 1,000 cash')],
+		[900, 1000]
+	),
+	silk(
+		[977, 978],
+		1300,
+		'D',
+		'The rate asked for in Jiangxi for the better kind, in place of 1,000.',
+		[PENG(396, 'raised it from 1,000 per bolt to 1,300')],
+		[1000, 1300]
+	),
+	silk(
+		[998, 1003],
+		1000,
+		'D',
+		'The rate at which taxes were turned into coin. In Sichuan and Shaanxi it was 300.',
+		[PENG(396, ['a bolt was commuted to 1,000 cash', 'was only discounted into 300 cash'])]
+	),
+	silk([1016, 1016], 800, 'D', 'The price in Shandong.', [
+		PENG(396, '1 bolt was worth 800 in Shandong')
+	]),
+	silk(
+		[1046, 1046],
+		1050,
+		'D',
+		'900 to 1,200, before the rise that year in Sichuan to over 3,000.',
+		[PENG(396, 'rose from 900-1,200 to over 3,000')],
+		[900, 1200]
+	),
+	silk([1056, 1063], 1300, 'D', 'The price at Yizhou, in Sichuan.', [
+		PENG(396, 'a bolt cost 1,300 in Yizhou')
+	]),
+	silk(
+		[1068, 1070],
+		1000,
+		'D',
+		'The rate at which taxes were turned into coin, later raised to 1,500.',
+		[PENG(396, 'a bolt was commuted to 1,000, and this was later increased to 1,500')],
+		[1000, 1500]
+	),
+	silk(
+		[1077, 1078],
+		1450,
+		'D',
+		'1,400 to 1,500, the market’s price in Sichuan.',
+		[PENG(396, 'the Sichuan market price of a bolt was 1,400-1,500 cash')],
+		[1400, 1500]
+	),
+	silk([1079, 1079], 1300, 'D', 'The price at Chengdu.', [PENG(396, 'it was 1,300 in Chengdu')]),
+	silk(
+		[1086, 1093],
+		1750,
+		'D',
+		'1,700 to 1,800 at Chengdu. In 1089 a bolt was a string of 1,000 in the lower Yangtze, the low end.',
+		[PENG(396, 'a bolt was 1,700-1,800 in Chengdu'), PENG(397, '1 bolt was 1 string')],
+		[1000, 1800]
+	),
+	silk(
+		[1101, 1101],
+		1450,
+		'D',
+		'1,400 to 1,500 in full strings, in Anhui.',
+		[PENG(400, 'a bolt of heavy silk cost 1 string 400-500 cash full')],
+		[1400, 1500]
+	),
+	silk([1127, 1130], 2000, 'D', 'The price as the Song lost the north.', [
+		PENG(429, 'to 2,000 during jianyan')
+	]),
+	...(
+		[
+			[1131, 1140, 2.35],
+			[1141, 1149, 3.2]
+		] as [Year, Year, number][]
+	).map(([from, to, ounces]) =>
+		silk(
+			[from, to],
+			Math.round(ounces * 2300),
+			'D',
+			`Peng’s average for the decade is ${ounces} ounces of silver, of 2,300 cash each (derived).`,
+			[PENG(429, `${from}-${from + 9} ${ounces.toFixed(2)} 2,300`)]
+		)
+	)
+];
+
 const FOUND: Found[] = [
 	...IRAN,
 	...POLAND,
@@ -2342,6 +2656,7 @@ const FOUND: Found[] = [
 	...NORDIC,
 	...SERBIA,
 	...BEFORE_1300,
+	...CHINA,
 	...OTHERS
 ];
 
@@ -2371,6 +2686,8 @@ const CARRIED: [id: string, at: Year, to: Year, alone?: 'alone'][] = [
 	['X-CNQ', 1147, 1107],
 	['X-CNQ', 1210, 1215],
 	['X-CNW', 0, 58],
+	['X-CNW', 692, 649],
+	['X-CNW', 734, 704],
 	['X-CNZ', 1346, 1350],
 	['X-CZG', 1500, 1547],
 	['X-DEA', 1386, 1372],
@@ -2434,6 +2751,8 @@ const CARRIED: [id: string, at: Year, to: Year, alone?: 'alone'][] = [
 	['X-XSB', 1583, 1530],
 	['X-XSC', 735, 799],
 	['X-XSH', 1755, 1784],
+	['X-XSK', 529, 579],
+	['X-XSK', 692, 642],
 	['X-XSK', 838, 888],
 	['X-XVL', 1000, 953],
 	['X-XVT', 710, 711],
@@ -2482,7 +2801,7 @@ const REACH_TO: Record<string, number> = {
 	'X-XOV': 5,
 	'X-XRP': 100,
 	'X-XSH': 55,
-	'X-XSK': 30,
+	'X-XSK': 90,
 	'X-XTA': 85,
 	'X-CNQ': 65,
 	'X-KHM': 75,

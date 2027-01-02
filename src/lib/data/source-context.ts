@@ -1700,6 +1700,12 @@ export const CONTEXT: Record<
 		context:
 			'What a bolt of plain silk was worth in Tang China’s coins in ten years of 725–838: official and market prices, from several places and books.'
 	},
+	'hansen-rong-2013': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What a Persian silver coin and a bolt of silk were worth in Chinese cash at Turfan in 692, from a tax receipt and a price list found in tombs there.'
+	},
 	'hansen-wang-2013': {
 		group: 'fx',
 		tier: 'D',
