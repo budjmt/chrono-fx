@@ -102,8 +102,9 @@ export function pricesWithoutRate(): { currency: string; year: number; label: st
 			const prices = history.cpi[c.economy ?? ''];
 			if (c.kind !== 'national' || !prices) continue;
 			const first = prices.start + prices.values.findLastIndex((v) => v === null) + 1;
-			const end = Math.min(c.validTo ?? Infinity, prices.start + prices.values.length);
-			for (let year = Math.max(first, dollar, (c.validFrom ?? first) + 1); year < end; year++) {
+			// Its last year too: the pengő's 1946 has prices but no rate for the year.
+			const last = Math.min(c.validTo ?? Infinity, prices.start + prices.values.length - 1);
+			for (let year = Math.max(first, dollar, (c.validFrom ?? first) + 1); year <= last; year++) {
 				// The app rates a year by the weakest prices from it to today. Years only passed over may
 				// have a rating of their own for that (domain/inflation.ts).
 				const since = prices.segments

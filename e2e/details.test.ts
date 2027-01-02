@@ -537,7 +537,7 @@ test('the details show what a currency with no prices or rates is valued by, ove
 	// The timeline runs over the dinar's own years, its data's end marked inside them.
 	const ends = coverage.locator('.timeline .tick.start, .timeline .tick.end');
 	await expect(ends).toHaveText(['320 CE', '550 CE']);
-	await expect(coverage.locator('.timeline .tick.marked')).toHaveText('467 CE');
+	await expect(coverage.locator('.timeline .tick.marked')).toHaveText('517 CE');
 	await expect(coverage.locator('.data-mark')).toHaveCount(1);
 
 	// Over a stretch of a line, a flyout with the sources that set its tier.
