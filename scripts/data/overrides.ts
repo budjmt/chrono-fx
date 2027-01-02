@@ -25202,7 +25202,7 @@ export const CITED_SYMBOLS: Record<
 	},
 	// R-057
 	'X-EGF': {
-		symbol: 'ينر',
+		symbol: 'ــر',
 		cite: read(
 			'Receipt for poll tax, el-Ashmunein (Egypt), 8 July 1036, Papyrus Erzherzog Rainer no. 7379, line 1, on the photograph in Karabacek, Mittheilungen aus der Sammlung der Papyrus Erzherzog Rainer II/III (Vienna, 1887), plate III, no. 5; his reading, p. 170',
 			'https://archive.org/details/mitteilungenausd23karauoft/page/n183',
@@ -25213,7 +25213,7 @@ export const CITED_SYMBOLS: Record<
 			'https://cudl.lib.cam.ac.uk/view/MS-TS-MISC-00022-00280/2',
 			'ومبلغه من العين اثنا عشر دينارا'
 		),
-		note: 'A clerk’s sign for dinar, before the sum: the end of the word in one joined stroke, without its first letter. Another receipt, of 1047, writes the word in full (دينار).'
+		note: 'A clerk’s sign for dinar, before the sum: the end of the word in one joined stroke, a flat line and a tail. The line stands for two letters, written without teeth or dots, and the tail is the last letter, ر. Another receipt, of 1047, writes the word in full (دينار).'
 	},
 	// R-057
 	'X-EGD': {
