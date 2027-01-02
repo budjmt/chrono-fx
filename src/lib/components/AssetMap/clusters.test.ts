@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import type { Seizure } from '#lib/domain/asset-map.js';
-import { blockOf, keepApart, MARK_NAMES, SYMBOLS, type Placed } from './clusters.js';
+import {
+	blockOf,
+	heightOf,
+	keepApart,
+	MARK_NAMES,
+	SYMBOLS,
+	WHOLE,
+	type Placed
+} from './clusters.js';
 
 const event = (kind: Seizure['kind'], amount: number, from = '2020-01-01'): Seizure => ({
 	asset: 'BTC',
@@ -14,14 +22,34 @@ const event = (kind: Seizure['kind'], amount: number, from = '2020-01-01'): Seiz
 });
 
 describe('blocks of symbols', () => {
-	it('have a symbol for each 10,000 BTC, each kind on rows of its own once there are many', () => {
-		const { marks } = blockOf([event('sold', 40_000), event('seized', 120_000)], []);
+	it('have a symbol for each 10,000 BTC, and start a row for a kind that the last one has no room for', () => {
+		const { marks } = blockOf([event('sold', 90_000), event('seized', 110_000)], []);
 		expect(marks.map((m) => m.kind)).toEqual([
-			...Array<string>(12).fill('seized'),
-			...Array<string>(4).fill('sold')
+			...Array<string>(11).fill('seized'),
+			...Array<string>(9).fill('sold')
 		]);
 		const rows = (kind: string) => new Set(marks.filter((m) => m.kind === kind).map((m) => m.y));
 		for (const y of rows('sold')) expect(rows('seized').has(y)).toBe(false);
+	});
+
+	it('show a part by a shorter symbol, on the same foot', () => {
+		const { marks } = blockOf([event('seized', 27_500)], []);
+		expect(marks.map((m) => m.quarters)).toEqual([4, 4, 3]);
+		expect(new Set(marks.map((m) => m.y)).size).toBe(1);
+		expect(heightOf(4)).toBe(WHOLE);
+		expect(heightOf(3)).toBeLessThan(WHOLE);
+	});
+
+	it('hold all their symbols, which overlap but never hide one another', () => {
+		const events = [event('seized', 190_000), event('sold', 3_000), event('sold', 61_000)];
+		const { marks, halfWidth, halfHeight } = blockOf(events, []);
+		for (const [i, m] of marks.entries()) {
+			expect(Math.abs(m.x) + 5).toBeLessThanOrEqual(halfWidth);
+			expect(m.y).toBeLessThanOrEqual(halfHeight);
+			expect(m.y - WHOLE).toBeGreaterThanOrEqual(-halfHeight);
+			const next = marks[i + 1];
+			if (next?.y === m.y) expect(next.x - m.x).toBeGreaterThanOrEqual(7);
+		}
 	});
 
 	it('are parted, and stay on the map', () => {
@@ -53,7 +81,7 @@ describe('blocks of symbols', () => {
 	});
 
 	it('tell kinds apart by shape as well as colour', () => {
-		const looks = Object.values(SYMBOLS).map((s) => `${s.path}${s.open}`);
+		const looks = Object.values(SYMBOLS).map((s) => `${s.shape(WHOLE).path}${s.open}`);
 		expect(new Set(looks).size).toBe(Object.keys(MARK_NAMES).length);
 	});
 });

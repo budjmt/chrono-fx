@@ -31,7 +31,7 @@ describe('where an asset was allowed (R-176)', () => {
 
 	it('fills in nothing: no source is “not known”, never legal', () => {
 		expect(at('BTC', 'GL', 2026)).toBeUndefined();
-		expect([at('BTC', 'BR', 2017), at('BTC', 'BR', 2022)]).toEqual([undefined, undefined]);
+		expect(at('BTC', 'BR', 2017)).toBeUndefined();
 		expect(at('BTC', 'DZ', 2015)).toBeUndefined();
 		expect(at('BTC', 'IN', 2026)).toBe('nofound');
 		expect(STATUS_INFO.nofound.means).toBe('not the same as legal');
@@ -56,6 +56,17 @@ describe('where an asset was allowed (R-176)', () => {
 		expect(course('SD', 2022, 2023)).toEqual([undefined, 'use']);
 		const ethiopia = [...statusesIn(data, 'BTC', 2026).values()].flat();
 		expect(ethiopia.find((p) => p.place === 'ET')?.later?.status).toBe('use');
+	});
+
+	it('has no blank years between the rules of a large country', () => {
+		const first: Record<string, number> = { AR: 2014, BR: 2018, CL: 2018, UA: 2015, US: 2014 };
+		Object.assign(first, { GB: 2018, TR: 2014, IN: 2018, KZ: 2018, MY: 2014 });
+		for (const [place, from] of Object.entries(first))
+			for (let year = from; year <= 2026; year++)
+				expect([place, year, at('BTC', place, year) ?? 'blank']).not.toContain('blank');
+		// Brokers, and then banks, were barred, which isn't a ban on everyone.
+		expect([at('BTC', 'TR', 2017), at('BTC', 'TR', 2018)]).toEqual(['nofound', 'restricted']);
+		expect([at('BTC', 'KZ', 2019), at('BTC', 'KZ', 2021)]).toEqual(['restricted', 'use']);
 	});
 
 	it('keeps rules on Bitcoin alone to Bitcoin', () => {
@@ -123,9 +134,9 @@ describe('where an asset was allowed (R-176)', () => {
 
 describe('what authorities took', () => {
 	it('counts coins in symbols of one worth, never in sizes', () => {
-		expect(symbolsFor('BTC', 194_775)).toEqual({ count: 19, less: false });
-		expect(symbolsFor('BTC', 27.66)).toEqual({ count: 1, less: true });
-		expect(symbolsFor('BTC', 5_000)).toEqual({ count: 1, less: false });
+		expect(symbolsFor('BTC', 194_775)).toEqual([...Array<number>(19).fill(4), 2]);
+		expect(symbolsFor('BTC', 27.66)).toEqual([1]);
+		expect(symbolsFor('BTC', 5_000)).toEqual([2]);
 	});
 
 	it('has no return to Bitfinex of the coins seized in 2022, which a court refused', () => {

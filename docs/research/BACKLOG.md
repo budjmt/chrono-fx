@@ -8268,6 +8268,9 @@ Ukraine's new law applies only from July 2027. Regions that Russia and Ukraine e
 
 **Claimed 2027-01-01 by Claude Code**, for the fifth part, at the user's word: the blank years between rows. Brazil, Argentina, Chile, Ukraine, the US and the UK; then Turkey, India, Kazakhstan, Oman, Georgia, Malaysia and El Salvador.
 
+**Fifth part done, 2027-01-01** ([report](investigations/R-176-digital-asset-legal-status/REPORT.md#fifth-part-2027-01-01)). 13 rows fill the blank years in all of them but El Salvador: 176 rows for 80 places. Still open: smaller countries, El Salvador 2018–2021, and more seizures.
+The seizures' symbols were redrawn at the user's word: upright shapes that overlap, a shorter one for a part-amount.
+
 - **Question:** in which countries, and between which dates, was each of the eight digital assets legal tender, legal, restricted or banned? Is that well enough dated for the map?
 - **Why this:** it asks what the map asks of any money, where it could be used and when, and it rests on published law. Holders by country are only surveyed or modelled (R-173).
 - **The user's requirement (2026-12-31):** a ban and what is legal must be very clear on the map. The brief sets eight statuses and ten rules for the drawing. “No ban found” is never shown as legal, nor a restriction as a ban.

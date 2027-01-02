@@ -401,8 +401,40 @@ Ukraine's rule was not known when the map was built, so bands there showed Russi
 
 ## Still open
 
-- **Gaps on the map:** Brazil from December 2021 to June 2023, Argentina to May 2022, Chile to February 2024, Ukraine to April 2022. No source was read for them.
+- **Gaps on the map:** Brazil from December 2021 to June 2023, Argentina to May 2022, Chile to February 2024, Ukraine to April 2022. Filled in the [fifth part](#fifth-part-2027-01-01).
 - **Not read:** Belarus's Edict No. 367, Ethiopia's Proclamation 1359/2025 (a scan of 84 pages), the chapters of Sudan's Banking Act of 2026, and the Philippine circulars of 2025.
 - **Sites that refused:** the parliament of Ukraine's law database, ASIC (read in the web archive), New Zealand's FMA, Belarus's legal portals, CriptoNoticias, and the central bank of Peru.
 - **Still blank, by size:** Greenland, Mauritania, Mozambique, Zambia, Afghanistan, Myanmar, Somalia, South Sudan, Madagascar, Botswana, Norway, Yemen and Papua New Guinea. Libya and Saudi Arabia have rows, but no settled status for 2026.
 - **A lead on seizures,** not checked: an Israeli order of 2026 on 187 addresses, reported as 1.5 billion dollars in Tether. That may be what passed through them.
+
+# Fifth part, 2027-01-01
+
+The blank years between rows, at the user's word. 13 rows were added and one replaced: **176 rows for 80 places**. A script matched all 13 quotations to the saved sources. For Bitcoin, the countries and territories with a known status on 1 July are now 45 in 2018, 61 in 2021 and 69 in 2023 (they were 41, 60 and 66). 2026 stays at 101.
+
+| Country | Years filled | Status | Tier |
+| --- | --- | --- | --- |
+| Argentina | 2021-12-01 to 2022-05-04 | No ban found | B |
+| Brazil | 2021-12-01 to 2023-06-19 | No ban found | B |
+| Chile | 2021-12-01 to 2024-02-02 | No ban found | B |
+| Georgia | 2022-04-06 to 2022-12-31 | Restricted (banks) | B |
+| India | 2021-12-01 to 2026-02-04 | No ban found | B |
+| Kazakhstan | 2018-02-14 to 2020-07-06 | Restricted (banks) | B |
+| Malaysia | 2018-07-01 to 2019-01-14 | No ban found | B |
+| Oman | 2020-10-06 to 2023-06-05 | No ban found | C |
+| Turkey | 2014-02-01 to 2017-11-30 | No ban found | B |
+| Turkey | 2017-12-01 to 2021-04-29 | Restricted (brokers) | B |
+| Ukraine | 2021-12-01 to 2022-04-20 | No ban found | B |
+| United Kingdom | 2021-12-01 to 2023-10-07 | No ban found | B |
+| United States | 2015-12-03 to 2020-07-21 | No ban found | B |
+
+- **_No ban found_ runs between two dated looks.** Each of these rows has a source from inside its years, and a known state of the law on both sides. None is called _legal_: nobody had been given a permission yet.
+- **Kazakhstan's row of June 2018 is replaced.** The survey found no ban in law. But the National Bank had barred banks in February 2018, and a bar on firms' services is _restricted_ here, as it was for India.
+- **Turkey is _restricted_ from December 2017,** for the same reason: the Capital Markets Board told brokers to offer no dealings in virtual currencies. Its letter was read in a law book's quotation. The day is derived.
+- **Georgia's bar on banks** is probably the "implicit ban" that the survey of 2021 marks without naming a rule. Its start isn't known, so December 2021 to April 2022 stays blank.
+- **Oman is the weakest.** The survey of 2021 says that banks were barred, citing a release that wasn't found. If so, it was _restricted_.
+
+**Still blank:** El Salvador from July 2018 to September 2021. Nothing read says what the law was between the survey of 2018 and the Bitcoin Law. **Sites that refused:** the UK Parliament's, Freeman Law, the Council of Europe's file store, Borsatek and Business Standard. The Indian Parliament's library didn't answer.
+
+# The seizures' symbols, 2027-01-01
+
+The user asked for symbols with more character that stay legible when they overlap, and for height in place of paleness. Each kind is now an upright shape with its own outline at the top and left: a padlock, a courthouse, a pile of coins, a price tag, an arrow turning back and a flag. A whole one still stands for a set number of coins. A shorter one is a part of that, to the nearest quarter. The four heights aren't in proportion, since a quarter would be too low to recognise, so the key shows them. All are drawn smaller on a phone.

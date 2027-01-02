@@ -1,11 +1,14 @@
 /**
- * The marks of what authorities seized, sold or gave back: one symbol for so many coins, all of a
- * size (the user, 2026-12-31), in a block at their country, kept clear of its neighbours' blocks.
+ * The hoards: what authorities seized, sold or gave back, as a crowd of upright symbols at their
+ * country, kept clear of its neighbours' crowds. Every whole symbol is as tall as the next and
+ * stands for the same number of coins (the user, 2026-12-31). A shorter one is a part of that, and
+ * they overlap, so each kind has an outline of its own at the top and left (the user, 2027-01-01).
  */
 import {
 	SEIZURE_KINDS,
 	symbolsFor,
 	type Naming,
+	type Quarters,
 	type Seizure,
 	type SeizureKind
 } from '#lib/domain/asset-map.js';
@@ -14,57 +17,83 @@ export type MarkKind = SeizureKind | 'named';
 
 export interface Mark {
 	kind: MarkKind;
-	/** Fewer coins than half of what a symbol stands for. */
-	less: boolean;
+	/** How much of a whole symbol's worth it is, shown by its height. */
+	quarters: Quarters;
 	event: Seizure | Naming;
-	/** From the middle of its block, in pixels. */
+	/** Its foot, from the middle of its block, in pixels. */
 	x: number;
 	y: number;
 }
 
 export interface Block {
+	/** In the order to draw them: each lies over the one to its left. */
 	marks: Mark[];
 	/** Half its width and height. */
 	halfWidth: number;
 	halfHeight: number;
 }
 
-/** From one symbol's middle to the next. */
-export const STEP = 11;
-/** More symbols than this and each kind starts a row of its own. */
-const SMALL_BLOCK = 9;
+/** A symbol's width, and the height of a whole one. */
+const WIDTH = 10;
+export const WHOLE = 18;
+/** From one symbol to the next: of the same event, of another, and of another kind. */
+const NEXT = 7;
+const NEXT_EVENT = 9;
+const NEXT_KIND = 13;
+const ROW = WHOLE + 2;
 
 export function blockOf(seizures: readonly Seizure[], named: readonly Naming[]): Block {
 	const order = (k: MarkKind) => (k === 'named' ? SEIZURE_KINDS.length : SEIZURE_KINDS.indexOf(k));
-	const marks: Mark[] = [];
-	const add = (kind: MarkKind, event: Seizure | Naming, count: number, less: boolean) => {
-		for (let i = 0; i < count; i++) marks.push({ kind, event, less, x: 0, y: 0 });
+	const marks: Mark[] = [
+		...seizures
+			.toSorted((a, b) => order(a.kind) - order(b.kind) || a.from.localeCompare(b.from))
+			.flatMap((event) =>
+				symbolsFor(event.asset, event.amount).map((quarters): Mark => ({
+					kind: event.kind,
+					quarters,
+					event,
+					x: 0,
+					y: 0
+				}))
+			),
+		...named.map((event): Mark => ({ kind: 'named', quarters: 4, event, x: 0, y: 0 }))
+	];
+	const gap = (last: Mark, m: Mark) =>
+		last.kind !== m.kind ? NEXT_KIND : last.event !== m.event ? NEXT_EVENT : NEXT;
+	/** From a mark to the last of its kind. */
+	const toLastOfKind = (i: number) => {
+		let length = 0;
+		for (let j = i + 1; marks[j]?.kind === marks[i]!.kind; j++)
+			length += gap(marks[j - 1]!, marks[j]!);
+		return length;
 	};
-	for (const s of seizures.toSorted(
-		(a, b) => order(a.kind) - order(b.kind) || a.from.localeCompare(b.from)
-	)) {
-		const { count, less } = symbolsFor(s.asset, s.amount);
-		add(s.kind, s, count, less);
-	}
-	for (const n of named) add('named', n, 1, false);
-
-	const columns = marks.length < 4 ? marks.length : Math.ceil(Math.sqrt(marks.length * 1.5));
-	let column = 0;
+	/** About twice as wide as it is high. */
+	const longest = Math.max(4 * NEXT_KIND, Math.sqrt(marks.length * NEXT * ROW * 2));
+	let x = 0;
 	let row = 0;
-	const cells = marks.map((m, i) => {
-		const newKind = marks.length > SMALL_BLOCK && i > 0 && marks[i - 1]!.kind !== m.kind;
-		if (column === columns || newKind) {
-			column = 0;
-			row++;
-		}
-		return [column++, row] as const;
-	});
-	const rows = row + 1;
+	let widest = 0;
 	marks.forEach((m, i) => {
-		m.x = (cells[i]![0] - (columns - 1) / 2) * STEP;
-		m.y = (cells[i]![1] - (rows - 1) / 2) * STEP;
+		const last = marks[i - 1];
+		if (last) {
+			x += gap(last, m);
+			// A kind that wouldn't fit in what is left of a row starts the next one.
+			if (x > longest || (last.kind !== m.kind && x + toLastOfKind(i) > longest)) {
+				x = 0;
+				row++;
+			}
+		}
+		[m.x, m.y] = [x, row];
+		widest = Math.max(widest, x);
 	});
-	return { marks, halfWidth: (columns * STEP) / 2 + 2, halfHeight: (rows * STEP) / 2 + 2 };
+	for (const m of marks) {
+		m.x -= widest / 2;
+		m.y = (m.y - row / 2) * ROW + WHOLE / 2;
+	}
+	return {
+		marks,
+		halfWidth: (widest + WIDTH) / 2 + 2.5,
+		halfHeight: ((row + 1) * ROW) / 2 + 1
+	};
 }
 
 export interface Placed {
@@ -120,64 +149,86 @@ export function keepApart(blocks: Placed[], width: number, height: number): void
 	}
 }
 
-const ring = (n: number, radius: (i: number) => number) =>
-	Array.from({ length: n }, (_, i) => {
-		const angle = (i * 2 * Math.PI) / n - Math.PI / 2;
-		return [Math.cos(angle) * radius(i), Math.sin(angle) * radius(i)] as const;
-	});
-const closed = (points: readonly (readonly [number, number])[]) =>
-	`M${points.map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join('L')}Z`;
+/**
+ * A symbol standing on 0, 0. `detail` is cut out of it. One of a quarter still has room for what
+ * makes its kind plain, so a height isn't in proportion, and the key shows all four.
+ */
+export interface Shape {
+	path: string;
+	detail: string;
+}
+export const heightOf = (quarters: Quarters) => 4 + 3.5 * quarters;
 
-/** Each kind's shape, about 8 pixels across, and its colour's name in AssetMap's styles. */
-export const SYMBOLS: Record<MarkKind, { path: string; colour: string; open?: true }> = {
+/** A peaked tag with a hole for its string. */
+const tag = (h: number): Shape => ({
+	path: `M-3.9 0V${3.4 - h}L-1.5 ${-h}H1.5L3.9 ${3.4 - h}V0Z`,
+	detail: `M-1.3 ${3.5 - h}a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0Z`
+});
+
+/** Each kind's shape at a height, and its colour's name in AssetMap's styles. */
+export const SYMBOLS: Record<
+	MarkKind,
+	{ shape: (height: number) => Shape; colour: string; open?: true }
+> = {
+	/** A padlock. */
 	seized: {
-		path: 'M-3.7 0A3.7 3.7 0 1 1 3.7 0A3.7 3.7 0 1 1 -3.7 0Z',
+		shape: (h) => {
+			const top = 4 - h;
+			const hole = top / 2 - (h > 8 ? 0.6 : 0);
+			return {
+				path:
+					`M-4.7 ${top}H-3.4V${3.4 - h}A3.4 3.4 0 0 1 3.4 ${3.4 - h}V${top}H4.7V0H-4.7Z` +
+					`M-1.7 ${top}H1.7V${3.4 - h}A1.7 1.7 0 0 0 -1.7 ${3.4 - h}Z`,
+				detail:
+					`M-1.1 ${hole}a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0Z` +
+					(h > 8 ? `M-0.5 ${hole}H0.5V${hole + 2.6}H-0.5Z` : '')
+			};
+		},
 		colour: '--ev-seized'
 	},
+	/** A courthouse. */
 	forfeited: {
-		path: closed([
-			[0, -4.6],
-			[4.6, 0],
-			[0, 4.6],
-			[-4.6, 0]
-		]),
+		shape: (h) => ({
+			path: `M-5 ${3.6 - h}L0 ${-h}L5 ${3.6 - h}H4V-1.5H5V0H-5V-1.5H-4V${3.6 - h}Z`,
+			detail: [-2.3, 0.9].map((x) => `M${x} ${4.4 - h}h1.4V-1.5h-1.4Z`).join('')
+		}),
 		colour: '--ev-forfeited'
 	},
+	/** A pile of coins, one for each quarter. */
 	held: {
-		path: closed([
-			[-3.3, -3.3],
-			[3.3, -3.3],
-			[3.3, 3.3],
-			[-3.3, 3.3]
-		]),
+		shape: (h) => ({
+			path: `M-4.8 ${2 - h}A4.8 2 0 0 1 4.8 ${2 - h}V-2A4.8 2 0 0 1 -4.8 -2Z`,
+			detail: Array.from({ length: Math.round((h - 4) / 3.5) }, (_, i) => {
+				const y = 2 - h + 3.5 * i;
+				return `M-4.8 ${y}A4.8 2 0 0 0 4.8 ${y}v0.9A4.8 2 0 0 1 -4.8 ${y + 0.9}Z`;
+			}).join('')
+		}),
 		colour: '--ev-held'
 	},
-	sold: {
-		path: closed([
-			[0, -4.4],
-			[4.4, 3.2],
-			[-4.4, 3.2]
-		]),
-		colour: '--ev-sold'
-	},
-	'sale ordered': {
-		path: closed([
-			[0, -4.4],
-			[4.4, 3.2],
-			[-4.4, 3.2]
-		]),
-		colour: '--ev-sold',
-		open: true
-	},
+	/** A price tag. */
+	sold: { shape: tag, colour: '--ev-sold' },
+	'sale ordered': { shape: tag, colour: '--ev-sold', open: true },
+	/** An arrow that turns back. */
 	returned: {
-		path: closed([
-			[0, 4.4],
-			[4.4, -3.2],
-			[-4.4, -3.2]
-		]),
+		shape: (h) => {
+			const y = 3.7 - h;
+			return {
+				path:
+					`M4.8 0V${y}A3.7 3.7 0 0 0 -2.6 ${y}H-4.9L-1.5 ${y + 3.6}L1.8 ${y}H-0.3` +
+					`A1.4 1.4 0 0 1 2.5 ${y}V0Z`,
+				detail: ''
+			};
+		},
 		colour: '--ev-returned'
 	},
-	named: { path: closed(ring(10, (i) => (i % 2 ? 2 : 4.8))), colour: '--ev-named' }
+	/** A flag. */
+	named: {
+		shape: (h) => ({
+			path: `M-4.6 0V${-h}H5L2.8 ${4 - h}L5 ${8 - h}H-3V0Z`,
+			detail: ''
+		}),
+		colour: '--ev-named'
+	}
 };
 
 export const MARK_NAMES: Record<MarkKind, string> = {

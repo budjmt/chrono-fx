@@ -92,11 +92,11 @@ test.describe('digital assets (R-148)', () => {
 
 		await map.getByRole('button', { name: 'Seized, sold and returned' }).click();
 		await map.getByRole('slider', { name: 'Year on the map' }).fill('2020');
-		// 194,775 BTC, at 10,000 to a symbol.
-		await expect(map.locator('[data-block="CN"] .mark')).toHaveCount(19);
+		// 194,775 BTC, at 10,000 to a whole symbol: 19, and a half.
+		await expect(map.locator('[data-block="CN"] .mark')).toHaveCount(20);
 		await expect(list.getByText('194,775 BTC')).toBeVisible();
 		await map.getByRole('button', { name: 'Dogecoin', exact: true }).click();
-		await expect(map.getByText(/^One symbol is about 500,000,000/)).toBeVisible();
+		await expect(map.getByText(/^One whole symbol is about 500,000,000/)).toBeVisible();
 		expect((await wcag(page).include('dialog:has(#asset-map-title)').analyze()).violations).toEqual(
 			[]
 		);

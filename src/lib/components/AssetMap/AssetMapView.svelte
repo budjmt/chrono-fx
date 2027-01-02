@@ -19,7 +19,15 @@
 		type Seizure
 	} from '#lib/domain/asset-map.js';
 	import type { CurrencyId, Year } from '#lib/domain/types.js';
-	import { blockOf, keepApart, MARK_NAMES, SYMBOLS, type Mark, type Placed } from './clusters.js';
+	import {
+		blockOf,
+		heightOf,
+		keepApart,
+		MARK_NAMES,
+		SYMBOLS,
+		type Mark,
+		type Placed
+	} from './clusters.js';
 
 	/** The drawing: countries coloured by their rules, or the coins that authorities took. */
 	let {
@@ -102,6 +110,9 @@
 	};
 	const bands = $derived(bandsIn(data, asset, day));
 
+	/** Every symbol is drawn smaller on a narrow map, so that the crowds have room. */
+	const size = $derived(width < 600 ? 0.65 : 1);
+
 	const blocks = $derived.by(() => {
 		if (shows === 'rules' || !width) return [];
 		const { seizures, named } = seizedBy(data, asset, year);
@@ -115,7 +126,12 @@
 			const [anchorX, anchorY] = [screenX(x), screenY(y)];
 			// Out of view once the map is enlarged.
 			if (anchorX < 0 || anchorX > width || anchorY < 0 || anchorY > height) return [];
-			const block = blockOf(seizures.get(code) ?? [], named.get(code) ?? []);
+			const { marks, ...half } = blockOf(seizures.get(code) ?? [], named.get(code) ?? []);
+			const block = {
+				marks,
+				halfWidth: half.halfWidth * size,
+				halfHeight: half.halfHeight * size
+			};
 			const name = place(code);
 			return [
 				{
@@ -242,16 +258,19 @@
 				/>
 				{#each b.block.marks as m, i (i)}
 					{@const s = SYMBOLS[m.kind]}
-					<path
+					{@const shape = s.shape(heightOf(m.quarters))}
+					<g
 						role="presentation"
-						d={s.path}
 						class="mark"
-						class:less={m.less}
 						class:open={s.open}
 						style:--ev="var({s.colour})"
-						transform="translate({m.x} {m.y})"
+						transform="translate({m.x * size} {m.y * size}) scale({size})"
 						{...point({ kind: 'event', code: b.code, mark: m })}
-					/>
+					>
+						<path class="edge" d={shape.path} />
+						<path d={shape.path} />
+						<path class="detail" d={shape.detail} />
+					</g>
 				{/each}
 				<text y={b.block.halfHeight + 10}>{b.name}</text>
 			</g>
@@ -355,19 +374,24 @@
 		stroke: var(--text-muted);
 		stroke-width: 0.7;
 	}
-	.block .mark {
+	.mark path {
 		fill: var(--ev);
-		stroke: var(--ev);
-		stroke-width: 0.5;
+		stroke: none;
 	}
-	.block .mark.less {
-		fill-opacity: 0.25;
-		stroke-width: 1;
+	/* Parts a symbol from the one that it lies over. */
+	.mark .edge {
+		stroke: var(--surface);
+		stroke-width: 2;
+		stroke-linejoin: round;
 	}
-	.block .mark.open {
+	.mark .detail {
 		fill: var(--surface);
-		stroke-width: 1.3;
-		stroke-dasharray: 2.2 1.3;
+	}
+	.mark.open path:not(.edge) {
+		fill: var(--surface);
+		stroke: var(--ev);
+		stroke-width: 1.2;
+		stroke-dasharray: 2.2 1.1;
 	}
 	text {
 		fill: var(--text);

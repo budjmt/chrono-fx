@@ -16,17 +16,19 @@
 		STATUS_INFO,
 		STATUSES,
 		statusesIn,
+		symbolsFor,
 		UNIT,
 		type AssetMapData,
 		type AssetRule,
 		type AssetStatus,
+		type Quarters,
 		type Seizure
 	} from '#lib/domain/asset-map.js';
 	import type { CurrencyId, Tier, Year } from '#lib/domain/types.js';
 	import { territoryName } from '#lib/format/coverage.js';
 	import { Layer } from '#lib/stores/layers.svelte.js';
 	import AssetMapView from './AssetMapView.svelte';
-	import { MARK_NAMES, SYMBOLS, type MarkKind } from './clusters.js';
+	import { heightOf, MARK_NAMES, SYMBOLS, WHOLE, type MarkKind } from './clusters.js';
 
 	/**
 	 * Where a digital asset was allowed in a year, and what authorities seized, sold or gave back
@@ -99,10 +101,18 @@
 	</svg>
 {/snippet}
 
-{#snippet symbol(kind: MarkKind, less = false)}
+{#snippet symbol(kind: MarkKind, quarters: Quarters = 4)}
 	{@const s = SYMBOLS[kind]}
-	<svg class="symbol" viewBox="-6 -6 12 12" aria-hidden="true">
-		<path d={s.path} class:open={s.open} class:less style:--ev="var({s.colour})" />
+	{@const shape = s.shape(heightOf(quarters))}
+	<svg
+		class="symbol"
+		class:open={s.open}
+		viewBox="-6 {-WHOLE - 1} 12 {WHOLE + 2}"
+		style:--ev="var({s.colour})"
+		aria-hidden="true"
+	>
+		<path d={shape.path} />
+		<path class="detail" d={shape.detail} />
 	</svg>
 {/snippet}
 
@@ -162,8 +172,8 @@
 						Rules on 1 July. A ban doesn’t mean that nobody used it. Places in dispute (dashed) show
 						their administrator’s rules, not whose land it is.
 					{:else}
-						One symbol is about {number(UNIT[asset]!)}
-						{asset}; a pale one is less than half that. The same coins can appear twice, seized and
+						One whole symbol is about {number(UNIT[asset]!)}
+						{asset}, and a shorter one a part of that. The same coins can appear twice, seized and
 						then sold, so they don’t add up. A seizure is not a conviction.
 					{/if}
 				</p>
@@ -253,14 +263,13 @@
 						<ul>
 							{#each seized.seizures.get(code)! as e (e)}
 								<li class="event">
-									{@render symbol(e.kind, e.amount < UNIT[asset]! / 2)}
+									{@render symbol(e.kind, symbolsFor(asset, e.amount)[0])}
 									<div>
 										<strong>{MARK_NAMES[e.kind]}</strong>: {amount(e)}
 										<small>
 											{spanText(e.from, e.to)}{e.part ? `, ${e.part}` : ''}{e.case
 												? `. ${e.case}`
-												: ''}.{#if e.standing}
-												{e.standing}.{/if}
+												: ''}.{e.standing ? ` ${e.standing}.` : ''}
 										</small>
 										{@render from(e, `this figure for ${place(code)}`)}
 									</div>
@@ -310,6 +319,17 @@
 						{/if}
 					{:else}
 						{#each KINDS as k (k)}<li>{@render symbol(k)} <b>{MARK_NAMES[k]}</b></li>{/each}
+						<li>
+							<span class="heights">
+								{#each [1, 2, 3, 4] as const as q (q)}{@render symbol('held', q)}{/each}
+							</span>
+							<span>
+								<b>Height</b>: a quarter or less, a half, three quarters or all of {number(
+									UNIT[asset]!
+								)}
+								{asset}
+							</span>
+						</li>
 					{/if}
 				</ul>
 				<p class="hint">
@@ -564,23 +584,23 @@
 	}
 	.symbol {
 		flex: none;
-		width: 1rem;
-		height: 1rem;
-		margin-top: 0.15rem;
+		width: 0.9rem;
+		height: 1.5rem;
 	}
 	.symbol path {
 		fill: var(--ev);
-		stroke: var(--ev);
-		stroke-width: 0.6;
 	}
-	.symbol path.less {
-		fill-opacity: 0.25;
-		stroke-width: 1;
+	.symbol .detail {
+		fill: var(--surface);
 	}
-	.symbol path.open {
+	.symbol.open path {
 		fill: none;
-		stroke-width: 1.3;
-		stroke-dasharray: 2.2 1.3;
+		stroke: var(--ev);
+		stroke-width: 1.2;
+		stroke-dasharray: 2.2 1.1;
+	}
+	.heights {
+		display: inline-flex;
 	}
 	footer {
 		grid-area: foot;
@@ -598,9 +618,6 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.4rem;
-	}
-	.key .symbol {
-		margin-top: 0;
 	}
 	.bands {
 		flex: none;

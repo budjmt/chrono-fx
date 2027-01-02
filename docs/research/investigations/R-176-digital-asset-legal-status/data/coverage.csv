@@ -174,7 +174,7 @@ Brazil,2018,No ban found,2018-06-30,2021-11-30
 Brazil,2019,No ban found,2018-06-30,2021-11-30
 Brazil,2020,No ban found,2018-06-30,2021-11-30
 Brazil,2021,No ban found,2018-06-30,2021-11-30
-Brazil,2022,Not known,,
+Brazil,2022,No ban found,2021-12-01,2023-06-19
 Brazil,2023,Legal,2023-06-20,
 Brazil,2024,Legal,2023-06-20,
 Brazil,2025,Legal,2023-06-20,
@@ -282,8 +282,8 @@ Chile,2018,No ban found,2018-06-30,2021-11-30
 Chile,2019,No ban found,2018-06-30,2021-11-30
 Chile,2020,No ban found,2018-06-30,2021-11-30
 Chile,2021,No ban found,2018-06-30,2021-11-30
-Chile,2022,Not known,,
-Chile,2023,Not known,,
+Chile,2022,No ban found,2021-12-01,2024-02-02
+Chile,2023,No ban found,2021-12-01,2024-02-02
 Chile,2024,Legal,2024-02-03,
 Chile,2025,Legal,2024-02-03,
 Chile,2026,Legal,2024-02-03,
@@ -462,7 +462,7 @@ Georgia,2018,No ban found,2017-12-20,2021-11-30
 Georgia,2019,No ban found,2017-12-20,2021-11-30
 Georgia,2020,No ban found,2017-12-20,2021-11-30
 Georgia,2021,No ban found,2017-12-20,2021-11-30
-Georgia,2022,Not known,,
+Georgia,2022,Restricted,2022-04-06,2022-12-31
 Georgia,2023,Legal,2023-01-01,
 Georgia,2024,Legal,2023-01-01,
 Georgia,2025,Legal,2023-01-01,
@@ -516,10 +516,10 @@ India,2018,Restricted,2018-04-06,2020-03-03
 India,2019,Restricted,2018-04-06,2020-03-03
 India,2020,No ban found,2020-03-04,2021-11-30
 India,2021,No ban found,2020-03-04,2021-11-30
-India,2022,Not known,,
-India,2023,Not known,,
-India,2024,Not known,,
-India,2025,Not known,,
+India,2022,No ban found,2021-12-01,2026-02-04
+India,2023,No ban found,2021-12-01,2026-02-04
+India,2024,No ban found,2021-12-01,2026-02-04
+India,2025,No ban found,2021-12-01,2026-02-04
 India,2026,No ban found,2026-02-05,2026-12-29
 Indonesia,2009,Not known,,
 Indonesia,2010,Not known,,
@@ -638,9 +638,9 @@ Kazakhstan,2014,Not known,,
 Kazakhstan,2015,Not known,,
 Kazakhstan,2016,Not known,,
 Kazakhstan,2017,Not known,,
-Kazakhstan,2018,Not known,,
-Kazakhstan,2019,Not known,,
-Kazakhstan,2020,Not known,,
+Kazakhstan,2018,Restricted,2018-02-14,2020-07-06
+Kazakhstan,2019,Restricted,2018-02-14,2020-07-06
+Kazakhstan,2020,Restricted,2018-02-14,2020-07-06
 Kazakhstan,2021,Banned to use or trade,2020-07-07,2023-03-31
 Kazakhstan,2022,Banned to use or trade,2020-07-07,2023-03-31
 Kazakhstan,2023,Restricted,2023-04-01,2026-01-17
@@ -764,7 +764,7 @@ Malaysia,2014,No ban found,2014-01-02,2018-06-30
 Malaysia,2015,No ban found,2014-01-02,2018-06-30
 Malaysia,2016,No ban found,2014-01-02,2018-06-30
 Malaysia,2017,No ban found,2014-01-02,2018-06-30
-Malaysia,2018,Not known,,
+Malaysia,2018,No ban found,2018-07-01,2019-01-14
 Malaysia,2019,Legal,2019-01-15,
 Malaysia,2020,Legal,2019-01-15,
 Malaysia,2021,Legal,2019-01-15,
@@ -965,8 +965,8 @@ Oman,2017,Not known,,
 Oman,2018,Not known,2017-12-12,2020-10-04
 Oman,2019,Not known,2017-12-12,2020-10-04
 Oman,2020,Not known,2017-12-12,2020-10-04
-Oman,2021,Not known,,
-Oman,2022,Not known,,
+Oman,2021,No ban found,2020-10-06,2023-06-05
+Oman,2022,No ban found,2020-10-06,2023-06-05
 Oman,2023,No ban found,2023-06-06,2025-01-16
 Oman,2024,No ban found,2023-06-06,2025-01-16
 Oman,2025,Not known,,
@@ -1246,13 +1246,13 @@ Turkey,2010,Not known,,
 Turkey,2011,Not known,,
 Turkey,2012,Not known,,
 Turkey,2013,Not known,,
-Turkey,2014,Not known,,
-Turkey,2015,Not known,,
-Turkey,2016,Not known,,
-Turkey,2017,Not known,,
-Turkey,2018,Not known,,
-Turkey,2019,Not known,,
-Turkey,2020,Not known,,
+Turkey,2014,No ban found,2014-02-01,2017-11-30
+Turkey,2015,No ban found,2014-02-01,2017-11-30
+Turkey,2016,No ban found,2014-02-01,2017-11-30
+Turkey,2017,No ban found,2014-02-01,2017-11-30
+Turkey,2018,Restricted,2017-12-01,2021-04-29
+Turkey,2019,Restricted,2017-12-01,2021-04-29
+Turkey,2020,Restricted,2017-12-01,2021-04-29
 Turkey,2021,Restricted,2021-04-30,2024-07-01
 Turkey,2022,Restricted,2021-04-30,2024-07-01
 Turkey,2023,Restricted,2021-04-30,2024-07-01
@@ -1326,8 +1326,8 @@ United Kingdom,2018,No ban found,2018-06-30,2021-11-30
 United Kingdom,2019,No ban found,2018-06-30,2021-11-30
 United Kingdom,2020,No ban found,2018-06-30,2021-11-30
 United Kingdom,2021,No ban found,2018-06-30,2021-11-30
-United Kingdom,2022,Not known,,
-United Kingdom,2023,Not known,,
+United Kingdom,2022,No ban found,2021-12-01,2023-10-07
+United Kingdom,2023,No ban found,2021-12-01,2023-10-07
 United Kingdom,2024,Legal,2023-10-08,
 United Kingdom,2025,Legal,2023-10-08,
 United Kingdom,2026,Legal,2023-10-08,
@@ -1338,11 +1338,11 @@ United States,2012,Not known,,
 United States,2013,Not known,,
 United States,2014,No ban found,2013-12-20,2015-12-02
 United States,2015,No ban found,2013-12-20,2015-12-02
-United States,2016,Not known,,
-United States,2017,Not known,,
-United States,2018,Not known,,
-United States,2019,Not known,,
-United States,2020,Not known,,
+United States,2016,No ban found,2015-12-03,2020-07-21
+United States,2017,No ban found,2015-12-03,2020-07-21
+United States,2018,No ban found,2015-12-03,2020-07-21
+United States,2019,No ban found,2015-12-03,2020-07-21
+United States,2020,No ban found,2015-12-03,2020-07-21
 United States,2021,Legal,2020-07-22,
 United States,2022,Legal,2020-07-22,
 United States,2023,Legal,2020-07-22,

@@ -18,7 +18,7 @@ Answered for 55 places. **Recommendation: a map, from 2018 on, with two layers:*
 | --- | --- | --- |
 | Every ban and every _legal_ rests on the law's own text, or says that it doesn't | Yes | The tier and reason in [status.csv](data/status.csv) |
 | No "implicit ban" is recorded as a ban without its own source | Yes | REPORT.md, "The 42 places" |
-| Years and countries for which a map is sound, with counts | Yes | For Bitcoin: 25 countries in 2018, 42 in 2021, 78 in 2026 |
+| Years and countries for which a map is sound, with counts | Yes | For Bitcoin: 45 countries and territories in 2018, 61 in 2021, 101 in 2026 |
 | The map meets the brief's ten points, seen in greyscale and colour-blind views | Yes | Both layers were seen in both. The colour-blind view is a simulation of green-blind sight |
 | Reuse terms checked | No | Below. The app carries no source's text, so it doesn't rest on them |
 

@@ -265,10 +265,14 @@ export const UNIT: Record<CurrencyId, number> = {
 	USDT: 25_000_000
 };
 
-/** So many symbols; `less` where it is under half of one's worth, and still gets one. */
-export function symbolsFor(asset: CurrencyId, amount: number): { count: number; less: boolean } {
-	const n = amount / UNIT[asset]!;
-	return n < 0.5 ? { count: 1, less: true } : { count: Math.round(n), less: false };
+/** How much of a symbol's worth one stands for, in quarters: a whole one is 4. */
+export type Quarters = 1 | 2 | 3 | 4;
+
+/** The symbols for an amount, to the nearest quarter: whole ones, then a shorter one for the rest. */
+export function symbolsFor(asset: CurrencyId, amount: number): Quarters[] {
+	const quarters = Math.max(1, Math.round((4 * amount) / UNIT[asset]!));
+	const rest = (quarters % 4) as 0 | Quarters;
+	return [...Array<Quarters>(Math.floor(quarters / 4)).fill(4), ...(rest ? [rest] : [])];
 }
 
 /** The first year an asset has on the map: one it had prices in by 1 July. */
