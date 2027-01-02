@@ -446,6 +446,62 @@ export const BEGINNINGS: Beginning[] = [
 		'Kashmir’s kings struck coins before 855, heavier copper ones among them. How many dinnāras those were isn’t settled.',
 		'in case the suggestion should prove correct that the Toramāṇa coins of circ. 110 grs. represent the Pūntshu of the earlier coinage.'
 	),
+	by(
+		'X-CNV',
+		'These are among the first coins of China. They took the shape of a farming tool. Cowrie shells and raw bronze had been paid before, but no rate between them and the coins is known.',
+		book(
+			'von-glahn-1996',
+			25,
+			'The earliest currencies issued by a ruling authority were made of bronze and cast in the shapes of spades and knives.'
+		)
+	),
+	by(
+		'X-CND',
+		'These are among the first coins of China, with the spades. They took the shape of a real knife. No rate between them and any earlier money is known.',
+		book(
+			'von-glahn-1996',
+			25,
+			'The earliest currencies issued by a ruling authority were made of bronze and cast in the shapes of spades and knives.'
+		),
+		book('peng-1994-early', 30, 'the system of knife-coins evolved from actual knives')
+	),
+	from(
+		'X-CNI',
+		'Silk and grain were paid in this region in the 9th and 10th centuries. When the sealed cloth took over isn’t settled. The one description of it is of the 1070s.',
+		'used in commercial transactions'
+	),
+	from(
+		'X-XAN',
+		'Assyria’s merchants had counted in silver before. Why this metal took its place isn’t known.',
+		'Its place as medium of exchange and value indicator is usually taken by another metal'
+	),
+	from(
+		'X-XAB',
+		'The first contract in bronze that survives is of 835 BCE. What was paid in the two centuries before isn’t known.',
+		'Bronze is attested as currency over a period of 48 years (835-788 BC)'
+	),
+	by(
+		'X-GBY',
+		'Northumbria kept its small pennies when the kingdoms to the south took up broad ones of silver. Its own slowly lost their silver, so no one rate joins them to the earlier pennies.',
+		read(
+			'Moore, L. (2025). PhD thesis on the pennies of Northumbria, University of York, §4',
+			'https://etheses.whiterose.ac.uk/id/eprint/38329/',
+			[
+				'In the late eighth century, all early medieval kingdoms who were using coinage, apart from Northumbria, shifted to a broad-flanned silver penny',
+				'In Northumbria, smaller silver pennies continued to be used as coinage, although intermittently produced.'
+			]
+		)
+	),
+	from(
+		'X-YED',
+		'Its first coins copied the owl of Athens, whose silver had come to Arabia through trade. No rate between the two is known.',
+		'issued crude bronze “owls” as early as the third century BCE'
+	),
+	from(
+		'X-MYT',
+		'A Chinese account of the early 15th century, soon after the sultanate began, has these blocks in use. No earlier money there is known.',
+		'In all their trading transactions they use these pieces of tin instead of money.'
+	),
 	from(
 		'X-XAS',
 		'Assyrians paid in bronze before copper, and for some years in both. What the bronze was worth in copper is not known.',

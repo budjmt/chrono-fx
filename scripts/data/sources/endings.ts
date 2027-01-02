@@ -19,6 +19,70 @@ interface Ending {
 
 export const ENDINGS: Ending[] = [
 	{
+		// R-175, these seven and X-MYT.
+		id: 'X-CNV',
+		text: 'Qin conquered these states one by one between 256 and 225 BCE. Its own round coin became the standard of the empire. No rate at which spades were exchanged for it is known.',
+		cites: [
+			book(
+				'von-glahn-1996',
+				25,
+				'eventually became the standard form of currency when Qin vanquished all of its rivals'
+			)
+		]
+	},
+	{
+		id: 'X-CND',
+		text: 'Qin conquered Yan in 222 BCE and Qi in 221. Its own round coin became the standard of the empire. No rate at which knives were exchanged for it is known.',
+		cites: [
+			book(
+				'von-glahn-1996',
+				25,
+				'eventually became the standard form of currency when Qin vanquished all of its rivals'
+			)
+		]
+	},
+	{
+		id: 'X-CNI',
+		text: 'No end is recorded. The years here are those about the one description, of the 1070s.',
+		cites: [held('X-CNI', 'used in commercial transactions')]
+	},
+	{
+		id: 'X-XAN',
+		text: 'No end is recorded: the period of the texts that show it closes in the 11th century BCE. When contracts are found again, from 835 BCE, they are paid in bronze.',
+		cites: [held('X-XAB', 'Bronze is attested as currency over a period of 48 years (835-788 BC)')]
+	},
+	{
+		id: 'X-XAB',
+		text: 'Nothing was exchanged for it. Copper by weight was paid beside it from 803 BCE, and bronze isn’t found in contracts after 788 BCE.',
+		cites: [held('X-XAB', 'Bronze is attested as currency over a period of 48 years (835-788 BC)')]
+	},
+	{
+		id: 'X-GBY',
+		text: 'Nothing is known to have been exchanged for them. Viking attacks and civil war were long thought to have stopped them about 867, but finds show that they were made and used into the late 870s.',
+		cites: [
+			held(
+				'X-GBY',
+				'production and circulation of Northumbrian pennies continued into the late 870s, a decade at least after it was assumed to have ceased.'
+			)
+		]
+	},
+	{
+		id: 'X-YED',
+		text: 'Its neighbour Himyar, which struck silver, conquered the kingdom about 300 CE. No exchange of the coins is recorded.',
+		cites: [
+			read(
+				'CoinWeek, Ancient Coinage of Yemen',
+				'https://coinweek.com/coinweek-ancient-coin-series-ancient-coinage-of-yemen/',
+				'until it was eventually absorbed by Himyar'
+			)
+		]
+	},
+	{
+		id: 'X-MYT',
+		text: 'The sultans’ own tin coins took their place, from about 1456 on the evidence of a dated one. No rate between block and coin is recorded.',
+		cites: [held('X-MYC', 'A hundred were worth eleven reis and four ceitis')]
+	},
+	{
 		// R-175.
 		id: 'X-XAS',
 		text: 'Nothing was exchanged for it: silver by weight took its place from the reign of Sargon II (722–705 BCE) on, and copper was paid now and then until the empire fell.',

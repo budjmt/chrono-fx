@@ -6015,6 +6015,12 @@ export const CONTEXT: Record<
 		context:
 			'The translator of Kashmir’s chronicle worked out what its sums of money meant, from the coins and from Abu’l-Fazl’s account of about 1595. The silver value of the kings’ coins rests on the ratio of copper to silver in Delhi’s coins of 1318, and that of the sultans’ on Abu’l-Fazl’s rate.'
 	},
+	'groeneveldt-tin': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'A translator’s collection of Chinese accounts of the region. One of the early fifteenth century gives the weight of Malacca’s tin blocks, and one of about a century later the price of tin there in silver. The two are joined here, so the value is rough.'
+	},
 	'radner-copper': {
 		group: 'fx',
 		tier: 'E',

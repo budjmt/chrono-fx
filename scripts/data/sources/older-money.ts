@@ -530,6 +530,141 @@ export const OLDER_MONEY: Currency[] = [
 		kind: 'national'
 	},
 	{
+		id: 'X-CNV',
+		name: 'Spade coin (Warring States)',
+		aliases: [
+			'spade',
+			'spade money',
+			'bu',
+			'布',
+			'布币',
+			'布幣',
+			'Zhou',
+			'Jin',
+			'Zhao',
+			'Wei',
+			'Han',
+			'Warring States'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// R-175: from the close of the Spring and Autumn period, as von Glahn dates these coins, to Qin’s conquest of Wei.
+		validFrom: -479,
+		validTo: -224,
+		kind: 'national',
+		unvalued: true
+	},
+	{
+		id: 'X-CND',
+		name: 'Knife coin (Warring States)',
+		aliases: ['knife', 'knife money', 'dao', '刀', '刀币', '刀幣', 'Qi', 'Yan', 'Warring States'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// R-175: to Qin’s conquest of Qi.
+		validFrom: -479,
+		validTo: -220,
+		kind: 'national',
+		unvalued: true
+	},
+	{
+		id: 'X-CNI',
+		name: 'Qocho sealed cloth',
+		aliases: [
+			'qamdu',
+			'quanpu',
+			'official cloth',
+			'cotton cloth',
+			'官布',
+			'Uyghur',
+			'Uighur',
+			'Qocho',
+			'Gaochang',
+			'Turfan'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// R-175: the years in which the map had this cloth as a note.
+		validFrom: 1001,
+		validTo: 1138,
+		kind: 'other',
+		unvalued: true
+	},
+	{
+		id: 'X-XAN',
+		name: 'Assyrian annaku (lead or tin)',
+		aliases: ['annaku', 'lead', 'tin', 'mina', 'Assyria', 'Assur', 'Middle Assyrian'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// R-175: the period of Rosa’s study, from the mid-14th to the 11th century BCE.
+		validFrom: -1349,
+		validTo: -1049,
+		kind: 'other',
+		unvalued: true
+	},
+	{
+		id: 'X-XAB',
+		name: 'Assyrian mina of bronze',
+		aliases: [
+			'mina',
+			'bronze mina',
+			'siparru',
+			'Assyria',
+			'Neo-Assyrian Empire',
+			'Nimrud',
+			'Kalhu'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// R-175: the first and last contracts in bronze, 835 and 788 BCE.
+		validFrom: -834,
+		validTo: -787,
+		kind: 'other',
+		unvalued: true
+	},
+	{
+		id: 'X-GBY',
+		name: 'Northumbrian penny (styca)',
+		aliases: ['styca', 'stycas', 'sceat', 'penny', 'Northumbria', 'York', 'Anglo-Saxon'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// R-175: after the early pennies the app values, to the last years Moore gives them.
+		validFrom: 791,
+		validTo: 878,
+		kind: 'national',
+		unvalued: true
+	},
+	{
+		id: 'X-YED',
+		name: 'Hadhramaut bronze coin',
+		aliases: ['Hadhramaut', 'Hadramawt', 'Hadramaut', 'Shabwa', 'Sumhuram', 'Khor Rori', 'Yemen'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// R-175: from the first bronze “owls” to the end of the kingdom on the map.
+		validFrom: -299,
+		validTo: 305,
+		kind: 'national',
+		unvalued: true
+	},
+	{
+		id: 'X-MYT',
+		name: 'Malacca tin block',
+		aliases: ['tin', 'tin block', 'Melaka', 'Malacca', 'Malaysia'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// R-175: to the first tin coins (X-MYC).
+		validFrom: 1402,
+		validTo: 1455,
+		kind: 'other'
+	},
+	{
 		id: 'X-XAS',
 		name: 'Assyrian mina of copper',
 		aliases: [
@@ -2031,6 +2166,40 @@ const INR_POINTS: Point[] = [
 		]
 	}
 ];
+/** R-175 (2027-01-02): money that was used, with no rate to other money found, and Malacca's tin. */
+const GLAHN_STATES = book('von-glahn-1996', 25, [
+	'Each of the seven major contending states of the Warring States period, as well as the nominally sovereign Zhou monarch, issued their own spade-shaped or knife-shaped currencies, often stamped with the name of the state.',
+	'These currencies attained wide circulation by 400 B.C.'
+]);
+const GROENEVELDT = (page: number, quote: string | string[]) =>
+	read(
+		`Groeneveldt, W. P. (1880). Notes on the Malay Archipelago and Malacca, p. ${page}`,
+		'https://archive.org/details/notes-on-the-malay-archipelago',
+		quote
+	);
+/** A block of 24 taels of 37.3 g is a catty and a half, and three catties were a mace of silver, 3.73 g. */
+const TIN_BLOCK = 3.73 / 2;
+const MYT_POINTS: Point[] = [
+	{
+		years: [1402, 1455],
+		grams: TIN_BLOCK,
+		low: 1,
+		high: TIN_BLOCK,
+		tier: 'E',
+		source: 'groeneveldt-tin',
+		how: 'One of the larger blocks, a catty and eight taels of tin. A Chinese account of about a century later puts three catties of tin at about a mace of silver, so half a mace: 1.87 g (derived). The smaller block, a catty and four taels, would be 1.55 g. A Portuguese price of about 1515 makes tin worth about half as much: a calain of barely 33 ounces at 11 réis and 4 ceitis, so about 1 g for the block (derived).',
+		cites: [
+			GROENEVELDT(124, [
+				'it is cast into small blocks weighing one catti eight taels or one catti four taels official weight',
+				'In all their trading transactions they use these pieces of tin instead of money.'
+			]),
+			GROENEVELDT(
+				126,
+				'in trading they use tin as their currency; three caties of this metal are about equal to one mace of silver'
+			)
+		]
+	}
+];
 /** A shekel, a 60th of a mina of about 500 g. */
 const SHEKEL = 500 / 60;
 const XAS_POINTS: Point[] = [
@@ -2581,6 +2750,7 @@ export const OLDER_SERIES: AncientSeries[] = [
 	{ id: 'X-XMD', hub: 'XAG', reach: 0, anchors: points('X-XMD', XMD_POINTS) },
 	{ id: 'X-XEK', hub: 'XAU', reach: 0, anchors: points('X-XEK', XEK_POINTS) },
 	{ id: 'X-INR', hub: 'XAG', reach: 0, anchors: points('X-INR', INR_POINTS) },
+	{ id: 'X-MYT', hub: 'XAG', reach: 0, anchors: points('X-MYT', MYT_POINTS) },
 	{ id: 'X-XAS', hub: 'XAG', reach: 0, anchors: points('X-XAS', XAS_POINTS) },
 	{ id: 'X-XBD', hub: 'XAG', reach: 0, anchors: points('X-XBD', XBD_POINTS) },
 	{ id: 'X-XSB', hub: 'XAG', reach: 0, anchors: points('X-XSB', XSB_POINTS) },
@@ -3102,6 +3272,104 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		STEIN(310, [
 			'100 sāsnūs = 1 lakh, which, according to the imperial estimate, is equal to one thousand dāms.',
 			'Forty dāms were in Akbar’s time equivalent to one rupee'
+		])
+	],
+	[
+		'X-CNV',
+		GLAHN_STATES,
+		book('peng-1994-early', 85, [
+			'Not only was money employed by merchants, it was also used for such everyday life activities as selling alcoholic beverages',
+			'If I were for no reason to obtain a hundred bundles of spades.'
+		]),
+		book('peng-1994-early', 86, [
+			'Knives and spades were merely the instruments circulated among the common people, and their use would not easily find reflection in the written sources.',
+			'At a price of 30 cash per picul, this could be sold for 1,350 cash.'
+		])
+	],
+	[
+		'X-CND',
+		GLAHN_STATES,
+		book('peng-1994-early', 87, [
+			'coins mainly served as tokens in the domain of the circulation of commodities',
+			'something called the knife and spade collection'
+		]),
+		book(
+			'peng-1994-early',
+			86,
+			'Knives and spades were merely the instruments circulated among the common people, and their use would not easily find reflection in the written sources.'
+		)
+	],
+	[
+		'X-CNI',
+		read(
+			'Mahmud al-Kashghari, Compendium of the Turkic Dialects (1070s), trans. Dankoff and Kelly, vol. I, p. 317',
+			'https://archive.org/details/CompendiumOfTheTurkicDialectsPart1-MahmudAl-Kashghari/page/n331',
+			[
+				'A piece of cloth, four cubits long and a span in breadth, sealed with the seal of the Uighur Khan, and used in commercial transactions',
+				'When it becomes worn it is patched, then washed and re-sealed; this occurs once every seven years.'
+			]
+		)
+	],
+	[
+		'X-XAN',
+		read(
+			'Rosa, D. F. (2011). Silver, annaku, and the question of currency and money in the Middle Assyrian period (XIV–XI century BC). Rivista di storia economica 1/2011, abstract',
+			'https://www.rivisteweb.it/doi/10.1410/34283',
+			[
+				'In the sources, either official or not, silver is seldom attested.',
+				'Its place as medium of exchange and value indicator is usually taken by another metal, called AN.NA/annaku in the cuneiform texts and to be probably identified with lead.'
+			]
+		),
+		read(
+			'The Code of the Assura, c. 1075 BCE, excerpts, §§ 7 and 50, Internet Ancient History Sourcebook, Fordham University',
+			'https://sourcebooks.fordham.edu/ancient/1075assyriancode.asp',
+			[
+				'If a woman bring her hand against a man, they shall prosecute her; 30 manas of lead shall she pay, 20 blows shall they inflict on her.',
+				'two talents of lead he shall pay.'
+			]
+		)
+	],
+	[
+		'X-XAB',
+		RADNER_1999(128, [
+			'Bronze is attested as currency over a period of 48 years (835-788 BC)',
+			'in texts from all sites where tablets dating from that period have been unearthed'
+		]),
+		RADNER_1999(
+			129,
+			'bronze is widely used as currency before and during the reign of Adad-nērārī III'
+		)
+	],
+	[
+		'X-GBY',
+		read(
+			'Moore, L. (2025). PhD thesis on the pennies of Northumbria, University of York, abstract and pp. 374–375',
+			'https://etheses.whiterose.ac.uk/id/eprint/38329/',
+			[
+				'There are no documents from the period that state what the value of a Northumbrian penny was, so there is no way of reliably knowing what their purchasing power might have been.',
+				'information from excavated and metal detected sites can show what kinds of places purchasing was potentially occurring.',
+				'production and circulation of Northumbrian pennies continued into the late 870s, a decade at least after it was assumed to have ceased.'
+			]
+		)
+	],
+	[
+		'X-YED',
+		read(
+			'Chiarantini, L. and Benvenuti, M. (2014). The Evolution of Pre-Islamic South Arabian Coinage: A Metallurgical Analysis of Coins Excavated in Sumhuram. Archaeometry, abstract (read through Crossref)',
+			'https://doi.org/10.1111/arcm.12036',
+			'Most of the investigated coins come from Sumhuram (Khor Rori, southern Oman), and were minted by the Hadramawt kingdom (fourth century BC to third century AD); only a few of them belong to the Himyarite kingdom’s coinage (first to fourth centuries AD).'
+		),
+		read(
+			'CoinWeek, Ancient Coinage of Yemen',
+			'https://coinweek.com/coinweek-ancient-coin-series-ancient-coinage-of-yemen/',
+			'The remote kingdom of Hadhramawt (or Hadramaut) in Yemen’s eastern desert had rich deposits of copper and issued crude bronze “owls” as early as the third century BCE'
+		)
+	],
+	[
+		'X-MYT',
+		GROENEVELDT(124, [
+			'after it has been melted, it is cast into small blocks weighing one catti eight taels or one catti four taels official weight',
+			'In all their trading transactions they use these pieces of tin instead of money.'
 		])
 	],
 	[

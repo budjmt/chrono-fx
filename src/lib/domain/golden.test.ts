@@ -7842,6 +7842,12 @@ describe('golden: old money for the map (R-166)', () => {
 		near(amount(run(100_000, 'X-INR', 1586, 'X-INM', 1586, 'cti')), 25, 0.05);
 		expect(silver(854).ok).toBe(false);
 	});
+	it('values Malacca’s block of tin at half a mace of silver (R-175)', () => {
+		const silver = (year: number) => run(100, 'X-MYT', year, 'XAG', year, 'cti');
+		for (const year of [1402, 1455]) expect(silver(year)).toMatchObject({ ok: true, tier: 'E' });
+		near(amount(silver(1420)) * 31.1034768, 186.5, 1e-4);
+		expect(silver(1401).ok).toBe(false);
+	});
 	it('values Assyria’s mina of copper at about a shekel of silver (R-175)', () => {
 		const silver = (year: number) => run(28, 'X-XAS', year, 'XAG', year, 'cti');
 		for (const year of [-802, -724, -608])
@@ -7862,6 +7868,21 @@ describe('golden: old money for the map (R-166)', () => {
 			expect(run(80, 'USD', 2020, 'X-CNS', -919, method)).toMatchObject(failure);
 		}
 		expect(run(80, 'X-CNS', -919, 'X-CNS', -919, 'itc')).toMatchObject({ ok: true, factor: 1 });
+		// And the seven of R-175
+		for (const [id, year] of [
+			['X-CNV', -300],
+			['X-CND', -300],
+			['X-CNI', 1070],
+			['X-XAN', -1100],
+			['X-XAB', -800],
+			['X-GBY', 840],
+			['X-YED', 100]
+		] as const)
+			expect(run(1, id, year, 'XAG', year, 'cti')).toMatchObject({
+				ok: false,
+				reason: 'no-value',
+				currency: id
+			});
 	});
 
 	it('has Japan’s coin at 2 kg of rice in 711, and 1/150 of that by about 850', () => {

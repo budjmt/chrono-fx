@@ -526,9 +526,13 @@ it('draws a unit of account over the countries that shared it', () => {
 	expect(names('X-TRR', 1977)).toHaveLength(10);
 	expect(Object.keys(map.notes).sort()).toEqual([
 		'X-BRC',
+		'X-CND',
+		'X-CNI',
+		'X-CNV',
 		'X-EUA',
 		'X-GBT',
 		'X-GBV',
+		'X-GBY',
 		'X-IDC',
 		'X-IDM',
 		'X-INR',
@@ -537,6 +541,7 @@ it('draws a unit of account over the countries that shared it', () => {
 		'X-KHM',
 		'X-KHT',
 		'X-MYC',
+		'X-MYT',
 		'X-NFC',
 		'X-PHK',
 		'X-PLE',
@@ -546,11 +551,14 @@ it('draws a unit of account over the countries that shared it', () => {
 		'X-USP',
 		'X-USR',
 		'X-UST',
+		'X-XAB',
+		'X-XAN',
 		'X-XAS',
 		'X-XEK',
 		'X-XHO',
 		'X-XOV',
 		'X-XSB',
+		'X-YED',
 		'XDR',
 		'XEU'
 	]);
@@ -745,8 +753,8 @@ it('has the coins of states that struck their own', () => {
 	expect(refs('X-INU', 1322)).not.toContain('h:Kakatiya Dynasty');
 	expect(refs('X-UAC', 1445)).toEqual(['r:UA-43']);
 	expect(refs('X-UAC', 1600)).toEqual(['h:Crimean Khanate']);
-	expect(stateNoteAt(map, 'h:Zhao', -300)?.text).toContain('spades');
-	expect(stateNoteAt(map, 'h:Qi', -300)?.text).toContain('knives');
+	expect(refs('X-CNV', -300)).toEqual(['h:Eastern Zhou', 'h:Han', 'h:Wei', 'h:Zhao']);
+	expect(refs('X-CND', -300)).toEqual(['h:Qi', 'h:Yan']);
 	expect(stateNoteAt(map, 'h:Satavahana Dynasty', 100)?.text).toContain('lead');
 	expect(stateNoteAt(map, 'h:Satavahana Dynasty', 150)).toBeUndefined();
 });
@@ -777,8 +785,8 @@ it('has Kashmir’s dinnāra to the Mughal conquest, Assyria’s copper, and din
 	expect(refs('X-INR', 1450)).toEqual(['h:Kashmiri Sultanate']);
 	expect(rough('X-INR', 1100)).toBe(true);
 	// Bronze came before the copper and has no rate; silver joined it under Sargon
-	expect(stateNoteAt(map, 'h:Neo-Assyrian Empire', -834)?.text).toContain('bronze');
-	expect(stateNoteAt(map, 'h:Neo-Assyrian Empire', -802)).toBeUndefined();
+	for (const year of [-834, -787]) expect(refs('X-XAB', year)).toEqual(['h:Neo-Assyrian Empire']);
+	for (const year of [-835, -786]) expect(refs('X-XAB', year)).toEqual([]);
 	expect(refs('X-XAS', -803)).toEqual([]);
 	for (const year of [-802, -724, -608])
 		expect(refs('X-XAS', year)).toEqual(['h:Neo-Assyrian Empire']);
@@ -890,8 +898,7 @@ it('has Cambodia’s own silver from 1595, after silver by weight (R-175)', () =
 
 it('says what Qocho used after silk, which has no value here', () => {
 	expect(refs('X-XSK', 1000)).toContain('h:Qocho Kingdom');
-	expect(stateNoteAt(map, 'h:Qocho Kingdom', 1000)).toBeUndefined();
-	for (const year of [1001, 1138]) expect(stateNoteAt(map, 'h:Qocho Kingdom', year)).toBeDefined();
+	for (const year of [1001, 1138]) expect(refs('X-CNI', year)).toEqual(['h:Qocho Kingdom']);
 });
 
 it('has early pennies about the North Sea until the broad ones, and metal for the Cholas and Funan', () => {
@@ -910,8 +917,8 @@ it('has early pennies about the North Sea until the broad ones, and metal for th
 		'h:Scandinavian minor kingdoms'
 	]);
 	expect(refs('X-XEP', 780)).toContain('h:Kingdom of East Anglia');
-	expect(stateNoteAt(map, 'h:Kingdom of Northumbria', 790)).toBeUndefined();
-	expect(stateNoteAt(map, 'h:Kingdom of Northumbria', 840)?.text).toContain('brass');
+	for (const year of [791, 840, 878])
+		expect(refs('X-GBY', year)).toEqual(['h:Kingdom of Northumbria']);
 	for (const year of [907, 984, 1018, 1118]) expect(refs('XAU', year)).toContain('h:Chola Empire');
 	for (const year of [906, 1000, 1119]) expect(refs('XAU', year)).not.toContain('h:Chola Empire');
 	for (const metal of ['XAU', 'XAG']) {
@@ -966,8 +973,8 @@ it('has money in Korea, the Pyu cities, Himyar and Bornu, and silver and gold fu
 	);
 	expect(refs('XAG', 1500)).toContain('h:Chámpa');
 	expect(refs('X-XAD', 950)).toContain('h:Sind-Habbari Dynasty');
-	expect(stateNoteAt(map, 'h:Sultanate of Malacca', 1420)?.text).toContain('tin');
-	expect(stateNoteAt(map, 'h:Sultanate of Malacca', 1456)).toBeUndefined();
+	expect(refs('X-MYT', 1420)).toEqual(['h:Sultanate of Malacca']);
+	expect(refs('X-MYT', 1456)).toEqual([]);
 	expect(refs('X-CNW', 950)).toContain('h:Liao Dynasty');
 	expect(refs('XAG', -1700)).toContain('h:Elam');
 	expect(refs('XAG', -600)).toContain('h:Median Kingdom');
@@ -1085,4 +1092,14 @@ it('keeps the money of a town or a province to its own part of today’s country
 	expect(refs('MXP', 1870).sort()).toEqual(
 		['h:Merina Kingdom', 'h:Mexico', 'h:Sultanate of Aceh', 't:GM', 't:SL'].sort()
 	);
+});
+
+it('has money with no known worth where it was used (R-175)', () => {
+	for (const year of [-479, -404]) expect(refs('X-CNV', year)).toContain('h:Jin');
+	for (const state of ['h:Zhao', 'h:Wei', 'h:Han']) expect(refs('X-CNV', -403)).toContain(state);
+	expect(refs('X-CNV', -224)).toEqual(['h:Wei']);
+	expect(refs('X-CND', -220)).toEqual(['h:Qi']);
+	for (const year of [-1349, -1049]) expect(refs('X-XAN', year)).toEqual(['h:Assyria']);
+	for (const year of [-299, 305]) expect(refs('X-YED', year)).toEqual(['h:Hadhramaut']);
+	expect(rough('X-CNV', -300)).toBe(true);
 });

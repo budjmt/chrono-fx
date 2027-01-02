@@ -1188,6 +1188,24 @@ export const ALSO: Record<
 		['h:Kashmir', 1294, 1343, true],
 		['h:Kashmiri Sultanate', 1344, 1586, true]
 	],
+	// Money with no rate found, and Malacca's tin ("Money without a value" in docs/research/m0-data-sources.md, R-175)
+	'X-CNV': [
+		['h:Eastern Zhou', -479, -255, true],
+		['h:Jin', -479, -404, true],
+		['h:Zhao', -403, -225, true],
+		['h:Wei', -403, -224, true],
+		['h:Han', -403, -230, true]
+	],
+	'X-CND': [
+		['h:Qi', -479, -220, true],
+		['h:Yan', -479, -222, true]
+	],
+	'X-CNI': [['h:Qocho Kingdom', 1001, 1138, true]],
+	'X-XAN': [['h:Assyria', -1349, -1049, true]],
+	'X-XAB': [['h:Neo-Assyrian Empire', -834, -787, true]],
+	'X-GBY': [['h:Kingdom of Northumbria', 791, 878, true]],
+	'X-YED': [['h:Hadhramaut', -299, 305, true]],
+	'X-MYT': [['h:Sultanate of Malacca', 1402, 1455, true]],
 	'X-XAS': [['h:Neo-Assyrian Empire', -802, -608, true]],
 	// Three sultanates' own coins ("The Malay sultanates" in docs/research/m0-data-sources.md, R-175)
 	'X-MYC': [['h:Sultanate of Malacca', 1456, 1511, true]],
@@ -2051,6 +2069,47 @@ export const AREA_NOTES: Record<CurrencyId, MapNote> = {
 		source: 'Stein, Kalhaṇa’s Rājataraṅgiṇī (1900), vol. II, pp. 308–328',
 		url: 'https://archive.org/details/dli.pahar.1528/page/n312'
 	},
+	'X-CNV': {
+		text: 'Many cities cast these bronze coins, in several shapes and sizes, and ordinary people used them. A peasant family’s budget ascribed to a minister of Wei counts grain at 30 cash a measure, but doesn’t name the coin. What they were worth in gold or silver isn’t known. The borders of these states are rough here: Wei’s later capital, Daliang, falls outside them.',
+		source:
+			'Peng Xinwei, A Monetary History of China, pp. 85–87, and von Glahn, Fountain of Fortune (1996), p. 25',
+		url: 'https://mabel.wwu.edu/do/ce6ce747-4d23-49a1-9107-247e9cb0d703'
+	},
+	'X-CND': {
+		text: 'Qi and Yan each cast bronze coins in the shape of a knife, of different kinds and weights. They were the money of ordinary people, and a philosopher of the time complains of levies taken in them. What they were worth in gold or silver isn’t known.',
+		source: 'Peng Xinwei, A Monetary History of China, pp. 85–87',
+		url: 'https://mabel.wwu.edu/do/ce6ce747-4d23-49a1-9107-247e9cb0d703'
+	},
+	'X-CNI': {
+		text: 'Cotton cloth bearing the khan’s seal was used in trade in the 11th century. Every seven years it was patched, washed and sealed again. Prices and taxes were counted in it, but what it was worth in silver or gold isn’t known.',
+		source: 'Mahmud al-Kashghari, tr. Dankoff and Kelly, I, p. 317',
+		url: 'https://archive.org/details/CompendiumOfTheTurkicDialectsPart1-MahmudAl-Kashghari/page/n331'
+	},
+	'X-XAN': {
+		text: 'Silver is seldom named in this period’s texts. Another metal, probably lead, usually took its place in payments and prices, and the laws set fines in it. What it was worth in silver then isn’t known.',
+		source: 'Rosa, on money in the Middle Assyrian period (2011)',
+		url: 'https://www.rivisteweb.it/doi/10.1410/34283'
+	},
+	'X-XAB': {
+		text: 'Contracts were paid in bronze by weight in 835–788 BCE, and in copper beside it from 803 BCE. What the bronze was worth in copper or silver isn’t known.',
+		source: 'Radner, Money in the Neo-Assyrian Empire (1999), pp. 128–129 and 139',
+		url: 'https://epub.ub.uni-muenchen.de/25070/'
+	},
+	'X-GBY': {
+		text: 'Northumbria’s small pennies held less and less silver, and in the 9th century they came to be of copper alloy. They have been dug up at monasteries, at York Minster and in Viking camps. No document says what one was worth.',
+		source: 'Moore, PhD thesis, University of York (2025), pp. 374–375',
+		url: 'https://etheses.whiterose.ac.uk/id/eprint/38329/'
+	},
+	'X-YED': {
+		text: 'The kingdom struck coins of bronze, some of them very large. Some have been dug up in its port of Sumhuram. What they were worth isn’t known.',
+		source: 'Chiarantini and Benvenuti (2014), and CoinWeek, Ancient Coinage of Yemen',
+		url: 'https://doi.org/10.1111/arcm.12036'
+	},
+	'X-MYT': {
+		text: 'The king’s officers had tin cast in blocks of two set weights, and people traded with them instead of money. Their worth in silver is reckoned from a price of tin there about a century later.',
+		source: 'Chinese accounts in Groeneveldt (1880), pp. 124 and 126',
+		url: 'https://archive.org/details/notes-on-the-malay-archipelago'
+	},
 	'X-XAS': {
 		text: 'Contracts from Nimrud, Nineveh and Assur set prices in copper by weight: a woman sold for 28 minas in 725 BCE, for example. Silver was paid beside it, and more often than copper from about 712 BCE.',
 		source:
@@ -2103,18 +2162,6 @@ export const NOT_THERE: { states: string[]; places: ShapeRef[] }[] = [
 	}
 ];
 
-const PENG_STATES = {
-	source: 'Peng Xinwei, A Monetary History of China, p. xxvi',
-	url: 'https://mabel.wwu.edu/do/ce6ce747-4d23-49a1-9107-247e9cb0d703'
-};
-const SPADES = {
-	text: 'It cast bronze coins in the shape of spades. What they were worth in silver or gold isn’t known.',
-	...PENG_STATES
-};
-const KNIVES = {
-	text: 'It cast bronze coins in the shape of knives. What they were worth in silver or gold isn’t known.',
-	...PENG_STATES
-};
 const LEAD = {
 	text: 'Its coins were mainly of lead and copper. What they were worth isn’t known.',
 	source: 'Wikipedia, Satavahana dynasty',
@@ -2153,25 +2200,7 @@ export const STATE_NOTES: Record<ShapeRef, StateNote[]> = {
 		}
 	],
 	// "Kashmir's dinnāra, Assyria's copper" there
-	'h:Neo-Assyrian Empire': [
-		{
-			from: -834,
-			to: -803,
-			text: 'Contracts were paid in bronze by weight, from 835 BCE at the latest. What it was worth in silver isn’t known.',
-			source: 'Radner, Money in the Neo-Assyrian Empire (1999), pp. 128–129 and 139',
-			url: 'https://epub.ub.uni-muenchen.de/25070/'
-		}
-	],
 	// Silk before this, and nothing that gives the cloth a value (R-175)
-	'h:Qocho Kingdom': [
-		{
-			from: 1001,
-			to: 1138,
-			text: 'Cotton cloth bearing the khan’s seal was used in trade in the 11th century. Every seven years it was patched, washed and sealed again. Prices and taxes were counted in it, but what it was worth in silver or gold isn’t known.',
-			source: 'Mahmud al-Kashghari, tr. Dankoff and Kelly, I, p. 317',
-			url: 'https://archive.org/details/CompendiumOfTheTurkicDialectsPart1-MahmudAl-Kashghari/page/n331'
-		}
-	],
 	'h:Scythia': [
 		{
 			from: -649,
@@ -2190,25 +2219,7 @@ export const STATE_NOTES: Record<ShapeRef, StateNote[]> = {
 			url: 'https://zh.wikisource.org/wiki/魏書/卷101'
 		}
 	],
-	'h:Kingdom of Northumbria': [
-		{
-			from: 791,
-			to: 865,
-			text: 'Its small pennies held less and less silver, and from about 837 they were of brass. What they were worth isn’t known.',
-			source: 'Moore, Coinage in 9th-century Northumbria (2025)',
-			url: 'https://etheses.whiterose.ac.uk/id/eprint/38329/'
-		}
-	],
 	// "Payment in coins, a twelfth round" there
-	'h:Sultanate of Malacca': [
-		{
-			from: 1402,
-			to: 1455,
-			text: 'Small blocks of tin, each of a set weight, were its money when a Chinese traveller described it in the early 15th century.',
-			source: 'Ma Huan, Yingya Shenglan (in Chinese)',
-			url: 'https://zh.wikisource.org/wiki/瀛涯勝覽'
-		}
-	],
 	'h:Tahirid Sultanate': [
 		{
 			from: 1459,
@@ -2237,15 +2248,6 @@ export const STATE_NOTES: Record<ShapeRef, StateNote[]> = {
 			url: 'https://web.archive.org/web/20240226014027/http://www.chinaknowledge.de/History/Zhou/zhou-econ-currency.html'
 		}
 	],
-	'h:Assyria': [
-		{
-			from: -1349,
-			to: -1049,
-			text: 'Silver is seldom named in this period’s texts. Another metal, probably lead, usually took its place in payments and prices.',
-			source: 'Rosa, on money in the Middle Assyrian period (2011)',
-			url: 'https://www.rivisteweb.it/doi/10.1410/34283'
-		}
-	],
 	// "The weak ones reviewed" there
 	'h:Avar Khaganate': [
 		{
@@ -2254,15 +2256,6 @@ export const STATE_NOTES: Record<ShapeRef, StateNote[]> = {
 			text: 'The Eastern Roman Empire paid the Avars millions of gold coins in these years, but fewer than a hundred have been found from their time. That they were spent as money here isn’t known.',
 			source: 'Bollók, A Century of Gold',
 			url: 'https://real.mtak.hu/138885/1/A%20Century%20of%20Gold.pdf'
-		}
-	],
-	'h:Hadhramaut': [
-		{
-			from: -299,
-			to: 305,
-			text: 'Its coins were of bronze, some of them very large. What they were worth isn’t known.',
-			source: 'CoinWeek, Ancient Coinage of Yemen',
-			url: 'https://coinweek.com/coinweek-ancient-coin-series-ancient-coinage-of-yemen/'
 		}
 	],
 	'h:Kazakh Khanate': [
@@ -2274,12 +2267,6 @@ export const STATE_NOTES: Record<ShapeRef, StateNote[]> = {
 			url: 'https://www.vostlit.info/Texts/rus7/Isfachani/text3.phtml'
 		}
 	],
-	// From the start of the Warring States, as Peng dates these coins
-	'h:Zhao': [{ from: -402, to: -225, ...SPADES }],
-	'h:Wei': [{ from: -402, to: -224, ...SPADES }],
-	'h:Han': [{ from: -402, to: -230, ...SPADES }],
-	'h:Qi': [{ from: -479, to: -220, ...KNIVES }],
-	'h:Yan': [{ from: -479, to: -222, ...KNIVES }],
 	'h:Satavahana Dynasty': [
 		{ from: 1, to: 124, ...LEAD },
 		{ from: 197, to: 223, ...LEAD }
@@ -2535,6 +2522,14 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 	'X-KHT': [['t:KH', 1847, null]],
 	'X-XEK': (['CN', 'KG', 'KZ'] as const).map((c) => [`t:${c}`, 1046, null]),
 	'X-INR': (['IN', 'PK'] as const).map((c) => [`t:${c}`, 855, null]),
+	'X-CNV': [['t:CN', -479, null]],
+	'X-CND': [['t:CN', -479, null]],
+	'X-CNI': [['t:CN', 1001, null]],
+	'X-XAN': (['IQ', 'SY'] as const).map((c) => [`t:${c}`, -1349, null]),
+	'X-XAB': (['IQ', 'SY'] as const).map((c) => [`t:${c}`, -834, null]),
+	'X-GBY': [['t:GB', 791, null]],
+	'X-YED': (['YE', 'OM'] as const).map((c) => [`t:${c}`, -299, null]),
+	'X-MYT': [['t:MY', 1402, null]],
 	'X-XAS': (['IQ', 'SY'] as const).map((c) => [`t:${c}`, -802, null]),
 	'X-XMD': [
 		['t:KZ', 1271, null],

@@ -8568,6 +8568,7 @@ P3 · Suited to: Claude Code · Origin: the user (2026-12-29), after R-166
 - **Done 2027-01-02, the twenty-fourth round:** gold, 1114–1395, and cowries, 1140–1439, in Orissa; cowries in Lavo, 1330–1394, and in Ayutthaya from 1352; ganza in Pegu from 1512; values for Bengal's cowrie in 1349 and 1512 and for ganza in 1512 ([evidence](m0-data-sources.md#orissa-lavo-and-pegu-and-early-values-of-cowries-2027-01-02-r-175)).
 - **Done 2027-01-02, the twenty-fifth round:** gold, 889–1349, and silver, 889–1439, at Angkor; gold in Orissa to 1406; dated sources for Aceh's dollars, which were the old Spanish coin ([evidence](m0-data-sources.md#gold-and-silver-at-angkor-and-firmer-sources-for-orissa-and-aceh-2027-01-02-r-175)).
 - **Done 2027-01-02, the twenty-sixth round:** two new currencies, Kashmir's dinnāra (855–1586) and Assyria's mina of copper (803–609 BCE), with values; dinars for the Ghurids from 1177 and the Rustamids from 894 ([evidence](m0-data-sources.md#kashmirs-dinnāra-assyrias-copper-and-dinars-at-ghazna-and-tahert-2027-01-02-r-175)).
+- **Done 2027-01-02, the twenty-seventh round:** the places marked off with a note were gone over again for money that was used but has no known value. Seven currencies without a rate, and Malacca's tin block with one; the Maya before 600 and Scythia looked at again and left ([evidence](m0-data-sources.md#money-without-a-value-2027-01-02-r-175)).
 - **Next, the largest first** (millions of km² times years, derived):
   - Pagan's silver before 1196 (79): Than Tun's thesis of 1955, on 1044–1287, is behind a bot check where it was found; nothing dated in Maung Wun or Aye Chan (read 2027-01-02).
   - Assyria's copper in silver, year by year: Fales, “Prices in Neo-Assyrian Sources” (_SAAB_ 10, 1996), and Müller (1997), neither found open; barley and the prices of people both give about a shekel the mina. A rate for its bronze, 835–788 BCE. Kashmir's coins before 855, in dinnāras, and a ratio of copper to silver from Kashmir itself before 1595. Gold dinars found at Tahert (Mahouz, 2024, and Ilisch, “The Coinage of the Rustamid State”, 2017, neither read).
@@ -8576,7 +8577,7 @@ P3 · Suited to: Claude Code · Origin: the user (2026-12-29), after R-166
   - Tin among the Ghuzz at Saqsin, about 1131–53 (al-Gharnati), and what his _danik_ was.
   - Kush (461) and the Indus (464): only if new evidence turns up.
   - The Maya before 600 (417): cacao and cloth. Baron's article of 2018 is still to be read.
-  - Scythia, 650–224 BCE (377, a note since 2027-01-01): Lucian's _Toxaris_, Khazanov, and what the arrowhead money was worth.
+  - Scythia, 650–224 BCE (377, a note since 2027-01-01): Khazanov, and what the arrowhead money was worth. _Toxaris_ was read on 2027-01-02 and has no payment among Scythians.
   - The Rouran, 402–422 and 515–554 (307, nothing in the southern histories); the Kazakhs, 1468–1599 (288): Ibn Ruzbihan shows trade only, and their laws, which reckon in sheep, can't be dated before Tauke (about 1680).
   - Alodia, 347–1506 (287): Welsby's reports on Soba and al-Aswani says nothing of its money (read 2027-01-01); Wadai before 1811; the Minaeans; the Lakhmids before 580 (110).
   - The Shan States before 1396 and in 1446–1563 (about 60).

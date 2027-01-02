@@ -4918,6 +4918,19 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/dli.pahar.1528/page/n312'
 		}
 	},
+	'groeneveldt-tin': {
+		id: 'groeneveldt-tin',
+		name: 'Groeneveldt (1880): Chinese accounts of Malacca’s tin',
+		url: 'https://archive.org/details/notes-on-the-malay-archipelago',
+		license: 'Public domain (published 1880)',
+		ref: {
+			type: 'book',
+			author: 'Groeneveldt, W. P.',
+			date: '1880',
+			title: 'Notes on the Malay Archipelago and Malacca, compiled from Chinese sources',
+			url: 'https://archive.org/details/notes-on-the-malay-archipelago'
+		}
+	},
 	'radner-copper': {
 		id: 'radner-copper',
 		name: 'Radner (2015): copper and silver in Assyria',

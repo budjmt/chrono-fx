@@ -113,7 +113,17 @@ describe('the committed summary', () => {
 		) as { currencies: { id: string; unvalued?: true }[] };
 		const unvalued = catalog.filter((c) => c.unvalued).map((c) => c.id);
 		// Known as money, with no rate found (R-178). Adding to this list needs the user's decision.
-		expect(unvalued).toEqual(['X-CNS']);
+		// The seven others were asked for and added on 2027-01-02 (R-175).
+		expect(unvalued.sort()).toEqual([
+			'X-CND',
+			'X-CNI',
+			'X-CNS',
+			'X-CNV',
+			'X-GBY',
+			'X-XAB',
+			'X-XAN',
+			'X-YED'
+		]);
 		for (const [id, s] of Object.entries(currencies))
 			expect(!!(s.prices.length || s.fx.length || Object.keys(s.goods ?? {}).length), id).toBe(
 				!unvalued.includes(id)
