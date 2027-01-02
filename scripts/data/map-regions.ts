@@ -444,6 +444,7 @@ export const REGIONS: Record<CurrencyId, string[]> = {
 	'X-BRP': ['BR-MA', 'BR-PI'],
 	'X-BRK': ['BR-PA'],
 	'X-MAI': ['US-MA'],
+	'X-USG': ['US-CA', 'US-MI'], // R-191: the states of the two prisons studied
 	'X-UST': ['US-WV', 'US-KY', 'US-VA', 'US-TN', 'US-AL'], // R-191: where the survey of 1934 compared store prices, without South Carolina
 	'X-PLE': ['PL-LD'], // R-191: the ghetto, a small part of the city
 	'X-USK': ['US-OH', 'US-IN'],
@@ -1943,6 +1944,11 @@ export const AREA_NOTES: Record<CurrencyId, MapNote> = {
 		source: 'Jayes and others (2023)',
 		url: 'https://doi.org/10.1093/ntr/ntac296'
 	},
+	'X-USG': {
+		text: 'Shown over the whole of California and Michigan, but used only inside prisons. The values come from one prison in each: San Quentin in 1966–68, and the State Prison of Southern Michigan in 1976–77. Prisoners elsewhere used cigarettes as money too.',
+		source: 'Davidson (1974), p. 119, and Kalinich (1980), p. 36',
+		url: 'https://archive.org/details/chicanoprisoners0000davi/page/119'
+	},
 	'X-USR': {
 		text: 'Shown over the whole United States, but used only inside federal prisons, and not in all of them. The values come from three: Fort Dix, one not named, and Morgantown.',
 		source: 'The Wall Street Journal, 2 October 2008',
@@ -1959,7 +1965,7 @@ export const AREA_NOTES: Record<CurrencyId, MapNote> = {
 		url: 'https://encyclopedia.ushmm.org/content/en/article/lodz'
 	},
 	'X-UST': {
-		text: 'Shown over the whole of five states where the survey of 1934 compared prices at company stores in or near coal districts: West Virginia, Kentucky, Virginia, Tennessee and Alabama. It visited five more states, Pennsylvania among them. The prices of 1890 and 1908 are from West Virginia only. Other states had company scrip too.',
+		text: 'Shown over the whole of five states where the survey of 1934 compared prices at company stores in or near coal districts: West Virginia, Kentucky, Virginia, Tennessee and Alabama. It visited five more states, Pennsylvania among them. The prices of 1890 and 1908 are from West Virginia only, and that of 1922 from Alabama. Other states had company scrip too.',
 		source: 'Monthly Labor Review, July 1935, pp. 50–51',
 		url: 'https://archive.org/details/sim_monthly-labor-review_1935-07_41_1'
 	},

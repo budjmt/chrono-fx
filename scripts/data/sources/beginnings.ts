@@ -1043,8 +1043,13 @@ export const BEGINNINGS: Beginning[] = [
 		'We can’t get dollars easily here, so we use stamps.'
 	),
 	from(
+		'X-USG',
+		'Prisoners used it beside dollars, which they weren’t allowed to hold.',
+		'Possession of cash (legal tender) is illegal inside.'
+	),
+	from(
 		'X-USR',
-		'What came before is not in the app: cigarettes were “the earlier gold standard” until federal prisons banned smoking in about 2004.',
+		'Cigarettes came before: they were “the earlier gold standard” until federal prisons banned smoking in about 2004. The app has values for them in two state prisons, up to 1977.',
 		'the cigarette pack, which was the earlier gold standard'
 	),
 	from(

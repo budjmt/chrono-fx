@@ -1522,6 +1522,12 @@ export const CONTEXT: Record<
 		context:
 			'Mackerel pouches and stamps as money in US federal prisons, 2004–25: what prisoners say each passed for among them, not the shop’s price.'
 	},
+	'us-prison-cigarettes': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Packs of cigarettes as money in two US state prisons, 1966–68 and 1976–77: what a carton passed for in cash among prisoners.'
+	},
 	'us-coal-scrip': {
 		group: 'fx',
 		tier: 'D',

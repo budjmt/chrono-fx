@@ -18,6 +18,7 @@ import {
 	STEARNS_1964
 } from './coal-scrip.js';
 import {
+	SAN_QUENTIN,
 	CAPSULE_DEBT,
 	CAPSULE_DIARY,
 	CAPSULE_MONEY,
@@ -281,6 +282,28 @@ const MEXICO_DOLLAR_1809 = read(
 
 export const NOTES: Note[] = [
 	// R-191
+	{
+		id: 'X-USG',
+		text: 'One pack, a tenth of a carton. The value is what it passed for in cash among prisoners in two state prisons, and no value was found for the years between. At San Quentin in the late 1960s packs served as coins and cartons as banknotes. One pack bought a shirt or a pair of trousers, and five a one-day shoe repair. Above about $100, cash was usual. The prison treated more than a few packs in hand as contraband. Cash was forbidden, but it passed from hand to hand. In federal prisons too cigarettes were money, until smoking was banned there in about 2004.',
+		cites: [
+			SAN_QUENTIN(114, [
+				'Packs of cigarettes are used by prisoners as coins',
+				'Possession of cash (legal tender) is illegal inside.',
+				'Normally, as the size of the transaction reaches about $100 or so, cigarettes are less likely to be used.'
+			]),
+			SAN_QUENTIN(140, [
+				'he buys shirts and pants for one package of cigarettes each',
+				'One-day service is available for 5 packs of cigarettes'
+			]),
+			SAN_QUENTIN(
+				113,
+				'any cigarettes in excess of the limit are considered contraband and are subject to confiscation by staff'
+			),
+			WSJ_2008(
+				"That's when federal prisons prohibited smoking and, by default, the cigarette pack, which was the earlier gold standard."
+			)
+		]
+	},
 	{
 		id: 'X-USR',
 		text: 'Mackerel took over from cigarettes when federal prisons banned smoking, about 2004. The value here is what a pouch passed for between prisoners, by their own accounts, not the shop’s price, which ran from about $1.00 to $1.40. A haircut was two in 2008, and washing a garment one in 2025. The prison service forbids such trade. Pouches are still in use, and 2025 is the last year with a value here.',

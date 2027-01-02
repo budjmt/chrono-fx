@@ -199,6 +199,11 @@ export const ENDINGS: Ending[] = [
 		cites: [wiki('Unidad de Valor Constante', 'and abolished with dollarization')]
 	},
 	{
+		id: 'X-USG',
+		text: 'It went on after 1977, the app’s last year with a value. Federal prisons banned smoking in about 2004, and mackerel took its place there.',
+		cites: [held('X-USR', 'the cigarette pack, which was the earlier gold standard')]
+	},
+	{
 		id: 'X-USP',
 		text: 'It may still be in use. The app’s last year for it is that of the last account found.',
 		cites: [held('X-USP', 'they are all prison currency that is the most commonly used')]

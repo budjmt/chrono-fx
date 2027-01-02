@@ -5,6 +5,7 @@
 import { IMMIGRATION_1911 } from './sources/coal-scrip.js';
 import { USHMM_RECEIPT } from './sources/ghetto-money.js';
 import {
+	SAN_QUENTIN,
 	CAPSULE_DIARY,
 	CAPSULE_MONEY,
 	MORGANTOWN,
@@ -888,6 +889,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-MBV': ['CA', 'US'], // the Hudson's Bay Company's lands and the Columbia (R-144)
 	'X-LBN': ['GB'], // R-147
 	'X-GBV': ['GB'], // R-191
+	'X-USG': ['US'], // R-191
 	'X-USR': ['US'], // R-191
 	'X-USP': ['US'], // R-191
 	'X-UST': ['US'], // R-191
@@ -19690,6 +19692,7 @@ export const FLAG_NOT_ICON = new Set(['SUR', 'X-SUB', 'X-SUL']);
 export const NO_FLAG: Record<string, string> = {
 	'X-PLE': 'imposed on people held in the ghetto, not Poland’s money nor Germany’s', // R-191
 	'X-GBV': 'what prisoners use among themselves, not the state’s money', // R-191
+	'X-USG': 'what prisoners use among themselves, not the state’s money', // R-191
 	'X-USR': 'what prisoners use among themselves, not the state’s money', // R-191
 	'X-USP': 'what prisoners use among themselves, not the state’s money', // R-191
 	'X-AUC': 'the British colony of New South Wales, not the Commonwealth of Australia',
@@ -19785,6 +19788,10 @@ export const ISSUED_BY: Record<string, { text: string; cites: Citation[] }> = {
 	'X-GBV': {
 		text: 'No one: sold by prison shops as a vape refill, and used as money by prisoners',
 		cites: [CAPSULE_MONEY]
+	},
+	'X-USG': {
+		text: 'No one: sold by prison shops to smoke, and used as money by prisoners',
+		cites: [SAN_QUENTIN(114, 'Packs of cigarettes are used by prisoners as coins')]
 	},
 	'X-USR': {
 		text: 'No one: sold by prison shops as food, and used as money by prisoners',
@@ -20408,6 +20415,11 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		position: 'after',
 		space: true,
 		cite: CAPSULE_DIARY('An innocent transaction would be a box (three vape caps) for a haircut.')
+	},
+	'X-USG': {
+		position: 'after',
+		space: true,
+		cite: SAN_QUENTIN(140, 'One-day service is available for 5 packs of cigarettes')
 	},
 	'X-USR': { position: 'after', space: true, cite: WSJ_2008('"A haircut is two macks,"') },
 	'X-USP': {
@@ -31374,6 +31386,11 @@ export const CITED_SYMBOLS: Record<
 		),
 		also: STAFFORD_2024('caps priced at £2.60'),
 		note: 'The word prisoners and their newspaper use for them.'
+	},
+	'X-USG': {
+		symbol: 'packs',
+		cite: SAN_QUENTIN(140, 'The charge for this service is 2 packs for each shirt'),
+		note: 'The word prisoners counted in, as a study of their trade writes it.'
 	},
 	'X-USR': {
 		symbol: 'macks',

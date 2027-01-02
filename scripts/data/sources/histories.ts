@@ -65,6 +65,8 @@ import { ERCKMANN, FALUS_MATHEWS, GODARD, LEARED, NASIRI, WINDUS } from './missi
 import { CHUMASH_TRADE, DENTALIUM_MONEY, DENTALIUM_STRINGS } from './american-goods-more.js';
 import { IMMIGRATION_1911, LETTER_1890, MLR_1935 } from './coal-scrip.js';
 import {
+	INMATE_ECONOMY,
+	SAN_QUENTIN,
 	CAPSULE_DIARY,
 	CAPSULE_TRIALS,
 	DULUTH,
@@ -228,6 +230,23 @@ const LUXEMBOURG_1940: Citation = {
 
 export const HISTORIES: History[] = [
 	// R-191
+	{
+		id: 'X-USG',
+		excerpts: [
+			en(
+				SAN_QUENTIN(114, [
+					'Although the denominations of cigarette monetary units do not directly accord with those of United States legal tender, the conversion is easily accomplished by prisoners.',
+					'Possession of cash (legal tender) is illegal inside.'
+				])
+			),
+			en(
+				INMATE_ECONOMY(
+					35,
+					'Thus green and cigarettes are the primary internal medium of exchange in the contraband market.'
+				)
+			)
+		]
+	},
 	{
 		id: 'X-USR',
 		excerpts: [

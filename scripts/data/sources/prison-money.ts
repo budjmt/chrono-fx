@@ -96,7 +96,34 @@ export const MORGANTOWN = account(
 	'https://bitcoinmagazine.com/culture/samourai-letter-2-notes-from-the-inside'
 );
 
+// ── State prisons of the United States ───────────────────────────────────────
+// Two studies, both in copyright, read in the previews of archive.org's own search (2027-01-02).
+export const SAN_QUENTIN = (page: number, quote: string | string[]) =>
+	read(
+		`Davidson, R. T. (1974). Chicano Prisoners: The Key to San Quentin. New York: Holt, Rinehart and Winston, p. ${page}`,
+		`https://archive.org/details/chicanoprisoners0000davi/page/${page}`,
+		quote
+	);
+export const INMATE_ECONOMY = (page: number, quote: string | string[]) =>
+	read(
+		`Kalinich, D. B. (1980). The Inmate Economy. Lexington, Mass.: Lexington Books, p. ${page}`,
+		`https://archive.org/details/inmateeconomy0000kali/page/${page}`,
+		quote
+	);
+
 export const PRISON_MONEY: Currency[] = [
+	{
+		id: 'X-USG',
+		name: 'Pack of cigarettes (US prisons)',
+		aliases: ['cigarette', 'cigarettes', 'smokes', 'carton', 'tobacco', 'prison', 'jail'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'americas',
+		// The first and last years with a value; they were money in prisons before and after.
+		validFrom: 1966,
+		validTo: 1977,
+		kind: 'private'
+	},
 	{
 		id: 'X-USR',
 		name: 'Mackerel pouch (US federal prisons)',
@@ -241,6 +268,51 @@ const RECALLED =
 	'The year is inferred from its 37-cent stamp, used until January 2006, and the new smoking ban.';
 const ONE_ACCOUNT =
 	'This is one prisoner’s account of one prison, and the value differed between prisons.';
+const ONE_PRISON =
+	'This is one study of one prison, and the value differed between prisons. Prisoners were not allowed cash, but it passed among them.';
+/** Packs to the dollar in cash, ten to the carton. */
+export const CIGARETTES = [
+	{
+		years: [1966, 1968] as [number, number],
+		value: 10 / 3.5,
+		low: 10 / 7,
+		high: 10 / 1.75,
+		tier: 'D' as const,
+		source: 'us-prison-cigarettes',
+		how: `At San Quentin, California, prisoners took a carton of ten packs as $3.50 in cash, the prison shop’s price too, so 35 cents a pack. A group of prisoners who held most of the money could push a carton to $7 or down to $1.75, which gives the range (derived). The author’s field work ran from June 1966 to 1968. ${ONE_PRISON}`,
+		cites: [
+			SAN_QUENTIN(119, [
+				'Normally, there is a definite exchange rate between cash and cigarette money.',
+				'ten cartons of cigarettes worth $3.50 a carton'
+			]),
+			SAN_QUENTIN(144, 'a pack of cigarettes (35 cents)'),
+			SAN_QUENTIN(120, 'now is worth only $1.75 when exchanged back into cash money'),
+			SAN_QUENTIN(114, 'Possession of cash (legal tender) is illegal inside.'),
+			SAN_QUENTIN(1, 'My field work among prisoners at San Quentin began in June 1966')
+		]
+	},
+	{
+		years: [1976, 1977] as [number, number],
+		value: 10 / 2.25,
+		low: 10 / 2.5,
+		high: 10 / 2,
+		tier: 'D' as const,
+		source: 'us-prison-cigarettes',
+		how: `At the State Prison of Southern Michigan $5 in cash bought two and a half cartons, and six ounces of liquor distilled in the prison sold for $5 or two cartons. So a carton was $2 to $2.50 and a pack 20 to 25 cents; the middle is used (derived). At the prison shop a carton cost $4, paid in the prison’s own scrip, which was worth about half as much as cash. The interviews were held from March 1976 to August 1977. ${ONE_PRISON}`,
+		cites: [
+			INMATE_ECONOMY(
+				36,
+				'Typically $5 green will buy 2½ cartons of cigarettes, a $10 value when bought with scrip at the resident store.'
+			),
+			read(
+				'Kalinich, D. B. (1978). An Empirical and Theoretical Economic Analysis of the Informal Prison Market System: The Inmate Economy. Dissertation, Michigan State University, p. 83',
+				'https://www.ojp.gov/pdffiles1/Digitization/49265NCJRS.pdf',
+				'Six ounces of this product sells for five dollars green or two cartons of cigarettes.'
+			),
+			INMATE_ECONOMY(7, 'The interviews took place between March 12, 1976, and August 19, 1977.')
+		]
+	}
+];
 /** Pouches to the dollar. */
 export const MACKEREL = [
 	{

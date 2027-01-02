@@ -2531,16 +2531,33 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2027-01-01'
 		}
 	},
+	'us-prison-cigarettes': {
+		id: 'us-prison-cigarettes',
+		name: 'Studies of San Quentin (1966–68) and Southern Michigan (1976–77): cigarettes as money in prison',
+		url: 'https://archive.org/details/chicanoprisoners0000davi',
+		license:
+			'Single figures and short quotations from books in copyright, read in previews on archive.org',
+		ref: {
+			type: 'book',
+			author: 'Davidson, R. T.',
+			date: '1974',
+			title: 'Chicano Prisoners: The Key to San Quentin, with Kalinich (1980) named at its value',
+			publisher: 'Holt, Rinehart and Winston',
+			url: 'https://archive.org/details/chicanoprisoners0000davi',
+			retrieved: '2027-01-02'
+		}
+	},
 	'us-coal-scrip': {
 		id: 'us-coal-scrip',
-		name: 'Reports on US company scrip: what it sold for in cash, 1890, about 1908 and 1934',
+		name: 'Reports on US company scrip: what it sold for in cash, 1890, about 1908, 1922 and 1934',
 		url: 'https://archive.org/details/sim_monthly-labor-review_1935-07_41_1',
-		license: 'Public domain: works of the US government of 1911 and 1935, and a letter of 1890',
+		license:
+			'Public domain: works of the US government of 1911, 1935 and 1936, and a letter of 1890',
 		ref: {
 			type: 'article',
 			author: 'United States Bureau of Labor Statistics',
 			date: '1935-07',
-			title: 'Company Stores and the Scrip System, with two earlier sources named at their values',
+			title: 'Company Stores and the Scrip System, with the other sources named at their values',
 			container: 'Monthly Labor Review',
 			volume: '41(1)',
 			pages: '45–53',

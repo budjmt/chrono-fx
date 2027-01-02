@@ -22,6 +22,13 @@ export const FISHBACK_1986 = (quote: string | string[]) =>
 		'https://www.cambridge.org/core/journals/journal-of-economic-history/article/abs/did-coal-miners-owe-their-souls-to-the-company-store-theory-and-evidence-from-the-early-1900s/F576B08F8DB66BDFBBA7D4E346B97873',
 		quote
 	);
+/** Quotes the US Coal Commission's report of 1925, Part III, pp. 1319–1320, which was not found. */
+export const NRA_1936 = (page: number, quote: string | string[]) =>
+	read(
+		`National Recovery Administration (1936). Report of the Committee on the Economic and Social Implications of the Company Store and Scrip System, Work Materials no. 4, p. ${page}`,
+		'https://archive.org/details/workmaterials04unit',
+		quote
+	);
 /** Scrip before the first price and after the last. */
 export const FRICK_1874 = read(
 	'Frick & Co., bill for one dollar in goods at its store at Broadford, Pennsylvania, 1874 (Wikimedia Commons, public domain)',
@@ -87,6 +94,23 @@ export const SCRIP_PRICES = [
 				'In some cases individuals, saloons, and independent storekeepers buy the scrip at from 65 to 85 per cent of its face value'
 			),
 			FISHBACK_1986('In West Virginia in 1908 some')
+		]
+	},
+	{
+		years: [1922, 1922] as [number, number],
+		value: 1 / 0.85,
+		low: 1 / 0.9,
+		high: 1 / 0.8,
+		tier: 'D' as const,
+		source: 'us-coal-scrip',
+		how: `In Alabama in late 1922 the US Coal Commission found scrip cashed between paydays at 10 percent off at two mines, and at 20 percent off by one company’s storekeeper, so for 80 to 90 cents; the middle is used (derived). Its report is read as a federal report of 1936 quotes it. ${TYPICAL}`,
+		cites: [
+			NRA_1936(32, 'The discount rate between pay days was said to be 10 per cent.'),
+			NRA_1936(33, 'practice of discounting at 20 per cent'),
+			NRA_1936(
+				31,
+				'The field work for this part of the study was conducted in the latter part of 1922.'
+			)
 		]
 	},
 	{

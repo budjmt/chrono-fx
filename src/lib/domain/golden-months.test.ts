@@ -200,13 +200,13 @@ describe('golden: months', () => {
 			near(amount(at('X-RUP', when)), perYen, 1e-3);
 	});
 
-	it('the Łódź ghetto mark, March to May 1942 (Dobroszycki, pp. 140, 161, 173; Trunk, pp. 123, 143)', () => {
+	it('the Łódź ghetto mark, March to May 1942 (Dobroszycki, pp. 140, 161, 173; Trunk, pp. 123, 143; Rosenfeld, p. 56)', () => {
 		const at = (when: string) => run(1, `X-DER@${when}`, `X-PLE@${when}`, 'cti');
-		// May is the mean of 8, 10, 7 and 3.
+		// May is the mean of 8, 10, 7, 4 and 3.
 		for (const [when, marks] of [
 			['1942-03', 3],
 			['1942-04', 4],
-			['1942-05', 7]
+			['1942-05', 6.4]
 		] as const) {
 			near(amount(at(when)), marks, 1e-3);
 			expect(at(when), when).toMatchObject({ tier: 'D' });

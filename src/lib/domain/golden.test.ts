@@ -452,10 +452,11 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 	});
 
 	it('a dollar of US coal scrip at what it sold for in cash, not its face', () => {
-		// 25 cents off in 1890; 65 to 85 percent about 1908; a loss of 15 to 25 percent in 1934.
+		// 25 cents off in 1890; 65 to 85 percent about 1908; 10 and 20 percent off in 1922; a loss of 15 to 25 percent in 1934.
 		for (const [y, usd] of [
 			[1890, 0.75],
 			[1908, 0.75],
+			[1922, 0.85],
 			[1934, 0.8]
 		] as const) {
 			near(of('X-UST', y, 'USD'), usd, 1e-4);
@@ -492,6 +493,22 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 			expect(run(1, id, y, 'USD', y, 'cti'), `${id} ${y}`).toMatchObject({ ok: true, tier });
 		for (const id of ['X-USR', 'X-USP'])
 			expect(run(1, id, 2003, 'USD', 2003, 'cti').ok).toBe(false);
+	});
+
+	it('a pack of cigarettes at what it passed for in cash in two US prisons (Davidson, p. 119; Kalinich 1980, p. 36, and 1978, p. 83)', () => {
+		// $3.50 a carton; $5 for two and a half cartons, or for two.
+		for (const [y, usd] of [
+			[1966, 0.35],
+			[1968, 0.35],
+			[1976, 0.225],
+			[1977, 0.225]
+		] as const) {
+			near(of('X-USG', y, 'USD'), usd, 1e-4);
+			expect(run(1, 'X-USG', y, 'USD', y, 'cti'), `${y}`).toMatchObject({ ok: true, tier: 'D' });
+		}
+		// Two prisons' prices aren't joined.
+		for (const y of [1965, 1969, 1975, 1978])
+			expect(run(1, 'X-USG', y, 'USD', y, 'cti').ok, `${y}`).toBe(false);
 	});
 
 	it('a vape capsule at the prison shop’s price, a third of a box', () => {
