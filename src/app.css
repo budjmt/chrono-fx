@@ -43,17 +43,17 @@
 	--riel: 'Riel Beside Figures';
 	--serif:
 		'Newsreader', var(--riel), 'Currency Signs', 'Iowan Old Style', 'Palatino Linotype', Georgia,
-		serif, 'East Asian Signs';
+		serif, 'Last Signs';
 	--font:
 		'IBM Plex Sans', var(--riel), 'Currency Signs', system-ui, -apple-system, 'Segoe UI', Roboto,
-		sans-serif, 'East Asian Signs';
+		sans-serif, 'Last Signs';
 	/*
 	 * Codes, years and rates: the UI's sans with fixed-width digits (set where --mono is used),
 	 * rather than a third typeface.
 	 */
 	--mono:
 		'IBM Plex Sans', var(--riel), 'Currency Signs', system-ui, -apple-system, 'Segoe UI', Roboto,
-		sans-serif, 'East Asian Signs';
+		sans-serif, 'Last Signs';
 	--badge-l: 0.5;
 	--ice: #fbfeff;
 	--water: #c3d9ea;

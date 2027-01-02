@@ -11,6 +11,9 @@ Copyright 2022 The Noto Project Authors (https://github.com/notofonts/cuneiform)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/egyptian-hieroglyphs)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/tibetan)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thaana)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/devanagari)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/kannada)
+Copyright 2023 The Noto Project Authors (https://github.com/notofonts/kawi)
 Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source': Noto Sans JP and KR
 Copyright 2013 Google LLC (https://github.com/googlefonts/noto-emoji)
 Copyright 2017 IBM Corp. with Reserved Font Name "Plex": derived.woff2, made from its
@@ -27,7 +30,9 @@ U+13132 and U+13216 from Noto Sans Egyptian Hieroglyphs, and signs-emoji.woff2 U
 U+1F41A, U+1F4FF, U+1F404, U+1F402, U+1FAD8, U+1F35A, U+1F411, U+1F40E, U+1F33F, U+1FAB5, U+1F9F5, U+1F9C2, U+1F33D, U+1FA93, U+1F98C
 and U+1F9AA from Noto Emoji; signs-han.woff2 holds 15 characters of Noto Sans JP and
 signs-hangul.woff2 2 of Noto Sans KR; signs-tibetan.woff2 holds U+0F44, U+0F4A, U+0F58, U+0F66 and U+0FB2 from
-Noto Serif Tibetan, and signs-thaana.woff2 U+0783, U+078A, U+0794, U+07A7, U+07A8 and U+07AA from Noto Sans Thaana). Modified: in currency-signs.woff2 the som sign (U+20C0) is scaled up uniformly to capital height, as in the
+Noto Serif Tibetan, and signs-thaana.woff2 U+0783, U+078A, U+0794, U+07A7, U+07A8 and U+07AA from Noto Sans Thaana;
+signs-devanagari.woff2 holds 19 characters of Noto Sans Devanagari, signs-kannada.woff2 U+0C97 from Noto Sans Kannada,
+and signs-kawi.woff2 U+11F2A and U+11F34 from Noto Sans Kawi). Modified: in currency-signs.woff2 the som sign (U+20C0) is scaled up uniformly to capital height, as in the
 official sign of the National Bank of the Kyrgyz Republic; Noto draws it at x-height.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

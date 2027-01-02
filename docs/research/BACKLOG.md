@@ -4740,6 +4740,27 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
     (nomisma.org/query, no robots.txt) holds 97,501 of its objects, under the ODbL. A search there for Honduras, Costa Rica or San José
     found none, so it does not help with the reales. To use the API itself, the society's permission is needed (OUTREACH.md).
 
+- **2027-01-01 by Claude Code (sixth pass):** seven more codes have a sign; 121 have none. All seven were on the third pass's lists of
+  coins and handwriting "expected to keep no sign": published inscriptions and accounts do have short forms. Each was read on the page image.
+  - **From inscriptions:** X-INU and X-INY `ಗ` ("ga 738", Belur 107 of 1273; "ga 5", Belur 28 of 1556, also Belur 31, "ga 25"), from
+    _Epigraphia Carnatica_ V; X-INV `द्र` (the Siyadoni stone, 912–913: वराहद्र १३५०); X-INC `द्र` (Sanchor, 1288; also Bhinmal, 1249,
+    "द्र १५", same volume, n77); X-XMA `𑼪𑼴`, "mā" (the Mantyasih plates of 907: "pirak mā 5"). All stand before the figure.
+    The Carnatica and Sarkar's _Corpus_ print Roman letters, so the letter shapes are the script's, not read on a stone or plate. A
+    photograph showing `ga` or `mā` would settle them.
+  - **From print and accounts:** X-PLK `gr.` (Kraków's accounts for 1390, "XX gr."); X-DEF `pf.` (the city's price list for
+    apothecaries, 1656, with columns "Güld. | Kr. | pf.").
+  - **Fonts:** signs-devanagari, signs-kannada and signs-kawi, in the last family of the stacks, which is now called "Last Signs" (it was
+    "East Asian Signs"). signs-devanagari holds every Devanagari letter of the catalogue, and a test keeps it so.
+  - **Looked at without result:** X-ING: the Baigram plate (Gupta year 128) shortens only its land measures and writes dīnāra in full
+    (`in.ernet.dli.2015.56981` n119–n120), and the Damodarpur plates show only the full word in the text layer. X-XLP: the text layers of the Paris ordinances of 1499 and
+    1649, the _Grand coustumier_ of 1536 and the city council's registers from 1499 have "parisis" in full or nothing.
+    X-CZG: no "gr." in the text layers of four volumes of Bohemian and Moravian charters and church accounts; Kraków's books write "gr. prg.", which is not Bohemian
+    writing. X-XRP: Ragusa's statutes give no short form in the text layer. _Historical Inscriptions of Gujarat_ 3: none found.
+    archive.org has no Bulgarian daily of 1962–1999.
+  - **Leads:** X-ATP: Lower Austria's toll tariff of 1681 (`10487989bsb`) has columns "fl. ß. pf.", with no pound among them.
+    X-NPM: a set of dated legal documents (`collection-of-legal-nepalese-documents-item-count-`) writes the mohar short; nepalica.hadw-bw.de
+    disallows all robots, so don't use it. X-XFF: Ghaligai's _Pratica d'arithmetica_ (1548 and 1552, `bub_gb_RtpztA72NS0C`), printed after the florin's last year here.
+
 <a id="r-058"></a>
 
 ### R-058 · Pre-decimal subdivisions and former country names

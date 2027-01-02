@@ -277,7 +277,7 @@
 /* Chinese, Japanese and Korean units' signs (the bolt's 匹, the cowrie's 貝, the koku's 石, the yuan's 圓, the won's 원), from
    Noto Sans JP and KR, for devices without such a font. Its own family, last in the app's stacks. */
 @font-face {
-	font-family: 'East Asian Signs';
+	font-family: 'Last Signs';
 	font-style: normal;
 	font-display: swap;
 	font-weight: 100 900;
@@ -287,12 +287,40 @@
 		U+91D1, U+9320, U+95DC;
 }
 @font-face {
-	font-family: 'East Asian Signs';
+	font-family: 'Last Signs';
 	font-style: normal;
 	font-display: swap;
 	font-weight: 100 900;
 	src: url('../assets/fonts/signs-hangul.woff2') format('woff2');
 	unicode-range: U+C6D0, U+D658;
+}
+/* The dramma's द्र, with every Devanagari letter the catalogue has (रु, नेपाली रुपैयाँ), so that no word is set in two fonts;
+   the gadyana's and the Vijayanagara pagoda's ಗ; and the Javanese massa's Kawi 𑼪𑼴. From Noto Sans. */
+@font-face {
+	font-family: 'Last Signs';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('../assets/fonts/signs-devanagari.woff2') format('woff2');
+	unicode-range:
+		U+0901, U+090F, U+0915, U+0924, U+0926, U+0928, U+092A, U+092D, U+092F, U+0930, U+0932, U+093E,
+		U+0940-0942, U+0947-0948, U+094B, U+094D;
+}
+@font-face {
+	font-family: 'Last Signs';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('../assets/fonts/signs-kannada.woff2') format('woff2');
+	unicode-range: U+0C97;
+}
+@font-face {
+	font-family: 'Last Signs';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('../assets/fonts/signs-kawi.woff2') format('woff2');
+	unicode-range: U+11F2A, U+11F34;
 }
 /* The Sri Lankan rupee's රු (Sinhala ra with u). */
 @font-face {

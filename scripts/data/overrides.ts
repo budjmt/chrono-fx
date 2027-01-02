@@ -16513,6 +16513,76 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		)
 	},
 	// R-057
+	'X-INU': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Epigraphia Carnatica V: Inscriptions in the Hassan District (1902), Belur 107, Saka 1195 (1273), p. 168; the text in Roman letters',
+			'https://archive.org/details/epigraphia_carnatica_vol5_mysouoft/page/n253',
+			'gadyâṇa êḷu-nûṟa-mûvatt-eṇṭu ga 738'
+		)
+	},
+	// R-057
+	'X-INY': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Epigraphia Carnatica V: Inscriptions in the Hassan District (1902), Belur 28, Saka 1478 (1556), p. 121; the text in Roman letters',
+			'https://archive.org/details/epigraphia_carnatica_vol5_mysouoft/page/n200',
+			'ghaṭi ga 5 ayidu-varaha'
+		)
+	},
+	// R-057
+	'X-INV': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Epigraphia Indica I (1892), the Siyadoni stone inscription, p. 175, line 19, an entry of Samvat 969 (912–913)',
+			'https://archive.org/details/in.ernet.dli.2015.56636/page/n203',
+			'वराहद्र १३५०'
+		)
+	},
+	// R-057
+	'X-INC': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Epigraphia Indica XI (1911–12), the Sanchor stone inscription of Samvat 1345 (1288), p. 59, line 8',
+			'https://archive.org/details/in.ernet.dli.2015.56660/page/n79',
+			'वीस॰ द्र ८ अष्ट'
+		)
+	},
+	// R-057
+	'X-XMA': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Sarkar, Corpus of the Inscriptions of Java II (Calcutta, 1972), the copper-plates of Mantyasih I, Saka 829 (907), p. 67, line 19; the text in Roman letters',
+			'https://archive.org/details/sarkar-1972-inscriptions-java-ii/page/n38',
+			'pirak mā 5'
+		)
+	},
+	// R-057
+	'X-PLK': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Najstarsze księgi i rachunki miasta Krakowa (Kraków, 1878), the city’s accounts for 1390, p. 228',
+			'https://archive.org/details/najstarszeksiegi12piek/page/n571',
+			'Item XX gr. pro X ollis vini datis duci Rathborensi'
+		)
+	},
+	// R-057
+	'X-DEF': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Reformation oder Ernewerte Ordnung deß Heyl. Reichs Statt Franckfurt am Mayn (Frankfurt: Götz, 1656), the apothecaries’ prices, p. 91, the heads of the money columns',
+			'https://archive.org/details/b33479641/page/n110',
+			'Güld. | Kr. | pf.'
+		)
+	},
+	// R-057
 	'X-XTB': {
 		position: 'before',
 		space: true,
@@ -19228,6 +19298,76 @@ export const CITED_SYMBOLS: Record<
 			'大壹貫文省'
 		),
 		note: 'The plate’s own value, one guan (string) of cash. Its characters are cut in reverse, to print the right way round.'
+	},
+	// R-057
+	'X-INU': {
+		symbol: 'ಗ',
+		cite: read(
+			'Epigraphia Carnatica V: Inscriptions in the Hassan District (1902), Belur 107, Saka 1195 (1273), p. 168; the text in Roman letters',
+			'https://archive.org/details/epigraphia_carnatica_vol5_mysouoft/page/n253',
+			'gadyâṇa êḷu-nûṟa-mûvatt-eṇṭu ga 738'
+		),
+		note: '“Ga” for gadyāṇa, before the figure: this inscription writes the sum in words, then shortened. The edition prints the Kannada inscriptions in Roman letters; the app writes the syllable in Kannada script.'
+	},
+	// R-057
+	'X-INY': {
+		symbol: 'ಗ',
+		cite: read(
+			'Epigraphia Carnatica V: Inscriptions in the Hassan District (1902), Belur 28, Saka 1478 (1556), p. 121; the text in Roman letters',
+			'https://archive.org/details/epigraphia_carnatica_vol5_mysouoft/page/n200',
+			'ghaṭi ga 5 ayidu-varaha'
+		),
+		note: '“Ga”, from gadyāṇa, still stood before sums in varahas: “ga 5, five varahas”. The edition prints the Kannada inscriptions in Roman letters; the app writes the syllable in Kannada script.'
+	},
+	// R-057
+	'X-INV': {
+		symbol: 'द्र',
+		cite: read(
+			'Epigraphia Indica I (1892), the Siyadoni stone inscription, p. 175, line 19, an entry of Samvat 969 (912–913)',
+			'https://archive.org/details/in.ernet.dli.2015.56636/page/n203',
+			'वराहद्र १३५०'
+		),
+		note: '“Dra” for dramma, here of the ādivarāha kind, before the figure. The edition prints it in modern Nagari letters.'
+	},
+	// R-057
+	'X-INC': {
+		symbol: 'द्र',
+		cite: read(
+			'Epigraphia Indica XI (1911–12), the Sanchor stone inscription of Samvat 1345 (1288), p. 59, line 8',
+			'https://archive.org/details/in.ernet.dli.2015.56660/page/n79',
+			'वीस॰ द्र ८ अष्ट'
+		),
+		note: '“Dra” for dramma, before the figure. The inscription is from Sanchor in Marwar, just north of Gujarat, and counts in Vīsalapriya drammas; no Gujarat inscription with the short form has been read yet.'
+	},
+	// R-057
+	'X-XMA': {
+		symbol: '𑼪𑼴',
+		cite: read(
+			'Sarkar, Corpus of the Inscriptions of Java II (Calcutta, 1972), the copper-plates of Mantyasih I, Saka 829 (907), p. 67, line 19; the text in Roman letters',
+			'https://archive.org/details/sarkar-1972-inscriptions-java-ii/page/n38',
+			'pirak mā 5'
+		),
+		note: '“Mā” for māṣa (massa), before the figure: “silver, mā 5”. The plates are in Old Javanese script (Kawi), in which the app writes the syllable; the edition prints it in Roman letters.'
+	},
+	// R-057
+	'X-PLK': {
+		symbol: 'gr.',
+		cite: read(
+			'Najstarsze księgi i rachunki miasta Krakowa (Kraków, 1878), the city’s accounts for 1390, p. 228',
+			'https://archive.org/details/najstarszeksiegi12piek/page/n571',
+			'Item XX gr. pro X ollis vini datis duci Rathborensi'
+		),
+		note: 'From grossus, as the city’s accounts wrote it after the figure.'
+	},
+	// R-057
+	'X-DEF': {
+		symbol: 'pf.',
+		cite: read(
+			'Reformation oder Ernewerte Ordnung deß Heyl. Reichs Statt Franckfurt am Mayn (Frankfurt: Götz, 1656), the apothecaries’ prices, p. 91, the heads of the money columns',
+			'https://archive.org/details/b33479641/page/n110',
+			'Güld. | Kr. | pf.'
+		),
+		note: 'The city’s price list for its apothecaries gives gulden, kreuzer and pfennigs in columns with these heads: a Loth of linseed cost 2 pf.'
 	},
 	// R-057
 	'X-XTB': {

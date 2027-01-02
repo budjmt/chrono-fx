@@ -488,6 +488,13 @@ describe('golden: older sub-unit systems (R-074, 2026-12-11)', () => {
 describe('older currencies’ signs, from writing of their own years (CITED_SYMBOLS)', () => {
 	it('quote a document of the time', () => {
 		const signs = {
+			'X-INU': 'ಗ',
+			'X-INY': 'ಗ',
+			'X-INV': 'द्र',
+			'X-INC': 'द्र',
+			'X-XMA': '𑼪𑼴',
+			'X-PLK': 'gr.',
+			'X-DEF': 'pf.',
 			'X-TZZ': 'Rs.',
 			'X-UAN': 'карб.',
 			'X-LRL': '$',

@@ -100,6 +100,30 @@ describe('the app’s own sign fonts', () => {
 	});
 });
 
+// A letter missing from the small font would be set in another one, in the middle of its word.
+it('the Devanagari sign font has every Devanagari letter of the catalogue', () => {
+	const css = readFileSync(new URL('../../src/lib/styles/fonts.css', import.meta.url), 'utf8');
+	const face = css.split('@font-face').find((f) => f.includes('signs-devanagari'))!;
+	const has = /unicode-range:([^;]+);/
+		.exec(face)![1]!
+		.split(',')
+		.map((r) => r.trim().slice(2).split('-'))
+		.map(([a, b]) => [parseInt(a!, 16), parseInt(b ?? a!, 16)] as const);
+	const catalog = readFileSync(
+		new URL('../../static/data/core/catalog.json', import.meta.url),
+		'utf8'
+	);
+	const letters = [...new Set(catalog.match(/[\u0900-\u097f]/g))];
+	expect(letters).toContain('द');
+	for (const ch of letters) {
+		const code = ch.codePointAt(0)!;
+		expect(
+			has.some(([a, b]) => code >= a && code <= b),
+			ch
+		).toBe(true);
+	}
+});
+
 // Faces of one family that differ in weight or width compete: the browser takes the nearest and leaves
 // the others' letters to the next font. Alike, they share the characters out by unicode-range.
 it('the faces of each text font have the same weights and widths', () => {
