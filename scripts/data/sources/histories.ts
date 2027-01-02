@@ -9230,16 +9230,40 @@ export const HISTORIES: History[] = [
 					'The first Liberian dollar was issued in 1847. It was initially pegged to the US dollar at par. Several fiscal crises during the nineteenth century compelled Liberia to supplement the coins with a paper currency which lost value against the US dollar.'
 				)
 			),
+			// Wikipedia has the British West African pound from 1907 to 1935; its coins came only after 1912, and the
+			// British coins were withdrawn in 1942–43 (Gardner; R-203).
 			en(
-				wiki(
-					'Liberian dollar',
-					'And circulated alongside the US dollar until 1907, when Liberia adopted the British West African pound, which was pegged to sterling.'
+				book(
+					'gardner-liberia-2014',
+					19,
+					'almost entirely British Gold and Silver Coin, which has displaced Liberian coin, the minting of which ceased some years ago'
+				)
+			),
+			en(
+				book(
+					'gardner-liberia-2014',
+					23,
+					'the people did not want any coins bearing the description “British West Africa” in Liberia. They do not mind the imperial coins so much, but they strongly objected to the Colonial coins'
+				)
+			),
+			en(
+				book(
+					'gardner-liberia-2014',
+					24,
+					'By the end of the War, WACB coins were accepted in payment of customs duties, alongside imperial silver'
+				)
+			),
+			en(
+				book(
+					'gardner-liberia-2014',
+					31,
+					'British coins would be redeemed in U.S. dollars at the rate of $4.00 to the pound. They could also be used to pay ‘taxes and other public obligations’ up to 30 June 1943.'
 				)
 			),
 			en(
 				wiki(
 					'Liberian dollar',
-					'United States currency replaced the British West African pound in Liberia in 1935. Starting in 1937, Liberia issued its own coins which circulated alongside US currency.'
+					'Starting in 1937, Liberia issued its own coins which circulated alongside US currency.'
 				)
 			),
 			en(

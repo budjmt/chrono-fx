@@ -85,6 +85,14 @@ const GARBLED: Record<string, [garbled: string | RegExp, right: string][]> = {
 	'Uzbekistani sum': [
 		[' The Government replaced the Soviet Ruble with the Sum at par on 16 July 1994.', ' […]']
 	],
+	// Liberia went to sterling itself; West African coins came only after 1912 (Gardner 2014; R-203).
+	'Liberian dollar': [
+		[
+			', when Liberia adopted the British West African pound, which was pegged to sterling.',
+			' […].'
+		],
+		[' United States currency replaced the British West African pound in Liberia in 1935.', ' […]']
+	],
 	// The denier parisis was struck after Louis IX, by Philip IV and Charles V among others (2026-12-29).
 	'Livre parisis': [
 		[/ Louis IX ceased minting the Paris livre but it continued[^.]*\./, ' […]'],

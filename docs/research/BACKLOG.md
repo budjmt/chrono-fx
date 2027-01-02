@@ -9102,20 +9102,19 @@ P2 · Suited to: Claude Code · Origin: [R-205](#r-205), 2027-01-02 · No brief
 The app's rates and ratios for these are right. But its built text (`static/data/core/details.json`, 2027-01-02) still has the wrong sentence, in an article's lead, a quotation or an extra passage.
 Two are in `history.json` as well.
 
-| Currency       | The sentence                                                                     | What it should be                               | [Log](SOURCE-ERRATA.md) |
-| -------------- | -------------------------------------------------------------------------------- | ----------------------------------------------- | ----------------------- |
-| `X-NFP`        | "was equal to sterling" (lead)                                                   | £120 to £100 sterling                           | WP-15                   |
-| `TPE`          | "5.6 escudos = 1 pataca", "between 1959 and 1976" (lead)                         | 6.25, from 1960                                 | WP-11                   |
-| `ILS`          | "in use since 1 January 1986" (lead)                                             | 4 September 1985, which the page quotes too     | WP-13                   |
-| `X-SKS`        | 11.62 from "1 October 1940" (lead)                                               | from 4 April 1939                               | WP-19                   |
-| `X-UZV`        | "issued until 1873" (lead)                                                       | silver struck until 1892                        | WP-24                   |
-| `X-XBH`        | "instead of 4.8 grams" (quotation)                                               | at most 4.45 g                                  | WP-14                   |
-| `X-VNH`        | "1 1951 đồng = 100 1946 đồng" (extra)                                            | 10                                              | WP-23                   |
-| `BGO`, `BGM`   | 143.25 leva in March 1947; 9.52 in 1957 (quotations)                             | 286.50; 6.80 to 1961                            | WP-18, WP-28            |
-| `LRD`, `X-LRL` | "adopted the British West African pound" (quotation, extra, and the link's note) | sterling coin; [R-203](#r-203) is on it         | WP-2                    |
-| `MAD`          | "16 October 1960" (quotation)                                                    | a disagreement: the link's note already says so | WP-29                   |
+| Currency     | The sentence                                             | What it should be                               | [Log](SOURCE-ERRATA.md) |
+| ------------ | -------------------------------------------------------- | ----------------------------------------------- | ----------------------- |
+| `X-NFP`      | "was equal to sterling" (lead)                           | £120 to £100 sterling                           | WP-15                   |
+| `TPE`        | "5.6 escudos = 1 pataca", "between 1959 and 1976" (lead) | 6.25, from 1960                                 | WP-11                   |
+| `ILS`        | "in use since 1 January 1986" (lead)                     | 4 September 1985, which the page quotes too     | WP-13                   |
+| `X-SKS`      | 11.62 from "1 October 1940" (lead)                       | from 4 April 1939                               | WP-19                   |
+| `X-UZV`      | "issued until 1873" (lead)                               | silver struck until 1892                        | WP-24                   |
+| `X-XBH`      | "instead of 4.8 grams" (quotation)                       | at most 4.45 g                                  | WP-14                   |
+| `X-VNH`      | "1 1951 đồng = 100 1946 đồng" (extra)                    | 10                                              | WP-23                   |
+| `BGO`, `BGM` | 143.25 leva in March 1947; 9.52 in 1957 (quotations)     | 286.50; 6.80 to 1961                            | WP-18, WP-28            |
+| `MAD`        | "16 October 1960" (quotation)                            | a disagreement: the link's note already says so | WP-29                   |
 
-- **Check first** which of these a page shows, and whether R-203 has settled Liberia.
+- **Check first** which of these a page shows. Liberia's (WP-2) was settled by R-203: Gardner's passages take its place.
 - **Accept when:** each is left out (`GARBLED` in `build-details.ts`), or stands beside a line that corrects it, as Luxembourg's does.
 
 <a id="r-205"></a>

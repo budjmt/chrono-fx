@@ -349,7 +349,7 @@ export const GAP_LINKS: GapLink[] = [
 		book('gardner-liberia-2014', 15, 'greater demand for pounds, shillings'),
 		book('gardner-liberia-2014', 19, 'almost entirely British Gold and Silver Coin'),
 		book('gardner-liberia-2014', 23, 'strongly objected to the Colonial coins'),
-		wiki('Liberian dollar', 'until 1907, when Liberia adopted the British West African pound')
+		wiki('Liberian dollar', 'circulated alongside the US dollar until 1907')
 	),
 	stated(
 		'X-SOL',
