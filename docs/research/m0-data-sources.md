@@ -8036,7 +8036,8 @@ Nothing in the data has changed. The choice is the user's ([R-198](BACKLOG.md#r-
 - **B's cost:** the prices of 1170 and 1176 are dropped. Byzantine, Egyptian and Seljuk money of 1157–1176 would be measured in English wheat, a fifth as dear as theirs, as it already is from 1177. The hyperpyron of 1170 goes from $51 to $461, against $314 in 1180 either way.
 - **B joins two regions** over 1074–1156 (E): Miletos in 1073 (15 g) and England in 1157 (12.3 g). Without the join those years have no result.
 - **Not found:** Farmer's prices ("Some price fluctuations in Angevin England", 1956) in an open copy; a wheat price for 1100–1176 from Genoa or Sicily.
-  <a id="the-gold-cruzado-of-14961521-and-the-tical-of-16881690-2027-01-02-r-195-r-196"></a>
+
+<a id="the-gold-cruzado-of-14961521-and-the-tical-of-16881690-2027-01-02-r-195-r-196"></a>
 
 ## The gold cruzado of 1496–1521, and the tical of 1688–1690 (2027-01-02, R-195, R-196)
 

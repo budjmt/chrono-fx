@@ -4940,7 +4940,7 @@ test checks that each holds every letter of its script in the catalogue.
   p. 74): "ordeo den. I, sigalo den. II". It replaces `denarii`.
 - **A better date:** dirham of Córdoba (X-XCO): Lavoix lists coins of 775 to 781 as the same type as that of 767, so the legend falls within the
   app's years.
-- **In the coin's own script:** Carthaginian shekel (X-TNC) `𐤔𐤒𐤋`; Lycian stater (X-XLC) `𐊀𐊅𐊀`, the word *ada*, though which coin it was isn't said;
+- **In the coin's own script:** Carthaginian shekel (X-TNC) `𐤔𐤒𐤋`; Lycian stater (X-XLC) `𐊀𐊅𐊀`, the word _ada_, though which coin it was isn't said;
   Western Satraps drachm (X-XWS) `𑀓𑀸𑀳𑀸𑀧𑀡` and punch-marked kārṣāpaṇa (X-INA) `𑀓𑀸𑀳𑀸𑀧𑀦𑀸`, each spelt as its inscription has it; Gupta dinar (X-ING)
   `𑀤𑀻𑀦𑀸𑀭`, whose plate writes a later Brahmi than the font draws.
 - **A letter on the coin:** South Arabian silver unit (X-YES) `𐩬`. Hill leaves open whether it names the value or a mint. The Qatabanian word
