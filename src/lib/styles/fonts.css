@@ -196,16 +196,16 @@
 	src: url('../assets/fonts/signs-latin.woff2') format('woff2');
 	unicode-range: U+0292, U+2114;
 }
-/* Ancient units' signs and the metals': the drachma's 𐅂 (and 𐅻, accepted when typed), the nomisma's (solidus's) 𐆎, the
+/* Ancient units' signs and the metals': the drachma's 𐅂 (and 𐅻, accepted when typed) and Roman Egypt's 𐆌, the nomisma's (solidus's) 𐆎, the
    denarius's 𐆖 and gold's ☉ from Noto Sans Symbols 2, silver's ☽ from Noto Sans Symbols (few
-   devices have a font for the first four). */
+   devices have a font for the first five). */
 @font-face {
 	font-family: 'Currency Signs';
 	font-style: normal;
 	font-display: swap;
 	font-weight: 100 900;
 	src: url('../assets/fonts/signs-symbols-2.woff2') format('woff2');
-	unicode-range: U+10142, U+1017B, U+1018E, U+10196, U+2609;
+	unicode-range: U+10142, U+1017B, U+1018C, U+1018E, U+10196, U+2609;
 }
 @font-face {
 	font-family: 'Currency Signs';
@@ -428,7 +428,7 @@
  * The cedi's is used everywhere, over the Noto subset's slanted one (a later face wins where
  * ranges overlap). The others stand for ordinary characters ($ as the cifrão, "IS" as the old
  * shekel's sign, 🫘 as the Matrícula's load of cacao, 𓄲 + joiner + 𓈖 as the deben's stacked group, "Mk." as Lübeck's
- * mark, "Marck" as the Danish one, "δραχ" as Roman Egypt's drachma), so only a currency that says so uses them (Currency.drawn, `.drawn-sign`).
+ * mark, "Marck" as the Danish one), so only a currency that says so uses them (Currency.drawn, `.drawn-sign`).
  */
 @font-face {
 	font-family: 'Currency Signs';
@@ -447,6 +447,6 @@
 	font-weight: 100 900;
 	src: url('../assets/fonts/derived.woff2') format('woff2');
 	unicode-range:
-		U+0024, U+002E, U+0049, U+004D, U+0053, U+0061, U+0063, U+006B, U+0072, U+03B1, U+03B4, U+03C1,
-		U+03C7, U+27E0, U+8C9D, U+1FAD8, U+13132, U+13216, U+13430;
+		U+0024, U+002E, U+0049, U+004D, U+0053, U+0061, U+0063, U+006B, U+0072, U+27E0, U+8C9D, U+1FAD8,
+		U+13132, U+13216, U+13430;
 }

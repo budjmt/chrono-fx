@@ -16,8 +16,6 @@
  *   no character for the city's own joined sign, so the text stays "Mk." when copied (lubeckMark);
  * - the Danish mark, as a ligature of "Marck" (the word as printed in its time), after a
  *   Copenhagen book of 1576, as Unicode has no character for it (danish-mark.ts);
- * - Roman Egypt's drachma, as a ligature of "δραχ" (its scribes' short form), after a papyrus of 183 CE,
- *   as Unicode has no character for it (egyptian-drachma.ts);
  * - the cowrie's character 貝 (U+8C9D) as Western Zhou bronzes write it, from the public-domain drawing on
  *   Wikimedia Commons, "貝-bronze.svg" (zhouCowrie);
  * - Ether's sign, for ⟠ (U+27E0), as Unicode has no character for it (etherSign);
@@ -34,7 +32,6 @@ import opentype, { type Path } from 'opentype.js';
 import subsetFont from 'subset-font';
 import { CACAO_FILE, cacaoBale } from './cacao-bale.js';
 import { danishMark } from './danish-mark.js';
-import { egyptianDrachma } from './egyptian-drachma.js';
 import { commonsOriginal } from './sources/wikimedia.js';
 
 const require = createRequire(import.meta.url);
@@ -664,7 +661,6 @@ export async function buildDerivedFont(
 	const cowrie = zhouCowrie(zhouCowrieSvg);
 	const bale = await cacaoBale(cacaoDrawing);
 	const danish = danishMark();
-	const drachma = egyptianDrachma();
 	const notdef = new opentype.Glyph({
 		name: '.notdef',
 		advanceWidth: 600,
@@ -758,22 +754,7 @@ export async function buildDerivedFont(
 		}),
 		// The rest of the letters of "Marck", which the ligature below replaces.
 		...['a', 'r', 'c'].map(letterOf),
-		new opentype.Glyph({ name: 'danishMark', advanceWidth: danish.advance, path: danish.path }),
-		// The letters of "δραχ", blank, as only the ligature below uses them.
-		...['δ', 'ρ', 'α', 'χ'].map(
-			(letter) =>
-				new opentype.Glyph({
-					name: `uni0${letter.codePointAt(0)!.toString(16).toUpperCase()}`,
-					unicode: letter.codePointAt(0)!,
-					advanceWidth: 0,
-					path: new opentype.Path()
-				})
-		),
-		new opentype.Glyph({
-			name: 'egyptianDrachma',
-			advanceWidth: drachma.advance,
-			path: drachma.path
-		})
+		new opentype.Glyph({ name: 'danishMark', advanceWidth: danish.advance, path: danish.path })
 	];
 	const font = new opentype.Font({
 		familyName: 'Chrono Derived Signs',
@@ -793,10 +774,8 @@ export async function buildDerivedFont(
 	font.substitution.add('liga', { sub: [16, 17, 18], by: 14 });
 	// "Marck" → the Danish mark.
 	font.substitution.add('liga', { sub: [16, 20, 21, 22, 17], by: 23 });
-	// "δραχ" → Roman Egypt's drachma.
-	font.substitution.add('liga', { sub: [24, 25, 26, 27], by: 28 });
 	const otf = Buffer.from(font.toArrayBuffer());
-	return subsetFont(otf, '$₵ISMk.arcδραχ🫘⟠🐾貝\u{13132}\u{13430}\u{13216}', {
+	return subsetFont(otf, '$₵ISMk.arc🫘⟠🐾貝\u{13132}\u{13430}\u{13216}', {
 		targetFormat: 'woff2',
 		keepFeatures: ['liga', 'ss01']
 	});

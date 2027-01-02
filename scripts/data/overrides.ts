@@ -21175,8 +21175,6 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 	'X-EGR': {
 		position: 'before',
 		space: true,
-		drawn:
-			'The drachma’s sign as Roman Egypt’s scribes wrote it before a figure, one stroke like an S, drawn after a tax receipt of 183 CE. Unicode has no character for it, so the text underneath is “δραχ”, the scribes’ short form of the word',
 		cite: read(
 			'BGU XV 2501 (Berlin, P. 25524), receipts for the beer tax, Bakchias, 183 CE, line 6; photograph by the Ägyptisches Museum und Papyrussammlung, Staatliche Museen zu Berlin',
 			'https://berlpap.smb.museum/05304/',
@@ -24657,9 +24655,9 @@ export const CITED_SYMBOLS: Record<
 	},
 	// R-057
 	'X-EGR': {
-		symbol: 'δραχ',
+		symbol: '𐆌',
 		cite: read(
-			'BGU XV 2501 (Berlin, P. 25524), receipts for the beer tax, Bakchias, 183 CE, line 12, with the word shortened and then the sign; photograph and text by the Ägyptisches Museum und Papyrussammlung, Staatliche Museen zu Berlin',
+			'BGU XV 2501 (Berlin, P. 25524), receipts for the beer tax, Bakchias, 183 CE, line 12, with the sign before the figure; photograph and text by the Ägyptisches Museum und Papyrussammlung, Staatliche Museen zu Berlin',
 			'https://berlpap.smb.museum/05304/',
 			'κε δραχ(μὰς) τέσ(σαρας), (γίνονται) (δραχμαὶ) δ'
 		),
@@ -24675,7 +24673,7 @@ export const CITED_SYMBOLS: Record<
 				'δραχμή (Roman)'
 			)
 		],
-		note: 'Scribes in Roman Egypt wrote a sign like an S before the figure, which editors print as “(δραχμαί)”. It has no character in Unicode, so the app draws it over “δραχ”, their short form of the word.'
+		note: 'Scribes in Roman Egypt wrote a sign like an S before the figure, which editors print as “(δραχμαί)”. The character 𐆌, the Greek sinusoid sign, has the same curve. Its proposal to Unicode gives the drachma among its meanings.'
 	},
 	// R-057
 	'X-XMS': {

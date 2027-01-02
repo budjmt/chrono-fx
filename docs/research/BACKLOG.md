@@ -4983,8 +4983,8 @@ Checked and left as they were:
 
 **2027-01-02 by Claude Code (seventeenth pass): a drachma for Roman Egypt, and the Merovingian solidus.** 68 of 871 currencies still have no sign (two were added the same day).
 
-- **Roman Egyptian drachma (X-EGR), drawn over `δραχ`.** The S-shaped stroke that earlier passes left out because Unicode lacks it. Kenyon (_Palaeography of Greek Papyri_,
-  p. 154) lists it among the Roman signs; the Ptolemaic one is 𐅂. Drawn (`scripts/data/egyptian-drachma.ts`) after BGU XV 2501 of 183 CE, line 6. BGU XV 2539 (149–151) and
+- **Roman Egyptian drachma (X-EGR) `𐆌`** (first drawn over `δραχ`, changed later the same day; see below). The S-shaped stroke that earlier passes left out because Unicode lacks it. Kenyon (_Palaeography of Greek Papyri_,
+  p. 154) lists it among the Roman signs; the Ptolemaic one is 𐅂. It is in BGU XV 2501 of 183 CE, line 6. BGU XV 2539 (149–151) and
   BGU III 791 (205–206) have the same sign. "δραχ" is the scribes' short form, clear in line 12 of BGU XV 2501. The Berlin museum's site (berlpap.smb.museum) gives the photographs.
 - **Merovingian solidus (X-XMS) `sol.`**, in the will of Ermintrude on papyrus. Tardif took it for an original of 700. It is a copy of the will's own time (Barbier), and Laporte
   puts the will between 590 and 630/645.
@@ -5013,7 +5013,7 @@ Later that day, after the user asked for a more standard drachma sign:
 - **Roman Egypt's drachma has a Unicode character: 𐆌 (U+1018C, GREEK SINUSOID SIGN)**, added in 2014. This corrects the notes above and of 2026-12-21, which say that none matches. The chart says only that it "designates year", but
   the papyrologists' proposal ([L2/12-034](https://www.unicode.org/wg2/docs/n4194.pdf), p. 2) says it "can have a variety of other meanings, including the drachma", and dates it from 30 BCE. F. W. G. Foat, "Sematography of the Greek
   Papyri", _Journal of Hellenic Studies_ 22 (1902), p. 157, prints the same curve, "used alone before numerals: drachmae"; on p. 159 he gives the normal form as an angled stroke with a small tail. Noto Sans Symbols 2 has the character, but
-  `signs-symbols-2.woff2` leaves it out. To do: add it there, give X-EGR `𐆌` in place of the drawn `δραχ`, and take out the drawing.
+  `signs-symbols-2.woff2` left it out. Done: it is added there, X-EGR has `𐆌` in place of the drawn `δραχ`, and the drawing is gone.
 - **Persian siyaq (X-IRT, X-IRQ, X-XIK): not usable.** Accountants marked tomans with a long dash and dinars and qirans with a slash, beside siyaq numbers ([L2/15-122](https://www.unicode.org/L2/L2015/15122r-persian-siyaq.pdf), pp. 7–12,
   from a primer of 1923 and a modern manual). Beside the app's figures the dash would read as a minus sign. Unicode has not encoded them. Its Indic rupee mark 𞲰 is a slash too.
 - **Ottoman siyaq (X-OTA, X-OTK):** the proposal ([L2/17-348](https://www.unicode.org/L2/L2017/17348r-ottoman-siyaq.pdf)) has numbers only, no mark for the coin. Its text was searched, not its pictures of documents.
