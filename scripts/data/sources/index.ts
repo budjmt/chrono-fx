@@ -1032,7 +1032,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'rhodes-1989': {
 		id: 'rhodes-1989',
-		name: 'Rhodes, Gabrisch and Valdettaro, The Coinage of Nepal (Nepal’s silver mohar, 1650–1931)',
+		name: 'Rhodes, Gabrisch and Valdettaro, The Coinage of Nepal (Nepal’s silver mohar, 1640–1931)',
 		url: 'https://archive.org/details/coinageofnepalfr0000ngrh',
 		license: 'In copyright; figures transcribed from a borrowed copy, the book not redistributed',
 		ref: {
@@ -3721,6 +3721,37 @@ export const SOURCES: Record<string, Source> = {
 			container: 'The World Today',
 			detail: 'vol. 8, no. 10, p. 432',
 			url: 'https://archive.org/details/sim_world-today_1952-10_8_10'
+		}
+	},
+	'hamilton-1820': {
+		id: 'hamilton-1820',
+		name: 'Walter Hamilton, Description of Hindostan (1820): the kori of Kutch in rupees',
+		url: 'https://archive.org/details/in.ernet.dli.2015.150248',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Hamilton, W.',
+			date: '1820',
+			title:
+				'A Geographical, Statistical, and Historical Description of Hindostan, and the Adjacent Countries, vol. I',
+			publisher: 'John Murray, London',
+			detail: 'p. 653',
+			url: 'https://archive.org/details/in.ernet.dli.2015.150248'
+		}
+	},
+	'codrington-1895': {
+		id: 'codrington-1895',
+		name: 'Codrington, The Coinages of Cutch and Kathiawar (1895): the kori of Kutch in Surat rupees, 1837',
+		url: 'https://archive.org/details/in.ernet.dli.2015.530031',
+		license: 'Public domain',
+		ref: {
+			type: 'article',
+			author: 'Codrington, O.',
+			date: '1895',
+			title: 'The Coinages of Cutch and Kathiawar',
+			container: 'The Numismatic Chronicle, 3rd ser., 15',
+			detail: 'p. 68, quoting Leech (1837)',
+			url: 'https://archive.org/details/in.ernet.dli.2015.530031'
 		}
 	},
 	'gazetteer-baroda-1883': {

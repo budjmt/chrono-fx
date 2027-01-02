@@ -9192,3 +9192,19 @@ Shells to the French franc for `X-MLC`. The figures of Pietri and Baillaud were 
 - **Checks, not used:** the colony's [notice for the 1900 exhibition](https://archive.org/details/sngalsoudanagri00parigoog), p. 116, has 960 to 1,000 to the franc from Bamako to Timbuktu, without saying which count. Ancelle (1886) has 2,000 for five francs at Bamako. Clozel (1912) has about 1,000 to the franc.
 - **Read without a rate for the bend:** Frey (1888), Péroz (1895, 1896), Archinard (1891), Gatelet (1901). Monteil (1895) has 1,000 to the franc in 1891, but at the lower Niger and Kano. The scan of Bonnetain (1894) has no text.
 - **Bengal, 1819–33:** nothing new. Hamilton's _Hindostan_ (1820) has 5,760 to 5,920 to the rupee, but it repeats Buchanan's survey of Dinajpur of 1807–08; his _Gazetteer_ (1828) and Toynbee's _Orissa_ (1873) add no rate for those years.
+
+## First and last years of ten old currencies (2027-01-02, R-207)
+
+The evidence is in the [report](investigations/R-207-first-last-years/REPORT.md). What changed:
+
+| Currency                | Years now                                                                                                | New values                                                                                                                                            |
+| ----------------------- | -------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Macedon (`X-XMK`)       | from 480 BCE, was 498 (Head 1911, p. 218)                                                                | none                                                                                                                                                  |
+| Aegina (`X-XGA`)        | to 320 BCE, was 431 (Milbank 1925, [pp. 49–50](https://archive.org/details/gri_33125008855955))          | 404–320 BCE, 12.07 g of silver, D                                                                                                                     |
+| Crimean akçe (`X-UAC`)  | to 1783, was 1774 (Album 2011, p. 228)                                                                   | 1775–83, 0.047 g of silver, E: a 120th of the kuruş's 5.6 g (Pamuk 2000, p. 186; derived)                                                             |
+| Kutch kori (`X-INB`)    | from 1617, was 1879 (Codrington 1895, [pp. 65–70](https://archive.org/details/in.ernet.dli.2015.530031)) | 1820, 4 to the rupee, D (Hamilton 1820, [p. 653](https://archive.org/details/in.ernet.dli.2015.150248)); 1837, 3.797, D (Leech, in Codrington, p. 68) |
+| Baroda rupee (`X-INS`)  | from 1793, was 1883 (a rupee of the regent Manaji Rao, 1789–93)                                          | 1844–82, 1.15 to the British rupee, D (Gazetteer 1883, [p. 135](https://archive.org/details/bk1282))                                                  |
+| Nepal's mohar (`X-NPM`) | from 1640, was 1650 (Rhodes 1989, p. 64)                                                                 | 1640–49, as in 1650, B                                                                                                                                |
+
+- **Kept:** the daric and siglos at 500 BCE, Córdoba's dirham to 1031 and the Almoravid dinar from 1058.
+- **Sources' terms:** Milbank (1925), Codrington (1895), Hamilton (1820) and the gazetteer are out of copyright in the United States.

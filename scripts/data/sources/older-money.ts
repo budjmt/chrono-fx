@@ -453,9 +453,10 @@ export const OLDER_MONEY: Currency[] = [
 		minorUnits: 2,
 		issuers: [],
 		region: 'europe',
-		// The khans’ first silver to the kuruş of 1774.
+		// The khans’ first silver to the Russian annexation. The kuruş was the chief coin from 1774, but the
+		// last khan still struck akçes (R-207).
 		validFrom: 1441,
-		validTo: 1774,
+		validTo: 1783,
 		kind: 'national',
 		metal: 'XAG'
 	},
@@ -847,7 +848,8 @@ export const OLDER_MONEY: Currency[] = [
 		minorUnits: 2,
 		issuers: [],
 		region: 'europe',
-		// The earliest of its coins on the list used, to the end of the caliphate.
+		// The earliest of its coins on the list used, to the end of the caliphate. The taifas' dirhams after it
+		// are the separate coinages of over 20 states, soon nearly all copper (Album 2011, p. 66; R-207).
 		validFrom: 772,
 		validTo: 1031,
 		kind: 'national',
@@ -882,8 +884,9 @@ export const OLDER_MONEY: Currency[] = [
 		minorUnits: 2,
 		issuers: [],
 		region: 'europe',
-		// Alexander I's first coins to Alexander the Great's, on Athens's standard.
-		validFrom: -497,
+		// Alexander I's first coins to Alexander the Great's, on Athens's standard. Head has none before 480
+		// BCE; others date the first between about 500 and 460 (R-207). 498 was only Alexander I's accession.
+		validFrom: -479,
 		validTo: -335,
 		kind: 'national',
 		metal: 'XAG'

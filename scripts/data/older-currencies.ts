@@ -1007,10 +1007,16 @@ export const OLDER: OlderCurrency[] = [
 		aliases: ['mohur', 'mohru', 'Nepal', 'dam'],
 		issuers: ['NP'],
 		region: 'asia',
-		// "From the second half of the 17th century until 1932".
-		years: [1650, 1931],
+		// From the reform of about 1640 (Rhodes 1989, p. 64), not "the second half of the 17th century", as
+		// Wikipedia has it, nor Mahendra Malla's heavier coins of the 1560s (R-207); until 1932.
+		years: [1640, 1931],
 		economy: 'NP',
-		cite: wiki(
+		cite: read(
+			'Rhodes, N. G., Gabrisch, K., & Valdettaro, C. (1989). The Coinage of Nepal from the Earliest Times until 1911. London: Royal Numismatic Society, p. 64',
+			'https://archive.org/details/coinageofnepalfr0000ngrh',
+			'the weight standard adopted for the mohars after AD 1640 never changed from about 5.4 g.'
+		),
+		article: wiki(
 			'Nepalese mohar',
 			'The mohur was the currency of the Kingdom of Nepal from the second half of the 17th century until 1932.'
 		),

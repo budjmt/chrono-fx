@@ -753,6 +753,7 @@ it('has the coins of states that struck their own', () => {
 	expect(refs('X-INU', 1322)).not.toContain('h:Kakatiya Dynasty');
 	expect(refs('X-UAC', 1445)).toEqual(['r:UA-43']);
 	expect(refs('X-UAC', 1600)).toEqual(['h:Crimean Khanate']);
+	expect(refs('X-UAC', 1780)).toEqual(['h:Crimean Khanate']); // independent from 1774 (R-207)
 	expect(refs('X-CNV', -300)).toEqual(['h:Eastern Zhou', 'h:Han', 'h:Wei', 'h:Zhao']);
 	expect(refs('X-CND', -300).sort()).toEqual(['h:Qi', 'h:Yan']);
 	expect(stateNoteAt(map, 'h:Satavahana Dynasty', 100)?.text).toContain('lead');

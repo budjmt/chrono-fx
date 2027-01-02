@@ -241,14 +241,15 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-200](#r-200) | Values for years before 1800 that have none                                      | P2  | done       | Claude Code | R-174                                        |
 | [R-201](#r-201) | The Łódź ghetto mark after May 1942                                              | P3  | open       |             |                                              |
 | [R-202](#r-202) | Cigarettes as money in US prisons after 1977                                     | P3  | open       |             |                                              |
+| [R-209](#r-209) | The dirhams of the taifas of al-Andalus, 1031 to the 1090s                       | P3  | open       |             | R-207                                        |
 | [R-208](#r-208) | Better evidence for eight weak reasons for a beginning                           | P3  | claimed    | Claude Code | R-203                                        |
-| [R-207](#r-207) | First and last years that R-203's reading contradicts                            | P3  | claimed    | Claude Code | R-203                                        |
+| [R-207](#r-207) | First and last years that R-203's reading contradicts                            | P3  | done       | Claude Code | R-203                                        |
 | [R-206](#r-206) | Wrong Wikipedia sentences that the app still quotes                              | P2  | done       | Claude Code | R-205                                        |
 | [R-205](#r-205) | Log of errors found in outside sources                                           | P3  | done       | Claude Code |                                              |
 | [R-204](#r-204) | Venezuela's prices in December 2017, and Scotland's rent and cloth, 1547–1707    | P3  | open       |             | R-192                                        |
 | [R-203](#r-203) | Lineage reasons from history, not from what the catalogue holds                  | P2  | done       | Claude Code | R-199                                        |
 
-Next free ID: **R-209**.
+Next free ID: **R-210**.
 
 ---
 
@@ -9178,11 +9179,23 @@ The user's rule: a reason is always a fact of history, and where history doesn't
 
 <a id="r-207"></a>
 
+### R-209 · The dirhams of the taifas of al-Andalus, 1031 to the 1090s
+
+P3 · Suited to: ChatGPT Deep Research or Codex · Origin: [R-207](investigations/R-207-first-last-years/REPORT.md), 2027-01-02
+
+**Question.** After the caliphate of Córdoba ended in 1031, over 20 small states struck silver that sank until it was nearly pure copper (Album 2011, p. 66).
+The catalogue goes from Córdoba's dirham (to 1031) to the Almoravid dinar (in Spain from the 1090s). Can one or more of these coinages be valued as a money of its own?
+
+**Accept when:** dated weights and finenesses, or rates against the gold dinar, are given with their pages for at least one taifa (Seville, Toledo or Zaragoza first), with a
+recommendation on a new currency; or the search is recorded as a dead end.
+
 ### R-207 · First and last years that R-203's reading contradicts
 
-P3 · Suited to: Codex or Claude Code · Origin: [R-203](investigations/R-203-lineage-reasons/REPORT.md), 2027-01-02
+P3 · Suited to: Codex or Claude Code · Origin: [R-203](investigations/R-203-lineage-reasons/REPORT.md), 2027-01-02 · [Report](investigations/R-207-first-last-years/REPORT.md)
 
-**Claimed 2027-01-02 by Claude Code**, in its own worktree (all nine).
+**Done 2027-01-02 by Claude Code** (commit `R-207: …`). New first years: Macedon 480 BCE, the kori 1617, Baroda's rupee 1793 and Nepal's mohar 1640.
+New last years: Aegina 320 BCE and the Crimean akçe 1783. Kept: the daric and siglos (500 BCE), Córdoba (1031) and the Almoravids (1058).
+145 currency-years gain a value and none loses one. The taifas' dirhams are [R-209](#r-209).
 
 **Question.** The sources read for R-203 put some first or last years elsewhere than the catalogue does. Check each and propose a change:
 

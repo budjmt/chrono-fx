@@ -1027,18 +1027,24 @@ export const EVIDENCE_LINKS: GapLink[] = [
 	},
 	{
 		from: 'X-XGA',
-		to: 'X-XAR',
-		date: '-0430',
+		to: 'X-XAL',
+		date: '-0319',
 		ratio: 0.35714,
 		tier: 'D',
 		regional: true,
-		note: 'In 431 BCE Athens expelled the Aeginetans and settled Athenians on the island. While they held it “no coins with Aeginetan types appear to have been struck”. The Aeginetans returned in 404 and struck staters again until about 350. A regional successor. The ratio is the two coins’ silver for 430 BCE (derived).',
+		note: 'In 431 BCE Athens expelled the Aeginetans, and while it held the island “no coins with Aeginetan types appear to have been struck”. They returned in 404 and struck staters again until about 320. By then Macedon was master of Greece, and tetradrachms of Alexander’s kind seem to have been struck on the island soon after his time. A regional successor: no source gives a rate between the two. The ratio is the two coins’ silver in 320 BCE (derived).',
 		cites: [
 			doc('head-1911-aegina', [
 				'the inhabitants were expelled en masse, and the island was occupied by Athenian kleruchs',
 				'no coins with Aeginetan types appear to have been struck',
-				'Lysander restored the remnant of the Aeginetan population to their old homes, when they seem to have begun again to strike money'
-			])
+				'Lysander restored the remnant of the Aeginetan population to their old homes, when they seem to have begun again to strike money',
+				'Shortly after Alexander’s time regal tetradrachms appear to have been struck in Aegina'
+			]),
+			read(
+				'Milbank, S. R. (1925). The Coinage of Aegina. Numismatic Notes and Monographs 24. New York: American Numismatic Society, pp. 49–50',
+				'https://archive.org/details/gri_33125008855955',
+				'by 320 B.C. or a little later, the Aeginetans ceased from coining silver.'
+			)
 		]
 	},
 	{
@@ -1067,12 +1073,21 @@ export const EVIDENCE_LINKS: GapLink[] = [
 		date: '-0499',
 		ratio: 1,
 		tier: 'D',
-		note: 'Persia took Lydia under Cyrus, and Sardis went on striking Croesus’s coins until about 520 BCE. Under Darius I, “probably around 515 BC”, the daric replaced them, on the same weight of gold. Their gold was nearly the same, so about one for one (derived).',
+		note: 'Persia took Lydia under Cyrus, and Sardis went on striking Croesus’s coins until about 520 BCE. Under Darius I the daric replaced them, on the same weight of gold. There were none in the deposit buried at Persepolis between 519 and 510 BCE, and a clay tablet of 500–499 bears the coin’s type. So it began between about 515 and 500 BCE, and the year is not known. Their gold was nearly the same, so about one for one (derived).',
 		cites: [
 			wiki('Croeseid', [
 				'Under Darius I, the minting of Croeseid in Sardis was then replaced by the minting of Darics and Sigloi, probably around 515 BC.',
 				'followed the weight standard of the Croeseid'
-			])
+			]),
+			read(
+				'Alram, M. “Daric”. Encyclopaedia Iranica; copy of the Università Cattolica, Milan, pp. 1–2',
+				'https://monetaoro.unicatt.it/progetti-milan-darici.pdf',
+				[
+					'at the time when the deposit was made (between 519 and 510 B.C.E.) Darius had still not issued darics and sigloi',
+					'The decisive evidence for a date in the last decade of the 6th century at the latest',
+					'bearing a date in the twenty-second regnal year of Darius (500-499)'
+				]
+			)
 		]
 	},
 	{
@@ -1081,13 +1096,22 @@ export const EVIDENCE_LINKS: GapLink[] = [
 		date: '-0499',
 		ratio: 0.501,
 		tier: 'D',
-		note: 'After Persia took Lydia, Sardis went on striking Croesus’s coins. Under Darius I, “probably around 515 BC”, the siglos replaced them and kept the half-stater’s weight. So a siglos was half a stater by its silver (derived).',
+		note: 'After Persia took Lydia, Sardis went on striking Croesus’s coins. Under Darius I the siglos replaced them and kept the half-stater’s weight. There were none in the deposit buried at Persepolis between 519 and 510 BCE, and a clay tablet of 500–499 bears the archer of the new coins. So it began between about 515 and 500 BCE, and the year is not known. A siglos was half a stater by its silver (derived).',
 		cites: [
 			wiki(
 				'Croeseid',
 				'Under Darius I, the minting of Croeseid in Sardis was then replaced by the minting of Darics and Sigloi, probably around 515 BC.'
 			),
-			wiki('Achaemenid coinage', 'which would become the weight standard for the later Sigloi')
+			wiki('Achaemenid coinage', 'which would become the weight standard for the later Sigloi'),
+			read(
+				'Alram, M. “Daric”. Encyclopaedia Iranica; copy of the Università Cattolica, Milan, pp. 1–2',
+				'https://monetaoro.unicatt.it/progetti-milan-darici.pdf',
+				[
+					'at the time when the deposit was made (between 519 and 510 B.C.E.) Darius had still not issued darics and sigloi',
+					'The decisive evidence for a date in the last decade of the 6th century at the latest',
+					'bearing a date in the twenty-second regnal year of Darius (500-499)'
+				]
+			)
 		]
 	},
 	{
@@ -2146,10 +2170,10 @@ export const EVIDENCE_LINKS: GapLink[] = [
 		from: 'X-UAC',
 		to: 'X-RUE',
 		date: '1783',
-		ratio: 251.5,
+		ratio: 385.7,
 		tier: 'E',
 		regional: true,
-		note: 'The last khan, Şahin Giray, struck copper coins matched in weight to Russia’s from 1780 to 1783. Russia annexed Crimea in 1783 and turned his mint at Caffa into its own, which struck Russian kopecks at Feodosia in 1787 and 1788. A regional successor: no source gives a rate between the two. The ratio compares the older one’s value in 1570 with the newer one’s in 1774 (derived).',
+		note: 'The last khan, Şahin Giray, struck copper coins matched in weight to Russia’s from 1780 to 1783. Russia annexed Crimea in 1783 and turned his mint at Caffa into its own, which struck Russian kopecks at Feodosia in 1787 and 1788. A regional successor: no source gives a rate between the two. The ratio is the two coins’ silver in 1783 (derived), and the akçe’s is very uncertain.',
 		cites: [
 			read(
 				'Wikipedia (Russian), “Таврический монетный двор”',
@@ -2177,6 +2201,10 @@ export const EVIDENCE_LINKS: GapLink[] = [
 			book('album-2011', 66, [
 				'More than 20 small states produced coinage',
 				'by the end of the 5th/11th century, most are nearly pure copper'
+			]),
+			book('album-2011', 79, [
+				'Coins were struck at mints both in North Africa and in Spain',
+				'after the first Spanish conquests in the 480s/1090s'
 			]),
 			wiki(
 				'Almoravid dinar',

@@ -259,8 +259,10 @@ export const MISSING_CURRENCIES: Currency[] = [
 		minorUnits: 2,
 		issuers: [],
 		region: 'asia',
-		// The first rate found; the coin is older (DATA_STARTS). India withdrew it from 26 April 1949 (R-174).
-		validFrom: 1879,
+		// The kori with Jahangir's name, struck 'in or about the year 1617' (Codrington 1895, pp. 69–70), and
+		// none known before that Rao, who ruled 1585–1631 (p. 65; R-207). The first rate found is of 1820.
+		// India withdrew it from 26 April 1949 (R-174).
+		validFrom: 1617,
 		validTo: 1949,
 		kind: 'national',
 		wiki: 'Kutch kori'
@@ -433,8 +435,10 @@ export const MISSING_CURRENCIES: Currency[] = [
 		minorUnits: 2,
 		issuers: [],
 		region: 'asia',
-		// The first rate found; the coins are older (DATA_STARTS). Legal tender to 13 February 1901 (R-024).
-		validFrom: 1883,
+		// The first rupees, of the regent Manaji Rao (1789–93) in Shah Alam II's name: his last year is taken, by
+		// which they were certainly struck (R-207). The first rate found is of about 1844. Legal tender to 13
+		// February 1901 (R-024).
+		validFrom: 1793,
 		validTo: 1901,
 		kind: 'national'
 	},
@@ -1956,6 +1960,35 @@ const MUNDRA_ACCOUNTS = (quote: string | string[], page = 8) =>
 const MUNDRA = (733.25 + 4.5 / 24) / 225;
 const KORI: Point[] = [
 	{
+		years: [1820, 1820],
+		value: 4,
+		hub: 'X-INM',
+		tier: 'D',
+		source: 'hamilton-1820',
+		how: 'Koris were worth four to the rupee on average, in a description of India printed in 1820. It doesn’t say which rupee, or in what year.',
+		cites: [
+			read(
+				'Hamilton, W. (1820). A Geographical, Statistical, and Historical Description of Hindostan, vol. I. London: John Murray, p. 653 (read on the page image)',
+				ia('in.ernet.dli.2015.150248'),
+				'It is a small handsome silver coin, with Hindui characters, and its average value four to a rupee.'
+			)
+		]
+	},
+	{
+		years: [1837, 1837],
+		value: round(3.75 + 1 / 21.25),
+		tier: 'D',
+		source: 'codrington-1895',
+		how: 'Three and three quarter koris and a dokra to the Surat rupee, at 21 to 21½ dokras to the kori: 3.80 (derived). The Surat rupee held almost the same silver as the Company’s of 1835, and is taken as equal to it.',
+		cites: [
+			read(
+				'Codrington, O. (1895). The Coinages of Cutch and Kathiawar. Numismatic Chronicle, 3rd ser., 15, p. 68, quoting Lieut. Leech in the Bombay Government Records, 1837 (read on the page image)',
+				ia('in.ernet.dli.2015.530031'),
+				['21 and 21½ Dokras = 1 Kori', '3¾ Koris and 1 Dokra=1 Surat Rupee']
+			)
+		]
+	},
+	{
 		years: [1879, 1880],
 		value: 3.79,
 		tier: 'C',
@@ -2481,6 +2514,22 @@ const BARODA_1923 = (quote: string | string[]) =>
 		quote
 	);
 const BARODA: Point[] = [
+	{
+		years: [1844, 1882],
+		value: round(16 / (13 + 11 / 12)),
+		low: 1.12,
+		high: 1.2,
+		tier: 'D',
+		source: 'gazetteer-baroda-1883',
+		how: 'By its silver a Baroda rupee was worth 13 annas 11 pies of British money “nearly forty years ago”, so about 1844, and “its value has not much altered” by 1883: 1.15 to the British rupee of 16 annas (derived). The exchange moved about this, and the range is that of 1883.',
+		cites: [
+			read(
+				'Gazetteer of the Bombay Presidency, vol. VII: Baroda (1883). Bombay: Government Central Press, p. 135 (read on the page image)',
+				ia('bk1282'),
+				'Each rupee was then intrinsically worth 13 annas 11 pies in British currency, and its value has not much altered.'
+			)
+		]
+	},
 	{
 		years: [1883, 1883],
 		value: 1.16,

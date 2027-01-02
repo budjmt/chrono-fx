@@ -46,10 +46,8 @@ export const DATA_STARTS: ReadonlySet<string> = new Set([
 	'X-CHZ', // Zurich gulden
 	// About 1540, the first value in Dartevelle's table; the shells were the Kongo's money before (R-140).
 	'X-AOZ', // Nzimbu
-	// The first rates found; Kutch and Travancore struck their own silver before (R-024).
-	'X-INB', // Kutch kori
+	// The first rates found; Travancore struck its own silver before (R-024).
 	'X-INL', // Travancore rupee
-	'X-INS', // Baroda rupee
 	'X-INJ', // Kashmir chilki rupee
 	'X-XRP', // Ragusan perpera
 	// Toqta's reformed dangs of AH 710; the Horde struck silver from the 1260s (R-140).

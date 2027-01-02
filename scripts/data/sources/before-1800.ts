@@ -489,7 +489,7 @@ const HILL = book('hill-1899', 13, [
 ]);
 const HILL_STATERS = 'hill-1899-staters';
 
-/** Head has no staters from 456 BCE, when Athens took the island; those after 404 are not valued. */
+/** Head has no staters from 456 BCE, when Athens took the island, and no coins at all from 431 to 404. */
 export const AEGINA_STANDARDS: Standard[] = [
 	{
 		years: [-579, -430],
@@ -497,6 +497,28 @@ export const AEGINA_STANDARDS: Standard[] = [
 		tier: 'C',
 		how: '194 grains troy (12.57 g) at 0.960 fine, an average of analyses published in 1899: 12.07 g of silver (derived).',
 		cites: [doc('head-1911-aegina', 'Stater, 194 grs. Drachm, 97 grs.'), HILL],
+		source: HILL_STATERS
+	},
+	{
+		// R-207. No staters were struck while Athens held the island, so 430–405 BCE stays empty.
+		years: [-403, -319],
+		grams: 194 * GRAIN * 0.96,
+		low: 12.09 * 0.96,
+		high: 194 * GRAIN * 0.96,
+		tier: 'D',
+		how: 'The staters struck after the Aeginetans came home in 404 BCE, at the same full weight and fineness as the old ones: 12.07 g of silver (derived). The fineness is an average without dates, and no analysis of these later coins was found. Two of 375–350 BCE weigh 12.09 and 12.24 g, and the lighter gives the low end.',
+		cites: [
+			doc('head-1911-aegina', [
+				'Stater, 194 grs. Drachm, 97 grs.',
+				'they seem to have begun again to strike money'
+			]),
+			read(
+				'Milbank, S. R. (1925). The Coinage of Aegina. Numismatic Notes and Monographs 24. New York: American Numismatic Society, pp. 49 and 64',
+				'https://archive.org/details/gri_33125008855955',
+				'by 320 B.C. or a little later, the Aeginetans ceased from coining silver.'
+			),
+			HILL
+		],
 		source: HILL_STATERS
 	}
 ];
@@ -2027,7 +2049,8 @@ export const BEFORE_1800: Currency[] = [
 		[1374, 1528],
 		'XAG'
 	),
-	// Dinars struck at Sijilmasa within two years of its capture, to the fall of Marrakesh in 1147.
+	// Dinars struck at Sijilmasa within two years of its capture, to the fall of Marrakesh in 1147. Spanish mints
+	// joined only after the conquests of the 1090s (Album 2011, p. 79; R-207).
 	coin(
 		'X-XAM',
 		'Almoravid dinar',
@@ -2056,8 +2079,8 @@ export const BEFORE_1800: Currency[] = [
 		'XAU',
 		'Vijayanagara coinage'
 	),
-	// R-137. From the first staters, about 580 or 570 BCE (Kroll and Waggoner 1984, p. 339), to the
-	// expulsion of the Aeginetans in 431 BCE (Head, p. 397). Coins after their return in 404 are left out.
+	// R-137. From the first staters, about 580 or 570 BCE (Kroll and Waggoner 1984, p. 339), to the last,
+	// about 320 BCE (Milbank 1925, p. 49; Head, p. 397, has "350, or later"). None from 431 to 404 (R-207).
 	coin(
 		'X-XGA',
 		'Aegina stater',
@@ -2073,7 +2096,7 @@ export const BEFORE_1800: Currency[] = [
 			'ancient Greece'
 		],
 		'europe',
-		[-579, -430],
+		[-579, -319],
 		'XAG',
 		'Coinage of Aegina'
 	),

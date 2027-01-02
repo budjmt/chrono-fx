@@ -1797,6 +1797,24 @@ const OTHERS: Found[] = [
 		high: 0.16
 	},
 	{
+		// R-207: the nine years of independence. The low end is the kuruş's share, the high one a full-weight akçe.
+		...akce(
+			[1775, 1783],
+			5.6 / 120,
+			'E',
+			'A 120th of the khans’ own kuruş, whose silver is estimated at 5.6 g: 0.047 g an akçe (derived). That the kuruş was 120 akçes here, as at Istanbul, is an inference. Şahin Giray also struck a rare akçe of 0.18–0.20 g, which would be the most it held.',
+			228,
+			'AR akçe (about 0.18-0.20g)'
+		),
+		low: 5.6 / 120,
+		high: 0.19,
+		cites: [
+			book('album-2011', 228, 'AR akçe (about 0.18-0.20g)'),
+			book('pamuk-2000', 186, 'Its silver content has been estimated at 5.6 grams'),
+			book('pamuk-2000', 185, 'annexed by Russia nine years')
+		]
+	},
+	{
 		id: 'X-XKB',
 		years: [1327, 1359],
 		grams: 7.6,

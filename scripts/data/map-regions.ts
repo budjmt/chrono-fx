@@ -672,7 +672,7 @@ export const ALSO: Record<
 		['h:House of Habsburg', 1352, 1515, true],
 		['h:Habsburg Monarchy', 1516, 1753, true]
 	],
-	'X-NPM': [['h:Tibet', 1650, 1791, true]],
+	'X-NPM': [['h:Tibet', 1640, 1791, true]],
 	'X-XTB': [['h:Tibet', 1763, 1793, true]],
 	'X-XRS': [
 		// "The to-do list of the blank states" in docs/research/m0-data-sources.md
@@ -1009,7 +1009,12 @@ export const ALSO: Record<
 		['h:Antigonid Dynasty', -290, -277, true],
 		['h:Antigonid Macedonia', -276, -225, true]
 	],
-	'X-XGA': [['h:Greek City-States', -579, -430, true]],
+	// None were struck from 430 to 405 BCE, when Athens held the island; that the old ones stayed in use is an
+	// inference (R-207)
+	'X-XGA': [
+		['h:Greek City-States', -579, -337, true],
+		['h:Greek City-States', -322, -319, true]
+	],
 	'X-XGK': [
 		['h:Greek City-States', -569, -337, true],
 		['h:Greek City-States', -322, -315, true],
@@ -1172,7 +1177,9 @@ export const ALSO: Record<
 	'X-UAC': [
 		// Before the khanate's borders are known
 		['r:UA-43', 1441, 1449, true],
-		['h:Crimean Khanate', 1450, 1774, true]
+		['h:Crimean Khanate', 1450, 1782, true],
+		// The year Russia annexed it
+		['r:UA-43', 1783, 1783, true]
 	],
 	'X-XYU': [['h:Yuezhi', -126, 29, true]],
 	'X-XEK': [['h:Eastern Kara-Khanids', 1046, 1138, true]],
@@ -2466,7 +2473,10 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 		['t:GR', -322, -315],
 		['t:GR', -300, -145]
 	],
-	'X-XGA': [['t:GR', -579, null]],
+	'X-XGA': [
+		['t:GR', -579, -337],
+		['t:GR', -322, null]
+	],
 	'X-XGK': [
 		['t:GR', -569, -337],
 		['t:GR', -322, -315],

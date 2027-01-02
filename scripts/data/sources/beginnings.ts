@@ -268,7 +268,7 @@ export const BEGINNINGS: Beginning[] = [
 	),
 	by(
 		'X-XMK',
-		'Macedon’s kings had no coins before about 480 BCE. Alexander I then took the land of the Bisaltae, with its mines, and put his own name on their coinage. Thracian and Macedonian tribes had struck silver since the sixth century.',
+		'Macedon’s kings had no coins before about 480 BCE, by the usual account. Alexander I then took the land of the Bisaltae, with its mines, and put his own name on their coinage. The date is disputed: scholars put it anywhere from about 500 to 460. Thracian and Macedonian tribes had struck silver since the sixth century.',
 		read(
 			'Head, B. V. (1911). Historia Numorum (2nd ed.). Oxford: Clarendon Press, p. 194',
 			'https://snible.org/coins/hn/macedon.html',
@@ -283,6 +283,11 @@ export const BEGINNINGS: Beginning[] = [
 			'Head, B. V. (1911). Historia Numorum (2nd ed.). Oxford: Clarendon Press, p. 200',
 			'https://snible.org/coins/hn/macedon.html',
 			'adopted at the same time the Bisaltian coinage, placing upon it his own name'
+		),
+		read(
+			'L. Laslett, The Making of Philip’s Macedonia (Oxford, 2020), p. 146',
+			'https://ora.ox.ac.uk/objects/uuid:b07e4257-ccd4-4e82-9d11-0eb4e67824e2/files/dwh246s12d',
+			'the introduction of Macedonian coinage is therefore currently dated variously between c.500 and 460BC.'
 		)
 	),
 	by(
@@ -635,7 +640,7 @@ export const BEGINNINGS: Beginning[] = [
 	),
 	by(
 		'X-NPM',
-		'Before it, Indian silver was used in Nepal. In the mid-sixteenth century the kingdom of Dolakha struck large silver coins. Mahendra Malla’s first mohars then followed a coin of Bengal.',
+		'Before it, Indian silver was used in Nepal. In the mid-sixteenth century the kingdom of Dolakha and then Mahendra Malla of Kathmandu struck large silver coins. Older accounts call Mahendra Malla’s the first mohars. About 1640 the three kingdoms of the Valley replaced such coins of up to 10.4 g with a mohar of about 5.4 g, whose weight then never changed.',
 		read(
 			'Dolakha Coin: Myth And Reality. The Rising Nepal',
 			'https://risingnepaldaily.com/news/80308',
@@ -648,6 +653,16 @@ export const BEGINNINGS: Beginning[] = [
 			'Walsh, E. H. (1908). The Coinage of Nepal. Journal of the Royal Asiatic Society, p. 688',
 			'https://archive.org/details/coinageofnepal00wals',
 			'The territories of the Bengal kings were conterminous with Nepal'
+		),
+		read(
+			'Rhodes, N. G., Gabrisch, K., & Valdettaro, C. (1989). The Coinage of Nepal from the Earliest Times until 1911. London: Royal Numismatic Society, p. 64',
+			'https://archive.org/details/coinageofnepalfr0000ngrh',
+			'the weight standard adopted for the mohars after AD 1640 never changed from about 5.4 g.'
+		),
+		read(
+			'Anything Anywhere, “Coins of Nepal”',
+			'https://anythinganywhere.com/info/a2z/aznepal.htm',
+			'Around 1640 there occurred a reform of the coinage in all three kingdoms. The tanka, which in Nepalese usage had varied from 10.4 grams down to about 8, was replaced with the "mohar" of 5.4 grams, more or less.'
 		)
 	),
 	by(
@@ -692,7 +707,7 @@ export const BEGINNINGS: Beginning[] = [
 	),
 	by(
 		'X-INS',
-		'Baroda’s first rupees were struck at the close of the eighteenth century in the name of the Mughal emperor Shah Alam II. They are much older than 1883.',
+		'Baroda’s first rupees were struck at the close of the eighteenth century in the name of the Mughal emperor Shah Alam II. The earliest known are of the regent Manaji Rao (1789–1793). The year they began is not known.',
 		read(
 			'Imperial Gazetteer of India, Provincial Series: Baroda (1908), p. 44',
 			'https://archive.org/details/in.ernet.dli.2015.281522',
@@ -700,6 +715,11 @@ export const BEGINNINGS: Beginning[] = [
 				'nominally under the authority of Shah Alam II, at the close of the eighteenth century',
 				'Subsequently the Darbar issued own money.'
 			]
+		),
+		read(
+			'Noble Numismatics, sale 47, lot 2235',
+			'https://noble.com.au/auctions/search/?sale=47&s=s1&g=&q=&e=&p=10',
+			'Baroda, Manaji Rao (Regent), (A.H. 1204-1208, A.D. 1789-1793), in the name of Shah Alam II'
 		)
 	),
 	from(

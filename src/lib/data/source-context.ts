@@ -842,7 +842,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'B',
 		context:
-			'Nepal’s silver mohar by its weight (about 5.4 g) and the fineness of dated assays, 1650–1834, through the debasements of 1735–1753 and 1808–1820; then 2.4 mohars to the Indian rupee, the Kathmandu rate.'
+			'Nepal’s silver mohar by its weight (about 5.4 g) and the fineness of dated assays, 1640–1834, through the debasements of 1735–1753 and 1808–1820; then 2.4 mohars to the Indian rupee, the Kathmandu rate.'
 	},
 	'dunlop-1847': {
 		group: 'fx',
@@ -2413,7 +2413,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'The staters of Aegina (580–431 BCE) and Corinth (570–243 BCE) by their silver: the usual full weight in grains, from Head, at the fineness Hill gives from old analyses, 0.960 for Aegina and 0.936–0.961 for Corinth. One figure stands for each whole period.'
+			'The staters of Aegina (580–431 and 404–320 BCE) and Corinth (570–243 BCE) by their silver: the usual full weight in grains, from Head, at the fineness Hill gives from old analyses, 0.960 for Aegina and 0.936–0.961 for Corinth. One figure stands for each whole period. Aegina’s later staters are rated D, as no analysis of them was found.'
 	},
 	'allen-unger-vellon': {
 		group: 'fx',
@@ -5632,11 +5632,23 @@ export const CONTEXT: Record<
 		context:
 			'A British review’s account of Trieste, for how the Yugoslav zone’s lira stood to the Italian lira in October 1945 and October 1946.'
 	},
+	'hamilton-1820': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A description of India from official papers and travellers’ reports, for what the silver kori of Kutch was worth in rupees: four to one on average.'
+	},
+	'codrington-1895': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A study of the coins of Kutch and its neighbours. It quotes a British officer’s table of 1837, which gives the kori’s worth in rupees of Surat.'
+	},
 	'gazetteer-baroda-1883': {
 		group: 'fx',
 		tier: 'C',
 		context:
-			'The range of the exchange between Baroda’s rupees and British ones, as the state’s chief minister gave it. The app takes the middle.'
+			'The range of the exchange between Baroda’s rupees and British ones, as the state’s chief minister gave it. The app takes the middle. For about 1844 to 1882 it uses what the gazetteer says the coin’s silver was worth, rated D.'
 	},
 	'gazetteer-baroda-1923': {
 		group: 'fx',

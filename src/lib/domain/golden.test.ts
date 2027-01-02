@@ -841,6 +841,7 @@ describe('golden: historical exchange rates', () => {
 
 	it('Nepal’s mohar by its silver to 1834, then 2.4 and 2.56 to the Indian rupee', () => {
 		const g = (y: number) => amount(run(1, 'X-NPM', y, 'XAG', y, 'cti')) * 31.1034768;
+		near(g(1640), 5.4 * 0.95, 1e-5);
 		near(g(1700), 5.4 * 0.95, 1e-5);
 		expect(run(1, 'X-NPM', 1700, 'XAG', 1700, 'cti')).toMatchObject({ tier: 'B' });
 		near(g(1750), 5.275 * 0.5, 1e-5);
@@ -4333,6 +4334,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 		const table: [string, number, string, number, string][] = [
 			['X-YUL', 1945, 'ITL', 1, 'C'],
 			['X-YUL', 1948, 'ITL', 0.5, 'B'],
+			['X-INS', 1850, 'INR', 1.15, 'D'], // 13 annas 11 pies of silver (R-207)
 			['X-INS', 1883, 'INR', 1.16, 'C'], // 112 to 120 for 100 British
 			['X-INS', 1890, 'INR', 1.165, 'D'],
 			['X-INS', 1900, 'INR', 1.3, 'B'],
@@ -4359,6 +4361,8 @@ describe('golden: data backlog (2026-11-30)', () => {
 		const table: [string, number, string, number, string][] = [
 			['X-CDK', 1961, 'USD', 50, 'C'],
 			['X-CDK', 1962, 'USD', 50, 'C'],
+			['X-INB', 1820, 'X-INM', 4, 'D'], // Walter Hamilton's average (R-207)
+			['X-INB', 1837, 'INR', 3.797, 'D'], // 3¾ koris and a dokra
 			['X-INB', 1880, 'INR', 3.79, 'C'], // 379 koris to 100 rupees
 			['X-INB', 1902, 'INR', 5.505, 'D'], // 525 to 576 for a bill of 100 rupees
 			['X-INB', 1907, 'INR', 4.365, 'D'], // 413 to 460
@@ -4519,6 +4523,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 		const of = (id: string, y: number, metal = 'XAG') =>
 			amount(run(1, id, y, metal, y, 'cti')) * OZ;
 		near(of('X-XGA', -479), 12.068, 1e-3);
+		near(of('X-XGA', -349), 12.068, 1e-3); // struck again from 404 BCE (R-207)
 		near(of('X-XGK', -399), 7.99, 1e-3);
 		near(of('X-XGK', -399) / of('X-XAR', -399), 2, 0.1); // passed as two Attic drachmas
 		near(of('X-XTY', 30), 13.603, 1e-3);
@@ -12492,6 +12497,7 @@ describe('golden: years the converter said had no rate (R-174, 2027-01-01)', () 
 			['X-ESB', 995, 288, 'E'],
 			['X-CNW', 880, 0.0373, 'D'],
 			['X-UAC', 1620, 0.33, 'D'],
+			['X-UAC', 1783, 5.6 / 120, 'E'], // a 120th of the last khans' kuruş (R-207)
 			['X-XTB', 1780, 4.05, 'E']
 		];
 		for (const [id, year, grams, tier] of standards) {
@@ -12514,5 +12520,35 @@ describe('golden: years the converter said had no rate (R-174, 2027-01-01)', () 
 			expect(r.ok && r.tier, `${id} ${year}`).toBe('E');
 		}
 		expect(run(1, 'X-XAH', 1100, 'XAG', 1100, 'cti').ok).toBe(false);
+	});
+});
+
+describe('first and last years (R-207)', () => {
+	it.each([
+		['X-XPD', -499, -329], // the tablet of 500–499 BCE, not the earliest possible date of about 515
+		['X-XPS', -499, -329],
+		['X-XMK', -479, -335], // Head: no coins of Alexander I before 480 BCE
+		['X-XGA', -579, -319], // Milbank: silver ended by 320 BCE or a little later
+		['X-UAC', 1441, 1783], // Album: Şahin Giray's akçe of 1777–83
+		['X-XCO', 772, 1031],
+		['X-XAM', 1058, 1147],
+		['X-INB', 1617, 1949], // Codrington: the kori with Jahangir's name
+		['X-INS', 1793, 1901], // the regent Manaji Rao's rupees, 1789–93
+		['X-NPM', 1640, 1931] // Rhodes: the mohar's weight from 1640
+	] as const)('%s runs from %i to %i', (id, from, to) => {
+		expect(byId.get(id)).toMatchObject({ validFrom: from, validTo: to });
+		expect(byId.get(id)?.validFromIsDataStart).toBeUndefined();
+	});
+
+	it('gives no value for years that no source supports', () => {
+		for (const [id, year] of [
+			['X-XMK', -470], // the first analysed coins are later
+			['X-XGA', -415], // Athens held the island, and no coins were struck
+			['X-INB', 1700],
+			['X-INB', 1850], // between the rates of 1837 and 1879
+			['X-INS', 1820]
+		] as const)
+			expect(run(1, id, year, 'XAG', year, 'cti').ok, `${id} ${year}`).toBe(false);
+		expect(run(1, 'X-XGA', -350, 'XAG', -350, 'cti')).toMatchObject({ ok: true, tier: 'D' });
 	});
 });

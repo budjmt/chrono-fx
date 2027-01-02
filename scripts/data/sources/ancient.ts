@@ -1922,7 +1922,9 @@ export const ANCIENT: Currency[] = [
 		minorUnits: 2,
 		issuers: [],
 		region: 'asia',
-		// Darius I's gold coin, issued by about 500 BCE, until Alexander's conquest (330 BCE).
+		// Darius I's gold coin, in use by 500–499 BCE: a tablet of that year bears its type. None lay in the
+		// deposit of 519–510 BCE at Persepolis, so about 515 is the earliest it can be (R-207). Until
+		// Alexander's conquest (330 BCE).
 		validFrom: -499,
 		validTo: -329,
 		kind: 'national',
@@ -1937,7 +1939,7 @@ export const ANCIENT: Currency[] = [
 		issuers: [],
 		region: 'asia',
 		// The first coins, of electrum, about 650 BCE; Croesus's gold from about 550 BCE; struck under
-		// the Persians until about 520 BCE and replaced by the daric about 515 BCE.
+		// the Persians until about 520 BCE, and replaced by the daric between about 515 and 500 BCE (R-207).
 		validFrom: -649,
 		validTo: -500,
 		kind: 'national',
@@ -19297,7 +19299,7 @@ const MOHAR_HALF_RUPEE = read(
 );
 const MOHAR_STANDARDS: Standard[] = [
 	{
-		years: [1650, 1727],
+		years: [1640, 1727],
 		grams: MOHAR_G * 0.95,
 		tier: 'B',
 		how: `About 5.4 g at about 95% silver: ${(5.4 * 0.95).toFixed(2)} g (derived). Assays of the Malla kings’ mohars give 92–99%; two mohars went to the Mughal rupee.`,
