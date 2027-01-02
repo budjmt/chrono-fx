@@ -19576,6 +19576,56 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		)
 	},
 	// R-057
+	'X-INT': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Thakkura Pheru, Ratnaparīkṣā, table of pearl and diamond prices, from a manuscript copied in 1347, in Ratnaparikshadi-sapta-granth-samgraha (1961), p. 14 of the text',
+			'https://archive.org/details/in.ernet.dli.2015.326587/page/n62',
+			'रूप्य टंका'
+		)
+	},
+	// R-057
+	'X-OTA': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Ḳānūnnāme-i Āl-i ʿOs̱mān, the market dues, printed from manuscripts in Vienna, one of them finished in 1029 AH (1620), p. 26',
+			'https://archive.org/details/Kanunname-iAl-iOsman/page/n28',
+			'بر اقچه النه'
+		)
+	},
+	// R-057
+	'X-YER': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Nūr al-maʿārif, the Rasulid court’s book of prices and customs, compiled in 1294–1295, ed. Muhammad Jazim (Sanaa, 2003), vol. 1, p. 226',
+			'https://archive.org/details/1_20260710_20260710_1801/page/n239',
+			'الثمن درهم ، وثلاثة دراهم'
+		)
+	},
+	// R-057
+	'X-XAH': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Lead seal for the poll tax, perhaps of 287 AH (900), drawn and read in Karabacek, Mittheilungen aus der Sammlung der Papyrus Erzherzog Rainer II/III (Vienna, 1887), p. 176',
+			'https://archive.org/details/mittheilungenausoste_2/page/n183',
+			'درهمًا'
+		)
+	},
+	// R-057
+	'X-EGA': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Ibn Iyās (Cairo, died about 1524), Badāʾiʿ al-zuhūr, vol. 2 (Bulaq, 1894), p. 22, on the last days of Sultan Barsbay, 1438',
+			'https://archive.org/details/badaye02/page/n31',
+			'ثلاثون أشرفيا'
+		)
+	},
+	// R-057
 	'X-XTB': {
 		position: 'before',
 		space: true,
@@ -22650,6 +22700,56 @@ export const CITED_SYMBOLS: Record<
 			'The abbreviation νᵒ = νόμισμα is naturally often written very rapidly'
 		),
 		note: 'Short for nomismata, gold coins: the tax office in Egypt still kept its accounts in Greek, and used the Greek name for dinars and older solidi alike. The line counts 1,434 of them. In quick writing the raised o shrinks to a dot: the same line also has “ν·”. Bell prints the letters without accents, as written.'
+	},
+	// R-057
+	'X-INT': {
+		symbol: 'टंका',
+		cite: read(
+			'Thakkura Pheru, Ratnaparīkṣā, table of pearl and diamond prices, from a manuscript copied in 1347, in Ratnaparikshadi-sapta-granth-samgraha (1961), p. 14 of the text',
+			'https://archive.org/details/in.ernet.dli.2015.326587/page/n62',
+			'रूप्य टंका'
+		),
+		note: 'The word itself, at the head of a row of prices in “silver tankas”: 50, 40, 30 and on down. The author’s manual of coins, in the same manuscript, shortens the weight called टंक to its first syllable, but not the coin.'
+	},
+	// R-057
+	'X-OTA': {
+		symbol: 'اقچه',
+		cite: read(
+			'Ḳānūnnāme-i Āl-i ʿOs̱mān, the market dues, printed from manuscripts in Vienna, one of them finished in 1029 AH (1620), p. 26',
+			'https://archive.org/details/Kanunname-iAl-iOsman/page/n28',
+			'بر اقچه النه'
+		),
+		note: 'The word itself, after the number: “let one akçe be taken”. No shorter sign was found.'
+	},
+	// R-057
+	'X-YER': {
+		symbol: 'درهم',
+		cite: read(
+			'Nūr al-maʿārif, the Rasulid court’s book of prices and customs, compiled in 1294–1295, ed. Muhammad Jazim (Sanaa, 2003), vol. 1, p. 226',
+			'https://archive.org/details/1_20260710_20260710_1801/page/n239',
+			'الثمن درهم ، وثلاثة دراهم'
+		),
+		note: 'The word itself: “the price a dirham, and three dirhams”. No shorter sign was found.'
+	},
+	// R-057
+	'X-XAH': {
+		symbol: 'درهم',
+		cite: read(
+			'Lead seal for the poll tax, perhaps of 287 AH (900), drawn and read in Karabacek, Mittheilungen aus der Sammlung der Papyrus Erzherzog Rainer II/III (Vienna, 1887), p. 176',
+			'https://archive.org/details/mittheilungenausoste_2/page/n183',
+			'درهمًا'
+		),
+		note: 'The word itself, after the number: “twelve dirhams”, the lowest rate of the tax. No shorter sign was found.'
+	},
+	// R-057
+	'X-EGA': {
+		symbol: 'أشرفي',
+		cite: read(
+			'Ibn Iyās (Cairo, died about 1524), Badāʾiʿ al-zuhūr, vol. 2 (Bulaq, 1894), p. 22, on the last days of Sultan Barsbay, 1438',
+			'https://archive.org/details/badaye02/page/n31',
+			'ثلاثون أشرفيا'
+		),
+		note: 'The word itself, after the number: the sultan paid each mamluk “thirty ashrafis”. No shorter sign was found.'
 	},
 	// R-057
 	'X-XTB': {

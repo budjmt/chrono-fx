@@ -294,7 +294,7 @@
 	src: url('../assets/fonts/signs-hangul.woff2') format('woff2');
 	unicode-range: U+C6D0, U+D658;
 }
-/* The dramma's द्र, with every Devanagari letter the catalogue has (रु, नेपाली रुपैयाँ), so that no word is set in two fonts;
+/* The dramma's द्र, with every Devanagari letter the catalogue has (रु, नेपाली रुपैयाँ, टंका), so that no word is set in two fonts;
    the gadyana's and the Vijayanagara pagoda's ಗ; and the Javanese massa's Kawi 𑼪𑼴. From Noto Sans. */
 @font-face {
 	font-family: 'Last Signs';
@@ -303,8 +303,8 @@
 	font-weight: 100 900;
 	src: url('../assets/fonts/signs-devanagari.woff2') format('woff2');
 	unicode-range:
-		U+0901, U+090F, U+0915, U+0924, U+0926, U+0928, U+092A, U+092D, U+092F, U+0930, U+0932, U+093E,
-		U+0940-0942, U+0947-0948, U+094B, U+094D;
+		U+0901-0902, U+090F, U+0915, U+091F, U+0924, U+0926, U+0928, U+092A, U+092D, U+092F, U+0930,
+		U+0932, U+093E, U+0940-0942, U+0947-0948, U+094B, U+094D;
 }
 @font-face {
 	font-family: 'Last Signs';
