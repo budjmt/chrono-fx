@@ -10,7 +10,9 @@ describe('what a badge shows', () => {
 
 	it('is a sign the app draws, whole, however many letters are under it', () => {
 		const drawn = catalog.currencies.filter((c) => 'drawn' in c && c.drawn && c.symbol);
-		expect(drawn.map((c) => c.id)).toEqual(expect.arrayContaining(['X-DKM', 'X-DEL', 'X-EGR', 'ILR']));
+		expect(drawn.map((c) => c.id)).toEqual(
+			expect.arrayContaining(['X-DKM', 'X-DEL', 'X-EGR', 'ILR'])
+		);
 		for (const c of drawn)
 			expect(glyphFor(c.id, c.symbol, true), c.id).toEqual({ text: c.symbol, code: false });
 	});
