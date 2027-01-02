@@ -1201,7 +1201,19 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'The Siamese tical before 1856, from Crawfurd’s assay at the Calcutta mint in 1822: 236 grains (15.29 g) of uncertain standard, worth about 1.2 sicca rupees, so 13.7–13.95 g of pure silver (derived). It stands for 1782–1855 (C for 1822, D otherwise). La Loubère (1693 English edition, tome II, p. 164) gives the Ayutthaya tical’s weight only, half a French ounce, so earlier years have no value.'
+			'The Siamese tical before 1856, from Crawfurd’s assay at the Calcutta mint in 1822: 236 grains (15.29 g) of uncertain standard, worth about 1.2 sicca rupees, so 13.7–13.95 g of pure silver (derived). It stands for 1782–1855 (C for 1822, D otherwise).'
+	},
+	'loubere-siam': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Siamese tical in 1688–1690, as the French envoy who was there in 1687–88 gives it: the weight of half an ounce. The silver’s quality is from another Frenchman, the merchant Tavernier, who calls it as good as the French crown’s (11 parts in 12). That makes 14.0 g of silver (derived). Nobody is known to have assayed the coin then.'
+	},
+	'aragao-1875': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The Portuguese real in 1496–1521, by the gold cruzado it was counted in: 3.51 g of fine gold, for 390 réis and from 1517 for 400. A 19th-century catalogue of Portugal’s coins, from its laws and from coins the author weighed.'
 	},
 	'enwiki-hamburg-mark': {
 		group: 'fx',

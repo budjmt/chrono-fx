@@ -12523,6 +12523,35 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-15'
 		}
 	},
+	'loubere-siam': {
+		id: 'loubere-siam',
+		name: 'La Loubère, A New Historical Relation of the Kingdom of Siam (1693): the tical’s weight',
+		url: 'https://archive.org/details/bub_gb_RvpBAQAAMAAJ/page/n187',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'La Loubère, S. de',
+			date: '1693',
+			title: 'A New Historical Relation of the Kingdom of Siam',
+			detail: 'Tome II, p. 164',
+			url: 'https://archive.org/details/bub_gb_RvpBAQAAMAAJ/page/n187'
+		}
+	},
+	'aragao-1875': {
+		id: 'aragao-1875',
+		name: 'Teixeira de Aragão, Descripção geral e historica das moedas (1875): the gold cruzado, 1496–1521',
+		url: 'https://archive.org/details/descripogera01araguoft/page/n259',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Teixeira de Aragão, A. C.',
+			date: '1875',
+			title:
+				'Descripção geral e historica das moedas cunhadas em nome dos reis, regentes e governadores de Portugal',
+			detail: 'Tomo I, pp. 249 and 252',
+			url: 'https://archive.org/details/descripogera01araguoft/page/n259'
+		}
+	},
 	'crawfurd-1828': {
 		id: 'crawfurd-1828',
 		name: 'Crawfurd, Journal of an Embassy to the Courts of Siam and Cochin China (1828): the tical’s assay',

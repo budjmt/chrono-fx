@@ -296,6 +296,18 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 		// A hundred cash for 11 réis and 4 ceitis; nine dramas to a cruzado of about 395 réis
 		near(of('X-MYC', 1511, 'X-PTR'), (11 + 4 / 6) / 100, 1e-4);
 		near(of('X-IDS', 1513, 'X-PTR') * 9, 395.06, 1e-4);
+		// The real by the cruzado of 71¼ grãos at 23¾ carats, for 390 réis and from 1517 for 400 (R-195)
+		const gold = (id: string, y: number) => of(id, y, 'XAU') * 31.1034768;
+		near(gold('X-PTR', 1511) * 390, 3.5117, 1e-4);
+		near(gold('X-PTR', 1516) * 390, 3.5117, 1e-4);
+		near(gold('X-PTR', 1517) * 400, 3.5117, 1e-4);
+		expect(tier('X-PTR', 1511, 'XAU')).toBe('B');
+		near(gold('X-MYC', 1511) * 100, 0.10505, 1e-3);
+		near(gold('X-IDS', 1513), 0.39526, 1e-3);
+		expect(tier('X-MYC', 1511, 'XAU')).toBe('C');
+		expect(tier('X-IDS', 1513, 'XAU')).toBe('C');
+		// It isn't carried past Manuel I's reign, nor joined to the moidore of 1688
+		for (const y of [1495, 1522, 1600, 1687]) expect(tier('X-PTR', y, 'XAU')).toBe(false);
 		near(of('X-IDM', 1599, 'X-XSD'), 9.5 / 45, 1e-4);
 		near(of('X-IDM', 1602, 'X-XSD'), 1 / 6, 1e-4);
 		for (const y of [1613, 1617]) near(of('X-IDM', y, 'X-XSD'), 1 / 5, 1e-4);
@@ -6771,7 +6783,7 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(grams(1860), 15.16, 1e-5);
 		near(grams(1890), 15, 1e-5);
 		expect(run(1, 'X-THS', 1890, 'XAG', 1890, 'cti')).toMatchObject({ tier: 'C' });
-		// Nothing before 1782: Crawfurd's assay (1822) is held back to Bangkok's founding only.
+		// Nothing just before 1782: Crawfurd's assay (1822) is held back to Bangkok's founding only.
 		expect(run(1, 'X-THS', 1781, 'XAG', 1781, 'cti').ok).toBe(false);
 		expect(history.lineage.find((x) => x.from === 'X-THS' && x.to === 'THB')).toMatchObject({
 			date: '1902-11-27',
@@ -7295,6 +7307,17 @@ describe('golden: old money for the map (R-166)', () => {
 		const r = run(1, 'X-THS', 1690, 'X-THC', 1690, 'cti');
 		near(amount(r), 5200, 1e-4);
 		expect(r).toMatchObject({ ok: true, tier: 'D' });
+	});
+	it('weighs the tical of 1688–1690 by half a French ounce of crown silver, for the cowrie (R-196)', () => {
+		const grams = (id: string, y: number) => amount(run(1, id, y, 'XAG', y, 'cti')) * 31.1034768;
+		near(grams('X-THS', 1690), 14.022, 1e-4);
+		near(grams('X-THS', 1688), 14.022, 1e-4);
+		near(grams('X-THC', 1690) * 5200, 14.022, 1e-4);
+		expect(run(1, 'X-THS', 1690, 'XAG', 1690, 'cti')).toMatchObject({ tier: 'D' });
+		expect(run(1, 'X-THC', 1690, 'XAG', 1690, 'cti')).toMatchObject({ tier: 'D' });
+		// Never joined to Crawfurd's assay, held from 1782
+		for (const y of [1687, 1691, 1735, 1781])
+			expect(run(1, 'X-THS', y, 'XAG', y, 'cti').ok).toBe(false);
 	});
 	it('has 6¼ of Wadai’s cotton strips to the thaler in 1873', () => {
 		const r = run(1, 'X-ATT', 1873, 'X-TDT', 1873, 'cti');

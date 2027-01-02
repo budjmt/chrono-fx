@@ -8036,3 +8036,40 @@ Nothing in the data has changed. The choice is the user's ([R-198](BACKLOG.md#r-
 - **B's cost:** the prices of 1170 and 1176 are dropped. Byzantine, Egyptian and Seljuk money of 1157–1176 would be measured in English wheat, a fifth as dear as theirs, as it already is from 1177. The hyperpyron of 1170 goes from $51 to $461, against $314 in 1180 either way.
 - **B joins two regions** over 1074–1156 (E): Miletos in 1073 (15 g) and England in 1157 (12.3 g). Without the join those years have no result.
 - **Not found:** Farmer's prices ("Some price fluctuations in Angevin England", 1956) in an open copy; a wheat price for 1100–1176 from Genoa or Sicily.
+<a id="the-gold-cruzado-of-14961521-and-the-tical-of-16881690-2027-01-02-r-195-r-196"></a>
+
+## The gold cruzado of 1496–1521, and the tical of 1688–1690 (2027-01-02, R-195, R-196)
+
+Three currencies had a rate only to another old currency, in years when that one's metal wasn't in the app. So their cards showed no line. Two points were missing, and both were found.
+
+| Money                    | Years     | Metal                                                                                    | Tier | Source                                                                                                                                                                                                                                                                                                                   |
+| ------------------------ | --------- | ---------------------------------------------------------------------------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Portuguese real, `X-PTR` | 1496–1516 | 0.00900 g of gold: a cruzado of 71¼ grãos at 23¾ carats, 3.512 g fine, for 390 réis      | B    | Teixeira de Aragão, [_Descripção geral e historica das moedas_](https://archive.org/details/descripogera01araguoft/page/n259), I (1875), pp. 249 and 252                                                                                                                                                                 |
+| the same                 | 1517–1521 | 0.00878 g: the same coin for 400 réis                                                    | B    | the same, p. 252                                                                                                                                                                                                                                                                                                         |
+| Siamese tical, `X-THS`   | 1688–1690 | 14.02 g of silver (12.58 at the lowest): half a French ounce, 15.30 g, at 11 parts in 12 | D    | La Loubère, [_A New Historical Relation of the Kingdom of Siam_](https://archive.org/details/bub_gb_RvpBAQAAMAAJ/page/n187) (1693), tome II, p. 164, for the weight; Tavernier, [_Collections of Travels_](https://archive.org/details/collectionsoftra15tave/page/n310) (1684), part II, p. 7, for the silver's quality |
+
+All were read on the page images. The grams are derived.
+
+**What follows:** a hundred of Malacca's cash were 0.105 g of gold in 1511 (C). Pasai's drama was 0.395 g in 1512–1515 (C), a ninth of a cruzado. A hundred of Siam's cowries were 0.27 g of silver in 1690 (D).
+
+**The cruzado**
+
+- **Weight in grams:** the Portuguese mark of 4,608 grãos is 229.5 g (Henriques 2008, p. 45). Aragão has the same: the arrátel, two marks, came to 459 g at the Lisbon mint in 1815 (p. 40).
+- **A coin he weighed** was 71½ grãos (p. 249), against the 71¼ of the rule.
+- **Its price moved:** Garcia de Resende says changers gave 385 when it was plentiful, and that it later cost 410 (Aragão, p. 252). These are the low and high figures to 1516.
+- **Pires's own rate,** about 395 réis at Malacca, lies between 390 and 400.
+- **The first year, 1496,** is the first full year of Manuel I's reign. Aragão gives 390 for "this reign" without a date.
+- **Not joined to 1688.** By then a real had less than a quarter of this gold. The years between stay empty.
+
+**The tical**
+
+- **Why D:** nobody is known to have assayed the coin then. Tavernier calls it "as good as our Silver at three Livres and 10 Sous the Ounce", the price he puts on French crowns on the next page. The crown was 11 deniers of 12 fine from 1641 (Shaw 1895, p. 422). His remark is older than La Loubère's weight, by an unknown number of years.
+- **The weights don't quite agree.** La Loubère also says the coin "weighs only half a Crown", which is 13.72 g. Tavernier's coin was 277 French grains, 14.71 g, but his value for it, 32 sous 4 deniers, makes 266. Half an ounce is used because La Loubère builds his whole table of weights on it, and because Crawfurd's tical of 1822 weighed 15.29 g.
+- **A check:** Crawfurd's tical had 13.8 g of silver.
+- **It passed for more than its silver:** 37½ sols, when half a crown was 30.
+- **Kaempfer (1690)** says "All the Silver money of Siam is coin'd of Dutch Crowns". Which Dutch coin he means isn't clear, so its fineness isn't used.
+- **Not joined to 1782,** 92 years later (`alone`).
+
+**Searched without result, for the tical's fineness:** Le May's articles of 1924 and 1932, Guehler's of 1944 and 1948 and Kneedler's (_Journal of the Siam Society_), searched in the scans' rough text and not read through: they give weights and call the silver good, with no assay found; X-ray analyses, in English and Thai; Newton's papers at the Mint; the Dutch company's letters, by web search only. A collectors' catalogue gives .958 for a coin dated 1680, with no source, so it isn't used. For the cruzado, Trigueiros's study of 106 coins (_Nvmmvs_, 2016) was not read, as the site's certificate had expired.
+
+**Other money reached through the two:** no other currency's rate in these years goes through the real or the tical.

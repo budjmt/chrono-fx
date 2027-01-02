@@ -5056,6 +5056,11 @@ export const BOOKS = {
 			[
 				'mostly  35-t  to  the  mark, \n2  1 1  carats  fine',
 				'mostly  35⅙  to  the  mark, \n21⅔  carats  fine'
+			],
+			// p. 422, the row of 18 November 1641, checked on the page image (R-196).
+			[
+				"1641,  November  i i       26  10 \n0 \nLouis \nd'argent \nII        0 m \n60      0",
+				"1641,  November  18       26  10  0  Louis  d'argent  11  0  8 11/12  60  0"
 			]
 		]
 	},

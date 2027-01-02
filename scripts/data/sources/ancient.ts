@@ -2549,9 +2549,9 @@ export const ANCIENT: Currency[] = [
 		minorUnits: 2,
 		issuers: ['TH'],
 		region: 'asia',
-		// "Officially adopted during the Sukhothai period (1238–1438 CE)"; valued by its silver from
-		// 1856, the article's first dated standard, until it left pure silver on 27 November 1902
-		// (THAI_STANDARDS, R-024). Before 1856 the app has no value for it.
+		// "Officially adopted during the Sukhothai period (1238–1438 CE)"; valued by its silver in
+		// 1688–1690 (AYUTTHAYA_TICAL, R-196), from 1782 (THAI_EARLY) and from 1856, the article's first
+		// dated standard, until it left pure silver on 27 November 1902 (THAI_STANDARDS, R-024).
 		validFrom: 1238,
 		validTo: 1902,
 		kind: 'national',
@@ -5050,8 +5050,8 @@ const THAI_1902 = wiki(
  * Crawfurd's assay of the tical at the Calcutta mint (embassy of 1821–22): 236 grains, worth
  * 1 rupee 3 annas 3 pies to 1 rupee 3 annas 7 pies. In Calcutta sicca rupees of 175.923 grains
  * of pure silver (Prinsep; the rupee is the editor's inference) that is 13.72–13.95 g (derived).
- * By the user's decision it stands for 1782–1855 (D), and the Ayutthaya years stay empty:
- * La Loubère (1691) gives only the weight, half an ounce.
+ * By the user's decision it stands for 1782–1855 (D). Of the Ayutthaya years only 1688–1690 have a
+ * value (AYUTTHAYA_TICAL, below).
  */
 const CRAWFURD_TICAL = read(
 	'Crawfurd, J., Journal of an Embassy from the Governor-General of India to the Courts of Siam and Cochin China (London: Colburn, 1828), p. 331',
@@ -5067,10 +5067,59 @@ const tical = (years: [Year, Year], tier: Tier): Standard => ({
 	low: TICAL_LOW,
 	high: TICAL_HIGH,
 	tier,
-	how: `Crawfurd’s tical, assayed at the Calcutta mint in 1822: 236 grains (15.29 g), its standard “uncertain”, worth 1 rupee 3 annas 3–7 pies, which in sicca rupees of 175.923 grains of pure silver is ${TICAL_LOW.toFixed(2)}–${TICAL_HIGH.toFixed(2)} g (derived; the sicca rupee is inferred). ${tier === 'C' ? 'The year of the assay.' : 'Held from the founding of Bangkok (1782) to 1855: no other assay is known.'} La Loubère (A New Historical Relation of the Kingdom of Siam, 1693, tome II, p. 164) gives only its weight, “the weight of half an Ounce”, so the Ayutthaya years have no value.`,
+	how: `Crawfurd’s tical, assayed at the Calcutta mint in 1822: 236 grains (15.29 g), its standard “uncertain”, worth 1 rupee 3 annas 3–7 pies, which in sicca rupees of 175.923 grains of pure silver is ${TICAL_LOW.toFixed(2)}–${TICAL_HIGH.toFixed(2)} g (derived; the sicca rupee is inferred). ${tier === 'C' ? 'The year of the assay.' : 'Held from the founding of Bangkok (1782) to 1855: no other assay is known.'} It is close to the 14.0 g of 1688–1690, but nothing was found for the years between, so they have no value.`,
 	cites: [CRAWFURD_TICAL, SICCA_PURE],
 	source: 'crawfurd-1828'
 });
+/**
+ * The tical of Ayutthaya, 1688–1690 (R-196), for the cowries Kaempfer priced in it in 1690. La Loubère, in
+ * Siam in 1687–88, has its weight: half a French ounce, 15.30 g, the weight Crawfurd's still had in 1822.
+ * Tavernier (in the English of 1684) has the silver: as good as France's, whose louis d'argent was 11 deniers
+ * of 12 fine. He weighed one coin at 277 grains, 14.71 g, yet values it at 32 sous
+ * 4 deniers, which at his price is 266. La Loubère also says it "weighs only half a Crown", 13.72 g, which
+ * doesn't agree with his half ounce and is the low figure. Never joined to 1782, 92 years on.
+ */
+const PARIS_MARK = 244.752;
+const TAVERNIER_TICAL = read(
+	'Tavernier, J.-B. (1684). Collections of Travels through Turky into Persia, and the East-Indies, part II, An Account of the Money of Asia, p. 7',
+	'https://archive.org/details/collectionsoftra15tave/page/n310',
+	'It weighs three Drams and a half, and 25 Grains, and is as good as our Silver at three Livres and 10 Sous the Ounce. It amounts to 32 Sous and 4 Deneers of our Money.'
+);
+const LOUBERE_TICAL = read(
+	'La Loubère, S. de (1693). A New Historical Relation of the Kingdom of Siam. London, tome II, p. 164',
+	'https://archive.org/details/bub_gb_RvpBAQAAMAAJ/page/n187',
+	[
+		'The Tical is a Silver Coin, and is worth four Mayons, and it is the weight of half an Ounce, by reason of which the Cati weighs two pounds and a half.',
+		'a Baat or Tical, although it weighs only half a Crown, yet it is worth Thirty seven Sols and a half of our Money'
+	]
+);
+const KAEMPFER_TICAL = read(
+	'Kaempfer, E. (1906). The History of Japan, together with a Description of the Kingdom of Siam, 1690–92, vol. I, pp. 72–73',
+	'https://archive.org/details/historyofjapanto01kaem/page/n176',
+	[
+		'A Tikal by the Siamites call’d Baat is worth four Maas, or thirty Dutch Stievers.',
+		'All the Silver money of Siam is coin’d of Dutch Crowns, which are for this purpose coin’d in Holland'
+	]
+);
+const TICAL_1690 = ((PARIS_MARK / 16) * 11) / 12;
+const HALF_CROWN = (PARIS_MARK / (8 + 11 / 12) / 2) * (11 / 12);
+const AYUTTHAYA_TICAL: Standard[] = [
+	{
+		years: [1688, 1690],
+		grams: TICAL_1690,
+		low: HALF_CROWN,
+		high: TICAL_1690,
+		tier: 'D',
+		how: `Half a French ounce (15.30 g), by La Loubère, who was in Siam in 1687–88, of silver as good as the French crown’s, by Tavernier: 11 parts in 12 fine, so ${TICAL_1690.toFixed(2)} g of silver (derived). That is a merchant’s comparison, printed by 1684, and not an assay. His own coin, at 277 French grains, would hold ${(((277 * PARIS_MARK) / 4608) * (11 / 12)).toFixed(2)} g, and at La Loubère’s “half a Crown” it would be ${HALF_CROWN.toFixed(2)} g. It passed for more than its silver: 37½ sols, when half a crown was 30. Kaempfer has the coins struck from Dutch silver in 1690.`,
+		cites: [
+			LOUBERE_TICAL,
+			TAVERNIER_TICAL,
+			book('shaw-1895', 422, "1641, November 18 26 10 0 Louis d'argent 11 0 8 11/12 60 0"),
+			KAEMPFER_TICAL
+		],
+		source: 'loubere-siam'
+	}
+];
 const THAI_EARLY: Standard[] = [
 	tical([1782, 1821], 'D'),
 	tical([1822, 1822], 'C'),
@@ -14719,6 +14768,45 @@ const SWEDISH_DALER_STANDARDS: Standard[] = SWEDISH_MARKS.map(([year, marks, pag
 	source: 'edvinsson-2010'
 }));
 
+/**
+ * The real by the gold cruzado of Manuel I, 1496–1521 (R-195), for the coins of Malacca and Pasai that Pires
+ * priced in réis. Teixeira de Aragão: 71¼ grãos at 23¾ carats, for 390 réis and from 1517 for 400. The mark
+ * of 4,608 grãos is 229.5 g, half the arrátel of 459 g weighed at the Lisbon mint in 1815 (his p. 40).
+ * Money-changers gave 385 and later took 410, by Resende. Not joined to the moidore of 1688 (reach 0): the
+ * cruzado's fineness fell in 1538 and the real lost three-quarters of its gold between.
+ */
+const ARAGAO = (page: number, leaf: number, quote: string | string[]) =>
+	read(
+		`Teixeira de Aragão, A. C. (1875). Descripção geral e historica das moedas cunhadas em nome dos reis, regentes e governadores de Portugal, tomo I, p. ${page}`,
+		`https://archive.org/details/descripogera01araguoft/page/n${leaf}`,
+		quote
+	);
+const CRUZADO_GOLD = ((71.25 * 229.5) / 4608) * (23.75 / 24);
+const cruzado = (years: [Year, Year], reis: number, changers?: [number, number]): Standard => ({
+	years,
+	grams: CRUZADO_GOLD / reis,
+	...(changers ? { low: CRUZADO_GOLD / changers[1], high: CRUZADO_GOLD / changers[0] } : {}),
+	tier: 'B',
+	how: `The gold cruzado weighed 71¼ grãos (3.549 g) at 23¾ carats, ${CRUZADO_GOLD.toFixed(3)} g of fine gold, and passed for ${reis} réis ${reis === 390 ? 'until 1517' : 'from 1517'}: ${(CRUZADO_GOLD / reis).toFixed(5)} g a real (derived).${changers ? ' Changers gave 385 when it was plentiful, and it later cost 410 when it was scarce.' : ''}`,
+	cites: [
+		ARAGAO(252, 259, [
+			'Entravam approximadamente 64½ peças em marco, e pesava cada uma 71¼ grãos. N’este reinado o seu valor foi de 390 reaes brancos, e em 1517 subiram a 400 reaes.',
+			...(changers
+				? [
+						'valendo 390 reaes se dava para os trocarem 5 reaes, ficando assim reputados em 385 reaes, mas que depois foram escasseando, e quem os precisava comprava-os por 410 reaes'
+					]
+				: [])
+		]),
+		ARAGAO(249, 256, 'Cruzado, N de 23¾ quilates.'),
+		book('henriques-2008', 45, 'Portuguese marks of pure gold (229.5 g)')
+	],
+	source: 'aragao-1875'
+});
+const CRUZADO_STANDARDS: Standard[] = [
+	cruzado([1496, 1516], 390, [385, 410]),
+	cruzado([1517, 1521], 400)
+];
+
 const PEÇA_STANDARDS: Standard[] = [
 	{
 		years: [1688, 1721],
@@ -18566,7 +18654,12 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-RUK', hub: 'XAG', reach: 0, anchors: anchorsOf(GRIVNA_KUN_STANDARDS) },
 	{ id: 'X-AHG', hub: 'XAG', reach: 0, anchors: anchorsOf(CONVENTION_GULDEN_STANDARDS) },
 	{ id: 'X-BEG', hub: 'XAG', reach: 0, anchors: anchorsOf(FLEMISH_STANDARDS) },
-	{ id: 'X-PTR', hub: 'XAU', reach: 0, anchors: anchorsOf(PEÇA_STANDARDS) },
+	{
+		id: 'X-PTR',
+		hub: 'XAU',
+		reach: 0,
+		anchors: anchorsOf([...CRUZADO_STANDARDS, ...PEÇA_STANDARDS])
+	},
 	{ id: 'X-SED', hub: 'XAG', reach: 0, anchors: anchorsOf(SWEDISH_DALER_STANDARDS) },
 	{ id: 'X-BRS', hub: 'XAU', reach: 0, anchors: anchorsOf(BRAZIL_PEÇA_STANDARDS) },
 	{ id: 'X-DES', hub: 'XAG', reach: 0, anchors: anchorsOf(SOUTH_GERMAN_STANDARDS) },
@@ -18865,7 +18958,15 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-GBS', hub: 'GBP', reach: REACH, anchors: SCOTS_POUNDS },
 	{ id: 'X-INM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MUGHAL_STANDARDS) },
 	{ id: 'X-DEH', hub: 'XAG', reach: REACH, anchors: anchorsOf(BANCO_STANDARDS) },
-	{ id: 'X-THS', hub: 'XAG', reach: REACH, anchors: anchorsOf([...THAI_EARLY, ...THAI_STANDARDS]) },
+	{
+		id: 'X-THS',
+		hub: 'XAG',
+		reach: REACH,
+		anchors: [
+			...anchorsOf(AYUTTHAYA_TICAL).map((a) => ({ ...a, alone: true as const })),
+			...anchorsOf([...THAI_EARLY, ...THAI_STANDARDS])
+		]
+	},
 	{ id: 'X-TNR', hub: 'XAG', reach: REACH, anchors: anchorsOf(TUNIS_STANDARDS) },
 	{ id: 'X-ATT', hub: 'XAG', reach: REACH, anchors: anchorsOf(MTT_STANDARDS) },
 	{
@@ -19126,6 +19227,7 @@ export const ANCIENT_CITES = [
 		...KURUS_STANDARDS,
 		...MUGHAL_STANDARDS,
 		...BANCO_STANDARDS,
+		...AYUTTHAYA_TICAL,
 		...THAI_EARLY,
 		...THAI_STANDARDS,
 		...TUNIS_STANDARDS,
@@ -19157,6 +19259,7 @@ export const ANCIENT_CITES = [
 		...CONVENTION_GULDEN_STANDARDS,
 		...FLEMISH_STANDARDS,
 		...ORGANIC_LEU_STANDARDS,
+		...CRUZADO_STANDARDS,
 		...PEÇA_STANDARDS,
 		...MITHQAL_STANDARDS,
 		...SWEDISH_DALER_STANDARDS,

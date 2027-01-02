@@ -233,8 +233,8 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-192](#r-192) | National price indices that disagree with British prices, 1500–1914              | P2  | open       | Claude Code | R-179, R-185                                 |
 | [R-193](#r-193) | Months for the high-inflation periods that have only years                       | P2  | done       | Claude Code |                                              |
 | [R-194](#r-194) | Wheat at Kanesh about 1900 BCE, and in Iraq from the 9th century                 | P3  | done       | Claude Code | R-090                                        |
-| [R-195](#r-195) | The Portuguese real's gold in 1511–1515, for Malacca's and Pasai's coins         | P3  | claimed    | Claude Code | R-175                                        |
-| [R-196](#r-196) | The silver of Siam's tical about 1690, for the cowrie                            | P3  | claimed    | Claude Code | R-024, R-178                                 |
+| [R-195](#r-195) | The Portuguese real's gold in 1511–1515, for Malacca's and Pasai's coins         | P3  | done       | Claude Code | R-175                                        |
+| [R-196](#r-196) | The silver of Siam's tical about 1690, for the cowrie                            | P3  | done       | Claude Code | R-024, R-178                                 |
 | [R-197](#r-197) | The Portuguese real's gold in 1457–1688, for the Kongo's nzimbu                  | P3  | claimed    | Claude Code | R-195                                        |
 | [R-198](#r-198) | English wheat from 1157, and the step in wheat at 1177                           | P2  | open       | Claude Code | R-088, R-194                                 |
 
@@ -3214,7 +3214,7 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   inference) that is 13.72–13.95 g (derived): C for 1822, D for 1782–1821 and 1823–1855. La Loubère (_A New
   Historical Relation of the Kingdom of Siam_, 1693, tome II, p. 164) gives the Ayutthaya tical as "the weight of half an
   Ounce" (about 15.3 g) and worth 37½ sols, more than its weight in écus, but no fineness, so 1238–1781 stay
-  empty. Still open: an assay of Ayutthaya-era bullet coins (Le May, _The Coinage of Siam_, 1932, not found open).
+  empty (1688–1690 filled 2027-01-02, [R-196](#r-196)). Still open: an assay of Ayutthaya-era bullet coins (Le May, _The Coinage of Siam_, 1932, not found open).
 - 2026-12-15: predecessors for currencies that had none. 25 links from English Wikipedia, each with a checked quote
   (`scripts/data/lineage.ts`): sterling to the British pounds in South Africa, Australia and New Zealand, the Bahamian,
   Fijian, Falkland Islands, British West African, Cypriot, Maltese, Western Samoan, Saint Helena, Tongan and Southern
@@ -8803,6 +8803,10 @@ P3 · Suited to: any · Origin: batch checks by the CI session, 2027-01-01 · No
 
 **Claimed 2027-01-02 by Claude Code.**
 
+**Done 2027-01-02** (the commit named R-195, R-196). The real now has its gold for 1496–1521, by the gold cruzado: 3.51 g of fine gold, for 390 réis and from 1517 for 400, B ([evidence](m0-data-sources.md#the-gold-cruzado-of-14961521-and-the-tical-of-16881690-2027-01-02-r-195-r-196)). Malacca's cash and Pasai's drama convert by it, C, and their cards show a line by metal.
+
+- **Left open:** the same book gives the cruzado other values before and after (253 réis in 1457, 324 in 1472, 380 in 1489; 400 at 22⅝ carats from 1538). The real's gold could be carried over 1457–1555 from it. Nothing in the app needs those years yet.
+
 Malacca's tin cash (`X-MYC`, 1511) and Pasai's gold drama (`X-IDS`, 1512–1515) are rated only in Portuguese réis, by Pires ([R-175](#r-175)). The app has the real's gold (`X-PTR`) only from 1688. So both convert to réis and no further, and their pages show no line of coverage.
 
 - **Wanted:** the weight and fineness of the Portuguese gold cruzado, and the réis it passed for, in about 1511–1515, from a source that has been read. Pires's own figures give about 395 réis at Malacca (derived).
@@ -8816,6 +8820,10 @@ Malacca's tin cash (`X-MYC`, 1511) and Pasai's gold drama (`X-IDS`, 1512–1515)
 P3 · Suited to: any · Origin: the user, 2027-01-02 · No brief
 
 **Claimed 2027-01-02 by Claude Code.**
+
+**Done 2027-01-02** (the commit named R-195, R-196). The tical has a value for 1688–1690: 14.0 g of silver, D ([evidence](m0-data-sources.md#the-gold-cruzado-of-14961521-and-the-tical-of-16881690-2027-01-02-r-195-r-196)). The cowrie converts by it, D, and its card shows a line by metal.
+
+- **Left open:** an assay of an Ayutthaya coin. It would raise the tier, and could fill other years. Lead not read: Krisadaolarn and Mihailovs, _Siamese Coins_ (2012).
 
 Siam's cowrie (`X-THC`) is rated only in ticals, 5,200 in 1690. The app has the tical's silver (`X-THS`) only from 1782. So the cowrie converts to the tical and no further, and its card shows no line of coverage.
 
