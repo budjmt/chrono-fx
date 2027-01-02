@@ -4,9 +4,10 @@ import { expect, test } from 'vitest';
 import { withFiles } from './in-file.js';
 
 const PAGE = '<html><head></head><body><div>page<script>app("</body>")</script></div></body></html>';
+/** The page with its files. Packing them takes about a second, and longer on a busy machine, so once for all the tests. */
+const html = withFiles(PAGE);
 
 test('the single-file build’s page has each data file whole, and the sprite', () => {
-	const html = withFiles(PAGE);
 	const files = new Map(
 		[...html.matchAll(/<script type="text\/plain" data-file="([^"]+)">([^<]*)<\/script>/g)].map(
 			(m) => [m[1]!, Buffer.from(m[2]!, 'base64')]
@@ -18,11 +19,11 @@ test('the single-file build’s page has each data file whole, and the sprite', 
 });
 
 test('only what the page is drawn from comes before its script', () => {
-	const [before, after] = withFiles(PAGE).split('app("</body>")') as [string, string];
+	const [before, after] = html.split('app("</body>")') as [string, string];
 	const names = (s: string) => [...s.matchAll(/data-file="([^"]+)"/g)].map((m) => m[1]);
 	expect(names(before)).toEqual(['data/core/catalog.json', 'data/rates/latest.json']);
 	expect(names(after)).toContain('data/core/history.json');
-	expect(withFiles(PAGE).replace(/<script type="text\/plain".*?<\/script>\n/g, '')).toBe(PAGE);
+	expect(html.replace(/<script type="text\/plain".*?<\/script>\n/g, '')).toBe(PAGE);
 });
 
 test('a page without a script is refused', () => {
