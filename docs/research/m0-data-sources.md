@@ -7595,6 +7595,7 @@ Journal de Monaco and gouv.mc refuse scripts.
 - **2026 is its last year only because it has no daily rate.** Add a year when a new product list is out. The app therefore calls it historical, and a note says that it is still in use.
 - **Licences:** the factsheet and the lists are Crown copyright (Open Government Licence v3.0); the study is CC BY 4.0; _Inside Time_ and _The Telegraph_ are quoted briefly.
 - **Pictures** were added on 2027-01-02 (R-086).
+- **Pictures, 2027-01-02:** the maker's branded packs, from the factsheet, by the user's decision ([pictures README](../../scripts/pictures/README.md#the-ten-currencies-without-a-picture-2027-01-02)).
 
 ## Seven more short pages (R-128, 2027-01-01)
 
@@ -7657,6 +7658,7 @@ Journal de Monaco and gouv.mc refuse scripts.
 - **Left out:** an account of Ashland, 30 cents a stamp, without a date; a former prisoner's $1.00 a pouch, or $0.60 for cash, without a date; a dealer outside, who pays half of face value; and a bookmaker's $7 for a $9.80 book, seen only in a search result, as its site refused the download.
 - **Their last years** are the last with a value. Both are still in use.
 - **Pictures** were added on 2027-01-02 (R-086).
+- **Pictures, 2027-01-02:** a pouch sold in the United States, and Forever stamps ([pictures README](../../scripts/pictures/README.md#the-ten-currencies-without-a-picture-2027-01-02)). Forever stamps, sold since April 2007, are the right kind for 2007 on: the [Duluth account](https://fpcduluth.blogspot.com/2013/08/federal-prison-economics-101-currency.html) pegs “a 1st class ‘forever’ stamp” at 30 cents, and [another](https://morethanourcrimes.org/?p=2328) says that they became the currency when they came. The values of 2004–05 are of 37-cent stamps. Worn stamps of many years passed too.
 
 ## Cigarettes in US prisons (R-191, 2027-01-02)
 
@@ -7695,6 +7697,7 @@ Journal de Monaco and gouv.mc refuse scripts.
 - **Sign:** £, from a report of 1871 on the Truck Commission's hearings.
 - **Pictures**, in the gallery only: two tickets for wages of New Lanark, about 1821 ([pictures README](../../scripts/pictures/README.md#three-private-monies-2027-01-02)).
 - **Map:** the United Kingdom, as used in a part of it.
+- **Map:** California and Michigan. **Picture, 2027-01-02:** packs of 1969 ([pictures README](../../scripts/pictures/README.md#the-ten-currencies-without-a-picture-2027-01-02)).
 
 ## The Łódź ghetto mark (R-191, 2027-01-01)
 

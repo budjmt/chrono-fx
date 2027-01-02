@@ -2513,14 +2513,34 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'France1978 (cropped)',
 		via: 'Flickr'
 	},
+	'Stamps and other contraband, Harnett Correctional Institution, 2020 (Flickr, NC Dept of Public Safety)':
+		{
+			image: 'https://live.staticflickr.com/65535/49435883392_95c85e72f5_b.jpg',
+			page: 'https://www.flickr.com/photos/ncdps/49435883392/',
+			license: 'CC BY-NC-ND 2.0',
+			licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/2.0/',
+			author: 'North Carolina Department of Public Safety',
+			via: 'Flickr'
+		},
+	'Stamps and other contraband, Harnett Correctional Institution, 2017 (Flickr, NC Dept of Public Safety)':
+		{
+			image: 'https://live.staticflickr.com/4409/36074553870_372244eef8_b.jpg',
+			page: 'https://www.flickr.com/photos/ncdps/36074553870/',
+			license: 'CC BY-NC-ND 2.0',
+			licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/2.0/',
+			author: 'North Carolina Department of Public Safety',
+			via: 'Flickr'
+		},
 	// The photograph is CC BY-NC-SA 2.0; the stamps' design is used under the Postal Service's terms (D15).
 	'Flag and fireworks Forever stamps, 2014 (Flickr, Joe Shlabotnik)': {
-		image: 'https://live.staticflickr.com/5589/14941365148_0573b5aa72_b.jpg',
+		image:
+			'scripts/pictures/originals/us-forever-stamps-2014-flag-and-fireworks-joe-shlabotnik.jpg',
 		page: 'https://www.flickr.com/photos/40646519@N00/14941365148',
 		license:
 			"CC BY-NC-SA 2.0 (the photograph); the Postal Service's terms: non-commercial educational use, with credit (the stamps)",
 		licenseUrl: 'https://about.usps.com/what/business-services/rights-permissions/welcome.htm',
-		author: 'Joe Shlabotnik. Stamps © United States Postal Service. All rights reserved',
+		author:
+			'Joe Shlabotnik (straightened and cropped to four stamps). Stamps © United States Postal Service. All rights reserved',
 		via: 'Flickr',
 		use: {
 			basis: 'terms',
@@ -10895,6 +10915,35 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'note',
 		alt: '10 đồng note of the National Liberation Front of South Vietnam, dated 1968, issued 1975'
 	},
+	// Money in prisons: one pack, stamp or pouch as the icon, by the user’s decision of 2027-01-02.
+	'X-GBV': {
+		file: 'Vape capsule packs in the prison service’s factsheet, November 2017',
+		shape: 'object',
+		trim: false,
+		crop: { x: 0, y: 0, width: 0.475, height: 0.995 },
+		alt: 'Packs of three vape capsules in the prison service’s factsheet for its staff, 2017'
+	},
+	'X-USG': {
+		file: 'Cigarette packs in a gift box, 1969 (Flickr, France1978)',
+		shape: 'object',
+		trim: false,
+		crop: { x: 0.477, y: 0.46, width: 0.495, height: 0.475 },
+		alt: 'American cigarette packs of 1969, in a box that a tobacco company gave its shareholders'
+	},
+	'X-USP': {
+		file: 'Flag and fireworks Forever stamps, 2014 (Flickr, Joe Shlabotnik)',
+		shape: 'object',
+		trim: false,
+		crop: { x: 0.012, y: 0, width: 0.505, height: 0.508 },
+		alt: 'Forever stamps of the United States, 2014, unused. The stamps that prisoners passed on were often worn and of many years'
+	},
+	'X-USR': {
+		file: 'Mackerel pouch, United States, 2026 (Open Food Facts 0071140302200)',
+		shape: 'object',
+		trim: false,
+		crop: { x: 0.005, y: 0.02, width: 0.985, height: 0.965 },
+		alt: 'A pouch of mackerel fillets of 3.53 ounces (100 g), as sold in the United States, 2026'
+	},
 	// From outside Commons (OUTSIDE_FILES).
 	'X-IDC': {
 		file: 'Gold coin of Hasanuddin of Gowa, front (ANS 0000.999.21064)',
@@ -11540,13 +11589,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-GBV': [
 		{
-			file: 'Vape capsule packs in the prison service’s factsheet, November 2017',
-			shape: 'object',
-			icon: false,
-			trim: false,
-			alt: 'Packs of three vape capsules in the prison service’s factsheet for its staff, 2017'
-		},
-		{
 			file: 'Diagram of an e-cigarette with refill capsules (Flickr, E-Cigarette Direct)',
 			shape: 'object',
 			icon: false,
@@ -11589,21 +11631,20 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'Ticket for wages of the New Lanark mills, half a crown, about 1821, not filled in'
 		}
 	],
-	'X-USG': [
-		{
-			file: 'Cigarette packs in a gift box, 1969 (Flickr, France1978)',
-			shape: 'object',
-			icon: false,
-			alt: 'American cigarette packs of 1969, in a box that a tobacco company gave its shareholders'
-		}
-	],
 	'X-USP': [
 		{
-			file: 'Flag and fireworks Forever stamps, 2014 (Flickr, Joe Shlabotnik)',
+			file: 'Stamps and other contraband, Harnett Correctional Institution, 2020 (Flickr, NC Dept of Public Safety)',
 			shape: 'object',
 			icon: false,
 			trim: false,
-			alt: 'Forever stamps of the United States, 2014: the flag and fireworks'
+			alt: 'Stamps, loose and in wrapped bundles, that staff found with other contraband in a state prison in North Carolina, 2020'
+		},
+		{
+			file: 'Stamps and other contraband, Harnett Correctional Institution, 2017 (Flickr, NC Dept of Public Safety)',
+			shape: 'object',
+			icon: false,
+			trim: false,
+			alt: 'Some of about 1,500 stamps, in wrapped bundles, that staff found with other contraband in the canteen of a state prison in North Carolina, 2017'
 		},
 		{
 			file: 'Shop list of the prison camp at Florence, Colorado: stamps',
@@ -11613,13 +11654,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		}
 	],
 	'X-USR': [
-		{
-			file: 'Mackerel pouch, United States, 2026 (Open Food Facts 0071140302200)',
-			shape: 'object',
-			icon: false,
-			trim: false,
-			alt: 'A pouch of mackerel fillets of 3.53 ounces (100 g), as sold in the United States, 2026'
-		},
 		{
 			file: 'Shop list of the prison camp at Florence, Colorado: mackerel',
 			shape: 'object',

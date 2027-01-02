@@ -52,6 +52,7 @@ investigation reports.
 | 39  | Felipe Cárdenas-Arroyo, author of _Arqueología del valle de Atríz_ (2020)                                                             | Which graves at Maridíaz, in Pasto, held the bone beads named on p. 27, and of what date; what bone they are of, and where they are now; a photograph of them that may be shown, with credit, in a free non-commercial site. Also whether any grave with shell beads is of the 16th century                                                                                                  | `X-COQ`, the Pastos' bead money, has no main picture. Bone beads from a grave of the 15th or 16th century would serve                                            | R-136             | The book's copyright page (p. iv) gives the author's address                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | 40  | A library, by interlibrary loan, or the publisher (World Scientific)                                                                  | A copy of Oliaiy and others, "Application of PIXE to study ancient Iranian silver coins", _International Journal of PIXE_ 9(3–4), 1999, pp. 495–500: its two tables                                                                                                                                                                                                                          | Which of the 47 Parthian coins in Tehran's museum of money are the first kings', and so the silver of the first drachms, 247–172 BCE, at a better tier than D    | R-184             | [The article](https://doi.org/10.1142/S0129083599000619). Not the article of the same title of 2008, which is on Sasanian coins. Failing that, the authors                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | 41  | A library, by interlibrary loan                                                                                                       | A copy of A. A. Gordus, "Non-destructive analysis of Parthian, Sasanian, and Umayyad silver coins", in D. K. Kouymjian (ed.), _Near Eastern Numismatics, Iconography, Epigraphy and History_ (Beirut, 1974), pp. 141–162                                                                                                                                                                     | Whether it prints the silver of each Sasanian coin, in place of points read off a plot to about 1%                                                               | R-184             | The Vienna catalogue cites its figs. 4 and 9 and p. 155. Failing that, the American Numismatic Society's library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| 42  | Prison Journalism Project, and through it the artist                                                                                  | Leave to show, non-commercially and with credit, the drawing at the head of ["Prison Currency"](https://prisonjournalismproject.org/2022/01/21/prison-currency/), 21 January 2022: a tied bundle of Forever stamps on a mackerel pouch, by a noodle packet. How the artist wishes to be credited, and whether the artist agrees                                                              | A picture of stamps and mackerel as money by someone who used them, for `X-USP` and `X-USR`. The app already cites the account                                   | R-086             | The article’s “Republish” box. The articles are CC BY-ND 4.0, but “No republishing of photographs, illustrations or graphics without specific permission”; it gives an address to write to. Draft below                                                                                                                                                                                                                                                                                                                                                                                         |
 
 ## Drafts
 
@@ -249,6 +250,28 @@ To the site's owner. Fill in the sender before sending.
 >
 > We should also tell you that we now show a small copy of the 1926 note, taken from the Solomon Islands Historical Encyclopaedia.
 > We have since noticed that it looks like yours. If you would rather we did not use it, we will remove it.
+>
+> With thanks,
+> [name, project role and contact]
+
+### 42. Prison Journalism Project (drafted 2027-01-02)
+
+To the address in the article's "Republish" box. Fill in the sender before sending.
+
+> Subject: Permission to show the drawing from "Prison Currency" (21 January 2022)
+>
+> Hello,
+>
+> We maintain ChronoFX, a free, non-commercial and open-source website that converts money across currencies and time, from today
+> back to antiquity, and cites a source for every figure. It includes the postage stamps and mackerel pouches that people in US
+> federal prisons use as money, and "Prison Currency" is one of our sources for what they are worth.
+>
+> May we show the drawing that heads the article, of stamps on a mackerel pouch? It would appear on our pages for stamps and for
+> mackerel, whole and unaltered apart from its size, with a credit and a link to the article. The site's files are public, so the
+> picture could also be downloaded from there.
+>
+> We know that your licence for articles doesn't cover illustrations. Could you tell us whether the artist agrees, and how the artist
+> would like to be credited? If there is a fee or a condition, please let us know.
 >
 > With thanks,
 > [name, project role and contact]
