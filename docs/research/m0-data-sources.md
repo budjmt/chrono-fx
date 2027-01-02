@@ -7592,7 +7592,7 @@ Journal de Monaco and gouv.mc refuse scripts.
 - **Kind:** `private`, so it is never taken for Britain's own money, in `build-history.ts` or `build-household.ts`.
 - **2026 is its last year only because it has no daily rate.** Add a year when a new product list is out. The app therefore calls it historical, and a note says that it is still in use.
 - **Licences:** the factsheet and the lists are Crown copyright (Open Government Licence v3.0); the study is CC BY 4.0; _Inside Time_ and _The Telegraph_ are quoted briefly.
-- **No picture:** the only British one found is the maker's branded pack, in the factsheet.
+- **Pictures** were added on 2027-01-02 (R-086).
 
 ## Seven more short pages (R-128, 2027-01-01)
 
@@ -7654,7 +7654,7 @@ Journal de Monaco and gouv.mc refuse scripts.
 - **Why D:** each value is one prisoner's account of one prison.
 - **Left out:** an account of Ashland, 30 cents a stamp, without a date; a former prisoner's $1.00 a pouch, or $0.60 for cash, without a date; a dealer outside, who pays half of face value; and a bookmaker's $7 for a $9.80 book, seen only in a search result, as its site refused the download.
 - **Their last years** are the last with a value. Both are still in use.
-- **No picture:** stamps of these years are the Postal Service's copyright, and no picture of a pouch from a prison was looked for beyond the sources.
+- **Pictures** were added on 2027-01-02 (R-086).
 
 ## Cigarettes in US prisons (R-191, 2027-01-02)
 
@@ -7666,7 +7666,7 @@ Journal de Monaco and gouv.mc refuse scripts.
 - **1969–75 is blank:** two prisons' prices aren't joined.
 - **Why D:** each is one study of one prison.
 - **Left out:** a pack "valued at $2" in several prisons by 2001 (Lankenau), whose basis wasn't checked; what drugs cost.
-- **Map:** California and Michigan. **No picture**, as for the other prison monies.
+- **Map:** California and Michigan. Its picture was added the same day (R-086).
 
 ## Cigarettes at Carandiru and tobacco in Portuguese prisons (R-191, 2027-01-02)
 
@@ -7678,7 +7678,8 @@ Journal de Monaco and gouv.mc refuse scripts.
 - **What the study holds back from:** it found no steady prices in tobacco, and says that its data don't allow it to call tobacco "de facto informal prison money" (p. 9). The currency's page says so.
 - **Why D:** one writer's account of one prison, and one study of five.
 - **Left out:** the two dearer brands, at double; and the rates from Yekaterinburg (2020), a German prison (2017) and New Zealand (2021), one account each.
-- **Map:** the state of São Paulo; Portugal, as used in a part of it. **No picture**, as for the other prison monies.
+- **Map:** the state of São Paulo; Portugal, as used in a part of it.
+- **Pictures**, in the gallery only: a pack sold in Brazil, of 2006, and a pouch of rolling tobacco sold in Portugal, of 2026 ([pictures README](../../scripts/pictures/README.md#three-private-monies-2027-01-02)).
 
 ## British truck tickets (R-191, 2027-01-02)
 
@@ -7689,7 +7690,8 @@ Journal de Monaco and gouv.mc refuse scripts.
 - **1830–68 is blank:** forty years and two countries part the prices.
 - **Why D:** each employer's tickets were its own, so one entry stands for a typical price.
 - **Left out:** tickets cashed by the employer's agent at a penny in the shilling off (Sullivan), which has no date, and goods sold again at a loss.
-- **Sign:** £, from a report of 1871 on the Truck Commission's hearings. **No picture:** none was found on Wikimedia Commons in seven searches.
+- **Sign:** £, from a report of 1871 on the Truck Commission's hearings.
+- **Pictures**, in the gallery only: two tickets for wages of New Lanark, about 1821 ([pictures README](../../scripts/pictures/README.md#three-private-monies-2027-01-02)).
 - **Map:** the United Kingdom, as used in a part of it.
 
 ## The Łódź ghetto mark (R-191, 2027-01-01)

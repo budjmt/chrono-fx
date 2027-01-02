@@ -1408,6 +1408,17 @@ Ten currencies added on 1 and 2 January 2027 had none. The user asked for the si
   - **A mackerel pouch, for `X-USR`:** [Open Food Facts 0071140302200](https://world.openfoodfacts.org/product/0071140302200), 3.53 oz (100 g), added in June 2026 (its photographs are CC BY-SA 3.0; the pack's design is the maker's). No source was found that prisons sell this make. Not used: the maker's picture of Chicken of the Sea's packet, whose terms forbid copying. Flickr, Openverse, Commons, DVIDS and the Internet Archive had none.
 - **Searched without result:** Openverse, the Smithsonian, the V&A, museum-digital, Berlin's coin cabinet and DigitaltMuseum (in a browser). Not reached: the Fitzwilliam's dirham of Kashghar (object 106385), as its certificate is for another name. National Museums Scotland's Chinese cottons are printed, of the 1850s.
 
+## Three private monies, 2027-01-02
+
+The user asked for pictures of the three monies that R-191 added that day. All are in the gallery only, never the icon.
+
+- **`X-GBT`:** two tickets for wages of New Lanark, 5 shillings and half a crown, blank, photographed by P. B. Abery (National Library of Wales, CC0; [on Commons](https://commons.wikimedia.org/wiki/File:Truck_system_of_payment,_the_New_Lanark_ticket_for_wages,_RO_%26_Co._(1294600).jpg)). One photograph, cut in two in `originals`.
+  - The library's title calls them "Truck system of payment". S. A. H. Whetmore isn't sure: such a ticket could "perhaps" be exchanged for goods at the company's store, or for cash at its cashier, as torn ones were ([_British Numismatic Journal_ 28, 1955](https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/1955_BNJ_28_46.pdf), p. 634). The caption says so. The date is from him too: a book in use in 1821 has pieces of them, and Owen left in 1827.
+- **`X-BRC`:** a pack photographed in 2006 (clurichaun on Flickr, CC BY-SA 2.0). The page names no place. The side has Brazil's warning in Portuguese ("Este produto contém mais de 4…") and the years of laws of 1990 and 2003, so it is later than the price. No free picture of a Brazilian pack of the 1990s was found.
+  - Not used: two packs of 2007 on Flickr, one with a joke about impotence and one with a sick man's photograph; the displays of the Museu Penitenciário Paulista on Commons, which show prisoners' crafts.
+- **`X-PTT`:** a 50 g pouch with Portuguese text ([Open Products Facts 5600868342028](https://world.openproductsfacts.org/product/5600868342028), added in January 2026, CC BY-SA 3.0), cut in `originals` to leave out a hand and the warning's photograph of a man and child. No source was found that prisons sell this make, and the study gives no weight for the ounce.
+- **Searched:** Commons, Flickr, the British Museum (for tommy-shop tokens), Open Products Facts and iNaturalist. Openverse's daily limit was reached. People's Collection Wales was opened but not searched through.
+
 ## Three captions checked on 2026-12-25
 
 - **Genbun koban (X-JPR):** Commons's `Genbun Inari Koban Kin.jpg` was taken out. It shows two foxes facing a jewel,

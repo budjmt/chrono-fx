@@ -8890,7 +8890,7 @@ The user's rule: none is added without an exchange rate, against a commodity if 
   - tobacco in Western Australian prisons, which has a shop's price but no rate between prisoners;
   - cigarettes in the Urals, with one journalist's figure.
 - **Looked at again 2027-01-02, as the user asked:** three that were left out that day do have rates, all D. Cigarettes at Carandiru were 50 centavos a pack inside (Varella, 1994–99). Tobacco in Portugal was €7.00–8.50 an ounce (2023). British truck tickets sold at 15 to 20 per cent below face in 1829 and about 25 in 1869 (Hilton).
-- **Added 2027-01-02, as the user asked:** those three, D: packs at Carandiru (`X-BRC`, 1995–99), tobacco in Portuguese prisons (`X-PTT`, 2023) and British truck tickets (`X-GBT`, 1829 and 1869).
+- **Added 2027-01-02, as the user asked:** those three, D: packs at Carandiru (`X-BRC`, 1995–99), tobacco in Portuguese prisons (`X-PTT`, 2023) and British truck tickets (`X-GBT`, 1829 and 1869). Each has a picture ([pictures README](../../scripts/pictures/README.md#three-private-monies-2027-01-02)).
 - **Left unsettled:** whether Polish law protects the design of the Łódź note. The app's picture is from a scan marked as public domain.
 - **Acceptance:** for each money, rates read in the source with page and quotation, and a tier, or the reason for leaving it out; the Łódź mark reviewed for sensitivity before it is added.
 

@@ -2472,6 +2472,39 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'Open Food Facts contributors',
 		via: 'Open Food Facts'
 	},
+	'Cigarette pack, Brazil, 2006 (Flickr, clurichaun)': {
+		image: 'https://live.staticflickr.com/70/166885368_6515d7e608_b.jpg',
+		page: 'https://www.flickr.com/photos/olho_do_clurichaun/166885368/',
+		license: 'CC BY-SA 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
+		author: 'clurichaun',
+		via: 'Flickr'
+	},
+	'Rolling tobacco, Portugal, 2026 (Open Products Facts 5600868342028)': {
+		image:
+			'scripts/pictures/originals/pt-rolling-tobacco-pouch-2026-open-products-facts-5600868342028.jpg',
+		page: 'https://world.openproductsfacts.org/product/5600868342028',
+		license: 'CC BY-SA 3.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+		author: 'Open Products Facts contributors (cropped)',
+		via: 'Open Products Facts'
+	},
+	'New Lanark ticket for wages, five shillings (National Library of Wales)': {
+		image: 'scripts/pictures/originals/gb-new-lanark-ticket-for-wages-five-shillings-abery-nlw.jpg',
+		page: 'https://commons.wikimedia.org/wiki/File:Truck_system_of_payment,_the_New_Lanark_ticket_for_wages,_RO_%26_Co._(1294600).jpg',
+		license: 'CC0',
+		licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+		author: 'P. B. Abery, National Library of Wales (cropped)',
+		via: 'Wikimedia Commons'
+	},
+	'New Lanark ticket for wages, half a crown (National Library of Wales)': {
+		image: 'scripts/pictures/originals/gb-new-lanark-ticket-for-wages-half-a-crown-abery-nlw.jpg',
+		page: 'https://commons.wikimedia.org/wiki/File:Truck_system_of_payment,_the_New_Lanark_ticket_for_wages,_RO_%26_Co._(1294600).jpg',
+		license: 'CC0',
+		licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+		author: 'P. B. Abery, National Library of Wales (cropped)',
+		via: 'Wikimedia Commons'
+	},
 	'Cigarette packs in a gift box, 1969 (Flickr, France1978)': {
 		image: 'scripts/pictures/originals/us-cigarette-packs-1969-gift-box-france1978.jpg',
 		page: 'https://www.flickr.com/photos/51764518@N02/8357970006',
@@ -11519,6 +11552,41 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			icon: false,
 			drawing: true,
 			alt: 'How a refill capsule fits an e-cigarette: a British shop’s diagram, 2019. The make sold in prisons looks different'
+		}
+	],
+	'X-BRC': [
+		{
+			file: 'Cigarette pack, Brazil, 2006 (Flickr, clurichaun)',
+			shape: 'object',
+			icon: false,
+			trim: false,
+			alt: 'A pack of cigarettes sold in Brazil, with a lighter on it, 2006: some years after the price shown here'
+		}
+	],
+	'X-PTT': [
+		{
+			file: 'Rolling tobacco, Portugal, 2026 (Open Products Facts 5600868342028)',
+			shape: 'object',
+			icon: false,
+			trim: false,
+			alt: 'A 50 g pouch of rolling tobacco sold in Portugal, 2026. The study doesn’t say how much the prisoners’ ounce weighed'
+		}
+	],
+	// Gallery only: it isn't certain that these were for goods (Whetmore 1955, p. 634).
+	'X-GBT': [
+		{
+			file: 'New Lanark ticket for wages, five shillings (National Library of Wales)',
+			shape: 'note',
+			icon: false,
+			trim: false,
+			alt: 'Ticket for wages of Robert Owen’s mills at New Lanark, Scotland, five shillings, about 1821, not filled in. It may have been for goods at the company’s store, or for cash'
+		},
+		{
+			file: 'New Lanark ticket for wages, half a crown (National Library of Wales)',
+			shape: 'note',
+			icon: false,
+			trim: false,
+			alt: 'Ticket for wages of the New Lanark mills, half a crown, about 1821, not filled in'
 		}
 	],
 	'X-USG': [
