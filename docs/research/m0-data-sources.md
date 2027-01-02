@@ -7107,6 +7107,7 @@ Journal de Monaco and gouv.mc refuse scripts.
 - **2026 is its last year only because it has no daily rate.** Add a year when a new product list is out. The app therefore calls it historical, and a note says that it is still in use.
 - **Licences:** the factsheet and the lists are Crown copyright (Open Government Licence v3.0); the study is CC BY 4.0; _Inside Time_ and _The Telegraph_ are quoted briefly.
 - **No picture:** the only British one found is the maker's branded pack, in the factsheet.
+
 ## Seven more short pages (R-128, 2027-01-01)
 
 | Page    | Added                                                                                                                 | Read                                                                     |
