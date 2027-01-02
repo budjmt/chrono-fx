@@ -4846,6 +4846,22 @@ image). The user downloaded the Bataviasche Courant of 7 September 1816 from Del
 earlier searches of the Gazette missed the short form because they covered few issues and looked for the English word. The
 Gazette's issues on the Internet Archive are open; some of the Courant's are not, and Delpher doesn't allow automated reading.
 
+**2027-01-01 by Claude Code (eleventh pass): no new sign**; 100 currencies still have none. What was read, so that nobody repeats it
+(by text layer unless a page image is named; a text layer can miss a short form):
+
+- **Gupta dinar (X-ING):** the Baigram plate (Epigraphia Indica XXI, pp. 81–82) shortens its land measures at the end ("dro 2") and writes
+  dīnāra in full. So do Fleet's Gupta inscriptions (nos. 7–9, 62) and, as far as searched, the plates in Epigraphia Indica XV, XX and XXIII.
+- **Krishnaraja rupaka (X-INZ):** the Anjaneri plates have the word in full, "कृष्णराजरूपकशतं १००" (Epigraphia Indica XXV, p. 232, line 38,
+  page image).
+- **Transferable rouble (X-TRR):** two handbooks on Comecon and its organisations, one on its technical cooperation, and Финансы и кредит СССР
+  (1988) write "переводных рублей" in full every time. No "перев. руб." was found.
+- **Maria Theresa thaler (X-ATT):** Peez and Raudnitz (Vienna, 1898) and four volumes of the Oesterreichische Monatsschrift für den Orient
+  write it in full. "Maria Ther.-Thlr." is in a Berlin journal of 1866, which is foreign. Lead: the Austrian consuls' trade reports.
+- **Norwegian penny (X-NOP):** in Norges gamle Love I the laws have "peningar" in full; "pen." is in the editors' footnotes. Four volumes
+  of the Diplomatarium Norvegicum gave no "pen." after a number before 1387.
+- **Others:** the Madras Almanac of 1815 has "Arcot Rupees" in full (X-INQ). Two Russian books on Bukhara have "тенговъ" in full (X-UZB).
+  Three Portuguese collections gave no short form of the libra (X-PTL), and Mertens and Torfs III none of the groot (X-BEB).
+
 <a id="r-058"></a>
 
 ### R-058 · Pre-decimal subdivisions and former country names
