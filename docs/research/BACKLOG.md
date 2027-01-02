@@ -8542,7 +8542,9 @@ P3 · Suited to: Claude Code · Origin: the user (2026-12-29), after R-166
 - **Done 2027-01-02, the twenty-second round:** silver by weight in Lan Xang from 1363, in Vientiane, Luang Prabang and Lan Na; Siam's tical in Champasak; Mali's cowries from 1324 ([evidence](m0-data-sources.md#silver-in-laos-and-lan-na-and-malis-cowries-from-1324-2027-01-02-r-175)).
 - **Done 2027-01-02, the twenty-third round:** the dollar in Aceh, 1827–1885, Chinese cash in Sulu, 1878–1879, and silver in the Shan States, 1396–1445 ([evidence](m0-data-sources.md#dollars-in-aceh-chinese-cash-in-sulu-and-shan-silver-2027-01-02-r-175)).
 - **Done 2027-01-02, the twenty-fourth round:** gold, 1114–1395, and cowries, 1140–1439, in Orissa; cowries in Lavo, 1330–1394, and in Ayutthaya from 1352; ganza in Pegu from 1512; values for Bengal's cowrie in 1349 and 1512 and for ganza in 1512 ([evidence](m0-data-sources.md#orissa-lavo-and-pegu-and-early-values-of-cowries-2027-01-02-r-175)).
+- **Done 2027-01-02, the twenty-fifth round:** gold, 889–1349, and silver, 889–1439, at Angkor; gold in Orissa to 1406; dated sources for Aceh's dollars, which were the old Spanish coin ([evidence](m0-data-sources.md#gold-and-silver-at-angkor-and-firmer-sources-for-orissa-and-aceh-2027-01-02-r-175)).
 - **Next, the largest first** (millions of km² times years, derived):
+  - Gold in Orissa, 1129–1305: _South Indian Inscriptions_ V and VI have the temples' deposits of _madas_, and a [SOAS thesis](https://soas-repository.worktribe.com/OutputFile/408445) covers the dynasty, about 1038–1238 (its site asks for a bot check). The dynasty's gold _fanam_ could be a currency of its own.
   - Orissa before 1114, Lavo before 1330 and Pegu, 1294–1511. Tripathy's _Early and Medieval Coins and Currency System of Orissa_ (1986) is still to be read.
   - Tin among the Ghuzz at Saqsin, about 1131–53 (al-Gharnati), and what his _danik_ was.
   - Kush (461) and the Indus (464): only if new evidence turns up.

@@ -791,8 +791,11 @@ export const ALSO: Record<
 		['h:Chola Empire', 907, 984, true],
 		['h:Chola Empire', 1018, 1118, true],
 		// Left with merchants to keep a temple's lamp at Puri, by 1114; the king's grants of land priced in
-		// gold madhas, to 1395 (R-175)
-		['h:Eastern Ganga Kingdom', 1114, 1395, true],
+		// gold madhas, and land bought for madas at Simhachalam in 1403 and 1406 (R-175)
+		['h:Eastern Ganga Kingdom', 1114, 1406, true],
+		// Yasovarman's fines by the pala of gold, from princes to commoners (889); a court's fine of 962; still a
+		// court's fine, on a Chinese who killed a Cambodian, in 1349 ("Gold and silver at Angkor")
+		['h:Khmer Empire', 889, 1349, true],
 		// Its taxes "in gold, silver, pearls and incense" (Jin shu), then trade in gold, silver and silk (Nan Qi shu)
 		['h:Funan', 265, 499, true],
 		['h:Scandinavian minor kingdoms', 500, 550, true]
@@ -942,7 +945,9 @@ export const ALSO: Record<
 		['h:Kingdom of Israel', -999, -599],
 		['h:Kingdom of Judah', -999, -599],
 		['h:Neo-Assyrian Empire', -716, -608, true],
-		['h:Khmer Empire', 1296, 1297, true],
+		// Yasovarman's smaller fines, by the pala; part of the price of land and people; for the largest purchases in
+		// 1296–97; then by the damleng and bat in 1444, under Cambodia
+		['h:Khmer Empire', 889, 1439, true],
 		// Levied by the srang, in a letter from the fort at Miran ("The srang at last" there)
 		['h:Tibetan Empire', 787, 848, true],
 		// By the klyap, or tical: in inscriptions from 1196, then in royal orders ("Known money, third round")
@@ -1817,7 +1822,8 @@ export const ALSO: Record<
 	// royal decrees of 1872 and 1881 (Schuler, from Campbell 2005, p. 191), and before the five-franc piece in
 	// Mauritius's trade there (Chalmers, p. 367).
 	MXP: [
-		// Blood money, rice fields, rents and loans in dollars, “Spanish (Mexican)” (Snouck Hurgronje), after the Spanish dollar (R-175)
+		// Blood money, rice fields, rents and loans in dollars, “Spanish (Mexican)” (Snouck Hurgronje), after the Spanish dollar (R-175).
+		// It stands for the old Spanish coin, which Aceh still preferred: the Mexican was refused there in 1837
 		['h:Sultanate of Aceh', 1827, 1885, true],
 		['t:SL', 1825, 1879, true],
 		['t:GM', 1825, 1879, true],
@@ -2081,11 +2087,6 @@ const WICKS = {
 	source: 'Wicks, Money, Markets, and Trade in Early Southeast Asia',
 	url: 'https://muse.jhu.edu/book/59404'
 };
-const ANGKOR: Omit<StateNote, 'from' | 'to'> = {
-	text: 'Few coins have been found at Angkor’s sites, and it isn’t known that they were money there. Most was paid for in kind, and some large sums in silver or gold ingots.',
-	source: 'Hendrickson and others (2025)',
-	url: 'https://link.springer.com/article/10.1007/s41826-025-00108-z'
-};
 const TIBET: Omit<StateNote, 'from' | 'to'> = {
 	text: 'Most trade was by barter until contact with China grew in the 13th century.',
 	source: 'The Development of Currency in Tibet, University of Virginia',
@@ -2269,8 +2270,14 @@ export const STATE_NOTES: Record<ShapeRef, StateNote[]> = {
 	'h:Tibetan Empire': [{ from: 623, to: 639, ...TIBET }],
 	'h:Tibetans': [{ from: 850, to: 999, ...TIBET }],
 	'h:Khmer Empire': [
-		{ from: 802, to: 1295, ...ANGKOR },
-		{ from: 1298, to: 1431, ...ANGKOR }
+		// Gold and silver from 889, by the first dated fines in them
+		{
+			from: 802,
+			to: 888,
+			text: 'Few coins have been found at Angkor’s sites, and it isn’t known that they were money there. Most was paid for in kind.',
+			source: 'Hendrickson and others (2025)',
+			url: 'https://link.springer.com/article/10.1007/s41826-025-00108-z'
+		}
 	],
 	'h:Inca Empire': [
 		{

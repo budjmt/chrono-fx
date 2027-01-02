@@ -497,10 +497,14 @@ it('draws money the app has over more of the states that used it', () => {
 it('says how people paid in a state without coins, where that is known', () => {
 	expect(stateNoteAt(map, 'h:Inca Empire', 1500)?.text).toContain('labour');
 	expect(stateNoteAt(map, 'h:Inca Empire', 1533)).toBeUndefined();
-	// Angkor paid in rice and silver when Zhou Daguan saw it: that is drawn, and nothing is said.
-	expect(stateNoteAt(map, 'h:Khmer Empire', 1295)).toBeDefined();
-	expect(stateNoteAt(map, 'h:Khmer Empire', 1296)).toBeUndefined();
-	expect(refs('XAG', 1296)).toContain('h:Khmer Empire');
+	// Angkor's fines were set in gold and silver from 889: that is drawn, and nothing is said.
+	expect(stateNoteAt(map, 'h:Khmer Empire', 888)).toBeDefined();
+	expect(stateNoteAt(map, 'h:Khmer Empire', 889)).toBeUndefined();
+	expect(refs('XAG', 888)).not.toContain('h:Khmer Empire');
+	for (const year of [889, 1296, 1439]) expect(refs('XAG', year)).toContain('h:Khmer Empire');
+	// Gold to the last account of a fine in it
+	for (const year of [889, 1349]) expect(refs('XAU', year)).toContain('h:Khmer Empire');
+	expect(refs('XAU', 1350)).not.toContain('h:Khmer Empire');
 	// A state whose money the app doesn't have has no note: that isn't the same.
 	expect(stateNoteAt(map, 'h:Chola Empire', 1000)).toBeUndefined();
 });
@@ -799,9 +803,9 @@ it('has gold at Makassar and Chinese cloth at Sulu, for the years they are descr
 });
 
 it('has gold and cowries in Orissa, cowries in Lavo and early Siam, and ganza in Pegu (R-175)', () => {
-	for (const year of [1113, 1396])
+	for (const year of [1113, 1407])
 		expect(refs('XAU', year)).not.toContain('h:Eastern Ganga Kingdom');
-	for (const year of [1114, 1395]) expect(refs('XAU', year)).toContain('h:Eastern Ganga Kingdom');
+	for (const year of [1114, 1406]) expect(refs('XAU', year)).toContain('h:Eastern Ganga Kingdom');
 	expect(refs('X-INW', 1139)).not.toContain('h:Eastern Ganga Kingdom');
 	for (const year of [1140, 1439]) expect(refs('X-INW', year)).toContain('h:Eastern Ganga Kingdom');
 	expect(refs('X-THC', 1329)).not.toContain('h:Lavo Kingdom');
