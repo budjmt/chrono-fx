@@ -75,6 +75,7 @@ describe('CurrencyIndex.search (S1)', () => {
 		expect(index.search(q).map((c) => c.id)).toContain(id);
 	});
 
+	// One search of the whole catalogue for each symbol, so over the usual 5 s on a busy machine.
 	it('finds every currency by each of its symbols, with or without full stops and spaces', () => {
 		const found = new Map<string, Set<string>>();
 		const finds = (q: string, id: string) => {
@@ -98,7 +99,7 @@ describe('CurrencyIndex.search (S1)', () => {
 					.map((q) => `${c.id}: ${q}`)
 			);
 		expect(missed).toEqual([]);
-	});
+	}, 20_000);
 
 	it.each([
 		['Mk', 'X-DEL'], // Mk.
