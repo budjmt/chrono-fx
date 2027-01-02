@@ -2332,7 +2332,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'The Sasanian silver drachm by reign, 224–651: its weight from the Vienna coin catalogues, and its silver from some 400 coins measured with neutrons, read from a figure. From about 3.3 g in the 220s to 3.7–4.0 g. Shapur I also struck very poor coins. C; D for 224–229, 240–308 and 531–578, where the weight is carried over or few coins were measured.'
+			'The Sasanian silver drachm by reign, 224–651: its weight from the Vienna coin catalogues, and its silver from some 400 coins measured with neutrons, read from a figure. From about 3.3 g in the 220s to 3.7–4.0 g later. Shapur I also struck very poor coins. C; D for 224–229, 240–308, 531–578, 602–621 and 632–651, where the weight is carried over or few coins were measured.'
 	},
 	'gordus-parthian': {
 		group: 'fx',

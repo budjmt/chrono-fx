@@ -6416,26 +6416,32 @@ The same team's statistical study (_Motale'at-e Bastanshenasi_ 7, 2015) prints a
 
 `X-XSN` was 4 g, taken as fine, for all of 224–651, from Wikipedia's "about 4 grams" of "rather pure silver". It now goes by reign:
 
-| Years   | Kings                      | Weight, g | Silver, % | Silver, g | Tier |
-| ------- | -------------------------- | --------- | --------- | --------- | ---- |
-| 224–229 | Ardashir I, first drachms  | 3.75      | 88.7      | 3.33      | D    |
-| 230–239 | Ardashir I, raised         | 4.20      | 90.6      | 3.81      | C    |
-| 240–271 | Shapur I, the good ones    | 4.20      | 89        | 3.74      | D    |
-| 272–308 | Hormizd I to Hormizd II    | 4.20      | 88        | 3.70      | D    |
-| 309–378 | Shapur II                  | 4.25      | 94.5      | 4.02      | C    |
-| 379–456 | Ardashir II to Yazdgerd II | 4.25      | 92        | 3.91      | C    |
-| 457–483 | Peroz                      | 4.20      | 96        | 4.03      | C    |
-| 484–530 | Balash, Kavad I and Jamasp | 4.20      | 92.5      | 3.89      | C    |
-| 531–578 | Khusrau I                  | 4.15      | 91.5      | 3.80      | D    |
-| 579–651 | Hormizd IV to Yazdgerd III | 4.15      | 94        | 3.90      | C    |
+| Years   | Kings                         | Weight, g | Silver, % | Silver, g | Tier |
+| ------- | ----------------------------- | --------- | --------- | --------- | ---- |
+| 224–229 | Ardashir I, first drachms     | 3.75      | 88.7      | 3.33      | D    |
+| 230–239 | Ardashir I, raised            | 4.20      | 90.6      | 3.81      | C    |
+| 240–271 | Shapur I, the good ones       | 4.20      | 89        | 3.74      | D    |
+| 272–308 | Hormizd I to Hormizd II       | 4.20      | 88        | 3.70      | D    |
+| 309–378 | Shapur II                     | 4.25      | 94.5      | 4.02      | C    |
+| 379–456 | Ardashir II to Yazdgerd II    | 4.25      | 92        | 3.91      | C    |
+| 457–483 | Peroz                         | 4.20      | 96        | 4.03      | C    |
+| 484–530 | Balash, Kavad I and Jamasp    | 4.20      | 92.5      | 3.89      | C    |
+| 531–578 | Khusrau I                     | 4.15      | 91.5      | 3.80      | D    |
+| 579–601 | Hormizd IV, Khusrau II early  | 4.15      | 95        | 3.94      | C    |
+| 602–621 | Khusrau II, middle years      | 4.15      | 90        | 3.74      | D    |
+| 622–631 | Khusrau II late, short reigns | 4.15      | 95        | 3.94      | C    |
+| 632–651 | Yazdgerd III                  | 4.15      | 88        | 3.65      | D    |
 
-- **Silver:** [Gordus (1972)](https://www.osti.gov/servlets/purl/4699888), a report for the US Atomic Energy Commission, fig. 5: "silver fineness data for over 400 Sasanian coins", by neutrons, each coin plotted by king. The neutrons go through the whole coin, so corrosion matters little; a coin's reading is within 1–1.5% (p. 5). There is no table. The medians are derived from the plotted points, read to about 1%. From 579 the points crowd too closely to count, and 94% is the middle of the cloud.
+- **Silver:** [Gordus (1972)](https://www.osti.gov/servlets/purl/4699888), a report for the US Atomic Energy Commission, fig. 5: "silver fineness data for over 400 Sasanian coins", by neutrons, each coin plotted by king. The neutrons go through the whole coin, so corrosion matters little; a coin's reading is within 1–1.5% (p. 5). There is no table. The medians are derived from the plotted points, read to about 1%. From 579 the points crowd too closely to count, and the article below gives the figures.
 - **Weights:** [Alram's introduction](https://austriaca.at/3224-7inhalt1/alram_s021-045_einleitung.pdf) to the _Sylloge Nummorum Sasanidarum_ I for Ardashir I, with his silver; [Schindel's summary](https://austriaca.at/0xc1aa5572%200x0022a204.pdf) of volume III for 309–531: about 4.25 g, and under Peroz "1/4 siliqua" less (0.05 g, so 4.20 g, derived). These are weights meant at the mint. Coins that circulated are lighter, so the low end of the range starts from 3.9 g. For 240–308 no weight was found and Ardashir's is used. For 531–651 it is the average of the 30 coins in Hajivaliei and others (2008).
+- **The article on the same coins:** Bacharach and Gordus, "The purity of Sasanian silver coins: an introduction", [_JAOS_ 92 (1972), pp. 280–283](https://www.jstor.org/stable/600656), read on JSTOR on 2027-01-01. Its chart (p. 281) is an earlier state of Gordus's, with over 325 coins, and it has no table. Its text gives the later reigns (p. 282): Khusrau II around 95% early on, 88–99% by year; about 90% in "the middle two decades"; 95% or better in the last one; and Yazdgerd III's three coins. The article gives no exact years for the middle decades: 602–621 is this project's reading, from the start of his war with Byzantium to Heraclius's offensive of 622.
+- **Ardashir I in that article** (p. 280): first drachms about 75% silver, then a new coin of about 4.00 g and about 95%, or 3.80 g of silver (derived), against 3.81 g here. Alram has 61% before 224 and 85–92% after. The 75% is taken as the low end for 224–229.
+- **Shapur II's minority** (p. 281): "only 70% silver". Two coins in fig. 5 are that low. Schindel sees no reduction from Shapur II on, so the value is not split.
 - **Shapur I** struck drachms of 4–66% silver beside good ones: 17 of the 28 in fig. 5. They look poor, and Gordus calls them "obvious debased-looking issues". The value is the good coin's, and the range goes down to 22%, below which lie a quarter of the 28.
 - **Ardashir's first coins, as king of Fars** (before 224), were at 61%, on the Parthian model (Alram). They are outside the currency's years.
 - **Checked against:** 26 coins by X-ray in Khademi Nadooshan and Khazaie (2011), Table 2, 15 of Peroz by PIXE ([Sodaei and Agha-Aligol 2026](https://doi.org/10.36868/ejmse.2026.11.03.221), 84.97–97.33%), and Jozi and Saadatmehr (2024). These are surface readings and run from about 72% up. One is lower on average: 66 Sasanian coins at 86.43% (Oliaiy and others 2015). Corrosion and the copper at a coin's surface can lower such a reading, as with Khusrau II's coins above, so Gordus's whole-coin figures were preferred.
-- **Not read:** Bacharach and Gordus, "The Purity of Sasanian Silver Coins", _JAOS_ 92 (1972), pp. 280–283 (on JSTOR); Gariboldi and others, _Journal of Cultural Heritage_ 70 (2024), whose open copy refused the request; the Encyclopaedia Iranica's "Sasanian coinage", likewise.
-- **Links:** 1.4 Parthian drachms to the Sasanian in 224 (was 1.7), and 0.72 Sasanian drachm to the dirham of 698 (was 0.70).
+- **Not read:** Gariboldi and others, _Journal of Cultural Heritage_ 70 (2024), whose open copy refused the request; the Encyclopaedia Iranica's "Sasanian coinage", likewise.
+- **Links:** 1.4 Parthian drachms to the Sasanian in 224 (was 1.7), and 0.76 Sasanian drachm to the dirham of 698 (was 0.70).
 
 ## The yearly rebuild (2027-01-01, R-183)
 

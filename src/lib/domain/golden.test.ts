@@ -6159,7 +6159,7 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		const OZ = 31.1034768;
 		near(amount(run(1, 'X-XPD', -400, 'XAU', -400, 'cti')) * OZ, 8.4 * 0.9583, 1e-5);
 		expect(run(1, 'X-XPD', -400, 'XAU', -400, 'cti')).toMatchObject({ tier: 'C' });
-		// Weight by reign (Alram, Schindel) times the median share of silver in Gordus's figure 5 (R-184).
+		// Weight by reign (Alram, Schindel) times the share of silver (Gordus's figure 5; Bacharach and Gordus; R-184).
 		for (const [year, grams, tier] of [
 			[224, 3.75 * 0.887, 'D'],
 			[235, 4.2 * 0.906, 'C'],
@@ -6170,7 +6170,10 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 			[470, 4.2 * 0.96, 'C'],
 			[500, 4.2 * 0.925, 'C'],
 			[550, 4.15 * 0.915, 'D'],
-			[620, 4.15 * 0.94, 'C']
+			[595, 4.15 * 0.95, 'C'],
+			[610, 4.15 * 0.9, 'D'],
+			[625, 4.15 * 0.95, 'C'],
+			[640, 4.15 * 0.88, 'D']
 		] as const) {
 			const silver = run(1, 'X-XSN', year, 'XAG', year, 'cti');
 			near(amount(silver) * OZ, grams, 1e-5);

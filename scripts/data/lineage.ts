@@ -4126,10 +4126,10 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The Parthians took Seleucia in 141 BCE, and “Parthian coinage was based on Seleucid and Achaemenid satrapal coinage”. By silver in 141 BCE, about 0.87 Seleucid drachm to the Parthian (derived). Syria went to Rome in 63 BCE.'
 	}),
-	link('X-XSN', 'X-XDH', '0698', 0.715, 'D', {
+	link('X-XSN', 'X-XDH', '0698', 0.764, 'D', {
 		...WIKI('Sasanian coinage', '2026-12-16'),
 		informational: true,
-		note: '“Following the Arab conquest of Iran, the Umayyad Caliphate copied Sasanian coinage”, and Abd al-Malik’s dirham of 698 kept its silver fabric. By silver, the last Sasanian drachm’s 3.90 g against the dirham’s 2.79 g, about 0.72 drachm to the dirham (derived).'
+		note: '“Following the Arab conquest of Iran, the Umayyad Caliphate copied Sasanian coinage”, and Abd al-Malik’s dirham of 698 kept its silver fabric. By silver, the last Sasanian drachm’s 3.65 g against the dirham’s 2.79 g, about 0.76 drachm to the dirham (derived).'
 	}),
 	link('X-INK', 'X-ING', '0320', 1.2, 'D', {
 		...WIKI('Coinage of India', '2026-12-16'),

@@ -14877,6 +14877,12 @@ const SCHINDEL = read(
 		'Under Peroz, the weight was slightly reduced, apparently by 1/4 siliqua.'
 	]
 );
+const BACHARACH = (quote: string) =>
+	read(
+		'Bacharach, J. L., & Gordus, A. A. (1972). The purity of Sasanian silver coins: an introduction. Journal of the American Oriental Society, 92(2), 280–283',
+		'https://www.jstor.org/stable/600656',
+		quote
+	);
 const KHUSRAU_COINS = read(
 	'Hajivaliei, M., et al. (2008). Application of PIXE to study ancient Iranian silver coins. Nuclear Instruments and Methods in Physics Research B, 266, 1578–1582',
 	'https://doi.org/10.1016/j.nimb.2007.12.101',
@@ -14903,15 +14909,16 @@ const SASANIAN_STANDARDS: Standard[] = [
 	sasanian(
 		[224, 229],
 		[3.75, 88.7],
-		[3.7 * 0.854, 3.8 * 0.918],
+		[3.7 * 0.75, 3.8 * 0.918],
 		'D',
-		'Ardashir I’s first drachms as king of kings: 3.70–3.80 g on average, by mint, and 85.4–91.8% silver in the four coins analysed. At 3.75 g and 88.7%, the middle of the two mints:',
+		'Ardashir I’s first drachms as king of kings: 3.70–3.80 g on average, by mint, and 85.4–91.8% silver in the four coins analysed. The earliest coins, on the Parthian model, had about 75%. At 3.75 g and 88.7%, the middle of the two mints:',
 		[
 			ALRAM([
 				'The mean weight of the drachms lies between 3.70 (Group/Mint B) and 3.80 g (Group/Mint C)',
 				'in one drachm analysed from Group/Mint B (Type IIa/3a; no. 11) is 91.8%',
 				'contain only between 85.4 and 85.8% silver'
-			])
+			]),
+			BACHARACH('about 75% silver')
 		]
 	),
 	sasanian(
@@ -14919,8 +14926,8 @@ const SASANIAN_STANDARDS: Standard[] = [
 		[4.2, 90.6],
 		[3.9 * 0.885, 4.2 * 0.96],
 		'C',
-		'Ardashir I, from about 230: the drachm was raised to about 4.20 g, at 90.6% silver on average:',
-		[ALRAM_LATE, GORDUS_SASANIAN]
+		'Ardashir I, from about 230: the drachm was raised to about 4.20 g, at 90.6% silver on average. Another study has about 4.00 g at about 95%, nearly the same silver.',
+		[ALRAM_LATE, BACHARACH('weighed about 4.00 grams and were about'), GORDUS_SASANIAN]
 	),
 	sasanian(
 		[240, 271],
@@ -14943,8 +14950,8 @@ const SASANIAN_STANDARDS: Standard[] = [
 		[4.25, 94.5],
 		[3.9 * 0.91, 4.25 * 0.96],
 		'C',
-		'Shapur II: meant to weigh about 4.25 g, at 94.5% silver, the median of 42 coins read from a figure, half of them 91–96%:',
-		[SCHINDEL, GORDUS_SASANIAN]
+		'Shapur II: meant to weigh about 4.25 g, at 94.5% silver, the median of 42 coins read from a figure, half of them 91–96%. Coins put in his minority had only about 70%.',
+		[SCHINDEL, GORDUS_SASANIAN, BACHARACH('his minority were only 70% silver')]
 	),
 	sasanian(
 		[379, 456],
@@ -14979,12 +14986,36 @@ const SASANIAN_STANDARDS: Standard[] = [
 		[GORDUS_SASANIAN, KHUSRAU_COINS]
 	),
 	sasanian(
-		[579, 651],
-		[4.15, 94],
-		[4.02 * 0.88, 4.2 * 0.963],
+		[579, 601],
+		[4.15, 95],
+		[4.02 * 0.88, 4.2 * 0.99],
 		'C',
-		'Hormizd IV to Yazdgerd III: 4.15 g, the average of 30 coins of Khusrau II, at about 94% silver. The coins crowd too closely in the figure to count, most of them at 90–98%. The same 30 coins read 96% at the surface, leaving out the corrosion (derived).',
-		[GORDUS_SASANIAN, KHUSRAU_COINS]
+		'Hormizd IV and Khusrau II’s early years: about 95% silver, 88–99% by year, at 4.15 g, the average of 30 coins of Khusrau II:',
+		[BACHARACH('The percentage of silver averaged around 95%'), GORDUS_SASANIAN, KHUSRAU_COINS]
+	),
+	sasanian(
+		[602, 621],
+		[4.15, 90],
+		[4.02 * 0.86, 4.2 * 0.95],
+		'D',
+		'Khusrau II’s middle two decades, during his war with Byzantium: about 90% silver, from fewer coins, at 4.15 g. The years are approximate.',
+		[BACHARACH('the fineness dropped to about 90%'), KHUSRAU_COINS]
+	),
+	sasanian(
+		[622, 631],
+		[4.15, 95],
+		[4.02 * 0.9, 4.2 * 0.99],
+		'C',
+		'Khusrau II’s last years and the short reigns after him: 95% silver or better, at 4.15 g:',
+		[BACHARACH('the average purity increased to 95% or better'), GORDUS_SASANIAN, KHUSRAU_COINS]
+	),
+	sasanian(
+		[632, 651],
+		[4.15, 88],
+		[4.02 * 0.84, 4.2 * 0.9],
+		'D',
+		'Yazdgerd III: three coins at 90%, 88% and 84% silver. The middle one is used, at Khusrau II’s 4.15 g:',
+		[BACHARACH('were 90%, 88% and 84% silver'), KHUSRAU_COINS]
 	)
 ];
 /**
