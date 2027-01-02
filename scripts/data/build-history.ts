@@ -279,6 +279,7 @@ import {
 import { HAITI_FX } from './sources/haiti-fx.js';
 import { MD_SN, TRANSNISTRIA_FX, TRANSNISTRIA_PRICES } from './sources/transnistria.js';
 import { SO_SL, SOMALILAND_FX, SOMALILAND_PRICES } from './sources/somaliland.js';
+import { GERMANY_IN_SILVER } from './sources/corrected-prices.js';
 import {
 	CPI_BREAKS,
 	CPI_JOINS,
@@ -3993,6 +3994,7 @@ async function main() {
 		notes,
 		episodes,
 		places: placesOf(cpi, usedSources),
+		silverPrices: { DE: GERMANY_IN_SILVER },
 		market,
 		quantities: [...quantities, LONDON_BREAD]
 	};

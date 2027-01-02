@@ -7746,14 +7746,45 @@ The rest of the gap is steady, 1.6 to 2.4 times.
 rise 1.18 and Macrohistory 1.22. The app's note that "no wider index exists before 1914" was wrong. Only 1913 and 1924 are still taken from
 `destatis-1972`, for the join across the hyperinflation. German money of 1800–1881 is worth 12.5 per cent less in later money than before, of 1900
 8 per cent less, and of 1912 2 per cent more. The Bundesbank's purchasing power table gives 8.5 euros for a mark of 1900 against 6.6 for
-1913, which is the food index's ratio (78 per cent); the groups give 85.
+1913, which is the food index's ratio (78 per cent); the groups give 85 and Macrohistory 84. So the Bundesbank probably uses the food index
+for these years and is not a second source against the groups (an inference: its table was not checked for what it is built from).
 
-**Open:** Pfister's table also runs back to 1500 and could give Germany's older money its own prices, at D. The user has not decided.
+**1500–1799, added the same day on the user's decision:** see [the next section](#germany-before-1800).
 
 **Japan (unchanged).** 2.5 to 4.5 times over 1873–1913, and 3.0 and 4.9 in 1925 and 1935, so 1873–95 doesn't stand out.
 The likely reasons are an inference: low prices for the exchange rate, and silver's fall against gold. No second index for these years was found.
 
 **France, 1590 (unchanged).** The index is of Paris, which was under siege that year (from general knowledge; no source read for it): 363 in 1590 and 451 in 1591, on 1570 = 100, and 225 by 1593.
+
+<a id="germany-before-1800"></a>
+
+### Germany's prices, 1500–1799 (2027-01-02, R-192)
+
+**Source (D):** Pfister (2010), as above, appendix 2.1, column 2 (pp. 37–38): the price of a basket in grams of silver, as five-year means. The table was
+read from the PDF's text. Equal steps between the means (derived).
+
+- **What it covers:** bread, peas, meat, butter, eggs, beer, soap, linen, candles, lamp oil and firewood. No rent, "because of a complete lack of data" (p. 3).
+  Two towns in 1500, five in 1510, then five to seven, among them Gdansk and Strasbourg. He calls the national index "of a highly tentative nature" (p. 9).
+- **1620 and 1760 are left out** and lie between their neighbours. Coins had been debased by an unknown amount, and he says his silver prices
+  there "are probably wrong" and "should be used with care" (p. 9).
+- **In silver, not coins.** German coins differed, and lost silver at different rates: the Lübeck mark about half between 1550 and 1800, the Reichsthaler hardly
+  any. So `History.silverPrices` marks these years, and the converter multiplies the price change by the change in the coin's own silver (gold for
+  Bremen's thaler, at the year's gold–silver ratio). Where a coin's silver isn't known, there is no result by German prices.
+- **Coins that now follow German prices:** the North German and Prussian thalers, as before, and newly the Reichsthaler, the Hamburg and Lübeck marks, the South German
+  gulden, Bremen's thaler and the Frankfurt pfennig. The Hamburg and Lübeck marks, the gulden and Bremen's thaler follow them after 1800 too.
+- **Four links now convert** (they were display only): `X-DEL` and `X-DEB` → `X-DEG`, at the rates of the coinage laws of 1871 and 1873; `X-DEI` → `X-DET` and
+  `X-DEF` → `X-DES`, by silver. No yearly exchange rate changed.
+- **Still by British prices:** the Cologne albus and the Rhenish gulden. No source found gives a changeover from either into later money.
+- **Route chosen:** these results are D, so where a conversion into dollars can use US prices at C (from 1720), the app still picks those.
+
+| One coin in 2019 dollars | 1550 | 1600 | 1650 | 1700 | 1750 | 1790 |
+| ------------------------ | ---- | ---- | ---- | ---- | ---- | ---- |
+| Reichsthaler             | –    | 64.7 | 53.6 | 59.9 | 65.1 | –    |
+| By British prices        | –    | 51.7 | 29.5 | 39.4 | 41.3 | –    |
+| Lübeck mark              | 50.5 | 28.7 | 15.9 | 16.4 | 16.9 | 13.7 |
+| By British prices        | 111  | 23.6 | 9.0  | 11.1 | 11.0 | 8.3  |
+| Prussian thaler          | –    | –    | –    | –    | 42.3 | 34.3 |
+| By British prices        | –    | –    | –    | –    | 26.8 | 20.1 |
 
 ## Scotland's prices, 1547–1707: a basket in place of bear (2027-01-02, R-192)
 

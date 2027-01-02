@@ -9545,7 +9545,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'pfister-2010': {
 		id: 'pfister-2010',
-		name: 'Pfister (2010), Consumer prices and wages in Germany, 1500–1850: the price of a basket in silver, 1800–1850',
+		name: 'Pfister (2010), Consumer prices and wages in Germany, 1500–1850: the price of a basket in silver',
 		url: 'https://www.wiwi.uni-muenster.de/cqe/sites/cqe/files/CQE_Paper/CQE_WP_15_2010.pdf',
 		license: 'Working paper; figures cited with attribution',
 		ref: {

@@ -567,6 +567,11 @@ export interface History {
 	 */
 	places?: Record<EconomyId, PricePlace[]>;
 	/**
+	 * Years an economy's prices are counted in silver, not in the money of the time (Germany before 1800,
+	 * whose coins differed and lost silver at different rates): a coin's own silver is then allowed for.
+	 */
+	silverPrices?: Record<EconomyId, [from: Year, to: Year]>;
+	/**
 	 * Market exchange rates for years whose `fx` values come from the coins' metal (the guilder
 	 * before 1776), as anchors in their hub (units per pound sterling), read only by the methods
 	 * that follow exchange rates (R-054). "By weight of metal" keeps the metal.

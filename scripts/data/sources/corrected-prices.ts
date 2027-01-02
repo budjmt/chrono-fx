@@ -194,8 +194,23 @@ export const GERMANY_CPI: Record<number, number> = {
 	...GERMANY_BROAD
 };
 
-/** Pfister's price of a basket in grams of silver, adjusted for changing diets: means of five years centred on each. */
+/**
+ * Pfister's price of a basket in grams of silver, adjusted for changing diets: means of five years centred on each (1500's is
+ * of 1500–02). 1620 and 1760 are left out: coins had been debased by an unknown amount, and he says his values there are
+ * probably wrong.
+ */
+// prettier-ignore
 const PFISTER: [number, number][] = [
+	[1500, 212.6], [1505, 192.8], [1510, 184.0], [1515, 189.2], [1520, 188.6], [1525, 187.4],
+	[1530, 225.6], [1535, 223.4], [1540, 233.5], [1545, 248.9], [1550, 262.6], [1555, 271.4],
+	[1560, 291.9], [1565, 313.2], [1570, 366.2], [1575, 350.3], [1580, 345.6], [1585, 360.4],
+	[1590, 390.4], [1595, 393.4], [1600, 409.3], [1605, 386.1], [1610, 422.3], [1615, 425.6],
+	[1625, 525.5], [1630, 491.4], [1635, 582.8], [1640, 531.4], [1645, 444.4], [1650, 489.2],
+	[1655, 389.4], [1660, 451.8], [1665, 411.9], [1670, 353.9], [1675, 409.0], [1680, 389.4],
+	[1685, 362.3], [1690, 373.7], [1695, 405.1], [1700, 437.6], [1705, 375.5], [1710, 421.6],
+	[1715, 414.4], [1720, 396.5], [1725, 386.9], [1730, 374.2], [1735, 387.9], [1740, 443.3],
+	[1745, 407.1], [1750, 402.6], [1755, 416.0], [1765, 463.4], [1770, 500.0], [1775, 439.7],
+	[1780, 434.1], [1785, 472.3], [1790, 495.5], [1795, 542.0],
 	[1800, 666.0],
 	[1805, 847.3],
 	[1810, 706.3],
@@ -214,7 +229,7 @@ const PFISTER_SHARED: [number, number, number][] = [
 ];
 
 /**
- * Germany, 1800–1834, on Metz's scale (derived): Pfister's means, with equal yearly steps between them, set to Metz's level
+ * Germany, 1500–1834, on Metz's scale (derived): Pfister's means, with equal yearly steps between them, set to Metz's level
  * by the average ratio of the four means both have. 1834 is Metz's own.
  */
 export const GERMANY_EARLY_CPI: Record<number, number> = (() => {
@@ -233,8 +248,77 @@ export const GERMANY_EARLY_CPI: Record<number, number> = (() => {
 	return { ...out, 1834: METZ[1834]! };
 })();
 
+/** Germany's years counted in silver, not in the coin of the time (History.silverPrices). From 1800 the coins hardly changed. */
+export const GERMANY_IN_SILVER: [from: number, to: number] = [1500, 1799];
+
 export const CORRECTED_PRICE_CITES = [
+	book('pfister-2010', 37, [
+		'1500 196.8 212.6',
+		'1505 179.2 192.8',
+		'1510 171.7 184.0',
+		'1515 177.2 189.2',
+		'1520 177.3 188.6',
+		'1525 176.9 187.4',
+		'1530 213.8 225.6',
+		'1535 212.5 223.4',
+		'1540 222.9 233.5',
+		'1545 238.6 248.9',
+		'1550 252.6 262.6',
+		'1555 262.1 271.4',
+		'1560 283.0 291.9',
+		'1565 304.9 313.2',
+		'1570 357.9 366.2',
+		'1575 343.6 350.3',
+		'1580 340.3 345.6',
+		'1585 356.3 360.4',
+		'1590 387.4 390.4',
+		'1595 391.9 393.4',
+		'1600 409.3 409.3',
+		'1605 386.1 386.1',
+		'1610 422.3 422.3',
+		'1615 425.6 425.6',
+		'1620 499.5 499.5',
+		'1625 525.5 525.5',
+		'1630 491.4 491.4',
+		'1635 582.8 582.8',
+		'1640 531.4 531.4',
+		'1645 444.4 444.4',
+		'1650 489.2 489.2',
+		'1655 389.4 389.4',
+		'1660 451.8 451.8',
+		'1665 411.9 411.9',
+		'1670 353.9 353.9',
+		'1675 409.0 409.0',
+		'1680 389.4 389.4',
+		'1685 362.3 362.3',
+		'1690 373.7 373.7',
+		'1695 405.1 405.1',
+		'1700 437.6 437.6',
+		'1705 375.5 375.5',
+		'1710 421.6 421.6',
+		'1715 414.4 414.4',
+		'1720 396.5 396.5',
+		'1725 386.9 386.9',
+		'1730 374.2 374.2',
+		'1735 387.9 387.9'
+	]),
+	book('pfister-2010', 9, [
+		'silver prices (usually based on information of the metallic content of monies in pre-crisis years), where they can be constructed at all, are probably wrong',
+		'the index values given for these years should be used with care in further research'
+	]),
 	book('pfister-2010', 38, [
+		'1740 443.3 443.3',
+		'1745 407.1 407.1',
+		'1750 402.6 402.6',
+		'1755 416.0 416.0',
+		'1760 463.7 463.7',
+		'1765 463.4 463.4',
+		'1770 500.0 500.0',
+		'1775 439.7 439.7',
+		'1780 434.1 434.1',
+		'1785 472.3 472.3',
+		'1790 495.5 495.5',
+		'1795 542.0 542.0',
 		'1800 666.0 666.0',
 		'1805 852.5 847.3',
 		'1810 715.1 706.3',

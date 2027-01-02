@@ -2787,6 +2787,46 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect([1825, 1850, 1881, 1912].map((y) => tierAt(s, y))).toEqual(['D', 'C', 'C', 'C']);
 	});
 
+	it('takes Germany’s prices of 1500–1799 from Pfister, in silver, and allows for each coin’s own (R-192)', () => {
+		const s = history.cpi.DE!;
+		const at = (y: number) => s.values[y - s.start]!;
+		expect(s.start).toBe(1500);
+		expect(history.silverPrices).toEqual({ DE: [1500, 1799] });
+		// Grams of silver a basket: 212.6 in 1500, 409.3 in 1600, 437.6 in 1700, 542.0 in 1795 and 666.0 in 1800.
+		near(at(1600) / at(1500), 409.3 / 212.6, 1e-4);
+		near(at(1700) / at(1600), 437.6 / 409.3, 1e-4);
+		near(at(1800) / at(1795), 666.0 / 542.0, 1e-4);
+		// 1620 and 1760, which Pfister says are probably wrong, lie between their neighbours.
+		near(at(1620), Math.sqrt(at(1615) * at(1625)), 1e-4);
+		near(at(1760), Math.sqrt(at(1755) * at(1765)), 1e-4);
+		expect([1500, 1620, 1799].map((y) => tierAt(s, y))).toEqual(['D', 'D', 'D']);
+		// The Reichsthaler kept its silver; the Lübeck mark lost about half between 1550 and 1800.
+		const silver = (id: string, y: number) => amount(run(1, 'XAG', y, id, y));
+		near(
+			amount(run(100, 'X-DEI', 1600, 'X-DEI', 1700)),
+			(((100 * 437.6) / 409.3) * silver('X-DEI', 1700)) / silver('X-DEI', 1600),
+			1e-4
+		);
+		near(silver('X-DEI', 1700) / silver('X-DEI', 1600), 1, 0.02);
+		const mark = run(1, 'X-DEL', 1550, 'X-DEL', 1800);
+		near(amount(mark), ((666.0 / 262.6) * silver('X-DEL', 1800)) / silver('X-DEL', 1550), 1e-4);
+		expect(silver('X-DEL', 1800) / silver('X-DEL', 1550)).toBeGreaterThan(1.9);
+		expect(mark.ok && mark.steps.flatMap((x) => ('notes' in x && x.notes) || [])).toContainEqual(
+			expect.stringContaining('the silver in the coins changed too')
+		);
+		// From 1800 the prices are in the money of the time: nothing is added.
+		near(amount(run(1, 'X-DET', 1800, 'X-DET', 1850)), at(1850) / at(1800), 1e-9);
+		// Carried into today's money through each coin's own successor.
+		for (const id of ['X-DEI', 'X-DEN', 'X-DET', 'X-DEH', 'X-DEL', 'X-DES', 'X-DEB'])
+			expect(run(1, id, id === 'X-DEI' ? 1740 : 1780, 'EUR', 2020), id).toMatchObject({
+				ok: true,
+				tier: 'D'
+			});
+		expect(run(1, 'X-DEF', 1650, 'EUR', 2020)).toMatchObject({ ok: true, tier: 'D' });
+		// No source gives a changeover for these two: still by British prices.
+		for (const id of ['X-DEA', 'X-XRG']) expect(run(1, id, 1600, 'EUR', 2020).ok, id).toBe(false);
+	});
+
 	it('takes Chile’s prices before 1928 from Díaz and Wagner (R-192)', () => {
 		const cl = history.cpi.CL!;
 		const v = (y: number) => cl.values[y - cl.start]!;
@@ -3929,10 +3969,9 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(of('X-DEB', 1865, 'XAU'), 1.1905, 1e-3); // the Coinage Act of 1871
 		expect(run(1, 'X-DEB', 1800, 'XAU', 1800, 'cti')).toMatchObject({ tier: 'B' });
 		expect(run(1, 'X-DEB', 1865, 'XAU', 1865, 'cti')).toMatchObject({ tier: 'A' });
-		expect(history.lineage.find((l) => l.from === 'X-DEB' && l.to === 'X-DEG')).toMatchObject({
-			informational: true,
-			tier: 'A'
-		});
+		const toMark = history.lineage.find((l) => l.from === 'X-DEB' && l.to === 'X-DEG');
+		expect(toMark).toMatchObject({ tier: 'A' });
+		expect(toMark?.informational).toBeUndefined(); // it converts since R-192
 		near(of('X-CHG', 1780), 2.138, 1e-3); // Kelly's écu of 10½ florins
 		near(of('X-CHG', 1830), 2.079, 1e-3); // the law of 1816
 		expect(run(1, 'X-CHG', 1780, 'XAG', 1780, 'cti')).toMatchObject({ tier: 'C' });

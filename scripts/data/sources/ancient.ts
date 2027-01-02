@@ -784,6 +784,7 @@ export const ANCIENT: Currency[] = [
 		// From the Leipzig standard of 1690; withdrawn from 1 January 1876 for the mark.
 		validFrom: 1690,
 		validTo: 1875,
+		economy: 'DE',
 		kind: 'national',
 		metal: 'XAG',
 		wiki: 'South German gulden'
@@ -1215,6 +1216,7 @@ export const ANCIENT: Currency[] = [
 		// South German gulden of 240 pfennigs on the Leipzig standard of 1690 (X-DES).
 		validFrom: 1160,
 		validTo: 1689,
+		economy: 'DE',
 		kind: 'national',
 		metal: 'XAG',
 		wiki: 'South German gulden'
@@ -2540,6 +2542,7 @@ export const ANCIENT: Currency[] = [
 		// the silver the bank gave and took for it (BANCO_STANDARDS, R-024).
 		validFrom: 1619,
 		validTo: 1875,
+		economy: 'DE',
 		kind: 'national',
 		metal: 'XAG',
 		wiki: 'Hamburg mark'

@@ -25,6 +25,7 @@ import type {
 	RateSnapshot,
 	SourceId,
 	Step,
+	StepBasis,
 	Tier,
 	Year
 } from './types.js';
@@ -235,9 +236,57 @@ interface Segment {
 	standIn?: CurrencyId;
 	from: Period;
 	to: Period;
+	/** What happened to the coin's own silver meanwhile, where prices are in silver. */
+	silver?: SilverChange;
 	/** Unit changes at the end of this segment. */
 	links: { link: LineageLink; direction: 'forward' | 'back' }[];
 }
+
+interface SilverChange {
+	/** Coins per ounce of silver at the end, over those at the start. */
+	factor: number;
+	basis: StepBasis[];
+}
+
+/** A coin without a weight of silver in the year it ended takes its last known one, this near. */
+const SILVER_WITHIN = 5;
+
+/**
+ * Where an economy's prices are in silver (History.silverPrices), how the silver in `id` changed between two
+ * years: a price in coins moves by both. Undefined where the prices aren't in silver; a failure
+ * where the coin's silver isn't known, since prices in silver then say nothing of prices in it.
+ */
+function silverChange(
+	ctx: ConversionContext,
+	id: CurrencyId,
+	economy: EconomyId,
+	from: Year,
+	to: Year
+): SilverChange | Fail | undefined {
+	const span = ctx.history?.silverPrices?.[economy];
+	if (!span || Math.min(from, to) < span[0]) return undefined;
+	const [a, b] = [from, to].map((y) => Math.min(y, span[1] + 1)) as [Year, Year];
+	if (a === b) return undefined;
+	const perOunce = (y: Year, other: Year) => {
+		for (let d = 0; d <= SILVER_WITHIN; d++) {
+			const leg = fxAt(ctx, 'XAG', id, { year: y + Math.sign(other - y) * d });
+			const step = leg.ok ? leg.steps[0] : undefined;
+			if (step?.operation === 'fx') return step;
+		}
+		return undefined;
+	};
+	const [p, q] = [perOunce(a, b), perOunce(b, a)];
+	if (!p || !q)
+		return { ok: false, reason: 'no-history-rate', currency: id, ...at({ year: p ? b : a }, ctx) };
+	return { factor: q.rate / p.rate, basis: [...(p.basis ?? []), ...(q.basis ?? [])] };
+}
+
+const silverNote = (factor: number, until: Year) =>
+	`Prices before ${until + 1} are counted in silver here, and the silver in the coins ${
+		Math.abs(factor - 1) < 0.005
+			? 'hardly changed'
+			: `changed too (× ${factor.toPrecision(3)}), which is included`
+	}.`;
 
 /**
  * Move an amount held in `start` (in use at `from`) through time to `to`, following the
@@ -293,13 +342,24 @@ function travel(
 			to: end,
 			links: []
 		};
+		/** The coin's own silver over the segment, once its end is known. */
+		const weigh = (): Fail | undefined => {
+			const change = silverChange(ctx, cur, economy, seg.from.year, seg.to.year);
+			if (change && 'ok' in change) return change;
+			seg.silver = change;
+			return undefined;
+		};
 		if (done) {
+			const unknown = weigh();
+			if (unknown) return unknown;
 			segments.push(seg);
 			break;
 		}
 		if (!link) return { ok: false, reason: 'not-in-use', currency: start, ...at(to, ctx) };
 		const year = Math.min(hi, Math.max(lo, linkYear(link)));
 		seg.to = { year };
+		const unknown = weigh();
+		if (unknown) return unknown;
 		seg.links.push({ link, direction });
 		segments.push(seg);
 		cur = direction === 'forward' ? link.to : link.from;
@@ -315,6 +375,11 @@ function travel(
 			last.to = s.to;
 			last.links.push(...s.links);
 			last.standIn ??= s.standIn;
+			if (s.silver)
+				last.silver = {
+					factor: (last.silver?.factor ?? 1) * s.silver.factor,
+					basis: [...(last.silver?.basis ?? []), ...s.silver.basis]
+				};
 		} else merged.push({ ...s, links: [...s.links] });
 	}
 
@@ -352,6 +417,7 @@ function travel(
 					to: b.year,
 					missing: r.missing
 				};
+			const silver = s.silver?.basis ?? [];
 			const step: Step = {
 				operation: 'inflate',
 				currency: s.currency,
@@ -363,17 +429,32 @@ function travel(
 				...(a.day ? { fromDay: a.day } : {}),
 				...(b.day ? { toDay: b.day } : {}),
 				...(r.measures ? { measures: r.measures } : {}),
-				factor: r.factor,
-				sources: r.sources as SourceId[],
+				factor: r.factor * (s.silver?.factor ?? 1),
+				sources: [...new Set([...r.sources, ...silver.map((b) => b.source)])] as SourceId[],
 				interpolated: r.interpolated,
-				...(r.notes.length ? { notes: r.notes } : {}),
-				basis: r.basis,
+				...(r.notes.length || s.silver
+					? {
+							notes: [
+								...r.notes,
+								...(s.silver
+									? [silverNote(s.silver.factor, history.silverPrices![s.economy]![1])]
+									: [])
+							]
+						}
+					: {}),
+				basis: [...r.basis, ...silver],
 				...(latest ? { latest } : {}),
 				...(s.proxy ? { proxy: true } : {}),
 				...(s.standIn ? { standIn: s.standIn } : {}),
 				...(stale ? { stale } : {}),
 				...placesIn(history, s.economy, a.year, b.year),
-				tier: stale ? 'D' : s.proxy || s.standIn ? worstTier([r.tier, 'C']) : r.tier
+				tier: stale
+					? 'D'
+					: worstTier([
+							r.tier,
+							...silver.map((b) => b.tier),
+							...(s.proxy || s.standIn ? ['C' as const] : [])
+						])
 			};
 			if (!same || stale) steps.push(step);
 			else level = { at: steps.length, step };

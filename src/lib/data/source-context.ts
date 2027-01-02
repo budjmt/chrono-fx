@@ -3635,7 +3635,7 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'D',
 		context:
-			'What a basket of goods cost in German towns, in grams of silver. Used for 1800–1833, as averages of five years with equal steps between them, so single bad years don’t show.'
+			'What a basket of goods cost in German towns, in grams of silver. Used for 1500–1833, as averages of five years with equal steps between them, so single bad years don’t show. Before 1800 the app also allows for changes in each coin’s own silver.'
 	},
 	'bundesbank-ppe': {
 		group: 'prices',

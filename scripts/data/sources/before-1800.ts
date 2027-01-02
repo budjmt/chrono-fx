@@ -1920,49 +1920,55 @@ export const BEFORE_1800: Currency[] = [
 	),
 	// The coin of the imperial ordinances ("Reichsthaler specie"), from the edict of 1566 to the
 	// Conventionsthaler and Prussia's lighter thaler, both of 1750.
-	coin(
-		'X-DEI',
-		'Reichsthaler',
-		[
-			'Reichstaler',
-			'rixdollar',
-			'rix-dollar',
-			'specie thaler',
-			'Speciesthaler',
-			'Reichsthaler specie',
-			'thaler',
-			'taler',
-			'Holy Roman Empire',
-			'Germany',
-			'Austria'
-		],
-		'europe',
-		[1566, 1750],
-		'XAG',
-		'Reichsthaler'
-	),
+	{
+		...coin(
+			'X-DEI',
+			'Reichsthaler',
+			[
+				'Reichstaler',
+				'rixdollar',
+				'rix-dollar',
+				'specie thaler',
+				'Speciesthaler',
+				'Reichsthaler specie',
+				'thaler',
+				'taler',
+				'Holy Roman Empire',
+				'Germany',
+				'Austria'
+			],
+			'europe',
+			[1566, 1750],
+			'XAG',
+			'Reichsthaler'
+		),
+		economy: 'DE'
+	},
 	// From Shaw's first standard to the imperial mark.
-	coin(
-		'X-DEL',
-		'Lübeck mark',
-		[
-			'mark lübisch',
-			'Lübische Mark',
-			'lübsche Mark',
-			'Luebeck',
-			'Lübeck',
-			'Wendish mark',
-			'mark courant',
-			'Hanseatic League',
-			'Hansa',
-			'Wismar',
-			'Lüneburg',
-			'Germany'
-		],
-		'europe',
-		[1226, 1875],
-		'XAG'
-	),
+	{
+		...coin(
+			'X-DEL',
+			'Lübeck mark',
+			[
+				'mark lübisch',
+				'Lübische Mark',
+				'lübsche Mark',
+				'Luebeck',
+				'Lübeck',
+				'Wendish mark',
+				'mark courant',
+				'Hanseatic League',
+				'Hansa',
+				'Wismar',
+				'Lüneburg',
+				'Germany'
+			],
+			'europe',
+			[1226, 1875],
+			'XAG'
+		),
+		economy: 'DE'
+	},
 	coin(
 		'X-NLL',
 		'Lion dollar (leeuwendaalder)',
@@ -2316,28 +2322,31 @@ export const BEFORE_1800: Currency[] = [
 	),
 	// R-139. From about 1750, when the louis d'or became Bremen's money, to 1 July 1872, when the
 	// Taler Gold stopped being legal tender (de.wikipedia "Taler Gold").
-	coin(
-		'X-DEB',
-		'Bremen thaler (Thaler Gold)',
-		[
-			'Thaler Gold',
-			'Taler Gold',
-			'Bremer Taler',
-			'Bremen thaler',
-			'thaler gold bremer Rechnung',
-			'Louis d’or thaler',
-			'Rixdollar',
-			'grote',
-			'groten',
-			'schwaren',
-			'Bremen',
-			'Germany'
-		],
-		'europe',
-		[1750, 1872],
-		'XAU',
-		'Bremen thaler'
-	),
+	{
+		...coin(
+			'X-DEB',
+			'Bremen thaler (Thaler Gold)',
+			[
+				'Thaler Gold',
+				'Taler Gold',
+				'Bremer Taler',
+				'Bremen thaler',
+				'thaler gold bremer Rechnung',
+				'Louis d’or thaler',
+				'Rixdollar',
+				'grote',
+				'groten',
+				'schwaren',
+				'Bremen',
+				'Germany'
+			],
+			'europe',
+			[1750, 1872],
+			'XAU',
+			'Bremen thaler'
+		),
+		economy: 'DE'
+	},
 	// R-139. From the first figure for its silver (Kelly's, of the 18th-century standard) to the Genevan
 	// franc of 1 January 1839. French from 1798 to 1815, when the florin had no value (data-starts.ts).
 	coin(

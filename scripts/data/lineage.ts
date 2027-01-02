@@ -3052,8 +3052,7 @@ export const LINEAGE: LineageLink[] = [
 	}),
 	link('X-DEF', 'X-DES', '1690', 240, 'C', {
 		...WIKI('South German gulden', '2026-12-15'),
-		informational: true,
-		note: 'Frankfurt reckoned on in the South German gulden of 60 kreuzer of 4 pfennigs, on the Leipzig standard: “As of 1690 the Gulden used in Southern Germany and the Austrian Empire adhered to the Leipzig standard”, 12.992 g of silver. 240 of Frankfurt’s pfennigs gave 12.96 g (derived). Each converts by its own silver, not through this link.'
+		note: 'Frankfurt reckoned on in the South German gulden of 60 kreuzer of 4 pfennigs, on the Leipzig standard: “As of 1690 the Gulden used in Southern Germany and the Austrian Empire adhered to the Leipzig standard”, 12.992 g of silver. 240 of Frankfurt’s pfennigs gave 12.96 g (derived). Until then each keeps its own value; money carried on into later years passes at this rate (R-192).'
 	}),
 	link('X-DKM', 'X-DKC', '1713', 6, 'C', {
 		...WIKI('Danish rigsdaler', '2026-12-14'),
@@ -4276,8 +4275,8 @@ export const LINEAGE: LineageLink[] = [
 				'Ab 1750 prägte Preußen eine mit der Beschriftung „Reichsthaler“ versehene Münze im Graumannschen 14-Taler-Fuß, die nur etwa zwei Drittel des eigentlich erforderlichen Feinsilbers enthielt.'
 			)
 		),
-		informational: true,
-		note: 'Prussia kept the name Reichsthaler for a lighter coin, with about two-thirds of the silver: 16.704 g against 25.75 g (derived). Each converts by its own value, not through this link.'
+		primarySuccessor: true,
+		note: 'Prussia kept the name Reichsthaler for a lighter coin, with about two-thirds of the silver: 16.704 g against 25.75 g (derived). Until then each keeps its own value; money carried on into later years passes at this rate (R-192).'
 	}),
 	// R-139: the rate is the statute's, not derived.
 	link('X-DEL', 'X-DEG', '1875', 1 / 1.2, 'A', {
@@ -4292,8 +4291,7 @@ export const LINEAGE: LineageLink[] = [
 				'die Mark lübischer oder hamburgischer Kurantwährung zum Werthe von 1'
 			)
 		),
-		informational: true,
-		note: 'The Coinage Act of 4 December 1871 rated the ten-mark piece at 8 marks 5⅓ schillings in Lübeck and Hamburg courant, and the Coinage Act of 9 July 1873 the courant mark at 1⅕ marks: 0.833 mark courant to the new mark (derived). Hamburg’s and Lübeck’s courant coins were withdrawn in 1875. Each converts by its own value, not through this link.'
+		note: 'The Coinage Act of 4 December 1871 rated the ten-mark piece at 8 marks 5⅓ schillings in Lübeck and Hamburg courant, and the Coinage Act of 9 July 1873 the courant mark at 1⅕ marks: 0.833 mark courant to the new mark (derived). Hamburg’s and Lübeck’s courant coins were withdrawn in 1875. Until then each keeps its own value; money carried on into later years passes at this rate (R-192).'
 	}),
 	link('NLG', 'X-NLL', '1606', 1.9, 'B', {
 		...OFFICIALS(
@@ -6634,14 +6632,13 @@ export const LINEAGE: LineageLink[] = [
 		regional: true,
 		note: 'After the Hongzhi reign the notes no longer counted in trade; silver and copper cash took their place, and cash is the catalogue’s next currency for China. A regional successor shown for the lineage, not a changeover. The ratio is the two currencies’ values in the app’s data for 1505, about one string to the cash (derived); Peng has a string worth one cash in 1488.'
 	}),
-	// R-139: display only.
+	// R-139; converts since R-192.
 	link('X-DEB', 'X-DEG', '1872-07-01', (3 + 1 / 93) / 10, 'A', {
 		...OFFICIALS(
 			'X-DEB → X-DEG',
 			doc('de-reichsgoldmuenzen-1871', '3 1/93 Thaler Gold bremer Rechnung')
 		),
-		informational: true,
-		note: 'The Coinage Act of 4 December 1871 rated the ten-mark piece at 3 1/93 thalers gold, 0.301 thaler to the mark (derived); Wikipedia gives the same as “1 Thaler = 3+9⁄28 mark”. Bremen’s thaler stopped being legal tender on 1 July 1872. Each converts by its own value, not through this link.'
+		note: 'The Coinage Act of 4 December 1871 rated the ten-mark piece at 3 1/93 thalers gold, 0.301 thaler to the mark (derived); Wikipedia gives the same as “1 Thaler = 3+9⁄28 mark”. Bremen’s thaler stopped being legal tender on 1 July 1872. Until then each keeps its own value; money carried on into later years passes at this rate (R-192).'
 	}),
 	link('X-CHG', 'X-CHR', '1839-01-01', 2.1, 'B', {
 		...OFFICIALS(

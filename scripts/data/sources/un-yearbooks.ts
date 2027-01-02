@@ -890,12 +890,14 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 		source: 'pfister-2010',
 		where: 'appendix 2.1, column 2',
 		values: GERMANY_EARLY_CPI,
-		replaces: [1800, 1833],
+		replaces: [1500, 1833],
 		chain: 'end',
-		replaced: 'Replaces Clio Infra’s rates, mostly of food prices.',
+		replaced: 'Replaces Clio Infra’s rates from 1800, mostly of food prices.',
 		tier: () => 'D',
-		scope: () =>
-			'The price of a basket in grams of silver, in ten towns, and only three after 1810: averages of five years, with equal steps between them, so a year of famine such as 1817 doesn’t show.'
+		scope: (y) =>
+			y < 1800
+				? 'The price of a basket (food, beer, fuel, linen, soap and light, without rent) in grams of silver, in two to seven towns at a time, Gdansk and Strasbourg among them: averages of five years, with equal steps between them, so a year of famine doesn’t show. Pfister calls the index highly tentative. His figures for 1620 and 1760, when coins were debased, are left out.'
+				: 'The price of a basket in grams of silver, in ten towns, and only three after 1810: averages of five years, with equal steps between them, so a year of famine such as 1817 doesn’t show.'
 	},
 	{
 		// R-192. The official index recorded set prices while many goods sold for more.
