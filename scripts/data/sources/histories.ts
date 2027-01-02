@@ -721,6 +721,16 @@ export const HISTORIES: History[] = [
 					'In den Kriegsjahren 1520 und 1521 sank der Wert einer preußischen Mark bis auf 8 Reichspfennig.',
 					'daß seitdem die polnischen und die preußischen Münzen nach einerlei Schrot und Korn geschlagen wurden. Die Mark wurde von nun an auch in Polen gleich 20 Groschen zu 3 Schillingen gerechnet, während 30 Groschen einen polnischen Gulden ausmachten'
 				])
+			),
+			fr(
+				read(
+					'Copernicus, N. (1526). Monetae cudendae ratio, in Wolowski, L., ed. and trans. (1864). Traictie de la première invention des monnoies. Paris: Guillaumin, pp. 49, 65 (he names debased money among the four plagues of states, with discord, mortality and barren land; read on the page images)',
+					'https://archive.org/details/traictiedelapre00wologoog',
+					[
+						"Mais, pour le quatrième, qui concerne la monnaie, excepté quelques hommes d'un très-grand sens, peu de gens s'en occupent. Pourquoi ? parce que ce n'est pas d'un seul coup, mais petit à petit, par une action en quelque sorte latente, qu'il ruine l'Etat.",
+						"La Prusse, elle aussi, était florissante, alors qu'un marc pruthénien valait 2 florins hongrois (ducats), et que, comme nous l'avons dit plus haut, 2 marcs pruthéniens et 8 scotes s'échangeaient contre une demi-livre, c'est-à-dire contre un marc d'argent pur. Mais l'avilissement croissant de notre monnaie amène l'abaissement de la patrie"
+					]
+				)
 			)
 		]
 	},
@@ -1178,6 +1188,16 @@ export const HISTORIES: History[] = [
 					'In 1713, the General Assembly (under the leadership of Governor Alexander Spotswood) passed a Tobacco Act requiring the inspection of all tobacco intended for export or for use as legal tender.',
 					'In 1730, the Virginia House of Burgesses standardized and improved quality of tobacco exported by establishing the Tobacco Inspection Act of 1730, which required inspectors to grade tobacco at 40 specified locations.'
 				])
+			),
+			en(
+				read(
+					'Jones, H. (1724). The Present State of Virginia. London: J. Clarke, p. 71 (Sabin’s reprint of 1865; he was minister at Jamestown; read on the page image)',
+					'https://archive.org/details/presentstateofvi00jone',
+					[
+						'The Salary of the Minister is yearly 16000, and in some Parishes 20000 l. of Tobacco; out of which there is a Deduction for Cask, prizing, collecting, &c. about which Allowance there are sometimes Disputes, as are also Differences often about the Place, Time, and Manner of delivering it; but all these Things might easily be regulated.',
+						'Tobacco is more commonly at 20 s. per Cent. than at 10; so that certainly (communibus annis) it will bring 12 s. 8 d. a hundred, which will make 16000 (the least Salary) amount to 100 l. per Ann.'
+					]
+				)
 			)
 		]
 	},
@@ -1465,7 +1485,18 @@ export const HISTORIES: History[] = [
 					197,
 					'L’introduction du denier lourd par Charlemagne durant l’hiver 793/4 marque un véritable tournant dans la standardisation de la monnaie. La masse du denier est relevée de 30% de 1,3 g à 1,7 g'
 				)
-			)
+			),
+			{
+				lang: 'la',
+				cite: read(
+					'Charles the Bald, Constitutio Carisiacensis de moneta (861), in Capitularia regum Francorum II, ed. A. Boretius & V. Krause (1897). Hannover: Hahn, p. 302 (on peasants and serfs who refuse a penny at market: a bad one is to be changed; if it is good, the officer weighs the person’s age, health and sex, “for women too are used to haggling”; a repeat offender is branded on the forehead with a heated penny; read on the page image)',
+					'https://archive.org/details/capitulariaregum02bore',
+					[
+						'si in civitatibus vel mercatis aliis deprehensus aliquis fuerit denarium reicere, missus rei publicae provideat, ut, si non invenerit illum denarium merum et bene pensantem, ut cambiare illum mercanti iubeat. Si autem illum denarium bonum invenerit, consideret aetatem et infirmitatem et sexum hominis, quia et feminae barcaniare solent',
+						'habeat missus rei publicae in civitatibus et in mercatis denarium sic affectatum, ut deprehensum in fronte denario calefacto salvis venis taliter coquat, ut ipse homo et ceteri castigentur et homo non pereat'
+					]
+				)
+			}
 		]
 	},
 	{
@@ -4164,6 +4195,16 @@ export const HISTORIES: History[] = [
 				doc(
 					'enwiki-fatimid-coinage',
 					'The very quality of Fatimid dinars made it a ready target for imitation by the Crusader states installed in the Levant during the turn of the 12th century. These "Saracen bezants" were mostly imitations of the coins of al-Mustansir and al-Amir.'
+				)
+			),
+			fr(
+				read(
+					'Nasir-i Khusraw, Safarnama, trans. C. Schefer (1881). Sefer nameh. Paris: Leroux, pp. 111, 113 (on Tinnis, a weaving town in the Nile delta he saw in the 1040s; “dinars maghreby” are the Fatimids’ gold dinars; read on the page images)',
+					'https://archive.org/details/sefernamehrelati01nasiuoft',
+					[
+						"Les ouvriers qui travaillent pour le prince sont d'une grande habileté. L'un d'eux, me fut-il dit, avait tissé une pièce d'étoffe destinée à faire le turban du sultan; il reçut pour ce travail la somme de cinq cents dinars maghreby. J'ai vu ce turban; on l'estimait quatre mille dinars maghreby.",
+						"Des personnes dignes de foi m'ont affirmé que cette ville rapportait chaque jour mille dinars maghreby au trésor du sultan. L'impôt est prélevé en une seule fois, un jour déterminé."
+					]
 				)
 			)
 		]
@@ -13613,6 +13654,16 @@ export const HISTORIES: History[] = [
 				])
 			),
 			en(
+				read(
+					'Percival, R. (1805). An Account of the Island of Ceylon (2nd ed.). London: C. and R. Baldwin, p. 139 (on Colombo about 1800; read on the page image)',
+					'https://archive.org/details/accountofislando00perc',
+					[
+						'four pice go to a fanam, and twelve fanams to a rix-dollar, or, as it is usually called by our people, a copper rupee. This latter coin goes for about two shillings sterling; and four of them are equivalent to a star pagoda, a Madras gold coin worth eight shillings sterling. Our troops are generally paid one third in gold, one in silver, and one in copper.',
+						'The troops however are rather sufferers by this rate, as the Dutch and English merchants insist upon forty-eight fanams to the pagoda, in their dealings with them. The fluctuation in the value of money in Ceylon is very great, and depends upon the immediate plenty or scarcity of gold and silver there.'
+					]
+				)
+			),
+			en(
 				book(
 					'chalmers-1893',
 					354,
@@ -14346,6 +14397,18 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-MUL',
 		excerpts: [
+			en(
+				read(
+					'Grant, C. (1801). The History of Mauritius, or the Isle of France. London: W. Bulmer, pp. 195, 157 (from his father’s letter of 1741; and prices on Bourbon, now Réunion, about 1768, after Bernardin de Saint-Pierre; read on the page images)',
+					'https://archive.org/details/historyofmauriti00vaux',
+					[
+						'The money of France is not current here, except pieces of two sous, which do not pass for more than eighteen deniers, by which valuation we are considerable losers.',
+						'We have Spanish piastres, which with us pass for four livres ten sous, and in France are taken for five livres two sous, and sometimes more.',
+						'We have, besides, a paper currency, which is confined to the island: it consists of parchment bills, from ten to an hundred livres.',
+						'The King pays fifteen livres for an hundred weight of corn, and the inhabitants sold the quintal of coffee for forty-five livres in piastres, or seventy livres in paper.'
+					]
+				)
+			),
 			en(
 				book('kelly-cambist-1821', 110, [
 					'Accounts are kept here in two different ways, namely, in Dollars of 100 Cents, which is the mode generally adopted in public or government accounts',

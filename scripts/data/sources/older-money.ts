@@ -3176,6 +3176,11 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			'In 1229, the grand khan Ogodei',
 			'reorganized the fiscal structure of the far-flung Mongol empire by requiring the subject peoples to submit tribute in silver. The silver ingot (known in Chinese as ding, in Uighur as yastuq, and in Persian as balish) became the monetary standard of the Mongol fiscal system, though each client state continued to use its own indigenous currency.'
 		]),
+		read(
+			'William of Rubruck, journal of 1253–55, trans. W. W. Rockhill (1900). The Journey of William of Rubruck. London: Hakluyt Society, p. 156 (on the Chinese craftsmen at Karakorum; “iascot” is probably yastuq, the balish’s Uighur name, and “Moal” the Mongols; read on the page image)',
+			'https://archive.org/details/journeyofwilliam00ruys/page/156',
+			"it is their custom for all sons to follow the same trade as their fathers. 'Tis for this reason that they pay such a great tribute; for they give the Moal daily a thousand five hundred iascots or cosmos; an iascot is a piece of silver weighing ten marks; so this is XV thousand marks, exclusive of the silk tissues and the provisions which they receive from them"
+		),
 		CATHAY([
 			'the balish, whether of gold or silver, was a weight of five hundred mithkals. Wassaf, in the beginning of the fourteenth century, says the balish of gold was equal to two thousand dínárs; the balish of silver, two hundred dínárs; and the balish cháo, or of paper money, was but ten dínárs.'
 		])

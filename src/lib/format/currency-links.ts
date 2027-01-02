@@ -281,6 +281,12 @@ const ON_PAGE: Record<CurrencyId, Record<string, CurrencyId>> = {
 	MXP: { 'chinese yuan': 'X-CNU' },
 	// Colombia's own paper peso, not Buenos Aires's.
 	'X-COB': { 'peso moneda corriente': 'X-COB' },
+	// Copernicus's "florins hongrois".
+	'X-PLT': { 'florins hongrois': 'X-HUD' },
+	// Madras's gold coin, beside the rix-dollar about 1800.
+	'X-LKR': { 'star pagoda': 'X-INH' },
+	// Spain's dollars in 1741, and the franc of Kelly's Cambist of 1821.
+	'X-MUL': { 'spanish piastres': 'X-XSD', 'french franc': 'X-FRR' },
 	// Nicaragua's own "peso moneda corriente", not Buenos Aires's. Its handbook of 1893 names Peru's sol of 1863,
 	// and "old Spanish reals of 12½ cents": eighths of the dollar, not Spain's reales de vellón.
 	'X-NIP': {

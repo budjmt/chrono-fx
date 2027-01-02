@@ -8689,3 +8689,19 @@ A second pass over what stayed empty. It adds 1,236 currency-years. None lost it
   which uses the period’s word for Black people.
 - Looked for and not found: a passage for Cambodia’s tical (Aymonier, Lemire, Mouhot and Delaporte say nothing of it
   in its own years), the Hejaz riyal and Nevis’s pound. Notre Dame’s page on the lion dollar did not load.
+
+## Seven more short pages, from a Delta turban to a heated penny (2027-01-02, R-128)
+
+All were read on the page images.
+
+| Page    | Added                                                                                                                                                       | Pages    |
+| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| `X-EGF` | Nasir-i Khusraw at Tinnis in the 1040s: the pay for weaving a sultan’s turban, and the town’s daily tax                                                     | 111, 113 |
+| `X-XFD` | Charles the Bald’s law of 861 on refusing good pennies. The explanation in English is ours, from the Latin                                                  | 302      |
+| `X-XBA` | William of Rubruck: the craftsmen’s daily tribute. Rockhill offers no explanation of “iascot”; reading it as _yastuq_ rests on von Glahn’s form of the word | 156      |
+| `X-PLT` | Copernicus, 1526, on the Prussian mark’s fall, in Wolowski’s French                                                                                         | 49, 65   |
+| `X-VAT` | Hugh Jones, 1724: ministers’ salaries in tobacco                                                                                                            | 71       |
+| `X-MUL` | Baron Grant’s letter of 1741 and prices of about 1768: coin and paper on the Isles of France and Bourbon                                                    | 157, 195 |
+| `X-LKR` | Percival on Colombo about 1800: the rix-dollar, or “copper rupee”                                                                                           | 139      |
+
+On `X-MUL`, the “French Franc” of Kelly’s book of 1821 now links to the franc of 1795, not to the modern one.
