@@ -2767,10 +2767,16 @@ export const HISTORIES: History[] = [
 					"Their era starts from around 320 with Chandragupta I's accession to the throne."
 				])
 			),
+			// Sanchi, Gupta year 93 (412–13): a follower of Chandragupta II endows a monastery.
 			en(
-				doc(
-					'enwiki-coinage-of-india',
-					'The gradual deterioration in design and execution of the gold coins and the disappearance of silver money, bear ample evidence to their curtailed territory.'
+				read(
+					'Bhandarkar, D. R. (1981). Inscriptions of the Early Gupta Kings. Corpus Inscriptionum Indicarum III, revised. New Delhi: Archaeological Survey of India, pp. 251–252 (inscription of 412–413)',
+					'https://zenodo.org/records/1210438',
+					[
+						'and twenty-five dīnāras (as a permanent endowment);',
+						'with the (first) half of which, let five (Buddhist) mendicants be fed, and let a lamp burn in the jewel house, as long as the moon and the sun (endure)',
+						'Whosoever breaks up that same arrangement, shall become infected with the killing of a cow or of a Brāhmaṇa and with the five sins that cause immediate retribution.'
+					]
 				)
 			)
 		]
@@ -4598,6 +4604,25 @@ export const HISTORIES: History[] = [
 				doc(
 					'enwiki-botswana-pula',
 					"At its introduction, the pula was pegged to the US dollar. In January 1979, the pula was changed to a floating, unpegged currency. Since June 1980, it has been pegged to a basket of currencies that reflects the country's trading patterns, comprising the South African rand and the International Monetary Fund's special drawing rights."
+				)
+			),
+			en(
+				read(
+					'Hudson, D. (2018). “My Recollections of the Introduction of Botswana’s Pula Currency on 23 August 1976”. Botswana Notes and Records 50, p. 310',
+					'https://journals.ub.bw/index.php/bnr/article/view/1402/900',
+					[
+						'A very elderly resident went to his bank in Lobatse and asked if they would accept his Cape Colony bank notes, which had ceased to be legal tender upon the creation of the Union of South Africa in 1910. He had held this money for 66 years, as part of his life savings, without earning any interest on it.'
+					]
+				)
+			),
+			en(
+				read(
+					'Hudson, D. (2018). “My Recollections of the Introduction of Botswana’s Pula Currency on 23 August 1976”. Botswana Notes and Records 50, p. 312',
+					'https://journals.ub.bw/index.php/bnr/article/view/1402/900',
+					[
+						'Part of Phopi’s brief was to explain the need to burn soiled bank notes. At the end of Phopi’s talk, he asked the students if they had any questions. A girl put her hand up.',
+						'Instead of going through the above elaborate and time consuming procedure, why didn’t the BoB simply give the soiled bank notes to the poor?'
+					]
 				)
 			)
 		]
@@ -7043,6 +7068,77 @@ export const HISTORIES: History[] = [
 		]
 	},
 	{
+		id: 'X-NOR',
+		excerpts: [
+			{
+				lang: 'no',
+				cite: read(
+					'Norges Bank, “1816 – Sølvskatten”',
+					'https://www.norges-bank.no/tema/Om-Norges-Bank/historie/norges-banks-historie/e2-artikkel2/1816-/1816-solvskatten/',
+					[
+						'Sølvskatten skulle betales i gull- eller sølvmynter, eller ved å deponere sølvgjenstander. Mange måtte bruke familiens sølvgjenstander, herunder arvesølv, til betalingen.'
+					]
+				)
+			},
+			{
+				lang: 'no',
+				cite: read(
+					'Norges Bank, “1842”',
+					'https://www.norges-bank.no/tema/Om-Norges-Bank/historie/norges-banks-historie/e2-artikkel2/1842-/',
+					[
+						'I årene som fulgte, fikk speciedalersedlene gradvis økt sin verdi i forhold til sølv. Først i 1842 ble den lovede pariverdien nådd. Det «lange løftet» ble innfridd.'
+					]
+				)
+			}
+		]
+	},
+	{
+		id: 'X-NGM',
+		excerpts: [
+			en(
+				read(
+					'Naanen, B. (1993). “Economy within an Economy: the Manilla Currency, Exchange Rate Instability and Social Conditions in South-Eastern Nigeria, 1900–48”. Journal of African History 34(3), p. 425 (abstract)',
+					'https://doi.org/10.1017/S0021853700033740',
+					[
+						'Improved prices of palm products–the main sources of British currency in the economy of southeastern Nigeria–brought about the appreciation of the manilla. This caused hardship among wage-earners by reducing the exchange value and the purchasing power of their meagre and fixed income which had to be converted to manillas in order to buy food and other locally produced goods and services.'
+					]
+				)
+			),
+			en(
+				read(
+					'Ashmolean Museum, “A Brass Manilla from West Africa”',
+					'https://ashmolean.org/node/2236216',
+					[
+						'In 1902, the import of manillas was prohibited unless authorised by the colonial government, but the locals kept using them well until the 1940s. In 1948, a major recall operation was launched and nearly 32 million manillas were bought against money issued by the West African Currency Board.'
+					]
+				)
+			)
+		]
+	},
+	{
+		id: 'X-CDK',
+		excerpts: [
+			en(
+				wiki('Katangese franc', [
+					'Bronze coins were issued in 1961 in denominations of 1 and 5 francs.',
+					'Their design shows a copper cross, which was locally used for money in precolonial times.',
+					'In 1961, a provisional issue of notes was produced by the government. These were overprinted on notes of the Ruanda-Urundi franc in denominations of 5, 10, 20, and 50 francs.'
+				])
+			),
+			en(
+				read(
+					'Liganda, “Monetary History: Katanga (Congo-Kinshasa)”',
+					'https://liganda.ch/ligmohi/CDKG_ccyunit.html',
+					[
+						'09.01.1963 Congolese ordinance [No. 3] on the revocation of the Katangese Central Bank Law',
+						'Liabilities in Katangese Franc were redenominated with immediate effect at a rate 1 Katangese Franc = 1 Congolese Franc (1960)',
+						'Katangese banknotes remained accepted for payment (but were not re-issued when received).'
+					]
+				)
+			)
+		]
+	},
+	{
 		id: 'X-PEC',
 		excerpts: [
 			en(
@@ -7056,6 +7152,16 @@ export const HISTORIES: History[] = [
 					'Chalmers, R. (1893). A History of Currency in the British Colonies. London: HMSO, p. 195',
 					'https://archive.org/details/historyofcurrenc00chaluoft',
 					'The money of account was depreciated by the excessive issue of irredeemable Treasury notes, 5 l., 2 l., 1 l., 10 s., and 5 s. each.'
+				)
+			),
+			en(
+				read(
+					'Campbell, D. (1875). History of Prince Edward Island. Charlottetown: Bremner Brothers, pp. 100–101',
+					'https://archive.org/details/historyofprincee00campuoft',
+					[
+						'The commissioners drew attention to the fact, that the currency of the island was greatly depreciated, and that the process of depreciation was going on, which was proved by the circumstance that the Halifax bank note of a pound, which twelve months previously, would purchase no more than twenty-three shillings of the island currency, was now received and disbursed at the treasury for twenty-four shillings.',
+						'unconvertible paper was a curse and a deception,—a delusive and fictitious capital, which left no solid foundation to rest upon in any time of reverse and difficulty.'
+					]
 				)
 			)
 		]
@@ -7105,6 +7211,16 @@ export const HISTORIES: History[] = [
 					'la onza de oro valía, término medio',
 					'en 1837 valía 130 pesos; en 1838 valía 180 pesos; en 1840 valía 500 pesos; en 1844 valía 200 pesos'
 				])
+			),
+			en(
+				read(
+					'Hutchinson, T. J. (1865). Buenos Ayres and Argentine Gleanings. London: Edward Stanford, p. 271',
+					'https://archive.org/details/buenosayresargen00hutc',
+					[
+						'To understand properly the currency of this country is one of the greatest difficulties to strangers. Persons who have been here many years longer than I have, and whose lives are every day mixed up with monetary transactions, regard it as a puzzle.',
+						'Notes of Buenos Ayres Currency range from a single paper dollar—average value of two pence—to 5,000 dollars; the latter form of note varying its worth according to the exchange price of the ounce.'
+					]
+				)
 			),
 			en(
 				wiki(

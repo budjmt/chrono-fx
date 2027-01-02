@@ -7107,3 +7107,18 @@ Journal de Monaco and gouv.mc refuse scripts.
 - **2026 is its last year only because it has no daily rate.** Add a year when a new product list is out. The app therefore calls it historical, and a note says that it is still in use.
 - **Licences:** the factsheet and the lists are Crown copyright (Open Government Licence v3.0); the study is CC BY 4.0; _Inside Time_ and _The Telegraph_ are quoted briefly.
 - **No picture:** the only British one found is the maker's branded pack, in the factsheet.
+## Seven more short pages (R-128, 2027-01-01)
+
+| Page    | Added                                                                                                                 | Read                                                                     |
+| ------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `BWP`   | Cape Colony notes kept for 66 years and brought to the bank in 1976; a schoolgirl's question about burning worn notes | Hudson (2018), pp. 310 and 312, PDF from the journal                     |
+| `X-PEC` | The commissioners of 1847 on the island's unconvertible paper                                                         | Campbell (1875), pp. 100–101, page images                                |
+| `X-ING` | Twenty-five dinaras given at Sanchi in 412–413 to feed monks and keep a lamp burning                                  | Bhandarkar (1981), pp. 251–252, page images                              |
+| `X-ARC` | The currency as a puzzle to strangers, and notes from 1 to 5,000 dollars                                              | Hutchinson (1865), p. 271, page image                                    |
+| `X-NOR` | Family silver paid in for the silver tax; par reached in 1842                                                         | Norges Bank, two web pages                                               |
+| `X-NGM` | What a dearer manilla did to wage earners; 32 million bought in from 1948                                             | Naanen (1993), the publisher's abstract only; Ashmolean Museum, web page |
+| `X-CDK` | The copper cross on the coins, the overprinted notes, and the changeover of January 1963                              | Wikipedia; Liganda                                                       |
+
+- Hutchinson prints the gold ounce at "41,972" paper dollars. At his own twopence to the dollar it would be about 400 (derived), so the figure looks like a misprint, perhaps for 419.72. It is not quoted or used.
+- On `X-ING`, the sentence on the Guptas' "curtailed territory" is gone: alone, it didn't say whose or when.
+- `X-NOR` keeps its article section by `SECTION_FOR`.
