@@ -300,6 +300,11 @@ export interface Currency {
 	icon?: CurrencyIcon;
 	/** Every picture of the currency for the gallery, the primary icon's first (I4). */
 	images?: CurrencyImage[];
+	/**
+	 * With several codes over time (`eras`): the pictures of all of them, the latest code's first.
+	 * Put together once the pictures are loaded (loader.ts); the catalog has each code's own.
+	 */
+	gallery?: CurrencyImage[];
 	/** English Wikipedia article about the currency (for its history and the detail view). */
 	wiki?: string;
 	/** A digital asset: its prices are in a pack of their own (AssetPack in assets.ts; R-148). */

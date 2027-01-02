@@ -19,8 +19,12 @@ export const otherSide = (i: CurrencyImage | undefined): CurrencyImage | undefin
 export const captionOf = (i: CurrencyImage): string =>
 	i.other?.alt ? `${i.alt.replace(/\.$/, '')}. ${i.other.alt}` : i.alt;
 
-/** Every picture of the currency, newest first (the build sorts them). */
+/**
+ * Every picture of the currency, newest first (the build sorts them), its earlier codes' included:
+ * the lei of 1867 to 2006 with today's.
+ */
 export const picturesOf = (c: Currency): CurrencyImage[] =>
+	c.gallery ??
 	c.images ??
 	(c.icon
 		? [{ kind: c.icon.kind, alt: c.icon.alt, credit: c.icon.credit, flag: c.icon.flag }]

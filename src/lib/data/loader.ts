@@ -8,6 +8,7 @@ import type { PlacesData } from '#lib/domain/place-timeline.js';
 import type {
 	Catalog,
 	CatalogPictures,
+	Currency,
 	Details,
 	History,
 	ImageCredit,
@@ -104,13 +105,40 @@ function withAssetIcons(catalog: Catalog): Catalog {
 }
 
 /**
+ * Gives each currency with several codes over time (`eras`) the pictures of all of them, since the
+ * earlier codes have no page of their own (the user, 2027-01-02). The codes follow one another and
+ * each one's pictures are newest first, so the latest code's come first, then those of the one
+ * before. A flag that two codes share is shown once.
+ */
+export function joinGalleries(currencies: readonly Currency[]): void {
+	const byId = new Map(currencies.map((c) => [c.id, c]));
+	for (const c of currencies) {
+		if (!c.eras || c.gallery) continue;
+		const seen = new Set<string | number>();
+		c.gallery = c.eras
+			.toReversed()
+			.flatMap((e) => byId.get(e.id)?.images ?? [])
+			.filter((i) => {
+				const file = i.credit ?? i.fallback ?? i.flag;
+				if (file === undefined) return true;
+				if (seen.has(file)) return false;
+				seen.add(file);
+				return true;
+			});
+	}
+}
+
+/**
  * The currencies' pictures and their credits, and the sources of their signs, put into `catalog`, which the page has without them
  * (the single-file build has them already). Returns the credits.
  */
 export async function loadPictures(fetch: Fetch, catalog: Catalog): Promise<ImageCredit[]> {
 	const { ASSET_SIGNS } = await import('./asset-signs.js');
 	for (const c of DIGITAL_ASSETS) Object.assign(c, ASSET_SIGNS[c.id]);
-	if (BUNDLED_DATA || catalog.imageCredits) return catalog.imageCredits ?? [];
+	if (BUNDLED_DATA || catalog.imageCredits) {
+		joinGalleries(catalog.currencies);
+		return catalog.imageCredits ?? [];
+	}
 	const res = await fetch(resolve('/catalog/pictures.json'));
 	if (!res.ok) throw new Error(`Failed to load the pictures: HTTP ${res.status}`);
 	const pictures = (await res.json()) as CatalogPictures;
@@ -128,6 +156,7 @@ export async function loadPictures(fetch: Fetch, catalog: Catalog): Promise<Imag
 		c.images = images;
 		Object.assign(catalog.assets?.[c.id] ?? {}, { images });
 	}
+	joinGalleries(catalog.currencies);
 	catalog.imageCredits = pictures.imageCredits;
 	return pictures.imageCredits;
 }

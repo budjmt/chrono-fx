@@ -135,7 +135,7 @@
 		};
 		return [...Map.groupBy(list, key).values()];
 	};
-	const pictures = $derived(c.images ?? []);
+	const pictures = $derived(c.gallery ?? c.images ?? []);
 	/**
 	 * Any picture is shown inline, a single one that is the icon too (the user, 2026-12-31): its
 	 * caption says what it is, and whether it stands in for something not pictured.
