@@ -7500,3 +7500,17 @@ Journal de Monaco and gouv.mc refuse scripts.
 - **Chile before 1928, not changed.** Clio Infra's yearly rates match the study's in few years before 1890, and by neither way of dividing. The study's older years lean on British prices, so they can't be tested against British prices.
 - **Venezuela.** The app's rate goes from the official one in 2010 to the parallel market's from 2011. From 2010 to 2014 the dollar rises about 35 times and prices under 4, so goods look ten times cheaper in dollars. The gap never closes, though Venezuelan prices in dollars have since recovered. So the published index probably missed much of the rise (an inference: no source read puts a figure on it).
 - **The National Assembly's index was tested and not used.** From December 2016 to December 2019 the market dollar rises 1.36 million times and the central bank's prices 1.21 million (862.6%, 130,060% and 9,585.5% a year). The Assembly's figures make 34.5 million (2,616%, 1,698,488% and about 7,370%), which would be 25 times more than the dollar rose. These yearly figures are from press reports and Wikipedia, for the check only.
+
+## Four short pages in Africa and Asia (R-128, 2027-01-01)
+
+| Page    | Added                                                                                                                                              | Read                                                            |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| `X-KER` | Notes of 1906 and Uganda's cowries; aluminium cents that fell to powder; what a rupee bought in 1919                                               | Ross (1927), pp. 200 and 202, page images                       |
+| `X-TWY` | Dollars punched until they were bowl-shaped; paper refused until it could be changed for silver; the Governor-General fixing the silver yen's rate | Davidson (1903), p. 618; Takekoshi (1907), p. 281: page images  |
+| `X-XTS` | Its first quotes: a monk who forged the new notes; bargaining in sangs by gripping fingers inside a sleeve                                         | Bell (1924), pp. 203–204; Bell (1928), pp. 111–112: page images |
+| `MUR`   | The rupee driven out by sterling and back again, made the only legal tender in 1876; the cent as heir to the French sou                            | Chalmers (1893), pp. 367–368                                    |
+
+- **`X-XTS`, a lead for rates:** Bell (1928), p. 112, puts the sang at "about one shilling and sixpence" and the do-tse at £3 15s, so 50 sangs (derived: 75s ÷ 1.5s).
+- **`X-KER`, left out:** Ross, pp. 204–205, on one-rupee notes declared worthless in Kenya in February 1921. The passage doesn't say whose notes they were, and the page ends in 1920.
+- **`X-KER`, wording:** the next paragraph of p. 200 describes the coins' users in demeaning terms and isn't quoted.
+- **Searched without result:** Prowse's history of Newfoundland (`X-NFP`), whose scan is too garbled on the currency dispute of the 1860s; the Internet Archive for books on Italian Somaliland's lira (`X-SOL`).

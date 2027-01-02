@@ -5241,6 +5241,22 @@ export const HISTORIES: History[] = [
 		id: 'MUR',
 		excerpts: [
 			en(
+				CHALMERS(367, [
+					'Gold began to flow in from Australia',
+					'the rising price of sugar brought gold and silver coins from England.',
+					'With abundance of sterling coins, the rupee was driven from the island, the almost exclusive medium of trade, other than the local notes, consisting of British and Australian coins.',
+					'By 1866 gold bore a premium of 4 to 5 per cent., and once again rupees flowed in, passing, as before, as the equivalent of a florin.'
+				])
+			),
+			en(
+				CHALMERS(368, [
+					'By Order in Council and Proclamation',
+					'of 12th August 1876, all previous Orders in Council and Proclamations were revoked, and the Indian rupee',
+					'was established as the only legal tender of payment in Mauritius and its Dependencies.',
+					'It will be observed that the convenient decimal system of Mauritius was an inheritance from the days of French rule, the cent being the lineal descendant of the sou of account.'
+				])
+			),
+			en(
 				wiki(
 					'Mauritian rupee',
 					'In 1877, coins for 1, 2, 5, 10 and 20 cents were introduced, with the lower three denominations in copper and the higher two in silver. Coin production ceased in 1899 and did not recommence until 1911, with silver coins not produced again until 1934, when Re. 1⁄4, Re. 1⁄2 and Re. 1/- coins were introduced. In 1947, cupro-nickel 10 cents were introduced, with cupro-nickel replacing silver in 1950.'
@@ -6857,6 +6873,27 @@ export const HISTORIES: History[] = [
 					'Taiwanese yen',
 					'In 1895, as a result of the First Sino-Japanese War, Qing China ceded Taiwan to Japan in the Treaty of Shimonoseki. The Japanese yen then became the currency of Taiwan, with distinct banknotes denominated in yen issued by the Bank of Taiwan from 1898. Only banknotes and stamp currency were issued.'
 				)
+			),
+			en(
+				read(
+					'Davidson, J. W. (1903). The Island of Formosa, Past and Present. London: Macmillan, p. 618 (read on the page image)',
+					'https://archive.org/details/islandofformosap00daviuoft',
+					[
+						'Most of the Chinese trade however, is conducted on a basis in which the Tamsui dollar is taken as a standard. When actual cash transfers, however, are required the equivalent in Silver Yen or Silver Notes is paid. Tamsui dollars owe their existence to the old custom of Chinese firms of mutilating with a metal punch, “Chopping” as it called, every dollar that passed through their hands. By constant chopping, the coin loses in weight, and eventually becomes a thin bowl shaped piece of junk, with little resemblance to a coin.',
+						'The first attempt to circulate paper yen was an expensive experiment. The Chinese refused to accept it save at a great discount over silver coins, amounting to as much as 10% in some cases.',
+						'This relieved the situation, the national note returned to its proper value as compared with silver, and the silver yen notes issued by the Bank of Taiwan were accepted by the Chinese because they found that they were convertible into silver.'
+					]
+				)
+			),
+			en(
+				read(
+					'Takekoshi, Y. (1907). Japanese Rule in Formosa, tr. G. Braithwaite. London: Longmans, Green, p. 281 (read on the page image)',
+					'https://archive.org/details/japaneseruleinf00takegoog',
+					[
+						'in July, 1898, orders were issued that in Formosa one silver yen should pass unconditionally at current rates fixed by the Governor-General. Hence the Governor-General was obliged to do bankers’ work, and publish the current rate whenever any change was made.',
+						'On the 1st of July, 1904, having decided that the gold standard should be adopted in Formosa as soon as possible, the Government allowed the Bank of Formosa to issue new paper money, hoping thereby to remedy the losses arising from the frequent changes in the value of silver.'
+					]
+				)
 			)
 		]
 	},
@@ -7726,6 +7763,35 @@ export const HISTORIES: History[] = [
 		id: 'X-KER',
 		excerpts: [
 			en(
+				read(
+					'Ross, W. McGregor (1927). Kenya from Within. London: Allen & Unwin, p. 202 (read on the page image)',
+					'https://archive.org/details/in.ernet.dli.2015.64571',
+					[
+						'The use of the silver rupee for the payment of large sums was inconvenient. An issue of Protectorate currency notes, of the values of 5, 10, 20, 50, 100 and 500 rupees, was therefore decided upon and was put into circulation on April 2nd, 1906.',
+						'In the adjoining Uganda Protectorate a very much smaller currency token had been in use for generations. This was the 1/1,000th part of the rupee, and it took the form of a cowrie shell.',
+						'So a half-cent coin was minted and circulated, and the cowrie shell was “demonetized.”'
+					]
+				)
+			),
+			en(
+				read(
+					'Ross, W. McGregor (1927). Kenya from Within. London: Allen & Unwin, p. 200 (read on the page image)',
+					'https://archive.org/details/in.ernet.dli.2015.64571',
+					[
+						'The introduction of the new cents, which were made largely of aluminium, was accompanied by a quaint and unexpected disaster. Shortly after introduction into the country they disintegrated into powder. The native who buried his little store of coins in a bag in the floor of his hut found on extracting it after a term of a few weeks that the bag contained only a coarse granular collection of spelter—a grey metallic-looking powder. Large stocks in the strong room of the Treasury at Mombasa shared the same fate. With the least possible delay, a new cent was struck in a nickel bronze. It is extremely doubtful whether the bulk of native holders were ever reimbursed in the new coinage for their lost holdings in the original cents.'
+					]
+				)
+			),
+			en(
+				read(
+					'Ross, W. McGregor (1927). Kenya from Within. London: Allen & Unwin, p. 202, on 1919 (read on the page image)',
+					'https://archive.org/details/in.ernet.dli.2015.64571',
+					[
+						'The soldier settler would receive in East Africa, for each pound he took out there, only about 11½ rupees instead of 15 as formerly. The native labourer still required the 4 or 5 rupees that he had previously received as his month’s wage. A European still paid at a barber’s shop the same rupee for getting his hair cut.'
+					]
+				)
+			),
+			en(
 				wiki(
 					'East African rupee',
 					'In 1920, the rupee was revalued against sterling to a peg of 1 rupee = 2 shillings (1 florin). In East Africa, this was followed in the same year by the replacement of the rupee with the East African florin at par and then in 1921 by the East African shilling at 2 shillings per florin or rupee.'
@@ -7735,6 +7801,28 @@ export const HISTORIES: History[] = [
 				wiki(
 					'East African rupee',
 					"The currency is noteworthy for including the world's first aluminium coin, the 1907 1 cent coin."
+				)
+			)
+		]
+	},
+	{
+		id: 'X-XTS',
+		excerpts: [
+			en(
+				read(
+					'Bell, C. (1924). Tibet Past and Present. Oxford: Clarendon Press, pp. 203–204, on 1921 (read on the page images)',
+					'https://archive.org/details/dli.pahar.2258',
+					'The case of a monk, convicted of counterfeiting the currency notes, newly introduced into the country, was sent to me for my decision as to the length of imprisonment to be imposed, and my opinion on the point was accepted without further question.'
+				)
+			),
+			en(
+				read(
+					'Bell, C. (1928). The People of Tibet. Oxford: Clarendon Press, pp. 111–112 (read on the page images)',
+					'https://archive.org/details/PeopleTibet',
+					[
+						'In trade transactions Tibetans, in common with many other Asiatic nations, conduct their bargaining through dumb signs. Holding the other’s hand inside the long, capacious Tibetan sleeve, the unit is stated thus, Do di, i.e. ‘Do-tse these’. Three fingers being gripped three Do-tse are indicated. The seller continues Tso di, i.e. ‘Tens these’, and grips two fingers. Then Pu di, i.e. ‘Sangs these’, and four are gripped. The meaning of the whole is three Do-tse and twenty-four Sangs, for the tens refer to Sangs. A Sang is worth at present about one shilling and sixpence, a Do-tse three pounds fifteen shillings.',
+						'The simple country folk, before paying away the purchase money, will often wipe it on their money-bags to prevent the good luck that is in the coins from going away with them.'
+					]
 				)
 			)
 		]
