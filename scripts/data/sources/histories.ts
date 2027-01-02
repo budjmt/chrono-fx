@@ -3639,8 +3639,7 @@ export const HISTORIES: History[] = [
 			},
 			en(
 				wiki('Independent State of Croatia kuna', [
-					'The kuna replaced the Yugoslav dinar at par and was fixed to the Reichsmark with dual exchange rates, one fixed at 20 kuna = 1 RM',
-					'The kuna was withdrawn from circulation from 30 June to 9 July 1945 and replaced by the 1944 issue of the Yugoslav dinar at a rate of 40 kuna = 1 dinar.'
+					'The kuna replaced the Yugoslav dinar at par and was fixed to the Reichsmark with dual exchange rates, one fixed at 20 kuna = 1 RM, the other a state-stimulated rate of:\n31 December 1941 - 25.00 Kn = 1 ℛℳ\n31 December 1942 - 37.50 Kn = 1 ℛℳ\n31 December 1943 - 40.00 Kn = 1 ℛℳ\n31 December 1944 - 80.00 Kn = 1 ℛℳ\n6 May 1945 - 120.00 Kn = 1 ℛℳ\nThe kuna was withdrawn from circulation from 30 June to 9 July 1945 and replaced by the 1944 issue of the Yugoslav dinar at a rate of 40 kuna = 1 dinar.'
 				])
 			)
 		]
