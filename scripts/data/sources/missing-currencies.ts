@@ -1088,6 +1088,12 @@ const GARDNER = (page: number, quote: string) =>
 		`https://researchonline.lse.ac.uk/id/eprint/88849/1/Gardner_The%20Rise%20and%20Fall%20of%20Sterling_Accepted.pdf#page=${page + 1}`,
 		quote
 	);
+const BUTTIKOFER = (page: number, quote: string) =>
+	read(
+		`Büttikofer, J. (1890). Reisebilder aus Liberia, vol. 2. Leiden: Brill, p. ${page} (read on the page image)`,
+		'https://archive.org/details/reisebilderausli02btti',
+		quote
+	);
 const LIBERIA: Point[] = [
 	{
 		years: [1863, 1874],
@@ -1098,11 +1104,25 @@ const LIBERIA: Point[] = [
 		cites: [GARDNER(4, 'The Liberian dollar was initially issued at par with the American dollar')]
 	},
 	{
-		years: [1880, 1892],
+		years: [1880, 1889],
+		value: 2,
+		tier: 'D',
+		source: 'buttikofer-1890',
+		how: 'Two to the gold dollar: before 1884 the paper had sunk to about half its face, by a traveller who was there in 1880–82 and 1886–87. Traders took only as much as they needed for customs and fees, so it had no settled price. Laws to burn part of it, from 1882, had got “not much further” by 1889.',
+		cites: [
+			BUTTIKOFER(
+				92,
+				'Vor 1884 war der wirkliche Werth des Papiergeldes (currency) auf ungefähr die Hälfte des Nominalwerthes herabgesunken'
+			),
+			BUTTIKOFER(93, 'ohne schliesslich viel weiter zu kommen')
+		]
+	},
+	{
+		years: [1890, 1892],
 		value: 2,
 		tier: 'E',
 		source: 'gardner-2014',
-		how: 'An estimate: the middle (geometric mean) of par in 1879 and four to the gold dollar in 1893. The paper may have been anywhere between.',
+		how: 'The two to the gold dollar of the 1880s, carried forward. More paper was issued in 1893, and it fell to a quarter of its face.',
 		cites: [GARDNER(14, 'the value of the paper currency fell 75 per cent below par')]
 	},
 	{

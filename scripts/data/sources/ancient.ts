@@ -4789,6 +4789,52 @@ const QING_3: Quote[] = [
 	1386,
 	[1485, 1683]
 ];
+/**
+ * 1807–1852: cash to the tael by the account books of a fuel store in a village near Peking, which
+ * Allen et al. worked out from Gamble's indices. They stop here at 1852: in 1853 Peking began to
+ * issue big coins and notes, and the store's later figures count that money (4,970 in 1856).
+ */
+const GAMBLE_STORE: [Year, number][] = [
+	[1807, 979],
+	[1808, 1020],
+	[1812, 1078],
+	[1813, 1067],
+	[1816, 1129],
+	[1817, 1123],
+	[1818, 1106],
+	[1819, 1183],
+	[1820, 1159],
+	[1822, 1203],
+	[1824, 1208],
+	[1825, 1192],
+	[1827, 1265],
+	[1829, 1294],
+	[1830, 1329],
+	[1831, 1346],
+	[1832, 1347],
+	[1835, 1251],
+	[1836, 1378],
+	[1837, 1488],
+	[1838, 1553],
+	[1841, 1382],
+	[1842, 1439],
+	[1845, 1823],
+	[1846, 2010],
+	[1847, 2013],
+	[1848, 2049],
+	[1849, 2046],
+	[1850, 1997],
+	[1852, 2018]
+];
+const ALLEN_STORE = read(
+	'Allen, R. C., Bassino, J.-P., Ma, D., Moll-Murata, C. and van Zanden, J. L. (2007). Wages, prices, and living standards in China, 1738–1925. University of Oxford, Department of Economics Discussion Paper 316, pp. 33–34, Appendix Table I',
+	'https://ora.ox.ac.uk/objects/uuid:2649015b-12b5-4e65-a83e-538b3a3aaed0',
+	[
+		'The Gamble rural Beijing wage series in copper cash and silver tael, 1807-1902',
+		'We also compared the copper-silver exchange series of the Yan series and our implicit Gamble series and found that their trends are nearly identical.'
+	]
+);
+const STORE_YEARS = new Set(GAMBLE_STORE.map(([year]) => year));
 const cashMid = (q: Quote) => (typeof q === 'number' ? q : (q[0] + q[1]) / 2);
 const cashEnds = (q: Quote): [number, number] => (typeof q === 'number' ? [q, q] : q);
 const cashSaid = (q: Quote) =>
@@ -4811,10 +4857,25 @@ function qingYear({ year, at }: QingYear, table: 1 | 2): Standard | undefined {
 		[Math.min(...all), Math.max(...all)]
 	);
 }
+const STORE_CASH: Standard[] = GAMBLE_STORE.map(([year, cash]) => {
+	const other = QING_2.find((y) => y.year === year);
+	const ends = [cash, ...(other?.at.flatMap(([q]) => cashEnds(q)) ?? [])];
+	return cashStandard(
+		[year, year],
+		cash,
+		'C',
+		`${cashFmt(cash)} cash to the tael of silver in ${year}, worked out from the account books of a store in a village near Peking. A merchant’s books from Ningjin, 300 km away, show nearly the same trend.${other ? ` Another list has ${other.at.map(([q, where]) => `${cashSaid(q)}${where ? ` (${where})` : ''}`).join(', ')}.` : ''}`,
+		other ? [ALLEN_STORE, PENG_QING_2] : [ALLEN_STORE],
+		[Math.min(...ends), Math.max(...ends)],
+		'allen-2007'
+	);
+});
 const QING_CASH: Standard[] = [
-	...[...QING_1.map((y) => qingYear(y, 1)), ...QING_2.map((y) => qingYear(y, 2))].filter(
-		(s): s is Standard => s !== undefined
-	),
+	...STORE_CASH,
+	...[
+		...QING_1.map((y) => qingYear(y, 1)),
+		...QING_2.filter((y) => !STORE_YEARS.has(y.year)).map((y) => qingYear(y, 2))
+	].filter((s): s is Standard => s !== undefined),
 	...QING_3.map((q, i) =>
 		cashStandard(
 			[QING_3_FROM + i, QING_3_FROM + i],

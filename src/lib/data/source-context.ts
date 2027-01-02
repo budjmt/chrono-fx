@@ -1263,6 +1263,18 @@ export const CONTEXT: Record<
 		context:
 			'Scotland’s prices for the pound Scots, 1547–1707: an index of oatmeal, wheat bread, ale and malt, beef and mutton, butter and eggs, and candles, made from Gibson and Smout’s tables and weighted by what the average recorded diet cost. Oatmeal, malt, butter, eggs and most of the beef are market prices; town councils set the others, about a tenth below the market by the authors’ estimate for bread. Clothing and rent are missing. Few years have every good; 1565 has one (D). It meets Britain’s index at its average level over 1700–1714. Before 1547 that index stands in, in Scots money, at the level of the Scottish prices of 1503–1556.'
 	},
+	'buttikofer-1890': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Liberia’s paper dollar in the 1880s: about half its face, by a Swiss zoologist who collected there in 1880–82 and 1886–87. He adds that it had no real market, since traders took only what they needed for customs and fees.'
+	},
+	'allen-2007': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Chinese cash in the early 19th century: how many went to a tael of silver in 30 of the years from 1807 to 1852, worked out from the account books of a fuel store in a village near Peking: 979 in 1807, 1,553 in 1838, about 2,000 from 1846. The books of a merchant in Ningjin, 300 km away, show nearly the same trend. Rates elsewhere could differ by a quarter or more. Later years are left out, because Peking’s own debased coins and notes of 1853 on were counted in them.'
+	},
 	'von-glahn-1996': {
 		group: 'fx',
 		tier: 'D',

@@ -7616,6 +7616,36 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://doi.org/10.1017/CBO9780511470578'
 		}
 	},
+	'buttikofer-1890': {
+		id: 'buttikofer-1890',
+		name: 'Büttikofer, Reisebilder aus Liberia (1890): Liberian paper, 1880–1889',
+		url: 'https://archive.org/details/reisebilderausli02btti',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Büttikofer, J.',
+			date: '1890',
+			title: 'Reisebilder aus Liberia, vol. 2',
+			container: 'Leiden: E. J. Brill',
+			detail: 'pp. 92–93',
+			url: 'https://archive.org/details/reisebilderausli02btti'
+		}
+	},
+	'allen-2007': {
+		id: 'allen-2007',
+		name: 'Allen et al. (2007): cash to the tael by a store’s books near Peking, 1807–1852',
+		url: 'https://ora.ox.ac.uk/objects/uuid:2649015b-12b5-4e65-a83e-538b3a3aaed0',
+		license: 'Copyright the authors; figures cited as facts',
+		ref: {
+			type: 'report',
+			author: 'Allen, R. C., Bassino, J.-P., Ma, D., Moll-Murata, C. and van Zanden, J. L.',
+			date: '2007',
+			title: 'Wages, Prices, and Living Standards in China, 1738–1925',
+			container: 'University of Oxford, Department of Economics Discussion Paper 316',
+			detail: 'pp. 33–34, Appendix Table I',
+			url: 'https://ora.ox.ac.uk/objects/uuid:2649015b-12b5-4e65-a83e-538b3a3aaed0'
+		}
+	},
 	'von-glahn-1996': {
 		id: 'von-glahn-1996',
 		name: 'von Glahn, Fountain of Fortune (1996): Ming standard coins per silver tael, 1480–1608',

@@ -1495,7 +1495,7 @@ describe('golden: historical exchange rates', () => {
 			['X-MQF', 1861, 1.01, 'C'],
 			['X-MQF', 1870, 1.01, 'D'],
 			['X-GPF', 1861, 1.01, 'C'],
-			['X-GPF', 1870, 1.01, 'E'],
+			['X-GPF', 1870, 1.01, 'D'],
 			['X-REF', 1874, 1.075, 'C'],
 			['X-REF', 1875, 1.085, 'C'],
 			['X-REF', 1879, 1.1, 'D']
@@ -3440,7 +3440,8 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-XTB', 'INR', 1938, 26.98, 'D'],
 			['X-INB', 'INR', 1895, 4.5677, 'D'],
 			['X-INB', 'INR', 1930, 3.0766, 'E'],
-			['X-LRL', 'USD', 1885, 2 * 1, 'E']
+			['X-LRL', 'USD', 1885, 2, 'D'], // Büttikofer: half its face
+			['X-LRL', 'USD', 1891, 2, 'E']
 		];
 		for (const [id, to, y, units, tier] of table) {
 			const r = run(1, id, y, to, y, 'cti');
@@ -4053,6 +4054,9 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-YEM', 1940, 'X-ATT', 1, 'C'], // the same silver as the thaler
 			['X-DZB', 1825, 'X-FRR', 1 / 1.85, 'B'],
 			['X-DZB', 1840, 'X-FRR', 1 / 1.8, 'C'], // in trade; 1.86 by the tariff
+			['X-CNW', 1807, 'XAG', 979 * (31.1034768 / 37.301), 'C'], // a village store's books, cash to the tael
+			['X-CNW', 1838, 'XAG', 1553 * (31.1034768 / 37.301), 'C'],
+			['X-CNW', 1852, 'XAG', 2018 * (31.1034768 / 37.301), 'C'],
 			['X-CNW', 1909, 'XAG', (1000 / 0.7599) * (31.1034768 / 24.2607), 'D'], // the Shanghai trams' loss on copper fares
 			['X-TNR', 1850, 'XAG', 31.1034768 / 2.7873, 'D'],
 			['X-ZAT', 1873, 'GBP', 1, 'D'],
@@ -4200,14 +4204,20 @@ describe('golden: data backlog (2026-11-30)', () => {
 	it('values the yang, the Kabul rupee and others through the 19th century (R-174)', () => {
 		const at = (id: string, y: number, to: string) => run(1, id, y, to, y, 'cti');
 		const table: [string, number, string, number, string][] = [
-			['X-KRJ', 1820, 'X-FRR', 500 / 1280, 'E'], // 1839's rate, carried back
+			['X-KRJ', 1820, 'X-FRR', 500 / 1280, 'D'], // 1839's rate, and silver's price in 1776–84
 			['X-KRJ', 1839, 'X-FRR', 500 / 1280, 'D'], // 500 taels about 1,280 francs
-			['X-KRJ', 1860, 'X-FRR', 500 / 1280, 'E'],
+			['X-KRJ', 1860, 'X-FRR', 0.5, 'D'], // 100 coins at two francs, the missionaries' letters
 			['X-KRJ', 1867, 'MXP', 11, 'E'], // 1,100 cash to the Mexican dollar
-			['X-KRJ', 1875, 'MXP', Math.sqrt(11 * 8.5), 'E'],
-			['X-KRJ', 1884, 'MXP', 8.5, 'D'], // about 850 cash
-			['X-KRJ', 1890, 'JPY', 3.6, 'D'], // 1,500 to 2,100 at five to the coin
-			['X-KRJ', 1891, 'JPY', 5.4, 'D'],
+			['X-KRJ', 1875, 'MXP', Math.sqrt(11 * 6.5), 'E'],
+			['X-KRJ', 1877, 'JPY', 6.5, 'D'], // 650 coins a little under a yen
+			['X-KRJ', 1880, 'JPY', 3.333, 'D'], // 333.3 coins to the paper yen
+			['X-KRJ', 1881, 'JPY', 100 / 29.44, 'C'], // 1,000 coins for 2.944 yen
+			['X-KRJ', 1882, 'JPY', 100 / 31.27, 'C'],
+			['X-KRJ', 1883, 'JPY', 3.738, 'C'], // the mean of Pusan's daily rates
+			['X-KRJ', 1884, 'JPY', 5.329, 'C'],
+			['X-KRJ', 1885, 'JPY', 100 / 18, 'D'],
+			['X-KRJ', 1889, 'JPY', 100 / 14, 'D'],
+			['X-KRJ', 1891, 'JPY', Math.sqrt((100 / 22) * 5.7), 'D'],
 			['X-KRJ', 1892, 'JPY', 6.4975, 'C'], // 3,220 to 3,300 at five to the coin
 			['X-KRJ', 1893, 'JPY', 6.4, 'D'],
 			['X-AFR', 1845, 'INR', 1.5, 'D'], // two-thirds of an Indian rupee

@@ -4285,6 +4285,14 @@ const DALLET = (page: number, quote: string) =>
 		ia('histoiredeleglis0000parc'),
 		quote
 	);
+const DALLET_INTRO = read(
+	'Dallet, Ch. (1874). Histoire de l’Église de Corée, vol. 1. Paris: Palmé, introduction, pp. XLI and CLXXII',
+	ia('histoiredelgli01dall'),
+	[
+		'cent cinquante sapèques (deux ou trois francs)',
+		'deux sapèques et demie valent un sou de France'
+	]
+);
 const DALLET_1839 = DALLET(136, '500 taëls coréens, environ 1,280 francs de notre monnaie');
 const OPPERT = read(
 	'Oppert, E. (1880). A Forbidden Land: Voyages to the Corea. London: Sampson Low, pp. 146–147',
@@ -4292,16 +4300,6 @@ const OPPERT = read(
 	[
 		'All business transactions are concluded in this coin, 1100 of which go to a Mexican dollar (about four shillings sterling).',
 		'For the past few years how- ever false copper money has been coined'
-	]
-);
-const CARLES = read(
-	'Carles, W. R. (1888). Life in Corea. London: Macmillan, pp. 78, 92, 168 and 268',
-	ia('lifeincorea00carl_0'),
-	[
-		'24,000 cash (the equivalent at the time of about $30',
-		'Corean cash were quoted at about 170 to the Mexican dollar, or about a farthing apiece',
-		'Cash at the time were valued at about 850',
-		'cash being about 600 to the dollar'
 	]
 );
 const REPOSITORY = (page: string, quote: string | string[]) =>
@@ -4328,14 +4326,94 @@ const BISHOP_1894 = read(
 	ia('koreaandherneig02birdgoog'),
 	'the only coin accepted was the cash, of which at that time 3,200 nominally went to the dollar'
 );
-/** Yang to the franc in 1839, and to the dollar after the bad money of 1866 and in 1884. */
+const GRIFFIS_KOREA = read(
+	'Griffis, W. E. (1882). Corea: The Hermit Nation. New York: Scribner, p. 452 (read on the page image)',
+	ia('coreahermitnatio00grif_0'),
+	[
+		'100 Corean sapek = 1 franc, or 10 pence, or 19 cents',
+		'1 tael or ounce of silver = 670, 640, or 630 cash, according to the varying rates of exchange'
+	]
+);
+const MANGI_YORAM = read(
+	'萬機要覽 (Man’gi yoram, 1808), 財用編五',
+	'https://zh.wikisource.org/wiki/萬機要覽/財用編五',
+	'甲辰。銀七千五百四十兩。錢六萬九千六百八十四兩。{{*|都折價錢九萬八千六百四十二兩。}}'
+);
+/** A Japanese book read on the page images of the National Diet Library: `image` is the image’s number. */
+const ndl = (citation: string, pid: number, image: number, quote: string | string[]) =>
+	read(citation, `https://dl.ndl.go.jp/pid/${pid}/1/${image}`, quote);
+const PUSAN_1877 = ndl(
+	'石幡貞 (1878). 朝鮮帰好余録, vol. 1. Tokyo: the author, leaf 39',
+	894217,
+	51,
+	'韓錢六百五十文。畧低我金壹圓。'
+);
+const WONSAN_1880 = ndl(
+	'外務省 (1886). 通商彙編, vol. 1, p. 102, Wonsan’s report for December 1880',
+	804354,
+	60,
+	'方今居留地內我紙幣ト交換ノ比較ハ一圓ニ付三百三十三文三分'
+);
+const PUSAN_1882 = ndl(
+	'農商務省商務局. 商況年報 明治15年度前編, p. 167',
+	803143,
+	101,
+	'韓錢一貫文ニ付我通貨三圓十五錢'
+);
+const PUSAN_1883 = ndl(
+	'外務省 (1886). 通商彙編, vol. 3, p. 250, with vol. 2, image 75, for January to June',
+	804356,
+	133,
+	'朝鮮國釜山港韓錢相塲一覽表 明治十六年自七月至十二月'
+);
+const PUSAN_1884 = ndl(
+	'外務省 (1886). 通商彙編, vol. 4, p. 215, with vol. 5, p. 331, for July to December',
+	804357,
+	121,
+	'朝鮮國釜山港韓錢相塲一覽表 明治十七年自一月至六月'
+);
+const SEOUL_1885 = ndl(
+	'外務省 (1886). 通商彙編, vol. 6, p. 182, Seoul’s report of 22 June 1885',
+	804359,
+	106,
+	'壹文錢ハ格外ニ高ク五文錢ニ比スレバ一倍以上ノ高直故ニ十八割內外ナリ'
+);
+const PUSAN_1887 = ndl(
+	'松田行蔵 (1888). 朝鮮国慶尚忠清江原道旅行紀事. Pusan: 商法会議所, explanatory notes',
+	766890,
+	1,
+	'一百文ヲ以テ我拾五錢五厘ニ替ヘ'
+);
+const PUSAN_1889 = ndl('実利通信, no. 1 (April 1889), p. 38', 902352, 22, [
+	'目下當港の市價七百文「十四割にて九十八錢」',
+	'昨年初夏頃迄は一疋に付韓錢八百文(十五割'
+]);
+const PUSAN_1891 = ndl(
+	'林武一 (1891). 朝鮮案内. Tokyo: the author, pp. 72–73 and 110',
+	766882,
+	72,
+	['昨年秋以來相庭非常ニ騰貴シ昨今尙ホ二十二割ト云フ', '壹貫文ハ我カ通貨金貳圓貳拾錢ナリ']
+);
+/** Pusan quoted the yen price of 1,000 coins in tenths of a yen (割): 20 was two yen. A yang is 100 coins. */
+const fromWari = (wari: number) => 100 / wari;
+/** Yang to the franc in 1839 and in the missionaries’ years after; and to the dollar after the bad money of 1866. */
 const YANG_1839 = 500 / 1280;
+const YANG_MISSION = 1 / 2;
 const YANG_1868 = 11;
-const YANG_1884 = 8.5;
-/** Seoul's market counted each coin as five cash: a yang of 100 coins was 500. */
+const YANG_1877 = 6.5;
+const YANG_WONSAN = 3.333;
+/** The printed averages of 1881 and 1882, and means of the twelve months’ daily rates in 1883 and 1884. */
+const WARI_1881 = 29.44;
+const WARI_1882 = 31.27;
+const WARI_1883 = mean([
+	32.62, 32.56, 30.85, 31.8, 30.05, 27.88, 25.88, 25.9, 24.43, 21.06, 18.92, 19.12
+]);
+const WARI_1884 = mean([
+	17.55, 17.43, 20.93, 19.46, 17.99, 18.7, 19.68, 20.29, 19.4, 18.94, 17, 17.84
+]);
+/** From 1892 Seoul’s market counted each coin, old or new, as five cash: a yang of 100 coins was 500. */
 const SEOUL_COUNT = 500;
-const YANG_1890 = (1500 + 2100) / 2 / SEOUL_COUNT;
-const YANG_1891 = (2100 + 3300) / 2 / SEOUL_COUNT;
+const SEOUL_DECEMBER_1891 = (2700 + 3000) / 2 / SEOUL_COUNT;
 const YANG_1892 = (3230 + 3300 + 3230 + 3235) / 4 / SEOUL_COUNT;
 const BISCOE = read(
 	'Adamec, L. W., ed. (1980). Historical and Political Gazetteer of Afghanistan, vol. 5: Kandahar. Graz: Akademische Druck- u. Verlagsanstalt, p. XIII, after Capt. W. Biscoe’s report of 1879–80',
@@ -4820,9 +4898,9 @@ const LEFT: Peg[] = (
 			YANG_1839,
 			1800,
 			1838,
-			'E',
-			'An estimate: 1839’s rate, 2.56 French francs to the yang, carried back. No earlier rate has been found. It could be twice too high or too low.',
-			DALLET_1839
+			'D',
+			'1839’s rate, 2.56 French francs to the yang, carried back. The treasury’s own accounts bear it out: silver bought for three embassies cost 2.7 to 3.8 yang a tael in 1776–84, and 1839’s rate comes to about 3.3 (derived).',
+			MANGI_YORAM
 		],
 		[
 			'X-KRJ',
@@ -4837,12 +4915,12 @@ const LEFT: Peg[] = (
 		[
 			'X-KRJ',
 			'X-FRR',
-			YANG_1839,
+			YANG_MISSION,
 			1840,
 			1865,
-			'E',
-			'An estimate: 1839’s rate, 2.56 French francs to the yang, carried forward to the eve of the bad money of 1866.',
-			DALLET_1839
+			'D',
+			'Two French francs to the yang: 100 coins at two francs, by the letters of the French missionaries, who were in Korea until 1866. Another passage puts two and a half coins at a sou, which is the same. The letters behind it aren’t dated.',
+			DALLET_INTRO
 		],
 		[
 			'X-KRJ',
@@ -4857,51 +4935,151 @@ const LEFT: Peg[] = (
 		[
 			'X-KRJ',
 			'MXP',
-			between(YANG_1868, YANG_1884),
+			between(YANG_1868, YANG_1877),
 			1869,
+			1876,
+			'E',
+			'An estimate, 8.5 yang to the Mexican dollar: midway between the 11 reported for 1866–68 and the 6.5 to the yen of 1877, when a yen was about a dollar (derived). Chinese coins passed beside Korean ones until 1874.',
+			PUSAN_1877
+		],
+		[
+			'X-KRJ',
+			'JPY',
+			YANG_1877,
+			1877,
+			1877,
+			'D',
+			'650 coins were worth a little less than one yen in Pusan: 6.5 yang to the yen (derived). It was a famine year.',
+			PUSAN_1877
+		],
+		[
+			'X-KRJ',
+			'JPY',
+			between(YANG_1877, YANG_WONSAN),
+			1878,
+			1879,
+			'D',
+			'An estimate, 4.65 yang to the yen: midway between the rates of 1877 and 1880 (derived).',
+			WONSAN_1880
+		],
+		[
+			'X-KRJ',
+			'JPY',
+			YANG_WONSAN,
+			1880,
+			1880,
+			'D',
+			`333.3 coins to the Japanese paper yen in the settlement at Wonsan, about December: 3.33 yang (derived). A book of 1882 makes 100 coins 19 US cents, which agrees.`,
+			WONSAN_1880
+		],
+		[
+			'X-KRJ',
+			'JPY',
+			fromWari(WARI_1881),
+			1881,
+			1881,
+			'C',
+			'Pusan’s average for the year: 1,000 coins bought 2.94 Japanese paper yen, so a yen was 3.4 yang (derived). The consul’s monthly averages run from 2.78 to 3.11 yen.',
+			PUSAN_1882
+		],
+		[
+			'X-KRJ',
+			'JPY',
+			fromWari(WARI_1882),
+			1882,
+			1882,
+			'C',
+			'Pusan’s average for the year: 1,000 coins bought 3.13 Japanese paper yen, so a yen was 3.2 yang (derived). Coins grew scarce after the soldiers’ rising in Seoul in July, and 1,000 fetched up to 4.70.',
+			PUSAN_1882
+		],
+		[
+			'X-KRJ',
+			'JPY',
+			fromWari(WARI_1883),
 			1883,
-			'E',
-			'An estimate, 9.67 yang to the Mexican dollar: midway between the rates of about 1868 and 1884 (derived).',
-			CARLES
+			1883,
+			'C',
+			'The average of Pusan’s daily rates: 1,000 coins bought 2.68 Japanese paper yen, so a yen was 3.7 yang (derived). They fell from 3.26 in January to 1.91 in December, as new coins were struck.',
+			PUSAN_1883
 		],
 		[
 			'X-KRJ',
-			'MXP',
-			YANG_1884,
+			'JPY',
+			fromWari(WARI_1884),
 			1884,
 			1884,
-			'D',
-			'About 850 cash to the Mexican dollar, 8.5 yang (derived). A British consul gives 800 and 850, and 600 near Wonsan. The large coins of Chemulpo, 170 to the dollar, come to 850 at their face of five cash.',
-			CARLES
+			'C',
+			'The average of Pusan’s daily rates: 1,000 coins bought 1.88 Japanese paper yen, so a yen was 5.3 yang (derived). Pusan took only plain coins, not the new five-cash ones of Seoul.',
+			PUSAN_1884
 		],
 		[
 			'X-KRJ',
-			'MXP',
-			between(YANG_1884, YANG_1890),
+			'JPY',
+			fromWari(18),
 			1885,
+			1885,
+			'D',
+			'About 18 on the scale in which Pusan priced Korean coins, by a report from Seoul in June: 1,000 plain coins bought 1.80 yen, so a yen was 5.6 yang (derived). Seoul mostly used five-cash coins, worth less than twice a plain one.',
+			SEOUL_1885
+		],
+		[
+			'X-KRJ',
+			'JPY',
+			between(fromWari(18), fromWari(15.5)),
+			1886,
+			1886,
+			'D',
+			'An estimate, 6 yang to the yen: midway between the rates of 1885 and 1887 (derived).',
+			PUSAN_1887
+		],
+		[
+			'X-KRJ',
+			'JPY',
+			fromWari(15.5),
+			1887,
+			1887,
+			'D',
+			'100 plain coins for 15.5 sen, used by a Japanese trader who crossed the south from October: 6.5 yang to the yen (derived).',
+			PUSAN_1887
+		],
+		[
+			'X-KRJ',
+			'JPY',
+			fromWari(15),
+			1888,
+			1888,
+			'D',
+			'1,000 plain coins bought 1.50 yen in Pusan in early summer: 6.7 yang to the yen (derived).',
+			PUSAN_1889
+		],
+		[
+			'X-KRJ',
+			'JPY',
+			fromWari(14),
 			1889,
-			'E',
-			'An estimate, 5.53 yang to the Mexican dollar: midway between the rates of 1884 and 1890 (derived).',
-			CARLES
+			1889,
+			'D',
+			'1,000 plain coins bought 1.40 yen in Pusan in the spring: 7.1 yang to the yen (derived).',
+			PUSAN_1889
 		],
 		[
 			'X-KRJ',
 			'JPY',
-			YANG_1890,
+			between(fromWari(14), fromWari(22)),
 			1890,
 			1890,
 			'D',
-			'From 1,500 to 2,100 “cash” to the silver yen during the year. Seoul counted each coin as five cash, so that is 3 to 4.2 yang of 100 coins: the middle, 3.6, is used (derived).',
-			REPOSITORY('p. 32', 'dollar during 1890')
+			'An estimate, 5.7 yang to the yen: midway between Pusan’s rate of 1889 and the one it rose to that autumn, 2.20 yen for 1,000 plain coins (derived).',
+			PUSAN_1891
 		],
 		[
 			'X-KRJ',
 			'JPY',
-			YANG_1891,
+			between(fromWari(22), SEOUL_DECEMBER_1891),
 			1891,
 			1891,
 			'D',
-			'The “cash” fell from 2,100 to the silver yen to 3,300 at the lowest, and was 2,700 to 3,000 in December. Seoul counted each coin as five cash, so the middle is 5.4 yang of 100 coins (derived).',
+			'An estimate, 5.1 yang to the yen: midway between Pusan’s rate early in the year, 2.20 yen for 1,000 coins, and Seoul’s in December (derived).',
 			REPOSITORY_1891
 		],
 		[
@@ -5064,6 +5242,7 @@ const LEFT: Peg[] = (
 	note,
 	cite,
 	...(id === 'X-CNR' && from === 1949 && { also: [PEOPLES_FIRST, PEOPLES_DECEMBER] }),
+	...(id === 'X-KRJ' && from === 1880 && { also: [GRIFFIS_KOREA] }),
 	...(id === 'X-IDJ' && from === 1946 && { also: [JAPANESE_GUILDERS[1]!] })
 }));
 export const R174_PEGS: Peg[] = [

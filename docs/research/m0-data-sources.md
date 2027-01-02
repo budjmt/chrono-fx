@@ -8114,18 +8114,9 @@ mean (derived).
 The converter was asked for every year from 1800 again. Years before 1800 are another session's. "Midway" is the geometric mean
 (derived). The yearly rates are in `LEFT` (`gap-years-r174.ts`); the rest are in each series' own file.
 
-- **Korean yang (`X-KRJ`), 1800–1893.** A yang is 100 coins. Seoul's market counted each coin as five cash by 1892: the
-  _Korean Repository_ (vol. 1, 1892) has "600 (3000 cash) coins to the dollar" (p. 240), and calls 500 pieces "of the nominal Seoul value of 2500".
-  - 1839, D: "500 taëls coréens, environ 1,280 francs" (Dallet 1874, vol. 2, p. 136), 2.56 francs to the yang. On p. 254 ten are "environ
-    vingt francs", for alms in the 1830s. 1800–38 and 1840–65, E: the same, carried.
-  - 1866–68, E: 1,100 cash to the Mexican dollar (Oppert 1880, pp. 146–147), just after the bad coins of 1866. He also
-    traded in China, where the dollar fetched about as many cash, so he may have mixed the two.
-  - 1884, D: 850 cash (Carles 1888, p. 168 and after). He also has $30 for 24,000 (p. 78) and 600 near Wonsan (p. 268). His 170 to the
-    dollar at Chemulpo (p. 92) is 850 if those were five-cash coins; he doesn't say so.
-  - 1890–92: 1,500 to 2,100, then a low of 3,300, then 3,220–3,300 to the yen (_Repository_, pp. 32, 292, 324, 351, 380; p. 32's figures read on the
-    page image, where the text layer has "1503"). Divided by 500: 3.6 (D), 5.4 (D), 6.5 (C). 1893, D: 3,200, Bishop's rate of early 1894.
-  - Not used: 1,800 to the dollar in 1886 and 3,400 in 1891, in the royal hospital's rules (a search summary; the page wasn't read), and
-    650 coins in 1891 (_Korea Times_, no source given). Both of 1891 agree with 5.4 to 6.6.
+- **Korean yang (`X-KRJ`), 1800–1893.** See [the next section](#the-korean-yang-again-18001891-2027-01-02-r-174), which replaced the first
+  figures for 1800–91 the same day. 1892, C: 3,220–3,300 “cash” to the yen (_Korean Repository_, vol. 1, pp. 292, 324, 351, 380) at five to the
+  coin ("600 (3000 cash) coins to the dollar", p. 240), 6.5. 1893, D: 3,200, Bishop's rate of early 1894.
 - **Afghan rupee (`X-AFR`), 1837–1897.** 1879–80, C: 13 annas 4 pies of the Indian rupee (_Gazetteer of Afghanistan_, vol. 5, p. XIII, from
   Capt. Biscoe's report of 1879–80; read on the page image). 1837–56, D: Vigne's two-thirds. 1858–78 and 1881–97, D: midway.
 - **Tibetan tangka (`X-XTB`), 1800–1880.** 1879–80, C: six annas (Kishen Singh, in Rhodes 1983, p. 4). 1800–78, D: the same in silver, 4.01 g.
@@ -8139,6 +8130,58 @@ The converter was asked for every year from 1800 again. Years before 1800 are an
   `X-MAF` 1806–20 and 1822–36: joined between 960, 1,296 and 1,536 to the dollar, E.
 - **Goods.** `X-SNG` 1843–94 (guinée cloth, 7½ to 22½ francs a piece throughout) and `X-UGC` 1898–99 and 1903 are joined, E.
   `X-ETS`, the salt bar, isn't joined further: its prices come from places far apart, 8 to the thaler in one and 30 in another.
+
+## The Korean yang again, 1800–1891 (2027-01-02, R-174)
+
+The National Diet Library's open full-text search (lab.ndl.go.jp) found Japanese consular tables of the price of Korean coins. All were read on the page images
+(dl.ndl.go.jp). They replace the estimates of the same day. A yang is 100 coins; rates are to the Japanese yen, which was paper until 1886, as `JPY` is here.
+
+**The unit.** Traders quoted the yen price of 1,000 coins in tenths of a yen, 割 (_wari_). Wonsan's report of December 1880 says it outright: a paper yen was 333.3 coins,
+"customarily called 30 _wari_" (_Tsūshō Ihen_ vol. 1, p. 102). The yearbook for 1882 puts 1,000 coins at 3.15 yen where the table has 31.5. So yang to the yen = 100 / _wari_ (derived).
+
+**Two counts.** From 1883 Seoul and Chemulpo used five-cash coins, 200 to the _kanmon_; Pusan and Wonsan refused them (Hayashi 1891, pp. 72–73). Hayashi has
+5.5 to 6 _wari_ for the one and 13–14 to 17–18 for the other. So Seoul's 850 "cash" to the dollar in 1884 (Carles 1888, p. 168) and 1,500–2,100 in 1890 (_Korean Repository_, p. 32)
+were counted in five-cash coins that still passed for more than a plain one. Dividing them by 500, as the first version did for 1890–91, made the yang too dear. By 1893 the
+two coins passed alike (_Chōsen Ihō_ 1893, image 155), and Seoul's 646 coins to the yen in 1892 is 15.5 _wari_, inside Pusan's range.
+
+| Years   | Yang to the yen | Tier | Evidence                                                                                                        |
+| ------- | --------------- | ---- | --------------------------------------------------------------------------------------------------------------- |
+| 1877    | 6.5             | D    | 650 coins "a little below" one yen at Pusan, in a famine year (Ishibata 1878, leaf 39)                          |
+| 1878–79 | 4.65            | D    | Midway                                                                                                          |
+| 1880    | 3.33            | D    | 333.3 coins, Wonsan, December                                                                                   |
+| 1881    | 3.40            | C    | 29.44 _wari_, the printed average (_Shōkyō Nenpō_ 1882, p. 167)                                                 |
+| 1882    | 3.20            | C    | 31.27, the printed average; it reached 47 after the rising of July                                              |
+| 1883    | 3.74            | C    | 26.76, the mean of 12 monthly means of daily rates (_Tsūshō Ihen_ vol. 2, image 75; vol. 3, p. 250)             |
+| 1884    | 5.33            | C    | 18.77, likewise (vol. 4, p. 215, which prints its monthly averages; vol. 5, p. 331)                             |
+| 1885    | 5.56            | D    | 18 for plain coins at Seoul, 22 June (vol. 6, p. 182)                                                           |
+| 1886    | 5.99            | D    | Midway                                                                                                          |
+| 1887    | 6.45            | D    | 100 coins for 15.5 sen, on a journey from October 1887 (Matsuda 1888, notes)                                    |
+| 1888–89 | 6.67, 7.14      | D    | 15 in early summer 1888 and 14 in spring 1889 at Pusan (_Jitsuri Tsūshin_ no. 1, p. 38)                         |
+| 1890–91 | 5.70, 5.09      | D    | Midway to 22, where it stood from autumn 1890 (Hayashi, p. 110); then midway to Seoul's 2,700–3,000 in December |
+
+- The monthly figures for 1881 in the yearbook give 29.44 only if December's "38.00" is a misprint for 30.00; the text's highest rate for the year, 3.15 yen, agrees.
+- **1800–38, D** (was E): 1839's rate, now with silver as a check. The _Man'gi yoram_ (1808) totals three embassies' costs in silver and cash, and then all in cash:
+  2.69 yang a tael in 1776, 2.98 in 1777, 3.84 in 1784 (derived). 1839's 0.39 yang to the franc is 3.26 for 37.5 g of pure silver.
+- **1840–65, D** (was E): two francs to the yang, from the missionaries' letters behind Dallet's introduction (1874, vol. 1): "cent cinquante sapèques (deux ou trois francs)" (p. XLI) and
+  two and a half coins to a sou (p. CLXXII). **1866–68, E**: Oppert's 11 to the dollar, unchanged. **1869–76, E**: midway from it to 1877.
+- Griffis (1882, p. 452) has "100 Corean sapek = 1 franc, or 10 pence, or 19 cents". That is Wonsan's rate of 1880 (18.5 US cents, derived), so it isn't used for earlier years.
+  His "old valuation" of 630 to 670 coins to the tael of silver is undated and unused.
+- Not found: a dated silver or yen price in 1840–76. The yearbooks for 1880 and 1883 in the library have no Korean coin table.
+
+## Chinese cash, Liberian paper and Guadeloupe's franc (2027-01-02, R-174)
+
+- **Chinese cash (`X-CNW`), 1807–1852, C** (was D or E): 30 yearly rates to the tael, 979 in 1807 to 2,018 in 1852. Allen et al. (2007, Appendix Table I, pp. 33–34) worked them out from
+  Gamble's wage indices, kept from the books of a fuel store in a village near Peking, and found the trend "nearly identical" to Yan Zhongping's series from a merchant in Ningjin. The level
+  rests on a few rates Gamble printed and on counting 1,000 cash to the _tiao_, which the authors discuss. Peng's scattered figures for ten of these years (1,000 to 2,000, from other
+  provinces) stay as the range and in the notes. 1853 on is left to Peng: the store's 2,723 in 1854 and 4,970 in 1856 count Peking's debased big coins.
+  Still weak: 1800–06 and 1853–69. Yan's own table (_Zhongguo jindai jingjishi tongji ziliao xuanji_, table 31, 1798–1850) wasn't found open.
+- **Liberian dollar (`X-LRL`), 1880–1889, D** (was E), still two to the gold dollar: Büttikofer (1890, vol. 2, p. 92) has the paper at "ungefähr die Hälfte des Nominalwerthes" before 1884,
+  and attempts to mend it "ohne schliesslich viel weiter zu kommen" (p. 93). 1890–92, E, carried.
+  Not used: the _Statesman's Year-Book_ of 1881–86 turns $85,000 or $100,000 "in paper currency" into pounds at five to one. That is the gold par, the rate it also uses for the loan of 1871.
+  Nor Brown's estimate (in Gardner, p. 14) that pay two-thirds in gold and one-third in paper, by the law of 1884, lost 25%, which would make the paper worth a quarter.
+- **Guadeloupe's franc (`X-GPF`), 1862–1882, D** (was E), still 1%: Martinique's premium stayed within 1% to 1882–83 (Denizet, p. 173), and both banks drew on the Comptoir d'escompte.
+- **Looked for and not found:** the Kutch kori after 1918 (sites repeat 3½ to the rupee at the end, or 379 to 100 from 1827, without a source), Dominica's rating of the dollar in 1800–24
+  (Chalmers gives no year), and the _Bulletin de la Société d'histoire de la Guadeloupe_ (Érudit asks for a bot check).
 
 ## English wheat in 1157–1176, and the step at 1177 (2027-01-02, R-198)
 
