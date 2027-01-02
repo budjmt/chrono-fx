@@ -7821,7 +7821,7 @@ The [report](investigations/R-193-missing-months/REPORT.md) lists each period, i
 
 ## Wheat in 1074–1169 checked, and the Seljuk dinar's gold (2027-01-01, R-194)
 
-**Changed: the Abbasid dinar's gold in 1056–1101** (D). The app had no value for 1056–1213, so the dinar didn't convert in those years: the gap is wider than the 100 years a join may cross. The Buyids' dinar before it is debased (64%). The Seljuks struck good gold again.
+**Changed: the Abbasid dinar's gold in 1056–1213** (D to 1101, then E). The app had no value for these years, so the dinar didn't convert: the gap is wider than the 100 years a join may cross. The Buyids' dinar before it is debased (64%). The Seljuks struck good gold again.
 
 | Years     | Gold        | From                                                                                                                                      |
 | --------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
@@ -7831,7 +7831,9 @@ The [report](investigations/R-193-missing-months/REPORT.md) lists each period, i
 
 - **How (derived):** the medians, and 4.25 g times the fineness, as for the other years.
 - **Weak points:** before 1099 the coins are from Rayy, Nishapur, Isfahan and Farah, not Baghdad. The weight had no standard, so a dinar here is a weight of 4.25 g of such gold.
-- **1102–1213** still have no value. From 1101 to 1214 is 113 years, over the 100 a join may cross. One assay of a Baghdad dinar from between about 1114 and 1201 would close it.
+- **1201–1213** are an estimate (E): 92.5%, the standard measured from 1214, carried back. Bates and Metcalf call Baghdad's 13th-century dinars "quite pure" ([_A History of the Crusades_, vol. VI, p. 424](https://search.library.wisc.edu/digital/AXM6SCNSNSQBQB85/text/AWKEKYP2RGGJK29D)). Those measured from 1214 to 1225 are of the same caliph, al-Nasir, who reigned from 1180.
+- **1102–1200** are joined between 93% and 92.5% (E). This is exactly the 100 years a join may cross, so it depends on the estimate above. A debasement in between would not show. One assay of a Baghdad dinar of these years would settle it.
+- **Looked for, none found:** Nègre's article on the last seven caliphs' gold (_Studia Islamica_ 47, 1978) is cited for weights, not fineness, and wasn't read. The transcription site has no other assays of eastern gold.
 
 **Wheat in 1074–1169 stays joined (E), as it was.** No Byzantine price was found between Miletos in 1073 and Constantinople about 1170. Prices from elsewhere are only a check, since the user decided on one region per era (R-088).
 
@@ -7850,10 +7852,12 @@ The [report](investigations/R-193-missing-months/REPORT.md) lists each period, i
 - **The Cairo order** is T-S NS J243 ([Princeton Geniza Project](https://geniza.princeton.edu/en/documents/9195/)), which reads 6 dinars and gives no date. The banker it names is in dated records of 1135 to 1142. One private order doesn't say whether wheat was dear.
 - **The 1143 payment** is ambiguous: the cash may replace the second payment of 8 _waybas_ or both, 17. It is turned into dinars at 35.7 dirhams, the rate at Alexandria that January (Goitein, p. 380).
 - **What it shows:** from 1101 to about 1150 the app's 2.1 to 4.9 g lies between Baghdad's price and Cairo's. Egypt's ordinary price of those years is close to it.
-- **Before 1100 the app looks low.** It starts from 1.3 g in 1073, a commutation in the provinces whose editor says Constantinople was surely dearer. Baghdad's normal price was about 2.3 g and Egypt's 5.9 g.
+- **Before 1100 the app is below Baghdad (about 2.3 g) and Egypt (5.9 g), but it matches Byzantium's own prices.** It starts from 1.3 g at Miletos in 1073, 12 _modioi_ a coin, the same as Constantinople's usual price before. The coin had lost a third of its gold since about 1050 and the price hadn't followed.
+- **Rhaidestos agrees.** Before 1075, in Thrace, wheat went for ⅛ to 1/18 of a coin a _modios_ (Morrisson and Cheynet 2002, p. 823, from Attaleiates), or 0.8 to 1.9 g a hectolitre (derived). They call these prices "tricky", so they aren't used as a value.
 - **After 1150 nothing tests it** but dear years: Egypt in 1154–1160 and Damascus in 1154.
 - **Left out:** Aleppo in 1146, about 1.2 g, which is called cheap; 1.3 dinars in Egypt early in the 12th century, as the measure isn't given.
-- **Still wanted:** a Byzantine price between 1074 and 1169.
+- **No Byzantine price was found for 1074–1169.** Morrisson and Cheynet's table (pp. 822–828) has only crisis prices of 1076–1078, a famine at Melitene about 1101, and Crete in "1161", which the app has at 1176. The monasteries' charters of 1077 to 1136 give wages and rations of wheat, without its price.
+- **Still wanted:** Maniatis, "The wheat market in Byzantium, 900–1200", _Byzantinoslavica_ 62 (2004), pp. 103–124. No open copy was found.
 
 ## Wedding coins, a night in Nice and Rwanda's missing notes: six more short pages (R-128, 2027-01-01)
 

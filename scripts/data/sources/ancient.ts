@@ -263,7 +263,7 @@ export const ANCIENT: Currency[] = [
 		minorUnits: 2,
 		issuers: [],
 		region: 'asia',
-		// The Abbasid caliphate, 750, to the fall of Baghdad, 1258; valued to 1101 and 1214–1258 (Ehrenkreutz).
+		// The Abbasid caliphate, 750, to the fall of Baghdad, 1258; valued throughout, 1102–1200 by joining (Ehrenkreutz).
 		validFrom: 750,
 		validTo: 1258,
 		kind: 'national',
@@ -9679,7 +9679,8 @@ const ABBASID_DINAR_STANDARDS: Standard[] = [
 		],
 		'ehrenkreutz-1963'
 	),
-	// Under the Seljuks (2027-01-01, R-194). 1102–1213 have no value: the gap is over the 100 years joined.
+	// Under the Seljuks (2027-01-01, R-194). No dinar of 1102–1213 was measured: 1201 on is carried back
+	// from 1214 (below), and 1102–1200 are joined, just the 100 years REACH allows.
 	abbasidDinar(
 		[1056, 1071],
 		0.96,
@@ -9713,6 +9714,21 @@ const ABBASID_DINAR_STANDARDS: Standard[] = [
 		[
 			E59(160, ['Barkiyaruq', '492 96', '494 90']),
 			E59(147, 'it is not possible to establish any distinct weight standard')
+		],
+		'ehrenkreutz-1959'
+	),
+	abbasidDinar(
+		[1201, 1213],
+		0.925,
+		[0.9, 0.96],
+		'E',
+		'An estimate: the standard measured from 1214, carried back to 1201. Baghdad’s dinars of the whole 13th century are called ‘quite pure’, and those measured from 1214 to 1225 are of the same caliph, al-Nasir (1180–1225). None of these years was itself measured.',
+		[
+			doc('bates-metcalf-1989-p424', [
+				'for the thirteenth century (until the Mongol conquest) the coins of these mints are common, large, well engraved, and quite pure',
+				'completely irregular in weight'
+			]),
+			E59(154, 'the standard of fineness fluctuated between 91%-94%')
 		],
 		'ehrenkreutz-1959'
 	),

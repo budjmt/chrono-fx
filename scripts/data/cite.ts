@@ -51,6 +51,14 @@ export const DOCS: Record<
 	string,
 	{ citation: string; url: string; text: string; html?: true; workbook?: string }
 > = {
+	// R-194: one page of an open book whose reader needs a browser: save the page's own text from
+	// one as .cache/sources/texts/<id>.txt. Quoted only.
+	'bates-metcalf-1989-p424': {
+		citation:
+			'Bates, M. L., & Metcalf, D. M. (1989). Crusader coinage with Arabic inscriptions. In H. W. Hazard & N. P. Zacour (Eds.), A History of the Crusades, vol. VI (p. 424). Madison: University of Wisconsin Press',
+		url: 'https://search.library.wisc.edu/digital/AXM6SCNSNSQBQB85/text/AWKEKYP2RGGJK29D',
+		text: 'https://search.library.wisc.edu/digital/AXM6SCNSNSQBQB85/text/AWKEKYP2RGGJK29D'
+	},
 	// R-192: Venezuela's basket of prices (sources/cendas-basket.ts).
 	'lapatilla-2014-10-28': {
 		citation: 'La Patilla, “La canasta básica subió a 25.385,96 bolívares”, 2014-10-28',

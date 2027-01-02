@@ -207,7 +207,7 @@ describe('checkContinuity', () => {
 			// billon (1100–1210) would close it too, and the Irish milch cow (600–1106, R-089), so they are
 			// left out as well, and so are the Almoravid (1058–1147, R-130) and Almohad dinars (1147–1269, R-137)
 			// Iceland's homespun (930–1785, R-144), Korea's cloth (from 1101, R-175), Hungary's denár (1095–1116, R-166),
-			// and Lahore's jital (1031–1186) and the Deccan's gadyāṇa (1015–1351, R-175).
+			// Lahore's jital (1031–1186) and the Deccan's gadyāṇa (1015–1351, R-175), and the Abbasid dinar (750–1258, R-194).
 			expect(checkContinuity(without('X-XEP'), history)).toEqual([]);
 			expect(checkContinuity(without('X-XEP', 'X-XBH'), history)).toEqual([]);
 			expect(checkContinuity(without('X-XEP', 'X-XBH', 'X-CNW'), history)).toEqual([]);
@@ -234,11 +234,12 @@ describe('checkContinuity', () => {
 						'X-ISG',
 						'X-PKJ',
 						'X-INU',
-						'X-KRC'
+						'X-KRC',
+						'X-XAD'
 					),
 					history
 				)
-			).toEqual(['continuity: no currency converts to today in 1102–1170']);
+			).toEqual(['continuity: no currency converts to today in 1093–1170']);
 			// Eight or more full continuity checks over the whole history: 1–2 s alone, more under load.
 		},
 		FULL_CHECK

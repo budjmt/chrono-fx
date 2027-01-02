@@ -6175,9 +6175,11 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(gold(1080)) * OZ, 4.25 * 0.92, 1e-4);
 		near(amount(gold(1100)) * OZ, (4.25 * (0.96 + 0.9)) / 2, 1e-4);
 		expect(gold(1100)).toMatchObject({ tier: 'D' });
-		// No assay for 1102–1213, and the gap is wider than the 100 years a join may cross.
-		expect(gold(1102).ok).toBe(false);
-		expect(gold(1213).ok).toBe(false);
+		// No assay for 1102–1213: al-Nasir's standard carried back to 1201, and 1102–1200 joined.
+		near(amount(gold(1205)) * OZ, 4.25 * 0.925, 1e-4);
+		expect(gold(1205)).toMatchObject({ tier: 'E' });
+		near(amount(gold(1150)) * OZ, 4.25 * Math.sqrt(0.93 * 0.925), 1e-3);
+		expect(gold(1150)).toMatchObject({ tier: 'E' });
 		near(amount(run(1, 'X-XAH', 900, 'XAG', 900, 'cti')) * OZ, 2.975, 1e-4);
 	});
 

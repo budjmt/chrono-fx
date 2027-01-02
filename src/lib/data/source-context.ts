@@ -2004,7 +2004,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'The Abbasid dinar’s gold, 750–945, 1099–1101 and 1214–1258: Ehrenkreutz’s measured fineness of dinars without a mint name and of Baghdad’s, on the dinar’s 4.25 g.'
+			'The Abbasid dinar’s gold, 750–945 and 1099–1258: Ehrenkreutz’s measured fineness of dinars without a mint name and of Baghdad’s, on the dinar’s 4.25 g.'
 	},
 	'ehrenkreutz-1963': {
 		group: 'fx',
