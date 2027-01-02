@@ -19680,7 +19680,7 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		position: 'after',
 		space: true,
 		cite: read(
-			'Lavoix, Catalogue des monnaies musulmanes de la Bibliothèque nationale: Espagne et Afrique (Paris, 1891), p. 2, no. 1',
+			'Lavoix, Catalogue des monnaies musulmanes de la Bibliothèque nationale: Espagne et Afrique (Paris, 1891), pp. 2–5, nos. 1–16',
 			'https://archive.org/details/p1cataloguedesmo02bibluoft/page/n59',
 			'بسم الله ضرب هذا الدرهم بالاندلس'
 		)
@@ -19787,12 +19787,12 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 	},
 	// R-057
 	'X-XFD': {
-		position: 'after',
+		position: 'before',
 		space: true,
 		cite: read(
-			'Longnon (ed.), Polyptyque de l’abbaye de Saint-Germain des Prés (written in the 820s), part 1, Texte (Paris, 1886), p. 199',
-			'https://archive.org/details/polyptyquedelab01longgoog/page/n207',
-			'ex quibus exeunt xii denarii'
+			'Boretius (ed.), Capitularia regum Francorum, vol. 1 (Monumenta Germaniae Historica; Hanover, 1883), p. 74, no. 28, chapter 4, Synod of Frankfurt, 794',
+			'https://archive.org/details/capitulariaregum01bore/page/n89',
+			'ordeo den. I, sigalo den. II, frumento modius denar. III'
 		)
 	},
 	// R-057
@@ -19813,6 +19813,106 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'Account of Colonel Fullarton with J. P. Collin, Treasurer, Trinidad, 20 July 1803, in A Statement, Letters, and Documents, Respecting the Affairs of Trinidad (London, 1804), p. 37',
 			'https://archive.org/details/astatementlette00cologoog/page/n43',
 			'dol. bits.'
+		)
+	},
+	// R-057
+	'X-TNC': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Cooke, A Text-book of North-Semitic Inscriptions (Oxford, 1903), p. 112, no. 42, line 7, Carthaginian tariff found at Marseille',
+			'https://archive.org/details/textbookofnorths00cookuoft/page/n139',
+			'כסף שקל I זר II'
+		)
+	},
+	// R-057
+	'X-XLC': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Kalinka, Tituli Asiae Minoris, vol. 1 (Vienna, 1901), p. 33, no. 36, tomb at Xanthos',
+			'https://archive.org/details/gri_33125010455224/page/n42',
+			'ada III–'
+		)
+	},
+	// R-057
+	'X-XWS': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Epigraphia Indica, vol. 8 (1905–06), p. 82, Nasik cave inscription no. 12',
+			'https://archive.org/details/in.ernet.dli.2015.56654/page/n106',
+			'kâhâpaṇasahasrâni triṇi 3000'
+		)
+	},
+	// R-057
+	'X-INA': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Burgess and Bühler, Report on the Elura Cave Temples (Archaeological Survey of Western India 5; London, 1883), p. 60, Nanaghat inscription, line 10',
+			'https://archive.org/details/reportoneluraca00bhgoog/page/n102',
+			'kâhâpanâ 24,400'
+		)
+	},
+	// R-057
+	'X-YES': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Hill, The Ancient Coinage of Southern Arabia (Proceedings of the British Academy, 1915), p. 3',
+			'https://archive.org/details/ancientcoinageof00hilluoft/page/n6',
+			'These units all show the Sabaean נ on the cheek of Athena'
+		)
+	},
+	// R-057
+	'X-INZ': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Mirashi, Inscriptions of the Kalachuri-Chedi Era (Corpus Inscriptionum Indicarum 4, part 1, 1955), p. 151, Anjaneri plates, line 38',
+			'https://archive.org/details/dli.ernet.53719/page/n424',
+			'कृष्णराजरूपकशतं १००'
+		)
+	},
+	// R-057
+	'X-ING': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Epigraphia Indica, vol. 20 (1929–30), p. 63, Paharpur copper plate of the Gupta year 159',
+			'https://archive.org/details/in.ernet.dli.2015.69982/page/n89',
+			'dīnāra-tra-yam'
+		)
+	},
+	// R-057
+	'X-NVD': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Valk (ed.), Gramoty Velikogo Novgoroda i Pskova (Moscow and Leningrad, 1949), p. 131, no. 77',
+			'https://archive.org/details/Charters_of_Veliky_Novgorod_and_Pskov_Valk_1949/page/n65',
+			'а двѣма приставомъ двѣ денгі'
+		)
+	},
+	// R-057
+	'X-PTL': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Portugaliae Monumenta Historica, Leges et consuetudines, vol. 1 (Lisbon, 1856–68), p. 689, charter of Aguiar da Beira, 1258',
+			'https://archive.org/details/portugaliae-monumenta-historica_202408/page/n720',
+			'quolibet anno trescentas libras'
+		)
+	},
+	// R-057
+	'X-XGH': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Frähn, Recensio numorum Muhammedanorum (St Petersburg, 1826), p. 404, no. 13',
+			'https://archive.org/details/chmfraehniirece00muzegoog/page/n533',
+			'ضرب سراي الجديد اون التى دنك'
 		)
 	},
 	// R-057
@@ -23006,11 +23106,11 @@ export const CITED_SYMBOLS: Record<
 	'X-XCO': {
 		symbol: 'درهم',
 		cite: read(
-			'Lavoix, Catalogue des monnaies musulmanes de la Bibliothèque nationale: Espagne et Afrique (Paris, 1891), p. 2, no. 1',
+			'Lavoix, Catalogue des monnaies musulmanes de la Bibliothèque nationale: Espagne et Afrique (Paris, 1891), pp. 2–5, nos. 1–16',
 			'https://archive.org/details/p1cataloguedesmo02bibluoft/page/n59',
 			'بسم الله ضرب هذا الدرهم بالاندلس'
 		),
-		note: 'The word itself, on the coin: “in the name of God, this dirham was struck in al-Andalus”, 150 AH (767), under the first emir of Córdoba and five years before the app’s first value. No shorter sign was found.'
+		note: 'The word itself, on the coin: “in the name of God, this dirham was struck in al-Andalus”. Lavoix gives the legend in full for the coin of 767 and lists those of 775 to 781 by their dates, as the same type. No shorter sign was found.'
 	},
 	// R-057
 	'X-XDH': {
@@ -23114,13 +23214,13 @@ export const CITED_SYMBOLS: Record<
 	},
 	// R-057
 	'X-XFD': {
-		symbol: 'denarii',
+		symbol: 'den.',
 		cite: read(
-			'Longnon (ed.), Polyptyque de l’abbaye de Saint-Germain des Prés (written in the 820s), part 1, Texte (Paris, 1886), p. 199',
-			'https://archive.org/details/polyptyquedelab01longgoog/page/n207',
-			'ex quibus exeunt xii denarii'
+			'Boretius (ed.), Capitularia regum Francorum, vol. 1 (Monumenta Germaniae Historica; Hanover, 1883), p. 74, no. 28, chapter 4, Synod of Frankfurt, 794',
+			'https://archive.org/details/capitulariaregum01bore/page/n89',
+			'ordeo den. I, sigalo den. II, frumento modius denar. III'
 		),
-		note: 'The word itself, in the abbey’s survey of its estates: “from which come 12 deniers”. No shorter sign was found; the edition may spell out what the manuscript shortens.'
+		note: 'From denarii, in Charlemagne’s prices for grain from the royal stores: barley 1 denier, rye 2, wheat 3.'
 	},
 	// R-057
 	'X-UZB': {
@@ -23141,6 +23241,106 @@ export const CITED_SYMBOLS: Record<
 			'dol. bits.'
 		),
 		note: 'From dollars: the heading of the column in the accounts of the island’s Treasurer, beside one for bits.'
+	},
+	// R-057
+	'X-TNC': {
+		symbol: '𐤔𐤒𐤋',
+		cite: read(
+			'Cooke, A Text-book of North-Semitic Inscriptions (Oxford, 1903), p. 112, no. 42, line 7, Carthaginian tariff found at Marseille',
+			'https://archive.org/details/textbookofnorths00cookuoft/page/n139',
+			'כסף שקל I זר II'
+		),
+		note: 'The word shekel in Punic letters, in a tariff of temple fees of about the 4th century BCE: “silver, 1 shekel, 2 zar”. The edition prints it in Hebrew letters. No shorter sign was found.'
+	},
+	// R-057
+	'X-XLC': {
+		symbol: '𐊀𐊅𐊀',
+		cite: read(
+			'Kalinka, Tituli Asiae Minoris, vol. 1 (Vienna, 1901), p. 33, no. 36, tomb at Xanthos',
+			'https://archive.org/details/gri_33125010455224/page/n42',
+			'ada III–'
+		),
+		note: 'The word ada in Lycian letters, before a number, in the fine set on a tomb. The editor calls it the well-known name of a coin; which coin it was isn’t said. No shorter sign was found.'
+	},
+	// R-057
+	'X-XWS': {
+		symbol: '𑀓𑀸𑀳𑀸𑀧𑀡',
+		cite: read(
+			'Epigraphia Indica, vol. 8 (1905–06), p. 82, Nasik cave inscription no. 12',
+			'https://archive.org/details/in.ernet.dli.2015.56654/page/n106',
+			'kâhâpaṇasahasrâni triṇi 3000'
+		),
+		note: 'The word kāhāpaṇa in Brahmi letters, in a gift by Ushavadata, son-in-law of Nahapana, in the year 42: “three thousand kāhāpaṇas, 3000”. No shorter sign was found.'
+	},
+	// R-057
+	'X-INA': {
+		symbol: '𑀓𑀸𑀳𑀸𑀧𑀦𑀸',
+		cite: read(
+			'Burgess and Bühler, Report on the Elura Cave Temples (Archaeological Survey of Western India 5; London, 1883), p. 60, Nanaghat inscription, line 10',
+			'https://archive.org/details/reportoneluraca00bhgoog/page/n102',
+			'kâhâpanâ 24,400'
+		),
+		note: 'The word kāhāpanā in Brahmi letters, before the figures, in a queen’s list of gifts to priests, 1st century BCE. No shorter sign was found.'
+	},
+	// R-057
+	'X-YES': {
+		symbol: '𐩬',
+		cite: read(
+			'Hill, The Ancient Coinage of Southern Arabia (Proceedings of the British Academy, 1915), p. 3',
+			'https://archive.org/details/ancientcoinageof00hilluoft/page/n6',
+			'These units all show the Sabaean נ on the cheek of Athena'
+		),
+		note: 'The letter n, struck on the cheek of the head on the silver unit; the half, quarter and eighth have other letters. Hill leaves open whether the letter names the value or a mint.'
+	},
+	// R-057
+	'X-INZ': {
+		symbol: 'रूपक',
+		cite: read(
+			'Mirashi, Inscriptions of the Kalachuri-Chedi Era (Corpus Inscriptionum Indicarum 4, part 1, 1955), p. 151, Anjaneri plates, line 38',
+			'https://archive.org/details/dli.ernet.53719/page/n424',
+			'कृष्णराजरूपकशतं १००'
+		),
+		note: 'The word rūpaka, in a grant of 709 or 710 CE: “a hundred rūpakas of Krishnaraja, 100”. Shown in Devanagari, as the edition prints it. No shorter sign was found.'
+	},
+	// R-057
+	'X-ING': {
+		symbol: '𑀤𑀻𑀦𑀸𑀭',
+		cite: read(
+			'Epigraphia Indica, vol. 20 (1929–30), p. 63, Paharpur copper plate of the Gupta year 159',
+			'https://archive.org/details/in.ernet.dli.2015.69982/page/n89',
+			'dīnāra-tra-yam'
+		),
+		note: 'The word dīnāra in Brahmi letters, in a land grant of 479 CE: “three dinars”, paid for a field. The plate writes a later form of Brahmi than the one shown. No shorter sign was found.'
+	},
+	// R-057
+	'X-NVD': {
+		symbol: 'денгі',
+		cite: read(
+			'Valk (ed.), Gramoty Velikogo Novgoroda i Pskova (Moscow and Leningrad, 1949), p. 131, no. 77',
+			'https://archive.org/details/Charters_of_Veliky_Novgorod_and_Pskov_Valk_1949/page/n65',
+			'а двѣма приставомъ двѣ денгі'
+		),
+		note: 'The word itself, in Novgorod’s treaty of 1470–71 with Casimir IV, known from a copy of about 1500: “and to the two bailiffs, two dengas”. No shorter sign was found.'
+	},
+	// R-057
+	'X-PTL': {
+		symbol: 'libras',
+		cite: read(
+			'Portugaliae Monumenta Historica, Leges et consuetudines, vol. 1 (Lisbon, 1856–68), p. 689, charter of Aguiar da Beira, 1258',
+			'https://archive.org/details/portugaliae-monumenta-historica_202408/page/n720',
+			'quolibet anno trescentas libras'
+		),
+		note: 'The word itself, in a charter of Afonso III, printed from the original: “three hundred libras every year”. No shorter sign was found.'
+	},
+	// R-057
+	'X-XGH': {
+		symbol: 'دنك',
+		cite: read(
+			'Frähn, Recensio numorum Muhammedanorum (St Petersburg, 1826), p. 404, no. 13',
+			'https://archive.org/details/chmfraehniirece00muzegoog/page/n533',
+			'ضرب سراي الجديد اون التى دنك'
+		),
+		note: 'The word dang, on the common copper coin of New Sarai: “sixteen, a dang”. One die spells it دانك. No shorter sign was found.'
 	},
 	// R-057
 	'X-MMS': {

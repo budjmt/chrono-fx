@@ -196,8 +196,8 @@ describe('issuers', () => {
 		const venice = index.get('X-XVD')!;
 		expect(venice.issuers).toEqual(['IT']);
 		expect(venice.notation).toEqual({ position: 'before', space: true });
-		// No cited writing yet, so it doesn't take the Portuguese style of today.
-		expect(index.get('X-PTL')!.notation).toBeUndefined();
+		// As its own charters write it, not in the Portuguese style of today.
+		expect(index.get('X-PTL')!.notation).toEqual({ position: 'after', space: true });
 		expect(index.get('X-XAR')!.issuers).toEqual(['GR']);
 		expect(index.get('X-XLT')!.icon?.kind).toBe('coin');
 	});
@@ -563,9 +563,19 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-RSM': 'динар',
 			'X-BEB': 'gr.',
 			'X-XVT': 'tremisse',
-			'X-XFD': 'denarii',
+			'X-XFD': 'den.',
 			'X-UZB': 'تنگه',
 			'X-TTS': 'dol.',
+			'X-TNC': '𐤔𐤒𐤋',
+			'X-XLC': '𐊀𐊅𐊀',
+			'X-XWS': '𑀓𑀸𑀳𑀸𑀧𑀡',
+			'X-INA': '𑀓𑀸𑀳𑀸𑀧𑀦𑀸',
+			'X-YES': '𐩬',
+			'X-INZ': 'रूपक',
+			'X-ING': '𑀤𑀻𑀦𑀸𑀭',
+			'X-NVD': 'денгі',
+			'X-PTL': 'libras',
+			'X-XGH': 'دنك',
 			'X-TZZ': 'Rs.',
 			'X-UAN': 'карб.',
 			'X-LRL': '$',

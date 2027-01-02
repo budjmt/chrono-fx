@@ -4930,8 +4930,30 @@ the app's first year and in the western lands. **Alexander's drachma (X-XAL)**: 
 **Hejaz and Nejd riyal (X-SAN)**: no. 40 of Umm al-Qura (October 1925) has none on its first page or the lower half of its last; the early issues are items
 `UmAlquraNewspaper_0NN`, and their text layers are poor.
 
-Leads: Carthage's tariffs for the Carthaginian shekel (X-TNC), the Nasik and Nanaghat inscriptions for the kārṣāpaṇas (X-XWS, X-INA), and
-Lycian and South Arabian inscriptions (X-XLC, X-YES) would each need a new small font. The other Umm al-Qura issues of 1925–27 are unread.
+Lead: the other Umm al-Qura issues of 1925–27 are unread.
+
+**2027-01-02 by Claude Code (fifteenth pass): ten more signs and two stronger citations.** 70 of 869 currencies still have no sign. Each was
+read on the page image. The user had four small fonts downloaded for this (Noto Sans Phoenician, Lycian, Brahmi and Old South Arabian); a
+test checks that each holds every letter of its script in the catalogue.
+
+- **A short form in place of a word:** Frankish denier (X-XFD) `den.`, from the grain prices of the Synod of Frankfurt, 794 (MGH Capitularia I,
+  p. 74): "ordeo den. I, sigalo den. II". It replaces `denarii`.
+- **A better date:** dirham of Córdoba (X-XCO): Lavoix lists coins of 775 to 781 as the same type as that of 767, so the legend falls within the
+  app's years.
+- **In the coin's own script:** Carthaginian shekel (X-TNC) `𐤔𐤒𐤋`; Lycian stater (X-XLC) `𐊀𐊅𐊀`, the word *ada*, though which coin it was isn't said;
+  Western Satraps drachm (X-XWS) `𑀓𑀸𑀳𑀸𑀧𑀡` and punch-marked kārṣāpaṇa (X-INA) `𑀓𑀸𑀳𑀸𑀧𑀦𑀸`, each spelt as its inscription has it; Gupta dinar (X-ING)
+  `𑀤𑀻𑀦𑀸𑀭`, whose plate writes a later Brahmi than the font draws.
+- **A letter on the coin:** South Arabian silver unit (X-YES) `𐩬`. Hill leaves open whether it names the value or a mint. The Qatabanian word
+  ḫbṣt wasn't used: Irvine (1964) says none of these words can be matched safely to one coin.
+- **Words in texts:** Krishnaraja rupaka (X-INZ) `रूपक`, the Anjaneri plates of 709/710; Novgorod denga (X-NVD) `денгі`, the treaty of 1470–71, from a copy;
+  Portuguese libra (X-PTL) `libras`, a royal charter of 1258; Golden Horde dang (X-XGH) `دنك`, on coppers of New Sarai.
+
+Looked for and not found: a short form of the Crusader bezant (X-XCB) in Strehlke's _Tabulae_ and Delaville Le Roulx, vol. 2. "Biz." is in Venetian papers
+of about 1300 on Tunis (`bub_gb_t9l2VezCLp4C` n406–n409), which count Tunis's bezants, not Acre's.
+
+Leads: "δι" for διναρο, dinar, in an undated Bactrian letter, ac, line 3 (Sims-Williams, _Bactrian Documents_ II, p. 39), might suit the Kushan dinar (X-INK) if
+it is early enough. Shekels in Aramaic (X-XPS, X-XPD) and the Nabataean selaʿ (X-XNB) would need two more fonts. Tyre's first coins name their
+value in Phoenician (X-XTP), which the new font could show; Hill's catalogue of 1910 wasn't open to read.
 
 <a id="r-058"></a>
 

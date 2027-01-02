@@ -103,7 +103,11 @@ describe('the app’s own sign fonts', () => {
 // A letter missing from the small font would be set in another one, in the middle of its word.
 it.each([
 	['devanagari', /[\u0900-\u097f]/g, 'द'],
-	['myanmar', /[\u1000-\u109f]/g, 'က']
+	['myanmar', /[\u1000-\u109f]/g, 'က'],
+	['phoenician', /[\u{10900}-\u{1091f}]/gu, '𐤔'],
+	['lycian', /[\u{10280}-\u{1029f}]/gu, '𐊀'],
+	['brahmi', /[\u{11000}-\u{1107f}]/gu, '𑀓'],
+	['south-arabian', /[\u{10a60}-\u{10a7f}]/gu, '𐩬']
 ])('the %s sign font has every letter of its script in the catalogue', (name, script, one) => {
 	const css = readFileSync(new URL('../../src/lib/styles/fonts.css', import.meta.url), 'utf8');
 	const face = css.split('@font-face').find((f) => f.includes(`signs-${name}.woff2`))!;
