@@ -5466,6 +5466,12 @@ export const CONTEXT: Record<
 		context:
 			'The one standard of weight and silver that the reform of 1271 gave to every mint, by a historian who studied the hoards. Coins that were weighed are a little lighter.'
 	},
+	'fedorov-karakhanid': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'A numismatist’s account of Karakhanid coins and hoards. The rate in gold is from documents of Samarkand, in the western khanate. Here it stands for coins of the same kind struck at Balasaghun, in the eastern one.'
+	},
 	'ming-horse-fair': {
 		group: 'fx',
 		tier: 'D',

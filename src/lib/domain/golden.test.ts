@@ -6857,6 +6857,7 @@ describe('golden: old money for the map (R-166)', () => {
 		['X-XKH', 935, 'XAU', 2.4],
 		['X-XYU', 15, 'XAG', 12.9],
 		['X-XMD', 1294, 'XAG', 1.68],
+		['X-XEK', 1066, 'XAU', 0.094979],
 		['X-XBD', 1571, 'XAG', 287],
 		['X-XSB', 1585, 'XAG', 16.3],
 		['X-CNO', -212, 'XAU', 0.026584],
@@ -6905,9 +6906,18 @@ describe('golden: old money for the map (R-166)', () => {
 		const r = run(1, id, year, metal, year, 'cti');
 		// These rest on a price that has to be guessed at or was paid elsewhere, or on a fineness that does
 		const guessed =
-			['X-XKS', 'X-XBR', 'X-XSB', 'X-PKJ', 'X-INU', 'X-INZ', 'X-YEH', 'X-YER', 'X-JPK'].includes(
-				id
-			) ||
+			[
+				'X-XKS',
+				'X-XBR',
+				'X-XSB',
+				'X-PKJ',
+				'X-INU',
+				'X-INZ',
+				'X-YEH',
+				'X-YER',
+				'X-JPK',
+				'X-XEK'
+			].includes(id) ||
 			(id === 'X-KRC' && year < 1331);
 		// Devagiri's coins of the 13th century were assayed (Pheru)
 		const tier = guessed && !(id === 'X-INU' && year === 1250) ? 'E' : 'D';
@@ -6941,6 +6951,12 @@ describe('golden: old money for the map (R-166)', () => {
 		expect(silver(730)).toMatchObject({ ok: true, tier: 'E' });
 		near(amount(silver(730)) * 31.1034768, 0.57375, 1e-4);
 		expect(silver(780).ok).toBe(false);
+	});
+	it('values the eastern Karakhanids’ dirham only while Balasaghun’s silvered coin is dated (R-175)', () => {
+		const gold = (year: number) => run(47, 'X-XEK', year, 'XAU', year, 'cti');
+		for (const year of [1062, 1068]) expect(gold(year)).toMatchObject({ ok: true, tier: 'E' });
+		near(amount(gold(1066)) * 31.1034768, 4.464, 1e-4);
+		for (const year of [1061, 1069, 1096, 1135]) expect(gold(year).ok).toBe(false);
 	});
 	it('converts nothing to or from the Western Zhou’s cowries, whose worth isn’t known (R-178)', () => {
 		for (const method of ['itc', 'cti', 'metal', 'wheat'] as const) {

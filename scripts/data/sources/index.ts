@@ -4254,6 +4254,22 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.yumpu.com/en/document/view/16564758/history-of-civilizations-of-central-asia-v-4-the-age-of-achievement-/395'
 		}
 	},
+	'fedorov-karakhanid': {
+		id: 'fedorov-karakhanid',
+		name: 'Oriental Numismatic Society: money in the Karakhanid khanates',
+		url: 'https://www.orientalnumismaticsociety.org/archive/ONS_173.pdf',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Fedorov, M.',
+			date: '2002',
+			title: 'On the money circulation in the Qarakhanid khaqanate',
+			container: 'Oriental Numismatic Society Newsletter',
+			volume: '173',
+			pages: '3–11',
+			url: 'https://www.orientalnumismaticsociety.org/archive/ONS_173.pdf'
+		}
+	},
 	'ming-horse-fair': {
 		id: 'ming-horse-fair',
 		name: 'The Precious Summary: the Ming horse fair of 1571',

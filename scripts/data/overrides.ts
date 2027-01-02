@@ -935,6 +935,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-UAC': ['UA'],
 	'X-XYU': ['AF', 'TJ', 'UZ'],
 	'X-XMD': ['UZ', 'KG', 'KZ'],
+	'X-XEK': ['CN', 'KG', 'KZ'], // R-175
 	'X-XBD': ['MN', 'CN'],
 	'X-XSB': ['RU'],
 	'X-XKS': ['KZ'],

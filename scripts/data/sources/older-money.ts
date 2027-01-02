@@ -482,6 +482,28 @@ export const OLDER_MONEY: Currency[] = [
 		metal: 'XAG'
 	},
 	{
+		id: 'X-XEK',
+		name: 'Eastern Karakhanid dirham',
+		aliases: [
+			'dirham',
+			'yarmaq',
+			'Karakhanid',
+			'Qarakhanid',
+			'Kara-Khanid',
+			'Kashgar',
+			'Kashghar',
+			'Yarkand',
+			'Balasaghun'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// The eastern khanate's own years on the map; valued only while Balasaghun's silvered coin is dated.
+		validFrom: 1046,
+		validTo: 1138,
+		kind: 'national'
+	},
+	{
 		id: 'X-XBD',
 		name: 'Bodo (head of large livestock)',
 		aliases: [
@@ -896,6 +918,19 @@ interface Point {
 	cites: Citation[];
 }
 const CITES: { label: string; cite: Citation }[] = [];
+/** Both read on the page images (R-175, 2027-01-01). */
+const FEDOROV = (page: number, quote: string | string[]) =>
+	read(
+		`M. Fedorov, “On the money circulation in the Qarakhanid khaqanate”, Oriental Numismatic Society Newsletter 173 (2002), p. ${page}`,
+		'https://www.orientalnumismaticsociety.org/archive/ONS_173.pdf',
+		quote
+	);
+const FEDOROV_KASHGAR = (quote: string | string[]) =>
+	read(
+		'M. Fedorov, “Qarakhanid coins as a source for the history of Kashghar and Yarkend”, Oriental Numismatic Society Newsletter 171 (2002), p. 7',
+		'https://www.orientalnumismaticsociety.org/archive/ONS_171.pdf',
+		quote
+	);
 const points = (id: string, list: Point[]): AncientAnchor[] =>
 	list.map(({ years: [from, to], grams, low, high, how, cites, ...p }) => {
 		for (const cite of cites) CITES.push({ label: `OLDER ${id} ${from}–${to}`, cite });
@@ -1788,6 +1823,31 @@ const XMD_POINTS: Point[] = [
 		cites: [LISTED.XMD]
 	}
 ];
+/** The mithqal by which Fedorov counts the rate of about 1066, and the silver he reports, of a decreed 25%. */
+const KARAKHANID_RATE = 4.464 / 47;
+const XEK_POINTS: Point[] = [
+	{
+		years: [1062, 1068],
+		grams: KARAKHANID_RATE,
+		low: (KARAKHANID_RATE * 17.8) / 25,
+		high: KARAKHANID_RATE,
+		tier: 'E',
+		source: 'fedorov-karakhanid',
+		how: 'One dirham of the silvered kind struck at Balasaghun: 47 to a mithqal of 4.464 g of gold, by documents of Samarkand of about 1066: 0.095 g of gold (derived). The low figure is for coins with 17.8% silver in place of the 25% decreed (derived). Samarkand was in the western khanate, and the rate is taken for coins of the same kind in the eastern one (inference). Whether Kashgar struck them isn’t known. Its later coins look like the earlier ones of copper and lead, whose value isn’t known.',
+		cites: [
+			FEDOROV(5, [
+				'Two vaqf-nāmas have survived written around 1066 in Samarqand in the name of Ṭafghāch Khān Ibrahīm.',
+				'47 Mu’ayīdī dirhams were equal to one mithqāl of gold',
+				'The canonical mithqāl was 4.464 g'
+			]),
+			FEDOROV(7, '26 Quz Ordū (Balāsāghūn) 460/1067-68.'),
+			FEDOROV_KASHGAR([
+				'started to mint there billon (silverplated) dirhems of Mu’ayīdī type.',
+				'It is not clear whether dirhems of Mu’ayīdī type were minted after that in Eastern Turkestan as well.'
+			])
+		]
+	}
+];
 const XBD_POINTS: Point[] = [
 	{
 		years: [1571, 1571],
@@ -2279,6 +2339,7 @@ export const OLDER_SERIES: AncientSeries[] = [
 	{ id: 'X-UAC', hub: 'X-OTA', reach: 0, anchors: CRIMEA },
 	{ id: 'X-XYU', hub: 'XAG', reach: 0, anchors: points('X-XYU', XYU_POINTS) },
 	{ id: 'X-XMD', hub: 'XAG', reach: 0, anchors: points('X-XMD', XMD_POINTS) },
+	{ id: 'X-XEK', hub: 'XAU', reach: 0, anchors: points('X-XEK', XEK_POINTS) },
 	{ id: 'X-XBD', hub: 'XAG', reach: 0, anchors: points('X-XBD', XBD_POINTS) },
 	{ id: 'X-XSB', hub: 'XAG', reach: 0, anchors: points('X-XSB', XSB_POINTS) },
 	{ id: 'X-XKS', hub: 'XAG', reach: 0, anchors: points('X-XKS', XKS_POINTS) },
@@ -2716,6 +2777,26 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 		biran(
 			'In 1271, simultaneously with Qaidu’s enthronement, Mas‘ūd Beg (Yalawach’s son and the administrator of Central Asia) led a currency reform in Central Asia, minting coins with a high percentage of silver. The coins appeared first in Utrār, Talas and Khujand, but with the stabilization of Qaidu’s rule in 1281–82 they proliferated in various mints in Transoxania and Farghāna as well as in Almaliq and Kashgar. Although these coins were anonymous and were not uniform in iconography, their identical weight, purity and basic design suggest a central supervision of minting.'
 		)
+	],
+	[
+		'X-XEK',
+		read(
+			'Land sale at Yarkand, September 1135 (Yarkand Collection, SOAS, Arabic No. 1; Gronke V), translated in the Invisible East Digital Corpus',
+			'https://www.invisible-east.org/corpus/139/',
+			'for 27,000 excellent, valid dirhams of the currency of the cities of Kāšġar and Yārkanda, whose half is 13,500; in form of a valid, licit, effective, absolutely definitive purchase, without conditions to vitiate and annul it.'
+		),
+		read(
+			'Inheritance settled by a court at Yarkand, March 1110 (Yarkand Collection, SOAS, Arabic No. 6; Gronke II), translated in the Invisible East Digital Corpus',
+			'https://www.invisible-east.org/corpus/134/',
+			'The value of this vineyard thus delimited amounts to two thousand dirhams. The share of Yūsuf Otaghbashı in the value of the vineyard is one thousand and eight hundred dirhams.'
+		),
+		FEDOROV(5, [
+			'The farther east one went, the more acute was the form of the silver crisis. In the middle of the 11th century AD the first fiduciary dirhams appeared in the Eastern Qarākhānid khaqanate.'
+		]),
+		FEDOROV_KASHGAR([
+			'The massive influx of fiduciary coins in amounts greatly surpassing the needs of the Chu valley money circulation, triggered inflation and a monetary crisis',
+			'Eventually the Eastern Qarākhānid rulers of the Chu valley were forced to carry out a monetary reform and started to mint there billon (silverplated) dirhems of Mu’ayīdī type.'
+		])
 	],
 	[
 		'X-XBD',

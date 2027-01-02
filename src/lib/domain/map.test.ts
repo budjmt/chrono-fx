@@ -529,6 +529,7 @@ it('draws a unit of account over the countries that shared it', () => {
 		'X-TRR',
 		'X-USP',
 		'X-USR',
+		'X-XEK',
 		'X-XHO',
 		'X-XOV',
 		'X-XSB',
@@ -740,6 +741,15 @@ it('has gold in Kent and East Anglia before the early penny, and dollars in Newf
 	expect(refs('X-NFC', 1680)).toEqual([]);
 	for (const year of [1681, 1790, 1901]) expect(refs('X-NFC', year)).toEqual(['r:CA-NL']);
 	expect(rough('X-NFC', 1790)).toBe(true);
+});
+
+it('has dirhams at Kashgar while its khans ruled the east, and Persian silver at al-Hira under its last king', () => {
+	expect(refs('X-XEK', 1045)).toEqual([]);
+	for (const year of [1046, 1096, 1138])
+		expect(refs('X-XEK', year)).toEqual(['h:Eastern Kara-Khanids']);
+	expect(rough('X-XEK', 1096)).toBe(true);
+	for (const year of [580, 601]) expect(refs('X-XSN', year)).toContain('h:Lakhmid Kingdom');
+	for (const year of [579, 629]) expect(refs('X-XSN', year)).not.toContain('h:Lakhmid Kingdom');
 });
 
 it('has early pennies about the North Sea until the broad ones, and metal for the Cholas and Funan', () => {

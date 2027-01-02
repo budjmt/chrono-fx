@@ -4853,6 +4853,27 @@ The user asked what the Xianbei used as money, and whether they used the Han's c
 - **Later:** in the Northern Wei, the state of the Tuoba Xianbei, coins "circulated nowhere" from its start to the Taihe years, 477–499 (魏初至於太和，錢貨無所周流, [_Wei shu_ 110](https://zh.wikisource.org/wiki/魏書/卷110)). The map has silk there to 494.
 - **Not read:** the excavation reports of Sandaowan, Dongdajing and Zhalainuoer; Ma Changshou, _Wuhuan yu Xianbei_ (1962), pp. 177–184, whom Yü cites on their economy and trade. A count of coins by grave, with their place on the body, would show whether they were ornaments.
 
+## Kashgar's dirham and al-Hira (2027-01-01, R-175)
+
+**The Eastern Karakhanid dirham (`X-XEK`), 1046–1138, dotted.** The user's decision: add it, with a rate if one can be found. One was found for 1062–1068 alone.
+
+- **In use:** the deeds from Yarkand in the [section below](#cod-from-1700-to-1775-the-kakatiyas-and-kashgar-2027-01-01-r-175); 15,500 dirhams ["of the currency of the city of Yārkanda"](https://www.invisible-east.org/corpus/137/) for land in 1121; and a [court's division of an estate](https://www.invisible-east.org/corpus/134/) in 1110, with a vineyard worth 2,000.
+- **The coins,** by Fedorov, both articles read on the page images:
+  - About 1050 the eastern khanate struck dirhams of copper and lead with no silver. A flood of them in the Chu valley set off a crisis, and people refused them ([ONS Newsletter 173](https://www.orientalnumismaticsociety.org/archive/ONS_173.pdf), pp. 5–6).
+  - Its rulers there then struck silvered dirhams of the western khanate's kind. The first known is of 451, 452 or 454 AH (1059–1062), at Balasaghun. He draws another of 460 AH (1067–68, p. 7), which names the western khan.
+  - For Kashgar itself it is "not clear" whether any were struck. Its rare coins of the 12th century look like those of copper and lead ([Newsletter 171](https://www.orientalnumismaticsociety.org/archive/ONS_171.pdf), p. 7).
+- **The rate, E:** 47 to a mithqal of gold, in two documents of Samarkand of about 1066 (Newsletter 173, p. 5, after Bol'shakov 1971): 4.464 g ÷ 47 = 0.095 g of gold (derived). By its silver it agrees: 0.9 g, at 25% of 3.6 g. Coins that were assayed have 17.8–23.1%, which gives the low figure.
+- **The years:** 1062, when every reading of the first date is past, to 1068. The type was struck in the west to about 1125, but no later coin of it from the east was found, so the sums in the deeds have no value.
+- **The inference:** that a rate written at Samarkand holds for the same kind of coin at Balasaghun. The page and the map's note both say so.
+- **Searched without a rate:** Kashgari's dictionary (1072–77), which has people weigh dirhams and rub them on a stone, but gives no price; the other Yarkand deeds; Davidovich; Chinese accounts of the Artux hoard. The hoard's 130 kg and 18,000 coins would make 7.2 g each, too rough to use.
+- **No picture:** the American Numismatic Society has no Karakhanid coin with a free image.
+
+**The Lakhmids of al-Hira, 580–601: the Sasanian drachm (`X-XSN`), dotted.** The town's bishop, Jabir b. Sham'un, "lent the impoverished last Lakhmid king" al-Nu'man III "eighty thousand dirhams" (Bosworth, [_The History of al-Ṭabarī_ V](https://archive.org/details/history-of-tabari-volume-5), 1999, p. 74, n. 197, and p. 344, n. 817, after the 10th-century _Kitāb al-Aghānī_). That is a payment between people of the kingdom. The account is some 350 years later than the loan. It holds for that king's reign only, so 270–579 stay blank. The 90,000 or more that al-Hira paid the Muslims in 633 was tribute, and isn't counted.
+
+**Tibet, looked at again and left:** the [_Old Tibetan Annals_](https://austriaca.at/0xc1aa5572%200x00223ce8.pdf) has "many gold taxes from the subjects", on which the map's gold already rests. The law on hunting accidents (PT 1071) sets compensation of up to 10,000 _srang_, by search extracts only; its text wouldn't load, so the metal isn't known.
+
+**Would strengthen it:** Kochnev on the silver in Karakhanid dirhams (Samarkand, 1995); a catalogue of Kashgar's coins of 1060–1138 with metal and weight; the _Aghānī_'s own words on the loan.
+
 ## Cod from 1700 to 1775, the Kakatiyas and Kashgar (2027-01-01, R-175)
 
 **Cod, 1700–75.** The gap of 63 years in the cod's prices is filled, and the longest is now 17. Two sources:
@@ -4889,7 +4910,7 @@ The user asked what the Xianbei used as money, and whether they used the Han's c
 - **1269, 1278, 1296, 1321:** dues by the māḍa, a gadyāṇa a month to a temple, a tax of 80 māḍas a year, 10 māḍas of sales tax ([_Epigraphia Telanganica_ III](https://www.mcrhrdi.gov.in/images/epigraphia/Vol-III.pdf), nos. 24, 58, 163 and 309).
 - **The value is the Yadavas',** next door. The Kakatiya coin's own weight isn't settled; the same volume (p. 214) calls it "a coin in base gold" of ten small coins. The map's note says so. 1177–1227 stays blank.
 
-**The Eastern Karakhanids, 1046–1138: shown to be money, but without a value, so not drawn.** Land at Yarkand was sold between private people for dirhams or _yarmaqs_: 800 yarmaqs (late 11th century), [500 dirhams "in the currency of Kāshgar"](https://www.invisible-east.org/corpus/150/) (1096), 700 (1112), 4,600 (1114) and [27,000 "of the currency of the cities of Kāšġar and Yārkanda"](https://www.invisible-east.org/corpus/139/) (1135). That meets the rule on payment among themselves. No weight or metal was found for the coin. A currency without a value needs the user's decision (`build-summary.test.ts`).
+**The Eastern Karakhanids, 1046–1138: shown to be money, but without a value, so not drawn.** Land at Yarkand was sold between private people for dirhams or _yarmaqs_: 800 yarmaqs (late 11th century), [500 dirhams "in the currency of Kāshgar"](https://www.invisible-east.org/corpus/150/) (1096), 4,600 (1114) and [27,000 "of the currency of the cities of Kāšġar and Yārkanda"](https://www.invisible-east.org/corpus/139/) (1135). That meets the rule on payment among themselves. No weight or metal was found for the coin. A currency without a value needs the user's decision (`build-summary.test.ts`). **Corrected the same day:** a sum of 700 in 1112, listed here at first, is of gold by the dirham's weight and not of coins. **Now drawn:** see [Kashgar's dirham](#kashgars-dirham-and-al-hira-2027-01-01-r-175).
 
 **The Maitrakas, 476–731: still blank.** A [charter](https://jainqq.org/pagetext/Epigraphia_Indica_Vol_30/032584/240) of 592, if its era is the Vikrama, sets fines and boat duties in silver _rūpakas_ (_Epigraphia Indica_ XXX, no. 30). It was issued at Lohāṭa, in Gujarat or Kathiawar, by a lord whose overlord isn't certain. Their coins weigh 1.8 to 2 g by catalogue entries seen only in search extracts. No fineness was found, and the later ones are said to be plated copper.
 

@@ -692,7 +692,9 @@ export const ALSO: Record<
 		['h:Hephthalites', 410, 473, true],
 		// At Turfan, in contracts from 584
 		['h:Göktürk Khaganate', 584, 586, true],
-		['h:Western Göktürks', 587, 640, true]
+		['h:Western Göktürks', 587, 640, true],
+		// The last king's reign: the bishop of al-Hira lent him 80,000 dirhams (R-175)
+		['h:Lakhmid Kingdom', 580, 601, true]
 	],
 	// The Chaulukyas' own; other western Indian states had coins of the kind too.
 	'X-INC': [
@@ -1140,6 +1142,7 @@ export const ALSO: Record<
 		['h:Crimean Khanate', 1450, 1774, true]
 	],
 	'X-XYU': [['h:Yuezhi', -126, 29, true]],
+	'X-XEK': [['h:Eastern Kara-Khanids', 1046, 1138, true]],
 	'X-XMD': [
 		// Before the khanate's borders are known
 		['t:UZ', 1271, 1293, true],
@@ -1894,6 +1897,11 @@ export const AREA_NOTES: Record<CurrencyId, MapNote> = {
 		source: 'Pope, The South Avalon Planters, pp. 386 and 470, and Anspach (1819), pp. 476–477',
 		url: 'https://memorial.scholaris.ca/bitstreams/c66122d2-4903-488a-98d8-cdedfd8df258/download'
 	},
+	'X-XEK': {
+		text: 'People at Yarkand sold land for dirhams: 500 in 1096, and 27,000 in 1135 “of the currency of the cities of Kāšġar and Yārkanda”. Only 1062–1068 have a value here. It is that of a silvered coin struck at Balasaghun, where one of 1067–68 names the western khan. Documents of about 1066 at Samarkand count 47 of this kind to a mithqal of gold. Whether Kashgar struck it isn’t known.',
+		source: 'Invisible East, nos. 139 and 150, and Fedorov (2002)',
+		url: 'https://www.invisible-east.org/corpus/139/'
+	},
 	'X-INU': {
 		text: 'In the Kakatiya kingdom, 1228–1321, inscriptions set taxes and dues in gadyāṇas, also called māḍas: on sea trade in 1244, for example, and a local tax of 80 māḍas a year in 1296. The weight of the Kakatiyas’ own gold coins isn’t settled. The value here is that of the Yadavas’ coins, next door.',
 		source: 'Epigraphia Indica XII, p. 197, and Epigraphia Telanganica III',
@@ -2336,6 +2344,7 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 	'X-INU': [['t:IN', 1015, null]],
 	'X-UAC': [['t:UA', 1441, null]],
 	'X-XYU': (['AF', 'TJ', 'UZ'] as const).map((c) => [`t:${c}`, -126, null]),
+	'X-XEK': (['CN', 'KG', 'KZ'] as const).map((c) => [`t:${c}`, 1046, null]),
 	'X-XMD': [
 		['t:KZ', 1271, null],
 		['t:KG', 1294, null],
