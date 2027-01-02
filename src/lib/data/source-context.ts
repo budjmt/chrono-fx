@@ -4249,9 +4249,9 @@ export const CONTEXT: Record<
 	'diaz-wagner-cpi': {
 		group: 'prices',
 		tier: 'B',
-		tierNote: 'D inside 1972–1977, when prices more than doubled each year.',
+		tierNote: 'C before 1900. D inside 1972–1977, when prices more than doubled each year.',
 		context:
-			'Chile’s consumer prices for 1962–1980, by year, and by month for 1972–1977. The official index recorded set prices while many goods sold for more; this one follows two published corrections, by García and Freyhoffer (1970) for the 1960s and by Cortázar and Marshall (1980) for the 1970s. Joined to the World Bank’s index at 1981.'
+			'Chile’s consumer prices for 1810–1927 and 1962–1980. To 1880 they rest on what convents and a school around Santiago paid, every five years, with the years between from wholesale and British prices; then on collected prices of 17 goods, 34 goods from 1900, and the statistics office’s from 1913. They are joined to the BIS’s index at 1928. For 1962–1980 they are by year, and by month for 1972–1977. The official index recorded set prices while many goods sold for more; this one follows two published corrections, by García and Freyhoffer (1970) for the 1960s and by Cortázar and Marshall (1980) for the 1970s. Joined to the World Bank’s index at 1981.'
 	},
 	'cendas-basket': {
 		group: 'prices',

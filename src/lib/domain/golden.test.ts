@@ -2730,6 +2730,17 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect([2006, 2007, 2015, 2016].map((y) => seg('AR', y)[3])).toEqual(['A', 'B', 'B', 'A']);
 	});
 
+	it('takes Chile’s prices before 1928 from Díaz and Wagner (R-192)', () => {
+		const cl = history.cpi.CL!;
+		const v = (y: number) => cl.values[y - cl.start]!;
+		// Table 2.2.1, index C: 171 in 1850, 371 in 1880, 1475 in 1913 and 2891 in 1928.
+		near(v(1880) / v(1850), 371 / 171, 1e-4);
+		near(v(1928) / v(1880), 2891 / 371, 1e-4);
+		near(v(1928) / v(1913), 2891 / 1475, 1e-4);
+		const seg = (y: number) => cl.segments.find(([a, b]) => a <= y && y <= b)!;
+		expect([1811, 1899, 1900, 1927].map((y) => seg(y)[3]).join('')).toBe('CCBB');
+	});
+
 	it('takes Venezuela’s prices for 2014–2017 from Cendas-FVM’s basket (R-192)', () => {
 		const ve = history.cpi.VE!;
 		const v = (y: number) => ve.values[y - ve.start]!;

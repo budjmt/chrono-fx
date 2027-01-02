@@ -122,7 +122,34 @@ export const SAN_LUIS_CPI: Record<number, number> = {
 	2016: 1231.42
 };
 
+/**
+ * Chile, 1810–1928: table 2.2.1, IPC-C (1996 = 100), in ten-billionths. To 1880 from Riveros's index of
+ * the prices convents and a school paid, every five years, with the years between from wholesale
+ * prices; 1880–1913 from Matus's collected prices; then the statistics office's (pp. 17–20).
+ */
+export const CHILE_EARLY_CPI: Record<number, number> = Object.fromEntries(
+	[
+		242, 220, 238, 242, 237, 217, 214, 269, 300, 287, 268, 255, 255, 274, 271, 286, 245, 237, 221,
+		216, 213, 215, 206, 203, 203, 203, 218, 205, 201, 221, 222, 212, 197, 190, 199, 203, 200, 215,
+		179, 167, 171, 160, 179, 198, 219, 233, 237, 241, 223, 217, 229, 216, 210, 216, 209, 219, 220,
+		236, 237, 238, 229, 247, 292, 273, 254, 268, 278, 255, 279, 312, 371, 392, 421, 376, 486, 479,
+		479, 525, 582, 588, 567, 628, 620, 648, 824, 738, 631, 670, 724, 780, 881, 908, 860, 850, 844,
+		952, 1097, 1166, 1282, 1414, 1350, 1349, 1389, 1475, 1593, 1770, 1726, 1741, 1785, 2109, 2478,
+		2493, 2552, 2596, 2744, 2980, 2921, 2891, 2891
+	].map((v, i) => [1810 + i, v])
+);
+
 export const CORRECTED_PRICE_CITES = [
+	book('wagner-diaz-2008', 17, [
+		'La fuente principal es Riveros (1987), un índice de precios al consumidor, disponible para intervalos de 5 años',
+		'precios registrados en los libros de cuentas de varios conventos'
+	]),
+	book(
+		'wagner-diaz-2008',
+		20,
+		'Para la construcción de la serie IPC 1810-2005, en el tramo 1880-1913'
+	),
+	book('wagner-diaz-2008', 62, 'IPC 1810-2006: TRES VARIANTES'),
 	book('wagner-diaz-2008', 8, [
 		'basaría su cálculo de inflación en precios oficiales o legales, hasta agosto de 1973',
 		'lleva al INE a subestimar el crecimiento de precios para todo el período 1969-1973'

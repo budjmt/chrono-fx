@@ -16,7 +16,7 @@ import { GIBRALTAR_IRP } from './gibraltar.js';
 import { BERMUDA_CPI, BERMUDA_FILLED, FALKLANDS_CPI, SAINT_HELENA_CPI } from './ilo-yearbooks.js';
 import { yearMean } from '../monthly.js';
 import { CENDAS_YEARS } from './cendas-basket.js';
-import { CHILE_CPI, SAN_LUIS_CPI } from './corrected-prices.js';
+import { CHILE_CPI, CHILE_EARLY_CPI, SAN_LUIS_CPI } from './corrected-prices.js';
 import { AUSTRIA_CPI, austriaUnitNote } from './oenb-cpi.js';
 import { GR_YEARS_NOTE, greekYears } from './older-inflations.js';
 import { seemhn } from './seemhn.js';
@@ -876,6 +876,24 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 		replaced:
 			'Replaces the official index, which used set prices to August 1973 while many goods sold for more, and then changed its weights. Prices rose about 132,000 times over from 1961 to 1981, against about 49,000 times in the official figures.',
 		tier: () => 'B'
+	},
+	{
+		// R-192. Clio takes Chile from Reinhart and Rogoff; to about 1890 its rates sit a year late against
+		// the study's (correlation 0.5 when moved a year, 0.1 as dated), and rise less over 1850–1913.
+		area: 'CL',
+		source: 'diaz-wagner-cpi',
+		where: 'table 2.2.1, index C',
+		values: CHILE_EARLY_CPI,
+		replaces: [1810, 1927],
+		chain: 'end',
+		replaced: 'Replaces Clio Infra’s rates, which seem dated a year late for much of the 1800s.',
+		tier: (y) => (y < 1900 ? 'C' : 'B'),
+		scope: (y) =>
+			y < 1880
+				? 'From the account books of convents and a school around Santiago, every five years; the years between follow wholesale prices, and before 1850 British prices at the exchange rate.'
+				: y < 1900
+					? 'From the collected prices of 17 goods.'
+					: undefined
 	},
 	{
 		// R-192. INDEC's notice of 14 January 2016 recommends San Luis's index and Buenos Aires City's in place of its own.

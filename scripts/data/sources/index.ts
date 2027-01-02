@@ -9165,7 +9165,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'diaz-wagner-cpi': {
 		id: 'diaz-wagner-cpi',
-		name: 'Díaz and Wagner (2008), Inflación y tipo de cambio, table 4.1: Chilean consumer prices by month, with the 1960s and 1970s corrected',
+		name: 'Díaz and Wagner (2008), Inflación y tipo de cambio, tables 2.2.1 and 4.1: Chilean consumer prices, 1810–1928 by year and from 1961 by month',
 		url: 'https://economia.uc.cl/wp-content/uploads/2022/10/dt_328.pdf',
 		license: 'Working paper; figures cited with attribution',
 		ref: {
@@ -9173,7 +9173,7 @@ export const SOURCES: Record<string, Source> = {
 			author: 'Díaz, J., & Wagner, G.',
 			date: '2008',
 			title: 'Inflación y tipo de cambio: Chile 1810–2005',
-			detail: 'Documento de Trabajo 328, table 4.1, pp. 73–78',
+			detail: 'Documento de Trabajo 328, tables 2.2.1 and 4.1, pp. 62–78',
 			publisher: 'Pontificia Universidad Católica de Chile',
 			url: 'https://economia.uc.cl/wp-content/uploads/2022/10/dt_328.pdf'
 		}
