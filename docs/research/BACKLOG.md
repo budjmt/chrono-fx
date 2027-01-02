@@ -235,8 +235,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-194](#r-194) | Wheat at Kanesh about 1900 BCE, and in Iraq from the 9th century                 | P3  | done       | Claude Code | R-090                                        |
 | [R-195](#r-195) | The Portuguese real's gold in 1511–1515, for Malacca's and Pasai's coins         | P3  | claimed    | Claude Code | R-175                                        |
 | [R-196](#r-196) | The silver of Siam's tical about 1690, for the cowrie                            | P3  | claimed    | Claude Code | R-024, R-178                                 |
+| [R-197](#r-197) | The Portuguese real's gold in 1457–1688, for the Kongo's nzimbu                  | P3  | claimed    | Claude Code | R-195                                        |
 
-Next free ID: **R-197**.
+Next free ID: **R-198**.
 
 ---
 
@@ -8819,3 +8820,17 @@ Siam's cowrie (`X-THC`) is rated only in ticals, 5,200 in 1690. The app has the 
 - **Known:** La Loubère (1693, tome II, p. 164) gives the tical the weight of half an ounce, and no fineness ([R-024](#r-024)).
 - **Wanted:** the weight and fineness of the silver tical (baht, pod duang) in about 1690, from a source that has been read.
 - **Acceptance:** an anchor for `X-THS` with its quotation, page and tier, or a record of what was searched. If it is added, take `X-THC` off the exception in `scripts/data/build-summary.test.ts`.
+
+<a id="r-197"></a>
+
+### R-197 · The Portuguese real's gold in 1457–1688, for the Kongo's nzimbu
+
+P3 · Suited to: any · Origin: what R-195 left open, 2027-01-02 · No brief
+
+**Claimed 2027-01-02 by Claude Code.**
+
+The Kongo's shell money (`X-AOZ`) is rated in Portuguese réis in 1540, 1553, 1622, 1651 and 1680. Those rates convert to réis and no further, as the app has no value for the real (`X-PTR`) in those years.
+
+- **Known:** Teixeira de Aragão (1875, 1877) gives the gold coin's weight, fineness and price in réis at each change, from the cruzado of 1457 to the law of 4 August 1688.
+- **Wanted:** the real's gold in each period, read on the page images, with years left empty where he gives no price.
+- **Acceptance:** the anchors with quotations, pages and tiers, and the nzimbu's notes corrected.
