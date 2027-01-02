@@ -22,7 +22,8 @@ Copyright 2017 IBM Corp. with Reserved Font Name "Plex": derived.woff2, made fro
 
 Subsets of Noto Sans: currency-signs.woff2 (U+20A0-20C0, latin-greek-cyrillic) and
 signs-*.woff2 (one currency sign each, from the script named; signs-armenian.woff2 holds
-U+0532, U+0550, U+0562, U+056B, U+056C, U+0578, U+057C, U+0582 and U+058F, signs-georgian.woff2
+U+0532, U+0550, U+0561, U+0562, U+0564, U+056B, U+056C, U+0574, U+0578, U+057C, U+0580, U+0582
+and U+058F, signs-georgian.woff2
 U+10D0, U+10DB and U+10DC; signs-latin.woff2 holds
 U+0292 and U+2114, latin-greek-cyrillic; signs-symbols-2.woff2 holds
 U+1017B, U+1018E, U+10196 and U+2609 from Noto Sans Symbols 2, signs-geometric.woff2 U+25CE from the same, signs-symbols.woff2 U+263D from

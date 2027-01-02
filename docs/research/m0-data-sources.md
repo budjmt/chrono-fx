@@ -3142,7 +3142,8 @@ notes), which need a decision on scope (spec §2).
 
 - **The English penny (`X-XEP`) shows `đ.`**, after the amount, from the Pipe Roll of 1170–71 as printed by the Pipe Roll Society
   (vol. 16, 1893, p. 31; out of copyright; page image read). It is an edition, not the manuscript, and one roll stands for 765–1208. The
-  denier stays without a sign: its best example comes from a later copy.
+  denier stays without a sign: its best example comes from a later copy. (Since 2027-01-02 it has the word
+  `denarii`; see R-057.)
 - **Turkey's prices in 1918 go from B to D.** They are 9.3 times those of 1914 here (Clio Infra), and 18.0 times in Pamuk's index for
   Istanbul (table 1.1, p. 7; 5,536.57 ÷ 307.59, derived). The value is unchanged until the years after are checked (R-151).
 - **Clio Infra has no silver-content dataset.** Its index (doi:10.34894/G7NZ87) has only the two exchange-rate files and "Gold Standard"

@@ -4905,6 +4905,32 @@ Looked for and not found: **Hejaz and Nejd riyal (X-SAN)**: Umm al-Qura (Mecca; 
 "tremisse" in full. Nothing usable for X-HNR, X-DZB, X-HUA or X-XKH in the books tried. Lead: the Crimean khans' letters
 (`vivasss_mail_1864_201809`, page images only) for the Crimean akçe (X-UAC).
 
+**2027-01-02 by Claude Code (fourteenth pass): nineteen more signs.** 81 of 869 currencies still have no sign. Each was read on the
+page image. Three are short forms; fifteen are the word itself, as nothing shorter was found.
+
+- **Short forms:** Norwegian penny (X-NOP) `den.`, the papal collectors' accounts, 1327; Parthian drachm (X-XPA) `δρ.`, a Greek deed
+  of sale from Avroman in Kurdistan, November 88 BCE; Brabant groot (X-BEB) `gr.`, a deed of Lier, 1500.
+- **Words on the money:** Umayyad dirham (X-XDH) and dirham of Córdoba (X-XCO) `درهم`; Almoravid dinar (X-XAM) `دينار`; Bukharan
+  tenga (X-UZB) `تنگه`, on a note of 1918 that says it again in Russian. The Córdoba coin is of 767, five years before the app's first value.
+- **Words in texts:** Almohad (X-XAK) and Hafsid and Marinid dinar (X-XHF) `دينار`; Ilkhanid dinar (X-XIK) `دینار`; Moroccan mithqal
+  (X-MAM) `مثقال` and falus (X-MAF) `فلوس`; Aceh mas (X-IDM) `امس`; Cilician tram (X-AMT) `դրամ`; medieval Serbian dinar (X-RSM) `динар`,
+  King Milutin's letter of 1320 ("динаре"); Crusader bezant (X-XCB) `besans`; Visigothic tremissis (X-XVT) `tremisse`, slate 102;
+  Frankish denier (X-XFD) `denarii`, the polyptych of Saint-Germain, whose edition may spell out what the manuscript shortens.
+- **Sulu cotton cloth (X-PHK) 🧵**, as the other cloth moneys have.
+
+signs-armenian gained դ, ր, ա and մ for the tram.
+
+Read and not used: **Eastern Karakhanid dirham (X-XEK)**: BM Oriental Coins II, no. 432 has "هذا الدرهم", but it was struck at Bukhara in 1003, 43 years before
+the app's first year and in the western lands. **Alexander's drachma (X-XAL)**: "ἀργυρίου Ἀλεξανδρείου δραχμάς" in OGIS 326, from about
+152 BCE, long after 291 BCE. **Trinidad dollar**: the Treasurer's account of 1803 heads its columns "dol. bits." (Fullarton,
+A statement, letters, and documents, 1804, p. 37). **Mahdist riyal (X-SDM)**: Shuqayr (1903) has "ريال", but he wrote in Egypt after the event.
+**Transferable rouble (X-TRR)**: "TRbl" is from West German papers; the Czechoslovak and Polish ones write it in full.
+**Hejaz and Nejd riyal (X-SAN)**: no. 40 of Umm al-Qura (October 1925) has none on its first page or the lower half of its last; the early issues are items
+`UmAlquraNewspaper_0NN`, and their text layers are poor.
+
+Leads: Carthage's tariffs for the Carthaginian shekel (X-TNC), the Nasik and Nanaghat inscriptions for the kārṣāpaṇas (X-XWS, X-INA), and
+Lycian and South Arabian inscriptions (X-XLC, X-YES) would each need a new small font. The other Umm al-Qura issues of 1925–27 are unread.
+
 <a id="r-058"></a>
 
 ### R-058 · Pre-decimal subdivisions and former country names
@@ -4959,7 +4985,8 @@ corrected (commit `R-059: …`).
   Volumes 25 and 26 are no evidence: they are spelled out, and rule 3 of vol. 26 sets "L. s. d." in italic.
 - **The Frankish denier (`X-XFD`) stays without a sign.** The best example found, "den. xxv" in the polyptych of
   Saint-Remi (Guérard, _Polyptyque de l'abbé Irminon_, 1844, appendix, p. 288), is printed from Du Chesne's later copy, so the
-  abbreviation may be the copyist's. Others are later than 877, where the denier ends.
+  abbreviation may be the copyist's. Others are later than 877, where the denier ends. (Since 2027-01-02 it has the word
+  `denarii`, from the polyptych of Saint-Germain: R-057, fourteenth pass.)
 - **The Venetian ducat** keeps `duc.`, from Pacioli (1494). No witness was found for `Dꝭ`, and the later hash-like sign rests on
   German printed lists of 1795 and 1848: both dropped.
 

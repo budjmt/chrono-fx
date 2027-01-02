@@ -145,7 +145,8 @@
 	font-display: swap;
 	font-weight: 100 900;
 	src: url('../assets/fonts/signs-armenian.woff2') format('woff2');
-	unicode-range: U+0532, U+0550, U+0562, U+056B-056C, U+0578, U+057C, U+0582, U+058F;
+	unicode-range:
+		U+0532, U+0550, U+0561-0562, U+0564, U+056B-056C, U+0574, U+0578, U+057C, U+0580, U+0582, U+058F;
 }
 /* Georgia's rouble of 1919–23, მან, from Noto Sans Georgian. */
 @font-face {

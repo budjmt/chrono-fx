@@ -19626,6 +19626,186 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		)
 	},
 	// R-057
+	'X-NOP': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Munch (ed.), Pavelige Nuntiers Regnskabs- og Dagböger (Christiania, 1864), p. 49, accounts of 1327',
+			'https://archive.org/details/paveligenuntier00nuncgoog/page/n61',
+			'marche .iij. vncie .xiiij. den. monete Noricane'
+		)
+	},
+	// R-057
+	'X-XPA': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Minns, Parchments of the Parthian Period from Avroman in Kurdistan (Journal of Hellenic Studies 35, 1915), p. 28, parchment I, line 30',
+			'https://archive.org/details/ParchmentsOfTheParthianPeriodFromAvromanInKurdistan/page/n13',
+			'ἐνβάθρου δρ. α´'
+		)
+	},
+	// R-057
+	'X-XCB': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Livre des Assises de la Cour des Bourgeois, in Beugnot (ed.), Assises de Jérusalem, vol. 2 (Paris, 1843), p. 43',
+			'https://archive.org/details/AssisesDeJerusalemBeugnotVol2/page/n128',
+			'xx. besans ou c. por porter sur mer'
+		)
+	},
+	// R-057
+	'X-IDM': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Adat Atjeh, facsimile, ed. Drewes and Voorhoeve (The Hague, 1958), manuscript p. 129',
+			'https://archive.org/details/oapen-20.500.12657-32297/page/n175',
+			'امفت امس'
+		)
+	},
+	// R-057
+	'X-XAM': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Lavoix, Catalogue des monnaies musulmanes de la Bibliothèque nationale: Espagne et Afrique (Paris, 1891), p. 202, no. 516',
+			'https://archive.org/details/p1cataloguedesmo02bibluoft/page/n259',
+			'ضرب هذ الدينار باغمات'
+		)
+	},
+	// R-057
+	'X-XCO': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Lavoix, Catalogue des monnaies musulmanes de la Bibliothèque nationale: Espagne et Afrique (Paris, 1891), p. 2, no. 1',
+			'https://archive.org/details/p1cataloguedesmo02bibluoft/page/n59',
+			'بسم الله ضرب هذا الدرهم بالاندلس'
+		)
+	},
+	// R-057
+	'X-XDH': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Lavoix, Catalogue des monnaies musulmanes de la Bibliothèque nationale: Khalifes orientaux (Paris, 1887), p. 61, no. 172',
+			'https://archive.org/details/cataloguedesmon02antigoog/page/n127',
+			'بسم الله ضرب هذا الدرهم'
+		)
+	},
+	// R-057
+	'X-XAK': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'al-Marrakushi, al-Muʿjib fi talkhis akhbar al-Maghrib (written 1224; Cairo, 1949), p. 287',
+			'https://archive.org/details/1949_20210309/page/n312',
+			'وأجرى له ثلاثين ديناراً في كل يوم'
+		)
+	},
+	// R-057
+	'X-XHF': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Ibn Marzuq, al-Musnad al-sahih al-hasan (written 1371), p. 192',
+			'https://archive.org/details/al-musnad-by-ibn-marzuq-al-tilimsani./page/n191',
+			'اثنا عشر ألف دينار'
+		)
+	},
+	// R-057
+	'X-XIK': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Hamdallah Mustawfi, Nuzhat al-qulub (written 1340), ed. Le Strange (Leiden, 1915), p. 42',
+			'https://archive.org/details/20260224_20260224_0714/page/n44',
+			'نه تومان و چهار هزار دینار است'
+		)
+	},
+	// R-057
+	'X-MAM': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'al-Nasiri, Kitab al-istiqsa, vol. 4 (Cairo, 1312 AH / 1894), p. 46',
+			'https://archive.org/details/AAlexandrina-051995/page/n54',
+			'ورأس البقر من المثقال الى المثقالين'
+		)
+	},
+	// R-057
+	'X-MAF': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'al-Nasiri, Kitab al-istiqsa, vol. 4 (Cairo, 1312 AH / 1894), p. 254',
+			'https://archive.org/details/AAlexandrina-051995/page/n262',
+			'فلوس النحاس بمراكش'
+		)
+	},
+	// R-057
+	'X-AMT': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Assises d’Antioche, in the Armenian of Sempad the Constable (before 1276; Venice, 1876), p. 57',
+			'https://archive.org/details/assisesdantioche00sempuoft/page/n84',
+			'որ է նոր դրամ ԽԴ'
+		)
+	},
+	// R-057
+	'X-RSM': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Stojanović, Stare srpske povelje i pisma, vol. 1, part 1 (Belgrade, 1929), p. 39, no. 43',
+			'https://archive.org/details/StareSrpskePoveljeIPismaKnjigaIBeogradSremskiKarlovci1929/page/n29',
+			'даите ми добрѣ динаре'
+		)
+	},
+	// R-057
+	'X-BEB': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Deed of Lier, 1500, in Académie royale d’archéologie de Belgique, Bulletin (1908), p. 274',
+			'https://archive.org/details/bulletin1908acad/page/n291',
+			'op xx gr. brab. der Augustinen te Mechelen'
+		)
+	},
+	// R-057
+	'X-XVT': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Velázquez Soriano, Las pizarras visigodas: edición crítica y estudio (Murcia, 1989), p. 308, slate 102',
+			'https://archive.org/details/las-pizarras-visigodas-edicion-critica-y-estudio/page/n300',
+			'[ua]liente tremisse unu'
+		)
+	},
+	// R-057
+	'X-XFD': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Longnon (ed.), Polyptyque de l’abbaye de Saint-Germain des Prés (written in the 820s), part 1, Texte (Paris, 1886), p. 199',
+			'https://archive.org/details/polyptyquedelab01longgoog/page/n207',
+			'ex quibus exeunt xii denarii'
+		)
+	},
+	// R-057
+	'X-UZB': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Note of 5,000 tenga of the emirate of Bukhara, 1337 AH (1918), photograph on Wikimedia Commons',
+			'https://commons.wikimedia.org/wiki/File:5000_Tengas_-_Emir_Sayyid_Abdul_Akhad_Bahadur_Khan_(1918)_02.jpg',
+			'پنج هزار تنگه'
+		)
+	},
+	// R-057
 	'X-MMS': {
 		position: 'after',
 		space: true,
@@ -22198,6 +22378,7 @@ export const PICTOGRAPHS: Record<string, string> = {
 	'X-MXH': '🪓',
 	'X-MXQ': '🧵',
 	'X-NGK': '🧵',
+	'X-PHK': '🧵',
 	'X-SNG': '🧵',
 	'X-TDT': '🧵',
 	'X-USB': '📿',
@@ -22760,6 +22941,186 @@ export const CITED_SYMBOLS: Record<
 			'ثلاثون أشرفيا'
 		),
 		note: 'The word itself, after the number: the sultan paid each mamluk “thirty ashrafis”. No shorter sign was found.'
+	},
+	// R-057
+	'X-NOP': {
+		symbol: 'den.',
+		cite: read(
+			'Munch (ed.), Pavelige Nuntiers Regnskabs- og Dagböger (Christiania, 1864), p. 49, accounts of 1327',
+			'https://archive.org/details/paveligenuntier00nuncgoog/page/n61',
+			'marche .iij. vncie .xiiij. den. monete Noricane'
+		),
+		note: 'From denarii, in the accounts the papal collectors kept in Norway: “3 marks, … ounces, 14 pennies of Norwegian money”.'
+	},
+	// R-057
+	'X-XPA': {
+		symbol: 'δρ.',
+		cite: read(
+			'Minns, Parchments of the Parthian Period from Avroman in Kurdistan (Journal of Hellenic Studies 35, 1915), p. 28, parchment I, line 30',
+			'https://archive.org/details/ParchmentsOfTheParthianPeriodFromAvromanInKurdistan/page/n13',
+			'ἐνβάθρου δρ. α´'
+		),
+		note: 'From δραχμή, in a deed of sale written in Greek in Kurdistan in November 88 BCE: one drachm. The same deed has the word in full, “thirty drachms”.'
+	},
+	// R-057
+	'X-XCB': {
+		symbol: 'besans',
+		cite: read(
+			'Livre des Assises de la Cour des Bourgeois, in Beugnot (ed.), Assises de Jérusalem, vol. 2 (Paris, 1843), p. 43',
+			'https://archive.org/details/AssisesDeJerusalemBeugnotVol2/page/n128',
+			'xx. besans ou c. por porter sur mer'
+		),
+		note: 'The word itself, in the law book of the kingdom’s burgess court: “20 bezants, or 100, to carry over the sea”. No shorter sign was found.'
+	},
+	// R-057
+	'X-IDM': {
+		symbol: 'امس',
+		cite: read(
+			'Adat Atjeh, facsimile, ed. Drewes and Voorhoeve (The Hague, 1958), manuscript p. 129',
+			'https://archive.org/details/oapen-20.500.12657-32297/page/n175',
+			'امفت امس'
+		),
+		note: 'The word itself, in the harbour dues of Aceh: “four mas”. The manuscript copies the court’s registers and was finished about 1815. No shorter sign was found.'
+	},
+	// R-057
+	'X-XAM': {
+		symbol: 'دينار',
+		cite: read(
+			'Lavoix, Catalogue des monnaies musulmanes de la Bibliothèque nationale: Espagne et Afrique (Paris, 1891), p. 202, no. 516',
+			'https://archive.org/details/p1cataloguedesmo02bibluoft/page/n259',
+			'ضرب هذ الدينار باغمات'
+		),
+		note: 'The word itself, on the coin: “this dinar was struck at Aghmat”, 487 AH (1094), under Yusuf ibn Tashfin. No shorter sign was found.'
+	},
+	// R-057
+	'X-XCO': {
+		symbol: 'درهم',
+		cite: read(
+			'Lavoix, Catalogue des monnaies musulmanes de la Bibliothèque nationale: Espagne et Afrique (Paris, 1891), p. 2, no. 1',
+			'https://archive.org/details/p1cataloguedesmo02bibluoft/page/n59',
+			'بسم الله ضرب هذا الدرهم بالاندلس'
+		),
+		note: 'The word itself, on the coin: “in the name of God, this dirham was struck in al-Andalus”, 150 AH (767), under the first emir of Córdoba and five years before the app’s first value. No shorter sign was found.'
+	},
+	// R-057
+	'X-XDH': {
+		symbol: 'درهم',
+		cite: read(
+			'Lavoix, Catalogue des monnaies musulmanes de la Bibliothèque nationale: Khalifes orientaux (Paris, 1887), p. 61, no. 172',
+			'https://archive.org/details/cataloguedesmon02antigoog/page/n127',
+			'بسم الله ضرب هذا الدرهم'
+		),
+		note: 'The word itself, on the coin: “in the name of God, this dirham was struck”, 79 AH (698), the first year of the reformed silver. No shorter sign was found.'
+	},
+	// R-057
+	'X-XAK': {
+		symbol: 'دينار',
+		cite: read(
+			'al-Marrakushi, al-Muʿjib fi talkhis akhbar al-Maghrib (written 1224; Cairo, 1949), p. 287',
+			'https://archive.org/details/1949_20210309/page/n312',
+			'وأجرى له ثلاثين ديناراً في كل يوم'
+		),
+		note: 'The word itself, of the hospital at Marrakesh: “he assigned it thirty dinars a day”. No shorter sign was found.'
+	},
+	// R-057
+	'X-XHF': {
+		symbol: 'دينار',
+		cite: read(
+			'Ibn Marzuq, al-Musnad al-sahih al-hasan (written 1371), p. 192',
+			'https://archive.org/details/al-musnad-by-ibn-marzuq-al-tilimsani./page/n191',
+			'اثنا عشر ألف دينار'
+		),
+		note: 'The word itself: “twelve thousand dinars”, given to the poor of Tlemcen by a Marinid sultan. No shorter sign was found.'
+	},
+	// R-057
+	'X-XIK': {
+		symbol: 'دینار',
+		cite: read(
+			'Hamdallah Mustawfi, Nuzhat al-qulub (written 1340), ed. Le Strange (Leiden, 1915), p. 42',
+			'https://archive.org/details/20260224_20260224_0714/page/n44',
+			'نه تومان و چهار هزار دینار است'
+		),
+		note: 'The word itself, in a survey of the Ilkhans’ revenues: “nine tumans and four thousand dinars”. No shorter sign was found.'
+	},
+	// R-057
+	'X-MAM': {
+		symbol: 'مثقال',
+		cite: read(
+			'al-Nasiri, Kitab al-istiqsa, vol. 4 (Cairo, 1312 AH / 1894), p. 46',
+			'https://archive.org/details/AAlexandrina-051995/page/n54',
+			'ورأس البقر من المثقال الى المثقالين'
+		),
+		note: 'The word itself, in prices of the reign of Mulay Ismaʿil: “a head of cattle, from one mithqal to two”. No shorter sign was found.'
+	},
+	// R-057
+	'X-MAF': {
+		symbol: 'فلوس',
+		cite: read(
+			'al-Nasiri, Kitab al-istiqsa, vol. 4 (Cairo, 1312 AH / 1894), p. 254',
+			'https://archive.org/details/AAlexandrina-051995/page/n262',
+			'فلوس النحاس بمراكش'
+		),
+		note: 'The word itself: “the copper falus in Marrakesh”. No shorter sign was found.'
+	},
+	// R-057
+	'X-AMT': {
+		symbol: 'դրամ',
+		cite: read(
+			'Assises d’Antioche, in the Armenian of Sempad the Constable (before 1276; Venice, 1876), p. 57',
+			'https://archive.org/details/assisesdantioche00sempuoft/page/n84',
+			'որ է նոր դրամ ԽԴ'
+		),
+		note: 'The word itself, in the law book used in Cilician Armenia: “which is 44 new trams”. No shorter sign was found.'
+	},
+	// R-057
+	'X-RSM': {
+		symbol: 'динар',
+		cite: read(
+			'Stojanović, Stare srpske povelje i pisma, vol. 1, part 1 (Belgrade, 1929), p. 39, no. 43',
+			'https://archive.org/details/StareSrpskePoveljeIPismaKnjigaIBeogradSremskiKarlovci1929/page/n29',
+			'даите ми добрѣ динаре'
+		),
+		note: 'The word itself, in a letter of King Stefan Uroš II Milutin to Dubrovnik, 1320: “give me good dinars”. No shorter sign was found.'
+	},
+	// R-057
+	'X-BEB': {
+		symbol: 'gr.',
+		cite: read(
+			'Deed of Lier, 1500, in Académie royale d’archéologie de Belgique, Bulletin (1908), p. 274',
+			'https://archive.org/details/bulletin1908acad/page/n291',
+			'op xx gr. brab. der Augustinen te Mechelen'
+		),
+		note: 'From groten, in a deed of sale registered at Lier in Brabant: a yearly rent of 20 Brabant groten.'
+	},
+	// R-057
+	'X-XVT': {
+		symbol: 'tremisse',
+		cite: read(
+			'Velázquez Soriano, Las pizarras visigodas: edición crítica y estudio (Murcia, 1989), p. 308, slate 102',
+			'https://archive.org/details/las-pizarras-visigodas-edicion-critica-y-estudio/page/n300',
+			'[ua]liente tremisse unu'
+		),
+		note: 'The word itself, scratched on a slate of the late seventh century: “worth one tremisse”. No shorter sign was found.'
+	},
+	// R-057
+	'X-XFD': {
+		symbol: 'denarii',
+		cite: read(
+			'Longnon (ed.), Polyptyque de l’abbaye de Saint-Germain des Prés (written in the 820s), part 1, Texte (Paris, 1886), p. 199',
+			'https://archive.org/details/polyptyquedelab01longgoog/page/n207',
+			'ex quibus exeunt xii denarii'
+		),
+		note: 'The word itself, in the abbey’s survey of its estates: “from which come 12 deniers”. No shorter sign was found; the edition may spell out what the manuscript shortens.'
+	},
+	// R-057
+	'X-UZB': {
+		symbol: 'تنگه',
+		cite: read(
+			'Note of 5,000 tenga of the emirate of Bukhara, 1337 AH (1918), photograph on Wikimedia Commons',
+			'https://commons.wikimedia.org/wiki/File:5000_Tengas_-_Emir_Sayyid_Abdul_Akhad_Bahadur_Khan_(1918)_02.jpg',
+			'پنج هزار تنگه'
+		),
+		note: 'The word itself, on Bukhara’s own paper money: “five thousand tenga”, repeated on the note in Russian. No shorter sign was found.'
 	},
 	// R-057
 	'X-MMS': {
