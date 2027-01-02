@@ -8501,7 +8501,7 @@ P3 · Suited to: any · Origin: user questions of 2026-12-31 · No brief
 **Dead ends, and what would settle each:**
 
 - **Caria's dynasts:** the tetradrachm is in, as `X-XHE` (392–334 BCE), D, with its silver estimated. An analysis of any of these coins would settle it. [Caunus's stater](m0-data-sources.md#three-dead-ends-tried-again-2027-01-01-r-182-r-184) is in too, as `X-XKN` (490–390 BCE), C, by an analysis of the city's small coins.
-- **Lycia:** weights and years, but no measured silver, so no currency. A second search found none. Kraay and Emeleus (1962) wasn't read.
+- **Lycia:** the stater is in, as `X-XLC` (520–362 BCE), D, with its silver estimated. Three searches found no analysis. One of any Lycian coin would settle it. Kraay and Emeleus (1962) wasn't read.
 
 ### R-183 · Rates and prices for 2026, now that it has ended
 

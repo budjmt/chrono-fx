@@ -2681,6 +2681,17 @@ export const HISTORIES: History[] = [
 		excerpts: [en(TARSUS_EGYPT)]
 	},
 	{
+		id: 'X-XLC',
+		excerpts: [
+			en(
+				doc('head-1911-lycia', [
+					'Although the majority of the early coins represent individual dynasts, it is clear that there existed some sort of federation between these rulers, more or less under Persian suzerainty.',
+					'The abundant coinage testifies to the great prosperity of the country in the fifth and fourth centuries B.C.'
+				])
+			)
+		]
+	},
+	{
 		id: 'X-XKN',
 		excerpts: [
 			en(

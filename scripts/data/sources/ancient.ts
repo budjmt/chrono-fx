@@ -1992,6 +1992,33 @@ export const ANCIENT: Currency[] = [
 		metal: 'XAG'
 	},
 	{
+		id: 'X-XLC',
+		name: 'Lycian stater',
+		aliases: [
+			'stater',
+			'Lycia',
+			'Lykia',
+			'Xanthus',
+			'Kuprlli',
+			'Kherei',
+			'Kheriga',
+			'Erbbina',
+			'Mithrapata',
+			'Pericles of Limyra',
+			'Perikle',
+			'triskeles',
+			'Achaemenid'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// The silver of Lycia's dynasts (R-182), from about 520 BCE until Mausolus of Caria took the country, 362.
+		validFrom: -519,
+		validTo: -361,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
 		id: 'X-XKN',
 		name: 'Caunus stater',
 		aliases: ['stater', 'Kaunos', 'Kbid', 'Caria', 'Karia', 'Iris'],
@@ -15201,6 +15228,84 @@ const CARIAN_STANDARDS: Standard[] = [
 		)
 	])
 ];
+const MORKHOLM = read(
+	'Mørkholm, O. (1964). The Classification of Lycian Coins before Alexander the Great. Jahrbuch für Numismatik und Geldgeschichte, 14, abstract',
+	'https://bngev.de/en/publikationen/archiv/1964/m-rkholm-classification-lycian-coins-before-alexander',
+	'comparison with staters bearing city names places the light standard of about 8.10 to 8.60 g in western Lycia and the heavy one of about 9.50 to 10.00 g at Antiphellos'
+);
+/**
+ * No Lycian coin's silver is known to have been measured, so D throughout (R-182). It is taken between that of
+ * Caunus, on Lycia's border, and that of the Persian siglos, 97–98% in the same years. Two weights were in use.
+ */
+const LYCIAN_FINENESS = 0.98;
+const lycian = (
+	years: [Year, Year],
+	which: string,
+	grams: number,
+	[low, high]: [number, number],
+	cites: Citation[]
+): Standard => ({
+	years,
+	grams: grams * LYCIAN_FINENESS,
+	low: low * 0.95,
+	high: high * 0.9962,
+	tier: 'D',
+	how: `${which}. No analysis of Lycia’s silver is known. Coins of Caunus, on its border, had about 98.9%, and the Persian siglos 97–98%. At 98%: ${(grams * LYCIAN_FINENESS).toFixed(1)} g of silver (derived). The west of the country struck lighter staters, of 8.1–8.6 g, than the south, of 9.5–10 g.`,
+	cites: [...cites, MORKHOLM, CAUNUS_ANALYSED, SIGLOS],
+	source: 'silver-lycia'
+});
+const LYCIAN_STANDARDS: Standard[] = [
+	lycian(
+		[-519, -480],
+		'The first staters, with a boar: 9.10 g, the median of 120 coins',
+		9.1,
+		[8.1, 9.5],
+		[
+			SILVER_MEDIAN(
+				'Lycia (uncertain mint), silver, staters (forepart of boar/incuse square) (520-480 BCE)',
+				'9.10'
+			)
+		]
+	),
+	lycian(
+		[-479, -425],
+		'Struck for Kuprlli and others: 9.50 g, the median of 77 of his coins',
+		9.5,
+		[8.1, 10],
+		[
+			SILVER_MEDIAN(
+				'Lycia (uncertain mint) (Kuprlli), silver, staters (various types/triskeles) (450-425 BCE)',
+				'9.50'
+			),
+			doc('head-1911-lycia', 'Kubernis (?). Class I. Circ. B.C. 480-450.')
+		]
+	),
+	lycian(
+		[-424, -389],
+		'Struck for Kherei and Erbbina in the west: 8.40 g, the median of 20 of Kherei’s coins',
+		8.4,
+		[8.1, 10],
+		[
+			SILVER_MEDIAN(
+				'Lycia (uncertain mint) (Kherei), silver, staters (Athena/satrap) (425-400 BCE)',
+				'8.40'
+			),
+			SILVER_MEDIAN('Telmessus (Erbbina), silver, staters (Athena/Heracles) (410-390 BCE)', '8.20')
+		]
+	),
+	lycian(
+		[-388, -361],
+		'The last dynasts, Mithrapata and Perikle, on the heavier weight: about 9.75 g, the middle of 9.5–10',
+		9.75,
+		[9.5, 10],
+		[
+			doc('head-1911-lycia', [
+				'The coinage doubtless ended with the acquisition of Lycia by Mausolus in 362 B.C.',
+				'but conforms more rigidly to the Babylonic standard'
+			])
+		]
+	)
+];
 /** Nunn's review of Elayi, Barrandon and Elayi (2008), who analysed 39 coins of Tyre. */
 const TYRE_ANALYSED = read(
 	'Nunn, A. (2011). Review of Elayi and others, The Change of Standard of Tyrian Silver Coinage (Numismatic Chronicle, 168, 2008, 15–20). Abstracta Iranica, 31, document 42',
@@ -18268,6 +18373,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XLS', hub: 'XAG', reach: 0, anchors: anchorsOf(LYDIAN_SILVER) },
 	{ id: 'X-XPS', hub: 'XAG', reach: 0, anchors: anchorsOf(SIGLOS_STANDARDS) },
 	{ id: 'X-XCI', hub: 'XAG', reach: 0, anchors: anchorsOf(TARSUS_STANDARDS) },
+	{ id: 'X-XLC', hub: 'XAG', reach: 0, anchors: anchorsOf(LYCIAN_STANDARDS) },
 	{ id: 'X-XKN', hub: 'XAG', reach: 0, anchors: anchorsOf(CAUNUS_STANDARDS) },
 	{ id: 'X-XHE', hub: 'XAG', reach: 0, anchors: anchorsOf(CARIAN_STANDARDS) },
 	{ id: 'X-XTP', hub: 'XAG', reach: 0, anchors: anchorsOf(EARLY_TYRE_STANDARDS) },

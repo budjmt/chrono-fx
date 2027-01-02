@@ -1129,6 +1129,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-XBY': ['LB'], // Byblos (R-184)
 	'X-XAW': ['SY'], // Arwad (R-184)
 	'X-XCI': ['TR'], // the Persian governors' silver at Tarsus, in southern Turkey (R-182)
+	'X-XLC': ['TR'], // Lycia, in south-western Turkey (R-182)
 	'X-XKN': ['TR'], // Caunus, in south-western Turkey (R-182)
 	'X-XHE': ['TR'], // Caria (R-182)
 	'X-XPS': ['IR', 'TR', 'IQ', 'EG'], // the Achaemenid empire, as the daric
@@ -1315,6 +1316,7 @@ export const PLACES: Record<string, string[]> = {
 	'X-XLY': ['Lydia'],
 	'X-XLS': ['Lydia'],
 	'X-XCI': ['Tarsus', 'Cilicia'],
+	'X-XLC': ['Lycia'],
 	'X-XKN': ['Caunus', 'Caria'],
 	'X-XHE': ['Caria', 'Halicarnassus'],
 	'X-XTP': ['Tyre'],
@@ -7855,6 +7857,12 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		file: 'Monnaie - Sicle, argent, Arados (Arwad), Phénicie - btv1b10322867f (1 of 2).jpg',
 		shape: 'coin',
 		alt: 'Shekel of Arwad, 4th century BCE: the bearded head of a god in a laurel wreath (Bibliothèque nationale de France)'
+	},
+	'X-XLC': {
+		file: 'DYNASTS of LYCIA. Kuprilli. Circa 480-440 BC.jpg',
+		shape: 'coin',
+		crop: { x: 0.5, y: 0, width: 0.5, height: 1 },
+		alt: 'Silver stater of Kuprlli of Lycia, about 480–440 BCE: a triskeles, three curved arms about a ring, in a dotted square with his name (CNG)'
 	},
 	'X-XKN': {
 		file: 'CARIA, Kaunos. Circa 470-450 BC.jpg',

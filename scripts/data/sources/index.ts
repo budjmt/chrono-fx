@@ -7324,6 +7324,23 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2027-01-01'
 		}
 	},
+	'silver-lycia': {
+		id: 'silver-lycia',
+		name: 'The KBR’s SILVER database and O. Mørkholm (1964): the staters of Lycia',
+		url: 'https://bngev.de/en/publikationen/archiv/1964/m-rkholm-classification-lycian-coins-before-alexander',
+		license: 'SILVER: CC BY 4.0; Mørkholm: figures cited as facts',
+		ref: {
+			type: 'article',
+			author: 'Mørkholm, O.',
+			date: '1964',
+			title: 'The Classification of Lycian Coins before Alexander the Great',
+			container: 'Jahrbuch für Numismatik und Geldgeschichte',
+			volume: '14',
+			detail: 'abstract, for the two weights; median weights from SILVER (KBR, Brussels)',
+			url: 'https://bngev.de/en/publikationen/archiv/1964/m-rkholm-classification-lycian-coins-before-alexander',
+			retrieved: '2027-01-01'
+		}
+	},
 	'petac-2011': {
 		id: 'petac-2011',
 		name: 'Petac, Niculescu and Georgescu (2011): the fineness of Persian silver coins',

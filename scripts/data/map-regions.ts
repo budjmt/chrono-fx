@@ -432,6 +432,7 @@ export const REGIONS: Record<CurrencyId, string[]> = {
 	'X-XAW': ['SY-TA'],
 	'X-DEY': ['DE-NI', 'DE-NW', 'DE-ST'], // R-181: about the old Saxons' land, most of it
 	'X-XCI': [CILICIA], // R-182: how far beyond Tarsus the governors' coin went isn't known
+	'X-XLC': ['TR-07', 'TR-48'], // R-182: Lycia was the coast of today's Antalya and the east of Muğla
 	'X-XKN': ['TR-48'], // R-182: Caunus is by today's Dalyan, in Muğla; Caria was about Muğla and Aydın
 	'X-XHE': ['TR-48', 'TR-09'],
 	'X-PYH': ['AR-W'], // Corrientes, with all Paraguay (ALSO)

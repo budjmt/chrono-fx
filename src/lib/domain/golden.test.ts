@@ -6362,8 +6362,12 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(run(1, 'X-XCI', -350, 'X-XPS', -350, 'cti')), 2, 0.05);
 		for (const year of [-386, -332])
 			expect(run(1, 'X-XCI', year, 'XAG', year, 'cti').ok).toBe(false);
-		// Caria (R-182): Caunus's stater by its small coins' silver, and the dynasts' tetradrachm by an estimate.
+		// Lycia and Caria (R-182): Lycia's stater by an estimate, Caunus's stater by its small coins' silver, and the dynasts' tetradrachm by an estimate.
 		for (const [id, year, grams, tier] of [
+			['X-XLC', -500, 9.1 * 0.98, 'D'],
+			['X-XLC', -440, 9.5 * 0.98, 'D'],
+			['X-XLC', -410, 8.4 * 0.98, 'D'],
+			['X-XLC', -370, 9.75 * 0.98, 'D'],
 			['X-XKN', -450, 11.6 * 0.9885, 'C'],
 			['X-XHE', -385, 14.5 * 0.96, 'D'],
 			['X-XHE', -355, 15.2 * 0.96, 'D'],
@@ -6372,6 +6376,7 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 			near(g(id, year, 'XAG'), grams, 1e-5);
 			expect(run(1, id, year, 'XAG', year, 'cti'), `${id} ${year}`).toMatchObject({ tier });
 		}
+		expect(run(1, 'X-XLC', -355, 'XAG', -355, 'cti').ok).toBe(false);
 		expect(run(1, 'X-XKN', -380, 'XAG', -380, 'cti').ok).toBe(false);
 		expect(run(1, 'X-XHE', -331, 'XAG', -331, 'cti').ok).toBe(false);
 		// Tyre and Sidon under Persia (R-184): debased, then lighter and nearly pure.

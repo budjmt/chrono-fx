@@ -2310,6 +2310,12 @@ export const CONTEXT: Record<
 		context:
 			'The silver of Caria, by median weight. The stater of Caunus, 490–390 BCE: C, as eleven small coins of the city were analysed, at about 98.9% silver, but no stater was. The tetradrachm of Hecatomnus, Mausolus and their heirs, 392–334 BCE: D, as no analysis of it is known; 96% is taken, between Caunus’s silver and that of other Persian governors.'
 	},
+	'silver-lycia': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The silver stater of Lycia’s dynasts, 520–362 BCE, by median weight, 8.4 to 9.75 g. D throughout: no analysis of its silver is known, and 98% is taken from the coins of Caunus next door and the Persian siglos. Two weights were in use at once, so the range is wide.'
+	},
 	'petac-2011': {
 		group: 'fx',
 		tier: 'D',

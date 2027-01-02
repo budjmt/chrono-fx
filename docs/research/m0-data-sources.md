@@ -6288,7 +6288,7 @@ The open parts of both tasks. Two currencies were added and three values changed
 
 **Looked for and not found:**
 
-- **Caria and Lycia: no measured silver,** so no currency. (Caria was settled later the same day; [see below](#three-dead-ends-tried-again-2027-01-01-r-182-r-184).) Hammer (1907) has none, and searches for analyses found only later coins. The weights are known, as medians in SILVER:
+- **Caria and Lycia: no measured silver,** so no currency. (Both were added later the same day, by estimates where nothing is measured; [see below](#three-dead-ends-tried-again-2027-01-01-r-182-r-184).) Hammer (1907) has none, and searches for analyses found only later coins. The weights are known, as medians in SILVER:
 
   | Coin                                                        | Years (BCE) | Weight, g |
   | ----------------------------------------------------------- | ----------- | --------- |
@@ -6352,7 +6352,19 @@ The user supplied the three papers that Academia.edu keeps behind a check for ro
 - **Pictures** are coins of Caunus and of Mausolus, CC BY-SA 3.0, from Commons. The one Commons has for Hecatomnus is another kind of coin.
 - **The map** shows today's Muğla for Caunus, and Muğla and Aydın for Caria, dotted.
 
-**Lycia: nothing found.** [Bodzek (2024)](https://mnk.pl/wp-content/uploads/2026/05/NN-XIX-01-Bodzek.pdf), on a stater of Autophradates, gives a weight, 8.39 g, and no analysis.
+**Lycia: added by an estimate.** No analysis of a Lycian coin was found in three searches. [Bodzek (2024)](https://mnk.pl/wp-content/uploads/2026/05/NN-XIX-01-Bodzek.pdf), on a stater of Autophradates, and [Arslan (1999)](https://belleten.gov.tr/tam-metin/2493/eng), on a hoard of 19 staters, give weights only. As with Caria's dynasts, a labelled estimate is better than a gap, so the Lycian stater is in as `X-XLC`, D:
+
+| Years (BCE) | Coins                               | Weight, g | Silver at 98%, g (derived) |
+| ----------- | ----------------------------------- | --------- | -------------------------- |
+| 520–481     | With a boar                         | 9.10      | 8.9                        |
+| 480–426     | Kuprlli's, standing for others too  | 9.50      | 9.3                        |
+| 425–390     | Kherei's, in the west               | 8.40      | 8.2                        |
+| 389–362     | The last dynasts, on the heavy unit | 9.75      | 9.6                        |
+
+- **98%** lies between Caunus's 98.85%, on Lycia's border, and the siglos's 97–98%. The range is 95–99.6%.
+- **Two weights were in use at once:** 8.1–8.6 g in the west and 9.5–10 g at Antiphellos ([Mørkholm 1964](https://bngev.de/en/publikationen/archiv/1964/m-rkholm-classification-lycian-coins-before-alexander), abstract). The range covers both.
+- **The last years** take the middle of the heavy weight. [Head (1911)](https://snible.org/coins/hn/lycia.html), p. 692, says these coins keep to it. He also gives the end: Mausolus took Lycia in 362 BCE.
+- **The map** shows today's Antalya and Muğla, dotted.
 
 **Parthia before Mithridates I: nothing found.** Gordus's table has no coins of Arsaces I, Phriapatius or Phraates I. Its four under Arsaces II stay out, as before. The 98.65% in Caley's Table XXIX is a drachm of Alexander. The value stays D.
 

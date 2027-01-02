@@ -697,6 +697,20 @@ const SIDON_TAKEN_REF: Reference = {
 	retrieved: '2027-01-01'
 };
 
+/** Mausolus of Caria took Lycia, and its dynasts' coins ended (R-182). */
+const LYCIA_TAKEN = doc(
+	'head-1911-lycia',
+	'The coinage doubtless ended with the acquisition of Lycia by Mausolus in 362 B.C.'
+);
+const LYCIA_TAKEN_REF: Reference = {
+	type: 'book',
+	author: 'Head, B. V.',
+	date: '1911',
+	title: 'Historia Numorum: A Manual of Greek Numismatics',
+	detail: '2nd ed., pp. 688–693',
+	url: LYCIA_TAKEN.url!,
+	retrieved: '2027-01-01'
+};
 /** The coins of Caria's governors ended when Alexander took Halicarnassus (R-182). */
 const CARIA_TAKEN = doc('head-1911-caria', [
 	'this city rose to fame under the dynasts of Caria, Mausolus and his successors, from B.C. 367 until its destruction by Alexander, B.C. 334',
@@ -727,6 +741,13 @@ const PHOENICIA_TAKEN_REF: Reference = {
 };
 
 export const LINEAGE_SOURCES: Source[] = [
+	{
+		id: 'head-1911-lycia',
+		name: 'Head, Historia Numorum (1911) — Lycia',
+		url: LYCIA_TAKEN.url!,
+		license: 'Public domain',
+		ref: LYCIA_TAKEN_REF
+	},
 	{
 		id: 'head-1911-caria',
 		name: 'Head, Historia Numorum (1911) — Caria',
@@ -6175,6 +6196,14 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Kaunos', '2027-01-01'),
 		informational: true,
 		note: 'Caunus’s own staters end about 390 BCE. “After the Peace of Antalcidas in 387 BC, Kaunos again came under Persian rule”, as part of Caria, whose governors struck this coin. By silver, 13.9 g against 11.5 g, 1.21 staters to a tetradrachm (derived). Each converts by its own silver, not through this link.'
+	}),
+	link('X-XLC', 'X-XHE', '-0360', 1.53, 'D', {
+		source: 'head-1911-lycia',
+		citation: LYCIA_TAKEN.citation,
+		url: LYCIA_TAKEN.url,
+		ref: LYCIA_TAKEN_REF,
+		informational: true,
+		note: '“The coinage doubtless ended with the acquisition of Lycia by Mausolus in 362 B.C.”, whose own coin this was. By silver, about 14.6 g against 9.6 g, 1.53 staters to a tetradrachm (derived). Each converts by its own silver, not through this link.'
 	}),
 	link('X-XHE', 'X-XAL', '-0332', 0.299, 'D', {
 		source: 'head-1911-caria',
