@@ -2958,7 +2958,8 @@ reuse terms and a catalog start date stay open.
   - Scottish prices (Gibson and Smout: licence and access), so that Britain's needn't stand in. **Done
     2026-12-13** (commit `R-040: …`), by the user's decision: Fife's bear fiars, 1556–86 and 1619–1707, from
     Gibson and Smout's database (archived 1997; free with a reference to its URL), as economy `GB-SCT`, with
-    Britain's index in Scots money fitted between; see m0-data-sources. Gibson and Smout's book gives no steps for
+    Britain's index in Scots money fitted between; see m0-data-sources. Replaced on 2027-01-02 by a
+    basket from their book ([R-192](#r-192)). Gibson and Smout's book gives no steps for
     the pound Scots between 1560 and 1603 ("The exchange rate … fluctuated before the Union of Crowns"), so that
     item stays open.
 
@@ -8811,10 +8812,10 @@ Each money was taken to dollars of 2019 two ways: by its own country's prices, a
 - **Argentina, done 2027-01-01** (the commit named R-192: Argentina and Chile): the national index of 2007–2015 rose too slowly. San Luis province's replaces it, as the statistics office itself recommended. Older money is worth 2.9 times what it was.
 - **Chile, done 2027-01-01** (the commits named R-192 that name Chile): the official index of 1962–1980 used set prices. Díaz and Wagner's corrected one makes money of 1961 and before worth 2.67 times what it was. **Open:** before 1928 Clio Infra's prices and Díaz and Wagner's differ by up to 1.9 times, unexplained.
 - **Venezuela, done 2027-01-01** (the commits named R-192 that name Venezuela): the gap opens in 2014–2017, when the official index counted controlled prices. A family's basket priced in shops (Cendas-FVM, in press reports) replaces it for those years, C, as the user decided; 2011–2013 are A. Money of 2013 and before is worth 5.33 times what it was. **Open:** the bulletins themselves, and a second report of December 2017, which is nearly half of that year's average.
-- **Scotland, 1570–1595 (a ninth to a quarter):** one grain stands for all prices there.
+- **Scotland, done 2027-01-02** (the commit named R-192: Scotland): bear alone rose 4½ times where bread, ale, mutton and candles rose 1.8 to 2.6. A basket of food, drink and candles, 1547–1707, weighted by an average diet, [replaces it](m0-data-sources.md#scotlands-prices-15471707-a-basket-in-place-of-bear-2027-01-02-r-192). Own prices of 1570–1595 are now about half to four fifths of the British result. Open: clothing and rent, perhaps in the authors' database.
 - **Slightly over four:** Prussia 1825 and 1850, Japan 1873–1895, France 1590.
-- **Wheat's region:** wheat is Constantinople's to 1176 and England's from 1177, and is about seven times dearer in the first. So any money reached through wheat jumps about sevenfold there. Whether each money should use its own region's wheat is the user's choice; it bears on [R-190](#r-190) too.
-- **The pound Scots, 1136–1208,** gives no result through British prices, though it has a rate: it is quoted in the pound, which has no silver before 1209. The English penny has.
+- **Wheat's region, settled 2027-01-02** ([R-198](#r-198)): wheat stays one series, England's from 1157, averaged over nearby years where it carries value.
+- **The pound Scots, 1136–1208, done** (R-174): it is now quoted in the English penny before 1209, and gives a result through British prices.
 
 <a id="r-193"></a>
 

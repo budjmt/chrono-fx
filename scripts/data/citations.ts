@@ -55,7 +55,7 @@ import { HELD_MARKET_CITES } from './sources/held-market.js';
 import { GW_MARKET_CITES } from './sources/older-inflations.js';
 import { MARKET_YEAR_CITES } from './sources/market-years.js';
 import { SUZHOU_RICE_CITES } from './sources/suzhou-rice.js';
-import { FIFE_CITES } from './sources/scots-fiars.js';
+import { SCOTS_PRICE_CITES } from './sources/scots-prices.js';
 import { ISTANBUL_CITES } from './sources/pamuk-istanbul.js';
 import { POLAND_FX_CITES } from './sources/poland.js';
 import { POLITIKA_CITE } from './sources/hyperinflations.js';
@@ -253,7 +253,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...CC_CITES,
 		...RICE_CITES,
 		...SUZHOU_RICE_CITES.map((cite, i) => ({ label: `Suzhou rice ${i}`, cite })),
-		...FIFE_CITES,
+		...SCOTS_PRICE_CITES,
 		...ISTANBUL_CITES,
 		...POLAND_FX_CITES,
 		...MIDCENTURY_FX_CITES,

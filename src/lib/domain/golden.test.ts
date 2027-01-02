@@ -2410,25 +2410,52 @@ describe('golden: data backlog (2026-11-30)', () => {
 		]);
 	});
 
-	it('gives the pound Scots Scotland’s prices: Fife’s bear fiars, Britain’s between (R-040)', () => {
+	it('gives the pound Scots Scotland’s prices, weighted by an average diet (R-192)', () => {
 		const sct = history.cpi['GB-SCT']!;
 		const at = (y: number) => sct.values[y - sct.start]!;
-		// Fife's bear a boll: £4 6s 8d Scots in 1672, £7 10s in 1700.
-		near(at(1700) / at(1672), 7.5 / (4 + 6 / 20 + 8 / 240), 1e-5);
+		// Gibson and Smout's tables, 1703 to 1704, which have the same series: oatmeal in Fife and Edinburgh,
+		// bread in Glasgow, malt in three counties, St Leonard's beef and butter, Glasgow's candles.
+		const change = (...pairs: [number, number][]) =>
+			pairs.reduce((t, [from, to]) => t + Math.log(to / from), 0) / pairs.length;
+		const expected =
+			18 * change([1040, 840], [1500, 1440]) +
+			7 * change([17.16, 18.07]) +
+			48 * change([880, 960], [1200, 1240], [1440, 1440]) +
+			12 * change([5472, 4476]) +
+			5 * change([60, 45]) +
+			10 * change([680, 584]);
+		near(at(1704) / at(1703), Math.exp(expected / 100), 1e-4);
+		// Bread, ale and candles rose about 2 to 2½ times from 1556–62 to 1584–90; bear alone 4½.
+		const over = (from: number, to: number) => {
+			let sum = 0;
+			for (let y = from; y <= to; y++) sum += Math.log(at(y));
+			return Math.exp(sum / (to - from + 1));
+		};
+		expect(over(1584, 1590) / over(1556, 1562)).toBeGreaterThan(2);
+		expect(over(1584, 1590) / over(1556, 1562)).toBeLessThan(3);
 		expect(history.economies['GB-SCT']).toEqual({ name: 'Scotland' });
 		const r = run(100, 'X-GBS', 1672, 'X-GBS', 1700, 'itc');
-		near(amount(r), (100 * 7.5) / (4 + 6 / 20 + 8 / 240), 1e-5);
+		near(amount(r), (100 * at(1700)) / at(1672), 1e-5);
 		expect(r.ok && r.tier).toBe('C');
 		const step = r.ok ? r.steps.find((s) => s.operation === 'inflate') : undefined;
 		expect(step && step.operation === 'inflate' && step.places).toEqual([
-			{ from: 1672, to: 1700, place: 'Fife', kind: 'region', measure: 'one-good', good: 'bear' }
+			{
+				from: 1672,
+				to: 1700,
+				place: 'Edinburgh, Glasgow, Aberdeen, Fife and St Andrews',
+				kind: 'region',
+				measure: 'basket'
+			}
 		]);
-		expect(history.places?.['GB-SCT']?.find((p) => p.from === 1587)).toMatchObject({
-			to: 1618,
-			place: 'Britain'
-		});
-		// Into sterling at the Union and on: still works.
-		expect(run(100, 'X-GBS', 1600, 'GBP', 2020, 'itc').ok).toBe(true);
+		// 1565 has oatmeal only.
+		expect(run(100, 'X-GBS', 1565, 'X-GBS', 1700, 'itc')).toMatchObject({ tier: 'D' });
+		// Into sterling at the Union and on, within twice of British prices (bear: a ninth in 1585).
+		for (const year of [1550, 1575, 1595, 1640, 1690]) {
+			const own = amount(run(100, 'X-GBS', year, 'GBP', 2020, 'itc'));
+			const british = amount(run(100, 'X-GBS', year, 'GBP', 2020, 'cti'));
+			expect(own / british).toBeGreaterThan(0.5);
+			expect(own / british).toBeLessThan(1.1);
+		}
 	});
 
 	it('uses market rates before 1800 in the exchange-rate methods, the metal by weight (R-054)', () => {

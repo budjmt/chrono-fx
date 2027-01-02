@@ -2633,14 +2633,6 @@ export const DOCS: Record<
 		text: 'https://tr.wikipedia.org/w/index.php?title=Ak%C3%A7e&action=render',
 		html: true
 	},
-	// Scotland's prices: the Fife fiars for bear, 1556–1707 (R-040). The database's terms ask for its URL.
-	'gibson-smout-fife': {
-		citation:
-			'Gibson, A. J. S., & Smout, T. C. Scottish Economic History Database, 1550–1780, “Fife Fiars, 1556 - 1814 (pt. 1)” (University of Exeter; http://www.ex.ac.uk/~ajgibson/scotdata/scot_database_home.html), archived 1997',
-		url: 'https://web.archive.org/web/19970502210822/http://www.ex.ac.uk:80/~ajgibson/scotdata/prices/fi/fife1.html',
-		text: 'https://web.archive.org/web/19970502210822id_/http://www.ex.ac.uk:80/~ajgibson/scotdata/prices/fi/fife1.html',
-		html: true
-	},
 	// The pound Scots against sterling in 1560 and from 1603 (R-040).
 	'nrs-money': {
 		citation: 'National Records of Scotland, ScotlandsPeople, “Dates, numbers and sums of money”',
@@ -4193,6 +4185,14 @@ const lon = (edition: string, scan: string, offset: number): Book => ({
 });
 
 export const BOOKS = {
+	// R-192. Its tables were read on the page images: several are printed sideways, which garbles the text.
+	'gibson-smout-1995': {
+		citation:
+			'Gibson, A. J. S., & Smout, T. C. (1995). Prices, food and wages in Scotland, 1550–1780. Cambridge University Press',
+		url: 'https://doi.org/10.1017/CBO9780511470578',
+		file: '.cache/books/gibson-smout-1995.pdf',
+		offset: 16
+	},
 	// R-125. Its table 5.4 (p. 92) is of the National Bank's official rates, from Kreso's Novac Bosne i
 	// Hercegovine (Sarajevo: Jež, 1997), which has not been read.
 	'guimaraes-1992': {

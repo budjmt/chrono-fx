@@ -1257,11 +1257,11 @@ export const CONTEXT: Record<
 		context:
 			'The pound Scots in pounds sterling: 4 at some time under James III (1460–1488, D), 5 in 1560 and 12 from 1603 to the Union of 1707, with the years between interpolated (E). The 12 was a reckoning for accounts, kept on after 1707, not the worth of every Scots coin. National Records of Scotland gives the same 1560 and 1603 ratios, under terms that allow private study only, so it is a check.'
 	},
-	'gibson-smout-fiars': {
+	'gibson-smout-1995': {
 		group: 'prices',
 		tier: 'C',
 		context:
-			'Scotland’s prices for the pound Scots: the yearly price of bear (a barley) a boll in Fife, as the county’s fiars set it, 1556–1586 and 1619–1707, standing in for a basket. One grain swings with each harvest (£1 6s 8d a boll in 1556, £10 13s 4d in the dearth of 1585), so short spans can mislead. Blank years are filled between their neighbours (D). Britain’s index, in Scots money (times the pounds Scots to the pound sterling), stands in before 1556 and for 1587–1618, fitted to the fiars’ level at each end of the gap. From Gibson and Smout’s database, whose notes ask for its URL: http://www.ex.ac.uk/~ajgibson/scotdata/scot_database_home.html.'
+			'Scotland’s prices for the pound Scots, 1547–1707: an index of oatmeal, wheat bread, ale and malt, beef and mutton, butter and eggs, and candles, made from Gibson and Smout’s tables and weighted by what the average recorded diet cost. Oatmeal, malt, butter, eggs and most of the beef are market prices; town councils set the others, about a tenth below the market by the authors’ estimate for bread. Clothing and rent are missing. Few years have every good; 1565 has one (D). It meets Britain’s index at its average level over 1700–1714. Before 1547 that index stands in, in Scots money, at the level of the Scottish prices of 1503–1556.'
 	},
 	'von-glahn-1996': {
 		group: 'fx',

@@ -1034,6 +1034,7 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   pound sterling: 4 "by the time of James III" (his reign, 1460–1488, tier D), 5 by 1560 and 12 from 1603 (tier B),
   interpolated between (E); no value before 1460. CC BY-SA. A link to sterling at 12:1 in 1707. The merk (13s 4d)
   and the bawbee (6d from 1537) are named multiples.
+- **Replaced 2027-01-02** by [a basket](#scotlands-prices-15471707-a-basket-in-place-of-bear-2027-01-02-r-192) (R-192). What follows is what stood before.
 - **Scotland's prices (2026-12-13), economy `GB-SCT`**, source `gibson-smout-fiars`: the Fife fiars for bear,
   pounds Scots a boll, 1556–1586 and 1619–1707, from Gibson and Smout's Scottish Economic History Database
   (University of Exeter, 1994), file "Fife Fiars, 1556 - 1814 (pt. 1)", read from the Internet Archive's copy of
@@ -7626,6 +7627,56 @@ Journal de Monaco and gouv.mc refuse scripts.
 - **Afterwards** the gulden's own prices are under three times the British result in 1804, 1830 and 1854.
 - Tiers are unchanged: C to 1819, B from 1820. 1811 is D for its own dates, as prices in paper rose 2.4 times in it, and C for an amount that only passes through it. The rule for high inflation no longer finds the year by itself, since the index steps down there with the unit, so it is named (`AUSTRIA_HIGH_YEAR`).
 - **On the timeline:** 1811 was there, and now says that five paper gulden became one. Two events are added: the rate of 2½ to the silver gulden, held from 1820 (p. 81, note 1 to table 8), and the gulden of Austrian currency of 1858, 45 to 500 g of fine silver (Conant 1915, p. 233). 1858 is a `peg`, a parity set by law. The ordinance is of 19 September 1857, and it took effect in Lombardy–Venetia on 1 November 1858 (Italian Wikipedia, “Lira austriaca”); no day was found for Austria itself, so the event has the year alone.
+
+## Scotland's prices, 1547–1707: a basket in place of bear (2027-01-02, R-192)
+
+Fife's bear stood for all Scottish prices (R-040, the user's decision of 2026-12-13). It made Scots money of 1570–1595 worth a ninth to a quarter of what British prices give.
+
+**Bear was the odd one out.** Average prices against 1556–1562, from Gibson and Smout (1995), read on the page images (**derived**):
+
+| Price                          | 1563–69 | 1577–83 | 1584–90 | 1596–1602 |
+| ------------------------------ | ------- | ------- | ------- | --------- |
+| Bear, Fife                     | 1.6     | 2.0     | 4.5     | none      |
+| Wheat bread, Edinburgh         | 1.0     | 1.5     | 2.0     | 3.8       |
+| Wheat bread, Aberdeen          | 1.2     | 1.7     | 2.6     | 5.4       |
+| Ale, Edinburgh                 | 1.0     | 1.7     | 1.8     | 3.3       |
+| Ale, Aberdeen                  | 1.1     | 1.9     | 2.5     | 4.6       |
+| Mutton, Aberdeen               | 1.3     | 1.6     | 2.3     | 3.4       |
+| Candles, Aberdeen              | none    | 1.8     | 2.3     | 3.3       |
+| British prices, in Scots money | 1.2     | 2.0     | 2.5     | 4.8       |
+
+- **The authors say the same:** in 1583–86 oatmeal was five times and bear four times the average of 1556–59, while ale had "a more moderate rate of inflation than other grain-derived foodstuffs" (p. 163).
+- **The join at 1707 made it worse.** Older Scots money reaches sterling through that one year, when bear was £3 3s 4d a boll, against £7 10s in 1700.
+
+**The basket** (the user's decision, 2027-01-02: replace bear, and improve on a first version that counted four goods equally). All from the same book, read on the page images:
+
+| Group  | Share | Prices                                                                                                                                   |
+| ------ | ----- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Grain  | 25    | Oatmeal 18: Fife, Edinburgh (3.1, 3.5, 3.6), Ayr 1602–1623 (2.10). Wheat bread 7: Edinburgh, Glasgow, Aberdeen, Stirling (2.1)           |
+| Drink  | 48    | Ale: Edinburgh, Aberdeen, Glasgow, Stirling to 1680 (2.8). Malt: Fife, Aberdeen, Linlithgow 1628–1714 (3.14, 3.15), Ayr from 1583 (2.10) |
+| Meat   | 12    | Mutton and beef in Aberdeen (6.9, 6.17), beef at St Andrews 1587–1714 (6.1)                                                              |
+| Dairy  | 5     | Butter and eggs at St Andrews 1587–1714 (6.20, 6.21)                                                                                     |
+| Candle | 10    | Edinburgh, Glasgow, Aberdeen (6.17–6.19)                                                                                                 |
+
+- **Method:** country-product-dummy. Each series has its own level, each year one price level, fitted by weighted least squares to the logs. A group missing in a year is left out of that year.
+- **Shares (derived):** the average recorded diet (tables 7.1–7.3: 20.3 oz of oatmeal, 2.12 pints of ale, and 6.5, 3.1 and 1.2 per cent of the calories from meat, butter and eggs) at the average prices of 1660–1680. Bread is 28 per cent of the grain, as in the one diet with wheat. Candles stand for fuel and small things: £18 to about £160 of food in the budget of p. 346.
+- **How much the shares matter:** equal groups give a pound Scots within about 1.2 times of these; 55 parts grain, 1.5 times in 1585, the worst year.
+- **Set against market prices:** oatmeal, malt, butter, eggs and St Andrews' beef are market prices. For bread the authors put the councils' prices about 10 per cent under the market's, and only 1653–54 more than 25 per cent from the fiars (p. 33). A steady gap doesn't move an index. Beef rose 14 per cent by Aberdeen's council from 1671–75 to 1686–89, and 11 per cent in St Andrews' purchases (**derived**). Before 1583 nearly all but Fife's oatmeal is a set price, so the dear years then may be understated.
+- **The Union:** 1707 was cheap, and a join on it alone made all older Scots money too small by about a tenth. The join is now the average of 1700–1714.
+- **Before 1547** Britain's index in Scots money still stands in for the shape, as only 26 of the years 1503–1546 have a Scottish price. Its level is now fitted to all the priced years of 1503–1556.
+- **Still missing:** clothing and rent. The book has no prices for them; its authors take them as a fixed share of food over eleven years (p. 346), which adds no evidence. Their own database (University of Exeter) may have more: the Internet Archive refused the request on 2027-01-02 (too many), and the library's `database.zip` is a saved error page.
+- **Left out:** Glasgow's candles of 1625 (printed 18s, between 44s and 42s, below the tallow's 40s); cattle before 1587, mostly fixed rents in the Exchequer Rolls.
+- **Tiers:** C; D for 1565, which has oatmeal only.
+
+**Effect** (a pound Scots in dollars of 2019):
+
+| Year                   | 1300 | 1500 | 1550 | 1560 | 1575 | 1585 | 1595 | 1620 | 1660 | 1700 |
+| ---------------------- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
+| Bear                   | 267  | 66   | 37   | 39   | 12.5 | 4.9  | 5.0  | 9.8  | 8.7  | 7.0  |
+| The basket             | 589  | 145  | 71   | 68   | 39   | 22   | 17   | 18   | 12   | 12   |
+| Through British prices | 857  | 211  | 118  | 97   | 56   | 44   | 22   | 19   | 13   | 14   |
+
+Own prices are now 0.39 (1548) to 1.42 (1678) times the British result; with bear they fell to 0.11.
 
 ## Six more short pages (R-128, 2027-01-01)
 

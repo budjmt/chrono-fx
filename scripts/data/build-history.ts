@@ -131,7 +131,15 @@ import {
 import { CC_CPI, CC_JOIN, CC_NOTE } from './sources/china-compendium.js';
 import { hanyangRice, riceNote } from './sources/price-of-rice.js';
 import { ISTANBUL_JOIN, istanbulNote, istanbulPrices } from './sources/pamuk-istanbul.js';
-import { BRITAIN_FOR_SCOTLAND, fifeBear, fifeNote, FIFE_RUNS } from './sources/scots-fiars.js';
+import {
+	SCOTLAND_AT_UNION,
+	SCOTS_EARLY_JOIN,
+	SCOTS_UNION_JOIN,
+	BRITAIN_FOR_SCOTLAND,
+	scotsNote,
+	scotsPrices,
+	SCOTS_PRICES
+} from './sources/scots-prices.js';
 import { DGBAS_CPI, DGBAS_URBAN_NOTE, DGBAS_URBAN_TO } from './sources/dgbas.js';
 import { TAIWAN_DEFLATOR, pwtFx, pwtTaiwanFx, pwtTier } from './sources/pwt.js';
 import { TAIPEI_PRICES } from './sources/taiwan-prices.js';
@@ -432,7 +440,7 @@ const SHORT: Record<string, string> = {
 	'butlin-1986': 'Butlin, Ginswick and Statham',
 	'nbs-compendium': 'the China Compendium of Statistics',
 	'cheung-2008': 'Cheung',
-	'gibson-smout-fiars': 'Gibson and Smout',
+	'gibson-smout-1995': 'Gibson and Smout',
 	'pamuk-istanbul': 'Pamuk',
 	'gi-irp': 'Gibraltar’s statistics office',
 	'un-ama': 'The UN',
@@ -2091,11 +2099,10 @@ const PLACE_OF: Record<
 	}),
 	'hsus-2006': () => ({ place: 'the eastern Confederacy', kind: 'region', measure: 'basket' }),
 	'pamuk-istanbul': () => ({ place: 'Istanbul', kind: 'city', measure: 'basket' }),
-	'gibson-smout-fiars': () => ({
-		place: 'Fife',
+	'gibson-smout-1995': () => ({
+		place: 'Edinburgh, Glasgow, Aberdeen, Fife and St Andrews',
 		kind: 'region',
-		measure: 'one-good',
-		good: 'bear'
+		measure: 'basket'
 	}),
 	// The capitals of Portugal's African colonies (R-114).
 	'ine-ultramar-1953': portugueseAfrica,
@@ -3581,47 +3588,41 @@ async function main() {
 			p.note = `No official euro-area price index exists before 1990, so this year uses a synthetic one: each year's inflation is the GDP-weighted average of the 11 founding members' consumer-price inflation (Germany, France, Italy, Spain, the Netherlands, Belgium, Austria, Portugal, Finland, Ireland and Luxembourg; World Bank CPI and GDP), chained onto the BIS euro-area index at ${firstEa}.`;
 	cpiPoints.set('EA', ea);
 
-	// Scotland, for the pound Scots (R-040): Fife's bear fiars as they are, pounds Scots a boll, for
-	// 1556–86 and 1619–1707. Elsewhere Britain's index in Scots money (times the pounds Scots to
-	// sterling), fitted to the fiars: before 1556 scaled to their mean over 1556–60; across 1587–1618
-	// scaled by a factor running geometrically from the ratio of the two over 1582–86 to that over
-	// 1619–23, so that both ends meet the fiars.
+	// Scotland, for the pound Scots: its own basket for 1547–1706 (R-192, in place of Fife's bear
+	// alone, R-040). It meets Britain's index in Scots money (times the pounds Scots to sterling) at the
+	// average level of the years around the Union, as 1707 was cheap. Before 1547 that index stands in,
+	// scaled to the basket over the years from 1503 that have a price.
 	{
 		const gb = cpiPoints.get('GB')!;
-		const fife = new Map(fifeBear().map((p) => [p.year, p]));
-		const inScots = (y: number) => gb.get(y)!.value * scotsPerSterling(y);
-		const ratio = (from: number) => {
-			let [f, b] = [0, 0];
-			for (let y = from; y < from + 5; y++) {
-				f += Math.log(fife.get(y)!.value);
-				b += Math.log(inScots(y));
-			}
-			return Math.exp((f - b) / 5);
+		const basket = scotsPrices();
+		const inScots = (y: number) =>
+			gb.get(y)!.value * scotsPerSterling(Math.min(y, SCOTS_PRICES[1]));
+		const levelOver = ([from, to]: [number, number]) => {
+			const logs = [...basket]
+				.filter(([y]) => y >= from && y <= to)
+				.map(([y, p]) => Math.log(p.value / inScots(y)));
+			return Math.exp(logs.reduce((t, l) => t + l, 0) / logs.length);
 		};
-		const [first, gapFrom, gapTo] = [FIFE_RUNS[0]![0], FIFE_RUNS[0]![1], FIFE_RUNS[1]![0]];
-		const before = ratio(first);
-		const [k1, k2] = [ratio(gapFrom - 4), ratio(gapTo)];
-		const fit = (y: number) =>
-			y < first ? before : k1 * (k2 / k1) ** ((y - gapFrom) / (gapTo - gapFrom));
+		const early = levelOver(SCOTS_EARLY_JOIN);
+		const [first, union] = SCOTS_PRICES;
 		const scot: Points = new Map();
-		for (const [y, p] of gb) {
-			if (y > 1707) continue;
-			const f = fife.get(y);
-			if (f)
-				scot.set(y, {
-					value: f.value,
-					source: 'gibson-smout-fiars',
-					tier: f.filled ? 'D' : 'C',
-					note: fifeNote(f.filled)
-				});
-			else
+		for (const [y, p] of gb)
+			if (y < first)
 				scot.set(y, {
 					...p,
-					value: inScots(y) * fit(y),
+					value: inScots(y) * early,
 					tier: worstTier([p.tier, 'C']),
 					note: [p.note, BRITAIN_FOR_SCOTLAND].filter(Boolean).join(' ')
 				});
-		}
+		for (const [year, { value, tier, goods }] of basket)
+			if (year >= first && year < union)
+				scot.set(year, { value, source: 'gibson-smout-1995', tier, note: scotsNote(goods) });
+		scot.set(union, {
+			value: inScots(union) * levelOver(SCOTS_UNION_JOIN),
+			source: 'gibson-smout-1995',
+			tier: 'C',
+			note: SCOTLAND_AT_UNION
+		});
 		cpiPoints.set('GB-SCT', scot);
 	}
 	// Istanbul's prices before Clio Infra's Turkey, for the akçe and the kuruş (R-041).
@@ -3858,7 +3859,7 @@ async function main() {
 	const episodes: InflationEpisode[] = [];
 	const monthlyPrices = monthlyPriceSources(bCpiM, iCpiM);
 	for (const [e, pts] of cpiPoints) {
-		// One grain's price doubles in a bad harvest: that isn't high inflation in the pound Scots.
+		// Four goods, two of them grain, leap in a bad harvest: that isn't high inflation.
 		if (e === 'GB-SCT') continue;
 		const years = highYears(pts, monthlyPrices.get(e) ?? []);
 		if (e === 'AT') years.add(AUSTRIA_HIGH_YEAR);

@@ -7373,19 +7373,18 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-11'
 		}
 	},
-	'gibson-smout-fiars': {
-		id: 'gibson-smout-fiars',
-		name: 'Gibson and Smout, Scottish Economic History Database (1994): the Fife fiars for bear, 1556–1707',
-		url: 'https://web.archive.org/web/19970502210822/http://www.ex.ac.uk:80/~ajgibson/scotdata/prices/fi/fife1.html',
-		license:
-			'Free to use with a reference to its URL (http://www.ex.ac.uk/~ajgibson/scotdata/scot_database_home.html), as the database’s notes ask',
+	'gibson-smout-1995': {
+		id: 'gibson-smout-1995',
+		name: 'Gibson and Smout, Prices, Food and Wages in Scotland (1995): food, drink and candles, 1503–1714',
+		url: 'https://doi.org/10.1017/CBO9780511470578',
+		license: 'Copyright Cambridge University Press; figures cited as facts',
 		ref: {
-			type: 'dataset',
+			type: 'book',
 			author: 'Gibson, A. J. S., & Smout, T. C.',
-			date: '1994',
-			title: 'Scottish Economic History Database, 1550–1780: Fife Fiars, 1556–1814',
-			container: 'University of Exeter (archived by the Internet Archive, 1997)',
-			url: 'https://web.archive.org/web/19970502210822/http://www.ex.ac.uk:80/~ajgibson/scotdata/prices/fi/fife1.html'
+			date: '1995',
+			title: 'Prices, food and wages in Scotland, 1550–1780',
+			publisher: 'Cambridge University Press',
+			url: 'https://doi.org/10.1017/CBO9780511470578'
 		}
 	},
 	'von-glahn-1996': {
