@@ -10160,6 +10160,20 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://web.archive.org/web/20181001143619/http://quintessences.unblog.fr/2016/12/25/les-monnaies-de-la-regence-dalger-1ere-partie/'
 		}
 	},
+	'kann-1927': {
+		id: 'kann-1927',
+		name: 'E. Kann, The Currencies of China (1927)',
+		url: 'https://archive.org/details/currenciesofchin00kann',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Kann, E.',
+			date: '1927',
+			title: 'The currencies of China',
+			detail: 'pp. 419–426',
+			publisher: 'Kelly & Walsh'
+		}
+	},
 	'slatin-1896': {
 		id: 'slatin-1896',
 		name: 'R. C. Slatin, Fire and Sword in the Sudan (1896)',

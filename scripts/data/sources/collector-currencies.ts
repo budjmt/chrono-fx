@@ -128,6 +128,22 @@ const MAHDI_COIN = read(
 	['The first of these pieces weighs 23 g. 55', 'The second weighs 23 g. 40']
 );
 export const FIVE_TO_THALER = slatin(542, 'One Maria Theresa dollar = five Omla Gedida dollars.');
+const OHRWALDER = read(
+	'Wingate, F. R. (1892). Ten Years’ Captivity in the Mahdi’s Camp, 1882–1892, from the manuscripts of Father Joseph Ohrwalder. London: Sampson Low, p. 212',
+	ia('tenyearscaptivi00winggoog'),
+	'consequently the value of the old dollar has now gone up to 25 piastres'
+);
+const OMLA_GEDIDA = read(
+	'The Making African Connections Digital Archive, “Three Sudanese 20-piastre coins” (Royal Engineers Museum, GGC212)',
+	'https://makingafricanconnections.org/s/archive/item/2968',
+	'struck in AH 1311 (15 July 1893—5 July 1894) and 1312 (5 July 1894—24 June 1895)'
+);
+/** Grams of silver in the Mahdi's first dollar, the Khalifa's first, and what the latter's passed for by 1891. */
+const MAHDI_SILVER = ((23.55 + 23.4) / 2) * (7 / 8);
+const KHALIFA_SILVER = ((23.55 + 23.4) / 2) * (6 / 8);
+const MAKBUL_1891 = (20 / 25) * 20 * 1.2027 * 0.83;
+/** A fifth of a Maria Theresa thaler of 23.39 g. */
+const OMLA_SILVER = 23.39 / 5;
 const MAHDIST: Point[] = [
 	{
 		years: [1885, 1885],
@@ -144,12 +160,59 @@ const MAHDIST: Point[] = [
 		]
 	},
 	{
+		years: [1886, 1886],
+		value: perOunce(MAHDI_SILVER),
+		tier: 'D',
+		source: 'slatin-1896',
+		how: 'An estimate: the Mahdi’s dollar by its silver, as in 1885. The Khalifa’s own first dollar came after.',
+		cites: [MAHDI_COIN]
+	},
+	{
 		years: [1887, 1887],
-		value: perOunce(((23.55 + 23.4) / 2) * (6 / 8)),
+		value: perOunce(KHALIFA_SILVER),
 		tier: 'D',
 		source: 'slatin-1896',
 		how: 'The Khalifa’s first dollar by its silver: six parts in eight, or 17.6 g if it weighed what the Mahdi’s had (derived; the weight and the year are inferences). It was meant to pass at the Ottoman mejidiye’s value. By Slatin’s account merchants refused it, and the Khalifa seized their goods until they accepted it.',
 		cites: [slatin(407, 'should consist of six drachms of silver and two of copper')]
+	},
+	{
+		years: [1888, 1890],
+		value: perOunce(Math.sqrt(KHALIFA_SILVER * MAKBUL_1891)),
+		tier: 'D',
+		source: 'slatin-1896',
+		how: 'An estimate: midway between the silver in the dollar of 1887, 17.6 g, and the 16 g that it passed for by 1891 (derived). By Slatin’s account the coins lost silver over time.',
+		cites: [
+			slatin(
+				541,
+				'the first dollar coined by the Mahdi was made up of seven parts silver and one part copper'
+			),
+			OHRWALDER
+		]
+	},
+	{
+		years: [1891, 1891],
+		value: perOunce(MAKBUL_1891),
+		tier: 'D',
+		source: 'slatin-1896',
+		how: 'By Father Ohrwalder, a prisoner at Omdurman until November 1891: the old Ottoman dollar of 20 piastres passed for 25 in the Khalifa’s money. So his dollar was worth four fifths of one, or 16 g of silver (derived).',
+		cites: [OHRWALDER, book('pamuk-2000', 208, 'weighed 1.2027 grams with a')]
+	},
+	{
+		years: [1892, 1892],
+		value: perOunce(Math.sqrt(MAKBUL_1891 * OMLA_SILVER)),
+		tier: 'E',
+		source: 'slatin-1896',
+		how: 'An estimate that could be twice too high or too low: midway between 1891’s rate and that of the new money of 1893 (derived).',
+		cites: [OHRWALDER, FIVE_TO_THALER]
+	},
+	{
+		years: [1893, 1894],
+		value: 5,
+		hub: 'X-ATT',
+		tier: 'D',
+		source: 'slatin-1896',
+		how: 'The rate of about 1895 for the newest dollars, the “new money”, whose coins are dated from 1893–94. Older dollars had more silver.',
+		cites: [FIVE_TO_THALER, OMLA_GEDIDA]
 	},
 	{
 		years: [1895, 1895],

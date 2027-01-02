@@ -3640,6 +3640,8 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-CNJ', 1945, 3973.75, 'E'],
 			['X-IDJ', 1945, 62.82, 'E'],
 			['X-IDJ', 1946, 44.496, 'D'],
+			['X-CNM', 1945, 158.96, 'E'],
+			['X-CNF', 1945, 7947.8, 'E'],
 			['X-NGB', 1968, 0.35714, 'D'],
 			['X-NGB', 1969, 2.5254, 'E'],
 			['X-AZR', 1918, 27.208, 'D'],
@@ -3921,6 +3923,11 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-YEM', 1940, 'X-ATT', 1, 'C'], // the same silver as the thaler
 			['X-DZB', 1825, 'X-FRR', 1 / 1.85, 'B'],
 			['X-DZB', 1840, 'X-FRR', 1 / 1.8, 'C'], // in trade; 1.86 by the tariff
+			['X-CNW', 1909, 'XAG', (1000 / 0.7599) * (31.1034768 / 24.2607), 'D'], // the Shanghai trams' loss on copper fares
+			['X-TNR', 1850, 'XAG', 31.1034768 / 2.7873, 'D'],
+			['X-ZAT', 1873, 'GBP', 1, 'D'],
+			['X-SDM', 1891, 'XAG', 31.1034768 / 15.97, 'D'], // the old dollar at 25 piastres, not 20
+			['X-SDM', 1894, 'X-ATT', 5, 'D'],
 			['X-SDM', 1895, 'X-ATT', 5, 'B'],
 			['X-SDM', 1897, 'X-ATT', 5, 'D'],
 			['X-CNC', 1930, 'USD', 2.5, 'A'],
@@ -6030,8 +6037,9 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		// 430 to it, the credit office's average for 6 June to 1 November 1920.
 		near(rate('X-RUP', 'XAU', 1920), (430 * 31.1034768) / 0.774234, 1e-4);
 		expect(run(1, 'X-RUP', 1920, 'JPY', 1920, 'cti')).toMatchObject({ tier: 'D' });
-		// The nominal official rate of 1920 is left out.
-		expect(run(1, 'X-UAN', 1920, 'GBP', 1920, 'cti').ok).toBe(false);
+		// 1920: the State Bank's rate for Polish marks (R-174).
+		near(rate('X-UAN', 'X-PLM', 1920), 5, 1e-6);
+		expect(run(1, 'X-UAN', 1920, 'GBP', 1920, 'cti')).toMatchObject({ tier: 'E' });
 		expect(history.fx['X-RUV']!.anchors!.find((a) => a.year === 1920)).toMatchObject({
 			low: 5000,
 			high: 100_000

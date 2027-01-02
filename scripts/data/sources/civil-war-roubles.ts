@@ -33,10 +33,10 @@ const BLACK_MARKET_1919 = doc('hai-nyzhnyk-2013', [
 	'ціна золотого рубля зросла до 120 крб.'
 ]);
 const VIENNA_1919 = doc('hai-nyzhnyk-2013', 'в українській валюті – 10–12 карбованцям');
-const POLISH_1920 = doc(
-	'hai-nyzhnyk-2013',
+const POLISH_1920 = doc('hai-nyzhnyk-2013', [
+	'іноземні грошові знаки могли купуватися та продаватися в Держбанку та в його відділах за цінами й на умовах, визначених міністром фінансів',
 	'тимчасово польські марки мали обіг за курсом 1 марка = 5 крб.'
-);
+]);
 export const KAMIANETS_1919 = read(
 	'Дмитрієнко М. Ф., Лисенко О. Є. Національна валюта України (1918–1919 рр.). Український історичний журнал, 1994, № 6, p. 40',
 	'https://nasu-periodicals.org.ua/index.php/uhj/article/download/21419/20317/39766',
@@ -57,7 +57,16 @@ export const UKRAINE_1919: AncientSeries = {
 			high: 120 * (OZ_G / GOLD_ROUBLE_G),
 			tier: 'E',
 			source: 'hai-nyzhnyk-2013',
-			note: `65 karbovantsi to the gold rouble of 0.774234 g: the mean (derived) of the black market’s 15 in January, 60 in July and 120 in November. The exchange at Kamianets shows the same rise. Other reports put the karbovanets much higher: 10 to 12 to the dollar in Odesa in autumn. No figure is given for 1920: the only one known, 5 karbovantsi to the Polish mark in May, was the government’s own. ${[BLACK_MARKET_1919, KAMIANETS_1919, VIENNA_1919, POLISH_1920].map(citeText).join(' ')}`
+			note: `65 karbovantsi to the gold rouble of 0.774234 g: the mean (derived) of the black market’s 15 in January, 60 in July and 120 in November. The exchange at Kamianets shows the same rise. Other reports put the karbovanets much higher: 10 to 12 to the dollar in Odesa in autumn. ${[BLACK_MARKET_1919, KAMIANETS_1919, VIENNA_1919].map(citeText).join(' ')}`
+		},
+		{
+			year: 1920,
+			span: 0,
+			value: 5,
+			hub: 'X-PLM',
+			tier: 'E',
+			source: 'hai-nyzhnyk-2013',
+			note: `5 karbovantsi to the Polish mark in May, and the mark’s average for the year (derived). It was the rate of the Ukrainian People’s Republic’s own government, whose State Bank dealt in Polish notes. No market rate was found for 1920, and the karbovanets may have been worth much less. ${citeText(POLISH_1920)}`
 		}
 	]
 };

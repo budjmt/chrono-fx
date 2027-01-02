@@ -593,7 +593,8 @@ export const CONTEXT: Record<
 	'hai-nyzhnyk-2013': {
 		group: 'fx',
 		tier: 'E',
-		context: 'The gold rouble on Ukraine’s black market in January, July and November 1919.'
+		context:
+			'The gold rouble on Ukraine’s black market in January, July and November 1919. The State Bank’s rate for Polish marks in May 1920.'
 	},
 	'frus-1918-russia': {
 		group: 'fx',
@@ -4460,6 +4461,12 @@ export const CONTEXT: Record<
 		tier: 'C',
 		context:
 			'What the Algerian budju passed for in private dealings from 1830. The page doesn’t say where it has the figure from.'
+	},
+	'kann-1927': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What the Shanghai tramways lost each year, 1908–1912, in changing their copper fares into silver dollars. It gives the cash to the dollar in one city, counting the ten-cash coin as ten cash.'
 	},
 	'slatin-1896': {
 		group: 'fx',

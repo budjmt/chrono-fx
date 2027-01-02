@@ -2,7 +2,15 @@
  * Hand-curated corrections to the history data, from the data audit. Each entry states why it
  * exists; the validation check (validate.ts) is there to catch new problems of the same kind.
  */
-import { GOLD_YUAN_FALL, PIASTRE_1961, PIASTRE_1962, R174_PEGS } from './sources/gap-years-r174.js';
+import {
+	GOLD_YUAN_FALL,
+	MANCHURIA_1945,
+	ORI_END,
+	PEIPING_1945,
+	PIASTRE_1961,
+	PIASTRE_1962,
+	R174_PEGS
+} from './sources/gap-years-r174.js';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11263,6 +11271,11 @@ export const CPI_CHECK_FROM = 1900;
 export const EXPLAINED_MOVES: Record<string, Citation> = {
 	// R-174: the gold yuan, from 18.5 to the dollar late in 1948 to millions by May 1949.
 	'fx.X-CNG:1949': GOLD_YUAN_FALL,
+	// R-174: the Republic's rupiah gave way to the new one in March 1950, at 175 to the guilder.
+	'fx.X-IDP:1950': ORI_END,
+	// R-174: 1944 rests on official prices; 1945 on what China's government gave for the notes after the war.
+	'fx.X-CNM:1945': MANCHURIA_1945,
+	'fx.X-CNF:1945': PEIPING_1945,
 	// R-160: the peso of the notes gave way to the gold peso, at the decree's 249 for 100.
 	'cpi.CU:1893': book('roldan-2004', 146, 'es decir, 100 pesos oro por cada 249 pesos en bi'),
 	// R-096: the paper rouble's black-market price in gold, 105 then 523 for a gold rouble in 1919

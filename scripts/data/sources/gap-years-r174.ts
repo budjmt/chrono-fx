@@ -4171,7 +4171,7 @@ export const JAPANESE_GUILDERS_1946 = overDays([
 export const ORI_PER_GUILDER = [1948.5, 1949.5].map(
 	(year) => (10 / 3) * (175 / (10 / 3)) ** ((year - 1947.5) / (1950.2 - 1947.5))
 ) as [number, number];
-const ORI_END = LIGANDA('Indonesia', 'ID', '1 : 175 Indonesian (ORI) Rupiah');
+export const ORI_END = LIGANDA('Indonesia', 'ID', '1 : 175 Indonesian (ORI) Rupiah');
 const ORI_NOTE =
 	'An estimate that could be several times out: as if the Republic of Indonesia’s money had fallen at a steady pace from July 1947, when a guilder was worth 3⅓, to March 1950, when it was exchanged at 175 (derived). No dated rate was found between.';
 const CHINA_1945 = LIGANDA('China', 'CN', [
@@ -4213,6 +4213,25 @@ const LEFT_CROSS: CrossRate[] = [
 		note: `The geometric mean of Shanghai’s market rates from January to May (derived). They went from 289 to 23 million, so it is right for no month but March or April. The monthly rates are in ${GOLD_BOOK}.`
 	}
 ];
+export const MANCHURIA_1945 = LIGANDA(
+	'China',
+	'CN',
+	'1 Chinese Dollar (1935) = 0.1 Manchurian Yuan'
+);
+export const PEIPING_1945 = FRUS(
+	'1945, vol. VII',
+	'frus1945v07/d915',
+	'document 915',
+	'the vice consul at Peiping, 28 December 1945',
+	[
+		'conversion of puppet FRB notes into CNC or fapi in accordance with the 5 to 1 rate will begin here'
+	]
+);
+const THEAL_1873 = read(
+	'Theal, G. M. (1919). History of South Africa from 1873 to 1884, vol. 1. London: Allen & Unwin, p. 248',
+	ia('historyofsouthaf01gmth'),
+	'in gold with which to redeem the paper currency'
+);
 const LEFT: Peg[] = (
 	[
 		[
@@ -4321,6 +4340,26 @@ const LEFT: Peg[] = (
 			'D',
 			'Ten of China’s national yuan to one: the Nationalist government’s rate of November 1945 for Manchukuo’s yuan, which these notes replaced one for one in December, and the national yuan’s rate to the dollar.',
 			CHINA_1945
+		],
+		[
+			'X-CNM',
+			'X-CNU',
+			0.1,
+			1945,
+			1945,
+			'E',
+			'An estimate. This was the money of Manchukuo, the state Japan had set up in occupied Manchuria. Ten of China’s national yuan, the Nationalist government’s rate for these notes from November 1945, after Japan’s surrender, and the national yuan’s yearly average (derived). The rate dates from the end of the year but is used for all of it. It could be many times out.',
+			MANCHURIA_1945
+		],
+		[
+			'X-CNF',
+			'X-CNU',
+			5,
+			1945,
+			1945,
+			'E',
+			'An estimate. This was money of the Japanese occupation. Five to China’s national yuan, the Nationalist government’s rate for these notes after Japan’s surrender, and the national yuan’s yearly average (derived). The rate dates from the end of the year but is used for all of it. It could be many times out.',
+			PEIPING_1945
 		],
 		[
 			'X-CNJ',
@@ -4486,6 +4525,26 @@ const LEFT: Peg[] = (
 			)
 		],
 
+		[
+			'X-ZAT',
+			'GBP',
+			2,
+			1872,
+			1872,
+			'D',
+			'An estimate, two paper pounds to the pound sterling: midway between 1871’s four and par in 1873 (derived).',
+			THEAL_1873
+		],
+		[
+			'X-ZAT',
+			'GBP',
+			1,
+			1873,
+			1873,
+			'D',
+			'At par with gold, in which the republic redeemed the notes from this year with a bank’s loan of £60,000. Before that they were worth far less.',
+			THEAL_1873
+		],
 		[
 			'X-ZAT',
 			'GBP',

@@ -7960,6 +7960,23 @@ mean (derived).
   thousand, and isn't used. `X-AMR` 1922: 1921's rate, E. No Transcaucasian
   rouble was in use in 1920–22.
 - **Fiume.** `X-ITJ` 1920 and 1923, midway between their neighbours, D.
+- **Added later the same day.**
+  - `X-SDM`, the Mahdist dollar. 1891, D: the old Ottoman dollar had "gone up to 25 piastres" from 20 (Ohrwalder, in Wingate
+    1892, p. 212), so the Khalifa's was worth four fifths of its 19.96 g of silver (20 × 1.2027 g at .830, Pamuk 2000, p. 208), 15.97 g. 1888–90, D: midway between
+    that and the 17.6 g of 1887. 1892, E: midway to 1893. 1893–94, D: the rate of 1895 for the "new money", whose coins
+    are dated AH 1311 and 1312 (Royal Engineers Museum). 1886, D: as 1885. Slatin's table of the dollars' silver (p. 541), read on the
+    page image, runs 7, 6, 5, 4, 3, 2½ dirhams, with no dates.
+  - `X-ZAT`: 1873 at par, D, as a bank's £60,000 "in gold with which to redeem the paper currency" came that year (Theal 1919,
+    p. 248). 1872 midway from 1871's four to the pound, D. The law on the exchange (no. 3 of 1873) was not read.
+  - `X-TNR` 1847–54: the standard of 1855 carried back to the coinage of 1847, D.
+  - `X-CNW` 1908–12, D: about 1,173 cash to the silver dollar in 1908 and 1,297–1,332 in 1909–12 (derived), from what the
+    Shanghai tramways lost in changing copper fares into dollars: 14¾, 24.01, 24.91, 22.93 and 24.55% (Kann 1927, pp. 425–426;
+    1908's figure read on the page image). Peng's yearly table ends in 1907. Gamble has 136–140 coppers to the dollar at Peking about 1919.
+  - `X-UAN` 1920, E: 5 karbovantsi to the Polish mark in May, the rate of the Ukrainian State Bank, which dealt in Polish notes
+    (Hai-Nyzhnyk 2013), at the mark's yearly average. R-096 had left it out as official; no market rate was found.
+  - `X-CNF` and `X-CNM` 1945, E: what the Nationalist government gave for the notes after the war, 5 to the national yuan
+    (_FRUS_ 1945 VII, document 915) and 0.1 (Liganda), at the national yuan's yearly average. They are far above
+    1944's estimates, which rest on official prices.
 - **Before 1900.** `X-INF` 1815–34 by the Indian rupee's silver, D. `X-ZAT`: Theal, p. 215, has
   the first paper "not current at more than half its nominal value" in 1866, so two to the pound; 1865 and 1867 midway,
   D. `X-AUC` 1800–08 and 1810: sterling "usually at a premium of 20 per cent" (Butlin 1953, p. 103), D. `X-LKR` 1794 and 1797–99,

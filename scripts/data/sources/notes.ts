@@ -1257,7 +1257,7 @@ const OUTLAWED = HUFF(
 const PEGGED = (what: string, later: string) =>
 	`The dollar rates for 1942–44 are estimates, not rates anyone could use. Japan kept ${what} officially at one yen, but practically nobody could change yen into dollars while Japan was at war with the United States. 1942 takes the yen’s last rate, of 1941. ${later}`;
 const LIKE_THE_YEN =
-	'1943 and 1944 follow the yen’s own estimates, from black-market prices in Japan. There is no rate for 1945.';
+	'1943–45 follow the yen’s own estimates, from black-market prices in Japan. Japan’s rule ended in 1945, but that year’s figure is for the whole of it.';
 const AT_PAR = HUFF(
 	88,
 	'colonial currencies were allowed to circulate at par alongside Japanese military scrip'
@@ -1295,7 +1295,7 @@ const WARTIME_NOTES: Note[] = [
 		id: 'X-CNM',
 		text: PEGGED(
 			'the yuan of Manchukuo, the state it had set up in occupied Manchuria,',
-			'1943 and 1944 compare prices in its capital, Changchun (which it called Hsinking), with American ones. Those prices were official and held down, so the yuan was probably worth less. There is no rate for 1945.'
+			'1943 and 1944 compare prices in its capital, Changchun (which it called Hsinking), with American ones. Those prices were official and held down, so the yuan was probably worth less. 1945 takes what China’s Nationalist government gave for the notes after the war.'
 		),
 		cites: [
 			SCHULER(
@@ -1319,7 +1319,7 @@ const WARTIME_NOTES: Note[] = [
 	},
 	{
 		id: 'X-CNF',
-		text: 'The dollar rates for 1942–44 are estimates, not rates anyone could use. 1942 takes the yen’s last rate, of 1941, and the later years compare Beijing’s prices with American ones. Japan kept this yuan officially at one yen, but that rate was too high: from December 1941 to May 1944 wholesale prices rose nearly fourfold in Beijing, and by a fifth in Tokyo by its official index (both derived).',
+		text: 'The dollar rates for 1942–44 are estimates, not rates anyone could use. 1942 takes the yen’s last rate, of 1941, and 1943 and 1944 compare Beijing’s prices with American ones. 1945 takes the rate that China’s Nationalist government set for the notes after Japan’s surrender. Japan kept this yuan officially at one yen, but that rate was too high: from December 1941 to May 1944 wholesale prices rose nearly fourfold in Beijing, and by a fifth in Tokyo by its official index (both derived).',
 		cites: [
 			YEN_PEGS,
 			TAKAGI('the overvaluation of the official rate fixed to the Japanese yen'),

@@ -4824,7 +4824,48 @@ const QING_CASH: Standard[] = [
 		)
 	)
 ];
-const CASH_STANDARDS: Standard[] = [...SONG_CASH, ...MING_CASH, ...QING_CASH];
+/**
+ * After Peng's table: what the Shanghai trams lost a year in turning their copper fares into silver
+ * dollars, of the face value at 1,000 cash (100 ten-cash coins) to the dollar.
+ */
+const KANN = (page: string, quote: string | string[]) =>
+	read(
+		`Kann, E. (1927). The Currencies of China, 2nd ed. Shanghai: Kelly & Walsh, ${page}`,
+		'https://archive.org/details/currenciesofchin00kann',
+		quote
+	);
+/** The Mexican dollar, 416 grains at .900. */
+const MEXICAN_GRAMS = 416 * 0.06479891 * 0.9;
+const TRAM_LOSS: [Year, number, string][] = [
+	[
+		1908,
+		14.75,
+		'This concern started operations in 1908, when the ratio of depreciation to gross receipts was 14¾%'
+	],
+	[1909, 24.01, '1909 116,089 24.01%'],
+	[1910, 24.91, '1910 155,184 24.91%'],
+	[1911, 22.93, '1911 168,848 22.93%'],
+	[1912, 24.55, '1912 239,375 24.55%']
+];
+const TRAM_CASH: Standard[] = TRAM_LOSS.map(([year, loss, quote]) => {
+	const cash = 1000 / (1 - loss / 100);
+	return {
+		years: [year, year],
+		grams: MEXICAN_GRAMS / cash,
+		tier: 'D',
+		how: `About ${cashFmt(cash)} cash to the silver dollar (derived): the Shanghai tramways lost ${loss}% of their fares in ${year} when they changed the copper coins, taken at 1,000 cash to the dollar, into dollars. This counts the ten-cash coin as ten cash, and is one city’s rate. At ${MEXICAN_GRAMS.toFixed(2)} g of silver to the dollar, ${((MEXICAN_GRAMS / cash) * 1000).toFixed(1)} mg of silver a cash (derived).`,
+		cites: [
+			KANN('pp. 425–426', [
+				'One of the large enterprises whose income is composed of copper coins is the Shanghai Tramways Co.',
+				quote
+			]),
+			KANN('p. 420', 'not only at the face-value of 100 to the dollar'),
+			KANN('p. 244', 'the Mexican dollar (0.900 fine, 416 grains')
+		],
+		source: 'kann-1927'
+	};
+});
+const CASH_STANDARDS: Standard[] = [...SONG_CASH, ...MING_CASH, ...QING_CASH, ...TRAM_CASH];
 
 /** Peng's pages before the illustrated plates: printed page p is PDF page p + 51. */
 const pengEarly = (page: number, quote: string | string[]) => book('peng-1994-early', page, quote);
@@ -5041,6 +5082,14 @@ const THAI_EARLY: Standard[] = [
  * 1887 a peg to the French franc (curation.ts) takes over.
  */
 const TUNIS_STANDARDS: Standard[] = [
+	{
+		years: [1847, 1854],
+		grams: 2.7873,
+		tier: 'D',
+		how: 'An estimate: the legal standard of 1855, 2.7873 g of pure silver, carried back to the new coinage of 1847. The weight of those coins was not checked.',
+		cites: [wiki('Tunisian rial', 'A new coinage was introduced in 1847')],
+		source: 'enwiki-tunisian-rial'
+	},
 	{
 		years: [1855, 1886],
 		grams: 2.7873,
