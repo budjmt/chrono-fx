@@ -18398,6 +18398,30 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			shape: 'coin',
 			alt: 'Silver 12 grote of Bremen, 1845'
 		}
+	],
+	'X-CNZ': [
+		{
+			file: '至元通行宝钞纸币.jpg',
+			shape: 'note',
+			alt: 'Zhiyuan note for 2 guan, found in Ejin Banner, Inner Mongolia (Inner Mongolia Museum)'
+		},
+		{
+			file: 'Zhiyuan banknote.jpg',
+			shape: 'note',
+			alt: 'Zhiyuan note for 2 guan, found at the Sakya Monastery, Tibet, in 1959'
+		}
+	],
+	'X-CNP': [
+		{
+			file: 'British Museum Ming banknote.jpg',
+			shape: 'note',
+			alt: 'Ming note for 1 guan, of the Hongwu reign (British Museum)'
+		},
+		{
+			file: 'Inner Mongolia Museum Ming dynasty paper bank note.jpg',
+			shape: 'note',
+			alt: 'Ming note for 1 guan (Inner Mongolia Museum)'
+		}
 	]
 };
 

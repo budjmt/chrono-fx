@@ -1215,6 +1215,11 @@ Eleven gained an icon; Darfur's cloth has a picture in its gallery only.
   - **Sichuan's notes (X-CNQ):** no surviving note was found, only printing plates. An iron coin of Sichuan has been shown since 2026-12-31, below, with a list of the notes' designs.
   - Searched for Darfur's cloth without a find: Berlin's Ethnological Museum (Nachtigal's cottons there are from Bornu and Hausaland), the Pitt Rivers, and the 1,462 photographs of the Dutch
     expedition of 1961–62 on Commons. Harvard's Peabody Museum asks for a browser check. The Horniman's and the Weltmuseum's searches were not reached.
+- **Real notes and prints of early Chinese paper money, looked for on 2027-01-01:**
+  - **Yuan and Ming:** real notes survive, and two more of each are shown (X-CNZ, X-CNP), from photographs taken in museums.
+  - **Song huizi (X-CNH):** no note is confirmed. A sheet found in a Song book at Chengdu has paper that the National Museum of China dated to the Song by carbon-14, but nobody could say that it is a huizi ([Tianfu Morning Post, 17 September 2006](https://news.sina.com.cn/o/2006-09-17/080010037101s.shtml)). Commons has a print from the plate the app shows (`Hui zi.jpg`, scanned from a book, undated), not used yet. [Wu Gou](https://www.rujiazg.com/article/25143) doubts the plate itself.
+  - **The "except in Sichuan" print:** the National Museum labels its copy 北宋纸币（印样复印）, a photocopy of a print (`Chinese Money 11 - Northern Song Paper Currency.jpg`, CC0). Not used: the plate is lost and disputed, and it isn't Sichuan's.
+  - **The Tang and Song notes in Davis (1915) and in the study of 1918:** reproduced from drawings in a Chinese work on coins, the _Quan bu tong zhi_, or from notes in Davis's own collection, with nothing found to confirm them. Not used.
 - **Not used:** a photograph of yaks in Tibet (Library of Congress), as Tibet is outside the bodo's area here; Cleveland's Egyptian cattle relief and _Three Horses and Four Grooms_ (CC0) and Hokusai's
   _Rats and rice bales_ (Freer F1904.132, CC0), as those units had pictures by then.
 
