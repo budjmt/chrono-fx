@@ -529,6 +529,7 @@ it('draws a unit of account over the countries that shared it', () => {
 		'X-TRR',
 		'X-USP',
 		'X-USR',
+		'X-UST',
 		'X-XEK',
 		'X-XHO',
 		'X-XOV',
@@ -898,6 +899,13 @@ describe('goods that were money in a part of a country (R-136)', () => {
 		expect(refs('X-USM', 1823)).toEqual(['r:X-CHUMASH']);
 		expect(refs('X-ECQ', 1595)).toEqual(['r:EC-N']);
 		expect(refs('X-COQ', 1570)).toEqual(['r:CO-NAR']);
+		expect(refs('X-UST', 1908).sort()).toEqual([
+			'r:US-AL',
+			'r:US-KY',
+			'r:US-TN',
+			'r:US-VA',
+			'r:US-WV'
+		]);
 	});
 });
 

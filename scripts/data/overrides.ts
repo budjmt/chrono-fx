@@ -2,6 +2,7 @@
  * Hand-curated corrections and enrichments layered over CLDR.
  * Keep entries small and sourced where possible.
  */
+import { IMMIGRATION_1911 } from './sources/coal-scrip.js';
 import {
 	CAPSULE_DIARY,
 	CAPSULE_MONEY,
@@ -888,6 +889,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-GBV': ['GB'], // R-191
 	'X-USR': ['US'], // R-191
 	'X-USP': ['US'], // R-191
+	'X-UST': ['US'], // R-191
 	'X-ETS': ['ET'], // R-146
 	'X-NGM': ['NG'], // R-146
 	'X-UGC': ['UG'], // R-166
@@ -6657,6 +6659,11 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		file: 'Truck system of payment by order of Robert Owen and Benj Woolfield, July 22nd 1833 (1294620).jpg',
 		shape: 'note',
 		alt: 'Labour note for two hours, National Equitable Labour Exchange, Birmingham branch, 1833 (National Library of Wales)'
+	},
+	'X-UST': {
+		file: 'Peerless Coal Scrip.jpg',
+		shape: 'coin',
+		alt: 'One dollar scrip token of the Peerless Coal & Coke Co., Vivian, West Virginia, undated'
 	},
 	'X-ETS': {
 		file: 'Amole1.jpg',
@@ -15952,6 +15959,15 @@ export const ISSUED_BY: Record<string, { text: string; cites: Citation[] }> = {
 		text: 'No one, as money: the Postal Service sells them for letters, and prisoners pay each other with them',
 		cites: [STAMPS_2024('We can’t get dollars easily here, so we use stamps.')]
 	},
+	'X-UST': {
+		text: 'Coal companies, each its own, for use at its own store',
+		cites: [
+			IMMIGRATION_1911([
+				'trading scrip, which is good only at the company stores',
+				'It is issued by the company pay-roll clerk'
+			])
+		]
+	},
 	// R-171
 	'X-CNC': {
 		text: 'Central Bank of China, for the Chinese Maritime Customs',
@@ -16546,6 +16562,11 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		position: 'after',
 		space: true,
 		cite: STAMPS_2024('which converts into 25 stamps (traded in books of five)')
+	},
+	'X-UST': {
+		position: 'before',
+		space: false,
+		cite: IMMIGRATION_1911('in $1, $2, $3, $5, $8, and $10 denominations')
 	},
 	// R-057
 	'X-CNB': {
@@ -26609,6 +26630,11 @@ export const CITED_SYMBOLS: Record<
 		cite: STAMPS_2024('which converts into 25 stamps (traded in books of five)'),
 		also: PJP_2022('Mackerels have a value of three to four stamps, and soups a stamp or so.'),
 		note: 'The word prisoners use for them.'
+	},
+	'X-UST': {
+		symbol: '$',
+		cite: IMMIGRATION_1911('in $1, $2, $3, $5, $8, and $10 denominations'),
+		note: 'Scrip was counted in dollars, and worth its face at the company’s store only.'
 	},
 	// R-057
 	'X-LBN': {

@@ -1395,6 +1395,12 @@ export const CONTEXT: Record<
 		context:
 			'Mackerel pouches and stamps as money in US federal prisons, 2004–25: what prisoners say each passed for among them, not the shop’s price.'
 	},
+	'us-coal-scrip': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Scrip that US coal companies issued, 1890–1934: what a dollar of it sold for in cash, not its face value, which only the company’s own store gave. The figure for 1934 also covers lumber, steel and textile companies.'
+	},
 	'podmore-1907': {
 		group: 'fx',
 		tier: 'C',

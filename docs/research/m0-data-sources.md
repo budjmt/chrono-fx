@@ -7317,6 +7317,18 @@ Journal de Monaco and gouv.mc refuse scripts.
 - **Their last years** are the last with a value. Both are still in use.
 - **No picture:** stamps of these years are the Postal Service's copyright, and no picture of a pouch from a prison was looked for beyond the sources.
 
+## US coal company scrip (R-191, 2027-01-01)
+
+`X-UST`, 1890–1934, in dollars, all D (`coal-scrip.ts`): what a dollar of scrip sold for in cash, not its face, which only the company's own store gave. The user asked for it.
+
+- **Values:** $0.75 in 1890 (a letter to West Virginia's Labor Commissioner), $0.75 about 1908 ($0.65 to $0.85; US Immigration Commission, _Reports_, vol. 7, p. 202), $0.80 in 1934 ($0.75 to $0.85; _Monthly Labor Review_, July 1935, p. 52). The middle of each range is used. All are in the public domain.
+- **Between those years** the values are joined, E. No price of the 1910s or 1920s was found.
+- **The year 1908** is Fishback's (1986, note 32) for the Commission's survey.
+- **The full range in 1934** was a discount of 10 to 30 percent, in lumber, steel and textiles as well as coal.
+- **Why D:** each company's scrip was its own, so one entry stands for a typical price.
+- **Map:** five states whose company stores the survey of 1934 compared prices at, in or near coal districts (p. 51). It visited ten (p. 50).
+- **Sign and picture:** $ from the Immigration Commission's list of denominations; a $1 token of the Peerless Coal & Coke Co., Vivian, West Virginia (Wikimedia Commons, CC BY-SA 4.0). Its date isn't known.
+
 ## Five more short pages, and who hit Mostar's bridge (R-128, 2027-01-01)
 
 | Page    | Added                                                                                                                                    | Read                                                                                          |

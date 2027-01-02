@@ -3,6 +3,13 @@
  * rate, shown in its details (Details.notes).
  */
 import {
+	FISHBACK_1986,
+	FRICK_1874,
+	IMMIGRATION_1911,
+	MLR_1935,
+	STEARNS_1964
+} from './coal-scrip.js';
+import {
 	CAPSULE_DEBT,
 	CAPSULE_DIARY,
 	CAPSULE_MONEY,
@@ -244,6 +251,25 @@ export const NOTES: Note[] = [
 				'Those who are caught bartering can end up in the "Special Housing Unit"'
 			]),
 			MORGANTOWN(['One pouch goes for $1.40', 'This usually runs for 1 mack per garment'])
+		]
+	},
+	{
+		id: 'X-UST',
+		text: 'A dollar of scrip bought a dollar’s worth of goods at the store of the company that issued it. Miners drew it between paydays against pay they had already earned, and in 1934 just over half of the company stores asked said it was given out on payday too. The value here is what others gave for it in cash. Miners took that loss to pay for what the store didn’t offer, such as doctors, insurance and union dues, though many companies forbade it. How far scrip bound miners is disputed: the survey of 1934 found some workers always in debt to the store, and a study of the early 1900s that miners generally weren’t. Scrip is older than 1890 and was used after 1934, the first and last years with a price.',
+		cites: [
+			IMMIGRATION_1911([
+				"the pay-roll clerk charges the amount against the employee's time",
+				'This scrip is always worth its face value in trade at the company store',
+				'many companies have ruled that the scrip shall not be transferable'
+			]),
+			MLR_1935([
+				'Over one-half (52 percent) of the company stores reporting on the point stated that the operating company made a practice of issuing scrip on pay day.',
+				'Some of the employees are in perpetual debt to the commissary.',
+				'such as medical services, insurance, premiums, union dues, etc.'
+			]),
+			FISHBACK_1986('Miners were generally not in debt to the store, nor paid entirely in scrip.'),
+			FRICK_1874,
+			STEARNS_1964
 		]
 	},
 	{

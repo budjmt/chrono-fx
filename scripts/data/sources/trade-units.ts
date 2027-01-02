@@ -41,6 +41,7 @@ import {
 	TRADE_SKINS
 } from './american-goods-more.js';
 import { CAPSULES, MACKEREL, PRISON_MONEY, PRISON_STAMPS } from './prison-money.js';
+import { COAL_SCRIP, SCRIP_PRICES } from './coal-scrip.js';
 import { RICE_AND_SILK, SILK } from './rice-silk.js';
 import { CROP_UNITS, MARYLAND_TOBACCO, STIPEND_RICE, VIRGINIA_TOBACCO } from './crop-units.js';
 
@@ -52,6 +53,7 @@ export const TRADE_UNITS: Currency[] = [
 	...MORE_AMERICAN_GOODS,
 	...RICE_AND_SILK,
 	...PRISON_MONEY,
+	COAL_SCRIP,
 	{
 		id: 'X-ISV',
 		name: 'Icelandic vaðmál (ell)',
@@ -1330,6 +1332,8 @@ export const TRADE_UNIT_SERIES: AncientSeries[] = [
 	// 17 years part the accounts of 2005 and 2022, and 8 those of 2012 and 2020 (R-191).
 	{ id: 'X-USR', hub: 'USD', reach: 17, anchors: points('X-USR', MACKEREL) },
 	{ id: 'X-USP', hub: 'USD', reach: 8, anchors: points('X-USP', PRISON_STAMPS) },
+	// 26 years part the prices of 1908 and 1934 (R-191).
+	{ id: 'X-UST', hub: 'USD', reach: 26, anchors: points('X-UST', SCRIP_PRICES) },
 	{ id: 'X-TRR', hub: 'SUR', reach: 0, anchors: points('X-TRR', TRANSFERABLE) },
 	{ id: 'X-ETS', hub: 'X-ATT', reach: 10, anchors: points('X-ETS', SALT) },
 	{ id: 'X-NGM', hub: 'GBP', reach: 0, anchors: points('X-NGM', MANILLA) },

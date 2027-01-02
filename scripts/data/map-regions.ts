@@ -443,6 +443,7 @@ export const REGIONS: Record<CurrencyId, string[]> = {
 	'X-BRP': ['BR-MA', 'BR-PI'],
 	'X-BRK': ['BR-PA'],
 	'X-MAI': ['US-MA'],
+	'X-UST': ['US-WV', 'US-KY', 'US-VA', 'US-TN', 'US-AL'], // R-191: where the survey of 1934 compared store prices, without South Carolina
 	'X-USK': ['US-OH', 'US-IN'],
 	'X-USL': ['US-MO'],
 	'X-USH': ['US-GA', 'US-AL'],
@@ -1891,6 +1892,11 @@ export const AREA_NOTES: Record<CurrencyId, MapNote> = {
 		text: 'Shown over the whole United States, but used as money only inside prisons. The values come from five accounts of federal prisons: Fort Dix, Duluth and three that don’t name theirs.',
 		source: 'Prison Journalism Project, 21 January 2022',
 		url: 'https://prisonjournalismproject.org/2022/01/21/prison-currency/'
+	},
+	'X-UST': {
+		text: 'Shown over the whole of five states where the survey of 1934 compared prices at company stores in or near coal districts: West Virginia, Kentucky, Virginia, Tennessee and Alabama. It visited five more states, Pennsylvania among them. The prices of 1890 and 1908 are from West Virginia only. Other states had company scrip too.',
+		source: 'Monthly Labor Review, July 1935, pp. 50–51',
+		url: 'https://archive.org/details/sim_monthly-labor-review_1935-07_41_1'
 	},
 	'X-NFC': {
 		text: 'Shown over all of today’s Newfoundland and Labrador. The settlers lived along the coast, the English ones on the east and south-east at first. They bought supplies on credit and paid in cod at the end of the season. Coin, mostly Spanish dollars, was not in common use about 1800–1812.',

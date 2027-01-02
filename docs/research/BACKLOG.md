@@ -8639,6 +8639,7 @@ The user's rule: none is added without an exchange rate, against a commodity if 
 - **What they pass for between prisoners, 2027-01-01:** capsules, goods worth 68p to £2.08 in 2024, about the shop's price; mackerel, about half to seven tenths of it in dollars; stamps, about half to four fifths. An account of 2022 has mackerel at about the shop's price.
 - **Added 2027-01-01, as the user asked:** mackerel pouches (`X-USR`, 2004–2025) and stamps (`X-USP`, 2004–2024) of US federal prisons, D, at those values.
 - **Coal scrip and the Lagermark, 2027-01-01:** a dollar of scrip sold for 75 cents in 1890, 65 to 85 about 1908 and 75 to 85 in 1934, all read in the source, so it can be added at D. The Lagermark's voucher is itself for 1 Reichsmark. The Łódź books are on archive.org for loan only.
+- **Added 2027-01-01, as the user asked:** US coal company scrip (`X-UST`, 1890–1934), D, at what a dollar of it sold for in cash.
 - **For the user:** which of the others, if any, to add to the app.
 - **Acceptance:** for each money, rates read in the source with page and quotation, and a tier, or the reason for leaving it out; the Łódź mark reviewed for sensitivity before it is added.
 

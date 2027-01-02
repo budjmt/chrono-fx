@@ -36,6 +36,7 @@ import {
 } from './american-goods.js';
 import { ERCKMANN, FALUS_MATHEWS, GODARD, LEARED, NASIRI, WINDUS } from './missing-currencies.js';
 import { CHUMASH_TRADE, DENTALIUM_MONEY, DENTALIUM_STRINGS } from './american-goods-more.js';
+import { IMMIGRATION_1911, LETTER_1890, MLR_1935 } from './coal-scrip.js';
 import {
 	CAPSULE_DIARY,
 	CAPSULE_TRIALS,
@@ -236,6 +237,34 @@ export const HISTORIES: History[] = [
 				PJP_2022([
 					'Stamps, mackerel and soups — they are all prison currency that is the most commonly used in the Bureau of Prisons',
 					'Their exact values vary, but in the end, the idea is based on stamps.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-UST',
+		excerpts: [
+			en({
+				...LETTER_1890([
+					'A coal operator employs several hundred miners.',
+					'He issues checks, or what is called in mining parlance pasteboard or scrip.',
+					'A miner earning $1.50 per day or more cannot afford to wait for the pay day and is in a manner forced to deal in the company stores.',
+					'The checks are only good at the company store, consequently the system permits the employer to charge him extortionate prices for the goods.'
+				]),
+				context:
+					'The writer was a declared opponent of company stores. “He” is the mine’s operator. The survey of 1934 found food 2 to 10 percent dearer at company stores, on average.'
+			}),
+			en(
+				IMMIGRATION_1911([
+					'This scrip is issued between pay days to cover the whole or part of the working time which the employee may have to his credit.',
+					'This scrip is always worth its face value in trade at the company store, and it is the only form of payment made between pay days.'
+				])
+			),
+			en(
+				MLR_1935([
+					'Some of the employees are in perpetual debt to the commissary.',
+					'In order to secure funds for services which the company store does not supply, such as medical services, insurance, premiums, union dues, etc., employees customarily discount scrip for cash at a loss of from 15 to 25 percent and sometimes more.',
+					'The committee found but few cases of direct and indirect pressure being exerted on the employees to trade at the company store.'
 				])
 			)
 		]

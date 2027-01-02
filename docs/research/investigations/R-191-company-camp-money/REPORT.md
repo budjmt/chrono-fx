@@ -1,23 +1,23 @@
 # R-191: Company scrip, camp money and prison money that have an exchange rate
 
-2027-01-01, Claude Code. The vape capsule (`X-GBV`), mackerel pouches (`X-USR`) and US prison stamps (`X-USP`) have been added to the app, as the user asked. Nothing else has.
+2027-01-01, Claude Code. The vape capsule (`X-GBV`), mackerel pouches (`X-USR`) US prison stamps (`X-USP`) and US coal scrip (`X-UST`) have been added to the app, as the user asked. Nothing else has.
 
 **Question.** Which of these monies have a dated rate against a national currency, or failing that against a commodity? The user's rule (2027-01-01): none is added without one.
 
 ## Findings
 
-| Money                                                     | Dated rates                                         | Recommendation                                             |
-| --------------------------------------------------------- | --------------------------------------------------- | ---------------------------------------------------------- |
-| Łódź ghetto mark, 1940–44                                 | Yes, against the Reichsmark: 1940–42 and 1944       | Add, once the printed Chronicle has been checked           |
-| US coal scrip                                             | Yes, in dollars: 1890, about 1908, 1934             | Ready to add, D: a typical price for many companies' scrip |
-| Mackerel and stamps, US federal prisons                   | Yes, 2010–2026; trades below it                     | Added, D, at what each passed for                          |
-| Vape capsules, English and Welsh prisons                  | Shop price, 2017–2026, in pounds                    | Added, D: the same price in every public prison            |
-| Tobacco, prisons in Portugal and Western Australia        | Shop price: 2023 in euros; 2015 and 2021 in dollars | Possible, D: a commodity                                   |
-| Lagermark, German camps for prisoners of war, 1939–44     | 1 Reichsmark, printed on the voucher                | Possible, B: a conversion equals the Reichsmark's          |
-| Culion leper colony’s coins, Philippines                  | At par with the peso, 1925                          | Possible, B: state money, not private                      |
-| Cigarettes and the Bully Mark, in Radford’s camp, 1944–45 | Against goods only: a loaf, in both                 | Possible, E or D, through bread: needs the loaf’s weight   |
-| British truck: tickets, lines, goods                      | 1872, for goods; tickets at second hand             | Hold: no common unit                                       |
-| Cigarettes: Carandiru 2001, Urals 2020                    | One figure each, second hand                        | Hold                                                       |
+| Money                                                     | Dated rates                                         | Recommendation                                           |
+| --------------------------------------------------------- | --------------------------------------------------- | -------------------------------------------------------- |
+| Łódź ghetto mark, 1940–44                                 | Yes, against the Reichsmark: 1940–42 and 1944       | Add, once the printed Chronicle has been checked         |
+| US coal scrip                                             | Yes, in dollars: 1890, about 1908, 1934             | Added, D: a typical price for many companies' scrip      |
+| Mackerel and stamps, US federal prisons                   | Yes, 2010–2026; trades below it                     | Added, D, at what each passed for                        |
+| Vape capsules, English and Welsh prisons                  | Shop price, 2017–2026, in pounds                    | Added, D: the same price in every public prison          |
+| Tobacco, prisons in Portugal and Western Australia        | Shop price: 2023 in euros; 2015 and 2021 in dollars | Possible, D: a commodity                                 |
+| Lagermark, German camps for prisoners of war, 1939–44     | 1 Reichsmark, printed on the voucher                | Possible, B: a conversion equals the Reichsmark's        |
+| Culion leper colony’s coins, Philippines                  | At par with the peso, 1925                          | Possible, B: state money, not private                    |
+| Cigarettes and the Bully Mark, in Radford’s camp, 1944–45 | Against goods only: a loaf, in both                 | Possible, E or D, through bread: needs the loaf’s weight |
+| British truck: tickets, lines, goods                      | 1872, for goods; tickets at second hand             | Hold: no common unit                                     |
+| Cigarettes: Carandiru 2001, Urals 2020                    | One figure each, second hand                        | Hold                                                     |
 
 ## Łódź ghetto mark
 
@@ -58,7 +58,7 @@ What a dollar of scrip sold for in cash. At the company's own store it was "alwa
 
 - **The three dated sources were read in the source** (the two reports in archive.org's machine-read text). The year 1908 for the Commission's survey is Fishback's (1986, note 32, on the [publisher's page](https://www.cambridge.org/core/journals/journal-of-economic-history/article/abs/did-coal-miners-owe-their-souls-to-the-company-store-theory-and-evidence-from-the-early-1900s/F576B08F8DB66BDFBBA7D4E346B97873)); the volume's page doesn't give it.
 - **The 1934 study was the National Recovery Administration's.** It covered coal, lumber, iron and steel and southern textiles, so its range isn't coal's alone. The issue of December 1934 gives the same 10 to 30 percent.
-- **Proposed values (derived, the middle of each range):** $0.75 in 1890, $0.75 in 1908 (0.65–0.85), $0.80 in 1934 (0.75–0.85 as the usual range). D: each company's scrip was its own, and one entry stands for a typical price. The years between would be joined, E.
+- **Values used (derived, the middle of each range):** $0.75 in 1890, $0.75 in 1908 (0.65–0.85), $0.80 in 1934 (0.75–0.85 as the usual range). D: each company's scrip was its own, and one entry stands for a typical price. The years between are joined, E.
 - **Selling was often forbidden:** "In a majority of communities the selling of scrip is not allowed" (Immigration Commission, p. 202).
 - **The discount isn't the company store's mark-up.** Fishback: miners sold scrip for cash to buy services the company didn't offer. Food cost 2.1 to 10.4 percent more at company stores in 1934 (_Monthly Labor Review_, p. 53).
 - **No rate found for the 1910s or 1920s.** The Colorado hearings of 1914 have scrip cashed "at saloons at a discount" by hearsay, with no figure (p. 1799). The Coal Commission's report (1925) was not read.

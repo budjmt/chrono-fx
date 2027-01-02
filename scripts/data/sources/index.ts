@@ -2456,6 +2456,23 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2027-01-01'
 		}
 	},
+	'us-coal-scrip': {
+		id: 'us-coal-scrip',
+		name: 'Reports on US company scrip: what it sold for in cash, 1890, about 1908 and 1934',
+		url: 'https://archive.org/details/sim_monthly-labor-review_1935-07_41_1',
+		license: 'Public domain: works of the US government of 1911 and 1935, and a letter of 1890',
+		ref: {
+			type: 'article',
+			author: 'United States Bureau of Labor Statistics',
+			date: '1935-07',
+			title: 'Company Stores and the Scrip System, with two earlier sources named at their values',
+			container: 'Monthly Labor Review',
+			volume: '41(1)',
+			pages: '45–53',
+			url: 'https://archive.org/details/sim_monthly-labor-review_1935-07_41_1',
+			retrieved: '2027-01-01'
+		}
+	},
 	'podmore-1907': {
 		id: 'podmore-1907',
 		name: 'Podmore, Robert Owen (1907): what the labour exchange took for its notes, 1832',

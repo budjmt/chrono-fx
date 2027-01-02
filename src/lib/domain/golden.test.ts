@@ -369,6 +369,20 @@ describe('golden: units without coins of their own (R-144 to R-147)', () => {
 		expect(run(1, 'X-LBN', 1835, 'GBP', 1835, 'cti').ok).toBe(false);
 	});
 
+	it('a dollar of US coal scrip at what it sold for in cash, not its face', () => {
+		// 25 cents off in 1890; 65 to 85 percent about 1908; a loss of 15 to 25 percent in 1934.
+		for (const [y, usd] of [
+			[1890, 0.75],
+			[1908, 0.75],
+			[1934, 0.8]
+		] as const) {
+			near(of('X-UST', y, 'USD'), usd, 1e-4);
+			expect(run(1, 'X-UST', y, 'USD', y, 'cti'), `${y}`).toMatchObject({ ok: true, tier: 'D' });
+		}
+		expect(run(1, 'X-UST', 1920, 'USD', 1920, 'cti')).toMatchObject({ ok: true, tier: 'E' });
+		for (const y of [1889, 1935]) expect(run(1, 'X-UST', y, 'USD', y, 'cti').ok).toBe(false);
+	});
+
 	it('mackerel and stamps at what they passed for between US prisoners, not the shop’s price', () => {
 		// $70 for 100 pouches; three and a half stamps of 35 cents; "roughly $1.00".
 		for (const [y, usd] of [

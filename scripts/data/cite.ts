@@ -3936,6 +3936,19 @@ export const DOCS: Record<
 		url: 'https://archive.org/details/explorationsinfa00russ',
 		text: 'https://archive.org/download/explorationsinfa00russ/explorationsinfa00russ_djvu.txt'
 	},
+	// R-191
+	'immigrants-industries-1911': {
+		citation:
+			'United States Immigration Commission (1911). Immigrants in Industries, part 1: Bituminous Coal Mining, vol. 2 (Reports of the Immigration Commission, vol. 7). Washington: Government Printing Office, pp. 201–202',
+		url: 'https://archive.org/details/reportsofimmigra07unit',
+		text: 'https://archive.org/download/reportsofimmigra07unit/reportsofimmigra07unit_djvu.txt'
+	},
+	'monthly-labor-review-1935-07': {
+		citation:
+			'“Company Stores and the Scrip System”, Monthly Labor Review 41 (1), July 1935. Washington: Bureau of Labor Statistics, pp. 45–53',
+		url: 'https://archive.org/details/sim_monthly-labor-review_1935-07_41_1',
+		text: 'https://archive.org/download/sim_monthly-labor-review_1935-07_41_1/sim_monthly-labor-review_1935-07_41_1_djvu.txt'
+	},
 	'hennell-1844': {
 		citation:
 			'Hennell, M. (1844). An Outline of the Various Social Systems and Communities Which Have Been Founded on the Principle of Co-operation. London: Longman, p. 155',
