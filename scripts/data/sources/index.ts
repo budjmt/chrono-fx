@@ -11916,6 +11916,22 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.norges-bank.no/contentassets/1b97b1aef77f49fd966608232b2d1274/norges_bank_working_paper_2013_23.pdf'
 		}
 	},
+	'bancaditalia-1945': {
+		id: 'bancaditalia-1945',
+		name: 'Banca d’Italia, Report for 1945 (Rome, 1946)',
+		url: 'https://www.bancaditalia.it/pubblicazioni/relazione-annuale/1945/rel1945_tot.pdf',
+		license:
+			'Official publication, free to read online; figures read off a chart and cited as facts',
+		ref: {
+			type: 'report',
+			author: 'Banca d’Italia',
+			date: '1946',
+			title:
+				'Adunanza generale ordinaria dei partecipanti tenuta in Roma il giorno 29 marzo 1946: anno 1945',
+			detail: 'chart on p. 123: food prices in Rome and Milan',
+			url: 'https://www.bancaditalia.it/pubblicazioni/relazione-annuale/1945/rel1945_tot.pdf'
+		}
+	},
 	'skig-1947': {
 		id: 'skig-1947',
 		name: 'US Army Military Government in Korea, South Korean Interim Government Activities, No. 27 (December 1947)',

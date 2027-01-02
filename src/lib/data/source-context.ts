@@ -3266,6 +3266,12 @@ export const CONTEXT: Record<
 		context:
 			'Norway’s prices from 1777 to 1830, and by month in 1812–13, when they averaged 4.5 times 1811’s by the second year. They are wholesale prices, mostly in Bergen, and count in one unit through two changes of money.'
 	},
+	'bancaditalia-1945': {
+		group: 'prices',
+		tier: 'D',
+		context:
+			'What food cost in Rome and Milan each month of 1944, when the front reached Rome and then divided them. The Bank of Italy printed a chart and no figures. They show how prices moved within a year known from another index.'
+	},
 	'skig-1947': {
 		group: 'prices',
 		tier: 'C',

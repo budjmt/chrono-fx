@@ -867,6 +867,22 @@ describe('Four more periods by the month (R-193)', () => {
 	});
 });
 
+describe('Italy 1944 by the month (R-193)', () => {
+	it('food in Rome and Milan, read off the Bank of Italy’s chart, within the year’s own average', () => {
+		const at = (m: string) => monthPointAt(monthly.cpi.IT, parsePeriod(m)!);
+		near(at('1944-05')!.value / at('1944-01')!.value, (3755 + 970) / (1210 + 690), 1e-3);
+		near(at('1944-12')!.value / at('1944-01')!.value, (3095 + 1595) / (1210 + 690), 1e-3);
+		expect(at('1944-06')!.tier).toBe('D');
+		expect(at('1943-12')).toBeUndefined();
+		const months = Array.from(
+			{ length: 12 },
+			(_, i) => at(`1944-${String(i + 1).padStart(2, '0')}`)!.value
+		);
+		const year = history.cpi.IT!;
+		near(months.reduce((a, b) => a + b, 0) / 12, year.values[1944 - year.start]!, 1e-4);
+	});
+});
+
 describe('Taiwan 1945–50 and Korea 1946–47 by the month (R-193)', () => {
 	const fx = (id: string, m: string) => monthPointAt(monthly.fx[id], parsePeriod(m)!);
 	const price = (e: string, m: string) => monthPointAt(monthly.cpi[e], parsePeriod(m)!);

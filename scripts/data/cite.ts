@@ -5833,6 +5833,13 @@ export const BOOKS = {
 		file: '.cache/books/klovland-2013.pdf',
 		offset: 3
 	},
+	'bancaditalia-1945': {
+		citation:
+			'Banca d’Italia (1946). Adunanza generale ordinaria dei partecipanti tenuta in Roma il giorno 29 marzo 1946: anno 1945. Roma',
+		url: 'https://www.bancaditalia.it/pubblicazioni/relazione-annuale/1945/rel1945_tot.pdf',
+		file: '.cache/books/bancaditalia-1945.pdf',
+		offset: 1
+	},
 	'skig-27': {
 		citation:
 			'United States Army Military Government in Korea, National Economic Board (1947). South Korean Interim Government Activities, No. 27, December 1947',

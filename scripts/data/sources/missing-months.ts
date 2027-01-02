@@ -141,6 +141,27 @@ const FSU_1996 =
 
 // ── The entries ───────────────────────────────────────────────────────────────
 
+// ── Italy in 1944 ─────────────────────────────────────────────────────────────
+
+/**
+ * Food prices in Rome and Milan, January to December 1944, 1938 = 100: Banca d'Italia, report for 1945, chart
+ * on p. 123. No table of them is printed. Read at the centre of each month's bar on the image, where a pixel
+ * is about 6 points, so to about 10 points; April in Rome, on the steepest stretch, to about 50.
+ *
+ * The bank calculated both alike, and says Italy's food stood a little over 30 times 1938 at the end of 1945
+ * (p. 124): the same chart's average of the two cities for December 1945 is about 3,170.
+ */
+const ITALY_FOOD = {
+	rome: [1210, 1450, 1785, 2650, 3755, 3210, 3060, 2875, 2975, 2960, 3010, 3095],
+	milan: [690, 710, 805, 865, 970, 985, 970, 985, 1140, 1290, 1430, 1595]
+};
+/** The plain average of the two cities, which the front divided from June, when the Allies took Rome (derived). */
+const ITALY_MONTHS = run(
+	1944,
+	1,
+	ITALY_FOOD.rome.map((x, i) => (x + ITALY_FOOD.milan[i]!) / 2)
+);
+
 export const MISSING_MONTHS: Hyperinflation[] = [
 	{
 		// UN Monthly Bulletin, February 1948, table 64, p. 151. The months average to the 316 printed for the year.
@@ -424,6 +445,17 @@ export const MISSING_MONTHS: Hyperinflation[] = [
 		}
 	},
 	{
+		economy: 'IT',
+		years: [1944, 1944],
+		prices: {
+			source: 'bancaditalia-1945',
+			values: ITALY_MONTHS,
+			tier: () => 'D',
+			note: () =>
+				'Food prices only, the average of Rome and Milan, read off a chart. The war drove them apart: food cost almost four times as much in Rome as in Milan in May, as the front drew near, and twice as much in December.'
+		}
+	},
+	{
 		economy: 'PL',
 		years: [1940, 1944],
 		prices: {
@@ -680,6 +712,14 @@ export const MISSING_MONTHS: Hyperinflation[] = [
 ];
 
 export const MISSING_MONTHS_CITES: { label: string; cite: Citation }[] = [
+	{
+		label: 'Months, IT 1944, the chart of Rome and Milan',
+		cite: book('bancaditalia-1945', 123, 'Un indice calcolato con criteri omogenei per le')
+	},
+	{
+		label: 'Months, IT 1944, food in all Italy at the end of 1945',
+		cite: book('bancaditalia-1945', 124, '30 volte il livello del 1938')
+	},
 	{
 		label: 'Months, KR 1946–47',
 		cite: book('skig-27', 26, ['Composite Index Numbers of Retail Prices for', 'August 1945 = 100'])

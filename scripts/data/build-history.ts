@@ -338,6 +338,7 @@ const SHORT: Record<string, string> = {
 	'norges-bank-fx': 'Norges Bank',
 	'norges-bank-cpi': 'Norges Bank',
 	'skig-1947': 'the Bank of Chosun (1947)',
+	'bancaditalia-1945': 'the Bank of Italy (1946)',
 	'skrabo-2010': 'Škrabo (2010)',
 	'cribb-1981': 'Cribb (1981)',
 	'mk-nbrm-1993': 'Macedonia’s central bank',
