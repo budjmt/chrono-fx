@@ -6,10 +6,15 @@
 
 	/**
 	 * Badge text: the symbol if it is short (up to three characters once a closing full stop is
-	 * dropped: лв, ден, د.إ, Kčs), otherwise the code.
+	 * dropped: лв, ден, د.إ, Kčs), otherwise the code. A sign the app draws is one sign, however
+	 * many letters it stands for (the Danish mark's, for "Marck"), and needs all of them.
 	 */
-	export function glyphFor(id: string, symbol?: string): { text: string; code: boolean } {
-		const short = shortSymbol(symbol);
+	export function glyphFor(
+		id: string,
+		symbol?: string,
+		drawn = false
+	): { text: string; code: boolean } {
+		const short = drawn ? symbol : shortSymbol(symbol);
 		if (short) return { text: short, code: false };
 		return { text: id.replace(/^X-/, '').slice(0, 3), code: true };
 	}
@@ -40,6 +45,12 @@
 	 * Latin letter, which is plain enough: a large white "f" on blue looked like Facebook's logo.
 	 */
 	const NARROW = { ratio: 0.5, square: 0.66, round: 0.72 };
+	/**
+	 * A drawn sign for several letters ("Marck", "Mk.", "IS") is a flourish with fine strokes: in a
+	 * round badge it is as large as the circle allows, its farthest ink this far from the centre (of
+	 * the badge size).
+	 */
+	const REACH = 0.4;
 	// A cache, invalidated through `epoch`; not itself reactive state.
 	// eslint-disable-next-line svelte/prefer-svelte-reactivity
 	const fits = new Map<string, { fit: Fit; metrics: string; at: number }>();
@@ -108,7 +119,7 @@
 		if (!(inkW > 0 && inkH > 0)) return undefined;
 		const shape = round ? 'round' : 'square';
 		const lim = LIMITS[shape];
-		const k =
+		let k =
 			inkW / inkH < NARROW.ratio && !/\p{Script=Latin}/u.test(text)
 				? NARROW[shape] / inkH
 				: Math.min(lim.base, lim.w / inkW, lim.h / inkH);
@@ -133,15 +144,26 @@
 		ctx.fillText(text, ox, oy);
 		const px = ctx.getImageData(0, 0, cw, ch).data;
 		let [s, sx, sy] = [0, 0, 0];
-		for (let y = 0; y < ch; y++)
+		const edge: [number, number][] = [];
+		for (let y = 0; y < ch; y++) {
+			let [first, last] = [-1, -1];
 			for (let x = 0; x < cw; x++) {
 				const a = px[(y * cw + x) * 4 + 3]!;
 				s += a;
 				sx += a * (x + 0.5);
 				sy += a * (y + 0.5);
+				if (a < 128) continue;
+				if (first < 0) first = x;
+				last = x;
 			}
+			if (first >= 0) edge.push([first + 0.5, y + 0.5], [last + 0.5, y + 0.5]);
+		}
 		const inkMidX = s ? (boxX + (sx / s - ox) / 100) / 2 : boxX;
 		const inkMidY = baseline - (s ? (boxY + (oy - sy / s) / 100) / 2 : boxY);
+		if (round && drawn && /^\p{Script=Latin}{2}/u.test(text) && edge.length) {
+			const [midX, midY] = [ox + inkMidX * 100, oy + (inkMidY - baseline) * 100];
+			k = (REACH * 100) / Math.max(...edge.map(([x, y]) => Math.hypot(x - midX, y - midY)));
+		}
 		const fit = { k, x: -inkMidX * k, y: -inkMidY * k };
 		fits.set(key, { fit, metrics, at });
 		return fit;
@@ -162,7 +184,9 @@
 	}: { currency: Currency; size?: string; compact?: boolean } = $props();
 
 	// A sign too new for common fonts (⃁) is drawn by the app's own font (fonts.css).
-	const glyph = $derived(glyphFor(currency.id, currency.sign?.char ?? currency.symbol));
+	const glyph = $derived(
+		glyphFor(currency.id, currency.sign?.char ?? currency.symbol, !!currency.drawn)
+	);
 	const isCode = $derived(glyph.code);
 	const text = $derived(compact && isCode ? '' : glyph.text);
 	// Its sign drawn by the app's font ($ as the cifrão), not for a code in its place.
