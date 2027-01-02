@@ -6145,7 +6145,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'Weight standards by ruler and year: Persia’s tūmān in 1501–1628 and 1797–1824, the akçe of the Crimean khans, the Chagatai dinar and the last caliphs’ dirham. The weights are converted to silver here, taken as pure where no fineness is given.'
+			'Weight standards by ruler and year: Persia’s tūmān in 1501–1628 and 1787–1824, the akçe of the Crimean khans, the Chagatai dinar and the last caliphs’ dirham. The weights are converted to silver here, taken as pure where no fineness is given.'
 	},
 	'mikolajczyk-1980': {
 		group: 'fx',

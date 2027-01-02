@@ -13722,13 +13722,19 @@ const abbasi = (
 });
 /**
  * The first Qajars, by Album's standards of the silver coinage in nokhod to the tūmān (R-174). He dates
- * them by the Muslim year: 480 to AH 1213 (1798–99), 432 to 1232 (1816–17), 384 to 1240 (1824–25).
+ * them by the Muslim year: 600 to AH 1204 (1789–90), 528 to 1211 (1796–97), 480 to 1213 (1798–99), 432 to 1232 (1816–17), 384 to 1240 (1824–25).
  */
 const ALBUM_QAJAR = (page: number, quote: string | string[]) => book('album-2011', page, quote);
-const qajar = (years: [Year, Year], nokhod: number, how: string, cites: Citation[]): Standard => ({
+const qajar = (
+	years: [Year, Year],
+	nokhod: number,
+	how: string,
+	cites: Citation[],
+	tier: Tier = 'C'
+): Standard => ({
 	years,
 	grams: nokhod * 0.192,
-	tier: 'C',
+	tier,
 	how: `${how} At 0.192 g to the nokhod that is ${(nokhod * 0.192).toFixed(1)} g of silver to the tūmān (derived, the silver taken as pure).`,
 	cites: [
 		...cites,
@@ -13737,6 +13743,31 @@ const qajar = (years: [Year, Year], nokhod: number, how: string, cites: Citation
 	source: 'album-2011'
 });
 const QAJAR_SILVER: Standard[] = [
+	// 1787–96 must be in silver too: a gold point and a silver one are never joined.
+	qajar(
+		[1787, 1789],
+		600,
+		'The tūmān was probably revalued to 600 nokhod of silver in these years. Album calls this likely “at the present state of research”.',
+		[
+			ALBUM_QAJAR(292, [
+				'at the present state of research',
+				'From 1201-1204, the toman was revalued to 600 nokhod'
+			])
+		],
+		'D'
+	),
+	qajar(
+		[1790, 1796],
+		528,
+		'The tūmān was probably reduced to 528 nokhod of silver, eight of the new riyals. Album calls this likely “at the present state of research”.',
+		[
+			ALBUM_QAJAR(292, [
+				'at the present state of research',
+				'From 1204-1211, the toman was reduced to 528 nokhod'
+			])
+		],
+		'D'
+	),
 	qajar(
 		[1797, 1798],
 		480,

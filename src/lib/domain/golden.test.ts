@@ -4275,13 +4275,17 @@ describe('golden: data backlog (2026-11-30)', () => {
 			amount(run(1, id, y, metal, y, 'cti')) * 31.1034768;
 		// Album's silver standards, in nokhod of 0.192 g (R-174).
 		for (const [y, nokhod] of [
+			[1788, 600],
+			[1791, 528],
 			[1798, 480],
 			[1810, 432],
 			[1820, 384]
 		] as const) {
 			near(grams('X-IRT', y, 'XAG'), nokhod * 0.192, 1e-4);
-			expect(at('X-IRT', y, 'XAG')).toMatchObject({ tier: 'C' });
+			expect(at('X-IRT', y, 'XAG')).toMatchObject({ tier: y < 1797 ? 'D' : 'C' });
 		}
+		// The gold point of 1786 and the silver ones after it aren't joined, so no year may fall between.
+		for (let y = 1768; y <= 1824; y++) expect(at('X-IRT', y, 'USD').ok, `X-IRT ${y}`).toBe(true);
 		near(grams('X-XTB', 1850, 'XAG'), (6 / 16) * 165 * 0.0648, 1e-4);
 		for (const [id, y] of [
 			['X-MAF', 1815],
