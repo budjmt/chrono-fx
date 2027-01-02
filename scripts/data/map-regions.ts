@@ -782,6 +782,17 @@ export const ALSO: Record<
 		['h:Funan', 265, 499, true],
 		['h:Scandinavian minor kingdoms', 500, 550, true]
 	],
+	// Frankish gold in England ("Gold shillings, dollars and the price of rice" in docs/research/m0-data-sources.md):
+	// most of the gold coins lost at Rendlesham, "circulating as currency" there; in Kent from Æthelberht's laws
+	'X-XMS': [
+		['h:Kingdom of East Anglia', 580, 674, true],
+		['h:Kingdom of Kent', 600, 674, true]
+	],
+	// England's own beside it: struck in Kent, and lost in East Anglia too from about 650
+	'X-XEE': [
+		['h:Kingdom of Kent', 620, 675, true],
+		['h:Kingdom of East Anglia', 650, 675, true]
+	],
 	// The small silver coins of both shores of the North Sea ("Early pennies" in docs/research/m0-data-sources.md):
 	// anonymous, and not used in every part, so never solid. Most ceased by about 760, Northumbria's about 790
 	'X-XSC': [
@@ -1723,6 +1734,9 @@ export const ALSO: Record<
 	// and cloth (Burckhardt, Travels in Nubia); to the state's end, inferred.
 	'X-XSD': [
 		['h:Iberian Union', 1582, 1639, true],
+		// "Almost the entire metallic currency" (Chalmers, p. 170), beside cod and barter; from the act of 1775 that
+		// made wages payable "in money, or in good bills of exchange"
+		['r:CA-NL', 1775, 1824, true],
 		['t:SL', 1800, 1826, true],
 		['t:GM', 1807, 1826, true],
 		['t:SH', 1819, 1826, true],
@@ -2273,6 +2287,7 @@ export const LEFT_OUT: Record<CurrencyId, [ShapeRef, from: Year, to: Year | null
 	'X-CNO': [['t:CN', -335, null]],
 	'X-AFB': (['AF', 'TJ', 'UZ'] as const).map((c) => [`t:${c}`, -246, null]),
 	'X-PKJ': [['t:PK', 1031, null]],
+	'X-XEE': [['t:GB', 620, null]],
 	'X-XSC': (['GB', 'NL', 'DK'] as const).map((c) => [`t:${c}`, 675, null]),
 	'X-XIG': (['AF', 'IN', 'PK'] as const).map((c) => [`t:${c}`, -125, null]),
 	'X-INZ': [['t:IN', 550, null]],

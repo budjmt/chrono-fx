@@ -4853,6 +4853,24 @@ The user asked what the Xianbei used as money, and whether they used the Han's c
 - **Later:** in the Northern Wei, the state of the Tuoba Xianbei, coins "circulated nowhere" from its start to the Taihe years, 477–499 (魏初至於太和，錢貨無所周流, [_Wei shu_ 110](https://zh.wikisource.org/wiki/魏書/卷110)). The map has silk there to 494.
 - **Not read:** the excavation reports of Sandaowan, Dongdajing and Zhalainuoer; Ma Changshou, _Wuhuan yu Xianbei_ (1962), pp. 177–184, whom Yü cites on their economy and trade. A count of coins by grave, with their place on the body, would show whether they were ornaments.
 
+## Gold shillings, dollars and the price of rice (2027-01-01, R-175)
+
+**Gold in Kent and East Anglia before the early penny, dotted.** A new currency, the gold shilling (`X-XEE`, 620–675), beside the Frankish gold (`X-XMS`).
+
+- **As money:** at Rendlesham 25 gold coins of about 580–675, mostly Frankish, were lost all over the settlement, "and it would appear that the gold coinage was circulating as currency and not just as bullion or raw material for the jeweller" ([Scull and others 2016](https://www.cambridge.org/core/product/FE9E1DB3180F1390E97D97BF28B637D5/core-reader)). The authors call its circulation "socially restricted". In Kent the laws of Æthelberht, about 600, set fines to the king in shillings: "If any one slay a freeman, fifty shillings to the king" ([Medieval Sourcebook](https://sourcebooks.web.fordham.edu/source/560-975dooms.asp)).
+- **Disputed:** others hold that these coins served only for gifts, fines and dowries; Metcalf argues for trade too ([Hutcheson 2009](https://ueaeprints.uea.ac.uk/19100/1/ARJ_Hutcheson_Thesis.pdf), p. 91). Either way people paid each other and their kings in them.
+- **Years:** the Frankish gold in East Anglia from 580 (Rendlesham), in Kent from 600 (the laws). England's own in Kent from 620, and in East Anglia from 650, as several types found there are later than the Crondall hoard (Hutcheson, pp. 93–95). The first years of each are approximate.
+- **Value:** 1.3 g ([CoinWeek](https://coinweek.com/thrymsas-the-tiny-gold-coins-that-launched-anglo-saxon-englands-money/)) at 40–70% gold to 655 (Wikipedia), taken as 55%: 0.72 g (D). Then 20%, of 10–35% (Hutcheson, p. 97): 0.26 g (E). No assay was read at first hand.
+- **Not drawn:** London and York struck gold too, but nothing was read on its use in Essex or Northumbria.
+
+**Newfoundland, 1775–1824: the Spanish dollar (`X-XSD`), dotted.** It was "the early metallic standard", "forming almost the entire metallic currency", while "much of the trade has been effected by barter" (Chalmers 1893, p. 170), and dried cod was "a circulating medium" (p. 6). Chalmers gives no first year. The act of 1775 made employers pay a fisherman's balance "either in money, or in good bills of exchange" ([Reeves 1793](https://www.gutenberg.org/ebooks/59449)), so the dollar is drawn from then: an inference from the two. Before it, Oldmixon (1741) has the inhabitants with "no money. They truck with one another" (in Chalmers). Cod has no price series here, so it isn't drawn.
+
+**Japan's coins (`X-JPK`): rice prices for five years, in place of a gap of 140.** From accounts of the time, the middle of each year's prices, in coins to the _tō_ of rice: 20 in 729, 50 in 751, 45 in 760, 60 in 762 (90 in its extra twelfth month), 65 in 771–772 in newer coins ([Kushiki 2002](https://rekihaku.repo.nii.ac.jp/record/1020/files/kenkyuhokoku_092_02.pdf), p. 27, read on the page image). Tier D, where the court's rates of 711–722 are E. In 760 a new coin passed for ten of the old, and about 765 the older ones were cut to a tenth ([summary of a study of the accounts](https://kaken.nii.ac.jp/ja/grant/KAKENHI-PROJECT-09J40143)). Not used: the famine price of 765, 100 coins to the _tō_ of rice in the husk (籾斗百錢, _Shoku Nihongi_ 26).
+
+**The Rouran, 402–422 and 515–554: still blank.** _Song shu_ 95, _Nan Qi shu_ 59 and _Liang shu_ 54 have herds, furs sent as gifts and a request for craftsmen, but no tax, fine or price.
+
+**No change:** a search found no other test of Arakan's silver, and nothing new on the Medes' beyond the Metropolitan Museum's page, which still refuses scripts.
+
 ## Early pennies, and more of the largest blanks (2027-01-01, R-175)
 
 **Early pennies, or sceats: a new currency (`X-XSC`), 675–799, dotted.** Small silver coins of both shores of the North Sea, before the broad penny of the 760s (`X-XEP`).
@@ -4866,7 +4884,7 @@ The user asked what the Xianbei used as money, and whether they used the Han's c
 
 - **Value:** 1.2 g at 93% silver for 675–710 (D). For 711–760, East Anglia's middle stage, 0.80–0.90 g at 60–75% (E), between 1.15 g at 90% and 0.70 g at 7% (PDF p. 16). No value after 760: Ribe's and Northumbria's silver was not found in a source that could be read.
 - **East Anglia, 761–799:** the broad penny, as its kings' own coins from Beonna on are found thickly there (_Internet Archaeology_). The app's penny starts in 765.
-- **Not done:** the gold shillings of England before 675, in which the laws of Kent set their fines.
+- **Before 675:** gold shillings, above.
 
 **Gold and silver by weight**
 

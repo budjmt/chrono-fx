@@ -718,6 +718,18 @@ it('has the coins of states that struck their own', () => {
 	expect(stateNoteAt(map, 'h:Satavahana Dynasty', 150)).toBeUndefined();
 });
 
+it('has gold in Kent and East Anglia before the early penny, and dollars in Newfoundland', () => {
+	expect(refs('X-XMS', 590)).toContain('h:Kingdom of East Anglia');
+	expect(refs('X-XMS', 590)).not.toContain('h:Kingdom of Kent');
+	expect(refs('X-XEE', 630)).toEqual(['h:Kingdom of Kent']);
+	expect(refs('X-XEE', 660).toSorted()).toEqual(['h:Kingdom of East Anglia', 'h:Kingdom of Kent']);
+	expect(rough('X-XEE', 660)).toBe(true);
+	expect(refs('X-XEE', 676)).toEqual([]);
+	expect(refs('X-XSD', 1774)).not.toContain('r:CA-NL');
+	expect(refs('X-XSD', 1775)).toContain('r:CA-NL');
+	expect(refs('X-XSD', 1825)).not.toContain('r:CA-NL');
+});
+
 it('has early pennies about the North Sea until the broad ones, and metal for the Cholas and Funan', () => {
 	const pennies = ['Kent', 'Sussex', 'Mercia', 'Wessex', 'East Anglia', 'Northumbria'];
 	// At 730, as the borders give Kent and Sussex to their neighbours for some years about 700

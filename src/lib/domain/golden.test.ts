@@ -6802,6 +6802,26 @@ describe('golden: old money for the map (R-166)', () => {
 		expect(r).toMatchObject({ ok: true, tier });
 		near(amount(r) * 31.1034768, grams, 1e-4);
 	});
+	it('has England’s gold shilling at 0.72 g of gold, and 0.26 g after 655', () => {
+		const gold = (year: number) => run(1, 'X-XEE', year, 'XAU', year, 'cti');
+		expect(gold(640)).toMatchObject({ ok: true, tier: 'D' });
+		near(amount(gold(640)) * 31.1034768, 0.715, 1e-4);
+		expect(gold(670)).toMatchObject({ ok: true, tier: 'E' });
+		near(amount(gold(670)) * 31.1034768, 0.26, 1e-4);
+	});
+	it('has Japan’s coins at the price of rice at Nara, 729–772', () => {
+		for (const [year, cash] of [
+			[729, 20],
+			[751, 50],
+			[760, 45],
+			[762, 60],
+			[772, 65]
+		] as const) {
+			const r = run(1, 'X-XRI', year, 'X-JPK', year, 'cti');
+			near(amount(r), (cash * 3 * 83.15) / 20, 1e-4);
+			expect(r).toMatchObject({ ok: true, tier: 'D' });
+		}
+	});
 	it('has an early penny at 1.12 g of silver about 700, and half that as its silver fell', () => {
 		const silver = (year: number) => run(1, 'X-XSC', year, 'XAG', year, 'cti');
 		expect(silver(700)).toMatchObject({ ok: true, tier: 'D' });

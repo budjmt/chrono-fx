@@ -3946,6 +3946,42 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.stevealbum.com/pdfs/ChecklistOfIslamicCoins3rdEdition2011Free.pdf'
 		}
 	},
+	'coinweek-thrymsas': {
+		id: 'coinweek-thrymsas',
+		name: 'CoinWeek: England’s first gold coins',
+		url: 'https://coinweek.com/thrymsas-the-tiny-gold-coins-that-launched-anglo-saxon-englands-money/',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			title: 'Thrymsas: The Tiny Gold Coins That Launched Anglo-Saxon England’s Money',
+			date: '2026-05-29',
+			url: 'https://coinweek.com/thrymsas-the-tiny-gold-coins-that-launched-anglo-saxon-englands-money/'
+		}
+	},
+	'hutcheson-2009': {
+		id: 'hutcheson-2009',
+		name: 'Hutcheson: coins lost in East Anglia, 470–939',
+		url: 'https://ueaeprints.uea.ac.uk/19100/1/ARJ_Hutcheson_Thesis.pdf',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			title: 'The Origins of East Anglian Towns: Coin Loss in the Landscape, AD 470–939',
+			date: '2009',
+			url: 'https://ueaeprints.uea.ac.uk/19100/1/ARJ_Hutcheson_Thesis.pdf'
+		}
+	},
+	'kushiki-2002': {
+		id: 'kushiki-2002',
+		name: 'Kushiki: wages and rice prices at Nara, 711–772',
+		url: 'https://rekihaku.repo.nii.ac.jp/record/1020/files/kenkyuhokoku_092_02.pdf',
+		license: 'Figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			title: '長屋王家の消費と流通経済',
+			date: '2002',
+			url: 'https://rekihaku.repo.nii.ac.jp/record/1020/files/kenkyuhokoku_092_02.pdf'
+		}
+	},
 	'sceattas-jmp': {
 		id: 'sceattas-jmp',
 		name: 'Op den Velde and Metcalf: the early pennies of England and Frisia',

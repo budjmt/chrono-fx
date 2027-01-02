@@ -902,6 +902,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-CNO': ['CN'],
 	'X-AFB': ['AF', 'TJ', 'UZ'],
 	'X-PKJ': ['PK'],
+	'X-XEE': ['GB'],
 	'X-XSC': ['GB', 'NL', 'DK'],
 	'X-KRC': ['KP', 'KR'],
 	'X-MMP': ['MM'],
@@ -6694,6 +6695,12 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'coin',
 		crop: 'left',
 		alt: 'Gold dinar of the Hafsid Abu ‘Amr ‘Uthman, 1435–1488 (Münzkabinett Berlin)'
+	},
+	'X-XEE': {
+		file: 'Thrymsa Witmen type Circa 620-645.jpg',
+		shape: 'coin',
+		crop: { x: 0, y: 0, width: 0.5, height: 1 },
+		alt: 'Gold shilling from the Crondall hoard, about 620–645: a head in profile'
 	},
 	'X-XSC': {
 		file: 'Silver sceat (FindID 54318).jpg',

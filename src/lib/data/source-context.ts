@@ -5318,6 +5318,24 @@ export const CONTEXT: Record<
 		context:
 			'The usual weight of the Rasulids’ silver coins, from a coin dealer’s standard catalogue. How much of it was silver isn’t known.'
 	},
+	'coinweek-thrymsas': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A collectors’ magazine on England’s first gold coins, with their usual weight and the gold in the earliest. It gives its own reading, without tests.'
+	},
+	'hutcheson-2009': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'A thesis on coins found in East Anglia. Its figure for the gold in the last gold shillings is a rounded one, from older tests.'
+	},
+	'kushiki-2002': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A historian’s table of rice prices at Nara between 711 and 772, from wooden tags and a temple’s accounts. Each is the middle of its year’s prices, and the measures’ sizes then are uncertain.'
+	},
 	'sceattas-jmp': {
 		group: 'fx',
 		tier: 'D',

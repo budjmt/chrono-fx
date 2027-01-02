@@ -773,6 +773,19 @@ export const OLDER_MONEY: Currency[] = [
 		metal: 'XAU'
 	},
 	{
+		id: 'X-XEE',
+		name: 'Gold shilling (thrymsa)',
+		aliases: ['thrymsa', 'shilling', 'scilling', 'Anglo-Saxon England', 'Kent', 'East Anglia'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// From Eadbald of Kent's coins to the end of gold striking, when the early penny takes over.
+		validFrom: 620,
+		validTo: 675,
+		kind: 'national',
+		metal: 'XAU'
+	},
+	{
 		id: 'X-XSC',
 		name: 'Early penny (sceat)',
 		aliases: [
@@ -1089,6 +1102,11 @@ export const LISTED = {
 		'Shoku Nihongi, book 9, 2nd month of 722 (in Chinese)',
 		'https://zh.wikisource.org/wiki/續日本紀/卷第九',
 		'其用二百錢。當一兩銀'
+	),
+	JPKm: read(
+		'Kushiki, Y. (2002). Nagaya-ōke no shōhi to ryūtsū keizai. Bulletin of the National Museum of Japanese History, 92, p. 27 (in Japanese)',
+		'https://rekihaku.repo.nii.ac.jp/record/1020/files/kenkyuhokoku_092_02.pdf',
+		'上記の功直と対比できる時点の米価'
 	),
 	JPKr: wiki(
 		'Kocho Junisen',
@@ -1476,11 +1494,34 @@ const MMA_POINTS: Point[] = [
 const NARA_RICE = 2 / 83.15;
 for (const [label, cite] of [
 	['X-JPK 711', LISTED.JPK],
+	['X-JPK 729', LISTED.JPKm],
 	['X-JPK 850', LISTED.JPKr],
 	['X-THC 1690', LISTED.THC]
 ] as const)
 	CITES.push({ label: `OLDER ${label}`, cite });
+/** Cash to the tō (ten shō) of rice at Nara, the middle of each year's prices in Kushiki's table. */
+const NARA_PRICES: [year: number, cash: number, about: string][] = [
+	[729, 20, 'The price was a liang of silver to the koku, here at 200 coins to the liang.'],
+	[751, 50, ''],
+	[760, 45, 'Counted in the older coin: the new one of that year passed for ten.'],
+	[762, 60, 'In the extra twelfth month it was 90.'],
+	[
+		772,
+		65,
+		'Of 771 and 772, in the newer coins, which had by then replaced the older at ten to one.'
+	]
+];
 const KOCHOSEN: AncientAnchor[] = [
+	...NARA_PRICES.map(([year, cash, about]): AncientAnchor => ({
+		alone: true,
+		hub: 'X-XRI',
+		value: cash / ((NARA_RICE * 10) / 3),
+		tier: 'D',
+		source: 'kushiki-2002',
+		year,
+		span: 0,
+		note: `Rice at Nara was about ${cash} coins to the tō of ten shō, from accounts of the time: ${Math.round(cash / ((NARA_RICE * 10) / 3))} to the hectolitre, at 2 kg of rice to three shō (derived). The size of the shō then is uncertain. ${about ? `${about} ` : ''}${citeText(LISTED.JPKm)}`
+	})),
 	{
 		alone: true,
 		hub: 'X-XRI',
@@ -2057,6 +2098,45 @@ const SCEATTAS = (pdf: number, quote: string | string[]) =>
 		'https://jaarboekvoormuntenpenningkunde.nl/jaarboek/2003/2003a.pdf',
 		quote
 	);
+const THRYMSA: Point[] = [
+	{
+		years: [620, 655],
+		grams: 1.3 * 0.55,
+		low: 1.3 * 0.4,
+		high: 1.3 * 0.74,
+		tier: 'D',
+		source: 'coinweek-thrymsas',
+		how: 'One gold shilling: about 1.3 g, at 55% gold, the middle of 40–70%: 0.72 g (derived). Eadbald’s first ones had 64–74%.',
+		cites: [
+			read(
+				'CoinWeek, “Thrymsas”',
+				'https://coinweek.com/thrymsas-the-tiny-gold-coins-that-launched-anglo-saxon-englands-money/',
+				[
+					'Over time, the average weight settled closer to 1.3 grams.',
+					'The gold fineness varies from about 74% to 64%.'
+				]
+			),
+			wiki('Thrymsa', 'Thrymsas originally contained between 40% and 70% gold')
+		]
+	},
+	{
+		years: [656, 675],
+		grams: 1.3 * 0.2,
+		low: 1.3 * 0.1,
+		high: 1.3 * 0.35,
+		tier: 'E',
+		source: 'hutcheson-2009',
+		how: 'One of the last gold shillings: about 1.3 g, at 20% gold, the usual share in two late types, which range from 10 to 30%: 0.26 g (derived). Coins of these years had less than 35%. The rest, mostly silver, isn’t counted.',
+		cites: [
+			read(
+				'Hutcheson, A. R. J. (2009). The Origins of East Anglian Towns (PhD thesis, University of East Anglia), p. 97',
+				'https://ueaeprints.uea.ac.uk/19100/1/ARJ_Hutcheson_Thesis.pdf',
+				'More commonly, the proportion of gold is closer to 20%'
+			),
+			wiki('Thrymsa', 'contained less than 35% gold')
+		]
+	}
+];
 const SCEAT: Point[] = [
 	{
 		years: [675, 710],
@@ -2211,6 +2291,7 @@ export const OLDER_SERIES: AncientSeries[] = [
 	{ id: 'X-XKB', hub: 'XAG', reach: 0, anchors: points('X-XKB', CHAGATAI) },
 	{ id: 'X-XBA', hub: 'XAG', reach: 0, anchors: points('X-XBA', BALISH) },
 	{ id: 'X-XHF', hub: 'XAU', reach: 0, anchors: points('X-XHF', MAGHREB) },
+	{ id: 'X-XEE', hub: 'XAU', reach: 0, anchors: points('X-XEE', THRYMSA) },
 	{ id: 'X-XSC', hub: 'XAG', reach: 0, anchors: points('X-XSC', SCEAT) },
 	{ id: 'X-NOP', hub: 'XAG', reach: 0, anchors: points('X-NOP', NORWAY) },
 	{ id: 'X-HUA', hub: 'XAG', reach: 0, anchors: points('X-HUA', HUNGARY) },
@@ -2863,6 +2944,23 @@ export const OLDER_HISTORIES: [id: string, ...excerpts: Citation[]][] = [
 			'Bank Al-Maghrib Museum, “The great gold empires”',
 			'https://www.bkam.ma/museum/The-history-of-currency/The-great-gold-empires',
 			'The Merinids did not strike money until the rule of Abu Bakr Ben Abd Al-Haqq in the 13th Century. In 1275, his successor, Sultan Abu Yusuf Yaqoub, revived the workshop of Fez where, like Almohad Dobla, full-fledged dinars (that is to say 4.70 g) and silver qirats were stricken.'
+		)
+	],
+	[
+		'X-XEE',
+		wiki('Thrymsa', [
+			'was a gold coin minted in seventh-century Anglo-Saxon England',
+			'Gold coins ceased to be minted completely by about 675, after which the silver sceat was minted instead.'
+		]),
+		read(
+			'Scull, C., Minter, F., & Plouviez, J. (2016). Social and economic complexity in early medieval England. Antiquity, 90(354), 1594–1612',
+			'https://www.cambridge.org/core/product/FE9E1DB3180F1390E97D97BF28B637D5/core-reader',
+			'it would appear that the gold coinage was circulating as currency and not just as bullion or raw material for the jeweller'
+		),
+		read(
+			'The Laws of Æthelberht, about 600, in Medieval Sourcebook: The Anglo-Saxon Dooms',
+			'https://sourcebooks.web.fordham.edu/source/560-975dooms.asp',
+			'If any one slay a freeman, fifty shillings to the king'
 		)
 	],
 	[
