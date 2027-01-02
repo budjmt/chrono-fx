@@ -233,9 +233,10 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-192](#r-192) | National price indices that disagree with British prices, 1500–1914              | P2  | open       | Claude Code | R-179, R-185                                 |
 | [R-193](#r-193) | Months for the high-inflation periods that have only years                       | P2  | done       | Claude Code |                                              |
 | [R-194](#r-194) | Wheat at Kanesh about 1900 BCE, and in Iraq from the 9th century                 | P3  | done       | Claude Code | R-090                                        |
-| [R-195](#r-195) | The Portuguese real's gold in 1511–1515, for Malacca's and Pasai's coins         | P3  | open       |             | R-175                                        |
+| [R-195](#r-195) | The Portuguese real's gold in 1511–1515, for Malacca's and Pasai's coins         | P3  | claimed    | Claude Code | R-175                                        |
+| [R-196](#r-196) | The silver of Siam's tical about 1690, for the cowrie                            | P3  | claimed    | Claude Code | R-024, R-178                                 |
 
-Next free ID: **R-196**.
+Next free ID: **R-197**.
 
 ---
 
@@ -8768,8 +8769,24 @@ P3 · Suited to: any · Origin: the user's question on Babylonia's wheat, 2027-0
 
 P3 · Suited to: any · Origin: batch checks by the CI session, 2027-01-01 · No brief
 
+**Claimed 2027-01-02 by Claude Code.**
+
 Malacca's tin cash (`X-MYC`, 1511) and Pasai's gold drama (`X-IDS`, 1512–1515) are rated only in Portuguese réis, by Pires ([R-175](#r-175)). The app has the real's gold (`X-PTR`) only from 1688. So both convert to réis and no further, and their pages show no line of coverage.
 
 - **Wanted:** the weight and fineness of the Portuguese gold cruzado, and the réis it passed for, in about 1511–1515, from a source that has been read. Pires's own figures give about 395 réis at Malacca (derived).
 - **Then propose** an anchor for `X-PTR` in those years, with its tier.
 - **Acceptance:** the anchor with its quotation, or a record of what was searched. If it is added, take `X-MYC` and `X-IDS` off the exception in `scripts/data/build-summary.test.ts`.
+
+<a id="r-196"></a>
+
+### R-196 · The silver of Siam's tical about 1690, for the cowrie
+
+P3 · Suited to: any · Origin: the user, 2027-01-02 · No brief
+
+**Claimed 2027-01-02 by Claude Code.**
+
+Siam's cowrie (`X-THC`) is rated only in ticals, 5,200 in 1690. The app has the tical's silver (`X-THS`) only from 1782. So the cowrie converts to the tical and no further, and its card shows no line of coverage.
+
+- **Known:** La Loubère (1693, tome II, p. 164) gives the tical the weight of half an ounce, and no fineness ([R-024](#r-024)).
+- **Wanted:** the weight and fineness of the silver tical (baht, pod duang) in about 1690, from a source that has been read.
+- **Acceptance:** an anchor for `X-THS` with its quotation, page and tier, or a record of what was searched. If it is added, take `X-THC` off the exception in `scripts/data/build-summary.test.ts`.
